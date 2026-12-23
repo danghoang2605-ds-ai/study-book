@@ -9,6 +9,9 @@ An interactive book for five UGA courses: STAT 4220, MATH 3300, CSCI 2610, STAT 
 - **Endless practice** makes problems with new numbers and a worked solution.
 - **Mixed test** draws from the chapters you choose and marks everything when you hand in.
 - **Cheat sheet** (formulas and code, printable), **Words**, and search with `/`.
+- Steps and choices are numbered or named buttons, so two of them are easy to compare. Every figure can fill the screen.
+- A star and a note for every lesson, collected on **My notes**.
+- The contents on the left can be closed (button or `[`). `n` and `p` go to the next and previous lesson.
 - Lessons shared by several courses are finished once and count everywhere.
 - **VI** shows a Vietnamese line under every text. The moon button switches light and dark.
 

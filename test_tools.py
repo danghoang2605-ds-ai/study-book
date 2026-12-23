@@ -51,12 +51,22 @@ async def main():
         await pg.fill('#fq','bayes');await pg.keyboard.press('Enter');await wait(700);ok('Enter opens the first lesson','/' in await ev("location.hash") and not await ev("document.querySelector('#find').open"))
         await pg.click('#look');await pg.fill('#fq','zzzz');ok('nothing found is said',"Nothing found" in await pg.inner_text('#hits'));await pg.keyboard.press('Escape');ok('one Escape closes the search',not await ev("document.querySelector('#find').open"))
         await go('stat4220/reg-t');await wait(1500);await pg.click('#reg-t .wd >> nth=0');ok('a dotted word opens its meaning',len(await pg.inner_text('#pop'))>30)
+        # steps as buttons, contents, large figure, star and note
+        await go('csci3360/py-names');await wait(700);st="document.querySelector('#py-names .stage')"
+        ok('steps are numbered buttons',await ev(st+".querySelectorAll('.cs button').length")==5 and await ev(st+".querySelectorAll('input').length")==0)
+        await pg.click('#py-names .cs button >> nth=3');ok('step 4 can be chosen directly',await ev(st+".querySelector('[aria-pressed=true]').textContent")=='4')
+        await pg.click('#py-names .nxt');await pg.click('#py-names .nxt');ok('next goes on and starts again after the end',await ev(st+".querySelector('[aria-pressed=true]').textContent")=='1')
+        w=await ev("document.querySelector('#book').clientWidth");h=await ev("document.querySelector('#py-names').getBoundingClientRect().top");await pg.mouse.click(44,28);await wait(300);ok('the contents can be closed',await ev("document.querySelector('#book').clientWidth")>w+200);ok('the lesson stays in place',abs(await ev("document.querySelector('#py-names').getBoundingClientRect().top")-h)<90)
+        await pg.reload();await wait(900);ok('and stay closed',await ev("getComputedStyle(document.querySelector('#toc')).display")=='none');await ev("document.activeElement.blur()");await pg.keyboard.press('[');ok('a key opens them',await ev("getComputedStyle(document.querySelector('#toc')).display")!='none')
+        await ev("document.querySelector('#py-names .stage').scrollIntoView({block:'center'})");await wait(500);await pg.click('#py-names .big');await wait(200);ok('a large figure',await ev(st+".getBoundingClientRect().width")>=1300);await pg.click('#py-names .nxt');await pg.keyboard.press('Escape');ok('Escape closes it',not await ev(st+".classList.contains('full')"))
+        await pg.click('#py-names .star');await pg.click('#py-names .nb');await pg.keyboard.type('two labels <b>one</b> list');await go('csci3360/notes');ok('star and note are on My notes',await ev("document.querySelector('.nl textarea').value")=='two labels <b>one</b> list' and await ev("!!document.querySelector('.nl .on')"))
+        await go('csci3360/py-names');await ev("document.activeElement.blur()");await pg.keyboard.press('n');await wait(500);ok('n goes to the next lesson','py-control' in await ev("location.hash"))
         # save, load, old progress
         await pg.click('#bvi');await pg.click('#bth');await pg.select_option('#pick','');await wait(500)
         async with pg.expect_download() as dl: await pg.click('#exp')
         f='/tmp/progress.json';await (await dl.value).save_as(f);A=json.load(open(f));await pg.reload();await wait(400)
         ok('language and theme stay',await ev("document.documentElement.classList.contains('vi-on')&&!!document.documentElement.dataset.theme"))
-        c2=await b.new_context();p2=await c2.new_page();await p2.goto(U);await p2.set_input_files('#impf',f);await p2.wait_for_timeout(600);B=await p2.evaluate("JSON.parse(localStorage.getItem('studybook'))");ok('a saved file loads in a new browser',B['q']==A['q'] and B['g']==A['g'] and B['t']==A['t'])
+        c2=await b.new_context();p2=await c2.new_page();await p2.goto(U);await p2.set_input_files('#impf',f);await p2.wait_for_timeout(600);B=await p2.evaluate("JSON.parse(localStorage.getItem('studybook'))");ok('a saved file loads in a new browser',B['q']==A['q'] and B['g']==A['g'] and B['t']==A['t'] and B['m']==A['m']!={} and B['s']==A['s'])
         c3=await b.new_context();p3=await c3.new_page();await p3.goto(U)
         await p3.evaluate("localStorage.setItem('studybook',JSON.stringify({g:{'la-dot':1,'la-mix':1},p:{},d:{'st-df':1},last:{}}))");await p3.reload();await p3.evaluate("location.hash='math3300/la-dot'");await p3.wait_for_timeout(900)
         ok('lessons finished in the old version stay finished',await p3.evaluate("['la-dot','la-mix'].every(i=>document.querySelector(`#${i} .done`).getAttribute('aria-pressed')==='true')"))
