@@ -54,7 +54,7 @@ With $k=3$ nothing is left for the residual, so there is no $F$ test. There are 
 ~ Dòng 1 cho các cặp A$\alpha$, B$\beta$, C$\gamma$. Dòng 2 của hình vuông Latin là B, C, A. Với $\beta\gamma\alpha$ thì lặp lại B$\beta$, C$\gamma$, A$\alpha$. Với $\gamma\alpha\beta$ thì được B$\gamma$, C$\alpha$, A$\beta$: toàn cặp mới. Hai lựa chọn cuối lặp chữ trong cột hoặc lặp cặp.
 
 ## s7-balance | When a block is too small, keep every pair balanced | Khối quá nhỏ thì giữ cân bằng cho từng cặp
-Only 2 teas fit into one tasting, but there are 4 teas. In a **balanced incomplete block design** every pair of treatments meets in the same number $\lambda$ of blocks. So every comparison is equally fair.
+Only 2 teas fit into one tasting, but there are 4 teas. In a **balanced incomplete block design (BIBD)** every pair of treatments meets in the same number $\lambda$ of blocks. So every comparison is equally fair.
 ~ Mỗi lần nếm chỉ thử được 2 loại trà, nhưng có 4 loại. Trong **thiết kế khối không đầy đủ cân bằng (BIBD)**, mọi cặp nghiệm thức gặp nhau trong cùng số $\lambda$ khối. Nhờ vậy mọi so sánh đều công bằng như nhau.
 $$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
 Both come from counting twice. First: the number of cups, by blocks or by treatments. Second: treatment A has $r$ blocks with $k-1$ partners each, and it meets each of the $t-1$ others $\lambda$ times.
@@ -149,8 +149,8 @@ The words can change when you swap the axes, so draw both plots.
 ~ Khi đó $\text{ME}(B\mid A^+)=2+3=5$ và $\text{ME}(B\mid A^-)=2-3=-1$: ngược hướng, nên là antagonistic.
 
 ## s8-halfn | Find real effects without any replicate | Tìm hiệu ứng thật dù không có lần lặp
-With one run per corner there is no residual, so no $F$ test. But most effects are only noise, and noise follows a bell curve. Plot the sorted $|\text{effects}|$ against half-normal quantiles:
-~ Mỗi đỉnh chỉ chạy một lần thì không có phần dư, nên không có kiểm định $F$. Nhưng đa số hiệu ứng chỉ là nhiễu, và nhiễu theo hình chuông. Vẽ $|\text{hiệu ứng}|$ đã sắp xếp theo phân vị nửa chuẩn (half-normal):
+With one run per corner there is no residual, so no $F$ test. But most effects are only noise, and noise follows a bell curve. The **half-normal plot** shows the sorted $|\text{effects}|$ against half-normal quantiles:
+~ Mỗi đỉnh chỉ chạy một lần thì không có phần dư, nên không có kiểm định $F$. Nhưng đa số hiệu ứng chỉ là nhiễu, và nhiễu theo hình chuông. **Đồ thị nửa chuẩn (half-normal plot)** vẽ $|\text{hiệu ứng}|$ đã sắp xếp theo phân vị nửa chuẩn:
 $$\left(\Phi^{-1}\!\left(0.5+0.5\,\tfrac{i-0.5}{I}\right),\ |\hat\theta|_{(i)}\right)$$
 Noise lies on a line through the origin. Points far above the line through the small ones are active.
 ~ Nhiễu nằm trên một đường qua gốc. Những điểm nằm cao hẳn so với đường đi qua các điểm nhỏ là hiệu ứng thật (active).
@@ -285,8 +285,8 @@ Why odd words vanish: in the mirror half, a product of 3 signs changes its sign,
 ~ Cộng hai cái: $2A=10$. Trừ: $2BC=6$. Đó đúng là điều xảy ra khi ghép hai nửa thành $2^3$ đầy đủ.
 
 ## s10-model | Two kinds of error live at two levels | Hai loại sai số nằm ở hai tầng
-Pots get the treatment, plants are measured. Plants in one pot share the luck of that pot.
-~ Chậu nhận nghiệm thức, cây được đo. Các cây trong cùng một chậu chia nhau may rủi của chậu đó.
+Pots get the treatment, but single plants are measured. This is called **subsampling**. Plants in one pot share the luck of that pot.
+~ Chậu nhận nghiệm thức, nhưng từng cây được đo. Đó gọi là **lấy mẫu con (subsampling)**. Các cây trong cùng một chậu chia nhau may rủi của chậu đó.
 $$y_{ijk}=\mu+\tau_i+\epsilon_{ij}+\eta_{ijk}$$
 $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ is the **experimental** error (pot), $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ the **observational** error (plant). Two plants of the same pot have covariance $\sigma_\epsilon^2$, so they are not independent.
 ~ $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ là sai số **thí nghiệm** (chậu), $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ là sai số **quan sát** (cây). Hai cây cùng chậu có hiệp phương sai $\sigma_\epsilon^2$, nên không độc lập.

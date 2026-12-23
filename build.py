@@ -99,6 +99,83 @@ for id,s in SEC.items():
         if b[0]=='code' and 'fig' in s:
             for l in b[1].split('\n'):
                 if len(l)>48: err(id,'long code line: '+l)
+# ---- quick-check questions: quiz/*.txt
+words_in=lambda x:re.search(r'[A-Za-z]{3}',re.sub(r'\$[^$]*\$|`[^`]*`','',x))
+def pair(where,x,need=True):
+    x=re.sub(r'`[^`]*`',lambda m:m[0].replace('~','\x01'),x.strip());a=[z.replace('\x01','~') for z in re.split(r'\s+~\s+',x,maxsplit=1)];en=a[0];vi=a[1] if len(a)>1 else ''
+    for z in(en,vi):
+        if z.count('$')%2: err(where,'odd $:',z[:70])
+    if vi=='=': vi=''
+    elif need and not vi and words_in(en): err(where,'no VI:',en[:60])
+    return [en,vi]
+nqc=0;vis=lambda x:len(re.sub(r'\\[a-zA-Z]+|[${}\\`*]','',x))
+for fn in sorted(glob.glob('quiz/*.txt')):
+    sid=q=None;lines=open(fn).read().split('\n');i=0
+    while i<len(lines):
+        L=lines[i].rstrip();i+=1;where=f'{fn}:{i}'
+        if not L or L.startswith('//'): continue
+        if L.startswith('# '):
+            sid=L[2:].strip();q=None
+            if sid not in SEC: err(where,'no such lesson',sid);sid=None
+            continue
+        if sid is None: continue
+        if L.startswith('? '): q={'s':pair(where,L[2:]),'o':[],'w':where};SEC[sid].setdefault('qc',[]).append(q);nqc+=1;continue
+        if q is None: err(where,'stray line',L[:50]);continue
+        if L.startswith('```'):
+            c=[]
+            while not lines[i].startswith('```'): c.append(lines[i]);i+=1
+            i+=1;q['c']='\n'.join(c);continue
+        if L.startswith('=! '):
+            try:
+                if not eval(L[3:],env): err(where,'QUIZ CHECK FAILS',L[3:80])
+            except Exception as e: err(where,'quiz check error',L[3:80],e)
+            continue
+        if L[:2] in('+ ','- '):
+            a=L[2:].split(' :: ')
+            if len(a)!=2: err(where,'option needs a reason');continue
+            q['o'].append(pair(where,a[0])+pair(where,a[1])+[1 if L[0]=='+' else 0]);continue
+        err(where,'cannot read',L[:60])
+for id,s in SEC.items():
+    for q in s.get('qc',[]):
+        w=q.pop('w');o=q['o']
+        if sum(x[4] for x in o)!=1 or len(o)<3: err(w,'needs one right and two wrong options');continue
+        if len({x[0] for x in o})<len(o): err(w,'same option twice')
+        r=vis(next(x[0] for x in o if x[4]));z=max(vis(x[0]) for x in o if not x[4])
+        if r>1.45*z+10: err(w,'the right option is much longer',r,z)
+        for x in o:
+            if re.search(r'\b(above|below|first|second|third|last) (option|answer|choice)',x[2]): err(w,'reason points to a position')
+noq=[id for id,s in SEC.items() if 'pr' not in s and len(s.get('qc',[]))<2]
+# ---- words, formulas, videos: one line each
+def table(fn,n):
+    if not os.path.exists(fn): return
+    for i,L in enumerate(open(fn)):
+        L=L.rstrip('\n')
+        if not L.strip() or L.startswith('//'): continue
+        a=[x.strip() for x in re.split(r'\s\|\s',L)]
+        if len(a)!=n: err(f'{fn}:{i+1}','has',len(a),'parts, not',n,L[:60]);continue
+        yield f'{fn}:{i+1}',a
+WORDS=[];FORM=[]
+for w,(t,v,en,vi,at,x) in table('content/words.list',6):
+    if at not in SEC: err(w,'no such lesson',at)
+    for z in(t,v,en,vi):
+        if z.count('$')%2: err(w,'odd $')
+    WORDS.append([t,v,en,vi,at,x if x!='-' else ''])
+    if at in SEC:
+        tx=re.sub(r'\$[^$]*\$','',json.dumps([SEC[at]['t'][0],[b[1] for b in SEC[at]['b']],SEC[at].get('goal',['','',''])[0:3:2]],ensure_ascii=False))
+        if not re.search(r'(?<![\w-])(?:'+(x if x!='-' else re.escape(t.split()[0]))+r')',tx,re.I): err(w,'the lesson',at,'never says',t)
+WORDS.sort(key=lambda a:a[0].lower())
+if len({a[0].lower() for a in WORDS})<len(WORDS): err('words','the same word twice')
+for w,(at,f,en,vi) in table('content/formulas.list',4):
+    if at not in SEC: err(w,'no such lesson',at)
+    if f[0]=='`':
+        f=f.replace('⏎','\n')
+        for l in f.strip('`').split('\n'):
+            if len(l)>50: err(w,'long code line',l)
+    FORM.append([at,f,en,vi])
+for w,(at,ch,t,u) in table('content/videos.list',4):
+    if at not in SEC: err(w,'no such lesson',at);continue
+    if not u.startswith('https://'): err(w,'bad link')
+    SEC[at].setdefault('vid',[]).append([ch,t,u])
 js='const SEC={\n'
 for id,s in SEC.items():
     d={k:v for k,v in s.items() if k not in('fig','okf','show')}
@@ -107,6 +184,7 @@ for id,s in SEC.items():
     if 'okf' in s: x+=',okf:(v,o)=>'+s['okf']+',show:'+s['show']
     js+=json.dumps(id)+':{'+x+'},\n'
 js+='};\n'+open('content/courses.js').read()
+js+='\nconst WORDS='+json.dumps(WORDS,ensure_ascii=False)+';\nconst FORM='+json.dumps(FORM,ensure_ascii=False)+';\n'
 nm='node_modules/';b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 css=open(nm+'katex/dist/katex.min.css').read();keep=['Main-Regular','Main-Bold','Main-Italic','Math-Italic','Math-BoldItalic','Size1','Size2','Size3','Size4','AMS','Caligraphic-Regular']
 def ff(m):
@@ -124,15 +202,16 @@ VR={'vietnamese':'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+
 for sub in('vietnamese','latin'):
     for w in(400,600): css+=f'@font-face{{font-family:"Be Vietnam Pro";font-weight:{w};unicode-range:{VR[sub]};src:url(data:font/woff2;base64,{b64(f"{V}{sub}-{w}-normal.woff2")}) format("woff2")}}'
 rd=lambda p:open(p).read()
-eng=rd('src/helpers.js').replace("const calm=","const calm=",1)+rd('src/engine_a.js').replace('/*KIT*/',rd('src/kit.js'))+rd('src/engine_b.js')
+eng=rd('src/helpers.js')+rd('src/engine_a.js').replace('/*KIT*/',rd('src/kit.js'))+rd('src/engine_b.js')+rd('src/drills.js')+rd('src/engine_c.js')+rd('src/start.js')
 sc=''.join(rd(p)+'\n' for p in sorted(glob.glob('src/scenes*.js')))
-open('dist/_content.js','w').write(sc+js+'\nif(typeof module!=="undefined")module.exports={SEC,COURSES,SCENES};')
+open('dist/_content.js','w').write(sc+js+rd('src/drills.js')+'\nif(typeof module!=="undefined")module.exports={SEC,COURSES,SCENES,WORDS,FORM,DRILLS};')
 r=subprocess.run(['node','lint.js'],capture_output=True,text=True)
 if r.stdout.strip() or r.returncode: bad+= (r.stdout+r.stderr[-1500:]).strip().split('\n')
 h=rd('src/page.html')
 kj=rd(nm+'katex/dist/katex.min.js').replace('</script','<\\/script')
 for k,v in(('/*FONTS*/',css),('/*STYLE*/',rd('src/style.css')),('/*KATEX*/',kj),('/*SCENES*/',sc),('/*CONTENT*/',js.replace('</script','<\\/script')),('/*ENGINE*/',eng)): h=h.replace(k,v)
 open('dist/index.html','w').write(h);open('index.html','w').write(h)
-print(len(SEC),'sections',nq,'problems',len(h)//1024,'KB')
+print(len(SEC),'sections',nq,'problems',nqc,'questions',len(WORDS),'words',len(FORM),'formulas',len(h)//1024,'KB')
+if noq: print('fewer than 2 quick questions:',len(noq),' '.join(noq))
 for b in bad[:60]: print(' !',b)
 print(len(bad),'issues')

@@ -1,0 +1,279 @@
+## m2-sub | A subspace is a set you cannot leave | Không gian con là tập mà bạn không thể thoát ra
+Take vectors from the set, add them, stretch them. If you always stay inside, the set is a **subspace**. Three quick tests:
+~ Lấy các vector trong tập, cộng chúng, kéo dài chúng. Nếu luôn ở lại bên trong, tập đó là một **không gian con (subspace)**. Ba phép thử nhanh:
+#. Does it contain $\mathbf 0$? If not, stop: it is no subspace.
+~ Có chứa $\mathbf 0$ không? Nếu không thì dừng: không phải không gian con.
+#. Is $\mathbf u+\mathbf v$ inside, for all $\mathbf u,\mathbf v$ of the set?
+~ $\mathbf u+\mathbf v$ có ở trong không, với mọi $\mathbf u,\mathbf v$ thuộc tập?
+#. Is $c\,\mathbf u$ inside for every number $c$, also for negative ones?
+~ $c\,\mathbf u$ có ở trong không, với mọi số $c$, kể cả số âm?
+In $\mathbb R^3$ the only subspaces are the point $\mathbf 0$, lines through $\mathbf 0$, planes through $\mathbf 0$, and the whole space.
+~ Trong $\mathbb R^3$, các không gian con chỉ có: điểm $\mathbf 0$, các đường thẳng qua $\mathbf 0$, các mặt phẳng qua $\mathbf 0$, và cả không gian.
+**The two that matter most.** Every span is a subspace, so $\operatorname{Col}(A)$ is one. The solutions of $A\mathbf x=\mathbf 0$ form one too: if $A\mathbf u=\mathbf 0$ and $A\mathbf v=\mathbf 0$, then $A(\mathbf u+\mathbf v)=\mathbf 0$. The solutions of $A\mathbf x=\mathbf b$ with $\mathbf b\ne\mathbf 0$ do **not**, because $\mathbf 0$ is missing.
+~ **Hai trường hợp quan trọng nhất.** Mọi span đều là không gian con, nên $\operatorname{Col}(A)$ là một. Các nghiệm của $A\mathbf x=\mathbf 0$ cũng vậy: nếu $A\mathbf u=\mathbf 0$ và $A\mathbf v=\mathbf 0$ thì $A(\mathbf u+\mathbf v)=\mathbf 0$. Nghiệm của $A\mathbf x=\mathbf b$ với $\mathbf b\ne\mathbf 0$ thì **không**, vì thiếu $\mathbf 0$.
+@fig subsp
+@ok Math.round(v.k)===1&&!near(v.a[1]+v.b[1],(v.a[0]+v.b[0])/2+1) ;; {k:1,a:[2,2],b:[-1,.5]}
+>g Choose the line **beside** 0 and look where the sum lands.
+~ Chọn đường thẳng nằm **cạnh** 0 và xem tổng rơi vào đâu.
+>w The sum always leaves this line: the shift of 1 is added twice. A line that misses $\mathbf 0$ is never a subspace.
+~ Tổng luôn rời khỏi đường này: độ lệch 1 bị cộng hai lần. Đường thẳng không đi qua $\mathbf 0$ không bao giờ là không gian con.
+
+## m3-plane | A line or a plane is given by one perpendicular arrow | Đường thẳng hay mặt phẳng được cho bởi một mũi tên vuông góc
+All points $\mathbf x$ with the same shadow on $\mathbf n$ lie on one line (in the plane) or on one plane (in space):
+~ Mọi điểm $\mathbf x$ có cùng bóng trên $\mathbf n$ nằm trên một đường thẳng (trong mặt phẳng) hay trên một mặt phẳng (trong không gian):
+$$\mathbf n\cdot\mathbf x=c,\qquad\text{for example }3x+4y=10\text{ with }\mathbf n=(3,4)$$
+So read the normal vector directly from the coefficients. If you know one point $\mathbf p$, then $c=\mathbf n\cdot\mathbf p$.
+~ Vậy đọc vector pháp tuyến ngay từ các hệ số. Nếu biết một điểm $\mathbf p$ thì $c=\mathbf n\cdot\mathbf p$.
+**Distance from a point** $\mathbf q$: put $\mathbf q$ into the equation, see how far you are from $c$, and divide by the length of $\mathbf n$.
+~ **Khoảng cách từ một điểm** $\mathbf q$: thay $\mathbf q$ vào phương trình, xem lệch $c$ bao nhiêu, rồi chia cho độ dài $\mathbf n$.
+$$\text{distance}=\frac{|\mathbf n\cdot\mathbf q-c|}{\|\mathbf n\|}$$
+**Example in space.** The plane through $(1,0,2)$ with normal $(2,-1,2)$ is $2x-y+2z=6$. The point $(3,1,5)$ gives $6-1+10=15$, so its distance is $\frac{|15-6|}3=3$.
+~ **Ví dụ trong không gian.** Mặt phẳng qua $(1,0,2)$ có pháp tuyến $(2,-1,2)$ là $2x-y+2z=6$. Điểm $(3,1,5)$ cho $6-1+10=15$, nên khoảng cách là $\frac{|15-6|}3=3$.
+>trap Do not forget to divide by $\|\mathbf n\|$. The equation $6x+8y=20$ is the same line, but without the division the “distance” would double.
+~ Đừng quên chia cho $\|\mathbf n\|$. Phương trình $6x+8y=20$ là cùng một đường, nhưng nếu không chia thì “khoảng cách” tăng gấp đôi.
+@fig nline
+@ok near(Math.abs(SCENES.nline.D(v)),2,.02) ;; {n:[3,4],c:10,q:[4,2]}
+>g Move $\mathbf q$ until its distance is exactly 2.
+~ Kéo $\mathbf q$ cho tới khi khoảng cách đúng bằng 2.
+>w $\mathbf n\cdot\mathbf q$ must be $10\pm2\cdot5$, so 20 or 0. For example $\mathbf q=(4,2)$: $12+8=20$.
+~ $\mathbf n\cdot\mathbf q$ phải bằng $10\pm2\cdot5$, tức 20 hoặc 0. Ví dụ $\mathbf q=(4,2)$: $12+8=20$.
+
+## m3-gallery | Read a matrix by its two columns | Đọc một ma trận qua hai cột của nó
+A map $T$ is **linear** if $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$ and $T(c\,\mathbf u)=c\,T(\mathbf u)$. Then it is a matrix, and its columns are $T(1,0)$ and $T(0,1)$. So you can write down any motion without a formula:
+~ Ánh xạ $T$ là **tuyến tính** nếu $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$ và $T(c\,\mathbf u)=c\,T(\mathbf u)$. Khi đó nó là một ma trận, với các cột là $T(1,0)$ và $T(0,1)$. Vậy bạn viết được mọi chuyển động mà không cần công thức:
+| Motion | $(1,0)$ goes to | $(0,1)$ goes to |
+| stretch by 2 along $x$ | $(2,0)$ | $(0,1)$ |
+| reflect across $y=x$ | $(0,1)$ | $(1,0)$ |
+| shear | $(1,0)$ | $(1,1)$ |
+| project onto the $x$ axis | $(1,0)$ | $(0,0)$ |
+| quarter turn left | $(0,1)$ | $(-1,0)$ |
+~| Chuyển động | $(1,0)$ tới | $(0,1)$ tới |
+~| kéo dài gấp 2 theo $x$ | $(2,0)$ | $(0,1)$ |
+~| đối xứng qua $y=x$ | $(0,1)$ | $(1,0)$ |
+~| trượt (shear) | $(1,0)$ | $(1,1)$ |
+~| chiếu xuống trục $x$ | $(1,0)$ | $(0,0)$ |
+~| quay trái 90° | $(0,1)$ | $(-1,0)$ |
+**One-to-one and onto** can be read from the pivots. A pivot in every column: no two inputs share an output. A pivot in every row: every output is reached.
+~ **Đơn ánh và toàn ánh** đọc được từ các pivot. Mỗi cột có pivot: không có hai đầu vào chung đầu ra. Mỗi dòng có pivot: đầu ra nào cũng tới được.
+>trap $T(x,y)=(x+1,y)$ is not linear: $T(\mathbf 0)\ne\mathbf 0$. And $T(x,y)=(xy,y)$ is not linear either: doubling the input makes the first entry 4 times as large.
+~ $T(x,y)=(x+1,y)$ không tuyến tính: $T(\mathbf 0)\ne\mathbf 0$. Và $T(x,y)=(xy,y)$ cũng không: gấp đôi đầu vào thì phần tử đầu tăng 4 lần.
+@fig warp {o:{M:[['stretch',[2,0],[0,1]],['reflect',[0,1],[1,0]],['shear',[1,0],[1,1]],['project',[1,0],[0,0]],['quarter turn',[0,1],[-1,0]]]},v:{k:0,t:1},drag:[],ctl:[['k','motion',0,4,1,['stretch','reflect','shear','project','quarter turn']],['t','before, after',0,1,.01]],eq:v=>{const M=[[[2,0],[0,1]],[[0,1],[1,0]],[[1,1],[0,1]],[[1,0],[0,0]],[[0,-1],[1,0]]][Math.round(v.k)];return R`A=${mat(M)}\qquad\det A=${M[0][0]*M[1][1]-M[0][1]*M[1][0]}`}}
+@ok Math.round(v.k)===3&&v.t>.98 ;; {k:3,t:1}
+>g Four of these motions can be undone. Find the one that cannot.
+~ Bốn chuyển động ở đây có thể đảo ngược. Tìm cái không thể.
+>w The projection. Every point $(x,y)$ lands on $(x,0)$, so the height is lost for ever. One column is $\mathbf 0$: only one pivot, no inverse.
+~ Phép chiếu. Mọi điểm $(x,y)$ rơi vào $(x,0)$, nên chiều cao mất hẳn. Một cột là $\mathbf 0$: chỉ có một pivot, không có nghịch đảo.
+
+## m4-imt | One number, the rank, answers “how many solutions?” | Một con số, hạng (rank), trả lời “có bao nhiêu nghiệm?”
+For a **square** $n\times n$ matrix all of these are the same statement. If one is true, all are true (the invertible matrix theorem):
+~ Với ma trận **vuông** $n\times n$, tất cả các câu sau là một. Một câu đúng thì mọi câu đều đúng (định lý ma trận khả nghịch):
+| About $A$ | About $A\mathbf x=\mathbf b$ | About the columns |
+| $A^{-1}$ exists | one solution for every $\mathbf b$ | independent |
+| $n$ pivots, rank $n$ | $A\mathbf x=\mathbf 0$ only for $\mathbf x=\mathbf 0$ | span $\mathbb R^n$ |
+| $\det A\ne0$ | the RREF of $A$ is $I$ | a basis of $\mathbb R^n$ |
+| 0 is no eigenvalue | $\operatorname{Nul}(A)=\{\mathbf 0\}$ | $A^T$ is invertible too |
+~| Về $A$ | Về $A\mathbf x=\mathbf b$ | Về các cột |
+~| $A^{-1}$ tồn tại | đúng một nghiệm với mọi $\mathbf b$ | độc lập |
+~| $n$ pivot, rank $n$ | $A\mathbf x=\mathbf 0$ chỉ khi $\mathbf x=\mathbf 0$ | sinh ra $\mathbb R^n$ |
+~| $\det A\ne0$ | RREF của $A$ là $I$ | là cơ sở của $\mathbb R^n$ |
+~| 0 không là trị riêng | $\operatorname{Nul}(A)=\{\mathbf 0\}$ | $A^T$ cũng khả nghịch |
+For **any** $m\times n$ matrix with rank $r$, ask two separate questions:
+~ Với ma trận $m\times n$ **bất kỳ** có hạng $r$, hỏi hai câu riêng biệt:
+#. $r=m$, a pivot in every **row**? Then a solution **exists** for every $\mathbf b$.
+~ $r=m$, mỗi **dòng** có pivot? Khi đó nghiệm **tồn tại** với mọi $\mathbf b$.
+#. $r=n$, a pivot in every **column**? Then a solution, if there is one, is **unique**.
+~ $r=n$, mỗi **cột** có pivot? Khi đó nghiệm, nếu có, là **duy nhất**.
+@fig dims {v:{m:3,n:4,r:2},eq:v=>{const q=SCENES.dims.q(v),a=q.r===q.m,b=q.r===q.k;return lines([R`${q.m}\text{ equations},\ ${q.k}\text{ unknowns},\ \text{rank }\bl{${q.r}}`,R`\text{for a given }\mathbf b\text{: }\gd{\text{${a?(b?'exactly one solution':'infinitely many solutions'):b?'none or exactly one':'none or infinitely many'}}}`])}}
+@ok (q=>q.r===q.k&&q.r<q.m)(SCENES.dims.q(v)) ;; {m:5,n:2,r:2}
+>g Choose sizes so that the answer is “none or exactly one”.
+~ Chọn kích thước sao cho câu trả lời là “không có hoặc đúng một”.
+>w More equations than unknowns, and a pivot in every column. That is a regression: 5 data points, 2 coefficients. Usually no exact solution, so least squares takes over.
+~ Nhiều phương trình hơn ẩn, và mỗi cột có pivot. Đó chính là hồi quy: 5 điểm dữ liệu, 2 hệ số. Thường không có nghiệm đúng, nên bình phương tối thiểu vào cuộc.
+
+## m6-cofactor | Cofactor expansion: three small determinants | Khai triển theo phần bù đại số: ba định thức nhỏ
+Walk along one row. For each entry, cover its row and its column, and take the determinant of what is left. The signs alternate like a chessboard.
+~ Đi dọc theo một dòng. Với mỗi phần tử, che dòng và cột của nó rồi lấy định thức của phần còn lại. Dấu xen kẽ như bàn cờ.
+$$\det A=a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13},\qquad \begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}$$
+You may expand along **any** row or column. Choose one with many zeros: in the picture the first column has a 0, so only two small determinants are left.
+~ Có thể khai triển theo dòng hay cột **bất kỳ**. Hãy chọn dòng hay cột có nhiều số 0: trong hình, cột đầu có một số 0 nên chỉ còn hai định thức nhỏ.
+**Which method?** Cofactors are good for $3\times3$, for letters such as $\lambda$ or $k$, and for rows with zeros. For a $10\times10$ matrix full of numbers, cofactors need millions of products, elimination only a few hundred.
+~ **Dùng cách nào?** Khai triển hợp với $3\times3$, với chữ như $\lambda$ hay $k$, và với dòng có số 0. Với ma trận $10\times10$ toàn số, khai triển cần hàng triệu phép nhân, còn phép khử chỉ vài trăm.
+>trap The sign belongs to the **place**, not to the entry. In place $(1,2)$ the entry $-3$ gives $-(-3)=+3$.
+~ Dấu thuộc về **vị trí**, không phải về phần tử. Ở vị trí $(1,2)$, phần tử $-3$ cho $-(-3)=+3$.
+@fig cof
+@ok Math.round(v.j)===2 ;; {j:2}
+>g Go through the three columns and add up the determinant.
+~ Đi qua ba cột và cộng dồn thành định thức.
+>w $44+5-60=-11$. Along the first column it is shorter: $2\cdot(24-2)-0+5\cdot(1-12)=44-55=-11$.
+~ $44+5-60=-11$. Theo cột đầu thì ngắn hơn: $2\cdot(24-2)-0+5\cdot(1-12)=44-55=-11$.
+
+## m7-fail | Too few eigenvectors, or none at all | Quá ít vector riêng, hoặc không có cái nào
+To write $A=PDP^{-1}$ you need $n$ **independent** eigenvectors. Two things can go wrong.
+~ Để viết $A=PDP^{-1}$ cần $n$ vector riêng **độc lập**. Có hai cách hỏng.
+#. **A repeated eigenvalue with one direction.** $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has $(\lambda-2)^2=0$, and $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has only the direction $(1,0)$. The **algebraic multiplicity** is 2 (a double root), the **geometric multiplicity** only 1 (one direction). Not diagonalizable.
+~ **Trị riêng kép nhưng chỉ một hướng.** $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ có $(\lambda-2)^2=0$, và $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ chỉ có hướng $(1,0)$. **Bội đại số (algebraic multiplicity)** là 2 (nghiệm kép), còn **bội hình học (geometric multiplicity)** chỉ là 1 (một hướng). Không chéo hóa được.
+#. **No real eigenvalue.** A quarter turn has $\lambda^2+1=0$, so $\lambda=\pm i$. Every arrow turns, none keeps its line.
+~ **Không có trị riêng thực.** Quay 90° có $\lambda^2+1=0$, nên $\lambda=\pm i$. Mũi tên nào cũng quay, không cái nào giữ đường của nó.
+**Good news**: $n$ different eigenvalues always give $n$ independent eigenvectors. And a symmetric matrix can always be diagonalized, even with repeated eigenvalues.
+~ **Tin tốt**: $n$ trị riêng khác nhau luôn cho $n$ vector riêng độc lập. Và ma trận đối xứng luôn chéo hóa được, kể cả khi trị riêng lặp lại.
+>trap A repeated eigenvalue is only a warning. $2I$ has $\lambda=2$ twice, and **every** direction is an eigenvector. Count the free variables of $A-\lambda I$ before you decide.
+~ Trị riêng lặp lại chỉ là lời cảnh báo. $2I$ có $\lambda=2$ hai lần, và **mọi** hướng đều là vector riêng. Hãy đếm biến tự do của $A-\lambda I$ trước khi kết luận.
+@fig eig {o:{L:[[[2,1],[0,2]],[[0,-1],[1,0]],[[2,0],[0,2]]]},v:{m:0,th:40},ctl:[['m','matrix',0,2,1,['repeated','quarter turn','2 times I']],['th','direction',0,180,1]]}
+@ok Math.round(v.m)===0&&(v.th<1.5||v.th>178.5) ;; {m:0,th:0}
+>g Take the matrix with the repeated eigenvalue and find its only direction.
+~ Lấy ma trận có trị riêng kép và tìm hướng duy nhất của nó.
+>w Only $0^\circ$ (which is the same line as $180^\circ$). Everywhere else the orange arrow turns away.
+~ Chỉ có $0^\circ$ (cùng đường với $180^\circ$). Ở mọi hướng khác mũi tên cam đều quay đi.
+
+## m7-svdhand | An SVD by hand, and a picture with fewer numbers | Tính SVD bằng tay, và một bức ảnh với ít số hơn
+Take $A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$. Four short steps:
+~ Lấy $A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$. Bốn bước ngắn:
+#. $A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}$, with eigenvalues 8 and 2.
+~ $A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}$, có trị riêng 8 và 2.
+#. Unit eigenvectors: $\mathbf v_1=\frac1{\sqrt2}(1,1)$ and $\mathbf v_2=\frac1{\sqrt2}(1,-1)$.
+~ Vector riêng đơn vị: $\mathbf v_1=\frac1{\sqrt2}(1,1)$ và $\mathbf v_2=\frac1{\sqrt2}(1,-1)$.
+#. Singular values: $\sigma_1=\sqrt8=2\sqrt2$, $\sigma_2=\sqrt2$. Always the **roots**, sorted from large to small.
+~ Trị kỳ dị: $\sigma_1=\sqrt8=2\sqrt2$, $\sigma_2=\sqrt2$. Luôn lấy **căn**, xếp từ lớn tới nhỏ.
+#. $\mathbf u_i=A\mathbf v_i/\sigma_i$: $A\mathbf v_1=\frac1{\sqrt2}(4,0)$ gives $\mathbf u_1=(1,0)$, and $A\mathbf v_2=\frac1{\sqrt2}(0,-2)$ gives $\mathbf u_2=(0,-1)$.
+~ $\mathbf u_i=A\mathbf v_i/\sigma_i$: $A\mathbf v_1=\frac1{\sqrt2}(4,0)$ cho $\mathbf u_1=(1,0)$, và $A\mathbf v_2=\frac1{\sqrt2}(0,-2)$ cho $\mathbf u_2=(0,-1)$.
+$$A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T=\begin{bmatrix}2&2\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\-1&1\end{bmatrix}$$
+The number of nonzero $\sigma$ is the **rank**. Dropping the small ones loses little: in the picture $\sum\sigma_i^2$ tells which share is kept.
+~ Số $\sigma$ khác 0 chính là **hạng**. Bỏ những cái nhỏ thì mất ít: trong hình, $\sum\sigma_i^2$ cho biết giữ được phần nào.
+@fig pix
+@ok SCENES.pix.kept(Math.round(v.k))>=.85&&Math.round(v.k)<=6 ;; {k:5}
+>g Keep at least 85% with fewer numbers than the 256 of the original.
+~ Giữ ít nhất 85% mà dùng ít số hơn 256 số của ảnh gốc.
+>w Four or five terms already show the face. For a real photo with millions of pixels the saving is much larger.
+~ Bốn hoặc năm số hạng đã hiện ra khuôn mặt. Với ảnh thật hàng triệu pixel, mức tiết kiệm lớn hơn nhiều.
+
+## m8-ortho | With perpendicular arrows, coordinates are free | Với các mũi tên vuông góc, tọa độ có ngay
+Usually you must solve a system to find the weights $c_1,c_2$ in $\mathbf x=c_1\mathbf b_1+c_2\mathbf b_2$. If $\mathbf b_1\perp\mathbf b_2$, dot both sides with $\mathbf b_1$. The other term disappears:
+~ Thường phải giải một hệ để tìm $c_1,c_2$ trong $\mathbf x=c_1\mathbf b_1+c_2\mathbf b_2$. Nếu $\mathbf b_1\perp\mathbf b_2$, nhân vô hướng hai vế với $\mathbf b_1$. Số hạng kia biến mất:
+$$c_i=\frac{\mathbf x\cdot\mathbf b_i}{\mathbf b_i\cdot\mathbf b_i}$$
+**Example.** $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$, $\mathbf x=(5,1)$: $c_1=\frac62=3$ and $c_2=\frac42=2$. Check: $3(1,1)+2(1,-1)=(5,1)$.
+~ **Ví dụ.** $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$, $\mathbf x=(5,1)$: $c_1=\frac62=3$ và $c_2=\frac42=2$. Kiểm tra: $3(1,1)+2(1,-1)=(5,1)$.
+Perpendicular nonzero vectors are always independent, because each weight can be computed alone.
+~ Các vector khác 0 vuông góc với nhau luôn độc lập, vì mỗi hệ số tính được riêng lẻ.
+If all of them also have length 1, the set is **orthonormal**. With such columns $Q^TQ=I$: the inverse is the transpose, and lengths and angles do not change.
+~ Nếu tất cả còn có độ dài 1 thì tập đó là **trực chuẩn (orthonormal)**. Với các cột như vậy $Q^TQ=I$: nghịch đảo chính là chuyển vị, độ dài và góc không đổi.
+>tip This is why designed experiments use perpendicular columns: every effect is one division, and removing one factor does not change the others.
+~ Đó là lý do thí nghiệm có thiết kế dùng các cột vuông góc: mỗi hiệu ứng chỉ là một phép chia, và bỏ một yếu tố không làm đổi các yếu tố khác.
+@fig basis {v:{b1:[1,1],b2:[1,-1],x:[1,3],view:[1.6,1,9.6,7.2]},drag:['x'],eq:v=>{const a=dot(v.x,v.b1),b=dot(v.x,v.b2);return R`c_1=\dfrac{\mathbf x\cdot\mathbf b_1}{2}=\dfrac{${n(a)}}{2}=\gd{${n(a/2)}}\qquad c_2=\dfrac{\mathbf x\cdot\mathbf b_2}{2}=\dfrac{${n(b)}}{2}=\gd{${n(b/2)}}`}}
+@ok near(dot(v.x,v.b1),6)&&near(dot(v.x,v.b2),4) ;; {x:[5,1]}
+>g Move the point until the weights are 3 and 2.
+~ Kéo điểm cho tới khi các hệ số là 3 và 2.
+>w $(5,1)$. No system was solved: two dot products and two divisions.
+~ $(5,1)$. Không phải giải hệ nào: hai tích vô hướng và hai phép chia.
+
+## m8-pmat | A projection matrix does its job only once | Ma trận chiếu chỉ làm việc đúng một lần
+Put the normal equations together and the projection onto $\operatorname{Col}(A)$ is itself a matrix:
+~ Ghép các phương trình chuẩn lại, phép chiếu lên $\operatorname{Col}(A)$ cũng là một ma trận:
+$$\hat{\mathbf b}=A\hat{\mathbf x}=\underbrace{A(A^TA)^{-1}A^T}_{P}\,\mathbf b,\qquad\text{for a line: }P=\frac{\mathbf a\mathbf a^T}{\mathbf a^T\mathbf a}$$
+**Two signs tell you that a matrix is a projection:**
+~ **Hai dấu hiệu cho biết một ma trận là phép chiếu:**
+#. $P^2=P$. What lies on the sheet already stays there. The second time nothing happens.
+~ $P^2=P$. Cái gì đã nằm trên tấm phẳng thì ở yên. Lần thứ hai không có gì xảy ra.
+#. $P^T=P$. The leftover is perpendicular.
+~ $P^T=P$. Phần dư vuông góc.
+Its eigenvalues are only 1 (on the sheet) and 0 (perpendicular to it). $I-P$ is a projection too: it gives the residual. In statistics $P$ is called the **hat matrix**, because it puts the hat on $\mathbf y$.
+~ Trị riêng của nó chỉ là 1 (trên tấm) và 0 (vuông góc với tấm). $I-P$ cũng là phép chiếu: nó cho phần dư. Trong thống kê, $P$ gọi là **hat matrix**, vì nó đội mũ cho $\mathbf y$.
+**Example.** For $\mathbf a=(2,1)$: $P=\frac15\begin{bmatrix}4&2\\2&1\end{bmatrix}$. Then $P\,(3,4)=\frac15(20,10)=(4,2)$, which is $2\,\mathbf a$.
+~ **Ví dụ.** Với $\mathbf a=(2,1)$: $P=\frac15\begin{bmatrix}4&2\\2&1\end{bmatrix}$. Khi đó $P\,(3,4)=\frac15(20,10)=(4,2)$, chính là $2\,\mathbf a$.
+>trap You may not simplify $A(A^TA)^{-1}A^T$ to $I$. $A$ is not square, so $A^{-1}$ does not exist.
+~ Không được rút gọn $A(A^TA)^{-1}A^T$ thành $I$. $A$ không vuông nên $A^{-1}$ không tồn tại.
+@fig warp {v:{p:[.8,.4],q:[.4,.2],t:0,view:[1,1,8.4,5.8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`P=\tfrac15${mat([[4,2],[2,1]])}\qquad P^2=P\qquad\det P=0`}
+@ok v.t>.98 ;; {t:1}
+>g Apply $P$. Where does the whole plane land?
+~ Áp dụng $P$. Cả mặt phẳng rơi vào đâu?
+>w On the line through $(2,1)$. Points of that line do not move at all, and everything else falls straight down onto it.
+~ Trên đường thẳng qua $(2,1)$. Các điểm của đường đó không hề nhúc nhích, mọi thứ khác rơi vuông góc xuống nó.
+
+## m8-fit | Fit a curve: only the columns change | Khớp một đường cong: chỉ các cột thay đổi
+Least squares does not care what stands in the columns. For a parabola $y=c_0+c_1x+c_2x^2$ write one row for each data point:
+~ Bình phương tối thiểu không quan tâm trong các cột là gì. Với parabol $y=c_0+c_1x+c_2x^2$, viết một dòng cho mỗi điểm dữ liệu:
+$$A=\begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\\vdots&\vdots&\vdots\end{bmatrix},\qquad A^TA\,\hat{\mathbf c}=A^T\mathbf y$$
+Any function is allowed as a column: $\sin x$ for a yearly rhythm, $\ln x$, a second variable $x_2$. The unknowns $c_j$ only have to be multiplied and added.
+~ Hàm nào cũng làm cột được: $\sin x$ cho nhịp hằng năm, $\ln x$, một biến thứ hai $x_2$. Chỉ cần các ẩn $c_j$ được nhân rồi cộng lại.
+**Recipe.** Write what you wish were true for every point, one equation per row. Take the coefficients of the unknowns as $A$. Solve the normal equations. Then plot, and look at what is left over.
+~ **Công thức chung.** Viết điều bạn muốn đúng cho từng điểm, mỗi dòng một phương trình. Lấy hệ số của các ẩn làm $A$. Giải hệ phương trình chuẩn. Rồi vẽ, và nhìn phần còn dư.
+>trap $y=c\,e^{kx}$ is not linear in $k$. Take logarithms first: $\ln y=\ln c+kx$ is a line.
+~ $y=c\,e^{kx}$ không tuyến tính theo $k$. Lấy logarit trước: $\ln y=\ln c+kx$ là một đường thẳng.
+@fig curve {v:{d:1},ctl:[['d','model',0,3,1,['constant','line','parabola','cubic']]],o:(()=>{const D=[[0,1.2],[1,2.9],[2,5.4],[3,6.1],[4,6.6],[5,5.2],[6,3.4]],c=k=>lsq(D.map(q=>[0,1,2,3].slice(0,k+1).map(j=>q[0]**j)),D.map(q=>q[1])),y=(x,k)=>c(k).reduce((s,b,j)=>s+b*x**j,0);return{D,y,x:[-.4,6.6],y_:0,...{y:[0,8]},f:[(x,v)=>y(x,Math.round(v.d))],c:[0],h:y,xl:'x',yl:'y',dots:()=>D.map(q=>[...q,3,8]),under:(p,F,v)=>D.map(q=>p.ln(F.P(...q),F.P(q[0],y(q[0],Math.round(v.d))),OR,2.6)).join('')}})(),eq:(v,o)=>{const k=Math.round(v.d);return R`A\text{ has the columns }${['1','x','x^2','x^3'].slice(0,k+1).join(',\\ ')}\qquad\text{SSE}=\og{${n(o.D.reduce((s,q)=>s+(q[1]-o.h(q[0],k))**2,0))}}`}}
+@ok Math.round(v.d)===2 ;; {d:2}
+>g Find the simplest model that follows the points.
+~ Tìm mô hình đơn giản nhất đi theo được các điểm.
+>w The parabola. The step from line to parabola removes almost all of the leftover, the cubic adds nearly nothing.
+~ Parabol. Bước từ đường thẳng lên parabol bỏ gần hết phần dư, còn bậc ba gần như không thêm gì.
+
+## m8-qr | QR: write down what Gram–Schmidt did | QR: ghi lại những gì Gram–Schmidt đã làm
+$$A=QR,\qquad Q\text{ has perpendicular unit columns},\qquad R\text{ is upper triangular}$$
+**By hand**, for $A$ with columns $\mathbf a_1=(3,4)$ and $\mathbf a_2=(5,10)$:
+~ **Bằng tay**, với $A$ có các cột $\mathbf a_1=(3,4)$ và $\mathbf a_2=(5,10)$:
+#. $r_{11}=\|\mathbf a_1\|=5$, so $\mathbf q_1=(0.6,\,0.8)$.
+~ $r_{11}=\|\mathbf a_1\|=5$, nên $\mathbf q_1=(0.6,\,0.8)$.
+#. The shadow of $\mathbf a_2$ on $\mathbf q_1$ is $r_{12}=\mathbf q_1\cdot\mathbf a_2=3+8=11$.
+~ Bóng của $\mathbf a_2$ trên $\mathbf q_1$ là $r_{12}=\mathbf q_1\cdot\mathbf a_2=3+8=11$.
+#. Subtract it: $\mathbf a_2-11\,\mathbf q_1=(-1.6,\,1.2)$. Its length is $r_{22}=2$, so $\mathbf q_2=(-0.8,\,0.6)$.
+~ Trừ đi: $\mathbf a_2-11\,\mathbf q_1=(-1.6,\,1.2)$. Độ dài là $r_{22}=2$, nên $\mathbf q_2=(-0.8,\,0.6)$.
+$$\begin{bmatrix}3&5\\4&10\end{bmatrix}=\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}\begin{bmatrix}5&11\\0&2\end{bmatrix}$$
+**What for?** $A\mathbf x=\mathbf b$ becomes $R\mathbf x=Q^T\mathbf b$, a triangle that you solve from the bottom. The same line gives the least squares solution. R's `lm()` works this way, because it loses fewer digits than $(X^TX)^{-1}$.
+~ **Để làm gì?** $A\mathbf x=\mathbf b$ trở thành $R\mathbf x=Q^T\mathbf b$, một tam giác giải từ dưới lên. Cũng dòng đó cho nghiệm bình phương tối thiểu. Hàm `lm()` của R làm như vậy, vì mất ít chữ số hơn $(X^TX)^{-1}$.
+>tip Check: $R$ is always $Q^TA$. If you get a number other than 0 below the diagonal, something went wrong.
+~ Kiểm tra: $R$ luôn bằng $Q^TA$. Nếu dưới đường chéo có số khác 0 thì đã sai ở đâu đó.
+@fig elim {o:{aug:0,s:[[[[3,5],[4,10]],R`A\text{: the two columns }\mathbf a_1,\mathbf a_2`,[]],[[[.6,5],[.8,10]],R`\mathbf q_1=\mathbf a_1/\gd{5}`,[]],[[[.6,-1.6],[.8,1.2]],R`\mathbf a_2-\gd{11}\,\mathbf q_1`,[]],[[[.6,-.8],[.8,.6]],R`\mathbf q_2=\text{the rest}/\gd{2}\qquad\text{finished: this is }Q`,[]]]}}
+@ok Math.round(v.i)===3 ;; {i:3}
+>g Walk through the steps and collect the three gold numbers of $R$.
+~ Đi qua các bước và gom ba số vàng của $R$.
+>w 5, 11 and 2. They are exactly what you divided by and what you subtracted.
+~ 5, 11 và 2. Chúng chính là những gì bạn đã chia và đã trừ.
+
+## m9-between | From one basis to another, with one reduction | Từ cơ sở này sang cơ sở khác, bằng một lần khử
+You have coordinates in $\mathcal B$ and want them in $\mathcal C$. The way leads through the standard basis: first $P_{\mathcal B}$, then $P_{\mathcal C}^{-1}$.
+~ Bạn có tọa độ theo $\mathcal B$ và muốn có theo $\mathcal C$. Đường đi qua cơ sở chuẩn: trước là $P_{\mathcal B}$, sau là $P_{\mathcal C}^{-1}$.
+$$\{\mathbf x\}_{\mathcal C}=\underbrace{P_{\mathcal C}^{-1}P_{\mathcal B}}_{P_{\mathcal C\leftarrow\mathcal B}}\{\mathbf x\}_{\mathcal B}$$
+The columns of this matrix are the old basis vectors, written in the new basis. One reduction finds all of them: $[\,P_{\mathcal C}\mid P_{\mathcal B}\,]\sim[\,I\mid P_{\mathcal C\leftarrow\mathcal B}\,]$.
+~ Các cột của ma trận này là các vector cơ sở cũ viết theo cơ sở mới. Một lần khử tìm ra tất cả: $[\,P_{\mathcal C}\mid P_{\mathcal B}\,]\sim[\,I\mid P_{\mathcal C\leftarrow\mathcal B}\,]$.
+**Example.** $\mathcal C=\{(1,1),(1,-1)\}$ and $\mathcal B=\{(3,1),(0,2)\}$. The figure gives $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$. Test it: $\{\mathbf x\}_{\mathcal B}=(1,1)$ is the point $(3,3)$, and the matrix gives $(3,0)$. Indeed $3(1,1)=(3,3)$.
+~ **Ví dụ.** $\mathcal C=\{(1,1),(1,-1)\}$ và $\mathcal B=\{(3,1),(0,2)\}$. Hình cho $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$. Thử lại: $\{\mathbf x\}_{\mathcal B}=(1,1)$ là điểm $(3,3)$, và ma trận cho $(3,0)$. Đúng vậy, $3(1,1)=(3,3)$.
+>trap Read the arrow from right to left: $\mathcal C\leftarrow\mathcal B$ eats $\mathcal B$-coordinates and gives $\mathcal C$-coordinates. The way back is the inverse.
+~ Đọc mũi tên từ phải sang trái: $\mathcal C\leftarrow\mathcal B$ nhận tọa độ $\mathcal B$ và cho tọa độ $\mathcal C$. Đường về là nghịch đảo.
+@fig elim {o:{aug:2,s:[[[[1,1,3,0],[1,-1,1,2]],R`[\,P_{\mathcal C}\mid P_{\mathcal B}\,]`,[[0,0]]],[[[1,1,3,0],[0,-2,-2,2]],R`R_2\to R_2-R_1`,[[0,0],[1,1]]],[[[1,1,3,0],[0,1,1,-1]],R`R_2\to-\tfrac12R_2`,[[0,0],[1,1]]],[[[1,0,2,1],[0,1,1,-1]],R`R_1\to R_1-R_2\qquad\text{the right half is }\gd{P_{\mathcal C\leftarrow\mathcal B}}`,[[0,0],[1,1]]]]}}
+@ok Math.round(v.i)===3 ;; {i:3}
+>g Reduce until the left half is $I$.
+~ Khử cho tới khi nửa trái là $I$.
+>w Column 1 says $(3,1)=2(1,1)+1(1,-1)$. Column 2 says $(0,2)=1(1,1)-1(1,-1)$.
+~ Cột 1 nói $(3,1)=2(1,1)+1(1,-1)$. Cột 2 nói $(0,2)=1(1,1)-1(1,-1)$.
+
+## m10-graph | A graph is a matrix, and its powers count walks | Đồ thị là một ma trận, và lũy thừa của nó đếm đường đi
+Number the points. Write $a_{ij}=1$ if there is an arrow from $i$ to $j$, else 0. That is the **adjacency matrix**. Row sums count the arrows that leave, column sums the arrows that arrive.
+~ Đánh số các điểm. Viết $a_{ij}=1$ nếu có mũi tên từ $i$ tới $j$, ngược lại là 0. Đó là **ma trận kề**. Tổng dòng đếm mũi tên đi ra, tổng cột đếm mũi tên đi vào.
+**Why powers count walks.** Entry $(i,j)$ of $A^2$ is
+~ **Vì sao lũy thừa đếm đường đi.** Phần tử $(i,j)$ của $A^2$ là
+$$\sum_k a_{ik}a_{kj}$$
+The product $a_{ik}a_{kj}$ is 1 exactly when you can go $i\to k\to j$. So the sum counts all walks with two steps. In the same way $A^3$ counts walks with three steps.
+~ Tích $a_{ik}a_{kj}$ bằng 1 đúng khi đi được $i\to k\to j$. Nên tổng đếm mọi đường đi hai bước. Tương tự, $A^3$ đếm đường đi ba bước.
+>trap A walk may use the same arrow or point twice. So $A^3$ also counts going back and forth, not only shortest ways.
+~ Đường đi có thể dùng lại một mũi tên hay một điểm. Nên $A^3$ đếm cả việc đi tới đi lui, không chỉ đường ngắn nhất.
+@fig rel {v:{m:[0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0]},eq:(v,o)=>{const m=v.m.map(Math.round),k=[0,1,2,3],w=k.reduce((s,i)=>s+m[i]*m[i*4+3],0);return R`(A^2)_{14}=${k.map(i=>`${m[i]}\\cdot${m[i*4+3]}`).join('+')}=\gd{${w}}\text{ walk${w===1?'':'s'} of two steps from 1 to 4}`}}
+@ok [0,1,2,3].reduce((s,i)=>s+Math.round(v.m[i])*Math.round(v.m[i*4+3]),0)===2 ;; {m:[0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0]}
+>g Add arrows until there are exactly two walks of two steps from 1 to 4.
+~ Thêm mũi tên cho tới khi có đúng hai đường đi hai bước từ 1 tới 4.
+>w For example $1\to3\to4$ next to $1\to2\to4$. A direct arrow $1\to4$ does not count: that is one step.
+~ Ví dụ $1\to3\to4$ bên cạnh $1\to2\to4$. Mũi tên trực tiếp $1\to4$ không tính: đó là một bước.
+
+## m10-page | PageRank: importance is an eigenvector | PageRank: độ quan trọng là một vector riêng
+A page is important if important pages link to it. That sounds circular, but it is an equation: $\mathbf q=G\,\mathbf q$, so $\mathbf q$ is an eigenvector for $\lambda=1$.
+~ Một trang quan trọng nếu các trang quan trọng trỏ tới nó. Nghe vòng tròn, nhưng đó là một phương trình: $\mathbf q=G\,\mathbf q$, nên $\mathbf q$ là vector riêng ứng với $\lambda=1$.
+**The surfer.** Somebody clicks a random link on the current page, again and again. Column $j$ of $P$ shares the visitor of page $j$ equally among its links. The long-run share of time on a page is its rank.
+~ **Người lướt web.** Một người liên tục bấm ngẫu nhiên một liên kết trên trang hiện tại. Cột $j$ của $P$ chia đều khách của trang $j$ cho các liên kết. Tỷ lệ thời gian dài hạn ở một trang chính là hạng của nó.
+$$G=0.85\,P+0.15\cdot\tfrac1n\begin{bmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{bmatrix}$$
+With chance 15% the surfer jumps to any page. This keeps the walk from getting stuck, and it guarantees exactly one steady state.
+~ Với xác suất 15%, người đó nhảy tới một trang bất kỳ. Nhờ vậy cuộc đi không bị kẹt, và chắc chắn có đúng một trạng thái dừng.
+**How it is computed**: not by solving, but by multiplying again and again (the power method). All other eigenvalues are at most 0.85 in size, so their parts die out.
+~ **Cách tính**: không giải hệ, mà nhân đi nhân lại (phương pháp lũy thừa). Mọi trị riêng khác có độ lớn không quá 0.85 nên phần của chúng tắt dần.
+@fig web
+@ok v.k>=12 ;; {k:16}
+>g Run the chain until the sizes stop changing. Which page wins?
+~ Chạy chuỗi cho tới khi kích thước ngừng đổi. Trang nào thắng?
+>w $C$, with three links to it. $A$ comes second with only one link, because that link comes from the important page $C$. $D$ gets no link and keeps only the $0.15/4$ from jumps.
+~ $C$, có ba liên kết trỏ tới. $A$ đứng nhì dù chỉ có một liên kết, vì liên kết đó đến từ trang quan trọng $C$. $D$ không có liên kết nào nên chỉ giữ $0.15/4$ từ các cú nhảy.

@@ -12,8 +12,8 @@ The betas are fixed and unknown. The $\varepsilon_i$ are new in every experiment
 For any line, each point leaves a residual $y_i-\hat y_i$. Draw a square on it. The best line makes the total area, the **SSE**, as small as possible.
 ~ Với một đường bất kỳ, mỗi điểm để lại một phần dư (residual) $y_i-\hat y_i$. Vẽ một ô vuông trên đó. Đường tốt nhất làm tổng diện tích, gọi là **SSE**, nhỏ nhất.
 $$\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
-Two facts to remember: the line always passes through $(\bar x,\bar y)$, and the residuals add up to 0. In CSCI 3360 the SSE is written RSS and the total SST is written TSS.
-~ Hai điều cần nhớ: đường luôn đi qua $(\bar x,\bar y)$, và tổng các phần dư bằng 0. Ở CSCI 3360, SSE viết là RSS và SST viết là TSS.
+The **slope** $\hat\beta_1$ is the change in $\hat y$ per unit of $x$. The **intercept** $\hat\beta_0$ is the height at $x=0$. Two facts to remember: the line always passes through $(\bar x,\bar y)$, and the residuals add up to 0. In CSCI 3360 the SSE is written RSS and the total SST is written TSS.
+~ **Độ dốc (slope)** $\hat\beta_1$ là mức thay đổi của $\hat y$ khi $x$ tăng một đơn vị. **Hệ số chặn (intercept)** $\hat\beta_0$ là độ cao tại $x=0$. Hai điều cần nhớ: đường luôn đi qua $(\bar x,\bar y)$, và tổng các phần dư bằng 0. Ở CSCI 3360, SSE viết là RSS và SST viết là TSS.
 @fig reg {o:{mean:1}}
 @ok near(v.b0,.7,.11)&&near(v.b1,2.1,.06) ;; {b0:.7,b1:2.1}
 >g Find the line with the smallest SSE. It can go down to 1.9.
@@ -62,12 +62,12 @@ You cannot choose $\sigma$, but you choose the $x$ values. Points far from $\bar
 The $t$ value says how many standard errors the estimate lies from 0:
 ~ Giá trị $t$ cho biết ước lượng cách 0 bao nhiêu sai số chuẩn:
 $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ df},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j)$$
-The dull claim “the true slope is 0” is called the **null hypothesis**, $H_0$. If $H_0$ were true, how often would luck alone give a $t$ at least this large? That share is the **$p$ value**. A small $p$ means: luck is a poor explanation, so we reject $H_0$. A 95% interval that contains 0 means $p>0.05$.
-~ Khẳng định nhàm chán “độ dốc thật bằng 0” gọi là **giả thuyết không (null hypothesis)**, $H_0$. Nếu $H_0$ đúng, may rủi thuần túy tạo ra $t$ lớn cỡ này thường xuyên đến đâu? Tỉ lệ đó là **$p$ value**. $p$ nhỏ nghĩa là: may rủi không giải thích nổi, nên ta bác bỏ $H_0$. Khoảng tin cậy 95% chứa số 0 nghĩa là $p>0.05$.
+The dull claim “the true slope is 0” is called the **null hypothesis**, $H_0$. If $H_0$ were true, how often would luck alone give a $t$ at least this large? That share is the **p-value**. A small $p$ means: luck is a poor explanation, so we reject $H_0$. A 95% interval that contains 0 means $p>0.05$.
+~ Khẳng định nhàm chán “độ dốc thật bằng 0” gọi là **giả thuyết không (null hypothesis)**, $H_0$. Nếu $H_0$ đúng, may rủi thuần túy tạo ra $t$ lớn cỡ này thường xuyên đến đâu? Tỉ lệ đó là **p-value**. $p$ nhỏ nghĩa là: may rủi không giải thích nổi, nên ta bác bỏ $H_0$. Khoảng tin cậy 95% chứa số 0 nghĩa là $p>0.05$.
 Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3 df, $p=0.0036$.
 ~ Với năm cây: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ với 3 bậc tự do (df), $p=0.0036$.
->trap A $p$ value is not the probability that “no effect” is true. It is computed assuming that there is no effect.
-~ $p$ value không phải xác suất để “không có hiệu ứng” là đúng. Nó được tính với giả định rằng không có hiệu ứng.
+>trap A p-value is not the probability that “no effect” is true. It is computed assuming that there is no effect.
+~ p-value không phải xác suất để “không có hiệu ứng” là đúng. Nó được tính với giả định rằng không có hiệu ứng.
 @fig dens {o:{k:'t',max:5,two:1},v:{b:3,c:2}}
 @ok near(v.b,3,.4)&&v.c>=3.17&&v.c<3.32 ;; {b:3,c:3.2}
 >g With 3 degrees of freedom, how large must $t$ be to reach $p<0.05$?
@@ -76,8 +76,8 @@ Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3
 ~ Khoảng 3.18. Với 40 df thì chỉ cần 2.02. Ít quan sát thì đuôi phân phối dày, nên cần bằng chứng mạnh hơn.
 
 ## reg-anova | The ANOVA table splits the variation in two | Bảng ANOVA tách biến động làm hai phần
-Total variation = explained + left over. It is Pythagoras in the data space, because the fit and the residual are perpendicular.
-~ Tổng biến động = phần giải thích được + phần còn lại. Đó chính là Pythagoras trong không gian dữ liệu, vì phần khớp và phần dư vuông góc với nhau.
+Total variation = explained + left over. Each part is a **sum of squares** (SS). Divided by its degrees of freedom it becomes a **mean square** (MS). The split is Pythagoras in the data space, because the fit and the residual are perpendicular.
+~ Tổng biến động = phần giải thích được + phần còn lại. Mỗi phần là một **tổng bình phương (sum of squares, SS)**. Chia cho bậc tự do của nó thì được **bình phương trung bình (mean square, MS)**. Cách tách này chính là Pythagoras trong không gian dữ liệu, vì phần khớp và phần dư vuông góc với nhau.
 $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)^2}_{\text{SSR}}+\underbrace{\sum(y_i-\hat y_i)^2}_{\text{SSE}}$$
 | Source | df | SS | MS | F |
 | Regression | $p$ | SSR | SSR$/p$ | MSR$/$MSE |
@@ -116,8 +116,8 @@ $\hat\beta_j$ is the change in $\hat y$ for one more unit of $x_j$ **while the o
 ~ $\hat\beta_j$ là mức thay đổi của $\hat y$ khi $x_j$ tăng một đơn vị **trong khi các biến khác giữ nguyên**. Vì vậy cùng một biến có thể có độ dốc rất khác nhau ở các mô hình khác nhau.
 Two groups, each with slope $+1$, can produce a **negative** slope if you ignore the group (Simpson’s paradox). The colored lines are the model $y=\beta_0+\beta_1x+\beta_2D$ with a 0/1 variable $D$.
 ~ Hai nhóm, nhóm nào cũng có độ dốc $+1$, vẫn có thể cho độ dốc **âm** nếu bạn bỏ qua nhóm (nghịch lý Simpson). Các đường màu là mô hình $y=\beta_0+\beta_1x+\beta_2D$ với biến 0/1 $D$.
->tip If two predictors carry almost the same information, their standard errors explode. The variance inflation factor $1/(1-R_j^2)$ above 5 to 10 is a warning.
-~ Nếu hai biến gần như mang cùng thông tin, sai số chuẩn của chúng phình to. Hệ số VIF $1/(1-R_j^2)$ trên 5 đến 10 là dấu hiệu cảnh báo.
+>tip If two predictors carry almost the same information (**multicollinearity**), their standard errors explode. The variance inflation factor $1/(1-R_j^2)$ above 5 to 10 is a warning.
+~ Nếu hai biến gần như mang cùng thông tin (**đa cộng tuyến, multicollinearity**), sai số chuẩn của chúng phình to. Hệ số VIF $1/(1-R_j^2)$ trên 5 đến 10 là dấu hiệu cảnh báo.
 @fig curve {v:{g:6},ctl:[['g','group shift',-8,8,.5]],o:{x:[0,10],y:[-6,18],xl:'x',yl:'y',f:[(x,v)=>x<=5?3+x-v.g*0:NaN,(x,v)=>x>=4?3+x-v.g:NaN,(x,v)=>{const P=SCENES.curve.sp(v),[a,b]=line1(P.map(q=>[q[0],q[1]]));return a+b*x}],c:[0,1,2],d:['','','6 6'],dots:v=>SCENES.curve.sp(v)},eq:v=>{const[a,b]=line1(SCENES.curve.sp(v).map(q=>[q[0],q[1]]));return R`\text{group ignored: slope }\gd{${n(b)}}\qquad\text{inside each group: slope }1`}}
 
 ## s1-prac | Practice | Luyện tập
@@ -212,15 +212,15 @@ Here $n$ counts **units**, not measurements. To halve the standard error you nee
 ~ Thêm cây chỉ làm nhỏ số hạng thứ hai. Số hạng đầu, $4/r$, cần thêm **chậu**. Với 2 chậu thì một triệu cây vẫn để lại phương sai 2.
 
 ## stat-perm | Randomization gives you a test for free | Ngẫu nhiên hóa cho bạn sẵn một phép kiểm định
-If the treatment did nothing, each unit would have given the same $y$ under any label. So shuffle the labels again and again, and see how often the shuffled difference is as large as the real one.
-~ Nếu nghiệm thức không có tác dụng, mỗi đơn vị sẽ cho cùng một $y$ dù mang nhãn gì. Vậy hãy xáo nhãn nhiều lần, xem bao lâu thì chênh lệch sau khi xáo lại lớn bằng chênh lệch thật.
+If the treatment did nothing, each unit would have given the same $y$ under any label. So shuffle the labels again and again, and see how often the shuffled difference is as large as the real one. This is a **permutation test**.
+~ Nếu nghiệm thức không có tác dụng, mỗi đơn vị sẽ cho cùng một $y$ dù mang nhãn gì. Vậy hãy xáo nhãn nhiều lần, xem bao lâu thì chênh lệch sau khi xáo lại lớn bằng chênh lệch thật. Đó gọi là **kiểm định hoán vị (permutation test)**.
 $$p=\frac{\#\{\text{shuffles with a difference}\ge\text{real}\}}{\#\{\text{shuffles}\}}$$
 With 8 units, 4 per group, there are only $\binom84=70$ ways to assign them, so the smallest possible one-sided $p$ is $1/70$. That is also the famous tea-tasting experiment: 8 cups, all named correctly by luck.
 ~ Với 8 đơn vị, mỗi nhóm 4, chỉ có $\binom84=70$ cách gán, nên $p$ một phía nhỏ nhất là $1/70$. Đó cũng là thí nghiệm nếm trà nổi tiếng: 8 tách, đoán đúng hết nhờ may mắn.
 @fig perm
 @ok v.m>=1000 ;; {m:2000}
->g Do at least 1000 shuffles and read the $p$ value.
-~ Xáo ít nhất 1000 lần rồi đọc $p$ value.
+>g Do at least 1000 shuffles and read the p-value.
+~ Xáo ít nhất 1000 lần rồi đọc p-value.
 >w The exact value is $2/70=0.029$: only two of the 70 assignments reach a difference of 3.75 or more. Every extra shuffle brings you closer to it.
 ~ Giá trị chính xác là $2/70=0.029$: chỉ hai trong 70 cách gán đạt chênh lệch từ 3.75 trở lên. Càng xáo nhiều càng tiến gần giá trị đó.
 
@@ -254,8 +254,8 @@ Good blocks are alike inside and different from each other: a person, a day, a b
 = in total ~ tổng cộng | 128 | 4*32
 ! $\sqrt{2\sigma^2/n}=1.5$ gives $n=2\cdot36/2.25=32$ per group and $4\cdot32=128$ units.
 ~ $\sqrt{2\sigma^2/n}=1.5$ cho $n=2\cdot36/2.25=32$ mỗi nhóm và $4\cdot32=128$ đơn vị.
-?? Six units: treatment 9, 11, 13 and control 3, 5, 7. Compute the exact one-sided permutation $p$ value.
-~ Sáu đơn vị: nhóm thử 9, 11, 13 và đối chứng 3, 5, 7. Tính chính xác $p$ value hoán vị một phía.
+?? Six units: treatment 9, 11, 13 and control 3, 5, 7. Compute the exact one-sided permutation p-value.
+~ Sáu đơn vị: nhóm thử 9, 11, 13 và đối chứng 3, 5, 7. Tính chính xác p-value hoán vị một phía.
 = $p=$ | 1/20 | sum(1 for c in itertools.combinations([9,11,13,3,5,7],3) if sum(c)>=33)/20
 ! There are $\binom63=20$ assignments. The real one already has the three largest values, so only 1 of 20 is at least as extreme: $p=0.05$.
 ~ Có $\binom63=20$ cách gán. Cách gán thật đã chứa ba giá trị lớn nhất, nên chỉ 1 trong 20 cách cực đoan bằng hoặc hơn: $p=0.05$.
@@ -409,7 +409,7 @@ Two treatments only? Then the RCBD is exactly the paired $t$ test, with $F=t^2$ 
 ## s5-inter | Interaction means “it depends” | Tương tác nghĩa là “còn tùy”
 Draw the four cell means. If the lines are parallel, changing $B$ has the same effect at both levels of $A$: the effects **add**. If not, the effect of $B$ **depends** on $A$. That is interaction.
 ~ Vẽ bốn trung bình ô. Nếu hai đường song song, đổi $B$ có tác dụng như nhau ở cả hai mức của $A$: các hiệu ứng **cộng** với nhau. Nếu không, tác dụng của $B$ **phụ thuộc** vào $A$. Đó là tương tác (interaction).
-$$\hat\omega_{ij}=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdots}=\text{cell mean}-\text{additive guess}$$
+$$\begin{aligned}\hat\omega_{ij}&=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdots}\\&=\text{cell mean}-\text{additive guess}\end{aligned}$$
 Read the interaction **first**. If it is there, compare cells, one level at a time. A main effect alone can then mislead: two opposite effects may average to 0.
 ~ Đọc tương tác **trước tiên**. Nếu có tương tác thì so từng ô, giữ cố định từng mức. Khi đó chỉ nhìn hiệu ứng chính có thể bị lừa: hai tác dụng ngược nhau có thể trung bình ra 0.
 @fig inter

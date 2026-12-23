@@ -1,0 +1,109 @@
+## s2-plan | Seven steps, and most of them come before the data | Bảy bước, và phần lớn diễn ra trước khi có dữ liệu
+#. **Objective.** Which decision depends on the result?
+~ **Mục tiêu.** Quyết định nào phụ thuộc vào kết quả?
+#. **Response.** What do you measure? A number tells more than “good or bad”. Say which is best: larger, smaller, or on target.
+~ **Biến đáp ứng.** Đo cái gì? Con số nói nhiều hơn “tốt hay xấu”. Nói rõ thế nào là tốt nhất: càng lớn, càng nhỏ, hay đúng đích.
+#. **Factors and levels.** What do you change, and how far apart are the levels?
+~ **Yếu tố và mức.** Thay đổi cái gì, và các mức cách nhau bao xa?
+#. **Plan.** Choose the design: replication, randomization, blocks.
+~ **Kế hoạch.** Chọn thiết kế: lặp lại, ngẫu nhiên hóa, chia khối.
+#. **Perform.** One card for each run, in random order, with the real settings. Write down everything unusual.
+~ **Tiến hành.** Mỗi lần chạy một thẻ, theo thứ tự ngẫu nhiên, ghi giá trị cài đặt thật. Ghi lại mọi điều bất thường.
+#. **Analyze** with the method that fits the design, including the residuals.
+~ **Phân tích** bằng phương pháp khớp với thiết kế, kể cả phần dư.
+#. **Conclude and confirm.** Answer the question of step 1, then test the best setting with new runs.
+~ **Kết luận và xác nhận.** Trả lời câu hỏi ở bước 1, rồi thử lại cài đặt tốt nhất bằng các lần chạy mới.
+**The distance between levels** decides a lot. Too close: the difference drowns in the noise. Too far: the response may rise and fall in between, and two levels cannot see that.
+~ **Khoảng cách giữa các mức** quyết định rất nhiều. Quá gần: chênh lệch chìm trong nhiễu. Quá xa: đáp ứng có thể tăng rồi giảm ở giữa, và hai mức không thấy được điều đó.
+>tip If you expect a curve, use at least three levels.
+~ Nếu dự đoán có đường cong, dùng ít nhất ba mức.
+@fig curve {v:{d:6},ctl:[['d','distance',5,90,1]],o:(()=>{const f=x=>18+30*Math.exp(-(((x-140)/32)**2));return{h:f,x:[90,200],y:[10,56],xl:'\\text{temperature}',yl:'\\text{yield}',f:[f],c:[3],d:['3 5'],w:[1.4],under:(p,F,v)=>[100,100+v.d].map((x,i)=>rc(F.X(x)-11,F.Y(f(x)+3),22,F.Y(f(x)-3)-F.Y(f(x)+3),i?BL:OR,.22,4)).join(''),dots:v=>[[100,f(100),1,10],[100+v.d,f(100+v.d),0,10]]}})(),eq:(v,o)=>{const d=o.h(100+v.d)-o.h(100);return R`\text{levels }100\text{ and }${Math.round(100+v.d)}\qquad\text{difference }\gd{${n(d)}}${Math.abs(d)<6?R`\ \og{\text{drowned in the noise }\pm3}`:v.d>52?R`\ \og{\text{the peak is missed}}`:''}`}}
+@ok v.d>=34&&v.d<=46 ;; {d:40}
+>g Choose the second level so that the difference is as large as possible.
+~ Chọn mức thứ hai sao cho chênh lệch lớn nhất.
+>w About 40 degrees apart. With 80 degrees both levels give the same yield, and you would report “temperature does nothing”, although it matters most of all.
+~ Cách nhau khoảng 40 độ. Với 80 độ, hai mức cho cùng năng suất và bạn sẽ báo cáo “nhiệt độ không có tác dụng”, trong khi nó quan trọng nhất.
+
+## s5-ofat | One factor at a time stops at the wrong place | Thay từng yếu tố một sẽ dừng sai chỗ
+The habit: keep everything fixed, find the best temperature, keep that, find the best time. It looks careful, but it is blind to **interaction**.
+~ Thói quen: giữ nguyên mọi thứ, tìm nhiệt độ tốt nhất, giữ nó, rồi tìm thời gian tốt nhất. Trông cẩn thận, nhưng mù trước **tương tác**.
+In the picture the top of the hill lies on a slanted ridge. Raising only the temperature makes things worse, raising only the time too. Raising **both** leads to the top.
+~ Trong hình, đỉnh đồi nằm trên một sống nghiêng. Chỉ tăng nhiệt độ thì tệ hơn, chỉ tăng thời gian cũng vậy. Tăng **cả hai** thì lên tới đỉnh.
+| | One at a time | All combinations |
+| sees interactions | no | yes |
+| every run is used for | one comparison | **all** effects |
+| holds for | one setting of the others | the whole tested region |
+~| | Từng yếu tố một | Mọi tổ hợp |
+~| thấy tương tác | không | có |
+~| mỗi lần chạy dùng cho | một phép so sánh | **mọi** hiệu ứng |
+~| kết luận đúng cho | một cài đặt của các yếu tố khác | cả vùng đã thử |
+**Count the runs.** Three factors at two levels, each effect with 4 runs against 4: the full cube needs 8 runs. One factor at a time with the same precision needs 4 at the start and 4 for each change, so 16.
+~ **Đếm số lần chạy.** Ba yếu tố hai mức, mỗi hiệu ứng so 4 lần chạy với 4: khối lập phương đầy đủ cần 8 lần. Thay từng yếu tố với cùng độ chính xác cần 4 lần ở điểm đầu và 4 lần cho mỗi thay đổi, tức 16.
+@fig hill
+@ok Math.round(v.m)===1&&Math.round(v.s)===3 ;; {m:1,s:3}
+>g Walk through both strategies with four runs each. Which one finds the good corner?
+~ Đi qua cả hai chiến lược, mỗi cái bốn lần chạy. Cái nào tìm ra góc tốt?
+>w The four corners: 33, 20, 20 and 84. Each change alone lowers the result, both together raise it. One factor at a time stops at 61 and never learns about the ridge.
+~ Bốn góc: 33, 20, 20 và 84. Mỗi thay đổi riêng lẻ làm giảm kết quả, cả hai cùng lúc thì tăng. Thay từng yếu tố dừng ở 61 và không bao giờ biết tới sống đồi.
+
+## s8-disp | Hit the target with little variation: two analyses | Đúng đích và ít dao động: hai phân tích
+Sometimes the best value is not “large” or “small” but **on target**, for example a layer of 14.5 micrometers. Then each run is measured several times, and you analyze two responses:
+~ Đôi khi tốt nhất không phải là “lớn” hay “nhỏ” mà là **đúng đích**, ví dụ một lớp dày 14.5 micromet. Khi đó mỗi lần chạy được đo vài lần, và ta phân tích hai đáp ứng:
+#. **Location**: the mean $\bar y_i$ of each run.
+~ **Vị trí**: trung bình $\bar y_i$ của mỗi lần chạy.
+#. **Dispersion**: $z_i=\ln s_i^2$ of each run. The logarithm turns multiplied effects into added ones, and it fits a normal shape better than $s^2$.
+~ **Độ phân tán**: $z_i=\ln s_i^2$ của mỗi lần chạy. Logarit biến tác động nhân thành cộng, và gần dạng chuẩn hơn $s^2$.
+**Nominal-the-best, in two steps.** First choose the levels that make the dispersion small. Then use an **adjustment factor**, one that moves the mean but not the spread, to bring the mean to the target.
+~ **Đúng đích là tốt nhất, hai bước.** Trước hết chọn các mức làm độ phân tán nhỏ. Sau đó dùng một **yếu tố điều chỉnh**, thứ dời trung bình mà không đổi độ phân tán, để đưa trung bình tới đích.
+Why this order? If you hit the target first and then reduce the spread, the mean may move away again.
+~ Vì sao theo thứ tự này? Nếu nhắm trúng đích trước rồi mới giảm dao động, trung bình có thể lại lệch đi.
+>trap For “larger is better” and “smaller is better” the order is turned around: first move the mean, then reduce the spread.
+~ Với “càng lớn càng tốt” và “càng nhỏ càng tốt” thì thứ tự đảo lại: dời trung bình trước, giảm dao động sau.
+@fig aim
+@ok v.a>0&&v.d>0 ;; {a:1,d:1}
+>g First make the spread small, then hit the target.
+~ Trước hết làm dao động nhỏ, rồi nhắm trúng đích.
+>w $A=+$ controls the spread, $D=+$ moves the mean to 14.5 without changing the spread. So $D$ is the adjustment factor.
+~ $A=+$ kiểm soát dao động, $D=+$ dời trung bình tới 14.5 mà không đổi dao động. Vậy $D$ là yếu tố điều chỉnh.
+
+## s9-clear | Clear effects: which estimates can you trust? | Hiệu ứng “clear”: ước lượng nào đáng tin?
+In a fraction every estimate is a sum of aliases. Look at the partners of an effect:
+~ Trong một thiết kế phân số, mỗi ước lượng là tổng của các alias. Hãy nhìn các “bạn đồng hành” của hiệu ứng:
+| Name | Its aliases are only | You must assume |
+| **clear** | interactions of 3 or more factors | those are negligible |
+| **strongly clear** | interactions of 4 or more factors | almost nothing |
+| not clear | a main effect or a two-factor interaction | an argument is needed |
+~| Tên | Alias chỉ gồm | Bạn phải giả sử |
+~| **clear** | tương tác từ 3 yếu tố trở lên | chúng không đáng kể |
+~| **strongly clear** | tương tác từ 4 yếu tố trở lên | gần như không gì cả |
+~| không clear | hiệu ứng chính hay tương tác hai yếu tố | cần lập luận thêm |
+**Quick test**: count the letters of the shortest alias. 1 or 2 letters: not clear. 3: clear. 4 or more: strongly clear.
+~ **Thử nhanh**: đếm số chữ của alias ngắn nhất. 1 hoặc 2 chữ: không clear. 3: clear. Từ 4: strongly clear.
+**Two ways to halve a $2^5$.** With $I=BCDE$ the factor $Q$ is in no word, so everything about $Q$ is strongly clear, but $BC=DE$ and similar pairs are mixed. With $I=BCDEQ$ all ten two-factor interactions are clear. Take the first plan only if you expect $Q$ to be special.
+~ **Hai cách chia đôi $2^5$.** Với $I=BCDE$, yếu tố $Q$ không nằm trong từ nào nên mọi thứ về $Q$ đều strongly clear, nhưng $BC=DE$ và các cặp tương tự bị trộn. Với $I=BCDEQ$, cả mười tương tác hai yếu tố đều clear. Chỉ chọn cách đầu nếu bạn đoán $Q$ đặc biệt.
+@fig tables {o:{t:v=>{const w=v.k>.5?'BCDEQ':'BCDE',m=(a,b)=>[...a].filter(c=>!b.includes(c)).join('')+[...b].filter(c=>!a.includes(c)).join(''),s=x=>[...x].sort((a,b)=>'BCDEQ'.indexOf(a)-'BCDEQ'.indexOf(b)).join(''),st=n=>n<3?'no':n===3?'clear':'strongly',L=['B','C','D','E','Q'],T=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)T.push(L[i]+L[j]);const row=x=>{const a=s(m(x,w));return[x,a,st(a.length)]},hl=R=>(i,j)=>j===2?(R[i][2]==='no'?'o':R[i][2]==='clear'?'b':'g'):null,A=L.map(row),B=T.map(row);return[{title:'main effects',head:['effect','alias','clear?'],rows:A,hl:hl(A),mid:1},{title:'two-factor interactions',head:['effect','alias','clear?'],rows:B,hl:hl(B)}]}},v:{k:0},ctl:[['k','plan',0,1,1,['I = BCDE','I = BCDEQ']]],eq:v=>v.k>.5?R`\bl{\text{all 10 two-factor interactions are clear}}`:R`\og{\text{6 of 10 are mixed in pairs}}\qquad\gd{\text{all 4 with }Q\text{ are strongly clear}}`}
+@ok v.k>.5 ;; {k:1}
+>g Choose the plan in which no two-factor interaction is mixed with another one.
+~ Chọn kế hoạch mà không tương tác hai yếu tố nào bị trộn với nhau.
+>w $I=BCDEQ$, resolution V. The word has 5 letters, so 2 letters are always paired with 3.
+~ $I=BCDEQ$, resolution V. Từ này có 5 chữ nên 2 chữ luôn đi cặp với 3 chữ.
+
+## s10-var | More pots or more plants? Split the variance | Thêm chậu hay thêm cây? Tách phương sai ra
+Set the mean squares equal to what they estimate, and solve for the two **variance components**:
+~ Cho các trung bình bình phương bằng thứ mà chúng ước lượng, rồi giải ra hai **thành phần phương sai (variance components)**:
+$$\hat\sigma_\eta^2=\text{MS}_{\text{obs}},\qquad \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n$$
+**Example.** 4 plants per pot, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. The pots differ more than the plants inside them. If the result is negative, report 0.
+~ **Ví dụ.** 4 cây mỗi chậu, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu. Nếu ra số âm thì báo cáo 0.
+**Plan the next study.** The variance of a treatment mean has two parts:
+~ **Lên kế hoạch cho lần sau.** Phương sai của trung bình một nghiệm thức có hai phần:
+$$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
+More pots ($r$) shrink both parts. More plants per pot ($n$) shrink only the second one.
+~ Thêm chậu ($r$) làm nhỏ cả hai phần. Thêm cây mỗi chậu ($n$) chỉ làm nhỏ phần thứ hai.
+The share $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ is the correlation of two plants in the same pot. Near 1: a second plant tells you almost nothing new.
+~ Tỷ lệ $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ là tương quan của hai cây trong cùng chậu. Gần 1: cây thứ hai hầu như không cho biết gì mới.
+@fig bars {o:{y:v=>[0,Math.max(.6,(v.e/2+v.p/24)*1.15)],yl:'\\operatorname{Var}',b:v=>[2,3,4,6,12,24].map(r=>[String(r),v.p/24,1,n(v.e/r+v.p/24),[v.e/r,0]])},v:{e:4,p:2},ctl:[['e','pots $\\sigma_\\epsilon^2$',0,6,.5],['p','plants $\\sigma_\\eta^2$',0,6,.5]],eq:v=>R`24\text{ plants in }r=2,3,\dots,24\text{ pots}\qquad\bl{\sigma_\epsilon^2/r}+\og{\sigma_\eta^2/24}`}
+@ok v.e<.01&&v.p>0 ;; {e:0,p:2}
+>g When does it not matter how the 24 plants are divided into pots?
+~ Khi nào thì chia 24 cây vào các chậu ra sao cũng như nhau?
+>w Only if the pots do not differ at all, $\sigma_\epsilon^2=0$. In every other case more pots with fewer plants win.
+~ Chỉ khi các chậu hoàn toàn không khác nhau, $\sigma_\epsilon^2=0$. Mọi trường hợp khác thì nhiều chậu với ít cây hơn sẽ thắng.

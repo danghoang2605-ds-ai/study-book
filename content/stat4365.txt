@@ -219,8 +219,8 @@ It is simple and explains itself, but it does not understand “not good”, iro
 = upper fence ~ hàng rào trên | 22 | 16+1.5*4
 ! $n=9$: positions $0.25\cdot8=2$ and $0.75\cdot8=6$, so 12 and 16. The fence is $16+1.5\cdot4=22$. Only 90 is outside.
 ~ $n=9$: vị trí $0.25\cdot8=2$ và $0.75\cdot8=6$, nên là 12 và 16. Hàng rào là $16+1.5\cdot4=22$. Chỉ có 90 nằm ngoài.
-?? The same nine values have mean 22.2 and sd 25.6. What is the $z$-score of 90, and does the rule $|z|>3$ find it?
-~ Chín giá trị đó có trung bình 22.2 và độ lệch chuẩn 25.6. $z$-score của 90 là bao nhiêu, và quy tắc $|z|>3$ có phát hiện nó không?
+?? The same nine values have mean 22.2 and sd 25.6. What is the z-score of 90, and does the rule $|z|>3$ find it?
+~ Chín giá trị đó có trung bình 22.2 và độ lệch chuẩn 25.6. z-score của 90 là bao nhiêu, và quy tắc $|z|>3$ có phát hiện nó không?
 = $z=$ | 2.65 | (90-np.mean([9,11,12,13,14,15,16,20,90]))/np.std([9,11,12,13,14,15,16,20,90],ddof=1) | .02
 ! $z=2.65$: not found. The 90 blew up the sd that is used to judge it. This is **masking**. The fence rule works, because quartiles ignore the size of the 90.
 ~ $z=2.65$: không phát hiện được. Số 90 đã thổi phồng chính độ lệch chuẩn dùng để đánh giá nó. Đó là **masking**. Quy tắc hàng rào vẫn hoạt động vì tứ phân vị không quan tâm 90 lớn cỡ nào.
@@ -254,7 +254,7 @@ It is simple and explains itself, but it does not understand “not good”, iro
 | Name | Formula | Good for |
 | **Euclid** | $\sqrt{\sum(a_j-b_j)^2}$ | the usual straight line |
 | **Manhattan** | $\sum\lvert a_j-b_j\rvert$ | one odd column matters less |
-| **Cosine** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | texts and tastes: the direction counts, not the length |
+| **Cosine similarity** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | texts and tastes: the direction counts, not the length |
 ~| Tên | Công thức | Hợp với |
 ~|  |  | đường thẳng quen thuộc |
 ~|  |  | một cột bất thường ít ảnh hưởng hơn |

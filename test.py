@@ -25,12 +25,14 @@ async def main():
             r=await pg.evaluate("""async()=>{const bad=[];const sl=t=>new Promise(r=>setTimeout(r,t));
  for(const s of document.querySelectorAll('#book [data-s]')){const id=s.id,q=SEC[id];const g=s.querySelector('.goal');
   if(g&&!g.classList.contains('ok')){g.scrollIntoView({block:'center'});await sl(60);g.querySelector('button').click();let n=0;while(!g.classList.contains('ok')&&n++<50)await sl(60);if(!g.classList.contains('ok'))bad.push('goal '+id)}
+  (q.qc||[]).forEach((x,i)=>{const e=s.querySelector(`.qk [data-q="${id}#${i}"]`);if(!e){bad.push('no question '+id+i);return}if(e.classList.contains('ok')||e.classList.contains('seen'))return;const B=[...e.querySelectorAll('[data-j]')],W=B.find(b=>!x.o[b.dataset.j][4]),K=B.find(b=>x.o[b.dataset.j][4]);if(B.length!==x.o.length)bad.push('options '+id+i);
+   W.click();if(!W.parentNode.querySelector('.rs')?.textContent.trim()||e.classList.contains('ok'))bad.push('wrong option '+id+i);K.click();if(!e.classList.contains('ok')||!K.parentNode.querySelector('.rs')?.textContent.trim())bad.push('right option '+id+i)});
   (q.pr||[]).forEach((x,i)=>{const e=s.querySelector(`[data-p="${i}"]`);if(e.classList.contains('solved'))return;const I=[...e.querySelectorAll('.fill input')];
    I.forEach((n,j)=>{n.value='987.6';n.dispatchEvent(new Event('input'))});if(I.length&&e.classList.contains('solved'))bad.push('accepts wrong '+id+i);
    I.forEach((n,j)=>{const v=x.a[j][2];n.value=String(+(+v).toFixed(Math.abs(v)<1?3:2));n.dispatchEvent(new Event('input'))});
    if(x.o){const W=x.o.findIndex(o=>!o[2]);e.querySelector(`.os [data-j="${W}"]`).click();if(e.classList.contains('solved'))bad.push('wrong ok '+id+i);e.querySelector(`.os [data-j="${x.o.findIndex(o=>o[2])}"]`).click()}
    if(!e.classList.contains('solved'))bad.push('not solved '+id+' '+i)});
-  if(!isDoneX(id)&&(g||q.pr))bad.push('not done '+id)}return bad}""".replace("isDoneX(id)","document.querySelector(`[data-s=\"${id}\"] .done`).getAttribute('aria-pressed')==='true'"))
+  if(!isDoneX(id)&&(g||q.pr||q.qc))bad.push('not done '+id)}return bad}""".replace("isDoneX(id)","document.querySelector(`[data-s=\"${id}\"] .done`).getAttribute('aria-pressed')==='true'"))
             print(k,'interaction problems',r)
             await pg.wait_for_timeout(1500);o=await pg.evaluate(OVER);o=[x for x in o];print('   after:',o)
         await pg.reload();await pg.evaluate("location.hash=''");await pg.wait_for_timeout(500)

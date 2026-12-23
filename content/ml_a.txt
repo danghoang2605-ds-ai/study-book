@@ -156,8 +156,8 @@ Near 1: clearly at home. Near 0: on the border. Negative: probably in the wrong 
 Many columns say almost the same. PCA looks for the direction in which the points differ most, then for the next one at a right angle to it, and so on.
 ~ Nhiều cột nói gần như cùng một điều. PCA tìm hướng mà các điểm khác nhau nhiều nhất, rồi hướng kế tiếp vuông góc với nó, cứ thế.
 $$\Sigma\mathbf v=\lambda\mathbf v$$
-These directions are the **eigenvectors** of the covariance matrix, and $\lambda$ is the variance along them. The share explained is $\lambda_k/\sum\lambda$.
-~ Các hướng đó là **vector riêng** của ma trận hiệp phương sai, và $\lambda$ là phương sai dọc theo chúng. Tỉ lệ giải thích được là $\lambda_k/\sum\lambda$.
+These directions, the **principal components**, are the **eigenvectors** of the covariance matrix, and $\lambda$ is the variance along them. The share explained is $\lambda_k/\sum\lambda$.
+~ Các hướng đó, gọi là **thành phần chính (principal components)**, là **vector riêng** của ma trận hiệp phương sai, và $\lambda$ là phương sai dọc theo chúng. Tỉ lệ giải thích được là $\lambda_k/\sum\lambda$.
 #. Center and scale every column.
 ~ Trừ trung bình và chuẩn hóa từng cột.
 #. Find eigenvectors and sort them by $\lambda$.

@@ -1,0 +1,403 @@
+## py-debug | Read an error from the bottom up | Đọc thông báo lỗi từ dưới lên
+The message after a crash is called a **traceback**. The last line says **what** went wrong. The lines above say **where**: the lowest one that belongs to your own file is the place to look first. The real cause is often earlier.
+~ Thông báo sau khi chương trình dừng gọi là **traceback**. Dòng cuối nói **cái gì** sai. Các dòng phía trên nói **ở đâu**: dòng thấp nhất thuộc file của chính bạn là chỗ cần xem trước. Nguyên nhân thật thường nằm sớm hơn.
+| Error | Usually means |
+| `NameError` | a typing mistake, or a cell that was not run |
+| `TypeError` | wrong kind of value, such as text plus number |
+| `ValueError` | right kind, impossible value: `int("12a")` |
+| `KeyError` | this key or column name does not exist |
+| `IndexError` | position beyond the end of the list |
+| `AttributeError` | this object has no such method, often it is `None` |
+~| Lỗi | Thường có nghĩa |
+~| `NameError` | gõ sai tên, hoặc chưa chạy ô đó |
+~| `TypeError` | sai loại giá trị, ví dụ chữ cộng số |
+~| `ValueError` | đúng loại nhưng giá trị không hợp lệ: `int("12a")` |
+~| `KeyError` | khóa hay tên cột này không tồn tại |
+~| `IndexError` | vị trí vượt quá cuối danh sách |
+~| `AttributeError` | đối tượng không có phương thức này, thường vì nó là `None` |
+**Find the cause in four steps**: read the last line, print the value and its `type` just before the crash, make the smallest example that still fails, change **one** thing and run again.
+~ **Tìm nguyên nhân trong bốn bước**: đọc dòng cuối, in giá trị và `type` của nó ngay trước chỗ hỏng, tạo ví dụ nhỏ nhất vẫn còn lỗi, đổi **một** thứ rồi chạy lại.
+**The worst errors give no message.** The program runs and the number is wrong. Test with a case you can do by hand: `assert mean([1, 2, 6]) == 3`.
+~ **Lỗi tệ nhất không có thông báo.** Chương trình chạy và con số sai. Hãy thử với trường hợp tính tay được: `assert mean([1, 2, 6]) == 3`.
+>trap `try: … except: pass` hides every error, also those you did not expect. Catch only the one you know: `except ValueError:`.
+~ `try: … except: pass` giấu mọi lỗi, kể cả lỗi bạn không ngờ tới. Chỉ bắt lỗi bạn biết: `except ValueError:`.
+@fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
+
+## r-py | R and Python: the same job in two languages | R và Python: cùng một việc bằng hai ngôn ngữ
+| Job | R | Python |
+| assign | `x <- c(4, 8, 15)` | `x = np.array([4, 8, 15])` |
+| first value | `x[1]` | `x[0]` |
+| first two values | `x[1:2]` | `x[0:2]` |
+| mean, sd | `mean(x)`, `sd(x)` | `x.mean()`, `x.std(ddof=1)` |
+| read a file | `read.csv("a.csv")` | `pd.read_csv("a.csv")` |
+| one column | `df$cups` | `df["cups"]` |
+| rows by condition | `df[df$cups > 12, ]` | `df[df["cups"] > 12]` |
+| mean per group | `aggregate(cups ~ rain, df, mean)` | `df.groupby("rain")["cups"].mean()` |
+| regression | `lm(y ~ x, df)` | `smf.ols("y ~ x", df).fit()` |
+| missing value | `NA`, `is.na(x)` | `NaN`, `x.isna()` |
+~| Việc | R | Python |
+~| gán | `x <- c(4, 8, 15)` | `x = np.array([4, 8, 15])` |
+~| giá trị đầu | `x[1]` | `x[0]` |
+~| hai giá trị đầu | `x[1:2]` | `x[0:2]` |
+~| trung bình, sd | `mean(x)`, `sd(x)` | `x.mean()`, `x.std(ddof=1)` |
+~| đọc file | `read.csv("a.csv")` | `pd.read_csv("a.csv")` |
+~| một cột | `df$cups` | `df["cups"]` |
+~| chọn dòng theo điều kiện | `df[df$cups > 12, ]` | `df[df["cups"] > 12]` |
+~| trung bình theo nhóm | `aggregate(cups ~ rain, df, mean)` | `df.groupby("rain")["cups"].mean()` |
+~| hồi quy | `lm(y ~ x, df)` | `smf.ols("y ~ x", df).fit()` |
+~| giá trị thiếu | `NA`, `is.na(x)` | `NaN`, `x.isna()` |
+**Three differences that cause most mistakes.**
+~ **Ba khác biệt gây ra nhiều lỗi nhất.**
+#. R counts from **1**, Python from **0**. In R the end of `1:3` is included, in Python the end of `0:3` is not.
+~ R đếm từ **1**, Python đếm từ **0**. Trong R, đầu cuối của `1:3` được tính, trong Python đầu cuối của `0:3` thì không.
+#. `x[-1]` **drops** the first value in R, but **takes** the last value in Python.
+~ `x[-1]` **bỏ** giá trị đầu trong R, nhưng **lấy** giá trị cuối trong Python.
+#. R functions stop at missing values (`mean(x)` gives `NA`, write `na.rm = TRUE`). pandas skips them silently.
+~ Hàm của R dừng lại ở giá trị thiếu (`mean(x)` cho `NA`, viết `na.rm = TRUE`). pandas lặng lẽ bỏ qua chúng.
+>trap A treatment coded 1, 2, 3 is a **number** for both languages. Tell them that it is a group: `factor(trt)` in R, `C(trt)` in a Python formula.
+~ Nghiệm thức mã hóa 1, 2, 3 là **số** đối với cả hai ngôn ngữ. Phải nói rõ đó là nhóm: `factor(trt)` trong R, `C(trt)` trong công thức Python.
+
+## io-files | Loading a file: look before you calculate | Đọc file: nhìn trước khi tính
+```
+df = pd.read_csv("sales.csv", sep=";",
+        decimal=",", dtype={"zip": str},
+        parse_dates=["date"])
+df.shape, df.dtypes, df.head()
+df.isna().sum()
+```
+A wrong option gives no error, only strange data. So check every time: number of rows and columns, the **types**, the first rows, the missing values.
+~ Tùy chọn sai không báo lỗi, chỉ cho dữ liệu lạ. Vì vậy lần nào cũng kiểm tra: số dòng và cột, **kiểu dữ liệu**, vài dòng đầu, các giá trị thiếu.
+#. **One wide column**: the separator is wrong (`sep=";"`).
+~ **Một cột rộng duy nhất**: sai dấu phân cách (`sep=";"`).
+#. **Numbers are text** (`object`): a decimal comma, a unit or a word is in the column.
+~ **Số lại là chữ** (`object`): có dấu phẩy thập phân, đơn vị hay một từ nằm trong cột.
+#. **Codes lost their zeros**: 04010 became 4010. Zip codes and ids are text.
+~ **Mã bị mất số 0**: 04010 thành 4010. Mã bưu điện và id là chữ.
+**JSON** is nested like Python dictionaries and lists. An API sends it over the web:
+~ **JSON** lồng nhau như dictionary và list của Python. API gửi nó qua mạng:
+```
+r = requests.get(url, params={"q": "Athens"})
+r.raise_for_status()
+df = pd.json_normalize(r.json()["results"])
+```
+Write results with `df.to_csv("clean.csv", index=False)`, and never overwrite the raw file.
+~ Ghi kết quả bằng `df.to_csv("clean.csv", index=False)`, và đừng bao giờ ghi đè file gốc.
+@fig tables {o:{t:v=>{const k=Math.round(v.k),raw={title:'sales.csv',head:['the file'],rows:[['zip;cups;price'],['04010;12;3,50'],['30601;15;4,25']]},T=[{title:'what you get',head:['zip;cups;price'],rows:[['04010;12;3,50'],['30601;15;4,25']],hl:()=>'o'},{title:'what you get',head:['zip','cups','price'],rows:[[4010,12,'"3,50"'],[30601,15,'"4,25"']],hl:(i,j)=>j===2||j===0&&!i?'o':null},{title:'what you get',head:['zip','cups','price'],rows:[[4010,12,3.5],[30601,15,4.25]],hl:(i,j)=>j===0&&!i?'o':null},{title:'what you get',head:['zip','cups','price'],rows:[['"04010"',12,3.5],['"30601"',15,4.25]],hl:(i,j)=>'b'}];return[raw,T[k]]}},v:{k:0},ctl:[['k','options',0,3,1,['none','sep','+ decimal','+ dtype']]],eq:v=>[R`\og{\text{one column: the separator is wrong}}`,R`\og{\text{price is text, and 04010 has lost its zero}}`,R`\text{price is a number now, the zip is still wrong}`,R`\gd{\text{three columns, three correct types}}`][Math.round(v.k)]}
+@ok Math.round(v.k)===3 ;; {k:3}
+>g Add options until every column is right.
+~ Thêm tùy chọn cho tới khi cột nào cũng đúng.
+>w Three silent mistakes, three options. Without a look at `df.dtypes` nobody would have told you.
+~ Ba lỗi im lặng, ba tùy chọn. Nếu không nhìn `df.dtypes` thì chẳng ai báo cho bạn.
+
+## cl-repair | Repair the obvious first: types, spelling, impossible values, doubles | Sửa cái hiển nhiên trước: kiểu, chính tả, giá trị không thể có, dòng trùng
+Do it in this order, and write every step as code. Never repair by hand in the file: tomorrow a new file comes.
+~ Làm theo thứ tự này, và viết mỗi bước thành code. Đừng sửa tay trong file: ngày mai lại có file mới.
+```
+s = df["stand"].str.strip().str.lower()
+df["stand"] = s.replace({"brd": "broad"})
+df["cups"] = pd.to_numeric(df["cups"],
+                           errors="coerce")
+bad = (df["cups"] < 0) | (df["cups"] > 500)
+df.loc[bad, "cups"] = np.nan
+df = df.drop_duplicates()
+```
+`errors="coerce"` turns everything that is not a number into `NaN`. So count before and after: how many values did you lose, and which?
+~ `errors="coerce"` biến mọi thứ không phải số thành `NaN`. Vì vậy hãy đếm trước và sau: mất bao nhiêu giá trị, và những giá trị nào?
+An impossible value ($-4$ cups, age 230) becomes **missing**, not 0. A zero would pull every mean down.
+~ Giá trị không thể có ($-4$ cốc, tuổi 230) trở thành **thiếu**, không phải 0. Số 0 sẽ kéo mọi trung bình xuống.
+>trap Two equal rows are not always a double. Two customers may buy the same thing. Use an id: `duplicated(subset=["order_id"])`.
+~ Hai dòng giống nhau không phải lúc nào cũng là trùng. Hai khách có thể mua cùng một thứ. Hãy dùng id: `duplicated(subset=["order_id"])`.
+@fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value: count what you lose}`,R`-4\text{ cups is impossible: missing, not }0`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
+@ok Math.round(v.k)===4 ;; {k:4}
+>g Go through all four repairs and watch what changes.
+~ Đi qua cả bốn bước sửa và xem cái gì thay đổi.
+>w Now `groupby("stand")` finds two groups. Before step 1 it would have found four.
+~ Giờ `groupby("stand")` tìm thấy hai nhóm. Trước bước 1, nó sẽ thấy bốn nhóm.
+
+## pd-cross | A cross table answers three different questions | Một bảng chéo trả lời ba câu hỏi khác nhau
+Two categories at once: count every combination.
+~ Hai biến phân loại cùng lúc: đếm mọi tổ hợp.
+```
+pd.crosstab(df["review"], df["passed"])
+pd.crosstab(df["review"], df["passed"],
+            normalize="index")
+```
+| `normalize=` | Adds up to 100% in | Answers |
+| `"index"` | every row | of those who came, how many passed? |
+| `"columns"` | every column | of those who passed, how many came? |
+| `"all"` | the whole table | how many did both? |
+~| `normalize=` | Cộng thành 100% theo | Trả lời |
+~| `"index"` | từng dòng | trong số người đi học, bao nhiêu người đậu? |
+~| `"columns"` | từng cột | trong số người đậu, bao nhiêu người có đi? |
+~| `"all"` | cả bảng | bao nhiêu người vừa đi vừa đậu? |
+To compare groups, divide by the group you **start from**. That is the conditional probability $P(\text{passed}\mid\text{came})$.
+~ Muốn so các nhóm, hãy chia cho nhóm mà bạn **xuất phát từ đó**. Đó là xác suất có điều kiện $P(\text{đậu}\mid\text{có đi})$.
+>trap “75% of those who passed came to the review” does not show that the review helps. Compare 80% with 40%: the pass rates of the two **rows**.
+~ “75% người đậu có đi học ôn” không chứng tỏ buổi ôn có ích. Hãy so 80% với 40%: tỷ lệ đậu của hai **dòng**.
+@fig tables {o:{t:v=>{const k=Math.round(v.k),C=[[24,6],[8,12]],p=x=>Math.round(100*x)+'%',M=C.map((r,i)=>r.map((x,j)=>k===0?x:k===1?p(x/(r[0]+r[1])):k===2?p(x/(C[0][j]+C[1][j])):p(x/50)));return[{title:['counts','normalize = "index"','normalize = "columns"','normalize = "all"'][k],head:['review','passed','failed',...(k<2?['sum']:[])],rows:[['came',...M[0],...(k<2?[k?'100%':30]:[])],['did not',...M[1],...(k<2?[k?'100%':20]:[])],...(k===0||k===2?[['sum',k?'100%':32,k?'100%':18,...(k?[]:[50])]]:[])],hl:(i,j)=>i>1||j<1||j>2?null:k===1?(i?'o':'b'):k===2?(j===1?'b':'o'):k===3?'g':null}]}},v:{k:0},ctl:[['k','divide by',0,3,1,['nothing','row','column','all']]],eq:v=>[R`50\text{ students}`,R`P(\text{passed}\mid\text{came})=\tfrac{24}{30}=\gd{80\%}\qquad P(\text{passed}\mid\text{did not})=\tfrac{8}{20}=40\%`,R`P(\text{came}\mid\text{passed})=\tfrac{24}{32}=\gd{75\%}`,R`P(\text{came and passed})=\tfrac{24}{50}=\gd{48\%}`][Math.round(v.k)]}
+@ok Math.round(v.k)===1 ;; {k:1}
+>g Show the numbers that compare the two groups fairly.
+~ Hiện những con số so sánh hai nhóm một cách công bằng.
+>w Rows add up to 100%: 80% against 40%. The groups have 30 and 20 people, so raw counts would mislead.
+~ Mỗi dòng cộng thành 100%: 80% so với 40%. Hai nhóm có 30 và 20 người nên số đếm thô sẽ gây hiểu lầm.
+
+## st-cov | The covariance matrix holds every pair at once | Ma trận hiệp phương sai chứa mọi cặp cùng lúc
+$$S=\frac1{n-1}X_c^TX_c,\qquad S_{jk}=\text{cov}(x_j,x_k)$$
+$X_c$ is the data table with the mean of each column subtracted. Every cell is a dot product of two columns. On the **diagonal** stand the variances, and the matrix is symmetric.
+~ $X_c$ là bảng dữ liệu sau khi trừ trung bình từng cột. Mỗi ô là tích vô hướng của hai cột. Trên **đường chéo** là các phương sai, và ma trận đối xứng.
+Covariances have units, such as cups times degrees, so their size is hard to read. Divide by both sds and you get the **correlation matrix**, with 1 on the diagonal. Drawn in colors, it is the usual **heat map**:
+~ Hiệp phương sai có đơn vị, như cốc nhân độ, nên khó đọc độ lớn. Chia cho hai độ lệch chuẩn ta được **ma trận tương quan**, với 1 trên đường chéo. Vẽ bằng màu, nó chính là **heat map** quen thuộc:
+```
+sns.heatmap(df.corr(), annot=True,
+            vmin=-1, vmax=1, cmap="RdBu_r")
+```
+Where it returns: PCA takes the eigenvectors of this matrix. In a regression, two predictors with $|r|$ near 1 are a warning.
+~ Gặp lại ở đâu: PCA lấy vector riêng của ma trận này. Trong hồi quy, hai biến giải thích có $|r|$ gần 1 là một cảnh báo.
+>trap Fix the color scale to $-1$ and $1$. Otherwise a harmless 0.2 can look as dark as 0.9.
+~ Cố định thang màu từ $-1$ tới $1$. Nếu không, giá trị 0.2 vô hại có thể trông đậm như 0.9.
+@fig tables {o:(()=>{const D=[[50,20,4,3.1],[55,18,6,2.9],[60,15,9,3.2],[65,14,10,2.8],[70,11,14,3.1],[75,9,15,2.9]],m=[0,1,2,3].map(j=>mean(D.map(r=>r[j]))),S=[0,1,2,3].map(a=>[0,1,2,3].map(b=>D.reduce((s,r)=>s+(r[a]-m[a])*(r[b]-m[b]),0)/5)),C=S.map((r,a)=>r.map((x,b)=>x/Math.sqrt(S[a][a]*S[b][b]))),N=['temp','hot','iced','price'];return{t:v=>{const k=Math.round(v.k),M=k?C:S;return[{title:k?'correlation':'covariance',head:['',...N],rows:N.map((q,i)=>[q,...M[i].map(x=>x.toFixed(k?2:Math.abs(x)<1?2:1))]),w:[9,9,9,9,9],hl:(i,j)=>!j?null:i===j-1?'x':C[i][j-1]>.5?'b':C[i][j-1]<-.5?'o':null}]}}})(),v:{k:0},ctl:[['k','show',0,1,1,['covariance','correlation']]],eq:v=>v.k>.5?R`\bl{\text{blue: rise together}}\qquad\og{\text{orange: one rises, the other falls}}`:R`\text{the diagonal holds the variances: }87.5,\ 17.1,\ \dots`}
+@ok v.k>.5 ;; {k:1}
+>g Switch to correlations. Which column has almost nothing to do with the others?
+~ Chuyển sang tương quan. Cột nào gần như không liên quan tới các cột khác?
+>w The price: its row stays without color. Hot and iced coffee are almost perfect opposites, because both follow the temperature.
+~ Giá (price): dòng của nó không có màu. Cà phê nóng và đá gần như ngược hẳn nhau, vì cả hai đều đi theo nhiệt độ.
+
+## sql-join | JOIN: put two tables together by a key | JOIN: ghép hai bảng theo một khóa
+```
+SELECT c.name, COUNT(o.id) AS n
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.id
+GROUP BY c.name
+```
+**INNER JOIN** keeps only customers with orders. **LEFT JOIN** keeps every customer. Where no order fits, the order columns are `NULL`.
+~ **INNER JOIN** chỉ giữ khách có đơn hàng. **LEFT JOIN** giữ mọi khách. Chỗ không có đơn nào khớp thì các cột của đơn là `NULL`.
+`COUNT(*)` counts rows, `COUNT(o.id)` counts rows where `o.id` is not NULL. For a customer without orders that is 1 against 0.
+~ `COUNT(*)` đếm dòng, `COUNT(o.id)` đếm dòng có `o.id` khác NULL. Với khách không có đơn nào, kết quả là 1 so với 0.
+**From Python**, with a placeholder instead of glued text:
+~ **Từ Python**, dùng dấu giữ chỗ thay vì ghép chuỗi:
+```
+con = sqlite3.connect("shop.db")
+q = "SELECT * FROM orders WHERE total > ?"
+df = pd.read_sql(q, con, params=(20,))
+```
+>trap A condition on the right table in `WHERE`, such as `o.total > 20`, throws the NULL rows away and turns your LEFT JOIN into an INNER JOIN. Put it into `ON`.
+~ Điều kiện cho bảng bên phải đặt trong `WHERE`, như `o.total > 20`, sẽ vứt các dòng NULL và biến LEFT JOIN thành INNER JOIN. Hãy đặt nó trong `ON`.
+@fig tables {o:{t:v=>{const k=Math.round(v.k),A=[[1,'Ana'],[2,'Ben'],[3,'Chi']],B=[[7,1,30],[8,1,12],[9,2,25]],J=A.flatMap(([i,n])=>{const m=B.filter(b=>b[1]===i);return m.length?m.map(b=>[n,b[0],b[2]]):k?[[n,'NULL','NULL']]:[]});return[{title:'customers',head:['id','name'],rows:A},{title:'orders',head:['id','cust','total'],rows:B},{title:k?'LEFT JOIN':'INNER JOIN',head:['name','o.id','total'],rows:J,hl:(i,j)=>J[i][1]==='NULL'?'o':'b'}]}},v:{k:0},ctl:[['k','join',0,1,1,['INNER','LEFT']]],eq:v=>v.k>.5?R`4\text{ rows: Chi appears without an order}`:R`3\text{ rows: Chi has disappeared}`}
+@ok v.k>.5 ;; {k:1}
+>g Which join lets you find the customers who never ordered?
+~ Phép join nào giúp tìm ra khách chưa từng đặt hàng?
+>w LEFT JOIN, then `WHERE o.id IS NULL`. The INNER JOIN has already thrown Chi away.
+~ LEFT JOIN, rồi `WHERE o.id IS NULL`. INNER JOIN đã vứt Chi đi mất rồi.
+
+## reg-read | Every number in the output has a formula | Con số nào trong bảng kết quả cũng có công thức
+This is what R prints for five plants with $x=1,\dots,5$ and $y=3,4,8,9,11$. Python's `summary()` shows the same numbers in other places. Read it in this order:
+~ Đây là những gì R in ra cho năm cây với $x=1,\dots,5$ và $y=3,4,8,9,11$. `summary()` của Python cho cùng các số đó ở chỗ khác. Hãy đọc theo thứ tự:
+#. **Degrees of freedom**: is the sample as large as you think? $N=\text{df}+p+1=5$.
+~ **Bậc tự do**: cỡ mẫu có đúng như bạn nghĩ không? $N=\text{df}+p+1=5$.
+#. **$F$ and its p-value**: does the model explain anything at all?
+~ **$F$ và p-value của nó**: mô hình có giải thích được gì không?
+#. **Estimate and standard error** of each row. The $t$ value is always one divided by the other.
+~ **Ước lượng và sai số chuẩn** của từng dòng. Giá trị $t$ luôn là số này chia số kia.
+#. **Residual standard error**: how far off is a typical prediction, in the unit of $y$?
+~ **Sai số chuẩn phần dư**: dự đoán điển hình lệch bao xa, theo đơn vị của $y$?
+**Rebuild the ANOVA table** from three numbers. SSE $=0.7958^2\cdot3=1.9$. SST $=1.9/(1-0.9587)=46$. SSR is the rest, 44.1.
+~ **Dựng lại bảng ANOVA** từ ba con số. SSE $=0.7958^2\cdot3=1.9$. SST $=1.9/(1-0.9587)=46$. SSR là phần còn lại, 44.1.
+>trap The p-value in the row of $x$ tests “slope 0, **given the other predictors in the model**”. Remove one predictor and all other rows change.
+~ p-value ở dòng của $x$ kiểm định “hệ số bằng 0, **khi các biến khác đã có trong mô hình**”. Bỏ một biến thì mọi dòng khác đều đổi.
+@fig rout
+@ok Math.round(v.i)===4 ;; {i:4}
+>g Find the number that tells you how far a typical point lies from the line.
+~ Tìm con số cho biết một điểm điển hình nằm cách đường thẳng bao xa.
+>w $\hat\sigma=0.7958$. All standard errors in the table are this number divided by a root, so it is the first thing a better experiment makes smaller.
+~ $\hat\sigma=0.7958$. Mọi sai số chuẩn trong bảng đều là số này chia cho một căn, nên đó là thứ đầu tiên mà một thí nghiệm tốt hơn làm nhỏ đi.
+
+## reg-pi | Two bands: where is the line, and where is the next point? | Hai dải: đường thẳng ở đâu, và điểm tiếp theo ở đâu?
+At $x_0$ the line predicts $\hat y_0$. How sure is that? It depends on the question:
+~ Tại $x_0$, đường thẳng dự đoán $\hat y_0$. Chắc tới mức nào? Tùy câu hỏi:
+#. **Confidence interval**: where is the **mean** of all students with $x_0$ hours?
+~ **Khoảng tin cậy**: **trung bình** của mọi sinh viên học $x_0$ giờ nằm ở đâu?
+$$\hat y_0\pm t^*\hat\sigma\sqrt{\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
+#. **Prediction interval**: where will **one new** student land? The person's own luck comes on top, so there is an extra 1:
+~ **Khoảng dự đoán**: **một** sinh viên **mới** sẽ rơi vào đâu? Cộng thêm may rủi riêng của người đó, nên có thêm số 1:
+$$\hat y_0\pm t^*\hat\sigma\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
+Both are narrowest at $\bar x$ and open outwards, because a small error in the slope counts more the farther you go.
+~ Cả hai hẹp nhất tại $\bar x$ và mở rộng ra ngoài, vì sai lệch nhỏ của độ dốc càng đi xa càng lớn.
+In R: `predict(m, new, interval = "prediction")`.
+~ Trong R: `predict(m, new, interval = "prediction")`.
+>trap With more data the confidence band shrinks to the line. The prediction band never gets narrower than about $\pm2\hat\sigma$: people stay different.
+~ Có thêm dữ liệu thì dải tin cậy co lại sát đường thẳng. Dải dự đoán không bao giờ hẹp hơn khoảng $\pm2\hat\sigma$: con người vẫn khác nhau.
+@fig curve {v:{c:1,x:3},ctl:[['x','$x_0$',0,8,.5],['c','copies of the 5 students',1,40,1]],o:(()=>{const se=(v,x,one)=>{const c=Math.round(v.c),d=5*c-2,s=Math.sqrt(14*c/d);return Tq(.975,d)*s*Math.sqrt(one+1/(5*c)+(x-3)**2/(10*c))},f=x=>46+6*x;return{se,x:[0,8.2],y:[30,110],xl:'\\text{hours}',yl:'\\text{score}',f:[f,(x,v)=>f(x)-se(v,x,0),(x,v)=>f(x)+se(v,x,0),(x,v)=>f(x)-se(v,x,1),(x,v)=>f(x)+se(v,x,1)],c:[3,0,0,1,1],w:[1.6,2.4,2.4,2.4,2.4],d:['','','','6 5','6 5'],under:(p,F,v)=>p.ln(F.P(v.x,f(v.x)-se(v,v.x,0)),F.P(v.x,f(v.x)+se(v,v.x,0)),BL,6,'',.6),dots:v=>[...[[1,52],[2,60],[3,61],[4,70],[5,77]].map(z=>[...z,3,7]),[v.x,f(v.x),2,8]]}})(),eq:(v,o)=>lines([R`\hat y_0=46+6\cdot${n(v.x)}=\gd{${n(46+6*v.x)}}`,R`\bl{\text{mean: }\pm${o.se(v,v.x,0).toFixed(1)}}\qquad\og{\text{new student: }\pm${o.se(v,v.x,1).toFixed(1)}}`])}
+@ok Math.round(v.c)>=20&&near(v.x,3) ;; {c:30,x:3}
+>g Stay at 3 hours and ask at least 20 times as many students. Which band disappears?
+~ Ở lại mức 3 giờ và hỏi ít nhất gấp 20 lần số sinh viên. Dải nào biến mất?
+>w The blue one. You then know the mean almost exactly, but a single student still scatters by about 3 to 4 points around it.
+~ Dải xanh. Khi đó bạn biết trung bình gần như chính xác, nhưng một sinh viên vẫn lệch khoảng 3 tới 4 điểm quanh nó.
+
+## c1-oop | A class is a plan, an object is one thing built from it | Class là bản thiết kế, object là một vật được làm từ đó
+An **object** carries data (attributes) and the functions that work on them (methods). You use objects all the time: `df.mean()` is a method, `df.shape` an attribute.
+~ Một **object** mang theo dữ liệu (thuộc tính) và các hàm làm việc trên chúng (phương thức). Bạn dùng object suốt: `df.mean()` là phương thức, `df.shape` là thuộc tính.
+#. `__init__` runs when the object is built.
+~ `__init__` chạy khi object được tạo ra.
+#. `self` is the object itself. `self.mean_` stores a value **in** the object, so later methods can use it.
+~ `self` là chính object đó. `self.mean_` lưu một giá trị **trong** object, để các phương thức sau dùng được.
+#. In `m.fit(y)` Python puts `m` in the place of `self`.
+~ Trong `m.fit(y)`, Python đặt `m` vào chỗ của `self`.
+This is exactly how scikit-learn works: every model has `fit` and `predict`, so you can swap one for another without changing the rest.
+~ scikit-learn hoạt động đúng như vậy: mô hình nào cũng có `fit` và `predict`, nên thay cái này bằng cái khác mà không phải sửa phần còn lại.
+**A useful ready-made class** is `Counter`, a dictionary that counts:
+~ **Một class có sẵn hữu ích** là `Counter`, một dictionary biết đếm:
+```
+from collections import Counter
+c = Counter(["red", "blue", "red"])
+c["red"], c["green"]    #> (2, 0)
+c.most_common(1)        #> [('red', 2)]
+```
+>trap Forgetting `self.` makes a local variable that disappears when the method ends.
+~ Quên `self.` thì chỉ tạo ra một biến cục bộ, biến mất khi phương thức kết thúc.
+@fig trace {o:{code:['class MeanModel:','    def __init__(self):','        self.mean_ = None','    def fit(self, y):','        self.mean_ = sum(y) / len(y)','        return self','    def predict(self, n):','        return [self.mean_] * n','','m = MeanModel()','m.fit([52, 60, 68])','p = m.predict(2)'],st:[[9,{},'build one object from the plan'],[2,{'m.mean_':'None'},'__init__ runs: nothing is learned yet'],[10,{'m.mean_':'None'},'call fit: self is m'],[4,{'m.mean_':60},'180 / 3 = 60 is stored in the object'],[11,{'m.mean_':60},'call predict'],[7,{'m.mean_':60,p:'[60, 60]'},'predict remembers what fit has learned']]}}
+
+## c7-diff | No formula for the slope? Take a tiny step | Không có công thức độ dốc? Bước một bước thật nhỏ
+$$J'(\theta)\approx\frac{J(\theta+h)-J(\theta)}h,\qquad\text{better: }\frac{J(\theta+h)-J(\theta-h)}{2h}$$
+Move a little, see how much $J$ changes, divide. The smaller $h$, the closer the secant is to the tangent.
+~ Nhích một chút, xem $J$ thay đổi bao nhiêu, rồi chia. $h$ càng nhỏ, cát tuyến càng gần tiếp tuyến.
+**Several weights.** The **partial derivative** $\partial J/\partial\theta_1$ moves only $\theta_1$ and keeps all others fixed. All partial derivatives together are the **gradient**. It points uphill, so gradient descent walks against it.
+~ **Nhiều trọng số.** **Đạo hàm riêng** $\partial J/\partial\theta_1$ chỉ nhích $\theta_1$ và giữ nguyên các biến khác. Gộp mọi đạo hàm riêng ta được **gradient**. Nó chỉ hướng lên dốc, nên gradient descent đi ngược lại.
+**When is the bottom the real bottom?** If $J$ is **convex** (a bowl: every chord lies above the curve), any flat point is the global minimum. MSE and log loss of linear models are convex, neural networks are not.
+~ **Khi nào đáy là đáy thật?** Nếu $J$ **lồi** (cái bát: mọi dây cung nằm trên đường cong), mọi điểm phẳng đều là cực tiểu toàn cục. MSE và log loss của mô hình tuyến tính là lồi, mạng nơ-ron thì không.
+>tip Test your own gradient code this way: compare your formula with the difference quotient at one random point. If they differ in the second digit, there is a mistake.
+~ Kiểm tra code gradient của bạn theo cách này: so công thức với tỷ sai phân tại một điểm ngẫu nhiên. Nếu lệch từ chữ số thứ hai thì có lỗi.
+@fig curve {v:{h:2.5,x:2},ctl:[['x','$\\theta$',-2,4,.5],['h','step $h$',.05,3,.05]],o:{x:[-4,8],y:[-1,14],xl:'\\theta',yl:'J',f:[x=>.25*x*x+1,(x,v)=>.25*v.x*v.x+1+(.5*v.x+.25*v.h)*(x-v.x),(x,v)=>.25*v.x*v.x+1+.5*v.x*(x-v.x)],c:[0,1,2],d:['','','5 5'],w:[2.6,2.4,1.8],dots:v=>[[v.x,.25*v.x*v.x+1,3,8],[v.x+v.h,.25*(v.x+v.h)**2+1,1,8]]},eq:v=>R`\og{\dfrac{J(\theta+h)-J(\theta)}{h}=${(.5*v.x+.25*v.h).toFixed(3)}}\qquad\gd{J'(\theta)=${(.5*v.x).toFixed(3)}}`}
+@ok v.h<=.2 ;; {h:.1}
+>g Make the step so small that the two slopes differ by at most 0.05.
+~ Làm bước nhỏ tới mức hai độ dốc lệch nhau không quá 0.05.
+>w Here the error is exactly $h/4$, so $h=0.2$ is enough. The central formula with $\theta\pm h$ would be exact for a parabola.
+~ Ở đây sai số đúng bằng $h/4$, nên $h=0.2$ là đủ. Công thức đối xứng với $\theta\pm h$ thì chính xác hoàn toàn với parabol.
+
+## c8-select | Choose features step by step, and know when to stop | Chọn đặc trưng từng bước, và biết khi nào dừng
+With $p$ features there are $2^p$ possible models. For 20 features that is already a million, so we search greedily.
+~ Với $p$ đặc trưng có $2^p$ mô hình. Với 20 đặc trưng đã là một triệu, nên ta tìm theo kiểu tham lam.
+#. **Forward selection**: start with none. Try every feature, add the one that helps most, repeat.
+~ **Chọn tiến (forward)**: bắt đầu không có gì. Thử từng đặc trưng, thêm cái giúp nhiều nhất, lặp lại.
+#. **Backward elimination**: start with all. Remove the least useful one, repeat. Needs $n>p$.
+~ **Loại lùi (backward)**: bắt đầu với tất cả. Bỏ cái ít có ích nhất, lặp lại. Cần $n>p$.
+#. **Lasso**: one fit with a penalty that sets some coefficients to 0.
+~ **Lasso**: một lần khớp với hình phạt đưa vài hệ số về 0.
+**When to stop?** Not by $R^2$, it never falls. Use the cross validation error, or a score that charges for every feature:
+~ **Khi nào dừng?** Không dùng $R^2$ vì nó không bao giờ giảm. Dùng sai số cross validation, hoặc một điểm số có tính phí cho mỗi đặc trưng:
+$$R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-p-1},\qquad \text{AIC}=n\ln\frac{\text{RSS}}n+2p$$
+High adjusted $R^2$ is good, **low** AIC is good.
+~ Adjusted $R^2$ cao là tốt, AIC **thấp** là tốt.
+>trap The search belongs **inside** cross validation. If you select with all rows first and validate afterwards, the test folds have already helped to choose. And p-values after a search are too small.
+~ Việc tìm kiếm phải nằm **bên trong** cross validation. Nếu chọn bằng mọi dòng trước rồi mới kiểm tra, các fold kiểm tra đã góp phần chọn mất rồi. Và p-value sau khi tìm kiếm thì quá nhỏ.
+@fig bars {o:{y:[0,10],yl:'\\text{CV error}',b:v=>{const k=Math.round(v.k),T=[['\\text{none}',8.6,0]],A=[[['\\text{hours}',4.1],['\\text{sleep}',6.9],['\\text{coffee}',8.2],['\\text{shoes}',8.7]],[['\\text{+ sleep}',3.2],['\\text{+ coffee}',4.0],['\\text{+ shoes}',4.2]],[['\\text{+ coffee}',3.3],['\\text{+ shoes}',3.4]]][k],cur=[8.6,4.1,3.2][k],m=Math.min(...A.map(a=>a[1]));return[['\\text{now}',cur,3],...A.map(a=>[a[0],a[1],a[1]===m&&m<cur?2:a[1]>=cur?1:0])]}},v:{k:0},ctl:[['k','round',0,2,1,['1','2','3']]],eq:v=>[R`\text{start: none}\qquad\text{best addition: }\gd{\text{hours, }8.6\to4.1}`,R`\text{model: hours}\qquad\text{best addition: }\gd{\text{sleep, }4.1\to3.2}`,R`\text{model: hours, sleep}\qquad\og{\text{nothing gets below }3.2\text{: stop}}`][Math.round(v.k)]}
+@ok Math.round(v.k)===2 ;; {k:2}
+>g Go on until no feature lowers the error any more.
+~ Đi tiếp cho tới khi không đặc trưng nào làm giảm sai số nữa.
+>w Two features are kept. Only $4+3+2=9$ models were tried instead of $2^4=16$. The price: a pair that helps only together can be missed.
+~ Giữ lại hai đặc trưng. Chỉ thử $4+3+2=9$ mô hình thay vì $2^4=16$. Cái giá: có thể bỏ sót một cặp chỉ có ích khi đi cùng nhau.
+
+## c9-nb | Naive Bayes: every word votes by multiplying | Naive Bayes: mỗi từ bỏ phiếu bằng cách nhân
+Which class makes this email most probable? Bayes, with one brave simplification: inside a class the words are treated as **independent**. That is the “naive” part.
+~ Lớp nào làm cho email này dễ xảy ra nhất? Dùng Bayes, với một đơn giản hóa táo bạo: trong một lớp, các từ được coi là **độc lập**. Đó là phần “ngây thơ” (naive).
+$$P(\text{class}\mid\text{words})\ \propto\ P(\text{class})\cdot\prod_wP(w\mid\text{class})$$
+**Example.** 40% of all mails are spam. The mail says “free offer”:
+~ **Ví dụ.** 40% email là spam. Email viết “free offer”:
+$$\text{spam: }0.4\cdot0.25\cdot0.30=0.030,\qquad\text{normal: }0.6\cdot0.04\cdot0.05=0.0012$$
+$$P(\text{spam}\mid\text{words})=\frac{0.030}{0.030+0.0012}=0.96$$
+The table of $P(w\mid\text{class})$ is all the model has to learn: count, then divide. So it is very fast and needs little data.
+~ Bảng $P(w\mid\text{lớp})$ là tất cả những gì mô hình phải học: đếm rồi chia. Vì vậy nó rất nhanh và cần ít dữ liệu.
+For numbers instead of words, use a normal curve for each class (Gaussian naive Bayes).
+~ Với số thay vì từ, dùng một đường chuẩn cho mỗi lớp (Gaussian naive Bayes).
+>trap A word that never appeared in spam gives the factor 0 and wipes out all other evidence. Add 1 to every count (**Laplace smoothing**). And in code add logarithms, because products of many small numbers become 0.
+~ Một từ chưa từng xuất hiện trong spam cho thừa số 0 và xóa sạch mọi bằng chứng khác. Hãy cộng 1 vào mọi số đếm (**Laplace smoothing**). Và trong code thì cộng logarit, vì tích của nhiều số nhỏ sẽ thành 0.
+@fig tables {o:(()=>{const W=[['offer',.3,.05],['free',.25,.04],['meeting',.02,.2]],M=[['offer'],['offer','free'],['offer','meeting'],['meeting']],go=k=>{let a=.4,b=.6;for(const w of W)if(M[k].includes(w[0])){a*=w[1];b*=w[2]}return[a,b,a/(a+b)]};return{go,M,t:v=>{const k=Math.round(v.k),[a,b]=go(k);return[{title:'mail: '+M[k].join(' '),head:['factor','spam','normal'],rows:[['P(class)','0.40','0.60'],...W.map(w=>[w[0],w[1].toFixed(2),w[2].toFixed(2)]),['product',a.toPrecision(2),b.toPrecision(2)]],w:[11,10,10],hl:(i,j)=>i===4?(j?(j===1)===(a>b)?'g':'x':null):i===0||M[k].includes(W[i-1]?.[0])?(j===1?'o':j===2?'b':null):null,dim:i=>i>0&&i<4&&!M[k].includes(W[i-1][0])}]}}})(),v:{k:0},ctl:[['k','mail',0,3,1,['offer','offer free','offer meeting','meeting']]],eq:(v,o)=>{const[a,b,c]=o.go(Math.round(v.k));return R`P(\text{spam}\mid\text{words})=\dfrac{${+a.toPrecision(2)}}{${+a.toPrecision(2)}+${+b.toPrecision(2)}}=\gd{${c.toFixed(2)}}`}}
+@ok Math.round(v.k)===2 ;; {k:2}
+>g Find a mail that contains “offer” and is still classified as normal.
+~ Tìm một email có từ “offer” mà vẫn được xếp là bình thường.
+>w “offer meeting”. The word “meeting” is ten times as common in normal mails, and that outweighs the factor 6 of “offer”.
+~ “offer meeting”. Từ “meeting” trong email thường phổ biến gấp mười lần, đủ để lấn át hệ số 6 của “offer”.
+
+## c9-ent | Entropy: how many yes–no questions are still open? | Entropy: còn bao nhiêu câu hỏi có–không chưa trả lời?
+The ID3 tree measures the disorder in a group with **entropy**:
+~ Cây ID3 đo độ lộn xộn của một nhóm bằng **entropy**:
+$$H=-\sum_kp_k\log_2p_k$$
+Pure group: $H=0$, nothing left to ask. Half and half: $H=1$ bit, one full question. Four equal classes: 2 bits.
+~ Nhóm thuần: $H=0$, không còn gì để hỏi. Nửa nửa: $H=1$ bit, đúng một câu hỏi. Bốn lớp bằng nhau: 2 bit.
+**Information gain** is what a cut saves: entropy before, minus the weighted entropy after.
+~ **Information gain** là phần mà một lát cắt tiết kiệm được: entropy trước, trừ entropy có trọng số sau.
+**By hand.** 10 rows, 5 yes. The cut sends 4 rows (1 yes) to the left, 6 rows (4 yes) to the right:
+~ **Tính tay.** 10 dòng, 5 “có”. Lát cắt đưa 4 dòng (1 “có”) sang trái, 6 dòng (4 “có”) sang phải:
+$$\text{gain}=1-\tfrac4{10}\cdot0.811-\tfrac6{10}\cdot0.918=0.125$$
+Do this for every feature, take the largest gain, then repeat inside each part. ID3 works with categories and gives one branch per value. Gini usually chooses the same cuts and needs no logarithm.
+~ Làm vậy cho mọi đặc trưng, lấy gain lớn nhất, rồi lặp lại trong từng phần. ID3 làm việc với biến phân loại và tạo một nhánh cho mỗi giá trị. Gini thường chọn cùng lát cắt mà không cần logarit.
+>trap A column with a different value in every row, such as an id, has the largest possible gain and is useless. Many values always look good.
+~ Một cột mà dòng nào cũng khác nhau, như id, có gain lớn nhất có thể nhưng vô dụng. Cột nhiều giá trị lúc nào cũng trông tốt.
+@fig curve {v:{p:.5},ctl:[['p','share of yes $p$',.01,.99,.01]],o:(()=>{const h=p=>p<=0||p>=1?0:-(p*Math.log2(p)+(1-p)*Math.log2(1-p));return{h,x:[0,1],y:[0,1.12],xl:'p',f:[h,p=>2*p*(1-p)],c:[0,1],lab:[()=>[R`\bl{H}`,.17,.79,'',0,0],()=>[R`\og{\text{Gini}}`,.5,.5,'',0,16]],dots:v=>[[v.p,h(v.p),0,9,1],[v.p,2*v.p*(1-v.p),1,8]]}})(),eq:(v,o)=>R`H=\bl{${o.h(v.p).toFixed(3)}}\text{ bits}\qquad\text{Gini}=\og{${(2*v.p*(1-v.p)).toFixed(3)}}`}
+@ok near(o.h(v.p),.5,.03) ;; {p:.11}
+>g How pure must a group be so that only half a bit is left?
+~ Nhóm phải thuần tới mức nào để chỉ còn nửa bit?
+>w About 11% against 89%. Entropy falls slowly at first, so a small improvement in purity saves little.
+~ Khoảng 11% so với 89%. Lúc đầu entropy giảm chậm, nên thuần hơn một chút chỉ tiết kiệm được ít.
+
+## c12-nn | A neural network is many small logistic regressions | Mạng nơ-ron là nhiều hồi quy logistic nhỏ ghép lại
+One **neuron** does two things: a weighted sum of its inputs plus a **bias**, then a bend, the **activation** function.
+~ Một **nơ-ron** làm hai việc: tổng có trọng số của các đầu vào cộng một **bias**, rồi uốn cong bằng hàm **kích hoạt**.
+$$h=g(w_1x_1+w_2x_2+b),\qquad g=\sigma\ \text{ or }\ \operatorname{ReLU}(z)=\max(0,z)$$
+With $g=\sigma$ that is exactly a logistic regression. A **layer** is many neurons side by side, all with the same inputs. In a **feedforward** network the numbers only go forward: inputs, hidden layer, output.
+~ Với $g=\sigma$ thì đó đúng là hồi quy logistic. Một **lớp** là nhiều nơ-ron cạnh nhau, chung đầu vào. Trong mạng **truyền thẳng**, các con số chỉ đi tới: đầu vào, lớp ẩn, đầu ra.
+**Why a hidden layer?** “Exactly one of the two is on” (XOR) cannot be separated by one line. The hidden neurons build two new features, “at least one” and “not both”. For these, one line is enough.
+~ **Vì sao cần lớp ẩn?** “Đúng một trong hai bật” (XOR) không tách được bằng một đường thẳng. Các nơ-ron ẩn tạo hai đặc trưng mới, “ít nhất một” và “không phải cả hai”. Với chúng, một đường là đủ.
+**Count the weights**: (inputs $+1$) $\times$ neurons for every layer. Here $(2+1)\cdot2+(2+1)\cdot1=9$.
+~ **Đếm trọng số**: (đầu vào $+1$) $\times$ số nơ-ron cho mỗi lớp. Ở đây $(2+1)\cdot2+(2+1)\cdot1=9$.
+>trap Without the bend, ten layers are no better than one: a product of matrices is just another matrix.
+~ Không có phần uốn cong thì mười lớp cũng không hơn một lớp: tích các ma trận chỉ là một ma trận khác.
+@fig net
+@ok SCENES.net.go(v,o).y>.9 ;; {s:[1,0]}
+>g Switch the inputs until the output is close to 1.
+~ Bật tắt các đầu vào cho tới khi đầu ra gần bằng 1.
+>w Only $(1,0)$ and $(0,1)$ work. $h_1$ says “at least one”, $h_2$ says “not both”, and the output wants both.
+~ Chỉ $(1,0)$ và $(0,1)$ là được. $h_1$ nói “ít nhất một”, $h_2$ nói “không phải cả hai”, và đầu ra cần cả hai.
+
+## c12-bp | Backpropagation: the chain rule, from the end to the start | Backpropagation: quy tắc chuỗi, từ cuối về đầu
+How must each weight change so that the cost $J$ falls? We need $\partial J/\partial w$ for thousands of weights. Computing each one alone would repeat the same work again and again.
+~ Mỗi trọng số phải đổi thế nào để chi phí $J$ giảm? Ta cần $\partial J/\partial w$ cho hàng nghìn trọng số. Tính riêng từng cái sẽ lặp lại cùng một việc mãi.
+#. **Forward**: compute every value and remember it.
+~ **Đi tới**: tính mọi giá trị và ghi nhớ.
+#. **Backward**: start at $J$ and multiply the slope of each step on the way back. Every result is used for all earlier steps.
+~ **Đi lùi**: bắt đầu từ $J$ và nhân độ dốc của từng bước trên đường về. Mỗi kết quả được dùng cho mọi bước trước đó.
+$$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
+#. **Step**: $w\leftarrow w-\alpha\,\dfrac{dJ}{dw}$, then the next small group of rows (**batch**). Once through all rows is an **epoch**.
+~ **Bước**: $w\leftarrow w-\alpha\,\dfrac{dJ}{dw}$, rồi tới nhóm dòng nhỏ tiếp theo (**batch**). Đi hết mọi dòng một lần là một **epoch**.
+If a value feeds several neurons, **add** the slopes of all paths.
+~ Nếu một giá trị đi vào nhiều nơ-ron thì **cộng** độ dốc của mọi đường.
+>trap The sigmoid has slope at most $\frac14$. Ten of them in a row multiply to less than a millionth, and early layers stop learning (**vanishing gradient**). That is why hidden layers mostly use ReLU.
+~ Sigmoid có độ dốc tối đa $\frac14$. Mười cái liên tiếp nhân lại nhỏ hơn một phần triệu, và các lớp đầu ngừng học (**vanishing gradient**). Vì thế lớp ẩn thường dùng ReLU.
+@fig chain
+@ok Math.round(v.i)===6 ;; {i:6}
+>g Go forward to $J$, then all the way back to $w$.
+~ Đi tới $J$, rồi đi ngược hết đường về $w$.
+>w $10\cdot1\cdot2=20$. Check with a tiny step: $w=3.01$ gives $J=25.2004$, so $0.2004/0.01\approx20$.
+~ $10\cdot1\cdot2=20$. Kiểm tra bằng một bước nhỏ: $w=3.01$ cho $J=25.2004$, nên $0.2004/0.01\approx20$.
+
+## c12-cnn | A CNN slides one small filter over the whole picture | CNN trượt một bộ lọc nhỏ trên cả bức ảnh
+A photo with $200\times200$ pixels has 40,000 inputs. One dense neuron would need 40,000 weights, and a cat in another corner would have to be learned again. A **convolution** uses one small table of weights, the **filter**, at every place.
+~ Ảnh $200\times200$ pixel có 40.000 đầu vào. Một nơ-ron dày đặc cần 40.000 trọng số, và con mèo ở góc khác lại phải học lại từ đầu. **Tích chập** dùng một bảng trọng số nhỏ, **bộ lọc**, ở mọi chỗ.
+#. Lay the filter on the picture, multiply cell by cell, add up. That is one number of the **feature map**.
+~ Đặt bộ lọc lên ảnh, nhân từng ô, rồi cộng lại. Đó là một con số của **feature map**.
+#. Move by one cell and repeat. A large number means: the pattern of the filter is here.
+~ Dịch một ô và lặp lại. Số lớn nghĩa là: mẫu của bộ lọc có ở đây.
+#. **Pooling** keeps the largest value of each $2\times2$ block, so the map gets smaller and small shifts do not matter.
+~ **Pooling** giữ giá trị lớn nhất của mỗi khối $2\times2$, nên bản đồ nhỏ lại và dịch chuyển nhỏ không còn quan trọng.
+#. After several such layers a normal dense layer decides on the class.
+~ Sau vài lớp như vậy, một lớp dày đặc bình thường quyết định lớp.
+Size of the map: $n-f+1$, here $7-3+1=5$. The weights in the filters are **learned**, not chosen by you. Early filters find edges, later ones eyes or wheels.
+~ Kích thước bản đồ: $n-f+1$, ở đây $7-3+1=5$. Trọng số trong bộ lọc được **học**, không phải do bạn chọn. Bộ lọc lớp đầu tìm cạnh, lớp sau tìm mắt hay bánh xe.
+>trap The number of weights does not depend on the size of the picture. A $3\times3$ filter has 9 weights plus a bias, for every photo.
+~ Số trọng số không phụ thuộc kích thước ảnh. Bộ lọc $3\times3$ có 9 trọng số và một bias, với ảnh nào cũng vậy.
+@fig conv
+@ok SCENES.conv.out(o,0)[Math.floor(Math.round(v.t)/5)][Math.round(v.t)%5]===3&&Math.round(v.f)===0 ;; {t:10,f:0}
+>g Keep the filter for left edges. Move the window to a place where it answers 3.
+~ Giữ bộ lọc tìm cạnh trái. Dịch cửa sổ tới chỗ nó trả lời 3.
+>w There the right column of the window lies on the block and the left column on the background. At a right edge the answer is $-3$, inside the block 0.
+~ Ở đó cột phải của cửa sổ nằm trên khối, cột trái nằm trên nền. Ở cạnh phải, câu trả lời là $-3$, bên trong khối là 0.

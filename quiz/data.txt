@@ -1,0 +1,755 @@
+# py-names
+? What is printed? ~ In ra gì?
+```
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+```
++ `[1, 2, 3]` :: `b` is a second label on the **same** list. ~ `b` là nhãn thứ hai dán lên **cùng** một danh sách.
+- `[1, 2]` :: That needs `b = a.copy()`. ~ Muốn vậy phải viết `b = a.copy()`.
+- `[3]` :: `append` adds at the end, it does not replace. ~ `append` thêm vào cuối, không thay thế.
+=! (lambda a:(lambda b:(b.append(3),a)[1])(a))([1,2])==[1,2,3]
+? `x = 7`, then `x = x * 2 - 1`. What is `x`? ~ `x = 7`, rồi `x = x * 2 - 1`. `x` bằng bao nhiêu?
++ `13` :: The right side is computed with the old value first: $14-1$. ~ Vế phải được tính trước với giá trị cũ: $14-1$.
+- `7` :: The second line ties the label to a new value. ~ Dòng thứ hai gắn nhãn vào giá trị mới.
+- an error, `x` cannot equal `2x - 1` ~ báo lỗi, `x` không thể bằng `2x - 1` :: `=` is no equation. It means “becomes”. ~ `=` không phải phương trình. Nó nghĩa là “trở thành”.
+=! 7*2-1==13
+
+# py-control
+? What does `sum(range(2, 6))` give? ~ `sum(range(2, 6))` cho gì?
++ `14` :: 2, 3, 4, 5. The end is not included. ~ 2, 3, 4, 5. Không tính đầu cuối.
+- `20` :: The 6 does not belong to the range. ~ Số 6 không thuộc range.
+- `8` :: That is $2+6$. ~ Đó là $2+6$.
+=! sum(range(2,6))==14
+? The loop should count the values above 10. What is the mistake? ~ Vòng lặp cần đếm các giá trị trên 10. Lỗi ở đâu?
+```
+for v in values:
+    n = 0
+    if v > 10:
+        n += 1
+print(n)
+```
++ `n = 0` stands inside the loop ~ `n = 0` nằm trong vòng lặp :: The counter is reset in every round. It ends as 0 or 1. ~ Bộ đếm bị đặt lại ở mỗi vòng. Cuối cùng chỉ là 0 hoặc 1.
+- `n += 1` must be `n = 1` ~ `n += 1` phải là `n = 1` :: `n += 1` is right: old value plus 1. ~ `n += 1` là đúng: giá trị cũ cộng 1.
+- `print` must stand inside the loop ~ `print` phải nằm trong vòng lặp :: Then it would print after every value. ~ Khi đó nó sẽ in sau mỗi giá trị.
+
+# py-func
+? What is the value of `y`? ~ Giá trị của `y` là gì?
+```
+def f(x):
+    print(x + 1)
+
+y = f(4)
+```
++ `None` ~ = :: 5 appears on the screen, but nothing is **returned**. ~ Số 5 hiện trên màn hình, nhưng không có gì được **trả về**.
+- `5` :: That needs `return x + 1`. ~ Muốn vậy phải viết `return x + 1`.
+- an error ~ báo lỗi :: The call is allowed. The error comes later, for example in `y + 1`. ~ Lời gọi hợp lệ. Lỗi sẽ đến sau, ví dụ ở `y + 1`.
+? Inside a function you write `total = 0`. What happens to a variable `total` outside? ~ Trong hàm bạn viết `total = 0`. Biến `total` bên ngoài sẽ thế nào?
++ nothing, the inner one is local ~ không sao, biến bên trong là cục bộ :: Two different labels with the same name. ~ Hai nhãn khác nhau cùng tên.
+- it becomes 0, too ~ cũng thành 0 :: Only if you write `global total`, and that is rarely a good idea. ~ Chỉ khi viết `global total`, và hiếm khi nên làm vậy.
+- it is deleted ~ bị xóa :: The outer variable is untouched. ~ Biến bên ngoài không bị đụng tới.
+
+# py-debug
+? The last line says `KeyError: 'Cups'`. What do you check first? ~ Dòng cuối ghi `KeyError: 'Cups'`. Kiểm tra gì trước?
++ the exact column names, `df.columns` ~ tên cột chính xác, `df.columns` :: Maybe it is `cups` or `Cups ` with a space. ~ Có thể là `cups` hoặc `Cups ` có dấu cách.
+- whether the values are numbers ~ các giá trị có phải là số không :: That would give a TypeError or ValueError. ~ Cái đó sẽ cho TypeError hoặc ValueError.
+- whether the file is too large ~ file có quá lớn không :: The size has nothing to do with a key. ~ Kích thước không liên quan tới khóa.
+? A program runs without any error, but the mean is wrong. What helps most? ~ Chương trình chạy không lỗi nhưng trung bình sai. Cách nào có ích nhất?
++ test it on three values you can compute by hand ~ thử với ba giá trị tính tay được :: Then you know where the first wrong number appears. ~ Khi đó bạn biết con số sai đầu tiên xuất hiện ở đâu.
+- put `try` and `except` around it ~ bọc nó trong `try` và `except` :: There is no exception to catch. ~ Không có ngoại lệ nào để bắt.
+- run it again on a faster computer ~ chạy lại trên máy nhanh hơn :: The same code gives the same wrong number. ~ Cùng code cho cùng con số sai.
+
+# r-py
+? In R, `x <- c(5, 8, 13)`. What does `x[-1]` give? ~ Trong R, `x <- c(5, 8, 13)`. `x[-1]` cho gì?
++ `8 13` :: A negative index in R **drops** that position. ~ Chỉ số âm trong R **bỏ** vị trí đó.
+- `13` :: That is what Python gives. ~ Đó là kết quả của Python.
+- `5` :: That is `x[1]` in R. ~ Đó là `x[1]` trong R.
+? You move a table from R to Python. The R code uses `df[2:4, ]`. The same rows in pandas are ~ Bạn chuyển bảng từ R sang Python. Code R dùng `df[2:4, ]`. Cùng các dòng đó trong pandas là
++ `df.iloc[1:4]` :: Start one lower, and the end is not included. ~ Bắt đầu thấp hơn một, và không tính đầu cuối.
+- `df.iloc[2:4]` :: These are the third and fourth row only. ~ Đây chỉ là dòng thứ ba và thứ tư.
+- `df.iloc[1:3]` :: One row is missing at the end. ~ Thiếu một dòng ở cuối.
+=! list(range(1,11))[1:4]==[2,3,4]
+
+# io-files
+? After `read_csv` the column `price` has the type `object`. What is the likely reason? ~ Sau `read_csv`, cột `price` có kiểu `object`. Lý do dễ gặp nhất là gì?
++ Some entries are not plain numbers ~ Vài ô không phải số thuần :: One “unknown”, “4 USD” or “3,50” is enough. ~ Chỉ cần một ô “unknown”, “4 USD” hoặc “3,50”.
+- The prices are too large ~ Giá quá lớn :: Large numbers are still numbers. ~ Số lớn vẫn là số.
+- The column has missing values ~ Cột có giá trị thiếu :: Empty cells give `NaN`, and the column stays `float`. ~ Ô trống cho `NaN`, và cột vẫn là `float`.
+? Why should zip codes be read as text? ~ Vì sao nên đọc mã bưu điện dưới dạng chữ?
++ Leading zeros disappear in numbers ~ Số 0 ở đầu sẽ biến mất nếu là số :: And nobody computes a mean zip code. ~ Và không ai tính trung bình mã bưu điện.
+- Text needs less memory ~ Chữ tốn ít bộ nhớ hơn :: It usually needs more. ~ Thường là tốn nhiều hơn.
+- pandas cannot store five digits ~ pandas không lưu được năm chữ số :: It can store far larger numbers. ~ Nó lưu được số lớn hơn nhiều.
+
+# c1-contain
+? You must check a million times whether a name is in a collection. Which container? ~ Bạn phải kiểm tra một triệu lần xem một tên có trong tập hợp không. Dùng gì?
++ `set` ~ = :: Membership in a set does not depend on its size. ~ Kiểm tra trong set không phụ thuộc vào kích thước.
+- `list` ~ = :: It is searched from the front every time. ~ Mỗi lần đều phải dò từ đầu.
+- `tuple` ~ = :: Same as a list, and it cannot change. ~ Giống list, chỉ là không đổi được.
+? What does `{k: v for k, v in d.items() if v > 5}` produce? ~ `{k: v for k, v in d.items() if v > 5}` tạo ra gì?
++ a dictionary with the large values ~ một dictionary với các giá trị lớn :: Curly brackets with a colon: a dictionary. ~ Ngoặc nhọn có dấu hai chấm: một dictionary.
+- a set of the keys that pass ~ một tập các khóa đạt điều kiện :: That would be `{k for ...}` without a colon. ~ Đó là `{k for ...}` không có dấu hai chấm.
+- a list of pairs that pass ~ một danh sách các cặp đạt :: That would need square brackets and `(k, v)`. ~ Cái đó cần ngoặc vuông và `(k, v)`.
+
+# c1-oop
+? In `m.fit(X, y)`, what does Python hand to the parameter `self`? ~ Trong `m.fit(X, y)`, Python đưa gì vào tham số `self`?
++ the object `m` ~ object `m` :: `m.fit(X, y)` is the same as `Model.fit(m, X, y)`. ~ `m.fit(X, y)` giống như `Model.fit(m, X, y)`.
+- the class `Model` ~ class `Model` :: The class is only the plan. ~ Class chỉ là bản thiết kế.
+- the table `X` ~ bảng `X` :: `X` is the next parameter. ~ `X` là tham số tiếp theo.
+? What is `Counter("banana")["a"]`? ~ `Counter("banana")["a"]` là gì?
++ `3` :: A Counter goes through the letters and counts. ~ Counter duyệt qua các chữ và đếm.
+- `1` :: That is the position of the first a. ~ Đó là vị trí của chữ a đầu tiên.
+- an error, a string cannot be counted ~ báo lỗi, không đếm được chuỗi :: Anything you can loop over works. ~ Cái gì lặp được thì đều dùng được.
+=! 'banana'.count('a')==3
+
+# c1-fit
+? A model predicts 10, 12, 20 for the true values 11, 12, 17. What is the MSE? ~ Mô hình dự đoán 10, 12, 20 cho các giá trị thật 11, 12, 17. MSE là bao nhiêu?
++ $\frac{10}3$ :: Errors 1, 0, $-3$. Squares $1+0+9$, divided by 3. ~ Sai số 1, 0, $-3$. Bình phương $1+0+9$, chia 3.
+- $\frac43$ :: That averages the sizes without squaring: the MAE. ~ Đó là trung bình độ lớn mà không bình phương: MAE.
+- $10$ :: The division by the number of rows is missing. ~ Thiếu phép chia cho số dòng.
+=! abs((1+0+9)/3-10/3)<1e-9
+? A model has $R^2=-0.2$ on the test data. What does it mean? ~ Mô hình có $R^2=-0.2$ trên dữ liệu test. Nghĩa là gì?
++ It is worse than always predicting the mean ~ Nó tệ hơn việc luôn dự đoán trung bình :: The MSE is 1.2 times that of the baseline. ~ MSE gấp 1.2 lần của mốc so sánh.
+- The formula was used wrongly ~ Đã dùng sai công thức :: On **new** data negative values are possible. ~ Trên dữ liệu **mới** có thể ra số âm.
+- $x$ and $y$ are negatively related ~ $x$ và $y$ quan hệ nghịch :: The direction shows in the slope, not in $R^2$. ~ Chiều quan hệ nằm ở độ dốc, không ở $R^2$.
+
+# p2-rel
+? The rows (temp 60, cups 12) and (temp 60, cups 17) are in your data. What follows? ~ Dữ liệu có hai dòng (temp 60, cups 12) và (temp 60, cups 17). Suy ra gì?
++ cups is no function of temp alone ~ cups không phải là hàm chỉ của temp :: One input with two outputs. We model it as function plus error. ~ Một đầu vào có hai đầu ra. Ta mô hình nó thành hàm cộng sai số.
+- One of the two rows must be wrong ~ Một trong hai dòng phải sai :: Different days at the same temperature are normal. ~ Các ngày khác nhau cùng nhiệt độ là chuyện bình thường.
+- temp and cups are unrelated ~ temp và cups không liên quan :: There may still be a clear trend. ~ Vẫn có thể có xu hướng rõ ràng.
+? What does a seed do? ~ Seed làm gì?
++ It makes the same “random” numbers come again ~ Làm cho cùng các số “ngẫu nhiên” xuất hiện lại :: So others can repeat your result exactly. ~ Nhờ vậy người khác lặp lại được đúng kết quả của bạn.
+- It makes the numbers more random ~ Làm các số ngẫu nhiên hơn :: They are as random as before, only repeatable. ~ Chúng ngẫu nhiên như cũ, chỉ là lặp lại được.
+- It removes the influence of luck ~ Loại bỏ ảnh hưởng của may rủi :: One seed is still one lucky or unlucky draw. ~ Một seed vẫn chỉ là một lần may hoặc rủi.
+
+# p2-sim
+? 400 simulated games give a win share of 0.5. The standard error is about ~ 400 ván mô phỏng cho tỷ lệ thắng 0.5. Sai số chuẩn khoảng
++ $0.025$ :: $\sqrt{0.5\cdot0.5/400}$. ~ $\sqrt{0.5\cdot0.5/400}$.
+- $0.5$ :: That is the sd of a single game. ~ Đó là sd của một ván.
+- $0.000625$ :: The root is missing. ~ Thiếu dấu căn.
+=! abs(sqrt(.25/400)-.025)<1e-9
+? `(rolls == 6).any(axis=1).mean()` with one game per row computes ~ `(rolls == 6).any(axis=1).mean()`, mỗi dòng một ván, tính
++ the share of games with at least one 6 ~ tỷ lệ ván có ít nhất một mặt 6 :: `any` asks per row, `mean` counts the True values as a share. ~ `any` hỏi theo dòng, `mean` tính tỷ lệ các giá trị True.
+- the share of sixes among all dice ~ tỷ lệ mặt 6 trong mọi xúc xắc :: That would be `(rolls == 6).mean()`. ~ Đó là `(rolls == 6).mean()`.
+- the mean number of sixes per game ~ số mặt 6 trung bình mỗi ván :: That needs `sum(axis=1)` instead of `any`. ~ Cái đó cần `sum(axis=1)` thay cho `any`.
+
+# np-axis
+? `A` has shape `(3, 5)`. What is the shape of `A.sum(axis=0)`? ~ `A` có shape `(3, 5)`. Shape của `A.sum(axis=0)` là gì?
++ `(5,)` :: Axis 0 (the 3 rows) disappears. ~ Trục 0 (3 dòng) biến mất.
+- `(3,)` :: That is `axis=1`. ~ Đó là `axis=1`.
+- `(1, 5)` :: Only with `keepdims=True`. ~ Chỉ khi có `keepdims=True`.
+=! np.ones((3,5)).sum(axis=0).shape==(5,)
+? Which pair of shapes can **not** be broadcast? ~ Cặp shape nào **không** broadcast được?
++ `(4, 3)` and `(4,)` ~ `(4, 3)` và `(4,)` :: Compared from the right: 3 against 4. ~ So từ bên phải: 3 với 4.
+- `(4, 3)` and `(3,)` ~ `(4, 3)` và `(3,)` :: 3 fits 3, the missing size is stretched. ~ 3 khớp 3, chiều thiếu được kéo giãn.
+- `(4, 3)` and `(4, 1)` ~ `(4, 3)` và `(4, 1)` :: The 1 is stretched to 3. ~ Số 1 được kéo giãn thành 3.
+
+# np-mask
+? `x = np.array([3, 8, 5, 10])`. What is `x[x > 4].sum()`? ~ `x = np.array([3, 8, 5, 10])`. `x[x > 4].sum()` là gì?
++ `23` :: The values 8, 5, 10 stay. ~ Giữ lại 8, 5, 10.
+- `3` :: That is `(x > 4).sum()`: it counts. ~ Đó là `(x > 4).sum()`: nó đếm.
+- `26` :: That is the sum of all values. ~ Đó là tổng mọi giá trị.
+=! 8+5+10==23
+? Why does `x[x > 2 and x < 9]` give an error? ~ Vì sao `x[x > 2 and x < 9]` báo lỗi?
++ `and` wants one single True or False ~ `and` cần đúng một giá trị True hoặc False :: For arrays write `(x > 2) & (x < 9)`. ~ Với mảng phải viết `(x > 2) & (x < 9)`.
+- Two conditions are never allowed ~ Không bao giờ được dùng hai điều kiện :: They are, with `&` and `|`. ~ Được, với `&` và `|`.
+- `x < 9` must come first ~ `x < 9` phải đứng trước :: The order does not matter. ~ Thứ tự không quan trọng.
+
+# pd-loc
+? The index is 0, 1, 2, 3, 4. How many rows give `df.loc[1:3]` and `df.iloc[1:3]`? ~ Index là 0, 1, 2, 3, 4. `df.loc[1:3]` và `df.iloc[1:3]` cho bao nhiêu dòng?
++ $3$ and $2$ ~ $3$ và $2$ :: `loc` includes the end label, `iloc` does not include the end position. ~ `loc` tính cả nhãn cuối, `iloc` không tính vị trí cuối.
+- $2$ and $2$ ~ $2$ và $2$ :: Labels are different from positions. ~ Nhãn khác với vị trí.
+- $2$ and $3$ ~ $2$ và $3$ :: It is the other way round. ~ Ngược lại mới đúng.
+? Which line changes `df` safely? ~ Dòng nào sửa `df` một cách an toàn?
++ `df.loc[df["x"] < 0, "x"] = 0` :: One single `loc` with rows and column. ~ Một `loc` duy nhất với dòng và cột.
+- `df[df["x"] < 0]["x"] = 0` :: The first bracket makes a copy, and the copy is changed. ~ Ngoặc đầu tạo bản sao, và chỉ bản sao bị sửa.
+- `df["x"][df["x"] < 0] == 0` :: `==` compares, it does not assign. ~ `==` là so sánh, không phải gán.
+
+# cl-repair
+? `pd.to_numeric(s, errors="coerce")` meets the text “twelve”. What happens? ~ `pd.to_numeric(s, errors="coerce")` gặp chữ “twelve”. Chuyện gì xảy ra?
++ It becomes `NaN`, without a message ~ Nó thành `NaN`, không có thông báo :: So count the missing values before and after. ~ Vì vậy hãy đếm giá trị thiếu trước và sau.
+- It becomes 12 ~ Nó thành 12 :: Python does not read number words. ~ Python không đọc được số viết bằng chữ.
+- The program stops with an error ~ Chương trình dừng và báo lỗi :: That is the default, `errors="raise"`. ~ Đó là mặc định, `errors="raise"`.
+? An age column contains $-1$ and 999. The best repair is ~ Cột tuổi có $-1$ và 999. Cách sửa tốt nhất là
++ mark them as missing ~ đánh dấu là giá trị thiếu :: They are codes for “unknown”, not ages. ~ Chúng là mã cho “không biết”, không phải tuổi.
+- replace them by 0 ~ thay bằng 0 :: Then you invent newborn babies, and the mean drops. ~ Như vậy là bịa ra trẻ sơ sinh, và trung bình tụt xuống.
+- delete the whole column ~ xóa cả cột :: The other ages are fine. ~ Các tuổi khác vẫn ổn.
+
+# st-center
+? Salaries: 40, 42, 45, 48, 300 (thousand). Which number describes a typical person? ~ Lương: 40, 42, 45, 48, 300 (nghìn). Con số nào mô tả người điển hình?
++ the median, 45 ~ trung vị, 45 :: The mean is 95, and nobody earns anything close to it. ~ Trung bình là 95, mà không ai có lương gần mức đó.
+- the mean, 95 ~ trung bình, 95 :: One value pulled it far away from the other four. ~ Một giá trị đã kéo nó ra xa bốn giá trị còn lại.
+- the maximum, 300 ~ giá trị lớn nhất, 300 :: That is the exception. ~ Đó là ngoại lệ.
+=! mean([40,42,45,48,300])==95 if 'mean' in globals() else (40+42+45+48+300)/5==95
+? $Q_1=20$, $Q_3=30$. Which value lies **outside** the fences? ~ $Q_1=20$, $Q_3=30$. Giá trị nào nằm **ngoài** hàng rào?
++ $46$ :: IQR $=10$, fences at $20-15=5$ and $30+15=45$. ~ IQR $=10$, hàng rào tại $20-15=5$ và $30+15=45$.
+- $6$ :: The lower fence is 5. ~ Hàng rào dưới là 5.
+- $44$ :: The upper fence is 45. ~ Hàng rào trên là 45.
+=! 30+1.5*10==45 and 20-1.5*10==5
+? You add 10 to every value. What changes? ~ Bạn cộng 10 vào mọi giá trị. Cái gì thay đổi?
++ mean and median, but not the sd ~ trung bình và trung vị, nhưng sd thì không :: The picture only moves. ~ Hình chỉ dời đi.
+- mean, median and sd ~ trung bình, trung vị và sd :: All distances between values stay the same. ~ Mọi khoảng cách giữa các giá trị giữ nguyên.
+- only the mean ~ chỉ trung bình :: The middle value moves along, too. ~ Giá trị ở giữa cũng dời theo.
+
+# st-corr
+? $r=0$ between $x$ and $y$. Which statement is safe? ~ $r=0$ giữa $x$ và $y$. Câu nào chắc chắn?
++ There is no **straight-line** relation ~ Không có quan hệ **đường thẳng** :: A perfect U-shape can have $r=0$. Look at the plot. ~ Một hình chữ U hoàn hảo vẫn có thể có $r=0$. Hãy nhìn đồ thị.
+- $x$ and $y$ are independent ~ $x$ và $y$ độc lập :: Independent implies $r=0$, not the other way round. ~ Độc lập kéo theo $r=0$, không phải ngược lại.
+- The data are useless ~ Dữ liệu vô dụng :: A curve may fit perfectly. ~ Một đường cong có thể khớp hoàn hảo.
+? You change $x$ from meters to centimeters. What happens to covariance and correlation? ~ Bạn đổi $x$ từ mét sang centimet. Hiệp phương sai và tương quan sẽ thế nào?
++ cov times 100, $r$ unchanged ~ cov nhân 100, $r$ không đổi :: The sds remove the units. ~ Phép chia cho sd loại bỏ đơn vị.
+- both times 100 ~ cả hai nhân 100 :: $r$ could then be larger than 1. ~ Khi đó $r$ có thể lớn hơn 1.
+- both unchanged ~ cả hai không đổi :: Covariance carries the units of $x$ and $y$. ~ Hiệp phương sai mang đơn vị của $x$ và $y$.
+
+# st-clt
+? A sample of 100 has sd 20. What is the standard error of the mean? ~ Mẫu 100 giá trị có sd 20. Sai số chuẩn của trung bình là
++ $2$ :: $20/\sqrt{100}$. ~ $20/\sqrt{100}$.
+- $0.2$ :: That divides by 100, not by its root. ~ Đó là chia cho 100, không phải cho căn của nó.
+- $20$ :: That is the spread of single values. ~ Đó là độ phân tán của từng giá trị.
+=! 20/sqrt(100)==2
+? You double the sample size. Which statement is right? ~ Bạn tăng gấp đôi cỡ mẫu. Câu nào đúng?
++ The sd stays about the same, the SE shrinks ~ sd gần như giữ nguyên, SE nhỏ lại :: The people do not change, your knowledge of the mean gets better. ~ Con người không đổi, chỉ là bạn biết trung bình rõ hơn.
+- Both shrink by half ~ Cả hai giảm một nửa :: The SE shrinks by $\sqrt2$ only. ~ SE chỉ giảm $\sqrt2$ lần.
+- The data become more normal ~ Dữ liệu trở nên chuẩn hơn :: The **means** do, not the data. ~ Các **trung bình** mới vậy, không phải dữ liệu.
+
+# cl-missing
+? People with a high income often skip the income question. This is ~ Người thu nhập cao thường bỏ trống câu hỏi thu nhập. Đây là
++ MNAR ~ = :: The reason is the missing value itself. ~ Lý do nằm ở chính giá trị bị thiếu.
+- MCAR ~ = :: Then it would be pure accident. ~ Khi đó phải là ngẫu nhiên hoàn toàn.
+- MAR ~ = :: Then another **observed** column would explain it, such as age. ~ Khi đó một cột **quan sát được** khác giải thích nó, ví dụ tuổi.
+? You fill 30% missing values with the column mean. What gets distorted? ~ Bạn điền 30% giá trị thiếu bằng trung bình cột. Cái gì bị méo?
++ spread and correlations become too small ~ độ phân tán và tương quan bị nhỏ đi :: Many identical values in the middle pretend that nothing varies. ~ Nhiều giá trị giống nhau ở giữa giả vờ như không có biến động.
+- the mean becomes too large ~ trung bình bị lớn hơn :: The mean is exactly what does **not** change. ~ Trung bình chính là thứ **không** thay đổi.
+- nothing, the data are complete now ~ không gì cả, dữ liệu đã đầy đủ :: Complete is not the same as correct. ~ Đầy đủ không có nghĩa là đúng.
+
+# cl-leak
+? Which step may use the **test** rows? ~ Bước nào được dùng các dòng **test**?
++ computing the final score, once ~ tính điểm cuối cùng, một lần :: Everything that is learned must come from the training rows. ~ Mọi thứ được học phải đến từ dòng huấn luyện.
+- computing the mean for filling gaps ~ tính trung bình để điền chỗ thiếu :: That number would carry test information into training. ~ Con số đó mang thông tin test vào huấn luyện.
+- choosing the best features ~ chọn đặc trưng tốt nhất :: Then the test has helped to build the model. ~ Khi đó tập test đã góp phần xây mô hình.
+? A model predicts tomorrow's hospital visits with 99.9% accuracy. One column is `discharge_date`. What is wrong? ~ Mô hình dự đoán bệnh nhân nhập viện ngày mai đúng 99.9%. Có cột `discharge_date` (ngày xuất viện). Sai ở đâu?
++ That column is known only after the event ~ Cột đó chỉ biết được sau sự kiện :: On the day of the prediction it would be empty. ~ Vào ngày dự đoán nó còn trống.
+- Dates cannot be used in models ~ Không dùng được ngày tháng trong mô hình :: They can, for example as weekday or month. ~ Dùng được, ví dụ thứ trong tuần hoặc tháng.
+- 99.9% is too low for hospitals ~ 99.9% là quá thấp cho bệnh viện :: Suspiciously high is the problem. ~ Vấn đề là cao một cách đáng ngờ.
+
+# pd-group
+? `df.groupby("city")["rent"].transform("mean")` gives ~ `df.groupby("city")["rent"].transform("mean")` cho
++ one value for every **row** ~ một giá trị cho mỗi **dòng** :: Each row gets the mean of its own city. ~ Mỗi dòng nhận trung bình của thành phố mình.
+- one value for every **city** ~ một giá trị cho mỗi **thành phố** :: That is `.agg("mean")`. ~ Đó là `.agg("mean")`.
+- one value for the whole table ~ một giá trị cho cả bảng :: That is `df["rent"].mean()`. ~ Đó là `df["rent"].mean()`.
+? City A: rents 500, 700 (2 rows). City B: 1000 (1 row). The mean of the group means is ~ Thành phố A: 500, 700 (2 dòng). Thành phố B: 1000 (1 dòng). Trung bình của các trung bình nhóm là
++ $800$, but the mean of all rows is $733$ ~ $800$, còn trung bình mọi dòng là $733$ :: $(600+1000)/2$ gives both cities the same weight. ~ $(600+1000)/2$ cho hai thành phố trọng số như nhau.
+- $733$, both ways are always equal ~ $733$, hai cách luôn bằng nhau :: Only if all groups have the same size. ~ Chỉ khi mọi nhóm cùng cỡ.
+- $1100$ ~ $1100$ :: That adds something twice. $(600+1000)/2=800$. ~ Đó là cộng lặp gì đó. $(600+1000)/2=800$.
+=! (600+1000)/2==800 and round((500+700+1000)/3)==733
+
+# pd-cross
+? `pd.crosstab(sex, answer, normalize="index")`. What adds up to 100%? ~ `pd.crosstab(sex, answer, normalize="index")`. Cái gì cộng lại thành 100%?
++ every row ~ mỗi dòng :: Of all women, which share said yes? ~ Trong số phụ nữ, bao nhiêu phần nói có?
+- every column ~ mỗi cột :: That is `normalize="columns"`. ~ Đó là `normalize="columns"`.
+- the whole table ~ cả bảng :: That is `normalize="all"`. ~ Đó là `normalize="all"`.
+? 20 of 25 smokers cough, 15 of 75 others cough. Of those who cough, what share smokes? ~ 20 trong 25 người hút thuốc bị ho, 15 trong 75 người khác bị ho. Trong số người ho, bao nhiêu phần hút thuốc?
++ $\frac{20}{35}$ :: Start from the group “cough”: $20+15$. ~ Xuất phát từ nhóm “ho”: $20+15$.
+- $\frac{20}{25}$ :: That is the share of coughing among smokers. ~ Đó là tỷ lệ ho trong số người hút thuốc.
+- $\frac{20}{100}$ :: That is the share of both among all people. ~ Đó là tỷ lệ cả hai trên tổng số người.
+
+# pd-merge
+? `left` has the keys a, b, b. `right` has the keys b, b, c. How many rows has the inner join? ~ `left` có khóa a, b, b. `right` có khóa b, b, c. Inner join có bao nhiêu dòng?
++ $4$ :: Every left b meets every right b: $2\cdot2$. ~ Mỗi b bên trái gặp mỗi b bên phải: $2\cdot2$.
+- $2$ :: Repeated keys multiply. ~ Khóa lặp lại thì nhân lên.
+- $3$ :: The a has no partner and disappears. ~ a không có bạn nên biến mất.
+? After a left join the table has more rows than the left table. Why? ~ Sau left join, bảng có nhiều dòng hơn bảng trái. Vì sao?
++ A key appears more than once on the right ~ Một khóa xuất hiện nhiều lần ở bên phải :: Then left rows are copied. ~ Khi đó dòng bên trái bị nhân bản.
+- Rows without a partner were added ~ Đã thêm các dòng không có bạn :: They keep exactly one row each, with NaN. ~ Mỗi dòng như vậy vẫn chỉ là một dòng, với NaN.
+- A left join always adds rows ~ Left join luôn thêm dòng :: With unique keys on the right the number stays the same. ~ Nếu khóa bên phải là duy nhất thì số dòng giữ nguyên.
+
+# pd-reshape
+? A wide table has 10 students and columns `name`, `math`, `bio`. After `melt(id_vars="name")` it has ~ Bảng rộng có 10 sinh viên và các cột `name`, `math`, `bio`. Sau `melt(id_vars="name")` nó có
++ 20 rows and 3 columns ~ 20 dòng và 3 cột :: One row for each student and subject: name, variable, value. ~ Mỗi sinh viên và môn một dòng: name, variable, value.
+- 10 rows and 3 columns ~ 10 dòng và 3 cột :: That is the wide table itself. ~ Đó chính là bảng rộng.
+- 30 rows and 2 columns ~ 30 dòng và 2 cột :: `name` is kept as an id, it is not melted. ~ `name` được giữ làm id, không bị melt.
+? `pivot` stops with “duplicate entries”. What does it tell you? ~ `pivot` dừng với thông báo “duplicate entries”. Nó cho biết gì?
++ Two rows want the same cell ~ Hai dòng muốn cùng một ô :: Decide what is right: a double, or `pivot_table` with a mean. ~ Hãy quyết định: đó là dòng trùng, hay dùng `pivot_table` với trung bình.
+- The table is too wide ~ Bảng quá rộng :: The width is no problem. ~ Độ rộng không phải là vấn đề.
+- There are missing values ~ Có giá trị thiếu :: Those give NaN, not an error. ~ Chúng cho NaN, không báo lỗi.
+
+# viz-choose
+? You compare the salaries of 5 professions, 200 people each. Best chart? ~ So lương của 5 nghề, mỗi nghề 200 người. Biểu đồ nào tốt nhất?
++ five box plots side by side ~ năm box plot cạnh nhau :: They show center, spread and outliers. ~ Chúng cho thấy trung tâm, độ phân tán và ngoại lai.
+- a pie chart with 5 pieces ~ biểu đồ tròn 5 phần :: A pie shows shares of one whole. Salaries are no shares. ~ Biểu đồ tròn cho thấy phần của một tổng. Lương không phải là phần.
+- a line through the 5 means ~ đường nối 5 trung bình :: A line suggests an order between professions. ~ Đường nối gợi ý một thứ tự giữa các nghề.
+? When is a pie chart acceptable? ~ Khi nào dùng biểu đồ tròn được?
++ 2 or 3 shares that add up to 100% ~ 2 hoặc 3 phần cộng lại thành 100% :: With more pieces nobody can compare the angles. Use bars. ~ Nhiều phần hơn thì không ai so được góc. Hãy dùng cột.
+- for a development over 12 months ~ cho diễn biến qua 12 tháng :: That is a line chart. ~ Đó là biểu đồ đường.
+- for the relation of two numbers ~ cho quan hệ của hai biến số :: That is a scatter plot. ~ Đó là biểu đồ điểm.
+
+# viz-hist
+? The mean is 52, the median 35. What shape do you expect? ~ Trung bình 52, trung vị 35. Bạn đoán hình dạng thế nào?
++ a long tail to the right ~ đuôi dài về bên phải :: A few large values pull the mean up. ~ Vài giá trị lớn kéo trung bình lên.
+- a long tail to the left ~ đuôi dài về bên trái :: Then the mean would be below the median. ~ Khi đó trung bình phải thấp hơn trung vị.
+- a symmetric bell ~ hình chuông đối xứng :: Then the two would be almost equal. ~ Khi đó hai số gần bằng nhau.
+? A histogram with 3 bins shows one hill, with 15 bins two hills. What do you do? ~ Histogram 3 khoảng cho một đỉnh, 15 khoảng cho hai đỉnh. Bạn làm gì?
++ look for two groups in the data ~ tìm xem dữ liệu có hai nhóm không :: Three bins are too coarse to show them. ~ Ba khoảng thì quá thô để thấy chúng.
+- report one hill, it is simpler ~ báo cáo một đỉnh cho đơn giản :: The simple picture hides something real. ~ Hình đơn giản che mất điều có thật.
+- use 100 bins to be sure ~ dùng 100 khoảng cho chắc :: Then almost every bin holds 0 or 1 values. ~ Khi đó hầu như mỗi khoảng chỉ có 0 hoặc 1 giá trị.
+
+# t-tokens
+? Review A has “good” 6 times in 300 words, B 4 times in 100 words. Who says it more? ~ Đánh giá A có “good” 6 lần trong 300 từ, B có 4 lần trong 100 từ. Ai dùng nhiều hơn?
++ B: 4% against 2% ~ B: 4% so với 2% :: Compare rates, because the texts have different lengths. ~ So tỷ lệ, vì các văn bản dài khác nhau.
+- A: 6 against 4 ~ A: 6 so với 4 :: A is three times as long. ~ A dài gấp ba.
+- both the same ~ như nhau :: $6/300\ne4/100$. ~ $6/300\ne4/100$.
+? Why lower the case before counting? ~ Vì sao chuyển thành chữ thường trước khi đếm?
++ “Coffee” and “coffee” should count as one word ~ “Coffee” và “coffee” nên tính là một từ :: For Python they are different strings. ~ Với Python chúng là hai chuỗi khác nhau.
+- Python cannot count capital letters ~ Python không đếm được chữ hoa :: It can, but separately. ~ Đếm được, nhưng tách riêng.
+- It removes punctuation ~ Nó loại bỏ dấu câu :: That is another step. ~ Đó là một bước khác.
+
+# t-regex
+? Which pattern matches a time such as `09:45`? ~ Mẫu nào khớp với giờ như `09:45`?
++ `\d{2}:\d{2}` ~ = :: Two digits, a colon, two digits. ~ Hai chữ số, dấu hai chấm, hai chữ số.
+- `\d+` ~ = :: It finds 09 and 45 separately. ~ Nó tìm 09 và 45 tách rời.
+- `[0-9:]` ~ = :: That is one single character. ~ Đó chỉ là một ký tự.
+? `re.findall(r"a.c", "abc a.c ac")` gives ~ `re.findall(r"a.c", "abc a.c ac")` cho
++ `['abc', 'a.c']` ~ = :: The plain dot stands for exactly one character, whichever. ~ Dấu chấm thường thay cho đúng một ký tự bất kỳ.
+- `['a.c']` ~ = :: That needs `a\.c`. ~ Muốn vậy phải viết `a\.c`.
+- `['abc', 'a.c', 'ac']` ~ = :: In “ac” there is no character in between. ~ Trong “ac” không có ký tự nào ở giữa.
+=! __import__('re').findall(r"a.c","abc a.c ac")==['abc','a.c']
+
+# t-sent
+? “The service was not good.” A simple lexicon score without a negation rule gives ~ “The service was not good.” Điểm từ điển đơn giản không có quy tắc phủ định cho
++ a positive score ~ điểm dương :: It sees only the word “good”. ~ Nó chỉ thấy từ “good”.
+- a negative score ~ điểm âm :: “not” itself is usually not in the lexicon. ~ Bản thân “not” thường không có trong từ điển.
+- an error ~ báo lỗi :: It just adds up numbers. ~ Nó chỉ cộng các con số.
+? How do you find out whether your sentiment scores are any good? ~ Làm sao biết điểm cảm xúc của bạn có tốt không?
++ Read some texts and compare by hand ~ Đọc vài văn bản và so bằng tay :: Only human judgment tells you what the number means. ~ Chỉ phán đoán của người đọc mới cho biết con số nghĩa là gì.
+- Check that the mean score is 0 ~ Kiểm tra điểm trung bình bằng 0 :: Reviews may really be positive on average. ~ Các đánh giá có thể thật sự tích cực về trung bình.
+- Use a longer list of stop words ~ Dùng danh sách stop word dài hơn :: That changes the scores, it does not check them. ~ Cái đó thay đổi điểm chứ không kiểm tra chúng.
+
+# st-cov
+? What stands on the diagonal of a covariance matrix? ~ Trên đường chéo của ma trận hiệp phương sai là gì?
++ the variances ~ các phương sai :: The covariance of a column with itself. ~ Hiệp phương sai của một cột với chính nó.
+- only ones ~ toàn số 1 :: That is the **correlation** matrix. ~ Đó là ma trận **tương quan**.
+- the means ~ các trung bình :: They were subtracted before. ~ Chúng đã bị trừ trước đó.
+? $\text{cov}(x,y)=6$, $s_x=3$, $s_y=4$. What is $r$? ~ $\text{cov}(x,y)=6$, $s_x=3$, $s_y=4$. $r$ bằng bao nhiêu?
++ $0.5$ :: $\frac6{3\cdot4}$. ~ $\frac6{3\cdot4}$.
+- $2$ :: Upside down. $r$ is never above 1. ~ Bị ngược. $r$ không bao giờ vượt 1.
+- $0.24$ :: That divides by $s_x^2+s_y^2=25$. ~ Đó là chia cho $s_x^2+s_y^2=25$.
+=! 6/12==.5 and 6/25==.24
+
+# st-dist
+? $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$. Euclid and Manhattan distance are ~ $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$. Khoảng cách Euclid và Manhattan là
++ $5$ and $7$ ~ $5$ và $7$ :: $\sqrt{9+16}$ and $3+4$. ~ $\sqrt{9+16}$ và $3+4$.
+- $7$ and $5$ ~ $7$ và $5$ :: Walking around blocks is longer than flying. ~ Đi vòng theo khối phố dài hơn bay thẳng.
+- $25$ and $7$ ~ $25$ và $7$ :: The root is missing. ~ Thiếu dấu căn.
+? Two articles have the same mix of words, one is 10 times as long. Which measure calls them identical? ~ Hai bài báo có cùng tỷ lệ từ, một bài dài gấp 10. Thước đo nào coi chúng là giống hệt?
++ cosine similarity ~ độ tương tự cosine :: Same direction, so the cosine is 1. ~ Cùng hướng nên cosine bằng 1.
+- Euclidean distance ~ khoảng cách Euclid :: The longer vector lies far away. ~ Vector dài hơn nằm xa hơn.
+- Manhattan distance ~ khoảng cách Manhattan :: It also sees the different lengths. ~ Nó cũng thấy độ dài khác nhau.
+
+# ml-cost
+? One day in the data is a huge outlier. Which cost lets it influence the model least? ~ Dữ liệu có một ngày ngoại lai rất lớn. Hàm chi phí nào ít bị nó ảnh hưởng nhất?
++ MAE ~ = :: The error counts once, not squared. ~ Sai số được tính một lần, không bình phương.
+- MSE ~ = :: An error of 100 counts 10,000. ~ Sai số 100 được tính thành 10.000.
+- RMSE ~ = :: The root comes at the end. The minimum is at the same place as for MSE. ~ Căn chỉ lấy ở cuối. Điểm cực tiểu giống hệt MSE.
+? MSE is 36 (minutes squared). What do you tell your boss? ~ MSE là 36 (phút bình phương). Bạn nói gì với sếp?
++ “We are typically off by about 6 minutes” ~ “Thường lệch khoảng 6 phút” :: RMSE $=\sqrt{36}$ has the unit of $y$. ~ RMSE $=\sqrt{36}$ có đơn vị của $y$.
+- “We are typically off by 36 minutes” ~ “Thường lệch khoảng 36 phút” :: The unit is minutes squared. ~ Đơn vị là phút bình phương.
+- “36% of the predictions are wrong” ~ “36% dự đoán bị sai” :: MSE is no percentage. ~ MSE không phải phần trăm.
+
+# ml-gd
+? $J(\theta)=\theta^2$, $\theta=4$, $\alpha=0.1$. The next value is ~ $J(\theta)=\theta^2$, $\theta=4$, $\alpha=0.1$. Giá trị tiếp theo là
++ $3.2$ :: The slope is $2\cdot4=8$, and $4-0.1\cdot8$. ~ Độ dốc là $2\cdot4=8$, và $4-0.1\cdot8$.
+- $4.8$ :: The sign: walk **against** the slope. ~ Sai dấu: phải đi **ngược** độ dốc.
+- $2.4$ :: That uses $J=16$ instead of the slope 8. ~ Đó là dùng $J=16$ thay vì độ dốc 8.
+=! abs(4-.1*8-3.2)<1e-9 and abs(4-.1*16-2.4)<1e-9
+? The cost jumps up and down and grows. What do you change? ~ Chi phí nhảy lên xuống và lớn dần. Bạn thay đổi gì?
++ a smaller learning rate ~ learning rate nhỏ hơn :: The steps jump over the valley. ~ Các bước nhảy qua khỏi thung lũng.
+- a larger learning rate ~ learning rate lớn hơn :: Then it explodes even faster. ~ Khi đó nó bùng nổ còn nhanh hơn.
+- more steps ~ nhiều bước hơn :: Every step makes it worse. ~ Mỗi bước lại làm tệ hơn.
+
+# c7-diff
+? $J(\theta)=\theta^2$ at $\theta=3$ with $h=0.1$. The forward difference quotient is ~ $J(\theta)=\theta^2$ tại $\theta=3$ với $h=0.1$. Tỷ sai phân tiến là
++ $6.1$ :: $(9.61-9)/0.1$. The true slope is 6, the error is $h$. ~ $(9.61-9)/0.1$. Độ dốc thật là 6, sai số bằng $h$.
+- $0.61$ :: The division by $h$ is missing. ~ Thiếu phép chia cho $h$.
+- $6$ exactly ~ đúng $6$ :: Only for $h\to0$, or with the central formula. ~ Chỉ khi $h\to0$, hoặc với công thức đối xứng.
+=! abs((3.1**2-9)/.1-6.1)<1e-9
+? What is special about a **convex** cost function? ~ Hàm chi phí **lồi** có gì đặc biệt?
++ Every flat point is the global minimum ~ Mọi điểm phẳng đều là cực tiểu toàn cục :: Gradient descent cannot get stuck in a wrong valley. ~ Gradient descent không thể kẹt trong thung lũng sai.
+- It has no minimum ~ Nó không có cực tiểu :: A bowl has one. ~ Cái bát thì có.
+- One step is always enough ~ Luôn chỉ cần một bước :: That depends on the learning rate. ~ Điều đó phụ thuộc learning rate.
+
+# ml-overfit
+? Training error 1, test error 15. The model is probably ~ Sai số huấn luyện 1, sai số test 15. Mô hình có lẽ
++ too flexible ~ quá linh hoạt :: It learned the accidents of the training data. ~ Nó đã học cả những ngẫu nhiên của dữ liệu huấn luyện.
+- too simple ~ quá đơn giản :: Then the training error would be high, too. ~ Khi đó sai số huấn luyện cũng phải cao.
+- just right ~ vừa đúng :: The large gap says no. ~ Khoảng cách lớn cho biết là không.
+? You collect ten times as many training rows. Which part of the test error shrinks most? ~ Bạn thu thập gấp mười lần dữ liệu huấn luyện. Phần nào của sai số test giảm nhiều nhất?
++ the variance ~ phương sai (variance) :: With more data the fit hardly depends on single points. ~ Nhiều dữ liệu hơn thì mô hình ít phụ thuộc vào từng điểm.
+- the bias ~ độ chệch (bias) :: A straight line stays too stiff for a curve, however many points. ~ Đường thẳng vẫn quá cứng cho đường cong, bao nhiêu điểm cũng vậy.
+- the noise $\sigma^2$ ~ nhiễu $\sigma^2$ :: Nothing you do in the model changes it. ~ Không gì trong mô hình thay đổi được nó.
+
+# ml-ridge
+? You raise $\lambda$ in ridge regression. What happens? ~ Bạn tăng $\lambda$ trong ridge. Chuyện gì xảy ra?
++ more bias, less variance ~ bias tăng, variance giảm :: The coefficients are pulled towards 0. ~ Các hệ số bị kéo về 0.
+- less bias, more variance ~ bias giảm, variance tăng :: That is what a **smaller** $\lambda$ does. ~ Đó là tác dụng của $\lambda$ **nhỏ hơn**.
+- the training error falls ~ sai số huấn luyện giảm :: It can only rise, because least squares was already the best. ~ Nó chỉ có thể tăng, vì bình phương tối thiểu đã là tốt nhất.
+? 200 features, you believe that only about 5 matter. Which method fits? ~ 200 đặc trưng, bạn tin chỉ khoảng 5 cái quan trọng. Phương pháp nào hợp?
++ Lasso ~ = :: It sets most coefficients to exactly 0. ~ Nó đưa phần lớn hệ số về đúng 0.
+- Ridge ~ = :: It keeps all 200, only smaller. ~ Nó giữ cả 200, chỉ làm nhỏ đi.
+- least squares without penalty ~ bình phương tối thiểu không phạt :: With few rows it has no unique answer. ~ Khi ít dòng, nó không có nghiệm duy nhất.
+
+# c8-select
+? 10 features, forward selection until all are used. How many models are fitted? ~ 10 đặc trưng, chọn tiến cho tới khi dùng hết. Khớp bao nhiêu mô hình?
++ $55$ :: $10+9+\dots+1$. ~ $10+9+\dots+1$.
+- $1024$ :: That is the search over all subsets, $2^{10}$. ~ Đó là tìm trên mọi tập con, $2^{10}$.
+- $10$ :: That is the first round only. ~ Đó mới là vòng đầu.
+=! sum(range(1,11))==55
+? Why not stop when $R^2$ no longer rises? ~ Vì sao không dừng khi $R^2$ thôi tăng?
++ It rises with every feature, even random ones ~ Nó tăng với mọi đặc trưng, kể cả ngẫu nhiên :: Use cross validation, adjusted $R^2$ or AIC. ~ Hãy dùng cross validation, adjusted $R^2$ hoặc AIC.
+- It is too slow to compute ~ Nó tính quá chậm :: It is a by-product of every fit. ~ Nó có sẵn sau mỗi lần khớp.
+- It is only defined for one feature ~ Nó chỉ định nghĩa cho một đặc trưng :: It works for any number. ~ Nó dùng được với bao nhiêu cũng được.
+
+# ml-logit
+? $p=0.75$. What are the odds? ~ $p=0.75$. Odds là bao nhiêu?
++ $3$ :: $0.75/0.25$: three wins for one loss. ~ $0.75/0.25$: ba thắng một thua.
+- $0.75$ :: That is the probability. ~ Đó là xác suất.
+- $1.33$ :: That is $1/0.75$. ~ Đó là $1/0.75$.
+=! .75/.25==3
+? $b_1=0.7$ in a logistic regression, and $e^{0.7}\approx2$. One more unit of $x$ ~ $b_1=0.7$ trong hồi quy logistic, và $e^{0.7}\approx2$. Thêm một đơn vị $x$ thì
++ doubles the odds ~ odds tăng gấp đôi :: The log-odds go up by 0.7. ~ Log-odds tăng 0.7.
+- doubles the probability ~ xác suất tăng gấp đôi :: From $p=0.8$ that is impossible. ~ Từ $p=0.8$ thì không thể.
+- adds 0.7 to the probability ~ xác suất tăng thêm 0.7 :: It is added to the **log-odds**. ~ Nó được cộng vào **log-odds**.
+
+# ml-threshold
+? TP 30, FN 20, FP 10, TN 940. Recall and precision are ~ TP 30, FN 20, FP 10, TN 940. Recall và precision là
++ $0.60$ and $0.75$ ~ $0.60$ và $0.75$ :: $30/50$ of the real ones found, $30/40$ of my alarms right. ~ Tìm được $30/50$ ca thật, $30/40$ báo động là đúng.
+- $0.75$ and $0.60$ ~ $0.75$ và $0.60$ :: The two were exchanged. ~ Hai số bị đổi chỗ.
+- $0.97$ and $0.75$ ~ $0.97$ và $0.75$ :: 0.97 is the accuracy. ~ 0.97 là accuracy.
+=! 30/50==.6 and 30/40==.75 and (30+940)/1000==.97
+? Fraud is 0.1% of all payments. Which number is **useless** alone? ~ Gian lận chiếm 0.1% giao dịch. Con số nào **vô dụng** nếu đứng một mình?
++ accuracy ~ = :: “Never fraud” already reaches 99.9%. ~ “Không bao giờ gian lận” đã đạt 99.9%.
+- recall ~ = :: It says how many frauds are caught. ~ Nó cho biết bắt được bao nhiêu vụ gian lận.
+- precision ~ = :: It says how many alarms are real. ~ Nó cho biết bao nhiêu báo động là thật.
+
+# ml-cv
+? What is the purpose of the locked test set after cross validation? ~ Sau cross validation, tập test bị khóa dùng để làm gì?
++ one honest estimate for the final model ~ một ước lượng trung thực cho mô hình cuối :: The CV score of the winner is a little too good, because you chose the best. ~ Điểm CV của mô hình thắng hơi tốt quá, vì bạn đã chọn cái tốt nhất.
+- choosing between the best two models ~ chọn giữa hai mô hình tốt nhất :: Then it is no longer honest. ~ Khi đó nó không còn trung thực.
+- giving the model more training data ~ cho mô hình thêm dữ liệu huấn luyện :: Then nothing would be left for a test. ~ Khi đó không còn gì để kiểm tra.
+? 5-fold cross validation with 200 rows. How many rows train each model? ~ Cross validation 5 fold với 200 dòng. Mỗi mô hình học từ bao nhiêu dòng?
++ $160$ :: Four of the five folds with 40 rows each. ~ Bốn trong năm fold, mỗi fold 40 dòng.
+- $40$ :: That is the part for testing. ~ Đó là phần để kiểm tra.
+- $200$ :: Then no row would be new. ~ Khi đó không có dòng nào mới.
+=! 200*4/5==160
+
+# ml-km
+? The points 2, 4, 10, 12 have the centers 3 and 11. What is $W$? ~ Các điểm 2, 4, 10, 12 có tâm 3 và 11. $W$ là bao nhiêu?
++ $4$ :: Every point is 1 away: $1+1+1+1$. ~ Điểm nào cũng cách tâm 1: $1+1+1+1$.
+- $0$ :: Only if every point were a center. ~ Chỉ khi điểm nào cũng là tâm.
+- $64$ :: That is the squared distance between the centers. ~ Đó là bình phương khoảng cách giữa hai tâm.
+=! (2-3)**2+(4-3)**2+(10-11)**2+(12-11)**2==4
+? Two runs of KMeans with the same $k$ give different groups. Why? ~ Hai lần chạy KMeans với cùng $k$ cho nhóm khác nhau. Vì sao?
++ They started with different centers ~ Chúng bắt đầu từ các tâm khác nhau :: It stops at a local minimum. Keep the run with the smallest $W$. ~ Nó dừng ở cực tiểu địa phương. Giữ lần chạy có $W$ nhỏ nhất.
+- The data changed in between ~ Dữ liệu đã thay đổi giữa chừng :: The same data can give both results. ~ Cùng dữ liệu vẫn có thể cho cả hai kết quả.
+- $k$ is too small ~ $k$ quá nhỏ :: It happens for every $k$ above 1. ~ Điều này xảy ra với mọi $k$ lớn hơn 1.
+
+# ml-k
+? Why not simply take the $k$ with the smallest $W$? ~ Vì sao không lấy luôn $k$ có $W$ nhỏ nhất?
++ $W$ always falls when $k$ grows ~ $W$ luôn giảm khi $k$ tăng :: It even reaches 0 when every point is its own cluster. ~ Nó còn bằng 0 khi mỗi điểm là một cụm riêng.
+- $W$ is negative for large $k$ ~ $W$ âm khi $k$ lớn :: A sum of squares is never negative. ~ Tổng bình phương không bao giờ âm.
+- $W$ depends on the units ~ $W$ phụ thuộc đơn vị :: True, but the units are the same for every $k$. ~ Đúng, nhưng đơn vị giống nhau với mọi $k$.
+? A point has silhouette $-0.4$. What does it suggest? ~ Một điểm có silhouette $-0.4$. Điều đó gợi ý gì?
++ It is closer to another cluster ~ Nó gần một cụm khác hơn :: $b<a$: the neighbors next door are nearer. ~ $b<a$: hàng xóm bên cạnh gần hơn.
+- It lies on the border ~ Nó nằm ở ranh giới :: Then the value would be near 0. ~ Khi đó giá trị phải gần 0.
+- It is the center of its cluster ~ Nó là tâm cụm của mình :: Then the value would be large. ~ Khi đó giá trị phải lớn.
+
+# ml-pca
+? The eigenvalues of a correlation matrix are 2.4, 0.4, 0.2. The first component explains ~ Trị riêng của ma trận tương quan là 2.4, 0.4, 0.2. Thành phần đầu giải thích
++ $80\%$ :: $2.4/3$. ~ $2.4/3$.
+- $24\%$ :: Divide by the sum of the eigenvalues, 3. ~ Phải chia cho tổng các trị riêng, 3.
+- $33\%$ :: That would be equal shares. ~ Đó là khi chia đều.
+=! abs(2.4/3-.8)<1e-9
+? Height in cm and weight in tons, PCA without scaling. What happens? ~ Chiều cao tính bằng cm, cân nặng tính bằng tấn, PCA không chuẩn hóa. Chuyện gì xảy ra?
++ The first component is almost only height ~ Thành phần đầu gần như chỉ là chiều cao :: The column with the large numbers has the large variance. ~ Cột có số lớn thì có phương sai lớn.
+- PCA refuses to run ~ PCA không chịu chạy :: It runs, and gives a meaningless result. ~ Nó vẫn chạy và cho kết quả vô nghĩa.
+- Nothing, PCA does not depend on units ~ Không sao, PCA không phụ thuộc đơn vị :: It does. Standardize first. ~ Có phụ thuộc. Hãy chuẩn hóa trước.
+
+# ts-trend
+? Monthly sales with a yearly pattern. Which moving average shows the trend? ~ Doanh số theo tháng có chu kỳ năm. Trung bình trượt nào cho thấy xu hướng?
++ a window of 12 months ~ cửa sổ 12 tháng :: Every window then contains each month once. ~ Khi đó cửa sổ nào cũng chứa mỗi tháng một lần.
+- a window of 7 months ~ cửa sổ 7 tháng :: Some windows hold more summer months than others. ~ Vài cửa sổ chứa nhiều tháng hè hơn cửa sổ khác.
+- a window of 2 months ~ cửa sổ 2 tháng :: The yearly wave stays visible. ~ Sóng theo năm vẫn còn thấy rõ.
+? Why is a **centered** moving average no fair forecast? ~ Vì sao trung bình trượt **đặt giữa** không phải dự báo công bằng?
++ It uses values from the future ~ Nó dùng các giá trị ở tương lai :: On the day itself you do not have them. ~ Vào chính ngày đó bạn chưa có chúng.
+- It is not exact enough ~ Nó không đủ chính xác :: The problem is what it knows, not how exact it is. ~ Vấn đề là nó biết trước điều gì, không phải độ chính xác.
+- It removes the trend ~ Nó loại bỏ xu hướng :: It keeps the trend and removes the season. ~ Nó giữ xu hướng và loại bỏ mùa vụ.
+
+# ts-acf
+? Daily data show high bars at lags 7, 14, 21. What does that mean? ~ Dữ liệu theo ngày có cột cao ở lag 7, 14, 21. Nghĩa là gì?
++ a weekly pattern ~ chu kỳ theo tuần :: Each day resembles the same weekday before. ~ Mỗi ngày giống cùng thứ của tuần trước.
+- a rising trend ~ xu hướng tăng :: Then **all** small lags would be high. ~ Khi đó **mọi** lag nhỏ đều cao.
+- pure noise ~ chỉ là nhiễu :: Then almost all bars would lie inside the limits. ~ Khi đó hầu hết cột nằm trong giới hạn.
+? How do you split a time series into training and test? ~ Chia chuỗi thời gian thành phần huấn luyện và test thế nào?
++ the last part is the test ~ phần cuối là test :: As in real life: learn from the past, predict the future. ~ Như ngoài đời: học từ quá khứ, dự đoán tương lai.
+- random rows are the test ~ các dòng ngẫu nhiên là test :: Then the model sees the day before **and** after. ~ Khi đó mô hình thấy cả ngày trước **và** ngày sau.
+- the first part is the test ~ phần đầu là test :: That predicts the past from the future. ~ Như vậy là dự đoán quá khứ từ tương lai.
+
+# sql-query
+? You want cities with **more than 100 orders**. Where does the condition go? ~ Bạn muốn các thành phố có **hơn 100 đơn hàng**. Điều kiện đặt ở đâu?
++ `HAVING COUNT(*) > 100` ~ = :: It is a condition on groups. ~ Đó là điều kiện trên nhóm.
+- `WHERE COUNT(*) > 100` ~ = :: `WHERE` runs before the groups exist. ~ `WHERE` chạy trước khi có nhóm.
+- `ORDER BY COUNT(*) > 100` ~ = :: That only sorts. ~ Cái đó chỉ sắp xếp.
+? `SELECT AVG(tip) FROM bills` with the tips 4, NULL, 8 gives ~ `SELECT AVG(tip) FROM bills` với tip 4, NULL, 8 cho
++ $6$ :: NULL is skipped: $(4+8)/2$. ~ NULL bị bỏ qua: $(4+8)/2$.
+- $4$ :: That would count NULL as 0. ~ Đó là tính NULL như số 0.
+- `NULL` ~ = :: A sum with `+` would be NULL, aggregates skip it. ~ Phép `+` thì cho NULL, còn hàm gộp thì bỏ qua.
+
+# sql-join
+? Which query finds customers **without** any order? ~ Truy vấn nào tìm khách **không** có đơn hàng nào?
++ LEFT JOIN, then `WHERE o.id IS NULL` ~ LEFT JOIN, rồi `WHERE o.id IS NULL` :: The left join keeps them, with NULL on the right. ~ LEFT JOIN giữ họ lại, với NULL ở bên phải.
+- INNER JOIN, then `WHERE o.id IS NULL` ~ INNER JOIN, rồi `WHERE o.id IS NULL` :: The inner join has already removed them. ~ INNER JOIN đã bỏ họ rồi.
+- LEFT JOIN, then `WHERE o.id = NULL` ~ LEFT JOIN, rồi `WHERE o.id = NULL` :: `= NULL` is never true. Write `IS NULL`. ~ `= NULL` không bao giờ đúng. Phải viết `IS NULL`.
+? Customer Chi has no orders. After a LEFT JOIN, what do `COUNT(*)` and `COUNT(o.id)` give for her? ~ Khách Chi không có đơn nào. Sau LEFT JOIN, `COUNT(*)` và `COUNT(o.id)` cho Chi là bao nhiêu?
++ $1$ and $0$ ~ $1$ và $0$ :: She has one row, but its order id is NULL. ~ Chi có một dòng, nhưng id đơn hàng là NULL.
+- $0$ and $0$ ~ $0$ và $0$ :: The row itself exists. ~ Bản thân dòng đó vẫn tồn tại.
+- $1$ and $1$ ~ $1$ và $1$ :: `COUNT(column)` skips NULL. ~ `COUNT(cột)` bỏ qua NULL.
+
+# p10-work
+? Names were removed, but birth date, zip code and sex stay in the data. The data are ~ Đã xóa tên, nhưng ngày sinh, mã bưu điện và giới tính vẫn còn. Dữ liệu này
++ still personal: many people can be identified ~ vẫn là dữ liệu cá nhân: nhận ra được nhiều người :: The combination is often unique. ~ Tổ hợp đó thường là duy nhất.
+- anonymous, because the names are gone ~ đã ẩn danh, vì không còn tên :: Other lists contain the same three facts together with names. ~ Danh sách khác chứa cùng ba thông tin đó kèm tên.
+- anonymous, if the file is small ~ đã ẩn danh, nếu file nhỏ :: In a small file single persons are even easier to find. ~ File nhỏ thì càng dễ tìm ra từng người.
+? Which chart title helps the reader most? ~ Tiêu đề biểu đồ nào giúp người đọc nhất?
++ “Sales fall by a third on rainy days” ~ “Doanh số giảm một phần ba vào ngày mưa” :: It states the message. ~ Nó nói ra thông điệp.
+- “Sales and weather” ~ “Doanh số và thời tiết” :: It names the axes, the reader must search for the message. ~ Nó chỉ gọi tên các trục, người đọc phải tự tìm thông điệp.
+- “Figure 3” ~ “Hình 3” :: It says nothing. ~ Nó không nói gì.
+
+# c2-code
+? `A` is a $3\times3$ array. What does `A * A` compute? ~ `A` là mảng $3\times3$. `A * A` tính gì?
++ the square of every entry ~ bình phương từng phần tử :: Cell by cell. The matrix product is `A @ A`. ~ Từng ô một. Tích ma trận là `A @ A`.
+- the matrix product $A^2$ ~ tích ma trận $A^2$ :: That is `A @ A`. ~ Đó là `A @ A`.
+- an error ~ báo lỗi :: The shapes agree, so it runs without a warning. ~ Shape khớp nhau nên nó chạy mà không cảnh báo.
+? You need $\mathbf x$ with $A\mathbf x=\mathbf b$. Which line is best? ~ Bạn cần $\mathbf x$ với $A\mathbf x=\mathbf b$. Dòng nào tốt nhất?
++ `np.linalg.solve(A, b)` ~ = :: Elimination: faster and more exact than an inverse. ~ Dùng phép khử: nhanh và chính xác hơn nghịch đảo.
+- `np.linalg.inv(A) * b` ~ = :: `*` works cell by cell. That is not even a product with $\mathbf b$. ~ `*` làm từng ô. Đó còn không phải là tích với $\mathbf b$.
+- `b / A` ~ = :: Divides cell by cell. ~ Chia từng ô.
+
+# c3-norm
+? Scores have mean 70 and sd 8. About which share lies between 62 and 78? ~ Điểm có trung bình 70 và sd 8. Khoảng bao nhiêu phần nằm giữa 62 và 78?
++ $68\%$ :: One sd to each side. ~ Một sd về mỗi phía.
+- $95\%$ :: That is two sds: 54 to 86. ~ Đó là hai sd: 54 tới 86.
+- $50\%$ :: That would be about $\pm0.67$ sd. ~ Đó là khoảng $\pm0.67$ sd.
+? Anna: 80 in a test with mean 70, sd 5. Ben: 85 with mean 70, sd 10. Who did better compared with the group? ~ Anna: 80 điểm, bài thi có trung bình 70, sd 5. Ben: 85, trung bình 70, sd 10. So với nhóm, ai tốt hơn?
++ Anna, $z=2$ against $1.5$ ~ Anna, $z=2$ so với $1.5$ :: Count the distance in sds. ~ Đếm khoảng cách theo sd.
+- Ben, 85 is more than 80 ~ Ben, 85 lớn hơn 80 :: The second test spreads the scores more. ~ Bài thi sau có điểm phân tán hơn.
+- both the same ~ như nhau :: $10/5=2$, but $15/10=1.5$. ~ $10/5=2$, nhưng $15/10=1.5$.
+=! (80-70)/5==2 and (85-70)/10==1.5
+
+# c4-view
+? `a = np.zeros(5)`, `b = a[:2]`, `b[0] = 9`. What is `a[0]`? ~ `a = np.zeros(5)`, `b = a[:2]`, `b[0] = 9`. `a[0]` là gì?
++ `9.0` :: The slice is a window onto the same memory. ~ Lát cắt là cửa sổ nhìn vào cùng vùng nhớ.
+- `0.0` :: True for a Python **list**, not for an array. ~ Đúng với **list** của Python, không phải với mảng.
+- an error ~ báo lỗi :: Writing through a view is allowed. ~ Được phép ghi qua view.
+? Which of these gives an independent copy? ~ Cách nào cho một bản sao độc lập?
++ `a[a > 0]` ~ = :: A mask always makes a copy. ~ Mặt nạ luôn tạo bản sao.
+- `a[1:4]` ~ = :: A slice is a view. ~ Lát cắt là view.
+- `b = a` ~ = :: Only a second label. ~ Chỉ là nhãn thứ hai.
+
+# c6-scale
+? Which method does **not** need scaled features? ~ Phương pháp nào **không** cần chuẩn hóa đặc trưng?
++ a decision tree ~ cây quyết định :: It only asks “larger than?”, column by column. ~ Nó chỉ hỏi “lớn hơn?” ở từng cột.
+- KNN ~ = :: Distances are ruled by the column with the largest numbers. ~ Khoảng cách bị cột có số lớn nhất chi phối.
+- Lasso ~ = :: The penalty compares sizes of coefficients. ~ Hình phạt so độ lớn của các hệ số.
+? Prices are 10, 100, 1000. After $\log_{10}$ they are ~ Giá là 10, 100, 1000. Sau $\log_{10}$ chúng là
++ $1,\ 2,\ 3$ :: Equal ratios become equal steps. ~ Tỷ lệ bằng nhau trở thành bước bằng nhau.
+- $0,\ 0.09,\ 1$ :: That is min–max scaling. ~ Đó là chuẩn hóa min–max.
+- $1,\ 10,\ 100$ :: That only divides by 10. ~ Đó chỉ là chia cho 10.
+
+# c6-cat
+? A column has 6 cities. How many dummy columns for a linear model with intercept? ~ Một cột có 6 thành phố. Cần bao nhiêu cột giả cho mô hình tuyến tính có hệ số chặn?
++ $5$ :: One city is the reference. All 6 would add up to the column of ones. ~ Một thành phố làm mốc. Cả 6 cột sẽ cộng thành cột số 1.
+- $6$ :: One too many with an intercept. ~ Thừa một khi có hệ số chặn.
+- $1$, with the numbers 1 to 6 ~ $1$, với các số 1 tới 6 :: That invents an order between cities. ~ Như vậy là bịa ra thứ tự giữa các thành phố.
+? For which column are the codes 0, 1, 2 harmless? ~ Với cột nào thì mã 0, 1, 2 là vô hại?
++ size: small, medium, large ~ cỡ: nhỏ, vừa, lớn :: There is a real order. ~ Có thứ tự thật.
+- color: red, green, blue ~ màu: đỏ, xanh lá, xanh dương :: No order at all. ~ Không có thứ tự nào.
+- country: US, VN, FR ~ quốc gia: US, VN, FR :: The model would think FR is twice VN. ~ Mô hình sẽ nghĩ FR gấp đôi VN.
+
+# c6-imp
+? You shuffle a column of the validation rows and the score stays the same. The column is ~ Bạn xáo một cột của tập validation và điểm không đổi. Cột đó
++ not needed by this model ~ không cần cho mô hình này :: Maybe because another column says the same. ~ Có thể vì một cột khác nói cùng điều đó.
+- not related to $y$ at all ~ không liên quan gì tới $y$ :: A twin column can hide its importance. ~ Một cột sinh đôi có thể che mất độ quan trọng của nó.
+- the most important one ~ quan trọng nhất :: Then the score would drop a lot. ~ Khi đó điểm phải giảm mạnh.
+? Why is the shuffling done on **new** rows? ~ Vì sao xáo trên các dòng **mới**?
++ Training rows also reward memorized noise ~ Dòng huấn luyện còn thưởng cả nhiễu đã thuộc lòng :: On new rows only real patterns count. ~ Trên dòng mới chỉ quy luật thật mới có giá trị.
+- Training rows may not be changed ~ Không được phép sửa dòng huấn luyện :: You could, but the answer would be misleading. ~ Có thể sửa, nhưng câu trả lời sẽ gây hiểu lầm.
+- It is faster ~ Vì nhanh hơn :: Speed is not the reason. ~ Tốc độ không phải lý do.
+
+# c7-model
+? Even the perfect model $\hat f=f$ makes errors. Why? ~ Ngay cả mô hình hoàn hảo $\hat f=f$ vẫn sai. Vì sao?
++ $y$ also depends on things that are not in $X$ ~ $y$ còn phụ thuộc những thứ không có trong $X$ :: That is $\varepsilon$, the irreducible part. ~ Đó là $\varepsilon$, phần không giảm được.
+- The sample was too small ~ Mẫu quá nhỏ :: A perfect model needs no sample. ~ Mô hình hoàn hảo không cần mẫu.
+- The computer rounds numbers ~ Máy tính làm tròn số :: Rounding errors are tiny. ~ Sai số làm tròn rất nhỏ.
+? A bank must explain every refused loan. Which goal comes first? ~ Ngân hàng phải giải thích mọi khoản vay bị từ chối. Mục tiêu nào quan trọng hơn?
++ inference: a model you can read ~ suy luận: mô hình đọc hiểu được :: “Which $X$ matters, and how?” ~ “$X$ nào quan trọng, và ra sao?”
+- prediction: any black box ~ dự đoán: hộp đen nào cũng được :: A good score alone does not explain a decision. ~ Chỉ điểm cao thì không giải thích được quyết định.
+- neither, only speed matters ~ không cái nào, chỉ cần nhanh :: The question is about reasons. ~ Câu hỏi là về lý do.
+
+# c7-knn
+? The training error of KNN with $K=1$ is ~ Sai số huấn luyện của KNN với $K=1$ là
++ $0$, and that says nothing ~ $0$, và nó không nói lên điều gì :: Every point is its own nearest neighbor. ~ Mỗi điểm là hàng xóm gần nhất của chính nó.
+- $0$, so $K=1$ is the best choice ~ $0$, nên $K=1$ là tốt nhất :: The **test** error is usually worse than for a larger $K$. ~ Sai số **test** thường tệ hơn so với $K$ lớn hơn.
+- the same as the test error ~ bằng sai số test :: New points are not in the training set. ~ Điểm mới không nằm trong tập huấn luyện.
+? You raise $K$ from 1 to 50. What happens to bias and variance? ~ Bạn tăng $K$ từ 1 lên 50. Bias và variance thế nào?
++ bias rises, variance falls ~ bias tăng, variance giảm :: The model gets stiffer. ~ Mô hình trở nên cứng hơn.
+- bias falls, variance rises ~ bias giảm, variance tăng :: That is what a smaller $K$ does. ~ Đó là khi $K$ nhỏ đi.
+- both of them fall ~ cả hai cùng giảm :: There is a price for calm. ~ Muốn ổn định thì phải trả giá.
+
+# c8-cat
+? $\hat y=20+3x+5D+2xD$. What is the slope of the group $D=1$? ~ $\hat y=20+3x+5D+2xD$. Độ dốc của nhóm $D=1$ là bao nhiêu?
++ $5$ :: $3+2$. The interaction changes the slope. ~ $3+2$. Tương tác làm đổi độ dốc.
+- $3$ :: That is the group $D=0$. ~ Đó là nhóm $D=0$.
+- $8$ :: That adds the 5, which shifts the height. ~ Đó là cộng cả số 5, vốn chỉ dời độ cao.
+=! 3+2==5
+? In the same model, how large is the gap between the groups at $x=10$? ~ Trong cùng mô hình, chênh lệch giữa hai nhóm tại $x=10$ là bao nhiêu?
++ $25$ :: $b_2+b_3x=5+20$. ~ $b_2+b_3x=5+20$.
+- $5$ :: Only at $x=0$. ~ Chỉ tại $x=0$.
+- $2$ :: That is how much the gap grows per unit of $x$. ~ Đó là mức chênh lệch tăng thêm mỗi đơn vị $x$.
+=! 5+2*10==25
+
+# c9-like
+? A coin shows 3 heads in 4 flips. The maximum likelihood estimate of $p$ is ~ Đồng xu ra 3 ngửa trong 4 lần. Ước lượng hợp lý cực đại của $p$ là
++ $0.75$ :: $p^3(1-p)$ is largest there. ~ $p^3(1-p)$ lớn nhất tại đó.
+- $0.5$ :: That is a belief about fair coins, not what these data say. ~ Đó là niềm tin về đồng xu cân đối, không phải điều dữ liệu nói.
+- $1$ :: Then one tail would be impossible. ~ Khi đó không thể có mặt sấp.
+? Why do we maximize $\ln L$ instead of $L$? ~ Vì sao cực đại hóa $\ln L$ thay vì $L$?
++ Products become sums, the maximum stays ~ Tích thành tổng, điểm cực đại giữ nguyên :: And tiny products no longer vanish in the computer. ~ Và các tích rất nhỏ không còn biến mất trong máy tính.
+- $\ln L$ gives a better estimate ~ $\ln L$ cho ước lượng tốt hơn :: It is the same estimate. ~ Vẫn là cùng một ước lượng.
+- $L$ can be negative ~ $L$ có thể âm :: A probability never is. ~ Xác suất không bao giờ âm.
+
+# c9-roc
+? AUC $=0.9$. What does it mean? ~ AUC $=0.9$. Nghĩa là gì?
++ A random “yes” beats a random “no” in 90% of pairs ~ Một “có” ngẫu nhiên thắng một “không” ngẫu nhiên trong 90% cặp :: It judges the ranking of the scores. ~ Nó đánh giá thứ hạng của điểm số.
+- 90% of the cases are classified correctly ~ 90% trường hợp được phân loại đúng :: That is accuracy, and it needs a threshold. ~ Đó là accuracy, và nó cần một ngưỡng.
+- 90% of the real “yes” are found ~ tìm được 90% các “có” thật :: That is recall at one threshold. ~ Đó là recall tại một ngưỡng.
+? You lower the threshold from 0.5 to 0.2. On the ROC curve you move ~ Bạn hạ ngưỡng từ 0.5 xuống 0.2. Trên đường ROC bạn đi
++ up and to the right ~ lên và sang phải :: More real ones found, more false alarms. ~ Tìm được nhiều ca thật hơn, và nhiều báo động giả hơn.
+- down and to the left ~ xuống và sang trái :: That is what a higher threshold does. ~ Đó là khi nâng ngưỡng.
+- nowhere, AUC is fixed ~ không đi đâu, vì AUC cố định :: AUC belongs to the whole curve, a threshold to one point. ~ AUC thuộc cả đường cong, một ngưỡng chỉ là một điểm.
+
+# c9-split
+? A group has 8 yes and 2 no. The Gini impurity is ~ Một nhóm có 8 có và 2 không. Gini impurity là
++ $0.32$ :: $2\cdot0.8\cdot0.2$. ~ $2\cdot0.8\cdot0.2$.
+- $0.16$ :: The factor 2 is missing: yes–no and no–yes. ~ Thiếu hệ số 2: có–không và không–có.
+- $0.2$ :: That is the share of the smaller class. ~ Đó là tỷ lệ của lớp nhỏ hơn.
+=! abs(2*.8*.2-.32)<1e-9
+? A cut makes one side with 1 row completely pure. Why may it still be a bad cut? ~ Một lát cắt tạo một bên thuần khiết chỉ gồm 1 dòng. Vì sao vẫn có thể là lát cắt dở?
++ The weight of that side is tiny ~ Trọng số của bên đó rất nhỏ :: The impurity is averaged with the number of rows. ~ Độ lẫn được lấy trung bình theo số dòng.
+- Pure groups are not allowed ~ Không được phép có nhóm thuần :: They are the goal. ~ Đó chính là mục tiêu.
+- Gini cannot be computed for 1 row ~ Không tính được Gini cho 1 dòng :: It is simply 0. ~ Nó đơn giản bằng 0.
+
+# c9-nb
+? What is “naive” in naive Bayes? ~ “Naive” trong naive Bayes là gì?
++ Features are treated as independent in each class ~ Coi các đặc trưng độc lập trong từng lớp :: “free” and “offer” often come together, but the model ignores that. ~ “free” và “offer” hay đi cùng nhau, nhưng mô hình bỏ qua điều đó.
+- All classes are treated as equally likely ~ Coi mọi lớp có khả năng như nhau :: The prior $P(\text{class})$ is part of the formula. ~ Xác suất tiên nghiệm $P(\text{lớp})$ có trong công thức.
+- It uses no training data ~ Nó không dùng dữ liệu huấn luyện :: It counts words in the training mails. ~ Nó đếm từ trong các email huấn luyện.
+? “Lottery” never appeared in the normal training mails. Without smoothing, what happens to a normal mail with that word? ~ “Lottery” chưa từng có trong email thường lúc huấn luyện. Không làm trơn thì email thường có từ đó sẽ thế nào?
++ It is always called spam ~ Luôn bị gọi là spam :: One factor 0 makes the whole product for “normal” 0. ~ Một thừa số 0 làm cả tích của “thường” bằng 0.
+- The word is ignored ~ Từ đó bị bỏ qua :: Ignoring would be the factor 1, not 0. ~ Bỏ qua thì thừa số là 1, không phải 0.
+- It is always called normal ~ Luôn được gọi là thường :: It is the probability of **normal** that becomes 0. ~ Chính xác suất của **thường** thành 0.
+
+# c9-ent
+? A group has four classes, each with share $\frac14$. Its entropy is ~ Một nhóm có bốn lớp, mỗi lớp $\frac14$. Entropy là
++ $2$ bits ~ $2$ bit :: Two yes–no questions are needed: $\log_24$. ~ Cần hai câu hỏi có–không: $\log_24$.
+- $1$ bit ~ $1$ bit :: That is for two equal classes. ~ Đó là cho hai lớp bằng nhau.
+- $0.25$ bits ~ $0.25$ bit :: That is the share of one class. ~ Đó là tỷ lệ của một lớp.
+=! math.log2(4)==2
+? Entropy before the cut 1.0, after it 0.4 (weight $\frac12$) and 0.8 (weight $\frac12$). The information gain is ~ Entropy trước khi cắt 1.0, sau đó 0.4 (trọng số $\frac12$) và 0.8 (trọng số $\frac12$). Information gain là
++ $0.4$ :: $1-0.6$. ~ $1-0.6$.
+- $0.6$ :: That is the entropy that is left. ~ Đó là entropy còn lại.
+- $-0.2$ :: The two parts are averaged, not added. ~ Hai phần được lấy trung bình, không cộng.
+=! abs(1-(.4+.8)/2-.4)<1e-9
+
+# c10-dim
+? You add 50 random columns to a KNN model. What happens? ~ Bạn thêm 50 cột ngẫu nhiên vào mô hình KNN. Chuyện gì xảy ra?
++ The neighbors become almost random ~ Các hàng xóm gần như thành ngẫu nhiên :: The useless columns dominate the distance. ~ Các cột vô dụng chi phối khoảng cách.
+- Nothing, KNN ignores useless columns ~ Không sao, KNN bỏ qua cột vô dụng :: It has no weights, every column counts the same. ~ Nó không có trọng số, cột nào cũng tính như nhau.
+- It gets better with more information ~ Nó tốt hơn vì có thêm thông tin :: Random numbers are no information. ~ Số ngẫu nhiên không phải thông tin.
+? In 10 dimensions a cube that holds 1% of evenly spread data has an edge of about ~ Trong 10 chiều, hình lập phương chứa 1% dữ liệu trải đều có cạnh khoảng
++ $0.63$ :: $0.01^{1/10}$. “Near” is then almost everything. ~ $0.01^{1/10}$. Khi đó “gần” là gần như mọi thứ.
+- $0.01$ :: That is one dimension. ~ Đó là một chiều.
+- $0.1$ :: That is two dimensions. ~ Đó là hai chiều.
+=! abs(.01**.1-.63)<.002
+
+# c10-bag
+? What does a random forest do **in addition** to bagging? ~ Random forest làm gì **thêm** so với bagging?
++ Each split sees only some random features ~ Mỗi lần tách chỉ thấy vài đặc trưng ngẫu nhiên :: That makes the trees less similar, so averaging helps more. ~ Điều đó làm các cây bớt giống nhau, nên lấy trung bình có ích hơn.
+- Each tree learns from the errors before ~ Mỗi cây học từ lỗi trước đó :: That is boosting. ~ Đó là boosting.
+- Each tree is cut back to one split ~ Mỗi cây bị cắt còn một lần tách :: Forest trees grow deep. ~ Cây trong rừng mọc sâu.
+? You go from 500 to 5000 trees. The most likely result is ~ Bạn tăng từ 500 lên 5000 cây. Kết quả dễ xảy ra nhất là
++ almost the same error ~ sai số gần như cũ :: The part $\rho\sigma^2$ does not shrink with more trees. You only wait ten times as long. ~ Phần $\rho\sigma^2$ không giảm khi thêm cây. Bạn chỉ phải chờ lâu gấp mười.
+- strong overfitting ~ overfit mạnh :: More trees in a forest do not overfit. ~ Thêm cây trong rừng không gây overfit.
+- an error close to 0 ~ sai số gần 0 :: Correlated trees and noise set a limit. ~ Các cây tương quan và nhiễu đặt ra giới hạn.
+
+# c10-boost
+? To what is the next tree fitted in gradient boosting? ~ Trong gradient boosting, cây tiếp theo được khớp với cái gì?
++ the current residuals ~ phần dư hiện tại :: It repairs what is still wrong. ~ Nó sửa những gì còn sai.
+- a bootstrap sample of $y$ ~ một mẫu bootstrap của $y$ :: That is bagging. ~ Đó là bagging.
+- the predictions of the last tree ~ dự đoán của cây trước :: Then it would only copy the last tree. ~ Khi đó nó chỉ chép lại cây trước.
+? The learning rate is lowered from 0.1 to 0.01. What must you change as well? ~ Learning rate giảm từ 0.1 xuống 0.01. Phải thay đổi thêm gì?
++ use many more trees ~ dùng nhiều cây hơn hẳn :: Each tree now adds only a small part. ~ Giờ mỗi cây chỉ thêm một phần nhỏ.
+- use fewer trees ~ dùng ít cây hơn :: Then the model stays close to the mean. ~ Khi đó mô hình chỉ quanh quẩn gần trung bình.
+- grow deeper trees ~ cho cây sâu hơn :: That is another dial. Boosting likes small trees. ~ Đó là một núm khác. Boosting thích cây nhỏ.
+
+# c11-hier
+? In a dendrogram, what does the height of a bridge mean? ~ Trong dendrogram, độ cao của một cầu nối nghĩa là gì?
++ the distance at which two groups were merged ~ khoảng cách khi hai nhóm được gộp :: Long gaps without bridges suggest a good cut. ~ Khoảng dài không có cầu nối gợi ý chỗ cắt tốt.
+- the number of points in the group ~ số điểm trong nhóm :: You count the leaves for that. ~ Muốn biết thì đếm số lá.
+- how similar neighbors on the axis are ~ hai lá cạnh nhau trên trục giống nhau tới đâu :: The order of the leaves has no meaning. ~ Thứ tự của lá không có ý nghĩa.
+? Two long parallel bands of points. Which linkage finds them? ~ Hai dải điểm dài song song. Linkage nào tìm ra chúng?
++ single ~ = :: The nearest pair counts, so it follows chains. ~ Tính theo cặp gần nhất nên nó đi theo chuỗi.
+- complete ~ = :: It prefers compact round groups and cuts the bands. ~ Nó thích nhóm tròn gọn và sẽ cắt đôi các dải.
+- none can do it ~ không cái nào làm được :: Single linkage can. ~ Single linkage làm được.
+
+# c11-dbscan
+? What can DBSCAN do that KMeans cannot? ~ DBSCAN làm được gì mà KMeans không làm được?
++ leave points without a cluster ~ để một số điểm không thuộc cụm nào :: They are called noise. ~ Chúng được gọi là nhiễu.
+- work without any setting ~ chạy mà không cần cài đặt gì :: You must choose $\varepsilon$ and the minimum number. ~ Bạn phải chọn $\varepsilon$ và số điểm tối thiểu.
+- give the same result for any units ~ cho cùng kết quả với mọi đơn vị :: Distances depend on units here, too. ~ Ở đây khoảng cách cũng phụ thuộc đơn vị.
+? $\varepsilon$ is chosen far too large. What do you see? ~ $\varepsilon$ được chọn quá lớn. Bạn thấy gì?
++ one single huge cluster ~ một cụm khổng lồ duy nhất :: Everything is within reach of everything. ~ Mọi thứ đều trong tầm với của nhau.
+- only noise ~ toàn nhiễu :: That happens when $\varepsilon$ is too small. ~ Điều đó xảy ra khi $\varepsilon$ quá nhỏ.
+- exactly $k$ clusters ~ đúng $k$ cụm :: There is no $k$ in DBSCAN. ~ DBSCAN không có $k$.
+
+# c12-nn
+? A network has 4 inputs, one hidden layer with 5 neurons and 1 output. How many weights with biases? ~ Một mạng có 4 đầu vào, một lớp ẩn 5 nơ-ron và 1 đầu ra. Có bao nhiêu trọng số kể cả bias?
++ $31$ :: $(4+1)\cdot5+(5+1)\cdot1$. ~ $(4+1)\cdot5+(5+1)\cdot1$.
+- $25$ :: The biases are missing: $4\cdot5+5$. ~ Thiếu các bias: $4\cdot5+5$.
+- $10$ :: That counts neurons, not connections. ~ Đó là đếm nơ-ron, không phải các kết nối.
+=! (4+1)*5+(5+1)*1==31 and 4*5+5==25
+? You remove all activation functions. The network is then ~ Bạn bỏ mọi hàm kích hoạt. Khi đó mạng là
++ just a linear model ~ chỉ là một mô hình tuyến tính :: $W_2(W_1\mathbf x)=(W_2W_1)\mathbf x$. ~ $W_2(W_1\mathbf x)=(W_2W_1)\mathbf x$.
+- faster, but equally powerful ~ nhanh hơn mà vẫn mạnh như cũ :: It can no longer learn a bend. ~ Nó không còn học được chỗ cong nào.
+- a decision tree ~ một cây quyết định :: There are no yes–no questions in it. ~ Trong đó không có câu hỏi có–không.
+
+# c12-bp
+? $z=3w$, $J=z^2$, now $w=2$. What is $dJ/dw$? ~ $z=3w$, $J=z^2$, hiện $w=2$. $dJ/dw$ là bao nhiêu?
++ $36$ :: $2z\cdot3=12\cdot3$. ~ $2z\cdot3=12\cdot3$.
+- $12$ :: That is $dJ/dz$. The step $z=3w$ is missing. ~ Đó là $dJ/dz$. Thiếu bước $z=3w$.
+- $15$ :: Slopes along a path are multiplied, not added. ~ Độ dốc trên một đường được nhân, không cộng.
+=! 2*6*3==36
+? Why does backpropagation start at the output? ~ Vì sao backpropagation bắt đầu từ đầu ra?
++ Later slopes are reused for all earlier weights ~ Độ dốc phía sau được dùng lại cho mọi trọng số phía trước :: One pass back gives every derivative. ~ Một lượt đi lùi cho ra mọi đạo hàm.
+- The first layers have no weights ~ Các lớp đầu không có trọng số :: They have, and they need gradients, too. ~ Chúng có, và cũng cần gradient.
+- The output is the largest number ~ Đầu ra là số lớn nhất :: Size has nothing to do with the order. ~ Độ lớn không liên quan tới thứ tự.
+
+# c12-cnn
+? A $28\times28$ picture and one $5\times5$ filter without padding. The feature map has the size ~ Ảnh $28\times28$ và một bộ lọc $5\times5$ không đệm. Feature map có kích thước
++ $24\times24$ :: $28-5+1$. ~ $28-5+1$.
+- $23\times23$ :: The first position counts, too: plus 1. ~ Vị trí đầu cũng được tính: cộng 1.
+- $28\times28$ :: Only with padding around the picture. ~ Chỉ khi có đệm quanh ảnh.
+=! 28-5+1==24
+? Why does a CNN need far fewer weights than a dense network? ~ Vì sao CNN cần ít trọng số hơn hẳn mạng dày đặc?
++ The same small filter is used everywhere ~ Cùng một bộ lọc nhỏ được dùng ở mọi nơi :: Shared weights: 25 plus a bias instead of one per pixel. ~ Dùng chung trọng số: 25 cộng một bias thay vì mỗi pixel một cái.
+- It looks at fewer pictures ~ Nó xem ít ảnh hơn :: The number of pictures has nothing to do with it. ~ Số ảnh không liên quan.
+- Pooling deletes the weights ~ Pooling xóa các trọng số :: Pooling makes the maps smaller, it has no weights. ~ Pooling làm bản đồ nhỏ lại, nó không có trọng số.

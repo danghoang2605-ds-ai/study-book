@@ -177,8 +177,8 @@ $\mathbf v$ is an **eigenvector**, the stretch $\lambda$ is its **eigenvalue**. 
 ~ $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ đưa $(1,1)$ tới $(3,3)$, nên $\lambda=3$. Thử cả $135^\circ$: $(1,-1)$ đứng yên, $\lambda=1$.
 
 ## m7-find | Find eigenvalues where $A-\lambda I$ goes flat | Tìm trị riêng ở chỗ $A-\lambda I$ bị dẹt
-$A\mathbf v=\lambda\mathbf v$ means $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$. So $A-\lambda I$ has a null space, and its determinant is 0. For $2\times2$:
-~ $A\mathbf v=\lambda\mathbf v$ nghĩa là $(A-\lambda I)\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$. Vậy $A-\lambda I$ có không gian không khác 0, và định thức của nó bằng 0. Với $2\times2$:
+$A\mathbf v=\lambda\mathbf v$ means $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$. So $A-\lambda I$ has a null space, and its determinant is 0. This determinant, as a formula in $\lambda$, is the **characteristic polynomial**. For $2\times2$:
+~ $A\mathbf v=\lambda\mathbf v$ nghĩa là $(A-\lambda I)\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$. Vậy $A-\lambda I$ có không gian không khác 0, và định thức của nó bằng 0. Định thức này, viết theo $\lambda$, gọi là **đa thức đặc trưng (characteristic polynomial)**. Với $2\times2$:
 $$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 #. Solve for $\lambda$. Check: the sum is the trace (the diagonal sum), the product is $\det A$.
 ~ Giải tìm $\lambda$. Kiểm tra: tổng bằng vết (trace, tổng đường chéo), tích bằng $\det A$.
@@ -199,8 +199,8 @@ Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 
 Put $n$ independent eigenvectors into the columns of $P$ and the eigenvalues into the diagonal matrix $D$, in the same order. Then
 ~ Xếp $n$ vector riêng độc lập vào các cột của $P$, và các trị riêng vào ma trận chéo $D$, theo cùng thứ tự. Khi đó
 $$A=PDP^{-1},\qquad A^k=PD^kP^{-1}$$
-Read it as three motions: go to eigenvector coordinates, stretch, come back. In $A^k$ all the inner $P^{-1}P$ cancel.
-~ Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại. Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
+Then $A$ is called **diagonalizable**. Read it as three motions: go to eigenvector coordinates, stretch, come back. In $A^k$ all the inner $P^{-1}P$ cancel.
+~ Khi đó $A$ gọi là **chéo hóa được (diagonalizable)**. Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại. Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
 In the long run the largest $|\lambda|$ wins. If $|\lambda|<1$, that part dies out.
 ~ Về lâu dài, $|\lambda|$ lớn nhất thắng. Phần nào có $|\lambda|<1$ sẽ tắt dần.
 >trap Not every matrix has enough eigenvectors. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has only one direction, so it cannot be diagonalized. A rotation has none at all (complex eigenvalues).
@@ -226,8 +226,8 @@ Every covariance matrix is symmetric, so its best directions always form a right
 Even without eigenvectors, every matrix sends some right-angled pair to a right-angled pair:
 ~ Dù không có vector riêng, ma trận nào cũng đưa một cặp vuông góc nào đó thành một cặp vuông góc:
 $$A\mathbf v_i=\sigma_i\mathbf u_i,\qquad A=U\Sigma V^T$$
-To compute it, start from the symmetric matrix $A^TA$: its eigenvectors are the $\mathbf v_i$, its eigenvalues are $\sigma_i^2$. Then $\mathbf u_i=A\mathbf v_i/\sigma_i$.
-~ Để tính, bắt đầu từ ma trận đối xứng $A^TA$: vector riêng của nó là các $\mathbf v_i$, trị riêng là $\sigma_i^2$. Rồi $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+The stretch factors $\sigma_i$ are the **singular values**. To compute them, start from the symmetric matrix $A^TA$: its eigenvectors are the $\mathbf v_i$, its eigenvalues are $\sigma_i^2$. Then $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+~ Các hệ số giãn $\sigma_i$ gọi là **giá trị kỳ dị (singular values)**. Để tính, bắt đầu từ ma trận đối xứng $A^TA$: vector riêng của nó là các $\mathbf v_i$, trị riêng là $\sigma_i^2$. Rồi $\mathbf u_i=A\mathbf v_i/\sigma_i$.
 Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Keeping the largest few terms gives the best approximation of that rank: this is how images are compressed.
 ~ Viết thành tổng: $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Giữ vài số hạng lớn nhất cho xấp xỉ tốt nhất với hạng đó: đây là cách nén ảnh.
 @fig svd {v:{t:0}}
@@ -263,8 +263,8 @@ Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf
 ~ Kiểm tra: $\sigma_1\sigma_2=\sqrt{225}=15=|\det A|$. Xấp xỉ hạng 1 giữ được $45/50=90\%$.
 
 ## la-projline | The closest point leaves a right angle | Điểm gần nhất tạo ra góc vuông
-Your data $\vy$ is not on the line of $\va$. Which point $b\,\va$ of the line is closest? Least squares means: make the orange square as small as possible.
-~ Dữ liệu $\vy$ không nằm trên đường của $\va$. Điểm $b\,\va$ nào trên đường gần nhất? Bình phương tối thiểu (least squares) nghĩa là làm ô vuông cam nhỏ nhất.
+Your data $\vy$ is not on the line of $\va$. Which point $b\,\va$ of the line is closest? That point is the **projection** of $\vy$. Least squares means: make the orange square as small as possible.
+~ Dữ liệu $\vy$ không nằm trên đường của $\va$. Điểm $b\,\va$ nào trên đường gần nhất? Điểm đó gọi là **hình chiếu (projection)** của $\vy$. Bình phương tối thiểu (least squares) nghĩa là làm ô vuông cam nhỏ nhất.
 At the best point the leftover $\vr=\vy-b\va$ is perpendicular to $\va$. Write that as a dot product and solve:
 ~ Tại điểm tốt nhất, phần dư $\vr=\vy-b\va$ vuông góc với $\va$. Viết điều đó bằng tích vô hướng rồi giải:
 $$\va\cdot(\vy-b\va)=0\ \Rightarrow\ b=\frac{\va\cdot\vy}{\va\cdot\va}$$

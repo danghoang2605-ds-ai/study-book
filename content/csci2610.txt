@@ -1,6 +1,6 @@
 ## d1-if | “If p then q” is a promise, broken in only one case | “Nếu p thì q” là một lời hứa, chỉ bị phá trong đúng một trường hợp
-“If it rains, I bring an umbrella.” The promise is broken only when it rains and there is no umbrella. If it does not rain, nobody can accuse you, so the statement counts as true.
-~ “Nếu trời mưa, tôi mang ô.” Lời hứa chỉ bị phá khi trời mưa mà không có ô. Nếu trời không mưa thì không ai trách được bạn, nên câu đó được tính là đúng.
+“If it rains, I bring an umbrella.” Such a sentence is an **implication**. The promise is broken only when it rains and there is no umbrella. If it does not rain, nobody can accuse you, so the statement counts as true.
+~ “Nếu trời mưa, tôi mang ô.” Câu như vậy là một **phép kéo theo (implication)**. Lời hứa chỉ bị phá khi trời mưa mà không có ô. Nếu trời không mưa thì không ai trách được bạn, nên câu đó được tính là đúng.
 $$p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p$$
 The last form is the **contrapositive**: same truth table, often easier to prove. The **converse** $q\to p$ is a different statement.
 ~ Dạng cuối là **phản đảo (contrapositive)**: cùng bảng chân trị, thường dễ chứng minh hơn. **Mệnh đề đảo (converse)** $q\to p$ là một câu khác hẳn.
@@ -25,8 +25,8 @@ To negate nested quantifiers, flip every quantifier, keep the order, and negate 
 @fig truth {o:{v:['p','q'],c:[['p\\land q',(p,q)=>p&&q],['\\neg(p\\land q)',(p,q)=>!(p&&q),2.1],['\\neg p\\lor\\neg q',(p,q)=>!p||!q,2.2],['\\neg p\\land\\neg q',(p,q)=>!p&&!q,2.2]]}}
 
 ## d1-quant | Translate “all” with an arrow and “some” with an “and” | Dịch “mọi” bằng mũi tên, “có” bằng “và”
-“Every student who studies passes”: $\forall x\,(S(x)\to P(x))$. “Some student studies and passes”: $\exists x\,(S(x)\land P(x))$.
-~ “Mọi sinh viên chăm học đều đậu”: $\forall x\,(S(x)\to P(x))$. “Có sinh viên vừa chăm học vừa đậu”: $\exists x\,(S(x)\land P(x))$.
+“Every student who studies passes”: $\forall x\,(S(x)\to P(x))$. “Some student studies and passes”: $\exists x\,(S(x)\land P(x))$. The signs $\forall$ (for all) and $\exists$ (there is) are **quantifiers**.
+~ “Mọi sinh viên chăm học đều đậu”: $\forall x\,(S(x)\to P(x))$. “Có sinh viên vừa chăm học vừa đậu”: $\exists x\,(S(x)\land P(x))$. Hai ký hiệu $\forall$ (với mọi) và $\exists$ (tồn tại) gọi là **lượng từ (quantifiers)**.
 Why not swap them? $\forall x\,(S\land P)$ claims that everybody studies. $\exists x\,(S\to P)$ is true as soon as one lazy person exists, so it says almost nothing.
 ~ Vì sao không đổi chỗ được? $\forall x\,(S\land P)$ khẳng định ai cũng chăm học. $\exists x\,(S\to P)$ đúng ngay khi có một người lười, nên gần như chẳng nói gì.
 **Order matters.** $\forall x\,\exists y\,(x+y=0)$ is true for integers: every $x$ has its own $y$. $\exists y\,\forall x\,(x+y=0)$ is false: one $y$ would have to serve everybody.
@@ -218,8 +218,8 @@ for i in range(1, n + 1):
 ~ $2x^2+6x\le3x^2$ nghĩa là $6x\le x^2$, tức $x\ge6$. $C=2$ không bao giờ được vì $6x>0$. $C=8$, $k=1$ đúng nhưng $C$ lớn hơn. $C=3,k=1$ sai tại $x=2$.
 
 ## d4-mod | Arithmetic on a clock | Số học trên mặt đồng hồ
-$a\equiv b\pmod m$ means that $a$ and $b$ have the same remainder, or $m\mid(a-b)$. Such numbers can replace each other in sums and products, so **reduce early**.
-~ $a\equiv b\pmod m$ nghĩa là $a$ và $b$ có cùng số dư, hay $m\mid(a-b)$. Những số như vậy thay thế được cho nhau trong tổng và tích, nên hãy **rút gọn sớm**.
+$a\equiv b\pmod m$, read “$a$ is **congruent** to $b$”, means that both have the same remainder, or $m\mid(a-b)$. Such numbers can replace each other in sums and products, so **reduce early**.
+~ $a\equiv b\pmod m$, đọc là “$a$ **đồng dư (congruent)** với $b$”, nghĩa là hai số có cùng số dư, hay $m\mid(a-b)$. Những số như vậy thay thế được cho nhau trong tổng và tích, nên hãy **rút gọn sớm**.
 The remainder is never negative: $-11=3\cdot(-4)+1$, so $-11\bmod3=1$.
 ~ Số dư không bao giờ âm: $-11=3\cdot(-4)+1$, nên $-11\bmod3=1$.
 Jump by $a$ on a clock with $m$ hours. You visit **every** hour exactly when $\gcd(a,m)=1$. Then some multiple of $a$ hits 1, and that multiple is the **inverse** of $a$.
@@ -237,8 +237,8 @@ Jump by $a$ on a clock with $m$ hours. You visit **every** hour exactly when $\g
 $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 Whatever divides $a$ and $b$ also divides $a-qb$, the remainder. So the gcd survives every step, while the numbers shrink fast.
 ~ Số nào chia hết cả $a$ và $b$ thì cũng chia hết $a-qb$, tức là số dư. Vì vậy gcd được giữ nguyên qua mỗi bước, còn các số thì nhỏ đi rất nhanh.
-Run it backwards to write the gcd as $sa+tb$ (Bézout). If $sa+tm=1$ then $s$ is the inverse of $a$ mod $m$.
-~ Chạy ngược lại để viết gcd thành $sa+tb$ (Bézout). Nếu $sa+tm=1$ thì $s$ là nghịch đảo của $a$ theo mod $m$.
+Run it backwards to write the gcd as $sa+tb$ (Bézout). If $a$ and $m$ are **relatively prime** (their gcd is 1), you get $sa+tm=1$, and $s$ is the inverse of $a$ mod $m$.
+~ Chạy ngược lại để viết gcd thành $sa+tb$ (Bézout). Nếu $a$ và $m$ **nguyên tố cùng nhau (relatively prime)**, tức gcd bằng 1, bạn được $sa+tm=1$, và $s$ là nghịch đảo của $a$ theo mod $m$.
 $$\begin{aligned}1&=16-3\cdot5\\&=16-3(37-2\cdot16)=7\cdot16-3\cdot37\end{aligned}$$
 So $16\cdot7\equiv1\pmod{37}$, and $\overline{16}=7$.
 ~ Vậy $16\cdot7\equiv1\pmod{37}$, và $\overline{16}=7$.

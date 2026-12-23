@@ -210,8 +210,8 @@ $$\|\va\|=\sqrt{a_1^2+\dots+a_n^2},\qquad \text{unit vector: }\va/\|\va\|$$
 $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
 Two arrows go in, **one number** comes out. The thick bar is the shadow of $\vb$ on the line of $\va$, and the dot product is that shadow times the length of $\va$.
 ~ Đưa vào hai mũi tên, nhận ra **một con số**. Thanh dày là cái bóng của $\vb$ trên đường của $\va$. Tích vô hướng (dot product) bằng độ dài bóng nhân độ dài $\va$.
-Positive: same side. Negative: opposite sides. Zero: a right angle, no shadow at all. Never measure an angle, compute the dot product.
-~ Dương: cùng phía. Âm: ngược phía. Bằng 0: góc vuông, không có bóng. Đừng đo góc, hãy tính tích vô hướng.
+Positive: same side. Negative: opposite sides. Zero: a right angle, no shadow at all. The arrows are then called **orthogonal**. Never measure an angle, compute the dot product.
+~ Dương: cùng phía. Âm: ngược phía. Bằng 0: góc vuông, không có bóng. Khi đó hai mũi tên gọi là **trực giao (orthogonal)**. Đừng đo góc, hãy tính tích vô hướng.
 An arrow dotted with itself gives its squared length: $\va\cdot\va=\|\va\|^2$. So every sum of squares in statistics is a squared length.
 ~ Mũi tên nhân với chính nó cho bình phương độ dài: $\va\cdot\va=\|\va\|^2$. Vì thế mọi tổng bình phương trong thống kê đều là bình phương một độ dài.
 @fig plane {v:{sh:1},drag:['a','b'],eq:v=>{const d=dot(v.a,v.b);return lines([R`\va\cdot\vb=${par(v.a[0])}(${n(v.b[0])})+${par(v.a[1])}(${n(v.b[1])})=\gd{${n(d)}}`,near(d,0)?R`\text{right angle}`:d>0?R`\text{same side}`:R`\text{opposite sides}`])}}
@@ -301,8 +301,8 @@ $$(m\times n)(n\times q)=m\times q$$
 ~ Dòng 2 với cột 1: $3(5)+4(7)=43$. Đổi thứ tự thì $BA=\begin{bmatrix}23&34\\31&46\end{bmatrix}$, một ma trận khác.
 
 ## la-gram | $X^TX$ is a table of dot products between columns | $X^TX$ là bảng tích vô hướng giữa các cột
-$X^T$ is $X$ with rows and columns swapped. In $X^TX$ every column of $X$ is dotted with every column of $X$. For an intercept and one predictor:
-~ $X^T$ là $X$ đổi dòng thành cột. Trong $X^TX$, mỗi cột của $X$ được nhân vô hướng với mọi cột của $X$. Khi có hệ số chặn và một biến giải thích:
+$X^T$, the **transpose**, is $X$ with rows and columns swapped. In $X^TX$ every column of $X$ is dotted with every column of $X$. For an intercept and one predictor:
+~ $X^T$, **ma trận chuyển vị (transpose)**, là $X$ đổi dòng thành cột. Trong $X^TX$, mỗi cột của $X$ được nhân vô hướng với mọi cột của $X$. Khi có hệ số chặn và một biến giải thích:
 $$X^TX=\begin{bmatrix}\one\cdot\one&\one\cdot\mathbf x\\\mathbf x\cdot\one&\mathbf x\cdot\mathbf x\end{bmatrix}=\begin{bmatrix}N&\sum x\\\sum x&\sum x^2\end{bmatrix}$$
 It is always square and symmetric. It is diagonal exactly when the columns are perpendicular, and that is what designed experiments aim for.
 ~ Nó luôn vuông và đối xứng. Nó là ma trận chéo đúng khi các cột vuông góc với nhau, và đó là điều mà thí nghiệm được thiết kế tốt nhắm tới.
@@ -319,8 +319,8 @@ Why symmetric? $(AB)^T=B^TA^T$, so $(X^TX)^T=X^T(X^T)^T=X^TX$.
 $A^{-1}$ sends every point back to where it came from, so $A^{-1}A=I$. To solve $A\mathbf x=\mathbf b$, multiply on the left: $\mathbf x=A^{-1}\mathbf b$.
 ~ $A^{-1}$ đưa mọi điểm về chỗ cũ, nên $A^{-1}A=I$. Muốn giải $A\mathbf x=\mathbf b$ thì nhân bên trái: $\mathbf x=A^{-1}\mathbf b$.
 $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
-Swap the diagonal, change the sign of the other two, divide by the determinant. If the plane was squashed flat ($ad-bc=0$) you cannot go back: no inverse.
-~ Đổi chỗ đường chéo, đổi dấu hai số còn lại, chia cho định thức. Nếu mặt phẳng đã bị ép dẹt ($ad-bc=0$) thì không quay lại được: không có nghịch đảo.
+Swap the diagonal, change the sign of the other two, divide by the determinant. If the plane was squashed flat ($ad-bc=0$) you cannot go back: no inverse. Such a matrix is called **singular**.
+~ Đổi chỗ đường chéo, đổi dấu hai số còn lại, chia cho định thức. Nếu mặt phẳng đã bị ép dẹt ($ad-bc=0$) thì không quay lại được: không có nghịch đảo. Ma trận như vậy gọi là **suy biến (singular)**.
 >tip Diagonal matrices are free: invert each diagonal entry. The inverse of a product reverses the order: $(AB)^{-1}=B^{-1}A^{-1}$.
 ~ Ma trận chéo thì quá dễ: nghịch đảo từng số trên đường chéo. Nghịch đảo của tích thì đảo thứ tự: $(AB)^{-1}=B^{-1}A^{-1}$.
 @fig warp {v:{t:1},ctl:[['t','undo, apply',0,1,.01]],eq:v=>R`A=${mat([[2,1],[1,2]])}\qquad A^{-1}=\tfrac13${mat([[2,-1],[-1,2]])}`}

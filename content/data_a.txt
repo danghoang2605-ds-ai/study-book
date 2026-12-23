@@ -1,6 +1,6 @@
 ## py-names | A name is a label tied to a value | Tên biến là một cái nhãn buộc vào giá trị
-`x = 5` ties the label `x` to the value 5. The right side is always worked out **first**, so `x = x + 1` means: take the old value, add 1, tie the label to the result.
-~ `x = 5` buộc nhãn `x` vào giá trị 5. Vế phải luôn được tính **trước**, nên `x = x + 1` nghĩa là: lấy giá trị cũ, cộng 1, rồi buộc nhãn vào kết quả.
+`x = 5` ties the label `x` to the value 5. Such a label is called a **variable**. The right side is always worked out **first**, so `x = x + 1` means: take the old value, add 1, tie the label to the result.
+~ `x = 5` buộc nhãn `x` vào giá trị 5. Nhãn như vậy gọi là **biến (variable)**. Vế phải luôn được tính **trước**, nên `x = x + 1` nghĩa là: lấy giá trị cũ, cộng 1, rồi buộc nhãn vào kết quả.
 `b = a` ties a **second label to the same list**. It is not a copy. If the list changes, both names see it.
 ~ `b = a` buộc **thêm một nhãn vào cùng một danh sách**. Nó không phải bản sao. Nếu danh sách đổi, cả hai tên đều thấy.
 | Type | Example | Can it change? |
@@ -154,8 +154,8 @@ long = wide.reset_index().melt(
 
 ## st-center | One wild value moves the mean, not the median | Một giá trị lạ kéo trung bình, không kéo trung vị
 $$\bar x=\frac1n\sum x_i,\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$$
-The **mean** is the balance point, so a far value pulls hard. The **median** is the middle of the sorted list. It asks only for the order, so it hardly moves: it is **robust**. The IQR $=Q_3-Q_1$ is robust too, the sd is not.
-~ **Trung bình (mean)** là điểm cân bằng, nên giá trị ở xa kéo rất mạnh. **Trung vị (median)** là giá trị giữa của danh sách đã sắp xếp. Nó chỉ cần thứ tự nên hầu như không dịch: nó **bền vững (robust)**. IQR $=Q_3-Q_1$ cũng robust, còn độ lệch chuẩn thì không.
+The **mean** is the balance point, so a far value pulls hard. The **median** is the middle of the sorted list. It asks only for the order, so it hardly moves: it is **robust**. The **quartiles** $Q_1$ and $Q_3$ cut off the lowest and the highest quarter. Their distance, the IQR $=Q_3-Q_1$, is robust too. The sd is not.
+~ **Trung bình (mean)** là điểm cân bằng, nên giá trị ở xa kéo rất mạnh. **Trung vị (median)** là giá trị giữa của danh sách đã sắp xếp. Nó chỉ cần thứ tự nên hầu như không dịch: nó **bền vững (robust)**. **Tứ phân vị (quartiles)** $Q_1$ và $Q_3$ cắt ra một phần tư thấp nhất và cao nhất. Khoảng cách giữa chúng, IQR $=Q_3-Q_1$, cũng robust. Độ lệch chuẩn thì không.
 **The fence rule.** Look closely at values outside $Q_1-1.5\,\text{IQR}$ and $Q_3+1.5\,\text{IQR}$.
 ~ **Quy tắc hàng rào.** Hãy xem kỹ các giá trị nằm ngoài $Q_1-1.5\,\text{IQR}$ và $Q_3+1.5\,\text{IQR}$.
 >trap An outlier is a question, not an error. A typing mistake: repair it. A real rare day: keep it, and report the result with and without it.
@@ -164,8 +164,8 @@ The **mean** is the balance point, so a far value pulls hard. The **median** is 
 @ok SCENES.box.S(v,o).x>16 ;; {out:46}
 >g Drag the last value until the mean is above every other value. Watch the median.
 ~ Kéo giá trị cuối tới khi trung bình lớn hơn mọi giá trị còn lại. Để ý trung vị.
->w The mean left the crowd, the median did not move at all. A $z$-score uses the mean and the sd, so one huge value can even hide itself (**masking**).
-~ Trung bình đã rời khỏi đám đông, trung vị không nhúc nhích. $z$-score dùng trung bình và độ lệch chuẩn, nên một giá trị rất lớn có thể tự che mình (**masking**).
+>w The mean left the crowd, the median did not move at all. A z-score uses the mean and the sd, so one huge value can even hide itself (**masking**).
+~ Trung bình đã rời khỏi đám đông, trung vị không nhúc nhích. z-score dùng trung bình và độ lệch chuẩn, nên một giá trị rất lớn có thể tự che mình (**masking**).
 
 ## st-corr | Correlation is the angle between two columns | Tương quan là góc giữa hai cột
 $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
@@ -211,8 +211,8 @@ The sd describes the **people**, the SE describes your **estimate**. More data s
 ~|  | phụ thuộc vào chính giá trị bị thiếu | không công thức nào sửa được: hãy hỏi và nói rõ |
 Example of MNAR: people with a very high income leave the income box empty.
 ~ Ví dụ MNAR: người có thu nhập rất cao để trống ô thu nhập.
-**Filling with one number** keeps the mean, but makes the data look too calm: the spread shrinks and correlations get weaker. The group median is often better. Add a column that remembers what was filled:
-~ **Điền bằng một con số** giữ nguyên trung bình, nhưng làm dữ liệu trông quá êm: độ phân tán nhỏ lại và tương quan yếu đi. Trung vị theo nhóm thường tốt hơn. Thêm một cột ghi nhớ chỗ nào đã điền:
+Filling gaps is called **imputation**. **Filling with one number** keeps the mean, but makes the data look too calm: the spread shrinks and correlations get weaker. The group median is often better. Add a column that remembers what was filled:
+~ Điền chỗ trống gọi là **imputation**. **Điền bằng một con số** giữ nguyên trung bình, nhưng làm dữ liệu trông quá êm: độ phân tán nhỏ lại và tương quan yếu đi. Trung vị theo nhóm thường tốt hơn. Thêm một cột ghi nhớ chỗ nào đã điền:
 ```
 df["was_missing"] = df["cups"].isna()
 med = (df.groupby("stand")["cups"]

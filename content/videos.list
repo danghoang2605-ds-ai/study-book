@@ -1,0 +1,160 @@
+// lesson | channel | title | link (every link was opened or copied from the channel’s own list)
+la-sum | 3Blue1Brown | Vectors | https://www.3blue1brown.com/lessons/vectors
+la-dot | 3Blue1Brown | Dot products and duality | https://www.3blue1brown.com/lessons/dot-products
+la-mix | 3Blue1Brown | Linear combinations, span, and basis vectors | https://www.3blue1brown.com/lessons/span
+la-collapse | MIT 18.06 | Lecture 9: Independence, basis, and dimension | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/
+la-rows | StatQuest | Essential Matrix Algebra for Neural Networks | https://youtu.be/ZTt9gsGcdDo
+la-warp | 3Blue1Brown | Linear transformations and matrices | https://www.3blue1brown.com/lessons/linear-transformations
+m3-gallery | 3Blue1Brown | Three-dimensional linear transformations | https://www.3blue1brown.com/lessons/3d-transformations
+la-mult | 3Blue1Brown | Matrix multiplication as composition | https://www.3blue1brown.com/lessons/matrix-multiplication
+la-gram | MIT 18.06 | Lecture 5: Transposes, permutations, spaces | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/
+la-inv | 3Blue1Brown | Inverse matrices, column space, and null space | https://www.3blue1brown.com/lessons/inverse-matrices
+m4-gj | MIT 18.06 | Lecture 3: Multiplication and inverse matrices | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/
+la-sheet | MIT 18.06 | Lecture 6: Column space and nullspace | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/
+m5-null | MIT 18.06 | Lecture 7: Solving Ax = 0 | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/
+m5-four | MIT 18.06 | Lecture 10: The four fundamental subspaces | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/
+la-toomany | 3Blue1Brown | Nonsquare matrices as transformations between dimensions | https://www.3blue1brown.com/lessons/nonsquare-matrices
+m1-lines | MIT 18.06 | Lecture 1: The geometry of linear equations | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/
+m1-elim | MIT 18.06 | Lecture 2: Elimination with matrices | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/
+m1-free | MIT 18.06 | Lecture 8: Solving Ax = b, row reduced form R | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/
+m1-lu | MIT 18.06 | Lecture 4: Factorization into A = LU | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/
+m2-perp | MIT 18.06 | Lecture 14: Orthogonal vectors and subspaces | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/
+la-det | 3Blue1Brown | The determinant | https://www.3blue1brown.com/lessons/determinant
+m6-cofactor | MIT 18.06 | Lecture 19: Determinant formulas and cofactors | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/
+m6-rowops | MIT 18.06 | Lecture 18: Properties of determinants | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/
+m6-cramer | 3Blue1Brown | Cramer’s rule, explained geometrically | https://www.3blue1brown.com/lessons/cramers-rule
+m7-eig | 3Blue1Brown | Eigenvectors and eigenvalues | https://www.3blue1brown.com/lessons/eigenvalues
+m7-find | 3Blue1Brown | A quick trick for computing eigenvalues | https://www.3blue1brown.com/lessons/quick-eigen
+m7-find | MIT 18.06 | Lecture 21: Eigenvalues and eigenvectors | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/
+m7-diag | MIT 18.06 | Lecture 22: Diagonalization and powers of A | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/
+m7-sym | MIT 18.06 | Lecture 25: Symmetric matrices and positive definiteness | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/
+m7-svd | MIT 18.06 | Lecture 29: Singular value decomposition | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/
+la-projline | MIT 18.06 | Lecture 15: Projections onto subspaces | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/
+la-projsheet | MIT 18.06 | Lecture 16: Projection matrices and least squares | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/
+m8-gs | MIT 18.06 | Lecture 17: Orthogonal matrices and Gram-Schmidt | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/
+m9-coords | 3Blue1Brown | Change of basis | https://www.3blue1brown.com/lessons/change-of-basis
+m9-between | MIT 18.06 | Lecture 31: Change of basis; image compression | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/
+m9-similar | MIT 18.06 | Lecture 28: Similar matrices and Jordan form | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/
+m10-flow | MIT 18.06 | Lecture 12: Graphs, networks, incidence matrices | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/
+m10-markov | MIT 18.06 | Lecture 24: Markov matrices; Fourier series | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/
+ml-pca | StatQuest | Principal Component Analysis (PCA) Step-by-Step | https://youtu.be/FgakZw6K1QQ
+ml-pca | StatQuest | PCA, Practical Tips | https://youtu.be/oRvgq966yZg
+s1-model | StatQuest | The Essence of Linear Regression | https://youtu.be/aFDOzpTeg0s
+reg-ls | StatQuest | Fitting a line to data, aka Least Squares | https://youtu.be/PaFPbb66DxQ
+st-df | StatQuest | Why Dividing by N Underestimates the Variance | https://youtu.be/sHRBg6BhKjI
+reg-se | StatQuest | The Standard Error | https://youtu.be/XNgt7F6FqDU
+reg-t | StatQuest | p-values: What they are and how to interpret them | https://youtu.be/vemZtEM63GY
+reg-anova | StatQuest | Linear Models Part 1: Linear Regression | https://youtu.be/7ArmBVF2dCs
+reg-anova | StatQuest | R-squared explained | https://youtu.be/2AQKmw14mHM
+reg-read | StatQuest | Linear Regression in R | https://youtu.be/u1cc1r_Y7M0
+reg-pi | StatQuest | Confidence Intervals | https://youtu.be/TqOeMYtOc1w
+reg-resid | StatQuest | Quantile-Quantile Plots (QQ Plots) | https://youtu.be/okjYjClSjOg
+reg-mult | StatQuest | Linear Models Part 1.5: Multiple Regression | https://youtu.be/zITIFTsivN8
+s2-words | Penn State STAT 503 | Lesson 1: Introduction to Design of Experiments | https://online.stat.psu.edu/stat503/Lesson01.html
+s2-rep | StatQuest | Technical and Biological Replicates | https://youtu.be/Exk0OoRG0PQ
+s2-rep | StatQuest | Statistical Power | https://youtu.be/Rsc5znwR5FA
+s2-block | Penn State STAT 503 | Lesson 4: Blocking | https://online.stat.psu.edu/stat503/Lesson04.html
+s2-plan | StatQuest | Power Analysis | https://youtu.be/VX_M3tIyiYk
+stat-perm | StatQuest | How to Calculate p-values | https://youtu.be/JQc3yx0-Q9E
+s3-model | StatQuest | Linear Models Part 2: t-tests and ANOVA | https://youtu.be/NF5_btOaCig
+s3-f | Penn State STAT 503 | Lesson 3: Experiments with a Single Factor | https://online.stat.psu.edu/stat503/Lesson03.html
+s3-multi | StatQuest | p-hacking: What it is and how to avoid it | https://youtu.be/HDCOUXE3HMM
+s3-check | StatQuest | Quantile-Quantile Plots (QQ Plots) | https://youtu.be/okjYjClSjOg
+s4-table | Penn State STAT 503 | Lesson 4: Blocking | https://online.stat.psu.edu/stat503/Lesson04.html
+s5-inter | Penn State STAT 503 | Lesson 5: Introduction to Factorial Designs | https://online.stat.psu.edu/stat503/Lesson05.html
+s6-latin | Penn State STAT 503 | Lesson 4: Blocking (Latin squares) | https://online.stat.psu.edu/stat503/Lesson04.html
+s7-balance | Penn State STAT 503 | Lesson 4: Blocking (BIBD) | https://online.stat.psu.edu/stat503/Lesson04.html
+s8-cube | Penn State STAT 503 | Lesson 6: The 2^k Factorial Design | https://online.stat.psu.edu/stat503/Lesson06.html
+s8-block | Penn State STAT 503 | Lesson 7: Confounding and Blocking | https://online.stat.psu.edu/stat503/Lesson07.html
+s9-alias | Penn State STAT 503 | Lesson 8: 2-level Fractional Factorial Designs | https://online.stat.psu.edu/stat503/Lesson08.html
+s10-model | StatQuest | Technical and Biological Replicates | https://youtu.be/Exk0OoRG0PQ
+d1-if | MIT 6.042J | Lecture 1: Introduction and Proofs | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/
+d1-proofs | MIT 6.042J | Lecture 1: Introduction and Proofs | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/
+d2-sums | MIT 6.042J | Lecture 12: Sums | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-12-sums/
+d3-bigo | MIT 6.042J | Lecture 13: Sums and Asymptotics | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-13-sums-and-asymptotics/
+d4-mod | MIT 6.042J | Lecture 4: Number Theory I | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/
+d4-euclid | MIT 6.042J | Lecture 4: Number Theory I | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-4-number-theory-i/
+d4-fermat | MIT 6.042J | Lecture 5: Number Theory II | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-5-number-theory-ii/
+d5-idea | MIT 6.042J | Lecture 2: Induction | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/
+d5-strong | MIT 6.042J | Lecture 3: Strong Induction | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/
+d6-basic | MIT 6.042J | Lecture 16: Counting Rules I | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/
+d6-stars | MIT 6.042J | Lecture 17: Counting Rules II | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/
+d6-pigeon | MIT 6.042J | Lecture 17: Counting Rules II | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/
+d7-laplace | MIT 6.042J | Lecture 18: Probability Introduction | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-18-probability-introduction/
+d7-cond | StatQuest | Conditional Probability, Clearly Explained | https://youtu.be/_IgyaD7vOOA
+d7-cond | MIT 6.042J | Lecture 19: Conditional Probability | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-19-conditional-probability/
+d7-bayes | 3Blue1Brown | Bayes theorem, the geometry of changing beliefs | https://www.3blue1brown.com/lessons/bayes-theorem
+d7-bayes | StatQuest | Bayes’ Theorem, Clearly Explained | https://youtu.be/9wCnvr7Xw4E
+d7-expect | StatQuest | Expected Values, Main Ideas | https://youtu.be/KLs_7b7SKi4
+d7-expect | MIT 6.042J | Lecture 22: Expectation I | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-22-expectation-i/
+d7-var | StatQuest | The Binomial Distribution and Test | https://youtu.be/J8jNoF-K8E8
+d8-rec | MIT 6.042J | Lecture 15: Linear Recurrences | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-15-linear-recurrences/
+d8-master | MIT 6.042J | Lecture 14: Divide and Conquer Recurrences | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-14-divide-and-conquer-recurrences/
+d9-props | MIT 6.042J | Lecture 11: Relations, Partial Orders, and Scheduling | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/
+d9-order | MIT 6.042J | Lecture 11: Relations, Partial Orders, and Scheduling | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/
+d10-deg | MIT 6.042J | Lecture 6: Graph Theory and Coloring | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/
+d10-color | MIT 6.042J | Lecture 6: Graph Theory and Coloring | https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-6-graph-theory-and-coloring/
+py-names | CS50P | Variables | https://cs50.harvard.edu/python/shorts/variables/
+py-control | Corey Schafer | Loops and Iterations | https://youtu.be/6iF8Xb7Z3wQ
+c1-contain | Corey Schafer | Lists, Tuples, and Sets | https://youtu.be/W8KRzm-HUcc
+c1-contain | Corey Schafer | Dictionaries | https://youtu.be/daefaLgNkw0
+py-func | Corey Schafer | Functions | https://youtu.be/9Os0o3wzS_I
+py-func | CS50P | Return Values | https://cs50.harvard.edu/python/shorts/return_values/
+py-debug | CS50P | Debugging | https://cs50.harvard.edu/python/shorts/debugging/
+py-debug | Corey Schafer | Try/Except Blocks for Error Handling | https://youtu.be/NIWwJbo-9_8
+p2-sim | StatQuest | What does it mean to sample from a distribution? | https://youtu.be/XLCWeSVzHUU
+np-axis | YouTube | Learn NumPy broadcasting in 6 minutes | https://www.youtube.com/watch?v=P67wiuTx7l0
+np-mask | Corey Schafer | Pandas Part 4: Filtering | https://youtu.be/Lw2rlcxScZY
+pd-loc | Corey Schafer | Pandas Part 2: DataFrame and Series Basics | https://youtu.be/zmdjNSmRXF4
+io-files | CS50P | API Calls | https://cs50.harvard.edu/python/shorts/api_calls/
+t-regex | CS50P | Patterns | https://cs50.harvard.edu/python/shorts/patterns/
+t-regex | CS50P | Capture Groups | https://cs50.harvard.edu/python/shorts/capture_groups/
+cl-repair | Corey Schafer | Pandas Part 9: Cleaning Data | https://youtu.be/KdmPHEnPJPs
+st-center | StatQuest | Boxplots, Clearly Explained | https://youtu.be/fHLhBnmwUM0
+st-center | StatQuest | Quantiles and Percentiles | https://youtu.be/IFKQLDmRK0Y
+pd-group | Corey Schafer | Pandas Part 8: Grouping and Aggregating | https://youtu.be/txMdrV1Ut64
+viz-choose | Corey Schafer | Matplotlib Part 1: Our First Plots | https://youtu.be/UO98lJQ3QGI
+viz-hist | StatQuest | Histograms, Clearly Explained | https://youtu.be/qBigTkBLU6g
+st-corr | StatQuest | Pearson’s Correlation, Clearly Explained | https://youtu.be/xZ_z8KWkhXE
+st-cov | StatQuest | Covariance, Clearly Explained | https://youtu.be/qtaqvPAeEJY
+st-dist | StatQuest | Cosine Similarity | https://youtu.be/e9U0QAFbfLI
+ml-gd | StatQuest | Gradient Descent | https://youtu.be/sDv4f4s2SB8
+ml-gd | 3Blue1Brown | Gradient descent, how neural networks learn | https://www.3blue1brown.com/lessons/gradient-descent
+ml-overfit | StatQuest | Bias and Variance | https://youtu.be/EuBBz3bI-aA
+ml-ridge | StatQuest | Ridge Regression | https://youtu.be/Q81RR3yKn30
+ml-ridge | StatQuest | Lasso Regression | https://youtu.be/NGf0voTMlcs
+ml-logit | StatQuest | Logistic Regression | https://youtu.be/yIYKR4sgzI8
+ml-logit | StatQuest | Odds and Log(Odds) | https://youtu.be/ARfXDSkQf1Y
+ml-threshold | StatQuest | The Confusion Matrix | https://youtu.be/Kdsp6soqA7o
+ml-cv | StatQuest | Cross Validation | https://youtu.be/fSytzGwwBVw
+ml-km | StatQuest | K-Means Clustering | https://youtu.be/4b5d3muPQmA
+ts-trend | Corey Schafer | Pandas Part 10: Dates and Time Series Data | https://youtu.be/UFuo7EHI8zc
+ts-acf | ritvikmath | ACF and PACF Code Example | https://www.youtube.com/watch?v=y8opUEd05Dg
+sql-query | CS50 SQL | Week 0: Querying | https://cs50.harvard.edu/sql/weeks/0/
+sql-join | CS50 SQL | Week 1: Relating | https://cs50.harvard.edu/sql/weeks/1/
+p10-work | CS50P | Style | https://cs50.harvard.edu/python/shorts/style/
+c1-fit | StatQuest | A Gentle Introduction to Machine Learning | https://youtu.be/Gv9_4yMHFhI
+c3-norm | StatQuest | The Normal Distribution | https://youtu.be/rzFX5NWojp0
+st-clt | StatQuest | The Central Limit Theorem | https://youtu.be/YAlJCEDH2uY
+st-clt | 3Blue1Brown | But what is the Central Limit Theorem? | https://www.3blue1brown.com/lessons/clt
+c6-scale | StatQuest | Logs (logarithms), Clearly Explained | https://youtu.be/VSi0Z04fWj0
+c6-cat | StatQuest | One-Hot, Label, Target and K-Fold Target Encoding | https://youtu.be/589nCGeWG1w
+c7-model | StatQuest | What is a (mathematical) model? | https://youtu.be/yQhTtdq_y9M
+c7-knn | StatQuest | K-Nearest Neighbors | https://youtu.be/HVXime0nQeI
+c9-nb | StatQuest | Naive Bayes | https://youtu.be/O2L2Uv9pdDA
+c8-cat | StatQuest | Linear Models Part 3: Design Matrices | https://youtu.be/CqLGvwi-5Pc
+c9-like | StatQuest | Maximum Likelihood | https://youtu.be/XepXtl9YKwc
+c9-like | StatQuest | Logistic Regression Details Part 2: Maximum Likelihood | https://youtu.be/BfKanl1aSG0
+c9-roc | StatQuest | ROC and AUC | https://youtu.be/4jRBRDbJemM
+c9-split | StatQuest | Decision and Classification Trees | https://youtu.be/_L39rN6gz7Y
+c9-split | StatQuest | How to Prune Trees | https://youtu.be/D0efHEJsfHo
+c9-ent | StatQuest | Entropy, Clearly Explained | https://youtu.be/YtebGVx-Fxw
+c10-bag | StatQuest | Random Forests Part 1 | https://youtu.be/J4Wdy0Wc_xQ
+c10-bag | StatQuest | Bootstrapping Main Ideas | https://youtu.be/Xz0x-8-cgaQ
+c10-boost | StatQuest | Gradient Boost Part 1: Regression Main Ideas | https://youtu.be/3CC4N4z3GJc
+c11-hier | StatQuest | Hierarchical Clustering | https://youtu.be/7xHsRkOdVwo
+c11-dbscan | StatQuest | Clustering with DBSCAN | https://youtu.be/RDZUdRSDOok
+c12-nn | StatQuest | Neural Networks, Main Ideas | https://youtu.be/CqOfi41LfDw
+c12-bp | StatQuest | Backpropagation, Main Ideas | https://youtu.be/IN2XmBhILt4
+c12-bp | StatQuest | The Chain Rule | https://youtu.be/wl1myxrtQHQ
+c12-cnn | StatQuest | Neural Networks Part 8: Image Classification with CNNs | https://youtu.be/HGwBXDKFk9I

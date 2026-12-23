@@ -84,8 +84,8 @@ The whole art is to name the boxes. **Among 5 integers two have a difference div
 
 ## d7-cond | “Given” shrinks the world | “Biết rằng” làm thế giới thu nhỏ lại
 $$P(E\mid F)=\frac{P(E\cap F)}{P(F)}$$
-Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
-~ Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
+This is the **conditional probability** of $E$ given $F$. Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
+~ Đây là **xác suất có điều kiện (conditional probability)** của $E$ khi biết $F$. Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
 **Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
 ~ **Độc lập (independent)** nghĩa là biết $F$ chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
 >trap Disjoint is not independent. If $E$ and $F$ cannot happen together, then knowing $F$ tells you a lot: $E$ did not happen.
@@ -96,8 +96,8 @@ Once you know that $F$ happened, forget everything outside $F$ and ask which sha
 A test tells you $P(+\mid\text{ill})$. You want to know $P(\text{ill}\mid+)$. These are different questions. Among all positives, which share is really ill?
 ~ Xét nghiệm cho biết $P(+\mid\text{bệnh})$. Bạn muốn biết $P(\text{bệnh}\mid+)$. Đó là hai câu hỏi khác nhau. Trong mọi người dương tính, bao nhiêu phần thật sự bệnh?
 $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)}$$
-In the picture, compare the blue area with blue plus orange. If the illness is rare, the few false alarms of the many healthy people win.
-~ Trong hình, so phần xanh với xanh cộng cam. Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
+$P(F)$, what you know before the test, is called the **prior** or base rate. In the picture, compare the blue area with blue plus orange. If the illness is rare, the few false alarms of the many healthy people win.
+~ $P(F)$, điều bạn biết trước khi xét nghiệm, gọi là **xác suất ban đầu (prior, base rate)**. Trong hình, so phần xanh với xanh cộng cam. Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
 @fig bayes
 @ok near(v.p,.01)&&v.s>=.985 ;; {p:.01,s:.99,f:.1}
 >g Make the illness rare (1%) and the test excellent (99%). How sure is a positive result?
@@ -111,10 +111,9 @@ The second rule holds **even when $X$ and $Y$ depend on each other**. So split a
 ~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**. Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
 **Hats.** $n$ people get their hats back at random. Each has chance $\frac1n$ to get the right one. Expected number of right hats: $n\cdot\frac1n=1$, for every $n$.
 ~ **Mũ.** $n$ người nhận lại mũ ngẫu nhiên. Mỗi người có xác suất $\frac1n$ nhận đúng mũ. Số mũ đúng trung bình: $n\cdot\frac1n=1$, với mọi $n$.
-$$V(X)=E(X^2)-E(X)^2,\qquad V(X+Y)=V(X)+V(Y)\text{ only if independent}$$
 **Binomial**: $n$ independent tries with success $p$. The bar picture balances at $np$.
 ~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$. Hình cột cân bằng ở $np$.
-$$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E=np,\quad V=np(1-p)$$
+$$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np$$
 @fig binom {v:{n:10,p:.5,k:5}}
 @ok Math.round(v.n)===30&&near(v.p,.2)&&Math.round(v.k)===6 ;; {n:30,p:.2,k:6}
 >g For $n=30$, $p=0.2$, mark the expected value. How likely is exactly that number?
@@ -232,8 +231,8 @@ $aRb$ means: there is an arrow from $a$ to $b$. In the matrix, row $a$ and colum
 ## d9-equiv | Equivalence relations sort things into groups | Quan hệ tương đương chia đồ vật thành nhóm
 **Reflexive + symmetric + transitive.** It says “is the same as, in one respect”: same remainder, same length, same birthday.
 ~ **Phản xạ + đối xứng + bắc cầu.** Nó nói “giống nhau ở một điểm”: cùng số dư, cùng độ dài, cùng ngày sinh.
-The **class** $[a]$ is everything related to $a$. Two classes are equal or have nothing in common, so together they cut the set into pieces, a **partition**.
-~ **Lớp tương đương** $[a]$ gồm mọi thứ có quan hệ với $a$. Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
+The **equivalence class** $[a]$ is everything related to $a$. Two classes are equal or have nothing in common, so together they cut the set into pieces, a **partition**.
+~ **Lớp tương đương (equivalence class)** $[a]$ gồm mọi thứ có quan hệ với $a$. Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
 Congruence mod 3 cuts $\mathbb Z$ into $[0],[1],[2]$. Drawn as a matrix sorted by class, the 1s form square blocks, so the number of pairs is the sum of the squared block sizes.
 ~ Đồng dư mod 3 cắt $\mathbb Z$ thành $[0],[1],[2]$. Vẽ thành ma trận đã sắp theo lớp, các số 1 tạo thành những khối vuông, nên số cặp bằng tổng bình phương kích thước các khối.
 @fig tables {o:{t:v=>{const m=Math.round(v.m),S=[0,1,2,3,4,5,6,7,8].sort((a,b)=>a%m-b%m||a-b);return[{title:'0 to 8, sorted by remainder',head:['',...S],rows:S.map(a=>[a,...S.map(b=>a%m===b%m?1:'')]),w:Array(10).fill(3.6),hl:(i,j)=>j&&S[i]%m===S[j-1]%m?['b','o','g','x'][S[i]%m%4]:null}]}},v:{m:3},ctl:[['m','mod',2,4,1]],eq:v=>{const m=Math.round(v.m),c=[...Array(m)].map((_,r)=>[0,1,2,3,4,5,6,7,8].filter(x=>x%m===r).length);return R`\text{pairs}=${c.map(x=>x+'^2').join('+')}=\gd{${c.reduce((s,x)=>s+x*x,0)}}`}}

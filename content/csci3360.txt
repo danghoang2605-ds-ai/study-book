@@ -120,8 +120,8 @@ np.linalg.solve(X.T @ X, X.T @ score)
 
 ## c3-norm | The normal curve: count standard deviations | Đường chuẩn: đếm số độ lệch chuẩn
 $$z=\frac{x-\mu}{\sigma}$$
-turns every normal question into one about the same curve. Inside 1, 2, 3 sds lie about 68%, 95%, 99.7%.
-~ biến mọi câu hỏi về phân phối chuẩn thành câu hỏi về cùng một đường cong. Trong phạm vi 1, 2, 3 độ lệch chuẩn có khoảng 68%, 95%, 99.7%.
+This **z-score** counts how many standard deviations $x$ lies above the mean. It turns every normal question into one about the same curve. Inside 1, 2, 3 sds lie about 68%, 95%, 99.7%.
+~ **z-score** này đếm $x$ nằm trên trung bình bao nhiêu độ lệch chuẩn. Nó biến mọi câu hỏi về phân phối chuẩn thành câu hỏi về cùng một đường cong. Trong phạm vi 1, 2, 3 độ lệch chuẩn có khoảng 68%, 95%, 99.7%.
 **Example.** Scores with mean 64 and sd 10. Above 84? $z=2$, so about 2.5%.
 ~ **Ví dụ.** Điểm có trung bình 64, độ lệch chuẩn 10. Trên 84? $z=2$, nên khoảng 2.5%.
 ```
@@ -157,8 +157,8 @@ from scipy.stats import norm
 ~ Trung bình $np=20$, độ lệch chuẩn $\sqrt{100\cdot0.2\cdot0.8}=4$. $z=8/4=2>1.64$: có, bất thường.
 
 ## c4-view | A slice of an array is a window, not a copy | Lát cắt của mảng là cửa sổ, không phải bản sao
-A NumPy slice looks at the **same memory**. Change the slice and you change the original. A mask or a list of positions (fancy indexing) makes a **copy**.
-~ Lát cắt NumPy nhìn vào **cùng một vùng nhớ**. Sửa lát cắt là sửa bản gốc. Còn mặt nạ hoặc danh sách vị trí (fancy indexing) thì tạo **bản sao**.
+A NumPy slice looks at the **same memory**. It is called a **view**. Change the slice and you change the original. A mask or a list of positions (fancy indexing) makes a **copy**.
+~ Lát cắt NumPy nhìn vào **cùng một vùng nhớ**. Nó gọi là **view**. Sửa lát cắt là sửa bản gốc. Còn mặt nạ hoặc danh sách vị trí (fancy indexing) thì tạo **bản sao**.
 This is different from Python lists, where a slice is always new.
 ~ Điều này khác với list của Python, nơi lát cắt luôn là bản mới.
 **Whole-array math** replaces loops: `a * 2 + 1` works on every value in fast compiled code, often 50 times faster than a `for` loop.

@@ -1,0 +1,170 @@
+// term | Vietnamese | meaning | meaning in Vietnamese | lesson | pattern that gets a dotted line in texts, or -
+Response | biến đáp ứng | The number you measure at the end of an experiment, written $y$. | Con số bạn đo ở cuối thí nghiệm, ký hiệu $y$. | s2-words | -
+Factor | yếu tố | Something you change on purpose, such as the temperature. | Thứ bạn chủ động thay đổi, ví dụ nhiệt độ. | s2-words | -
+Level | mức | One setting of a factor, such as 180 degrees. | Một giá trị của yếu tố, ví dụ 180 độ. | s2-words | -
+Treatment | nghiệm thức | What a unit receives: one combination of factor levels. | Thứ mà một đơn vị nhận được: một tổ hợp các mức. | s2-words | treatments?
+Experimental unit | đơn vị thí nghiệm | The smallest thing that gets its own treatment by chance. | Vật nhỏ nhất được gán ngẫu nhiên một nghiệm thức riêng. | s2-words | experimental units?
+Replicate | lần lặp thật | A **new unit** with the same treatment. Only replicates show the noise between units. | Một **đơn vị mới** với cùng nghiệm thức. Chỉ lần lặp thật mới cho thấy nhiễu giữa các đơn vị. | s2-rep | replicates?
+Repetition | đo lại | Measuring the **same** unit once more. It shows only the measuring error. | Đo lại **cùng một** đơn vị. Nó chỉ cho thấy sai số đo. | s2-rep | -
+Randomization | ngẫu nhiên hóa | Chance decides who gets which treatment, so hidden differences are spread fairly. | Để may rủi quyết định ai nhận nghiệm thức nào, nhờ đó các khác biệt ẩn được chia đều. | stat-perm | randomization
+Permutation test | kiểm định hoán vị | Shuffle the group labels many times and see how often chance alone gives a difference as large as yours. | Xáo nhãn nhóm nhiều lần và xem riêng may rủi tạo ra chênh lệch lớn như của bạn thường tới mức nào. | stat-perm | permutation tests?
+Nuisance factor | yếu tố gây nhiễu | It changes the result, but you do not want to study it, such as the day or the machine. | Nó làm thay đổi kết quả nhưng không phải thứ bạn muốn nghiên cứu, ví dụ ngày hoặc máy. | s2-block | nuisance(?: factor)?s?
+Block | khối | A group of similar units. Treatments are compared inside it, so its own level cancels. | Một nhóm đơn vị giống nhau. Các nghiệm thức được so bên trong khối nên mức riêng của khối triệt tiêu. | s2-block | -
+Confounded | bị lẫn vào nhau | Two effects always change together, so the data cannot tell them apart. | Hai hiệu ứng luôn thay đổi cùng nhau nên dữ liệu không tách ra được. | s8-block | confound(?:ed|ing|s)?
+Residual | phần dư | Data minus prediction: what the model did not explain. | Dữ liệu trừ dự đoán: phần mô hình chưa giải thích được. | reg-ls | residuals?
+Least squares | bình phương tối thiểu | Choose the line with the smallest sum of squared residuals. | Chọn đường thẳng có tổng bình phương phần dư nhỏ nhất. | reg-ls | least squares
+Intercept | hệ số chặn | The prediction at $x=0$. | Giá trị dự đoán tại $x=0$. | reg-ls | intercepts?
+Degrees of freedom | bậc tự do | How many values can still move freely after some numbers were estimated from the data. | Số giá trị còn tự do sau khi đã ước lượng vài con số từ dữ liệu. | st-df | degrees? of freedom
+Standard error | sai số chuẩn | The typical distance between an estimate and the truth, if you repeated the whole experiment. | Khoảng cách điển hình giữa ước lượng và giá trị thật nếu lặp lại cả thí nghiệm. | reg-se | standard errors?
+Null hypothesis | giả thuyết không | The claim “there is no effect”. A test asks how well the data fit it. | Khẳng định “không có hiệu ứng nào”. Kiểm định hỏi dữ liệu khớp với nó tới đâu. | reg-t | null hypothes[ie]s
+p-value | giá trị p | How often chance alone gives a result at least as extreme as yours, if there is no effect. | Nếu không có hiệu ứng, riêng may rủi cho kết quả cực đoan ít nhất như của bạn thường tới mức nào. | reg-t | p-values?
+Sum of squares | tổng bình phương | Squared distances added up. It measures variation. | Cộng các khoảng cách đã bình phương. Nó đo mức biến động. | reg-anova | sums? of squares
+Mean square | bình phương trung bình | A sum of squares divided by its degrees of freedom. | Tổng bình phương chia cho bậc tự do của nó. | reg-anova | mean squares?
+R squared | hệ số xác định | The share of the variation that the model explains, from 0 to 1. | Phần biến động mà mô hình giải thích được, từ 0 tới 1. | reg-anova | -
+Prediction interval | khoảng dự đoán | A range for **one new value**. It is always wider than the range for the mean. | Khoảng cho **một giá trị mới**. Nó luôn rộng hơn khoảng cho trung bình. | reg-pi | prediction intervals?
+Confidence interval | khoảng tin cậy | A range for the unknown true value. In 95% of all repeated samples such a range covers it. | Khoảng cho giá trị thật chưa biết. Lấy mẫu lại nhiều lần thì 95% các khoảng như vậy chứa nó. | reg-pi | confidence intervals?
+Predictor | biến dự đoán | An input column of the model, written $x$. | Một cột đầu vào của mô hình, ký hiệu $x$. | reg-mult | predictors?
+Collinear | cộng tuyến | Predictors that carry the same information. Their slopes become shaky. | Các biến mang cùng thông tin. Khi đó độ dốc của chúng không ổn định. | reg-mult | (?:multi)?collinear(?:ity)?
+F statistic | thống kê F | Variation between the groups divided by the noise inside them. Near 1 means: nothing special. | Biến động giữa các nhóm chia cho nhiễu bên trong nhóm. Gần 1 nghĩa là không có gì đặc biệt. | s3-f | -
+Type I error | sai lầm loại I | Calling an effect real although it is only noise. | Kết luận có hiệu ứng trong khi đó chỉ là nhiễu. | s3-multi | type I errors?|false alarms?
+Relative efficiency | hiệu quả tương đối | How many times more units you would need without the blocks. | Nếu không chia khối thì cần gấp bao nhiêu lần đơn vị. | s4-worth | relative efficiency
+Interaction | tương tác | The effect of one factor depends on the level of another. | Hiệu ứng của yếu tố này phụ thuộc vào mức của yếu tố kia. | s5-inter | interactions?
+Latin square | hình vuông Latin | Every letter appears once in each row and once in each column. It blocks two nuisances. | Mỗi chữ xuất hiện đúng một lần trong mỗi dòng và mỗi cột. Nó chặn hai yếu tố gây nhiễu. | s6-latin | Latin squares?
+BIBD | thiết kế khối không đầy đủ cân bằng | Blocks are too small for all treatments, but every pair of treatments meets equally often. | Khối quá nhỏ để chứa mọi nghiệm thức, nhưng cặp nghiệm thức nào cũng gặp nhau số lần bằng nhau. | s7-balance | -
+Main effect | hiệu ứng chính | The average change in $y$ when one factor goes from low to high. | Mức thay đổi trung bình của $y$ khi một yếu tố đi từ thấp lên cao. | s8-cube | main effects?
+Half-normal plot | đồ thị nửa chuẩn | Effects sorted by size. Pure noise lies on a line, real effects stick out. | Các hiệu ứng xếp theo độ lớn. Nhiễu nằm trên một đường, hiệu ứng thật lệch hẳn ra. | s8-halfn | half-normal plots?
+Alias | hiệu ứng trùng (alias) | Two effects that are estimated by the same column. You see only their sum. | Hai hiệu ứng được ước lượng bằng cùng một cột. Bạn chỉ thấy tổng của chúng. | s9-alias | alias(?:es|ed)?
+Defining relation | quan hệ định nghĩa | The word that equals $I$, for example $I=ABCD$. All aliases follow from it. | Từ bằng $I$, ví dụ $I=ABCD$. Mọi alias đều suy ra từ nó. | s9-words | defining relations?
+Resolution | độ phân giải | The length of the shortest word in the defining relation. Longer is better. | Độ dài của từ ngắn nhất trong quan hệ định nghĩa. Càng dài càng tốt. | s9-res | resolution
+Clear effect | hiệu ứng “clear” | A main effect or two-factor interaction whose aliases are all of order three or more. | Hiệu ứng chính hoặc tương tác hai yếu tố mà mọi alias của nó đều từ bậc ba trở lên. | s9-clear | -
+Subsampling | lấy mẫu con | Measuring several small pieces of each unit, such as plants in one pot. | Đo nhiều phần nhỏ của mỗi đơn vị, ví dụ nhiều cây trong một chậu. | s10-model | subsampl(?:es?|ing)
+Variance component | thành phần phương sai | The part of the noise that comes from one level, such as pots or plants. | Phần nhiễu đến từ một tầng, ví dụ từ chậu hoặc từ cây. | s10-var | variance components?
+Elimination | phép khử | Subtract multiples of one row from the others until a staircase appears. | Trừ bội số của một dòng khỏi các dòng khác cho tới khi thành bậc thang. | m1-elim | -
+Pivot | phần tử trụ (pivot) | The first nonzero number of a row in the staircase form. | Số khác 0 đầu tiên của một dòng trong dạng bậc thang. | m1-elim | pivots?
+Free variable | ẩn tự do | An unknown whose column has no pivot. You may choose its value. | Ẩn mà cột của nó không có pivot. Bạn được tự chọn giá trị. | m1-free | free variables?
+Linear combination | tổ hợp tuyến tính | Stretch some vectors, then add them. | Kéo giãn vài vector rồi cộng lại. | la-mix | linear combinations?
+Span | không gian sinh (span) | Everything you can reach by mixing the given vectors. | Mọi nơi tới được khi trộn các vector đã cho. | la-mix | span
+Linearly independent | độc lập tuyến tính | No vector of the set is a mix of the others. | Không vector nào là hỗn hợp của các vector còn lại. | la-collapse | (?:linearly )?independent
+Subspace | không gian con | A set that contains zero and that you cannot leave by adding or stretching. | Tập chứa vector 0, và cộng hay kéo giãn thế nào cũng không ra khỏi tập. | m2-sub | subspaces?
+Basis | cơ sở | Vectors that reach the whole space, with none of them wasted. | Các vector đi tới được cả không gian mà không có cái nào thừa. | m2-basis | basis|bases
+Orthogonal complement | phần bù trực giao | All vectors that are perpendicular to a whole space. | Mọi vector vuông góc với cả một không gian. | m2-perp | orthogonal complements?
+Orthogonal | trực giao | Another word for perpendicular: the dot product is 0. | Cách gọi khác của vuông góc: tích vô hướng bằng 0. | la-dot | orthogonal(?! pairs)
+Transpose | chuyển vị | Turn rows into columns. | Đổi dòng thành cột. | la-gram | transposed?|transposes
+Inverse | nghịch đảo | The matrix that undoes the motion of $A$. | Ma trận làm ngược lại phép biến hình của $A$. | la-inv | -
+Singular | suy biến | A square matrix without an inverse. Its determinant is 0. | Ma trận vuông không có nghịch đảo. Định thức của nó bằng 0. | la-inv | singular(?! val| vec)
+Column space | không gian cột | Everything $A\mathbf x$ can reach. | Mọi nơi mà $A\mathbf x$ tới được. | la-sheet | column spaces?
+Null space | không gian không (null space) | All $\mathbf x$ that $A$ sends to zero. | Mọi $\mathbf x$ bị $A$ đưa về 0. | m5-null | null spaces?
+Rank | hạng | The number of pivots: how many directions survive. | Số pivot: còn lại bao nhiêu hướng. | m5-four | the rank
+Determinant | định thức | The factor by which areas (or volumes) grow. Zero means: flattened. | Hệ số phóng diện tích (hoặc thể tích). Bằng 0 nghĩa là bị ép dẹt. | la-det | determinants?
+Cofactor | phần bù đại số | A small determinant with a sign from the chessboard pattern. | Một định thức nhỏ kèm dấu theo kiểu bàn cờ. | m6-cofactor | cofactors?
+Eigenvector | vector riêng | A direction that $A$ only stretches and does not turn. | Hướng mà $A$ chỉ kéo giãn chứ không xoay. | m7-eig | eigenvectors?
+Eigenvalue | trị riêng | The stretch factor of an eigenvector. | Hệ số kéo giãn của một vector riêng. | m7-eig | eigenvalues?
+Characteristic polynomial | đa thức đặc trưng | $\det(A-\lambda I)$. Its roots are the eigenvalues. | $\det(A-\lambda I)$. Các nghiệm của nó là trị riêng. | m7-find | characteristic polynomials?
+Diagonalizable | chéo hóa được | There are enough eigenvectors for a basis, so $A=PDP^{-1}$. | Có đủ vector riêng để làm cơ sở, nên $A=PDP^{-1}$. | m7-diag | diagonalizable
+Multiplicity | số bội | How often an eigenvalue is a root, or how many independent eigenvectors it has. | Một trị riêng là nghiệm bao nhiêu lần, hoặc có bao nhiêu vector riêng độc lập. | m7-fail | multiplicit(?:y|ies)
+Singular value | giá trị kỳ dị | How much $A$ stretches along one of its main directions. | $A$ kéo giãn bao nhiêu theo một trong các hướng chính của nó. | m7-svd | singular values?
+Projection | hình chiếu | The closest point on a line or plane. The leftover is perpendicular. | Điểm gần nhất trên đường thẳng hoặc mặt phẳng. Phần dư vuông góc với nó. | la-projline | projections?
+Normal equations | phương trình chuẩn | $X^TX\,\hat{\boldsymbol\beta}=X^T\mathbf y$. They say: the leftover is perpendicular to every column. | $X^TX\,\hat{\boldsymbol\beta}=X^T\mathbf y$. Ý nghĩa: phần dư vuông góc với mọi cột. | la-normaleq | normal equations?
+Orthonormal | trực chuẩn | Perpendicular to each other, and every length is 1. | Vuông góc với nhau, và độ dài nào cũng bằng 1. | m8-ortho | orthonormal
+Coordinates | tọa độ | How many steps of each basis vector lead to the point. | Đi bao nhiêu bước theo mỗi vector cơ sở thì tới điểm đó. | m9-coords | -
+Similar matrices | ma trận đồng dạng | The same motion, described in two different bases. | Cùng một phép biến hình, mô tả trong hai cơ sở khác nhau. | m9-similar | similar
+Adjacency matrix | ma trận kề | A table with a 1 where two vertices are joined. | Bảng có số 1 ở chỗ hai đỉnh nối với nhau. | m10-graph | adjacency matrix
+Steady state | trạng thái dừng | Shares that no longer change from step to step. | Các tỷ lệ không còn thay đổi qua từng bước. | m10-markov | steady states?
+Implication | phép kéo theo | “If $p$ then $q$”. It is false only when $p$ is true and $q$ is false. | “Nếu $p$ thì $q$”. Nó chỉ sai khi $p$ đúng mà $q$ sai. | d1-if | implications?
+Contrapositive | mệnh đề phản đảo | “If not $q$ then not $p$”. Always the same truth value as “if $p$ then $q$”. | “Nếu không $q$ thì không $p$”. Luôn cùng giá trị với “nếu $p$ thì $q$”. | d1-if | contrapositive
+Converse | mệnh đề đảo | “If $q$ then $p$”. A different statement, it may be false. | “Nếu $q$ thì $p$”. Đây là một mệnh đề khác, có thể sai. | d1-if | converse
+Tautology | hằng đúng | A formula that is true in every row of its truth table. | Công thức đúng ở mọi dòng của bảng chân trị. | d1-laws | tautolog(?:y|ies)
+Quantifier | lượng từ | “For all” or “there is”. | “Với mọi” hoặc “tồn tại”. | d1-quant | quantifiers?
+Valid argument | lập luận hợp lệ | Whenever all premises are true, the conclusion is true. | Khi mọi tiền đề đúng thì kết luận cũng đúng. | d1-infer | -
+Counterexample | phản ví dụ | One case that breaks a claim about all cases. | Một trường hợp phá vỡ khẳng định về mọi trường hợp. | d1-more | counterexamples?
+Power set | tập các tập con | The set of all subsets. It has $2^n$ members. | Tập gồm mọi tập con. Nó có $2^n$ phần tử. | d2-power | power sets?
+One-to-one | đơn ánh | Different inputs always give different outputs. | Đầu vào khác nhau luôn cho đầu ra khác nhau. | d2-func | one-to-one|injective
+Onto | toàn ánh | Every element of the target is hit. | Phần tử nào của tập đích cũng có mũi tên tới. | d2-func | onto|surjective
+Bijection | song ánh | One-to-one and onto: a perfect matching. | Vừa đơn ánh vừa toàn ánh: ghép cặp hoàn hảo. | d2-func | biject(?:ions?|ive)
+Countable | đếm được | You can put the set into a list, even an endless one. | Có thể xếp tập thành một danh sách, dù là vô tận. | d2-count | (?:un)?countable
+Congruent | đồng dư | Two numbers with the same remainder mod $m$. | Hai số có cùng số dư khi chia cho $m$. | d4-mod | congruent
+Relatively prime | nguyên tố cùng nhau | The gcd is 1. | Ước chung lớn nhất bằng 1. | d4-euclid | relatively prime|coprime
+Base case | trường hợp cơ sở | The first domino, checked by hand. | Quân domino đầu tiên, kiểm tra trực tiếp. | d5-idea | base cases?
+Recursion | đệ quy | A function that calls itself on a smaller input. | Hàm gọi lại chính nó với đầu vào nhỏ hơn. | d5-rec | -
+Binomial coefficient | hệ số nhị thức | $\binom nk$: the number of ways to choose $k$ out of $n$. | $\binom nk$: số cách chọn $k$ từ $n$. | d6-binom | binomial coefficients?
+Sample space | không gian mẫu | All possible outcomes. | Mọi kết quả có thể xảy ra. | d7-laplace | sample space
+Conditional probability | xác suất có điều kiện | The chance of $A$ when you already know that $B$ happened. | Khả năng xảy ra $A$ khi đã biết $B$ xảy ra. | d7-cond | conditional probabilit(?:y|ies)
+Prior | xác suất ban đầu | What you believe before you see the test result. | Điều bạn tin trước khi thấy kết quả xét nghiệm. | d7-bayes | priors?
+Expected value | kỳ vọng | The average result in the long run. | Kết quả trung bình về lâu dài. | d7-expect | expected values?
+Variance | phương sai | The average squared distance from the mean. | Trung bình của bình phương khoảng cách tới trung bình. | d7-var | variances?(?! comp)
+Recurrence | hệ thức truy hồi | A rule that computes the next term from earlier ones. | Quy tắc tính số hạng tiếp theo từ các số hạng trước. | d8-rec | recurrences?
+Reflexive | phản xạ | Every element is related to itself. | Phần tử nào cũng có quan hệ với chính nó. | d9-props | reflexive
+Antisymmetric | phản đối xứng | No pair of different elements has arrows in both directions. | Không cặp phần tử khác nhau nào có mũi tên cả hai chiều. | d9-props | antisymmetric
+Transitive | bắc cầu | If $a\to b$ and $b\to c$, then also $a\to c$. | Nếu $a\to b$ và $b\to c$ thì cũng có $a\to c$. | d9-props | transitive
+Closure | bao đóng | The smallest relation that contains yours and has the wanted property. | Quan hệ nhỏ nhất chứa quan hệ của bạn và có tính chất cần có. | d9-closure | closures?
+Equivalence class | lớp tương đương | All elements that are related to one another. | Mọi phần tử có quan hệ với nhau. | d9-equiv | equivalence class(?:es)?
+Partial order | thứ tự bộ phận | Reflexive, antisymmetric and transitive. Some pairs may not be comparable. | Phản xạ, phản đối xứng và bắc cầu. Có thể có những cặp không so được. | d9-order | partial orders?
+Degree of a vertex | bậc của đỉnh | How many edge ends meet there. | Số đầu mút cạnh gặp nhau tại đó. | d10-deg | -
+Euler circuit | chu trình Euler | A round trip that uses every edge exactly once. | Một vòng đi qua mỗi cạnh đúng một lần. | d10-euler | Euler circuits?
+Chromatic number | sắc số | The smallest number of colors so that neighbors differ. | Số màu ít nhất để các đỉnh kề nhau khác màu. | d10-color | chromatic number
+Planar | phẳng | The graph can be drawn without crossing edges. | Đồ thị vẽ được mà không có cạnh cắt nhau. | d10-color | planar
+Variable | biến | A name tied to a value. | Một cái tên gắn với một giá trị. | py-names | -
+Local variable | biến cục bộ | It lives only inside its function. | Nó chỉ tồn tại bên trong hàm. | py-func | local
+Traceback | chuỗi báo lỗi | The message after a crash. The last line says what, the lines above say where. | Thông báo sau khi chương trình dừng. Dòng cuối nói lỗi gì, các dòng trên nói ở đâu. | py-debug | tracebacks?
+Object | đối tượng | One thing built from a class, with its own data. | Một vật được tạo từ class, có dữ liệu riêng. | c1-oop | -
+Method | phương thức | A function that belongs to an object, called with a dot. | Hàm thuộc về một đối tượng, gọi bằng dấu chấm. | c1-oop | -
+Seed | seed | A start number that makes the “random” numbers repeatable. | Số khởi đầu làm cho các số “ngẫu nhiên” lặp lại được. | p2-rel | seeds?
+Broadcasting | broadcasting | NumPy stretches a smaller array so that the shapes fit. | NumPy kéo giãn mảng nhỏ hơn để hai shape khớp nhau. | np-axis | broadcast(?:ing|s)?
+Mask | mặt nạ | An array of True and False that picks rows. | Mảng gồm True và False dùng để chọn dòng. | np-mask | masks?
+View | view | A window onto the same memory. Changing it changes the original. | Cửa sổ nhìn vào cùng vùng nhớ. Sửa nó là sửa bản gốc. | c4-view | -
+Token | token | One piece of text after splitting, usually a word. | Một mảnh văn bản sau khi tách, thường là một từ. | t-tokens | tokens?
+Stop words | từ dừng | Very frequent words with little meaning, such as “the”. | Những từ rất hay gặp mà ít ý nghĩa, như “the”. | t-tokens | stop words?
+Regular expression | biểu thức chính quy | A pattern that describes the shape of a text. | Một mẫu mô tả hình dạng của đoạn văn bản. | t-regex | regular expressions?
+Lexicon | từ điển cảm xúc | A list of words with scores. | Danh sách từ kèm điểm số. | t-sent | lexicons?
+Median | trung vị | The middle value after sorting. | Giá trị ở giữa sau khi sắp xếp. | st-center | medians?
+Outlier | giá trị ngoại lai | A value far away from all others. | Giá trị nằm rất xa các giá trị khác. | st-center | outliers?
+Quartile | tứ phân vị | It cuts the sorted data into quarters. | Nó chia dữ liệu đã sắp xếp thành bốn phần. | st-center | quartiles?
+Correlation | tương quan | How well a straight line describes two columns, from $-1$ to 1. | Một đường thẳng mô tả hai cột tốt tới đâu, từ $-1$ tới 1. | st-corr | correlations?
+Covariance | hiệp phương sai | Do two columns move together? The sign gives the direction. | Hai cột có thay đổi cùng nhau không? Dấu cho biết chiều. | st-corr | covariances?
+Central limit theorem | định lý giới hạn trung tâm | Means of many values follow a bell curve, whatever the data look like. | Trung bình của nhiều giá trị có hình chuông, dữ liệu trông thế nào cũng vậy. | st-clt | central limit theorem
+Imputation | điền giá trị thiếu | Filling gaps with a reasonable value. | Điền chỗ trống bằng một giá trị hợp lý. | cl-missing | imput(?:e|ed|ing|ation)
+Leakage | rò rỉ dữ liệu | The model sees something in training that it will not have in real use. | Khi huấn luyện, mô hình thấy thứ mà lúc dùng thật sẽ không có. | cl-leak | leakage|leaks?
+Long table | bảng dài | One row for each single measurement. | Mỗi phép đo một dòng. | pd-reshape | -
+Key | khóa | The column that tells which rows belong together. | Cột cho biết những dòng nào thuộc về nhau. | pd-merge | -
+Histogram | biểu đồ tần số | Counts how many values fall into each interval. | Đếm số giá trị rơi vào mỗi khoảng. | viz-hist | histograms?
+Cosine similarity | độ tương tự cosine | The cosine of the angle between two rows. The length does not matter. | Cosine của góc giữa hai dòng. Độ dài không quan trọng. | st-dist | cosine similarity
+Cost function | hàm mất mát | One number that says how bad the predictions are. | Một con số cho biết dự đoán tệ tới mức nào. | ml-cost | cost functions?
+Gradient | gradient | The direction in which the cost grows fastest. We walk the other way. | Hướng làm chi phí tăng nhanh nhất. Ta đi ngược lại. | ml-gd | gradients?
+Learning rate | tốc độ học | How long each step is. Too large and it jumps out of the valley. | Độ dài mỗi bước. Quá lớn thì nhảy ra khỏi thung lũng. | ml-gd | learning rates?
+Convex | lồi | Shaped like a bowl: there is no false valley. | Có dạng cái bát: không có thung lũng giả. | c7-diff | convex
+Overfitting | quá khớp | The model learned the accidents of the training data. | Mô hình đã học cả những ngẫu nhiên của dữ liệu huấn luyện. | ml-overfit | overfit(?:ting|s)?
+Bias | độ chệch | The error of a model that is too stiff. | Sai số của mô hình quá cứng. | ml-overfit | bias(?!, for)
+Penalty | hình phạt | An extra cost for large coefficients. | Chi phí thêm cho các hệ số lớn. | ml-ridge | penalt(?:y|ies)
+Odds | tỷ số odds | Chance of yes divided by chance of no. | Khả năng “có” chia cho khả năng “không”. | ml-logit | odds
+Threshold | ngưỡng | From this probability on, you say yes. | Từ xác suất này trở lên thì bạn nói có. | ml-threshold | thresholds?
+Recall | recall (độ nhạy) | Of all real cases, the share you found. | Trong mọi ca thật, bạn tìm được bao nhiêu phần. | ml-threshold | recall
+Precision | precision (độ chính xác) | Of all your alarms, the share that is right. | Trong mọi báo động của bạn, bao nhiêu phần là đúng. | ml-threshold | precision
+Cross validation | kiểm định chéo | Every part of the data is the test set once. | Mỗi phần dữ liệu làm tập test một lần. | ml-cv | cross[- ]validation
+Silhouette | silhouette | Is a point closer to its own cluster than to the next one? From $-1$ to 1. | Một điểm có gần cụm của mình hơn cụm kế bên không? Từ $-1$ tới 1. | ml-k | silhouettes?
+Principal component | thành phần chính | A new axis along which the data spread most. | Trục mới mà dữ liệu phân tán nhiều nhất theo nó. | ml-pca | principal components?|first component
+Moving average | trung bình trượt | The mean of a window that slides along the series. | Trung bình của một cửa sổ trượt dọc chuỗi. | ts-trend | moving averages?
+Autocorrelation | tự tương quan | The correlation of a series with its own past. | Tương quan của chuỗi với chính quá khứ của nó. | ts-acf | autocorrelations?
+Lag | độ trễ | How many steps back you compare. | So với bao nhiêu bước trước đó. | ts-acf | lags?
+NULL | NULL | SQL's sign for “unknown”. It is not 0, and `= NULL` never matches. | Ký hiệu “không biết” của SQL. Nó không phải số 0, và `= NULL` không bao giờ khớp. | sql-query | -
+Baseline | mốc so sánh | The simplest guess, such as always the mean. A model must beat it. | Cách đoán đơn giản nhất, ví dụ luôn đoán trung bình. Mô hình phải thắng nó. | c1-fit | baselines?
+z-score | điểm z | How many standard deviations a value lies above the mean. | Một giá trị nằm trên trung bình bao nhiêu độ lệch chuẩn. | c3-norm | z-scores?
+Standard deviation | độ lệch chuẩn | The typical distance of one value from the mean. | Khoảng cách điển hình của một giá trị tới trung bình. | c3-norm | standard deviations?
+Standardize | chuẩn hóa | Subtract the mean, divide by the standard deviation. | Trừ trung bình rồi chia cho độ lệch chuẩn. | c6-scale | standardiz(?:e|ed|es|ing|ation)
+One-hot encoding | mã hóa one-hot | One column of 0 and 1 for every category. | Mỗi nhóm một cột gồm 0 và 1. | c6-cat | one-hot(?: encoding)?|dummy (?:columns?|variables?)
+Permutation importance | độ quan trọng hoán vị | How much the score drops when one column is shuffled. | Điểm số giảm bao nhiêu khi xáo trộn một cột. | c6-imp | permutation importance
+Irreducible error | sai số không giảm được | The part of $y$ that no model can predict from $X$. | Phần của $y$ mà không mô hình nào đoán được từ $X$. | c7-model | irreducible
+Smoothing | làm trơn | Add a small count to every word so that no probability is 0. | Cộng thêm một số đếm nhỏ cho mỗi từ để không xác suất nào bằng 0. | c9-nb | smoothing
+Likelihood | độ hợp lý | How probable the data are for a given parameter. | Với một tham số cho trước, dữ liệu này có xác suất bao nhiêu. | c9-like | likelihood
+AUC | AUC | The chance that a random yes gets a higher score than a random no. | Khả năng một “có” ngẫu nhiên được điểm cao hơn một “không” ngẫu nhiên. | c9-roc | AUC
+Gini impurity | độ lẫn Gini | How mixed a group is. Zero means only one class. | Một nhóm lẫn lộn tới mức nào. Bằng 0 nghĩa là chỉ có một lớp. | c9-split | Gini(?: impurity)?
+Entropy | entropy | How many yes–no questions are still open, in bits. | Còn bao nhiêu câu hỏi có–không chưa trả lời, tính bằng bit. | c9-ent | entropy
+Bootstrap sample | mẫu bootstrap | Draw as many rows as you have, **with** replacement. | Rút số dòng bằng cỡ dữ liệu, **có** hoàn lại. | c10-bag | bootstrap(?: samples?)?
+Boosting | boosting | Many small trees, each one repairing what is still wrong. | Nhiều cây nhỏ, mỗi cây sửa phần còn sai. | c10-boost | boosting
+Dendrogram | biểu đồ cây | The tree of merges. The height is the distance. | Cây ghi lại các lần gộp. Độ cao là khoảng cách. | c11-hier | dendrograms?
+Linkage | cách đo khoảng cách nhóm | How the distance between two groups is measured. | Cách đo khoảng cách giữa hai nhóm. | c11-hier | linkages?
+Core point | điểm lõi | A point with enough neighbors within reach. | Điểm có đủ hàng xóm trong tầm với. | c11-dbscan | core points?
+Activation function | hàm kích hoạt | The bend after each neuron. Without it, the network is only linear. | Chỗ uốn cong sau mỗi nơ-ron. Không có nó, mạng chỉ là tuyến tính. | c12-nn | activation(?: functions?)?
+Hidden layer | lớp ẩn | Neurons between the input and the output. | Các nơ-ron nằm giữa đầu vào và đầu ra. | c12-nn | hidden layers?
+Chain rule | quy tắc chuỗi | Multiply the slopes along the path. | Nhân các độ dốc dọc theo đường đi. | c12-bp | chain rule
+Filter | bộ lọc | A small table of weights that slides over the picture. | Một bảng trọng số nhỏ trượt trên bức ảnh. | c12-cnn | filters?
+Feature map | bản đồ đặc trưng | The picture that a filter produces: bright where the pattern was found. | Bức ảnh do bộ lọc tạo ra: sáng ở nơi tìm thấy mẫu. | c12-cnn | feature maps?
