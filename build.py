@@ -210,7 +210,9 @@ if r.stdout.strip() or r.returncode: bad+= (r.stdout+r.stderr[-1500:]).strip().s
 h=rd('src/page.html')
 kj=rd(nm+'katex/dist/katex.min.js').replace('</script','<\\/script')
 for k,v in(('/*FONTS*/',css),('/*STYLE*/',rd('src/style.css')),('/*KATEX*/',kj),('/*SCENES*/',sc),('/*CONTENT*/',js.replace('</script','<\\/script')),('/*ENGINE*/',eng)): h=h.replace(k,v)
-open('dist/index.html','w').write(h);open('index.html','w').write(h)
+import hashlib
+ver=hashlib.sha1(h.encode()).hexdigest()[:10];h=h.replace('/*VERSION*/',ver)
+for d in('dist/',''): open(d+'index.html','w').write(h);open(d+'version.txt','w').write(ver)
 print(len(SEC),'sections',nq,'problems',nqc,'questions',len(WORDS),'words',len(FORM),'formulas',len(h)//1024,'KB')
 if noq: print('fewer than 2 quick questions:',len(noq),' '.join(noq))
 for b in bad[:60]: print(' !',b)
