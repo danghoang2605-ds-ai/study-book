@@ -1,0 +1,465 @@
+## la-sheet | The column space is a flat sheet | Không gian cột là một tấm phẳng
+Three plants mean three dimensions, one axis per plant. The columns of $X$ are two arrows in that space, $\one=(1,1,1)$ and $\vx=(1,2,3)$. Their mixtures fill a flat sheet: the **column space**.
+~ Ba cây nghĩa là ba chiều, mỗi cây một trục. Các cột của $X$ là hai mũi tên trong không gian đó, $\one=(1,1,1)$ và $\vx=(1,2,3)$. Mọi hỗn hợp của chúng lấp đầy một tấm phẳng: **không gian cột (column space)**.
+It is the menu of possible outputs. $A\mathbf x=\mathbf b$ can be solved exactly when $\mathbf b$ is on the menu. Fitting a model means choosing one item from it.
+~ Đó là thực đơn các kết quả có thể có. $A\mathbf x=\mathbf b$ giải được đúng khi $\mathbf b$ có trong thực đơn. Khớp mô hình nghĩa là chọn một món trong đó.
+@fig sheet {v:{y:[2.5,2,1.5],tg:1},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
+@ok len(sub(v.y,fit3(v.b0,v.b1)))<.01 ;; {b0:3,b1:-.5}
+>g Hit the target $(2.5,2,1.5)$ exactly. Drag the picture to turn it.
+~ Đi trúng đích $(2.5,2,1.5)$. Kéo hình để xoay.
+>w $3\,\one-0.5\,\vx=(2.5,2,1.5)$. The three numbers fall evenly, so they lie on a line, and the point is on the sheet.
+~ $3\,\one-0.5\,\vx=(2.5,2,1.5)$. Ba số giảm đều nên nằm trên một đường thẳng, và điểm đó nằm trên tấm phẳng.
+
+## la-offsheet | Real data is off the sheet | Dữ liệu thật nằm ngoài tấm phẳng
+Take the target $(1,3,2)$. The first two entries force $\beta_1=2$ and $\beta_0=-1$, so the third should be 5. It is 2. **No recipe reaches it.**
+~ Lấy đích $(1,3,2)$. Hai số đầu buộc $\beta_1=2$, $\beta_0=-1$, nên số thứ ba phải là 5. Nhưng nó là 2. **Không công thức nào tới được.**
+Real data are almost never on the menu, because of noise. So we ask for the closest item. That question leads to projection.
+~ Dữ liệu thật hầu như không bao giờ nằm đúng trong thực đơn, vì có nhiễu. Nên ta tìm món gần nhất. Câu hỏi đó dẫn tới phép chiếu (projection).
+@fig sheet {v:{y:[1,3,2],tg:1,b0:2,b1:.25},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
+@ok len(sub(v.y,fit3(v.b0,v.b1)))<1.23 ;; {b0:1,b1:.5}
+>g Make the gap as small as you can. It stops at about 1.22.
+~ Làm khoảng cách nhỏ nhất có thể. Nó dừng ở khoảng 1.22.
+>w The best point is straight below the target. Turn the picture and look along the sheet: you see a right angle.
+~ Điểm tốt nhất nằm ngay bên dưới đích. Xoay hình để nhìn dọc theo tấm phẳng: bạn sẽ thấy góc vuông.
+
+## m5-null | The null space is what gets lost | Không gian không là phần bị mất
+$\operatorname{Nul}(A)$ holds every input that is sent to $\mathbf 0$. If it contains a nonzero vector, different inputs give the same output, and nobody can undo $A$.
+~ $\operatorname{Nul}(A)$ chứa mọi đầu vào bị đưa về $\mathbf 0$. Nếu nó có một vector khác 0 thì các đầu vào khác nhau cho cùng một đầu ra, và không ai đảo ngược được $A$.
+For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ the whole plane lands on one line, and all multiples of $(-2,1)$ land on zero.
+~ Với $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, cả mặt phẳng rơi xuống một đường thẳng, và mọi bội của $(-2,1)$ rơi về 0.
+To find it, reduce $A$. Each free variable gives one basis vector: set that variable to 1, the other free ones to 0, and solve.
+~ Muốn tìm nó, khử $A$. Mỗi ẩn tự do cho một vector cơ sở: đặt ẩn đó bằng 1, các ẩn tự do khác bằng 0, rồi giải.
+@fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
+@ok v.t>.99 ;; {t:1}
+>g Apply $A$ and watch the plane collapse.
+~ Áp dụng $A$ và xem mặt phẳng sụp xuống.
+>w Two dimensions went in, one came out. One dimension was lost, and that is the null space.
+~ Hai chiều đi vào, một chiều đi ra. Một chiều bị mất, đó chính là không gian không (null space).
+
+## m5-four | One number, the rank, gives four dimensions | Một con số, hạng, cho cả bốn số chiều
+Let $A$ be $m\times n$ with $r$ pivots.
+~ Cho $A$ cỡ $m\times n$ có $r$ pivot.
+| Space | Lives in | Dimension | Basis |
+| $\operatorname{Col}(A)$ | $\mathbb R^m$ | $r$ | pivot columns of the original $A$ |
+| $\operatorname{Row}(A)$ | $\mathbb R^n$ | $r$ | nonzero rows of the RREF |
+| $\operatorname{Nul}(A)$ | $\mathbb R^n$ | $n-r$ | one vector per free variable |
+| $\operatorname{Nul}(A^T)$ | $\mathbb R^m$ | $m-r$ | solve $A^T\mathbf y=\mathbf 0$ |
+~| Không gian | Nằm trong | Số chiều | Cơ sở |
+~|  |  |  | các cột pivot của $A$ ban đầu |
+~|  |  |  | các dòng khác 0 của RREF |
+~|  |  |  | mỗi ẩn tự do cho một vector |
+~|  |  |  | giải $A^T\mathbf y=\mathbf 0$ |
+**Rank–nullity**: $r+(n-r)=n$. Every column is either a pivot column or a free one.
+~ **Định lý hạng–số khuyết (rank–nullity)**: $r+(n-r)=n$. Mỗi cột hoặc là cột pivot hoặc là cột tự do.
+The row space is perpendicular to the null space, because $A\mathbf x=\mathbf 0$ says exactly that every row dotted with $\mathbf x$ is 0.
+~ Không gian dòng vuông góc với không gian không, vì $A\mathbf x=\mathbf 0$ nói đúng điều này: mọi dòng nhân vô hướng với $\mathbf x$ đều bằng 0.
+>trap Never take the pivot columns of the reduced matrix as a basis of $\operatorname{Col}(A)$. Row operations change the column space. Go back to the original columns.
+~ Đừng lấy các cột pivot của ma trận đã rút gọn làm cơ sở của $\operatorname{Col}(A)$. Phép biến đổi dòng làm đổi không gian cột. Hãy quay lại lấy cột ban đầu.
+@fig dims
+@ok (()=>{const q=SCENES.dims.q(v);return q.m===4&&q.k===6&&q.k-q.r===3})() ;; {m:4,n:6,r:3}
+>g Take a $4\times6$ matrix. Which rank gives a null space of dimension 3?
+~ Lấy một ma trận $4\times6$. Hạng nào cho không gian không có số chiều bằng 3?
+>w Rank 3, because $6-3=3$. On the other side $4-3=1$ is left, so $A\mathbf x=\mathbf b$ has a solution only if $\mathbf b$ is perpendicular to that one direction.
+~ Hạng 3, vì $6-3=3$. Ở phía bên kia còn lại $4-3=1$, nên $A\mathbf x=\mathbf b$ chỉ có nghiệm khi $\mathbf b$ vuông góc với một hướng đó.
+
+## la-toomany | A column too many: same predictions, many recipes | Thừa một cột: dự đoán như nhau, nhiều công thức
+The classic failure in statistics: three brands, an intercept, **and** a 0/1 column for every brand. The brand columns add up to the column of ones, so $\one=A+B+C$. Four columns, but rank 3.
+~ Lỗi kinh điển trong thống kê: ba nhãn hiệu, một hệ số chặn, **và** một cột 0/1 cho mỗi nhãn. Các cột nhãn cộng lại đúng bằng cột số 1, tức là $\one=A+B+C$. Bốn cột nhưng hạng chỉ là 3.
+Move $t$: the recipe $\bb$ changes, the predictions do not. $X^TX$ has no inverse, and the data can never tell you which recipe is right. The repair is to drop one column (a baseline) or to add a rule such as “effects sum to 0”.
+~ Kéo $t$: công thức $\bb$ đổi, dự đoán không đổi. $X^TX$ không có nghịch đảo, và dữ liệu không bao giờ cho biết công thức nào đúng. Cách sửa: bỏ một cột (làm mốc so sánh, baseline) hoặc thêm quy tắc như “tổng các hiệu ứng bằng 0”.
+@fig brand {ctl:[['t','$t$',0,10,.5]],eq:v=>R`\bb=(\og{${n(v.t)}},\,\og{${n(5-v.t)}},\,\og{${n(10-v.t)}},\,\og{${n(6-v.t)}})`}
+@ok near(v.t,6) ;; {t:6}
+>g Make the coefficient of brand C equal to 0.
+~ Làm cho hệ số của nhãn C bằng 0.
+>w Now C is the baseline: 6 is the mean of C, and A and B are differences from C. R and pandas do this when they drop one column.
+~ Giờ C là mốc: 6 là trung bình của C, còn A và B là chênh lệch so với C. R và pandas làm đúng như vậy khi bỏ một cột.
+
+## m5-prac | Practice | Luyện tập
+?? $A$ is $4\times6$, and $A\mathbf x=\mathbf b$ has a solution for **every** $\mathbf b$. Find the rank, $\dim\operatorname{Nul}(A)$ and $\dim\operatorname{Nul}(A^T)$.
+~ $A$ cỡ $4\times6$, và $A\mathbf x=\mathbf b$ có nghiệm với **mọi** $\mathbf b$. Tìm hạng, $\dim\operatorname{Nul}(A)$ và $\dim\operatorname{Nul}(A^T)$.
+= rank ~ hạng | 4 | 4
+= $\dim\operatorname{Nul}(A)$ | 2 | 6-4
+= $\dim\operatorname{Nul}(A^T)$ | 0 | 4-4
+! Solvable for every $\mathbf b$ means $\operatorname{Col}(A)=\mathbb R^4$, so $r=4$. Then $n-r=2$ and $m-r=0$.
+~ Giải được với mọi $\mathbf b$ nghĩa là $\operatorname{Col}(A)=\mathbb R^4$, nên $r=4$. Khi đó $n-r=2$ và $m-r=0$.
+?? $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{bmatrix}$. Its null space has a basis with $x_2=1,x_4=0$ and with $x_2=0,x_4=1$. Give the missing entries.
+~ $A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{bmatrix}$. Không gian không có cơ sở ứng với $x_2=1,x_4=0$ và $x_2=0,x_4=1$. Điền các số còn thiếu.
+= first vector: $x_1$ ~ vector một: $x_1$ | -2 | -2
+= second vector: $x_1$ ~ vector hai: $x_1$ | -1 | -1
+= second vector: $x_3$ ~ vector hai: $x_3$ | -2 | -(4-2)
+! $R_2-2R_1=(0,0,1,2)$ and $R_3-3R_1=(0,0,1,2)$, so row 3 becomes zero. The RREF rows are $(1,2,0,1)$ and $(0,0,1,2)$, with rank 2.
+~ $R_2-2R_1=(0,0,1,2)$ và $R_3-3R_1=(0,0,1,2)$, nên dòng 3 thành 0. Các dòng RREF là $(1,2,0,1)$ và $(0,0,1,2)$, hạng 2.
+! So $x_1=-2x_2-x_4$ and $x_3=-2x_4$. The basis is $(-2,1,0,0)$ and $(-1,0,-2,1)$.
+~ Vậy $x_1=-2x_2-x_4$ và $x_3=-2x_4$. Cơ sở là $(-2,1,0,0)$ và $(-1,0,-2,1)$.
+?? A regression uses an intercept, temperature in °C and temperature in °F. What happens?
+~ Một hồi quy dùng hệ số chặn, nhiệt độ theo °C và nhiệt độ theo °F. Điều gì xảy ra?
+- The fit is wrong, because the units are mixed. ~ Mô hình sai vì trộn đơn vị.
++ The predictions are fine, but the coefficients are not unique. ~ Dự đoán vẫn tốt, nhưng các hệ số không duy nhất.
+- Both the predictions and the coefficients are unique. ~ Cả dự đoán lẫn hệ số đều duy nhất.
+- There is no best fit. ~ Không có mô hình khớp tốt nhất.
+! $F=32\cdot\one+1.8\,C$ is a mixture of two other columns, so the rank is 2. The sheet, and the closest point on it, are the same as without $F$. Only the recipe is ambiguous, and R reports `NA`.
+~ $F=32\cdot\one+1.8\,C$ là hỗn hợp của hai cột kia, nên hạng là 2. Tấm phẳng và điểm gần nhất trên đó vẫn như khi không có $F$. Chỉ công thức pha là không xác định, và R báo `NA`.
+
+## la-det | The determinant is an area factor | Định thức là hệ số phóng diện tích
+A unit square becomes a parallelogram whose sides are the columns of $A$. Its area is $|\det A|$, and every other shape grows by the same factor.
+~ Hình vuông đơn vị biến thành hình bình hành có hai cạnh là hai cột của $A$. Diện tích của nó là $|\det A|$, và mọi hình khác cũng phóng to theo đúng hệ số đó.
+$$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$$
+The sign says whether the plane was flipped over (look at the F). Zero means that the plane was squashed flat, so $A$ has no inverse.
+~ Dấu cho biết mặt phẳng có bị lật không (nhìn chữ F). Bằng 0 nghĩa là mặt phẳng bị ép dẹt, nên $A$ không có nghịch đảo.
+@fig warp {drag:['p','q'],eq:v=>R`\det A=${par(v.p[0])}(${n(v.q[1])})-${par(v.q[0])}(${n(v.p[1])})=\gd{${n(det(v.p,v.q))}}`}
+@ok near(det(v.p,v.q),0)&&len(v.p)>.4&&len(v.q)>.4 ;; {p:[2,1],q:[3,1.5]}
+>g Squash the plane flat: make the determinant 0.
+~ Ép dẹt mặt phẳng: làm định thức bằng 0.
+>w One column is a multiple of the other. Many points landed on the same spot, and nothing can tell where they came from.
+~ Một cột là bội của cột kia. Nhiều điểm rơi vào cùng một chỗ, và không gì cho biết chúng đến từ đâu.
+
+## m6-rowops | Compute large determinants by elimination | Tính định thức lớn bằng phép khử
+For a triangular matrix the determinant is the product of the diagonal. So reduce to a triangle and keep track of what each step does:
+~ Với ma trận tam giác, định thức là tích đường chéo. Vì vậy hãy khử về dạng tam giác và ghi lại mỗi bước làm gì:
+#. Add a multiple of a row to another: no change.
+~ Cộng bội của một dòng vào dòng khác: không đổi.
+#. Swap two rows: the sign changes.
+~ Đổi chỗ hai dòng: đổi dấu.
+#. Multiply a row by $c$: the determinant is multiplied by $c$.
+~ Nhân một dòng với $c$: định thức nhân với $c$.
+Why does the first one change nothing? It slides one side of the parallelogram along the other. Base and height stay the same.
+~ Vì sao bước đầu không đổi gì? Vì nó trượt một cạnh của hình bình hành dọc theo cạnh kia. Đáy và chiều cao vẫn như cũ.
+>trap $\det(2A)$ is not $2\det A$. All $n$ rows are doubled, so it is $2^n\det A$. And $\det(A+B)$ is not $\det A+\det B$. But $\det(AB)=\det A\det B$ always holds.
+~ $\det(2A)$ không phải $2\det A$. Cả $n$ dòng đều nhân đôi nên nó là $2^n\det A$. Còn $\det(A+B)$ không bằng $\det A+\det B$. Nhưng $\det(AB)=\det A\det B$ luôn đúng.
+@fig warp {v:{p:[2,0],q:[0,1.5],k:0},drag:[],ctl:[['k','slide the top',-2,2,.25]],eq:v=>{v.q=[v.k,1.5];return R`\det\begin{bmatrix}2&${n(v.k)}\\0&1.5\end{bmatrix}=2(1.5)-${par(v.k)}(0)=\gd{3}`}}
+
+## m6-cramer | Cramer’s rule: each unknown is a ratio of areas | Quy tắc Cramer: mỗi ẩn là tỉ số hai diện tích
+To solve $A\mathbf x=\mathbf b$, replace column $i$ of $A$ by $\mathbf b$ and call it $A_i(\mathbf b)$:
+~ Để giải $A\mathbf x=\mathbf b$, thay cột $i$ của $A$ bằng $\mathbf b$ và gọi là $A_i(\mathbf b)$:
+$$x_i=\frac{\det A_i(\mathbf b)}{\det A}$$
+For two columns, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$. The part $x_2\mathbf a_2$ only slides along $\mathbf a_2$ and does not change the area. So the area of $\mathbf b$ with $\mathbf a_2$ is $x_1$ times the area of $\mathbf a_1$ with $\mathbf a_2$.
+~ Với hai cột, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$. Phần $x_2\mathbf a_2$ chỉ trượt dọc $\mathbf a_2$ nên không đổi diện tích. Vì vậy diện tích của $\mathbf b$ với $\mathbf a_2$ bằng $x_1$ lần diện tích của $\mathbf a_1$ với $\mathbf a_2$.
+Example: $3x+y=9$, $x+2y=8$. $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ and $y=\frac{3\cdot8-9\cdot1}{5}=3$.
+~ Ví dụ: $3x+y=9$, $x+2y=8$. $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ và $y=\frac{3\cdot8-9\cdot1}{5}=3$.
+>tip Use it for $2\times2$ systems, for letters instead of numbers, or when only one unknown matters. For larger systems elimination is much faster.
+~ Dùng nó cho hệ $2\times2$, khi hệ có chữ thay vì số, hoặc khi chỉ cần một ẩn. Hệ lớn hơn thì khử nhanh hơn nhiều.
+@fig basis {v:{b1:[3,1],b2:[1,2],x:[9,8],ar:1,view:[5,5,13,11]},drag:['x'],eq:v=>{const D=det(v.b1,v.b2),a=det(v.x,v.b2),b=det(v.b1,v.x);return R`x_1=\dfrac{${n(a)}}{${n(D)}}=\gd{${n(a/D)}}\qquad x_2=\dfrac{${n(b)}}{${n(D)}}=\gd{${n(b/D)}}`}}
+
+## m6-prac | Practice | Luyện tập
+?? $A$ and $B$ are $3\times3$ with $\det A=2$ and $\det B=-3$. Compute $\det(2A^{-1}B^T)$.
+~ $A$ và $B$ cỡ $3\times3$ với $\det A=2$, $\det B=-3$. Tính $\det(2A^{-1}B^T)$.
+= answer ~ đáp số | -12 | 8*(1/2)*(-3)
+! Take the factor 2 out of all three rows: $2^3$. Then $\det A^{-1}=\frac12$ and $\det B^T=\det B=-3$. Together $8\cdot\frac12\cdot(-3)=-12$.
+~ Đưa số 2 ra khỏi cả ba dòng: $2^3$. Rồi $\det A^{-1}=\frac12$ và $\det B^T=\det B=-3$. Gộp lại $8\cdot\frac12\cdot(-3)=-12$.
+?? The triangle with corners $P(1,1)$, $Q(5,2)$, $R(3,6)$ is moved by $M=\begin{bmatrix}1&2\\3&1\end{bmatrix}$. Find both areas.
+~ Tam giác có đỉnh $P(1,1)$, $Q(5,2)$, $R(3,6)$ bị biến đổi bởi $M=\begin{bmatrix}1&2\\3&1\end{bmatrix}$. Tính diện tích trước và sau.
+= before ~ trước | 9 | abs(dt([[4,2],[1,5]]))/2
+= after ~ sau | 45 | abs(dt([[4,2],[1,5]]))/2*abs(dt([[1,2],[3,1]]))
+! Two edges are $Q-P=(4,1)$ and $R-P=(2,5)$. The triangle is half the parallelogram: $\frac12|4\cdot5-2\cdot1|=9$.
+~ Hai cạnh là $Q-P=(4,1)$ và $R-P=(2,5)$. Tam giác bằng nửa hình bình hành: $\frac12|4\cdot5-2\cdot1|=9$.
+! $\det M=1-6=-5$. Areas grow by $|-5|=5$, so $45$. The minus sign only says that the triangle was flipped.
+~ $\det M=1-6=-5$. Diện tích tăng $|-5|=5$ lần, nên là $45$. Dấu trừ chỉ nói rằng tam giác bị lật.
+?? For which two values of $k$ is $\begin{bmatrix}k&1&0\\2&k&1\\0&1&1\end{bmatrix}$ not invertible?
+~ Với hai giá trị $k$ nào thì ma trận này không khả nghịch?
+= smaller $k$ ~ $k$ nhỏ hơn | -1 | min(np.roots([1,-1,-2]))
+= larger $k$ ~ $k$ lớn hơn | 2 | max(np.roots([1,-1,-2]))
+! Expand along the first row: $k(k\cdot1-1\cdot1)-1(2\cdot1-0)=k^2-k-2=(k-2)(k+1)$.
+~ Khai triển theo dòng đầu: $k(k\cdot1-1\cdot1)-1(2\cdot1-0)=k^2-k-2=(k-2)(k+1)$.
+! Not invertible means determinant 0, so $k=2$ or $k=-1$.
+~ Không khả nghịch nghĩa là định thức bằng 0, nên $k=2$ hoặc $k=-1$.
+
+## m7-eig | Eigenvectors keep their direction | Vector riêng giữ nguyên hướng
+Most arrows turn when a matrix acts on them. A few special ones stay on their own line and are only stretched:
+~ Đa số mũi tên bị xoay khi ma trận tác dụng. Vài mũi tên đặc biệt vẫn nằm trên đường của mình và chỉ bị kéo giãn:
+$$A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0$$
+$\mathbf v$ is an **eigenvector**, the stretch $\lambda$ is its **eigenvalue**. In these directions the matrix acts like a plain number, and that makes hard questions easy.
+~ $\mathbf v$ là **vector riêng (eigenvector)**, độ giãn $\lambda$ là **trị riêng (eigenvalue)**. Theo các hướng này, ma trận hành xử như một con số bình thường, nhờ vậy câu hỏi khó thành dễ.
+@fig eig {v:{th:15}}
+@ok near(v.th,45,.6) ;; {th:45}
+>g Turn the blue arrow until $A\mathbf x$ lies on the same line and is three times as long.
+~ Xoay mũi tên xanh tới khi $A\mathbf x$ nằm trên cùng đường và dài gấp ba.
+>w $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ sends $(1,1)$ to $(3,3)$, so $\lambda=3$. Look at $135^\circ$ too: $(1,-1)$ stays, $\lambda=1$.
+~ $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ đưa $(1,1)$ tới $(3,3)$, nên $\lambda=3$. Thử cả $135^\circ$: $(1,-1)$ đứng yên, $\lambda=1$.
+
+## m7-find | Find eigenvalues where $A-\lambda I$ goes flat | Tìm trị riêng ở chỗ $A-\lambda I$ bị dẹt
+$A\mathbf v=\lambda\mathbf v$ means $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$. So $A-\lambda I$ has a null space, and its determinant is 0. For $2\times2$:
+~ $A\mathbf v=\lambda\mathbf v$ nghĩa là $(A-\lambda I)\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$. Vậy $A-\lambda I$ có không gian không khác 0, và định thức của nó bằng 0. Với $2\times2$:
+$$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
+#. Solve for $\lambda$. Check: the sum is the trace (the diagonal sum), the product is $\det A$.
+~ Giải tìm $\lambda$. Kiểm tra: tổng bằng vết (trace, tổng đường chéo), tích bằng $\det A$.
+#. For each $\lambda$, find the null space of $A-\lambda I$. It **must** have a free variable.
+~ Với mỗi $\lambda$, tìm không gian không của $A-\lambda I$. Nó **phải** có ẩn tự do.
+Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 5 and 2, with $(1,1)$ and $(1,-2)$.
+~ Ví dụ $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ cho 5 và 2, với $(1,1)$ và $(1,-2)$.
+>trap Do not row reduce $A$ before you find the eigenvalues. Row operations change them.
+~ Đừng khử dòng $A$ trước khi tìm trị riêng. Phép biến đổi dòng làm đổi trị riêng.
+@fig curve {v:{l:0},ctl:[['l',R`$\lambda$`,0,7,.1]],o:{x:[0,7],y:[-4,12],xl:R`\lambda`,yl:R`\det(A-\lambda I)`,f:[(x)=>x*x-7*x+10,()=>0],c:[0,3],w:[2.6,1.2],dots:v=>[[v.l,v.l*v.l-7*v.l+10,2,10]]},eq:v=>R`\det\begin{bmatrix}4-${n(v.l)}&1\\2&3-${n(v.l)}\end{bmatrix}=\gd{${n(v.l*v.l-7*v.l+10)}}`}
+@ok near(v.l,5)||near(v.l,2) ;; {l:5}
+>g Find a $\lambda$ where the determinant is 0.
+~ Tìm một $\lambda$ làm định thức bằng 0.
+>w At $\lambda=5$ and $\lambda=2$ the matrix $A-\lambda I$ squashes the plane flat, and the squashed direction is the eigenvector.
+~ Tại $\lambda=5$ và $\lambda=2$, ma trận $A-\lambda I$ ép dẹt mặt phẳng, và hướng bị ép chính là vector riêng.
+
+## m7-diag | $A=PDP^{-1}$ makes powers easy | $A=PDP^{-1}$ làm lũy thừa dễ tính
+Put $n$ independent eigenvectors into the columns of $P$ and the eigenvalues into the diagonal matrix $D$, in the same order. Then
+~ Xếp $n$ vector riêng độc lập vào các cột của $P$, và các trị riêng vào ma trận chéo $D$, theo cùng thứ tự. Khi đó
+$$A=PDP^{-1},\qquad A^k=PD^kP^{-1}$$
+Read it as three motions: go to eigenvector coordinates, stretch, come back. In $A^k$ all the inner $P^{-1}P$ cancel.
+~ Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại. Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
+In the long run the largest $|\lambda|$ wins. If $|\lambda|<1$, that part dies out.
+~ Về lâu dài, $|\lambda|$ lớn nhất thắng. Phần nào có $|\lambda|<1$ sẽ tắt dần.
+>trap Not every matrix has enough eigenvectors. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has only one direction, so it cannot be diagonalized. A rotation has none at all (complex eigenvalues).
+~ Không phải ma trận nào cũng đủ vector riêng. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ chỉ có một hướng nên không chéo hóa được. Phép quay thì không có hướng nào (trị riêng phức).
+@fig curve {v:{k:0},ctl:[['k','$k$',0,8,1]],o:{x:[0,8.4],y:[0,1.6],xl:'k',f:[x=>Math.pow(1.05,x),x=>Math.pow(.6,x)],c:[0,1],lab:[()=>[R`\bl{1.05^k}`,7,1.41,'',0,-18],()=>[R`\og{0.6^k}`,3.2,.2,'',26,-14]],dots:v=>[[v.k,1.05**v.k,0,9],[v.k,.6**v.k,1,9]]},eq:v=>R`D^{${Math.round(v.k)}}=\begin{bmatrix}\bl{${(1.05**v.k).toFixed(3)}}&0\\0&\og{${(.6**v.k).toFixed(3)}}\end{bmatrix}`}
+
+## m7-sym | Symmetric matrices have perpendicular eigenvectors | Ma trận đối xứng có các vector riêng vuông góc
+If $S^T=S$, all eigenvalues are real and eigenvectors for different eigenvalues are perpendicular. With unit eigenvectors in $Q$, the inverse is just the transpose:
+~ Nếu $S^T=S$ thì mọi trị riêng đều là số thực, và các vector riêng ứng với trị riêng khác nhau thì vuông góc. Xếp các vector riêng đơn vị vào $Q$ thì nghịch đảo chỉ là chuyển vị:
+$$S=QDQ^T$$
+Why perpendicular? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$. If $\lambda_1\ne\lambda_2$, only $\mathbf v_1\cdot\mathbf v_2=0$ fits.
+~ Vì sao vuông góc? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$. Nếu $\lambda_1\ne\lambda_2$ thì chỉ có $\mathbf v_1\cdot\mathbf v_2=0$ là khớp.
+Every covariance matrix is symmetric, so its best directions always form a right angle. That is PCA.
+~ Mọi ma trận hiệp phương sai (covariance) đều đối xứng, nên các hướng chính của nó luôn vuông góc. Đó là PCA.
+@fig eig {o:{A:[[2.5,-.866],[-.866,1.5]]},v:{th:20}}
+@ok near(v.th,150,.6)||near(v.th,60,.6) ;; {th:150}
+>g Find one eigenvector, then add 90° and look again.
+~ Tìm một vector riêng, rồi cộng thêm 90° và nhìn lại.
+>w The two directions are $150^\circ$ ($\lambda=3$) and $60^\circ$ ($\lambda=1$). They differ by exactly a right angle.
+~ Hai hướng là $150^\circ$ ($\lambda=3$) và $60^\circ$ ($\lambda=1$). Chúng lệch nhau đúng một góc vuông.
+
+## m7-svd | The SVD: every matrix is turn, stretch, turn | SVD: ma trận nào cũng là xoay, giãn, xoay
+Even without eigenvectors, every matrix sends some right-angled pair to a right-angled pair:
+~ Dù không có vector riêng, ma trận nào cũng đưa một cặp vuông góc nào đó thành một cặp vuông góc:
+$$A\mathbf v_i=\sigma_i\mathbf u_i,\qquad A=U\Sigma V^T$$
+To compute it, start from the symmetric matrix $A^TA$: its eigenvectors are the $\mathbf v_i$, its eigenvalues are $\sigma_i^2$. Then $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+~ Để tính, bắt đầu từ ma trận đối xứng $A^TA$: vector riêng của nó là các $\mathbf v_i$, trị riêng là $\sigma_i^2$. Rồi $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Keeping the largest few terms gives the best approximation of that rank: this is how images are compressed.
+~ Viết thành tổng: $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Giữ vài số hạng lớn nhất cho xấp xỉ tốt nhất với hạng đó: đây là cách nén ảnh.
+@fig svd {v:{t:0}}
+@ok v.t>2.97 ;; {t:3}
+>g Move through all three stages.
+~ Đi qua cả ba giai đoạn.
+>w The two arrows are perpendicular at the start and at the end. In between, only the stretch $\Sigma$ changes lengths.
+~ Hai mũi tên vuông góc cả lúc đầu lẫn lúc cuối. Ở giữa, chỉ có bước giãn $\Sigma$ làm đổi độ dài.
+
+## m7-prac | Practice | Luyện tập
+?? $A=\begin{bmatrix}1&4\\1&1\end{bmatrix}$. Find both eigenvalues, and the eigenvector $(2,y)$ of the larger one.
+~ $A=\begin{bmatrix}1&4\\1&1\end{bmatrix}$. Tìm hai trị riêng, và vector riêng $(2,y)$ của trị riêng lớn hơn.
+= larger $\lambda$ ~ $\lambda$ lớn | 3 | ev([[1,4],[1,1]])[1]
+= smaller $\lambda$ ~ $\lambda$ nhỏ | -1 | ev([[1,4],[1,1]])[0]
+= $y=$ | 1 | (3*2-2)/4
+! $\lambda^2-2\lambda+(1-4)=0$ gives $(\lambda-3)(\lambda+1)=0$. Check: $3+(-1)=2$ is the trace.
+~ $\lambda^2-2\lambda+(1-4)=0$ cho $(\lambda-3)(\lambda+1)=0$. Kiểm tra: $3+(-1)=2$ đúng bằng vết.
+! $A-3I=\begin{bmatrix}-2&4\\1&-2\end{bmatrix}$ says $x=2y$, so $(2,1)$.
+~ $A-3I=\begin{bmatrix}-2&4\\1&-2\end{bmatrix}$ cho $x=2y$, nên là $(2,1)$.
+?? Use that result. $\mathbf x_0=(4,0)=1(2,1)+1(2,-1)$ and $A(2,-1)=-1(2,-1)$. Compute the first entry of $A^5\mathbf x_0$.
+~ Dùng kết quả trên. $\mathbf x_0=(4,0)=1(2,1)+1(2,-1)$ và $A(2,-1)=-1(2,-1)$. Tính phần tử đầu của $A^5\mathbf x_0$.
+= answer ~ đáp số | 484 | (L_.matrix_power(A_([[1,4],[1,1]]),5)@A_([4,0]))[0]
+! $A^5\mathbf x_0=3^5(2,1)+(-1)^5(2,-1)=(486,243)-(2,-1)=(484,244)$. No matrix product was needed.
+~ $A^5\mathbf x_0=3^5(2,1)+(-1)^5(2,-1)=(486,243)-(2,-1)=(484,244)$. Không cần nhân ma trận lần nào.
+?? $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ gives $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$. Find the singular values, and the share of $\sigma_1^2$ in the total.
+~ $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ cho $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$. Tìm các giá trị kỳ dị (singular values), và phần của $\sigma_1^2$ trong tổng.
+= $\sigma_1=$ | 6.708 | sqrt(45)
+= $\sigma_2=$ | 2.236 | sqrt(5)
+= share of $\sigma_1^2$ ~ phần của $\sigma_1^2$ | 0.9 | 45/50
+! For $\begin{bmatrix}a&b\\b&a\end{bmatrix}$ the eigenvalues are $a\pm b$: 45 with $(1,1)$ and 5 with $(1,-1)$. So $\sigma=\sqrt{45},\sqrt5$.
+~ Với $\begin{bmatrix}a&b\\b&a\end{bmatrix}$, trị riêng là $a\pm b$: 45 ứng với $(1,1)$ và 5 ứng với $(1,-1)$. Vậy $\sigma=\sqrt{45},\sqrt5$.
+! Check: $\sigma_1\sigma_2=\sqrt{225}=15=|\det A|$. The rank-1 approximation keeps $45/50=90\%$.
+~ Kiểm tra: $\sigma_1\sigma_2=\sqrt{225}=15=|\det A|$. Xấp xỉ hạng 1 giữ được $45/50=90\%$.
+
+## la-projline | The closest point leaves a right angle | Điểm gần nhất tạo ra góc vuông
+Your data $\vy$ is not on the line of $\va$. Which point $b\,\va$ of the line is closest? Least squares means: make the orange square as small as possible.
+~ Dữ liệu $\vy$ không nằm trên đường của $\va$. Điểm $b\,\va$ nào trên đường gần nhất? Bình phương tối thiểu (least squares) nghĩa là làm ô vuông cam nhỏ nhất.
+At the best point the leftover $\vr=\vy-b\va$ is perpendicular to $\va$. Write that as a dot product and solve:
+~ Tại điểm tốt nhất, phần dư $\vr=\vy-b\va$ vuông góc với $\va$. Viết điều đó bằng tích vô hướng rồi giải:
+$$\va\cdot(\vy-b\va)=0\ \Rightarrow\ b=\frac{\va\cdot\vy}{\va\cdot\va}$$
+Nothing can beat it: any other point $\mathbf q$ on the line makes a right triangle, and $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ is larger.
+~ Không điểm nào tốt hơn: mọi điểm $\mathbf q$ khác trên đường tạo thành tam giác vuông, và $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ luôn lớn hơn.
+@fig proj {ctl:[['b','$b$',-.5,2,.05]],eq:v=>{const r=sub(v.y,mul(v.b,v.a));return R`\|\vr\|^2=\og{${n(dot(r,r))}}\qquad\va\cdot\vr=${n(dot(v.a,r))}`}}
+@ok near(v.b,1,.02) ;; {b:1}
+>g Shrink the orange square as far as it goes. Watch the second number.
+~ Thu nhỏ ô vuông cam hết mức. Để ý con số thứ hai.
+>w At $b=1$ the area is 5 and $\va\cdot\vr=0$ at the same moment.
+~ Tại $b=1$, diện tích là 5 và đúng lúc đó $\va\cdot\vr=0$.
+
+## la-projsheet | Least squares drops a perpendicular onto the sheet | Bình phương tối thiểu là hạ đường vuông góc xuống tấm phẳng
+Now two columns, $\one$ and $\vx$, and three plants with $\vy=(1,3,2)$. The small chart shows the usual regression picture. The big one shows the same three leftovers as **one** arrow $\vr$.
+~ Giờ có hai cột, $\one$ và $\vx$, và ba cây với $\vy=(1,3,2)$. Hình nhỏ là hình hồi quy quen thuộc. Hình lớn cho thấy cùng ba phần dư đó gộp thành **một** mũi tên $\vr$.
+The leftover must be perpendicular to the whole sheet, so to **both** columns. That is one line of matrix algebra, the **normal equations**:
+~ Phần dư phải vuông góc với cả tấm phẳng, tức là với **cả hai** cột. Viết bằng ma trận chỉ một dòng, gọi là **phương trình chuẩn (normal equations)**:
+$$\begin{aligned}X^T(\vy-X\bh)&=\mathbf 0\\X^TX\,\bh&=X^T\vy\\\bh&=(X^TX)^{-1}X^T\vy\end{aligned}$$
+@fig sheet {v:{cols:0,dat:1,mini:1,b0:2.8,b1:-.9},ctl:[['b0',R`$\beta_0$`,-1,4,.05],['b1',R`$\beta_1$`,-1.5,1.5,.05]],eq:v=>{const r=sub(v.y,fit3(v.b0,v.b1));return lines([R`\one\cdot\vr=${n(dot([1,1,1],r))}\qquad\mathbf x\cdot\vr=${n(dot([1,2,3],r))}`,R`\|\vr\|^2=\og{${n(dot(r,r))}}`])}}
+@ok near(v.b0,1,.02)&&near(v.b1,.5,.02) ;; {b0:1,b1:.5}
+>g Make both dot products 0.
+~ Làm cho cả hai tích vô hướng bằng 0.
+>w $\bb=(1,0.5)$ and $\|\vr\|^2=1.5$. No other line does better.
+~ $\bb=(1,0.5)$ và $\|\vr\|^2=1.5$. Không đường nào tốt hơn.
+
+## la-normaleq | The normal equations of a regression are two lines | Phương trình chuẩn của hồi quy là hai đường thẳng
+For $x=(1,2,3,4,5)$ and $y=(3,4,8,9,11)$ the normal equations are
+~ Với $x=(1,2,3,4,5)$ và $y=(3,4,8,9,11)$, phương trình chuẩn là
+$$\bl{5b_0+15b_1=35}\qquad\gd{15b_0+55b_1=126}$$
+They cross at $(0.7,\,2.1)$, so $\hat y=0.7+2.1x$. But the lines are almost parallel, so the crossing is delicate. Now subtract $m$ from every $x$ before fitting.
+~ Chúng cắt nhau ở $(0.7,\,2.1)$, nên $\hat y=0.7+2.1x$. Nhưng hai đường gần song song nên giao điểm rất nhạy. Giờ hãy trừ $m$ khỏi mọi $x$ trước khi khớp.
+@fig cross {v:{s:0,m:[5,15,35],k:[15,55,126],view:[3.4,2.1,10,6.2]},ctl:[['s','$m$',0,5,.25]],eq:v=>{const s=v.s;v.m=[5,15-5*s,35];v.k=[15-5*s,55-30*s+5*s*s,126-35*s];return R`X^TX=${mat([[5,15-5*s],[15-5*s,55-30*s+5*s*s]])}\quad\mathbf b=${tv([.7+2.1*s,2.1])}`}}
+@ok near(v.s,3) ;; {s:3}
+>g Make the two lines perpendicular.
+~ Làm cho hai đường vuông góc.
+>w $m=3$ is the average of $x$. The matrix becomes diagonal, and each line gives one answer directly: $b_0=7$, $b_1=2.1$. The slope never changed. This is why we center.
+~ $m=3$ là trung bình của $x$. Ma trận thành ma trận chéo, và mỗi đường cho ngay một đáp số: $b_0=7$, $b_1=2.1$. Độ dốc không hề đổi. Đó là lý do người ta center dữ liệu.
+
+## m8-gs | Gram–Schmidt straightens a basis | Gram–Schmidt nắn một cơ sở cho vuông góc
+With perpendicular basis vectors every weight is one simple division, and projections just add up. To get such a basis, subtract from each new vector its shadow on the earlier ones:
+~ Với các vector cơ sở vuông góc, mỗi hệ số chỉ là một phép chia, và các hình chiếu chỉ việc cộng lại. Để có cơ sở như vậy, lấy mỗi vector mới trừ đi bóng của nó trên các vector trước:
+$$\mathbf w_1=\mathbf a_1,\qquad \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1$$
+What remains is the part of $\mathbf a_2$ that $\mathbf a_1$ cannot explain. Divide by the lengths to get $Q$. Then $A=QR$, and least squares becomes the easy triangle $R\hat{\mathbf x}=Q^T\mathbf b$.
+~ Phần còn lại là phần của $\mathbf a_2$ mà $\mathbf a_1$ không giải thích được. Chia cho độ dài để được $Q$. Khi đó $A=QR$, và bình phương tối thiểu thành hệ tam giác dễ $R\hat{\mathbf x}=Q^T\mathbf b$.
+>trap The formula “add the projections” works **only** for a perpendicular basis. For any other basis use the normal equations.
+~ Công thức “cộng các hình chiếu” **chỉ** đúng với cơ sở vuông góc. Với cơ sở khác, dùng phương trình chuẩn.
+@fig proj {v:{lock:1,b:1,sq:0},drag:['a','y'],eq:v=>{const b=dot(v.a,v.y)/(dot(v.a,v.a)||1),r=sub(v.y,mul(b,v.a));return R`\mathbf w_2=\vy-${n(b)}\,\va=\og{${tv(r)}}\qquad\mathbf w_2\cdot\va=${n(dot(r,v.a))}`}}
+
+## m8-prac | Practice | Luyện tập
+?? Fit $y=c+mx$ to $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$ with the normal equations.
+~ Khớp $y=c+mx$ với $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$ bằng phương trình chuẩn.
+= $c=$ | 1.5 | ls([0,1,2,3],[1,3,4,4])[0]
+= $m=$ | 1 | ls([0,1,2,3],[1,3,4,4])[1]
+= $\|\mathbf r\|^2=$ | 1 | sse([0,1,2,3],[1,3,4,4])
+! $A^TA=\begin{bmatrix}4&6\\6&14\end{bmatrix}$ and $A^T\mathbf b=(12,23)$. The determinant is 20, so $c=\frac{12\cdot14-6\cdot23}{20}=1.5$ and $m=\frac{4\cdot23-6\cdot12}{20}=1$.
+~ $A^TA=\begin{bmatrix}4&6\\6&14\end{bmatrix}$ và $A^T\mathbf b=(12,23)$. Định thức là 20, nên $c=\frac{12\cdot14-6\cdot23}{20}=1.5$ và $m=\frac{4\cdot23-6\cdot12}{20}=1$.
+! Residuals: $(-0.5,\,0.5,\,0.5,\,-0.5)$. They add to 0, and with $(0,1,2,3)$: $0.5+1-1.5=0$. Both checks hold.
+~ Phần dư: $(-0.5,\,0.5,\,0.5,\,-0.5)$. Tổng bằng 0, và nhân với $(0,1,2,3)$: $0.5+1-1.5=0$. Cả hai đều đúng.
+?? $W=\operatorname{Span}\{(1,1,0),(1,0,1)\}$ and $\mathbf b=(1,2,3)$. Find the distance from $\mathbf b$ to $W$. Hint: $W^\perp$ is a line.
+~ $W=\operatorname{Span}\{(1,1,0),(1,0,1)\}$ và $\mathbf b=(1,2,3)$. Tìm khoảng cách từ $\mathbf b$ tới $W$. Gợi ý: $W^\perp$ là một đường thẳng.
+= distance ~ khoảng cách | 2.309 | 4/sqrt(3)
+! $W^\perp$: $x+y=0$ and $x+z=0$ give $\mathbf n=(-1,1,1)$. The distance is the shadow of $\mathbf b$ on $\mathbf n$: $\dfrac{|-1+2+3|}{\sqrt3}=\dfrac4{\sqrt3}\approx2.31$.
+~ $W^\perp$: $x+y=0$ và $x+z=0$ cho $\mathbf n=(-1,1,1)$. Khoảng cách là bóng của $\mathbf b$ trên $\mathbf n$: $\dfrac{|-1+2+3|}{\sqrt3}=\dfrac4{\sqrt3}\approx2.31$.
+! This is much shorter than projecting onto a two-dimensional $W$. When $W^\perp$ is small, project on it instead.
+~ Cách này ngắn hơn nhiều so với chiếu lên $W$ hai chiều. Khi $W^\perp$ nhỏ, hãy chiếu lên nó.
+?? A student projects $\mathbf b=(2,3)$ onto the plane $\mathbb R^2$ with the basis $(1,0),(1,1)$ by adding two projections and gets $(2,0)+(2.5,2.5)=(4.5,2.5)$. What went wrong?
+~ Một bạn chiếu $\mathbf b=(2,3)$ lên $\mathbb R^2$ với cơ sở $(1,0),(1,1)$ bằng cách cộng hai hình chiếu và được $(4.5,2.5)$. Sai ở đâu?
+- One of the two projections is computed wrongly. ~ Một trong hai hình chiếu tính sai.
++ The basis is not perpendicular, so shared parts are counted twice. ~ Cơ sở không vuông góc, nên phần chung bị tính hai lần.
+- You cannot project onto the whole plane. ~ Không thể chiếu lên cả mặt phẳng.
+- The vectors must have length 1. ~ Các vector phải có độ dài 1.
+! $\mathbf b$ is already in $\mathbb R^2$, so its projection must be $\mathbf b$ itself. $(1,0)\cdot(1,1)=1\ne0$, so the first shadow is contained again in the second. Straighten the basis with Gram–Schmidt first: $(1,0),(0,1)$ gives $(2,0)+(0,3)$.
+~ $\mathbf b$ đã nằm trong $\mathbb R^2$ nên hình chiếu phải là chính nó. $(1,0)\cdot(1,1)=1\ne0$, nên bóng thứ nhất lại nằm trong bóng thứ hai. Nắn cơ sở bằng Gram–Schmidt trước: $(1,0),(0,1)$ cho $(2,0)+(0,3)$.
+
+## m9-coords | Coordinates are walking instructions | Tọa độ là chỉ dẫn đường đi
+The same point has different coordinates in different bases. $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ means: walk $c_1$ steps along $\mathbf b_1$, then $c_2$ steps along $\mathbf b_2$.
+~ Cùng một điểm có tọa độ khác nhau trong các cơ sở khác nhau. $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ nghĩa là: đi $c_1$ bước theo $\mathbf b_1$, rồi $c_2$ bước theo $\mathbf b_2$.
+Put the basis vectors into the columns of $P_{\mathcal B}$. Then
+~ Xếp các vector cơ sở vào cột của $P_{\mathcal B}$. Khi đó
+$$\mathbf x=P_{\mathcal B}\{\mathbf x\}_{\mathcal B},\qquad \{\mathbf x\}_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x$$
+>trap $P_{\mathcal B}$ goes **from** $\mathcal B$ **to** standard, although it is built from standard numbers. Test with $(1,0)$: the output is $\mathbf b_1$, a standard vector.
+~ $P_{\mathcal B}$ đi **từ** $\mathcal B$ **sang** tọa độ chuẩn, dù nó được viết bằng số chuẩn. Thử với $(1,0)$: kết quả là $\mathbf b_1$, một vector chuẩn.
+@fig basis {v:{b1:[2,1],b2:[1,1],x:[4,3]},drag:['x']}
+@ok near(v.x[0],5)&&near(v.x[1],3) ;; {x:[5,3]}
+>g Where is the point with $\mathcal B$-coordinates $(2,1)$? Put $\mathbf x$ there.
+~ Điểm có tọa độ $(2,1)$ trong $\mathcal B$ nằm ở đâu? Đặt $\mathbf x$ vào đó.
+>w $2(2,1)+1(1,1)=(5,3)$. With $P_{\mathcal B}^{-1}$ you go back: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$.
+~ $2(2,1)+1(1,1)=(5,3)$. Dùng $P_{\mathcal B}^{-1}$ để đi ngược lại: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$.
+
+## m9-similar | The same motion looks simple in a good basis | Cùng một phép biến hình, chọn cơ sở tốt thì nhìn rất đơn giản
+A motion with matrix $A$ has the matrix $B=P^{-1}AP$ in the basis $P$. Read from right to left: to standard, move, back to $\mathcal B$.
+~ Phép biến hình có ma trận $A$ sẽ có ma trận $B=P^{-1}AP$ trong cơ sở $P$. Đọc từ phải sang trái: đổi sang chuẩn, biến hình, đổi về $\mathcal B$.
+**Example: reflect across the line $y=2x$.** Choose $\mathbf b_1=(1,2)$ on the line and $\mathbf b_2=(-2,1)$ across it. The first stays, the second flips, so $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ and
+~ **Ví dụ: phản xạ qua đường $y=2x$.** Chọn $\mathbf b_1=(1,2)$ nằm trên đường và $\mathbf b_2=(-2,1)$ vuông góc với nó. Cái đầu đứng yên, cái sau bị lật, nên $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ và
+$$A=PBP^{-1}=\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$$
+$A$ and $B$ are **similar**. They share determinant, trace, rank and eigenvalues, because they describe the same motion.
+~ $A$ và $B$ **đồng dạng (similar)**. Chúng có chung định thức, vết, hạng và trị riêng, vì cùng mô tả một phép biến hình.
+@fig warp {v:{p:[-.6,.8],q:[.8,.6],t:0,view:[.4,1,6.6,4.6]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A=\begin{bmatrix}-0.6&0.8\\0.8&0.6\end{bmatrix}\qquad\det A=-1\text{: a flip}`}
+
+## m9-prac | Practice | Luyện tập
+?? $\mathcal B=\{(1,2),(3,5)\}$. Find $\{\mathbf x\}_{\mathcal B}$ for $\mathbf x=(4,5)$.
+~ $\mathcal B=\{(1,2),(3,5)\}$. Tìm $\{\mathbf x\}_{\mathcal B}$ với $\mathbf x=(4,5)$.
+= $c_1=$ | -5 | sv([[1,3],[2,5]],[4,5])[0]
+= $c_2=$ | 3 | sv([[1,3],[2,5]],[4,5])[1]
+! $P_{\mathcal B}=\begin{bmatrix}1&3\\2&5\end{bmatrix}$ has determinant $-1$, so $P_{\mathcal B}^{-1}=\begin{bmatrix}-5&3\\2&-1\end{bmatrix}$ and $P_{\mathcal B}^{-1}(4,5)=(-20+15,\,8-5)=(-5,3)$.
+~ $P_{\mathcal B}=\begin{bmatrix}1&3\\2&5\end{bmatrix}$ có định thức $-1$, nên $P_{\mathcal B}^{-1}=\begin{bmatrix}-5&3\\2&-1\end{bmatrix}$ và $P_{\mathcal B}^{-1}(4,5)=(-20+15,\,8-5)=(-5,3)$.
+! Check: $-5(1,2)+3(3,5)=(4,5)$.
+~ Kiểm tra: $-5(1,2)+3(3,5)=(4,5)$.
+?? Which pair **cannot** be similar?
+~ Cặp nào **không thể** đồng dạng?
+- $\begin{bmatrix}1&5\\0&2\end{bmatrix}$ and $\begin{bmatrix}2&0\\0&1\end{bmatrix}$
++ $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ and $\begin{bmatrix}3&1\\0&2\end{bmatrix}$
+- $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ and $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$
+- $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ and $\begin{bmatrix}5&0\\0&2\end{bmatrix}$
+! Compare trace and determinant. The second pair has traces 4 and 5, so they cannot be the same motion. In the others both numbers agree and the eigenvalues are different, so both matrices are similar to the same diagonal matrix.
+~ So sánh vết và định thức. Cặp thứ hai có vết 4 và 5, nên không thể là cùng một phép biến hình. Các cặp khác khớp cả hai số và có hai trị riêng khác nhau, nên cùng đồng dạng với một ma trận chéo.
+?? Find the matrix of the projection onto the line spanned by $(3,1)$. Give its first row.
+~ Tìm ma trận của phép chiếu lên đường sinh bởi $(3,1)$. Nhập dòng đầu.
+= $a_{11}=$ | 0.9 | 9/10
+= $a_{12}=$ | 0.3 | 3/10
+! In the basis $(3,1),(-1,3)$ the motion is $\operatorname{diag}(1,0)$. Going back gives $\dfrac{\mathbf a\mathbf a^T}{\mathbf a\cdot\mathbf a}=\dfrac1{10}\begin{bmatrix}9&3\\3&1\end{bmatrix}$.
+~ Trong cơ sở $(3,1),(-1,3)$, phép này là $\operatorname{diag}(1,0)$. Đổi ngược lại được $\dfrac{\mathbf a\mathbf a^T}{\mathbf a\cdot\mathbf a}=\dfrac1{10}\begin{bmatrix}9&3\\3&1\end{bmatrix}$.
+! Check: $P^2=P$, because projecting twice changes nothing, and the trace is $1$, the dimension of the line.
+~ Kiểm tra: $P^2=P$, vì chiếu hai lần không đổi gì thêm, và vết bằng $1$, đúng số chiều của đường thẳng.
+
+## m10-flow | In a network, flow in equals flow out | Trong mạng lưới, dòng vào bằng dòng ra
+Write one equation for every junction. Free variables are **loops**: extra flow that runs in a circle without anybody noticing outside.
+~ Viết một phương trình cho mỗi nút. Ẩn tự do là các **vòng lặp**: dòng chảy thêm chạy vòng tròn mà bên ngoài không nhận ra.
+Here 100 cars enter at $A$ and leave at $D$. With $x_1=t$ on the road $A\to B$, everything else follows.
+~ Ở đây 100 xe vào ở $A$ và ra ở $D$. Đặt $x_1=t$ trên đường $A\to B$ thì mọi đường khác suy ra theo.
+The mathematics allows any $t$. The real world adds limits: one-way streets need $x_i\ge0$, and that gives $20\le t\le100$ here.
+~ Toán học cho phép $t$ bất kỳ. Thực tế thêm giới hạn: đường một chiều cần $x_i\ge0$, nên ở đây $20\le t\le100$.
+@fig graph {o:{mode:'none',dir:1,n:{A:[-3.8,0],B:[0,2],C:[0,-2],D:[3.8,0]},e:[['A','B'],['A','C'],['B','D'],['C','D'],['B','C']],el:(e,v)=>{const t=v.t;return{AB:n(t),AC:n(100-t),BC:'20',BD:n(t-20),CD:n(120-t)}[e[0]+e[1]]},q:v=>v.t<20?R`\og{B\to D\text{ would be negative}}`:R`\text{into }B:${n(v.t)}\qquad\text{out of }B:20+${n(v.t-20)}`,ctl:[['t','$t$',0,100,5]]},v:{t:60}}
+
+## m10-markov | A Markov chain settles at an eigenvector | Xích Markov ổn định ở một vector riêng
+Column $j$ of $P$ says where the people of state $j$ go next, so every column adds up to 1. One step is one matrix product: $\mathbf x_{k+1}=P\mathbf x_k$.
+~ Cột $j$ của $P$ cho biết người ở trạng thái $j$ đi đâu tiếp, nên mỗi cột cộng lại bằng 1. Mỗi bước là một phép nhân ma trận: $\mathbf x_{k+1}=P\mathbf x_k$.
+The **steady state** does not move: $P\mathbf q=\mathbf q$. It is the eigenvector for $\lambda=1$, scaled so that its entries add up to 1. All other parts have $|\lambda|<1$ and die out.
+~ **Trạng thái dừng (steady state)** không thay đổi: $P\mathbf q=\mathbf q$. Đó là vector riêng ứng với $\lambda=1$, chia tỉ lệ để tổng bằng 1. Các phần khác có $|\lambda|<1$ nên tắt dần.
+$$\begin{bmatrix}0.9&0.5\\0.1&0.5\end{bmatrix}\mathbf q=\mathbf q\ \Rightarrow\ \mathbf q=\left(\tfrac56,\tfrac16\right)$$
+PageRank is the same idea: a page is important if important pages link to it.
+~ PageRank là đúng ý tưởng này: một trang quan trọng nếu các trang quan trọng trỏ link tới nó.
+@fig mk
+@ok v.k>9 ;; {k:12}
+>g Run the chain until it stops changing. Everybody starts in state B.
+~ Chạy xích tới khi nó không đổi nữa. Lúc đầu mọi người ở trạng thái B.
+>w The gap to the steady state shrinks by $\lambda_2=0.4$ in every step, because the eigenvalues are 1 and $0.9+0.5-1=0.4$.
+~ Khoảng cách tới trạng thái dừng co lại $\lambda_2=0.4$ lần sau mỗi bước, vì hai trị riêng là 1 và $0.9+0.5-1=0.4$.
+
+## m10-lp | In a linear program the best point is a corner | Trong quy hoạch tuyến tính, điểm tốt nhất là một đỉnh
+Maximize the profit $3x+4y$ with $x+y\le6$, $x+3y\le12$, $x,y\ge0$. The limits cut out a polygon. Lines of equal profit are parallel, so push one outward until it leaves the region. The last contact is a corner.
+~ Tối đa lợi nhuận $3x+4y$ với $x+y\le6$, $x+3y\le12$, $x,y\ge0$. Các giới hạn cắt ra một đa giác. Các đường cùng lợi nhuận song song với nhau, nên đẩy đường ra ngoài tới khi nó rời khỏi miền. Chỗ chạm cuối cùng là một đỉnh.
+#. Draw the region. Each corner is a $2\times2$ system.
+~ Vẽ miền. Mỗi đỉnh là một hệ $2\times2$.
+#. Test every corner in the goal and compare.
+~ Thay từng đỉnh vào hàm mục tiêu rồi so sánh.
+@fig lp
+@ok near(v.z,21) ;; {z:21}
+>g Push the gold line as far out as possible while it still touches the region.
+~ Đẩy đường vàng ra xa nhất có thể mà vẫn còn chạm miền.
+>w At $(3,3)$: $3\cdot3+4\cdot3=21$. The corner comes from $x+y=6$ and $x+3y=12$. Both limits are used up completely.
+~ Tại $(3,3)$: $3\cdot3+4\cdot3=21$. Đỉnh này là giao của $x+y=6$ và $x+3y=12$. Cả hai giới hạn đều dùng hết.
+
+## m10-homog | A third coordinate turns a shift into a matrix | Thêm tọa độ thứ ba để biến phép tịnh tiến thành ma trận
+A $2\times2$ matrix can never move the origin. Computer graphics adds a 1 to every point, $(x,y)\to(x,y,1)$, and shifts become products:
+~ Ma trận $2\times2$ không bao giờ dời được gốc tọa độ. Đồ họa máy tính thêm số 1 vào mỗi điểm, $(x,y)\to(x,y,1)$, và phép tịnh tiến thành phép nhân:
+$$\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix}$$
+To rotate about a point $\mathbf p$ instead of the origin: shift $\mathbf p$ to the origin, rotate, shift back. As a product it is $T\,R\,T^{-1}$, read from right to left.
+~ Muốn quay quanh điểm $\mathbf p$ thay vì gốc: dời $\mathbf p$ về gốc, quay, rồi dời trả lại. Viết thành tích là $T\,R\,T^{-1}$, đọc từ phải sang trái.
+@fig homog
+@ok v.t>2.97 ;; {t:3}
+>g Turn the F about the gold point. Move through the three stages.
+~ Quay chữ F quanh điểm vàng. Đi qua cả ba giai đoạn.
+>w At the end the gold point is back where it started. It is the only point that did not move: the center of the turn.
+~ Cuối cùng điểm vàng về đúng chỗ cũ. Nó là điểm duy nhất không bị dời: tâm của phép quay.
+
+## m10-prac | Practice | Luyện tập
+?? Each week 80% of the users of app A stay and 20% switch to B. From B, 30% switch to A. In the long run, what share uses A?
+~ Mỗi tuần 80% người dùng app A ở lại, 20% chuyển sang B. Từ B có 30% chuyển sang A. Về lâu dài, bao nhiêu phần dùng A?
+= share of A ~ phần dùng A | 0.6 | .3/.5
+= second eigenvalue ~ trị riêng thứ hai | 0.5 | .8+.7-1
+! In the steady state the two flows balance: $0.2\,a=0.3\,b$ with $a+b=1$, so $a=0.6$.
+~ Ở trạng thái dừng, hai dòng cân bằng: $0.2\,a=0.3\,b$ với $a+b=1$, nên $a=0.6$.
+! The trace is $0.8+0.7=1.5=1+\lambda_2$, so $\lambda_2=0.5$. The distance to the steady state halves every week.
+~ Vết là $0.8+0.7=1.5=1+\lambda_2$, nên $\lambda_2=0.5$. Khoảng cách tới trạng thái dừng giảm một nửa mỗi tuần.
+?? A bakery earns 5 per cake ($x$) and 4 per pie ($y$). Limits: $2x+y\le10$ (oven hours) and $x+y\le7$ (boxes). Find the best plan.
+~ Tiệm bánh lời 5 mỗi cake ($x$) và 4 mỗi pie ($y$). Giới hạn: $2x+y\le10$ (giờ lò) và $x+y\le7$ (hộp). Tìm kế hoạch tốt nhất.
+= $x=$ | 3 | sv([[2,1],[1,1]],[10,7])[0]
+= $y=$ | 4 | sv([[2,1],[1,1]],[10,7])[1]
+= profit ~ lợi nhuận | 31 | max(0,25,28,5*3+4*4)
+! Corners: $(0,0)$, $(5,0)$, $(0,7)$ and the crossing $2x+y=10$, $x+y=7$, which is $(3,4)$. Profits: 0, 25, 28, **31**.
+~ Các đỉnh: $(0,0)$, $(5,0)$, $(0,7)$ và giao của $2x+y=10$, $x+y=7$ là $(3,4)$. Lợi nhuận: 0, 25, 28, **31**.
+?? A covariance matrix is $C=\begin{bmatrix}5&2\\2&2\end{bmatrix}$. What share of the total variance does the first principal component keep?
+~ Ma trận hiệp phương sai là $C=\begin{bmatrix}5&2\\2&2\end{bmatrix}$. Thành phần chính thứ nhất giữ bao nhiêu phần tổng phương sai?
+= $\lambda_1=$ | 6 | ev([[5,2],[2,2]])[1]
+= share ~ phần giữ lại | 0.857 | 6/7
+! $\lambda^2-7\lambda+6=0$ gives 6 and 1. The total variance is the trace $5+2=7=6+1$, so PC1 keeps $6/7\approx86\%$.
+~ $\lambda^2-7\lambda+6=0$ cho 6 và 1. Tổng phương sai là vết $5+2=7=6+1$, nên PC1 giữ $6/7\approx86\%$.

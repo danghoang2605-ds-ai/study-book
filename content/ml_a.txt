@@ -1,0 +1,177 @@
+## ml-cost | A cost function says how bad a guess is | Hàm mất mát cho biết một dự đoán tệ tới mức nào
+$$\text{MSE}=\frac1n\sum(y_i-\hat y_i)^2,\qquad \text{MAE}=\frac1n\sum|y_i-\hat y_i|$$
+Predict the same number $c$ for every day. Which $c$ is best? It depends on what you punish. Squares punish large misses much more, so they pull $c$ towards far values: the best $c$ is the **mean**. Absolute values give the **median**.
+~ Dự đoán cùng một số $c$ cho mọi ngày. $c$ nào tốt nhất? Tùy bạn phạt cái gì. Bình phương phạt lỗi lớn nặng hơn nhiều, nên kéo $c$ về phía các giá trị xa: $c$ tốt nhất là **trung bình**. Trị tuyệt đối cho **trung vị**.
+“Always predict the mean” is your **baseline**. A model that does not beat it has learned nothing.
+~ “Luôn đoán trung bình” là **mốc so sánh (baseline)** của bạn. Mô hình không hơn được nó thì chưa học được gì.
+>tip RMSE $=\sqrt{\text{MSE}}$ has the unit of $y$ again, such as cups. MSE is in squared cups.
+~ RMSE $=\sqrt{\text{MSE}}$ trở lại đơn vị của $y$, ví dụ số ly. MSE có đơn vị là ly bình phương.
+@fig curve {v:{c:18},ctl:[['c','guess $c$',8,42,.5]],o:{x:[8,42],y:[0,30],xl:'c',f:[c=>Math.sqrt(mean([12,15,9,20,40].map(y=>(y-c)**2))),c=>mean([12,15,9,20,40].map(y=>Math.abs(y-c)))],c:[0,1],lab:[()=>[R`\bl{\text{RMSE}}`,28,17.4,'',-6,-12],()=>[R`\og{\text{MAE}}`,33,15,'',20,16]],dots:v=>[[v.c,Math.sqrt(mean([12,15,9,20,40].map(y=>(y-v.c)**2))),0],[v.c,mean([12,15,9,20,40].map(y=>Math.abs(y-v.c))),1],...[12,15,9,20,40].map(y=>[y,.6,3,6])]},eq:v=>{const Y=[12,15,9,20,40];return R`\text{RMSE}=\bl{${n(Math.sqrt(mean(Y.map(y=>(y-v.c)**2))))}}\qquad\text{MAE}=\og{${n(mean(Y.map(y=>Math.abs(y-v.c))))}}`}}
+@ok near(v.c,15) ;; {c:15}
+>g Find the guess with the smallest MAE.
+~ Tìm dự đoán có MAE nhỏ nhất.
+>w 15, the median of 9, 12, 15, 20, 40. The RMSE is smallest at the mean, 19.2, because the 40 pulls it.
+~ 15, trung vị của 9, 12, 15, 20, 40. RMSE nhỏ nhất tại trung bình, 19.2, vì số 40 kéo nó đi.
+
+## ml-gd | Gradient descent: feel the slope, step downhill | Gradient descent: cảm nhận độ dốc rồi bước xuống
+$$\theta\leftarrow\theta-\alpha\,J'(\theta)$$
+If the slope is positive, the valley is on the left, so subtract. The step is large where it is steep and becomes small by itself near the bottom.
+~ Nếu độ dốc dương thì đáy nằm bên trái, nên phải trừ. Bước dài ở chỗ dốc và tự ngắn lại khi gần đáy.
+**The learning rate $\alpha$.** Too small: it crawls. Too large: it jumps over the valley and climbs higher every time.
+~ **Tốc độ học $\alpha$.** Quá nhỏ: bò rất chậm. Quá lớn: nhảy qua thung lũng và mỗi lần lại lên cao hơn.
+For a line with $n$ rows the same rule moves all coefficients together:
+~ Với một đường thẳng và $n$ dòng, cùng quy tắc đó dời mọi hệ số cùng lúc:
+$$\mathbf b\leftarrow\mathbf b+\alpha\,\frac2nX^T(\mathbf y-X\mathbf b)$$
+>tip Scale the columns first. Otherwise the valley is a long narrow canyon and no single $\alpha$ fits all directions.
+~ Chuẩn hóa các cột trước. Nếu không, thung lũng thành hẻm núi dài và hẹp, không có $\alpha$ nào hợp với mọi hướng.
+@fig gd {o:{x:[-3,9],y:[0,34]},v:{a:.1,k:3,s:-.5}}
+@ok v.a>1&&v.k>=5 ;; {a:1.04,k:12}
+>g Choose a learning rate that makes it run away from the valley.
+~ Chọn tốc độ học khiến nó chạy ra xa thung lũng.
+>w For $J=(\theta-3)^2+1$ each step multiplies the distance to 3 by $1-2\alpha$. Above $\alpha=1$ that factor is larger than 1 in size. At $\alpha=0.5$ one single step is enough.
+~ Với $J=(\theta-3)^2+1$, mỗi bước nhân khoảng cách tới 3 với $1-2\alpha$. Khi $\alpha>1$ thì hệ số đó có độ lớn trên 1. Tại $\alpha=0.5$ chỉ cần đúng một bước.
+
+## ml-overfit | A flexible model learns the noise too | Mô hình linh hoạt học luôn cả nhiễu
+Increase the degree of the polynomial. Filled points: training data. Open orange circles: test data. The **training** error can only fall. The **test** error falls first, then rises: from there on the curve follows the accidents of these 13 points.
+~ Tăng bậc đa thức. Điểm đặc: dữ liệu train. Vòng cam: dữ liệu test. Sai số **train** chỉ có thể giảm. Sai số **test** lúc đầu giảm, rồi tăng: từ đó đường cong chạy theo những ngẫu nhiên của 13 điểm này.
+$$E(\text{test error})=\underbrace{\text{bias}^2}_{\text{too stiff}}+\underbrace{\text{variance}}_{\text{too nervous}}+\underbrace{\sigma^2}_{\text{noise}}$$
+**Bias**: wrong on average, even with many data sets. **Variance**: a new training set would give a very different curve. The noise $\sigma^2$ stays, whatever you do.
+~ **Bias (độ lệch)**: sai về trung bình, dù có nhiều bộ dữ liệu. **Variance (phương sai)**: bộ train mới sẽ cho đường cong rất khác. Nhiễu $\sigma^2$ thì luôn còn, làm gì cũng vậy.
+>trap $R^2$ on the training data never falls when you add columns, not even for random numbers. It cannot tell you when to stop.
+~ $R^2$ trên dữ liệu train không bao giờ giảm khi thêm cột, kể cả cột số ngẫu nhiên. Nó không thể bảo bạn khi nào nên dừng.
+@fig flex
+@ok (()=>{const D=[...Array(10)].map((_,i)=>SCENES.flex.fit(i+1).b);return Math.round(v.d)===D.indexOf(Math.min(...D))+1})() ;; {d:[...Array(10)].map((_,i)=>SCENES.flex.fit(i+1).b).reduce((b,x,i,a)=>x<a[b]?i:b,0)+1}
+>g Find the degree with the smallest test error.
+~ Tìm bậc có sai số test nhỏ nhất.
+>w Beyond this degree the training error still falls, but the test error does not. That gap is overfitting.
+~ Vượt qua bậc này, sai số train vẫn giảm nhưng sai số test thì không. Khoảng cách đó chính là overfitting.
+
+## ml-ridge | Ridge shrinks, Lasso can switch off | Ridge thu nhỏ, Lasso có thể tắt hẳn
+Make large coefficients cost something:
+~ Bắt các hệ số lớn phải trả giá:
+$$\text{Ridge: SSE}+\lambda\sum b_j^2,\qquad\text{Lasso: SSE}+\lambda\sum|b_j|$$
+We accept a little bias and get much less variance. Choose $\lambda$ by cross validation.
+~ Ta chấp nhận một ít bias để giảm nhiều variance. Chọn $\lambda$ bằng cross validation.
+**Why does only Lasso give exact zeros?** Near 0 the Ridge penalty $b^2$ is flat, so there is no reason to go the last bit. The penalty $|b|$ has a corner: its pull stays equally strong all the way to 0.
+~ **Vì sao chỉ Lasso cho đúng số 0?** Gần 0, phần phạt $b^2$ của Ridge rất phẳng, nên không có lý do đi nốt đoạn cuối. Phần phạt $|b|$ có góc nhọn: lực kéo vẫn mạnh như vậy cho tới tận 0.
+>trap Standardize first. The penalty compares sizes of coefficients, and these depend on the units. The intercept is not punished.
+~ Chuẩn hóa trước. Phần phạt so độ lớn của các hệ số, mà chúng phụ thuộc đơn vị. Hệ số chặn thì không bị phạt.
+@fig curve {v:{l:1},ctl:[['l','$\\lambda$',0,6,.1]],o:{x:[-1.5,4],y:[0,14],xl:'b',f:[(b,v)=>(b-2)**2+v.l*b*b,(b,v)=>(b-2)**2+v.l*Math.abs(b),b=>(b-2)**2],c:[0,1,3],w:[2.8,2.8,1.4],d:['','','5 5'],q:220,dots:v=>[[2/(1+v.l),(2/(1+v.l)-2)**2+v.l*(2/(1+v.l))**2,0,10,1],[Math.max(0,2-v.l/2),(Math.max(0,2-v.l/2)-2)**2+v.l*Math.max(0,2-v.l/2),1,10,1]]},eq:v=>R`\bl{\text{Ridge: }b=${n(2/(1+v.l))}}\qquad\og{\text{Lasso: }b=${n(Math.max(0,2-v.l/2))}}`}
+@ok v.l>=4 ;; {l:4}
+>g Raise $\lambda$ until the Lasso coefficient is exactly 0.
+~ Tăng $\lambda$ tới khi hệ số Lasso đúng bằng 0.
+>w At $\lambda=4$ Lasso is at 0, and Ridge is still at 0.4. That is why Lasso also selects variables.
+~ Tại $\lambda=4$ Lasso đã về 0, còn Ridge vẫn ở 0.4. Vì vậy Lasso còn chọn biến.
+
+## ml-logit | Logistic regression: a line for the log-odds | Hồi quy logistic: đường thẳng cho log-odds
+A straight line gives “probabilities” below 0 and above 1. So bend it with the **sigmoid**:
+~ Đường thẳng cho “xác suất” dưới 0 và trên 1. Vì vậy uốn nó bằng hàm **sigmoid**:
+$$p=\frac1{1+e^{-(b_0+b_1x)}}\quad\Longleftrightarrow\quad\ln\frac p{1-p}=b_0+b_1x$$
+**Odds** $=p/(1-p)$: at $p=0.8$ there are 4 wins for every loss. One more unit of $x$ **multiplies the odds** by $e^{b_1}$.
+~ **Odds** $=p/(1-p)$: với $p=0.8$ thì cứ 4 lần thắng có 1 lần thua. Thêm một đơn vị $x$ thì **odds nhân với** $e^{b_1}$.
+The coefficients minimize the **log loss**: take the probability that was given to what really happened, then $-\ln$ of it, then the mean. To be sure and wrong is extremely expensive.
+~ Các hệ số làm nhỏ nhất **log loss**: lấy xác suất đã gán cho điều thực sự xảy ra, tính $-\ln$ của nó, rồi lấy trung bình. Chắc chắn mà sai thì bị phạt cực nặng.
+>trap $e^{b_1}=2$ doubles the odds, not the probability. From $p=0.5$ (odds 1) you get odds 2, so $p=0.67$.
+~ $e^{b_1}=2$ nhân đôi odds, không nhân đôi xác suất. Từ $p=0.5$ (odds 1) thành odds 2, tức $p=0.67$.
+@fig logit {o:{show:'ll'},v:{m:6.5,b:.6,t:.5},ctl:[['m','middle',1,8,.1],['b','steepness $b_1$',.1,4,.1]]}
+@ok (()=>{const L=SCENES.logit.o.d.reduce((s,[x,y])=>{const q=1/(1+Math.exp(-v.b*(x-v.m)));return s-Math.log(y?q:1-q)},0)/12;return L<.4649})() ;; {m:4.1,b:.9}
+>g Move the curve until the log loss is 0.46 or smaller.
+~ Dời đường cong tới khi log loss còn 0.46 hoặc nhỏ hơn.
+>w This is what `fit` does. A steeper curve would be more certain, but the two points on the wrong side make that expensive.
+~ Đây là việc `fit` làm. Đường dốc hơn thì tự tin hơn, nhưng hai điểm nằm sai phía khiến điều đó phải trả giá đắt.
+
+## ml-threshold | From probability to decision: which mistake hurts more? | Từ xác suất tới quyết định: lỗi nào đau hơn?
+| | really yes | really no |
+| I say yes | TP | FP (false alarm) |
+| I say no | FN (missed) | TN |
+~|  | thật sự có | thật sự không |
+~| tôi đoán có |  | FP (báo nhầm) |
+~| tôi đoán không | FN (bỏ sót) |  |
+$$\text{recall}=\frac{TP}{TP+FN},\qquad\text{precision}=\frac{TP}{TP+FP}$$
+**Recall**: of the real yes, how many did I find? **Precision**: of my yes, how many are right?
+~ **Recall**: trong những cái thật sự là có, tôi tìm được bao nhiêu? **Precision**: trong những cái tôi nói có, bao nhiêu đúng?
+The model gives a probability, **you** choose the threshold. Lower it, and recall rises while precision usually falls. Missing an illness is worse than a second test, so there you choose a low threshold.
+~ Mô hình cho xác suất, còn **bạn** chọn ngưỡng (threshold). Hạ ngưỡng thì recall tăng, precision thường giảm. Bỏ sót bệnh tệ hơn phải xét nghiệm lại, nên ở đó chọn ngưỡng thấp.
+>trap Accuracy lies if one class is rare. With 1% ill people, “nobody is ill” is 99% accurate and useless.
+~ Accuracy đánh lừa khi một lớp rất hiếm. Với 1% người bệnh, câu “không ai bệnh” đúng 99% mà vô dụng.
+@fig logit {ctl:[['t','threshold',.05,.95,.05]]}
+@ok (()=>{const c=SCENES.logit.cm(v,o);return c.FN===0&&c.FP<=3})() ;; {t:.1}
+>g Find every real yes (recall 1) with as few false alarms as possible.
+~ Tìm hết những cái thật sự có (recall 1) với ít báo nhầm nhất.
+>w You need a threshold near 0.1. The price is false alarms: the precision falls.
+~ Cần ngưỡng khoảng 0.1. Cái giá là báo nhầm: precision giảm.
+
+## ml-cv | Cross validation: everybody is tested once | Cross validation: ai cũng được kiểm tra một lần
+One split is a lottery: maybe the hard rows landed in the test part. So cut the rows into 5 **folds**. Train on 4, test on the fifth, and rotate. Average the 5 errors.
+~ Chia một lần là may rủi: có thể các dòng khó rơi vào phần test. Vì vậy cắt dữ liệu thành 5 **phần (fold)**. Học trên 4, kiểm tra trên phần thứ năm, rồi xoay vòng. Lấy trung bình 5 sai số.
+Use it to **choose**: the degree, $\lambda$, $K$, the threshold. Use the same folds for all candidates.
+~ Dùng nó để **chọn**: bậc đa thức, $\lambda$, $K$, ngưỡng. Mọi ứng viên phải dùng cùng các fold.
+#. Put a test set aside and lock it.
+~ Để riêng một tập test và khóa lại.
+#. Choose with cross validation on the rest.
+~ Chọn mô hình bằng cross validation trên phần còn lại.
+#. Refit the winner on the whole rest. Open the test set **once**.
+~ Học lại mô hình thắng trên toàn bộ phần còn lại. Mở tập test **một lần**.
+>trap If you look at the test set, change the model, and look again, the test set has become training data.
+~ Nếu bạn nhìn tập test, sửa mô hình, rồi nhìn lại, thì tập test đã trở thành dữ liệu train.
+@fig tables {o:{t:v=>{const k=Math.round(v.f),E=[2.9,3.4,2.5,3.1,3.6];return[{title:'5 folds',head:['round','A','B','C','D','E','error'],rows:[0,1,2,3,4].map(i=>[i+1,...[0,1,2,3,4].map(j=>j===i?'test':'train'),i<k?E[i].toFixed(1):'']),hl:(i,j)=>j===0||i>=k?null:j===6?'g':j-1===i?'o':'b',dim:i=>i>=k}]}},v:{f:1},ctl:[['f','rounds done',0,5,1]],eq:v=>{const E=[2.9,3.4,2.5,3.1,3.6].slice(0,Math.round(v.f));return E.length===5?R`\text{CV error}=\gd{${mean(E).toFixed(2)}}\qquad\text{spread between folds }${n(Math.sqrt(ss(E)/4))}`:R`\text{rounds done: }${E.length}`}}
+
+## ml-km | KMeans: join the nearest center, move the center, repeat | KMeans: vào tâm gần nhất, dời tâm, lặp lại
+#. Choose $k$ starting centers.
+~ Chọn $k$ tâm ban đầu.
+#. Every point joins its **nearest center**.
+~ Mỗi điểm vào nhóm có **tâm gần nhất**.
+#. Every center moves to the **mean** of its points. Go back to step 2 until nothing changes.
+~ Mỗi tâm dời tới **trung bình** của các điểm của nó. Quay lại bước 2 tới khi không đổi nữa.
+Both steps can only make this sum smaller, so the method must stop:
+~ Cả hai bước chỉ có thể làm tổng này nhỏ hơn, nên thuật toán chắc chắn dừng:
+$$W=\sum_{\text{points}}\lVert\mathbf x-\text{own center}\rVert^2$$
+It may stop in a bad place. So start 10 times (`n_init=10`) and keep the smallest $W$. And scale the columns first, because distances depend on units.
+~ Nó có thể dừng ở chỗ không tốt. Vì vậy chạy 10 lần từ các điểm khác nhau (`n_init=10`) và giữ $W$ nhỏ nhất. Và chuẩn hóa các cột trước, vì khoảng cách phụ thuộc đơn vị.
+@fig km {v:{i:0,k:3}}
+@ok v.i>=5&&Math.round(v.k)===3 ;; {i:10,k:3}
+>g Step until nothing moves any more.
+~ Bấm từng bước tới khi không còn gì di chuyển.
+>w $W$ fell in every step. The three groups are the ones your eye sees, but KMeans returns $k$ groups even when there are none.
+~ $W$ giảm ở mọi bước. Ba nhóm đúng như mắt bạn thấy, nhưng KMeans luôn trả về $k$ nhóm kể cả khi không có nhóm nào.
+
+## ml-k | How many clusters? | Bao nhiêu cụm là vừa?
+$W$ always falls when $k$ grows, so its minimum is useless. Two tools:
+~ $W$ luôn giảm khi $k$ tăng, nên tìm giá trị nhỏ nhất của nó là vô nghĩa. Có hai công cụ:
+#. **Elbow**: take the $k$ after which $W$ falls only slowly.
+~ **Khuỷu tay (elbow)**: lấy $k$ mà sau đó $W$ chỉ còn giảm chậm.
+#. **Silhouette** of a point: $a$ is its mean distance to its own group, $b$ to the nearest other group.
+~ **Silhouette** của một điểm: $a$ là khoảng cách trung bình tới nhóm của nó, $b$ là tới nhóm khác gần nhất.
+$$s=\frac{b-a}{\max(a,b)}$$
+Near 1: clearly at home. Near 0: on the border. Negative: probably in the wrong group. Choose the $k$ with the highest mean silhouette, and ask whether the groups make sense.
+~ Gần 1: rõ ràng đúng nhóm. Gần 0: nằm ở ranh giới. Âm: có lẽ sai nhóm. Chọn $k$ có silhouette trung bình cao nhất, rồi tự hỏi các nhóm có ý nghĩa không.
+@fig bars {o:{y:[0,115],yl:'W',b:v=>[1,2,3,4].map(k=>[String(k),SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k===Math.round(v.k)?2:0])},v:{k:1},ctl:[['k','$k$',1,4,1]],eq:v=>{const W=k=>SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k=Math.round(v.k);return k>1?R`\text{from }${k-1}\text{ to }${k}:\ W\text{ falls by }\gd{${n(W(k-1)-W(k))}}`:R`W=\gd{${n(W(1))}}`}}
+@ok Math.round(v.k)===3 ;; {k:3}
+>g Where is the elbow?
+~ Khuỷu tay ở đâu?
+>w At $k=3$. The fourth center saves very little, it only splits a real group.
+~ Ở $k=3$. Tâm thứ tư tiết kiệm được rất ít, nó chỉ cắt đôi một nhóm thật.
+
+## ml-pca | PCA turns the axes towards the largest spread | PCA xoay trục về hướng phân tán lớn nhất
+Many columns say almost the same. PCA looks for the direction in which the points differ most, then for the next one at a right angle to it, and so on.
+~ Nhiều cột nói gần như cùng một điều. PCA tìm hướng mà các điểm khác nhau nhiều nhất, rồi hướng kế tiếp vuông góc với nó, cứ thế.
+$$\Sigma\mathbf v=\lambda\mathbf v$$
+These directions are the **eigenvectors** of the covariance matrix, and $\lambda$ is the variance along them. The share explained is $\lambda_k/\sum\lambda$.
+~ Các hướng đó là **vector riêng** của ma trận hiệp phương sai, và $\lambda$ là phương sai dọc theo chúng. Tỉ lệ giải thích được là $\lambda_k/\sum\lambda$.
+#. Center and scale every column.
+~ Trừ trung bình và chuẩn hóa từng cột.
+#. Find eigenvectors and sort them by $\lambda$.
+~ Tìm các vector riêng và sắp theo $\lambda$.
+#. The new columns are the **scores** $Z\mathbf v_1, Z\mathbf v_2,\dots$ Keep the first few.
+~ Các cột mới là **scores** $Z\mathbf v_1, Z\mathbf v_2,\dots$ Giữ lại vài cột đầu.
+Two standardized columns with correlation $r$: $\lambda=1\pm r$, in the directions $(1,1)$ and $(1,-1)$.
+~ Hai cột đã chuẩn hóa với tương quan $r$: $\lambda=1\pm r$, theo hướng $(1,1)$ và $(1,-1)$.
+>trap Without scaling, the column with the largest unit wins. And PCA never looks at $y$: a direction with little spread can still be the important one.
+~ Không chuẩn hóa thì cột có đơn vị lớn nhất sẽ thắng. Và PCA không hề nhìn $y$: hướng ít phân tán vẫn có thể là hướng quan trọng.
+@fig pca
+@ok Math.abs(v.a-SCENES.pca.best(o))<=3 ;; {a:SCENES.pca.best(SCENES.pca.o)}
+>g Turn the line until the variance along it is as large as possible.
+~ Xoay đường thẳng tới khi phương sai dọc theo nó lớn nhất.
+>w The leftover (orange) is smallest at the same angle. Largest spread and smallest squared distance to the line are the same thing, by Pythagoras.
+~ Phần dư (cam) nhỏ nhất tại đúng góc đó. Phân tán lớn nhất và tổng bình phương khoảng cách tới đường nhỏ nhất là một, theo Pythagoras.
+@see m7-eig m7-sym

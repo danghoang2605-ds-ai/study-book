@@ -1,0 +1,10 @@
+{
+  "name": "study-book",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "katex": "^0.19.1"
+  }
+}

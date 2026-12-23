@@ -1,0 +1,368 @@
+## m1-lines | Two lines meet once, never, or everywhere | Hai đường thẳng cắt một điểm, không cắt, hoặc trùng nhau
+A linear equation in two unknowns is a line. Solving a system means finding the points that lie on **both** lines, and there are only three possible pictures.
+~ Một phương trình tuyến tính hai ẩn là một đường thẳng. Giải hệ nghĩa là tìm điểm nằm trên **cả hai** đường, và chỉ có ba trường hợp có thể xảy ra.
+#. The lines cross: exactly one solution.
+~ Hai đường cắt nhau: đúng một nghiệm.
+#. They are parallel: no solution.
+~ Song song: vô nghiệm.
+#. They are the same line: infinitely many solutions.
+~ Trùng nhau: vô số nghiệm.
+The same three cases hold for planes in 3-D and for any number of unknowns. There is never a system with exactly two solutions.
+~ Ba trường hợp này đúng cả với mặt phẳng trong 3-D và với bao nhiêu ẩn cũng vậy. Không bao giờ có hệ nào có đúng hai nghiệm.
+@fig cross {o:{ax:['x','y']},v:{d:1,h:3,m:[2,1,5],k:[1,1,3]},ctl:[['d','$d$',0,2,.05],['h','$c$',0,5,.25]],eq:v=>{v.k=[1,v.d,v.h];const D=2*v.d-1;return lines([R`2x+y=5\qquad x${near(v.d,0,.001)?'':'+'+(near(v.d,1,.001)?'':n(v.d)+R`\,`)+'y'}=${n(v.h)}`,near(D,0)?(near(v.h,2.5)?R`\gd{\text{same line: infinitely many}}`:R`\og{\text{parallel: no solution}}`):R`\text{solution }${tv([(5*v.d-v.h)/D,(2*v.h-5)/D])}`])}}
+@ok near(v.d,.5)&&near(v.h,2.5) ;; {d:.5,h:2.5}
+>g Give the system infinitely many solutions.
+~ Làm cho hệ có vô số nghiệm.
+>w The second equation must be the first one divided by 2: $x+0.5y=2.5$. It carries no new information.
+~ Phương trình thứ hai phải là phương trình đầu chia 2: $x+0.5y=2.5$. Nó không cho thêm thông tin gì mới.
+
+## m1-elim | Elimination builds a staircase | Phép khử tạo ra một cầu thang
+Adding a multiple of one equation to another does not change the solutions. So we swap a hard system for an easy one. Drop the letters and keep only the numbers in an **augmented matrix**.
+~ Cộng bội của một phương trình vào phương trình khác không làm đổi nghiệm. Nhờ vậy ta đổi hệ khó thành hệ dễ. Bỏ các chữ, chỉ giữ các số trong **ma trận mở rộng (augmented matrix)**.
+Work from left to right. The first nonzero number of a row is a **pivot** (gold). Use it to make zeros below, then above.
+~ Làm từ trái sang phải. Số khác 0 đầu tiên của mỗi dòng là **trụ (pivot)**, màu vàng. Dùng nó để tạo số 0 ở bên dưới, rồi bên trên.
+Zeros below every pivot: that staircase is **echelon form**. If every pivot is also 1 and alone in its column, you have the **reduced echelon form (RREF)**, and you can read off the solution.
+~ Mọi số bên dưới pivot đều bằng 0: cầu thang đó là **dạng bậc thang (echelon form)**. Nếu mỗi pivot còn bằng 1 và đứng một mình trong cột, bạn có **dạng bậc thang rút gọn (RREF)** và đọc được nghiệm ngay.
+$$R_i\to R_i-\ell R_j,\qquad \ell=\frac{\text{entry to clear}}{\text{pivot}}$$
+>trap Change one row at a time and use the new rows from then on. Changing two rows with each other in the same step can destroy the system.
+~ Mỗi bước chỉ đổi một dòng, rồi dùng dòng mới cho bước sau. Đổi hai dòng theo nhau trong cùng một bước có thể làm hỏng cả hệ.
+@fig elim {o:{s:[[[[1,1,1,6],[2,3,1,11],[1,-1,2,5]],R`\text{start}`,[[0,0]]],[[[1,1,1,6],[0,1,-1,-1],[1,-1,2,5]],R`R_2\to R_2-2R_1`,[[0,0]]],[[[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],R`R_3\to R_3-R_1`,[[0,0],[1,1]]],[[[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],R`R_3\to R_3+2R_2\quad\text{echelon form}`,[[0,0],[1,1],[2,2]]],[[[1,1,1,6],[0,1,-1,-1],[0,0,1,3]],R`R_3\to -R_3`,[[0,0],[1,1],[2,2]]],[[[1,1,0,3],[0,1,0,2],[0,0,1,3]],R`R_1\to R_1-R_3,\ R_2\to R_2+R_3`,[[0,0],[1,1],[2,2]]],[[[1,0,0,1],[0,1,0,2],[0,0,1,3]],R`R_1\to R_1-R_2:\quad\gd{(x,y,z)=(1,2,3)}`,[[0,0],[1,1],[2,2]]]]}}
+
+## m1-free | A column without a pivot is free | Cột không có pivot là ẩn tự do
+When a variable has no pivot in its column, nothing forces its value. Call it $t$ and express the others with it. Each free variable adds one direction to the solution set.
+~ Khi cột của một ẩn không có pivot, không gì ép được giá trị của nó. Gọi nó là $t$ rồi viết các ẩn khác theo $t$. Mỗi ẩn tự do (free variable) thêm một hướng vào tập nghiệm.
+$$\left[\begin{array}{ccc|c}1&2&1&3\\2&4&3&8\end{array}\right]\sim\left[\begin{array}{ccc|c}1&2&0&1\\0&0&1&2\end{array}\right]$$
+Here $x_2=t$ is free, so $x_1=1-2t$ and $x_3=2$. Write it as one point plus a direction:
+~ Ở đây $x_2=t$ tự do, nên $x_1=1-2t$ và $x_3=2$. Viết thành một điểm cộng với một hướng:
+$$\mathbf x=\begin{bmatrix}1\\0\\2\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bmatrix}$$
+The first part solves $A\mathbf x=\mathbf b$. The second part solves $A\mathbf x=\mathbf 0$, so you can add as much of it as you like.
+~ Phần đầu là một nghiệm của $A\mathbf x=\mathbf b$. Phần sau là nghiệm của $A\mathbf x=\mathbf 0$, nên cộng thêm bao nhiêu cũng được.
+@fig sol
+@ok near(v.t,-1) ;; {t:-1}
+>g Find the solution with $x_1=3$. The arrow shows $(x_1,x_2)$.
+~ Tìm nghiệm có $x_1=3$. Mũi tên chỉ $(x_1,x_2)$.
+>w $1-2t=3$ gives $t=-1$, so the solution is $(3,-1,2)$.
+~ $1-2t=3$ cho $t=-1$, nên nghiệm là $(3,-1,2)$.
+
+## m1-pivots | Count pivots and you know how many solutions | Đếm pivot là biết có bao nhiêu nghiệm
+Reduce to echelon form and ask two questions, in this order.
+~ Đưa về dạng bậc thang rồi hỏi hai câu, theo đúng thứ tự này.
+#. Is there a pivot in the **last** column, a row like $[0\ 0\,|\,c]$ with $c\ne0$? It says $0=c$. No solution.
+~ Có pivot ở cột **cuối cùng** không, tức là dòng kiểu $[0\ 0\,|\,c]$ với $c\ne0$? Dòng đó nói $0=c$. Vô nghiệm.
+#. If not, does every variable column have a pivot? Yes: exactly one solution. No: infinitely many.
+~ Nếu không, mỗi cột ẩn đều có pivot chưa? Rồi: đúng một nghiệm. Chưa: vô số nghiệm.
+The shape alone already tells you something. With more unknowns than equations, some column has no pivot, so a consistent system has infinitely many solutions.
+~ Chỉ nhìn kích thước cũng biết được một phần. Nếu số ẩn nhiều hơn số phương trình thì luôn có cột thiếu pivot, nên hệ có nghiệm thì sẽ có vô số nghiệm.
+>trap A zero row does not mean infinitely many solutions. It is only a repeated equation. Count the free variables.
+~ Dòng toàn số 0 không có nghĩa là vô số nghiệm. Nó chỉ là một phương trình bị lặp. Hãy đếm ẩn tự do.
+@fig elim {o:{s:[[[[1,2,4],[0,3,6],[0,0,0]],R`\text{pivot in both variable columns: one solution}`,[[0,0],[1,1]]],[[[1,2,4],[0,0,5],[0,0,0]],R`\og{\text{row 2 says }0=5\text{: no solution}}`,[[0,0],[1,2]]],[[[1,2,4],[0,0,0],[0,0,0]],R`\text{column 2 has no pivot: infinitely many}`,[[0,0]]]]},ctl:[['i','example',0,2,1]]}
+
+## m1-lu | $LU$: remember the multipliers | $LU$: ghi lại các hệ số nhân
+If you must solve $A\mathbf x=\mathbf b$ for many different $\mathbf b$, do not repeat the elimination. Save the multipliers $\ell$ in a lower triangular matrix $L$. The echelon form is $U$.
+~ Nếu phải giải $A\mathbf x=\mathbf b$ với nhiều $\mathbf b$ khác nhau thì đừng khử lại từ đầu. Cất các hệ số nhân $\ell$ vào ma trận tam giác dưới $L$. Dạng bậc thang chính là $U$.
+$$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatrix}1&0\\3&1\end{bmatrix}}_{L}\underbrace{\begin{bmatrix}2&1\\0&2\end{bmatrix}}_{U}$$
+The 3 in $L$ is the multiplier of $R_2\to R_2-3R_1$. For $\mathbf b=(4,16)$ solve two easy triangles:
+~ Số 3 trong $L$ là hệ số của bước $R_2\to R_2-3R_1$. Với $\mathbf b=(4,16)$, ta giải hai hệ tam giác dễ:
+#. $L\mathbf c=\mathbf b$ from the top: $c_1=4$, then $c_2=16-3\cdot4=4$.
+~ $L\mathbf c=\mathbf b$ từ trên xuống: $c_1=4$, rồi $c_2=16-3\cdot4=4$.
+#. $U\mathbf x=\mathbf c$ from the bottom: $x_2=2$, then $2x_1+2=4$, so $x_1=1$.
+~ $U\mathbf x=\mathbf c$ từ dưới lên: $x_2=2$, rồi $2x_1+2=4$ nên $x_1=1$.
+>tip A computer also swaps rows to use the largest possible pivot. Dividing by a tiny pivot blows up rounding errors.
+~ Máy tính còn đổi dòng để dùng pivot lớn nhất có thể. Chia cho một pivot quá nhỏ sẽ làm sai số làm tròn phình to.
+@fig lu
+@ok Math.round(v.i)===5 ;; {i:5}
+>g Walk through all steps: first split $A$, then go down through $L$ and up through $U$.
+~ Đi qua mọi bước: trước hết tách $A$, rồi đi xuống qua $L$ và đi lên qua $U$.
+>w For a new $\mathbf b$ you repeat only the last four steps. The elimination is already stored in $L$ and $U$.
+~ Với $\mathbf b$ mới, bạn chỉ lặp lại bốn bước cuối. Phép khử đã được cất trong $L$ và $U$.
+
+## m1-prac | Practice | Luyện tập
+?? For which value of $h$ is this system **consistent**, and what is then its solution with $x_2=1$? $$\left[\begin{array}{cc|c}1&3&2\\-2&-6&h\end{array}\right]$$
+~ Với giá trị $h$ nào hệ này **có nghiệm (consistent)**, và khi đó nghiệm có $x_2=1$ là gì?
+= $h=$ | -4 | -2*2
+= $x_1=$ | -1 | 2-3*1
+! $R_2\to R_2+2R_1$ gives $[0\ 0\,|\,h+4]$. A nonzero number there would say $0=c$, so $h=-4$.
+~ $R_2\to R_2+2R_1$ cho $[0\ 0\,|\,h+4]$. Nếu số đó khác 0 thì dòng nói $0=c$, vậy $h=-4$.
+! Then only $x_1+3x_2=2$ is left. With $x_2=1$, $x_1=-1$.
+~ Khi đó chỉ còn $x_1+3x_2=2$. Với $x_2=1$ thì $x_1=-1$.
+?? A system has 3 equations and 5 unknowns. Its reduced matrix has pivots in columns 1, 3 and 4. Which statement is true?
+~ Một hệ có 3 phương trình, 5 ẩn. Ma trận rút gọn có pivot ở cột 1, 3 và 4. Câu nào đúng?
+- It may have no solution, depending on $\mathbf b$. ~ Hệ có thể vô nghiệm, tùy vào $\mathbf b$.
++ It has infinitely many solutions for every $\mathbf b$. ~ Hệ có vô số nghiệm với mọi $\mathbf b$.
+- It has exactly one solution for every $\mathbf b$. ~ Hệ có đúng một nghiệm với mọi $\mathbf b$.
+- It has infinitely many solutions, but only for $\mathbf b=\mathbf 0$. ~ Hệ có vô số nghiệm, nhưng chỉ khi $\mathbf b=\mathbf 0$.
+! Every row already has a pivot in a variable column, so a row $0=c$ can never appear: always consistent.
+~ Dòng nào cũng đã có pivot ở cột ẩn, nên không bao giờ xuất hiện dòng $0=c$: luôn có nghiệm.
+! Columns 2 and 5 have no pivot, so there are two free variables, and the solutions form a plane.
+~ Cột 2 và 5 không có pivot, nên có hai ẩn tự do, tập nghiệm là một mặt phẳng.
+?? A parabola $y=a+bx+cx^2$ goes through $(1,6)$, $(2,11)$ and $(3,18)$. Find it by elimination.
+~ Parabol $y=a+bx+cx^2$ đi qua $(1,6)$, $(2,11)$, $(3,18)$. Tìm nó bằng phép khử.
+= $a=$ | 3 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[0]
+= $b=$ | 2 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[1]
+= $c=$ | 1 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[2]
+! Each point gives one linear equation in $a,b,c$: rows $(1,1,1\,|\,6)$, $(1,2,4\,|\,11)$, $(1,3,9\,|\,18)$.
+~ Mỗi điểm cho một phương trình tuyến tính theo $a,b,c$: các dòng $(1,1,1\,|\,6)$, $(1,2,4\,|\,11)$, $(1,3,9\,|\,18)$.
+! Subtract row 1: $(0,1,3\,|\,5)$ and $(0,2,8\,|\,12)$. Then $R_3-2R_2=(0,0,2\,|\,2)$, so $c=1$, $b=5-3=2$, $a=6-2-1=3$.
+~ Trừ dòng 1: $(0,1,3\,|\,5)$ và $(0,2,8\,|\,12)$. Rồi $R_3-2R_2=(0,0,2\,|\,2)$, nên $c=1$, $b=5-3=2$, $a=6-2-1=3$.
+
+## la-mix | Mix two arrows and see what you can reach | Trộn hai mũi tên và xem tới được đâu
+A **linear combination** of $\va$ and $\vb$ is $c_1\va+c_2\vb$ with any amounts you like. The **span** is the set of all points you can reach this way.
+~ **Tổ hợp tuyến tính (linear combination)** của $\va$ và $\vb$ là $c_1\va+c_2\vb$ với lượng tùy ý. **Span** là tập mọi điểm bạn tới được bằng cách đó.
+Asking “is $\mathbf b$ in the span?” is asking whether a system has a solution: the vectors are the columns, the amounts are the unknowns.
+~ Hỏi “$\mathbf b$ có nằm trong span không?” chính là hỏi một hệ có nghiệm không: các vector là cột, các lượng $c_i$ là ẩn.
+@fig span {v:{a:[1,0],b:[1,1],c1:1,c2:1,tg:1},ctl:[['c1','$c_1$',-3,3,.5],['c2','$c_2$',-3,3,.5]],eq:v=>R`${n(v.c1)}\,\va+${par(v.c2)}\,\vb=\gd{${tv(add(mul(v.c1,v.a),mul(v.c2,v.b)))}}`}
+@ok near(v.c1,-2)&&near(v.c2,3) ;; {c1:-2,c2:3}
+>g Move the gold point into the orange ring at $(1,3)$.
+~ Đưa điểm vàng vào vòng cam ở $(1,3)$.
+>w $-2(1,0)+3(1,1)=(1,3)$. The height 3 can only come from $\vb$. Then $\va$ corrects the width.
+~ $-2(1,0)+3(1,1)=(1,3)$. Độ cao 3 chỉ có thể lấy từ $\vb$. Sau đó $\va$ chỉnh lại bề ngang.
+
+## la-collapse | A wasted arrow adds no direction | Mũi tên thừa không thêm hướng nào
+Two arrows in different directions reach the whole plane. They are **independent**, and the **rank** is 2. If one is a multiple of the other, you stay on a line however you mix: **dependent**, rank 1.
+~ Hai mũi tên khác hướng tới được cả mặt phẳng. Chúng **độc lập (independent)**, **hạng (rank)** bằng 2. Nếu mũi này là bội của mũi kia thì trộn kiểu gì cũng nằm trên một đường: **phụ thuộc (dependent)**, rank 1.
+The exact definition: independent means that $c_1\va+c_2\vb=\mathbf 0$ happens **only** for $c_1=c_2=0$. No arrow can be built from the others.
+~ Định nghĩa chính xác: độc lập nghĩa là $c_1\va+c_2\vb=\mathbf 0$ **chỉ** xảy ra khi $c_1=c_2=0$. Không mũi tên nào ghép được từ những mũi còn lại.
+@fig span {drag:['a','b'],eq:v=>near(det(v.a,v.b),0)?R`\text{dependent, rank }1`:R`\text{independent, rank }2`}
+@ok near(det(v.a,v.b),0)&&len(v.a)>.4&&len(v.b)>.4 ;; {a:[2,1],b:[-1,-.5]}
+>g Make the span collapse to a line.
+~ Làm cho span sụp xuống thành một đường thẳng.
+>w Both arrows lie on the same line, so the second one brings no new direction.
+~ Hai mũi tên nằm trên cùng một đường, nên mũi thứ hai không đem lại hướng mới.
+
+## m2-test | One reduction answers both questions | Một lần khử trả lời cả hai câu hỏi
+Put the vectors in the **columns** and reduce. The pivots answer everything.
+~ Đặt các vector vào **cột** rồi khử. Các pivot trả lời hết.
+#. Pivot in every **row**: they span the whole space $\mathbb R^m$.
+~ Mỗi **dòng** có pivot: chúng sinh ra cả không gian $\mathbb R^m$.
+#. Pivot in every **column**: they are independent.
+~ Mỗi **cột** có pivot: chúng độc lập.
+In the example the third column has no pivot. Its reduced entries $(1,1)$ are the recipe: $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
+~ Trong ví dụ, cột thứ ba không có pivot. Các số rút gọn $(1,1)$ của nó là công thức pha: $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
+>trap “No two of them are parallel” does not prove independence for three vectors. $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ all point in different directions and are still dependent.
+~ “Không có hai vector nào song song” chưa đủ để ba vector độc lập. $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ khác hướng nhau mà vẫn phụ thuộc.
+@fig elim {o:{aug:0,s:[[[[1,0,1],[1,1,2],[0,1,1]],R`\mathbf v_1,\mathbf v_2,\mathbf v_3\text{ in the columns}`,[[0,0]]],[[[1,0,1],[0,1,1],[0,1,1]],R`R_2\to R_2-R_1`,[[0,0],[1,1]]],[[[1,0,1],[0,1,1],[0,0,0]],R`R_3\to R_3-R_2:\quad\gd{\text{2 pivots, column 3 is a mix}}`,[[0,0],[1,1]]]]}}
+
+## m2-basis | A basis: enough arrows, none wasted | Cơ sở: vừa đủ mũi tên, không thừa
+A **basis** of a space spans it and is independent. Then every point is reached in **exactly one way**, so the amounts can serve as coordinates. The number of arrows is the same for every basis: the **dimension**.
+~ **Cơ sở (basis)** của một không gian vừa sinh ra nó vừa độc lập. Khi đó mỗi điểm được tới theo **đúng một cách**, nên các lượng $c_i$ dùng làm tọa độ được. Cơ sở nào cũng có số mũi tên như nhau: đó là **số chiều (dimension)**.
+Why only one way? If $\mathbf x$ had two recipes, their difference would be a nonzero recipe for $\mathbf 0$. Independence forbids that.
+~ Vì sao chỉ một cách? Nếu $\mathbf x$ có hai công thức pha khác nhau, hiệu của chúng sẽ là một công thức khác 0 cho $\mathbf 0$. Tính độc lập không cho phép điều đó.
+To get a basis from a list that spans: reduce, then keep the **original** columns at the pivot positions.
+~ Muốn lấy cơ sở từ một danh sách sinh: khử, rồi giữ lại các cột **ban đầu** ở vị trí có pivot.
+@fig basis {drag:['b1','b2','x']}
+@ok (()=>{if(near(det(v.b1,v.b2),0))return false;const c=SCENES.basis.C(v);return near(c[0],2)&&near(c[1],-1)&&len(v.x)>.4})() ;; {b1:[2,1],b2:[-1,1],x:[5,1]}
+>g Place $\mathbf x$ so that its recipe is $2\mathbf b_1-1\mathbf b_2$.
+~ Đặt $\mathbf x$ sao cho công thức của nó là $2\mathbf b_1-1\mathbf b_2$.
+>w With $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$ that is $(4,2)+(1,-1)=(5,1)$. Two steps along one arrow, one step back along the other.
+~ Với $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$ thì đó là $(4,2)+(1,-1)=(5,1)$. Đi hai bước theo mũi này, lùi một bước theo mũi kia.
+
+## m2-perp | The orthogonal complement collects all perpendicular directions | Phần bù trực giao gom mọi hướng vuông góc
+For a subspace $W$, the set $W^\perp$ holds every vector that is perpendicular to **all** of $W$. A plane in 3-D has a line as its complement, and a line has a plane.
+~ Với không gian con $W$, tập $W^\perp$ chứa mọi vector vuông góc với **toàn bộ** $W$. Trong 3-D, phần bù của mặt phẳng là một đường thẳng, và ngược lại.
+$$\dim W+\dim W^\perp=n$$
+It is enough to test a basis of $W$. So put the basis vectors in the **rows** and solve $=\mathbf 0$. For $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$: $x+y=0$ and $y+z=0$ give $W^\perp=\operatorname{Span}\{(1,-1,1)\}$.
+~ Chỉ cần kiểm tra với một cơ sở của $W$. Vì vậy đặt các vector cơ sở vào **dòng** và giải $=\mathbf 0$. Với $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$: $x+y=0$ và $y+z=0$ cho $W^\perp=\operatorname{Span}\{(1,-1,1)\}$.
+In statistics $W$ is what the model can say, and the residuals live in $W^\perp$.
+~ Trong thống kê, $W$ là những gì mô hình nói được, còn phần dư (residuals) sống trong $W^\perp$.
+@fig sheet {v:{cols:0,dat:1,b0:1,b1:.5,y:[1,3,2]},eq:v=>R`\vr=(-0.5,\,1,\,-0.5)\qquad\vr\perp\one=(1,1,1)\qquad\vr\perp\vx=(1,2,3)`}
+
+## m2-prac | Practice | Luyện tập
+?? For which $k$ are $(1,2,1)$, $(2,3,0)$ and $(1,k,-1)$ dependent? Then write the third one as $c_1\mathbf v_1+c_2\mathbf v_2$.
+~ Với $k$ nào thì $(1,2,1)$, $(2,3,0)$ và $(1,k,-1)$ phụ thuộc? Khi đó viết vector thứ ba thành $c_1\mathbf v_1+c_2\mathbf v_2$.
+= $k=$ | 1 | -1*2+1*3
+= $c_1=$ | -1 | -1
+= $c_2=$ | 1 | (1-(-1))/2
+! The third entries give $c_1\cdot1+c_2\cdot0=-1$, so $c_1=-1$. The first entries give $-1+2c_2=1$, so $c_2=1$. Then the middle entry must be $k=-2+3=1$.
+~ Phần tử thứ ba cho $c_1\cdot1+c_2\cdot0=-1$ nên $c_1=-1$. Phần tử đầu cho $-1+2c_2=1$ nên $c_2=1$. Vậy phần tử giữa phải là $k=-2+3=1$.
+! For any other $k$ the three vectors have three pivots and are a basis of $\mathbb R^3$.
+~ Với mọi $k$ khác, ba vector có ba pivot và là một cơ sở của $\mathbb R^3$.
+?? $W$ is the set of all $(x,y,z,w)$ with $x+y-z=0$ and $y+w=0$. What are $\dim W$ and $\dim W^\perp$?
+~ $W$ là tập mọi $(x,y,z,w)$ thỏa $x+y-z=0$ và $y+w=0$. $\dim W$ và $\dim W^\perp$ bằng bao nhiêu?
+= $\dim W=$ | 2 | 4-L_.matrix_rank(A_([[1,1,-1,0],[0,1,0,1]]))
+= $\dim W^\perp=$ | 2 | L_.matrix_rank(A_([[1,1,-1,0],[0,1,0,1]]))
+! Two equations with two pivots leave $4-2=2$ free variables, so $\dim W=2$.
+~ Hai phương trình có hai pivot, còn lại $4-2=2$ ẩn tự do, nên $\dim W=2$.
+! Every $\mathbf w\in W$ is perpendicular to the rows $(1,1,-1,0)$ and $(0,1,0,1)$. These two rows are a basis of $W^\perp$, and $2+2=4$ checks.
+~ Mọi $\mathbf w\in W$ vuông góc với hai dòng $(1,1,-1,0)$ và $(0,1,0,1)$. Hai dòng này là cơ sở của $W^\perp$, và $2+2=4$ khớp.
+?? A classmate says: “Four vectors in $\mathbb R^3$ always span $\mathbb R^3$, because four is more than three.” What is wrong?
+~ Một bạn nói: “Bốn vector trong $\mathbb R^3$ luôn sinh ra $\mathbb R^3$, vì bốn nhiều hơn ba.” Sai ở đâu?
+- Nothing, the claim is true. ~ Không sai, câu này đúng.
+- Four vectors can never span $\mathbb R^3$. ~ Bốn vector không bao giờ sinh được $\mathbb R^3$.
++ They are surely dependent, but they may all lie in one plane. ~ Chắc chắn chúng phụ thuộc, nhưng có thể cùng nằm trên một mặt phẳng.
+- They span $\mathbb R^3$ only if they are independent. ~ Chúng chỉ sinh $\mathbb R^3$ khi độc lập.
+! A $3\times4$ matrix has at most 3 pivots, so some column has none: dependent. Spanning needs a pivot in every **row**, and nothing guarantees that. Example: four vectors with third entry 0.
+~ Ma trận $3\times4$ có nhiều nhất 3 pivot, nên có cột thiếu pivot: phụ thuộc. Muốn sinh cả không gian thì mỗi **dòng** phải có pivot, và không gì bảo đảm điều đó. Ví dụ: bốn vector đều có phần tử thứ ba bằng 0.
+
+## la-sum | Add arrows tip to tail | Cộng mũi tên nối đuôi nhau
+A vector is a list of numbers and also an arrow. To add two vectors, add matching entries. In the picture, walk along $\va$, then from its tip along $\vb$.
+~ Vector vừa là một danh sách số vừa là một mũi tên. Cộng hai vector là cộng các phần tử tương ứng. Trên hình: đi hết $\va$, rồi từ ngọn của nó đi tiếp theo $\vb$.
+Subtraction gives the arrow **between the two tips**: $\va-\vb$ runs from the tip of $\vb$ to the tip of $\va$. Its length is the distance between the two points, and later it becomes data minus fit.
+~ Phép trừ cho mũi tên **nối hai ngọn**: $\va-\vb$ đi từ ngọn $\vb$ tới ngọn $\va$. Độ dài của nó là khoảng cách giữa hai điểm, và sau này chính là dữ liệu trừ giá trị khớp (data minus fit).
+$$\|\va\|=\sqrt{a_1^2+\dots+a_n^2},\qquad \text{unit vector: }\va/\|\va\|$$
+@fig plane {v:{sum:1},drag:['a','b'],eq:v=>R`\va+\vb=\gd{${tv(add(v.a,v.b))}}\qquad\|\va-\vb\|=${n(len(sub(v.a,v.b)))}`}
+@ok len(add(v.a,v.b))<.01&&len(v.a)>.4 ;; {a:[3,1],b:[-3,-1]}
+>g Make the sum $(0,0)$ with neither arrow at zero.
+~ Làm cho tổng bằng $(0,0)$ mà không mũi tên nào bằng 0.
+>w $\vb$ has to undo the whole walk: $\vb=-\va$, same length, opposite direction.
+~ $\vb$ phải đi ngược lại toàn bộ quãng đường: $\vb=-\va$, cùng độ dài, ngược hướng.
+
+## la-dot | Dot product zero means a right angle | Tích vô hướng bằng 0 nghĩa là vuông góc
+$$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
+Two arrows go in, **one number** comes out. The thick bar is the shadow of $\vb$ on the line of $\va$, and the dot product is that shadow times the length of $\va$.
+~ Đưa vào hai mũi tên, nhận ra **một con số**. Thanh dày là cái bóng của $\vb$ trên đường của $\va$. Tích vô hướng (dot product) bằng độ dài bóng nhân độ dài $\va$.
+Positive: same side. Negative: opposite sides. Zero: a right angle, no shadow at all. Never measure an angle, compute the dot product.
+~ Dương: cùng phía. Âm: ngược phía. Bằng 0: góc vuông, không có bóng. Đừng đo góc, hãy tính tích vô hướng.
+An arrow dotted with itself gives its squared length: $\va\cdot\va=\|\va\|^2$. So every sum of squares in statistics is a squared length.
+~ Mũi tên nhân với chính nó cho bình phương độ dài: $\va\cdot\va=\|\va\|^2$. Vì thế mọi tổng bình phương trong thống kê đều là bình phương một độ dài.
+@fig plane {v:{sh:1},drag:['a','b'],eq:v=>{const d=dot(v.a,v.b);return lines([R`\va\cdot\vb=${par(v.a[0])}(${n(v.b[0])})+${par(v.a[1])}(${n(v.b[1])})=\gd{${n(d)}}`,near(d,0)?R`\text{right angle}`:d>0?R`\text{same side}`:R`\text{opposite sides}`])}}
+@ok near(dot(v.a,v.b),0)&&len(v.a)>.9&&len(v.b)>.9 ;; {a:[3,1],b:[-1,3]}
+>g Make the dot product 0. Keep both arrows long.
+~ Làm tích vô hướng bằng 0. Giữ cả hai mũi tên đủ dài.
+>w A trick in 2-D: swap the entries and change one sign. $(3,1)$ and $(-1,3)$ give $-3+3=0$.
+~ Mẹo trong 2-D: đổi chỗ hai số rồi đổi dấu một số. $(3,1)$ và $(-1,3)$ cho $-3+3=0$.
+
+## la-pyth | A zero cross term is why sums of squares add up | Số hạng chéo bằng 0 là lý do các tổng bình phương cộng lại được
+Expand the squared length of a sum like $(a+b)^2$:
+~ Khai triển bình phương độ dài của một tổng giống như $(a+b)^2$:
+$$\|\va+\vb\|^2=\|\va\|^2+2\,\va\cdot\vb+\|\vb\|^2$$
+When the arrows are perpendicular the middle term is 0 and Pythagoras is left. This single line is behind SST = SSR + SSE and behind every ANOVA table.
+~ Khi hai mũi tên vuông góc, số hạng giữa bằng 0 và còn lại định lý Pythagoras. Chỉ một dòng này đứng sau SST = SSR + SSE và mọi bảng ANOVA.
+@fig plane {v:{tri:1,a:[3,1],b:[-.5,2.5]},drag:['a'],eq:v=>R`${n(dot(add(v.a,v.b),add(v.a,v.b)))}=\underbrace{${n(dot(v.a,v.a))}}_{\|\mathbf a\|^2}+\underbrace{\gd{${par(2*dot(v.a,v.b))}}}_{2\,\mathbf a\cdot\mathbf b}+\underbrace{${n(dot(v.b,v.b))}}_{\|\mathbf b\|^2}`}
+@ok near(dot(v.a,v.b),0)&&len(v.a)>.4 ;; {a:[2.5,.5]}
+>g Drag $\va$ until the gold middle term is 0.
+~ Kéo $\va$ tới khi số hạng giữa màu vàng bằng 0.
+>w The two legs now meet at a right angle, so the squared lengths simply add.
+~ Hai cạnh giờ gặp nhau ở góc vuông, nên các bình phương độ dài chỉ việc cộng lại.
+
+## la-rows | A matrix times a vector mixes the columns | Ma trận nhân vector là trộn các cột
+Read $\X\bb$ in two ways. By **rows**: each row is one dot product, one prediction per plant. By **columns**: a mixture of the columns.
+~ Đọc $\X\bb$ theo hai cách. Theo **dòng**: mỗi dòng là một tích vô hướng, cho một dự đoán của một cây. Theo **cột**: một hỗn hợp các cột.
+$$\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}\begin{bmatrix}\beta_0\\\beta_1\end{bmatrix}=\beta_0\begin{bmatrix}1\\1\\1\end{bmatrix}+\beta_1\begin{bmatrix}1\\2\\3\end{bmatrix}$$
+Rows are for computing. Columns are for thinking: $A\mathbf x=\mathbf b$ has a solution exactly when $\mathbf b$ is a mixture of the columns of $A$.
+~ Dòng để tính. Cột để suy nghĩ: $A\mathbf x=\mathbf b$ có nghiệm đúng khi $\mathbf b$ là một hỗn hợp các cột của $A$.
+@fig three {v:{rowv:0},ctl:[['b0',R`$\beta_0$`,-2,4,.5],['b1',R`$\beta_1$`,-1,3,.5]],eq:v=>R`${n(v.b0)}${col([1,1,1])}+${par(v.b1)}\,\gd{${col([1,2,3])}}=\bl{${col([1,2,3].map(x=>v.b0+v.b1*x))}}`}
+@ok near(v.b0,-1)&&near(v.b1,3) ;; {b0:-1,b1:3}
+>g Mix the columns to get $(2,5,8)$.
+~ Trộn các cột để được $(2,5,8)$.
+>w The numbers rise by 3 per gram, so $\beta_1=3$. One step back from 2 is $-1$, so $\beta_0=-1$.
+~ Mỗi gram tăng 3, nên $\beta_1=3$. Lùi một bước từ 2 là $-1$, nên $\beta_0=-1$.
+
+## la-warp | A matrix is a motion, and its columns show it | Ma trận là một phép biến hình, nhìn cột là thấy
+Think of $A$ as a machine that moves every point. It sends $(1,0)$ to its **first column** and $(0,1)$ to its **second column**. Everything else follows, and the grid stays straight.
+~ Hãy coi $A$ là cỗ máy dời mọi điểm. Nó đưa $(1,0)$ tới **cột thứ nhất** và $(0,1)$ tới **cột thứ hai**. Mọi điểm khác đi theo, và lưới vẫn thẳng.
+So to find the matrix of a motion, ask only two questions: where does $(1,0)$ go, and where does $(0,1)$ go?
+~ Vậy muốn tìm ma trận của một phép biến hình, chỉ cần hỏi hai câu: $(1,0)$ đi đâu và $(0,1)$ đi đâu?
+$$\text{rotation by }\theta:\ \begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$$
+>trap A shift is not a matrix motion of the plane, because it moves the origin. A matrix always keeps $\mathbf 0$ in place.
+~ Phép tịnh tiến không phải là phép nhân ma trận trong mặt phẳng, vì nó dời gốc tọa độ. Ma trận luôn giữ $\mathbf 0$ đứng yên.
+@fig warp {from:{t:0},drag:['p','q'],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A=${mat([[R`\bl{${n(v.p[0])}}`,v.q[0]],[R`\bl{${n(v.p[1])}}`,v.q[1]]])}`}
+@ok v.p+''==='0,1'&&v.q+''==='-1,0'&&v.t>.99 ;; {t:1,p:[0,1],q:[-1,0]}
+>g Build the quarter turn to the left (90° counterclockwise).
+~ Tạo phép quay trái một phần tư vòng (90° ngược chiều kim đồng hồ).
+>w $(1,0)$ goes to $(0,1)$ and $(0,1)$ goes to $(-1,0)$. Those are the columns: $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.
+~ $(1,0)$ tới $(0,1)$, còn $(0,1)$ tới $(-1,0)$. Đó chính là hai cột: $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.
+
+## m3-prac | Practice | Luyện tập
+?? The arrows $\mathbf u=(2,k)$ and $\mathbf v=(3,1)$ have the same angle with each other as $(1,0)$ and $(1,1)$. Find the positive $k$. Hint: compare $\cos^2\theta$.
+~ Góc giữa $\mathbf u=(2,k)$ và $\mathbf v=(3,1)$ bằng góc giữa $(1,0)$ và $(1,1)$. Tìm $k$ dương. Gợi ý: so sánh $\cos^2\theta$.
+= $k=$ | 4 | 4 if abs((6+4)**2/((4+16)*10)-.5)<1e-9 else 0
+! The second pair has $\theta=45^\circ$, so $\cos^2\theta=\frac12$. We need $\dfrac{(6+k)^2}{(4+k^2)\cdot10}=\dfrac12$.
+~ Cặp thứ hai có $\theta=45^\circ$, nên $\cos^2\theta=\frac12$. Ta cần $\dfrac{(6+k)^2}{(4+k^2)\cdot10}=\dfrac12$.
+! $36+12k+k^2=20+5k^2$ gives $k^2-3k-4=0$, so $k=4$ or $k=-1$.
+~ $36+12k+k^2=20+5k^2$ cho $k^2-3k-4=0$, nên $k=4$ hoặc $k=-1$.
+?? A matrix $A$ has $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ and $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. Find $A\begin{bmatrix}3\\1\end{bmatrix}$ without computing $A$ first.
+~ Ma trận $A$ có $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ và $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. Tìm $A\begin{bmatrix}3\\1\end{bmatrix}$ mà không tính $A$ trước.
+= first entry ~ phần tử đầu | 11 | 2*5+1
+= second entry ~ phần tử thứ hai | 5 | 2*1+3
+! Write $(3,1)=2(1,1)+1(1,-1)$. A matrix respects mixtures, so $A(3,1)=2(5,1)+(1,3)=(11,5)$.
+~ Viết $(3,1)=2(1,1)+1(1,-1)$. Ma trận giữ nguyên cách pha trộn, nên $A(3,1)=2(5,1)+(1,3)=(11,5)$.
+?? The line through $(2,1)$ has the normal vector $\mathbf n=(3,4)$. Give its equation $3x+4y=c$ and the distance from $(5,7)$ to the line.
+~ Đường thẳng qua $(2,1)$ có vector pháp tuyến $\mathbf n=(3,4)$. Viết phương trình $3x+4y=c$ và tính khoảng cách từ $(5,7)$ tới đường đó.
+= $c=$ | 10 | 3*2+4*1
+= distance ~ khoảng cách | 6.6 | abs(3*5+4*7-10)/5
+! Points on the line satisfy $\mathbf n\cdot(\mathbf x-\mathbf p)=0$, so $c=\mathbf n\cdot\mathbf p=6+4=10$.
+~ Điểm trên đường thỏa $\mathbf n\cdot(\mathbf x-\mathbf p)=0$, nên $c=\mathbf n\cdot\mathbf p=6+4=10$.
+! The distance is the shadow of $(5,7)-(2,1)=(3,6)$ on the normal: $\dfrac{|(3,6)\cdot(3,4)|}{5}=\dfrac{33}{5}=6.6$.
+~ Khoảng cách là bóng của $(5,7)-(2,1)=(3,6)$ trên pháp tuyến: $\dfrac{|(3,6)\cdot(3,4)|}{5}=\dfrac{33}{5}=6.6$.
+
+## la-mult | Every cell of $AB$ is a row times a column | Mỗi ô của $AB$ là một dòng nhân một cột
+Every cell of $AB$ is one dot product: **a row of $A$ with a column of $B$**. Here $B$ sits above the answer, so the row and the column point at the cell they make.
+~ Mỗi ô của $AB$ là một tích vô hướng: **một dòng của $A$ với một cột của $B$**. Ở đây $B$ đặt phía trên kết quả, nên dòng và cột cùng chỉ vào ô mà chúng tạo ra.
+The meaning: $AB$ is one motion after another, and the matrix next to the vector acts **first**. That is why order matters, and in general $AB\ne BA$.
+~ Ý nghĩa: $AB$ là hai phép biến hình nối tiếp, ma trận đứng sát vector tác dụng **trước**. Vì vậy thứ tự rất quan trọng, và nói chung $AB\ne BA$.
+$$(m\times n)(n\times q)=m\times q$$
+>trap In R `*` and in NumPy `*` multiply cell by cell. The matrix product is `%*%` in R and `@` in Python.
+~ Trong R và NumPy, `*` nhân từng ô với nhau. Tích ma trận là `%*%` trong R và `@` trong Python.
+@fig mult {v:{ci:0,cj:0},eq:v=>{const s=SCENES.mult.sets[0],i=Math.round(v.ci),j=Math.round(v.cj),c=s.B.map(r=>r[j]);return R`${s.A[i].map((x,k)=>R`\gd{${x}}\times\bl{${c[k]}}`).join('+')}=${dot(s.A[i],c)}`}}
+@ok v.ci===1&&v.cj===0 ;; {ci:1,cj:0}
+>g Tap the cell that equals 43. Which row and column made it?
+~ Bấm vào ô bằng 43. Dòng nào và cột nào tạo ra nó?
+>w Row 2 with column 1: $3(5)+4(7)=43$. In the other order $BA=\begin{bmatrix}23&34\\31&46\end{bmatrix}$, a different matrix.
+~ Dòng 2 với cột 1: $3(5)+4(7)=43$. Đổi thứ tự thì $BA=\begin{bmatrix}23&34\\31&46\end{bmatrix}$, một ma trận khác.
+
+## la-gram | $X^TX$ is a table of dot products between columns | $X^TX$ là bảng tích vô hướng giữa các cột
+$X^T$ is $X$ with rows and columns swapped. In $X^TX$ every column of $X$ is dotted with every column of $X$. For an intercept and one predictor:
+~ $X^T$ là $X$ đổi dòng thành cột. Trong $X^TX$, mỗi cột của $X$ được nhân vô hướng với mọi cột của $X$. Khi có hệ số chặn và một biến giải thích:
+$$X^TX=\begin{bmatrix}\one\cdot\one&\one\cdot\mathbf x\\\mathbf x\cdot\one&\mathbf x\cdot\mathbf x\end{bmatrix}=\begin{bmatrix}N&\sum x\\\sum x&\sum x^2\end{bmatrix}$$
+It is always square and symmetric. It is diagonal exactly when the columns are perpendicular, and that is what designed experiments aim for.
+~ Nó luôn vuông và đối xứng. Nó là ma trận chéo đúng khi các cột vuông góc với nhau, và đó là điều mà thí nghiệm được thiết kế tốt nhắm tới.
+Why symmetric? $(AB)^T=B^TA^T$, so $(X^TX)^T=X^T(X^T)^T=X^TX$.
+~ Vì sao đối xứng? Vì $(AB)^T=B^TA^T$, nên $(X^TX)^T=X^T(X^T)^T=X^TX$.
+@fig mult {v:{set:1,ci:0,cj:1},eq:v=>{const s=SCENES.mult.sets[1],i=Math.round(v.ci),j=Math.round(v.cj),c=s.B.map(r=>r[j]);return R`${s.A[i].map((x,k)=>R`\gd{${x}}\cdot\bl{${c[k]}}`).join('+')}=${dot(s.A[i],c)}`}}
+@ok v.ci===0&&v.cj===0 ;; {ci:0,cj:0}
+>g Tap the cell that counts the observations.
+~ Bấm vào ô đếm số quan sát.
+>w $\one\cdot\one=1+1+1+1+1=5=N$.
+~ $\one\cdot\one=1+1+1+1+1=5=N$.
+
+## la-inv | The inverse plays the motion backwards | Nghịch đảo là chạy ngược lại phép biến hình
+$A^{-1}$ sends every point back to where it came from, so $A^{-1}A=I$. To solve $A\mathbf x=\mathbf b$, multiply on the left: $\mathbf x=A^{-1}\mathbf b$.
+~ $A^{-1}$ đưa mọi điểm về chỗ cũ, nên $A^{-1}A=I$. Muốn giải $A\mathbf x=\mathbf b$ thì nhân bên trái: $\mathbf x=A^{-1}\mathbf b$.
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
+Swap the diagonal, change the sign of the other two, divide by the determinant. If the plane was squashed flat ($ad-bc=0$) you cannot go back: no inverse.
+~ Đổi chỗ đường chéo, đổi dấu hai số còn lại, chia cho định thức. Nếu mặt phẳng đã bị ép dẹt ($ad-bc=0$) thì không quay lại được: không có nghịch đảo.
+>tip Diagonal matrices are free: invert each diagonal entry. The inverse of a product reverses the order: $(AB)^{-1}=B^{-1}A^{-1}$.
+~ Ma trận chéo thì quá dễ: nghịch đảo từng số trên đường chéo. Nghịch đảo của tích thì đảo thứ tự: $(AB)^{-1}=B^{-1}A^{-1}$.
+@fig warp {v:{t:1},ctl:[['t','undo, apply',0,1,.01]],eq:v=>R`A=${mat([[2,1],[1,2]])}\qquad A^{-1}=\tfrac13${mat([[2,-1],[-1,2]])}`}
+@ok v.t<.012 ;; {t:0}
+>g Bring the F back to its starting square.
+~ Đưa chữ F về ô vuông ban đầu.
+>w That is the effect of $A^{-1}$: from “after” back to “before”.
+~ Đó là tác dụng của $A^{-1}$: từ “sau” trở về “trước”.
+
+## m4-gj | Row reduction finds any inverse | Khử dòng tìm được mọi nghịch đảo
+Write $A$ and $I$ side by side and reduce until the left half is $I$. The right half is then $A^{-1}$.
+~ Viết $A$ và $I$ cạnh nhau rồi khử tới khi nửa trái thành $I$. Nửa phải khi đó là $A^{-1}$.
+Why it works: column $j$ of the answer solves $A\mathbf x=\mathbf e_j$. You solve all those systems at the same time with one elimination.
+~ Vì sao đúng: cột $j$ của kết quả là nghiệm của $A\mathbf x=\mathbf e_j$. Bạn giải tất cả các hệ đó cùng lúc chỉ với một lần khử.
+For a square matrix these say the same thing: invertible, $n$ pivots, independent columns, columns span $\mathbb R^n$, $\det\ne0$, and $A\mathbf x=\mathbf 0$ only for $\mathbf x=\mathbf 0$.
+~ Với ma trận vuông, những câu sau nói cùng một điều: khả nghịch, có $n$ pivot, các cột độc lập, các cột sinh $\mathbb R^n$, $\det\ne0$, và $A\mathbf x=\mathbf 0$ chỉ khi $\mathbf x=\mathbf 0$.
+@fig elim {o:{aug:2,s:[[[[2,1,1,0],[5,3,0,1]],R`[\,A\mid I\,]`,[[0,0]]],[[[1,.5,.5,0],[5,3,0,1]],R`R_1\to\tfrac12R_1`,[[0,0]]],[[[1,.5,.5,0],[0,.5,-2.5,1]],R`R_2\to R_2-5R_1`,[[0,0],[1,1]]],[[[1,.5,.5,0],[0,1,-5,2]],R`R_2\to2R_2`,[[0,0],[1,1]]],[[[1,0,3,-1],[0,1,-5,2]],R`R_1\to R_1-\tfrac12R_2:\quad\gd{A^{-1}}\text{ on the right}`,[[0,0],[1,1]]]]}}
+
+## m4-prac | Practice | Luyện tập
+?? Solve $AXB=C$ for $X$, with $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $B=\begin{bmatrix}1&0\\3&1\end{bmatrix}$, $C=\begin{bmatrix}9&2\\4&1\end{bmatrix}$. Give the entries of $X$.
+~ Giải $AXB=C$ theo $X$, với $A,B,C$ ở trên. Nhập các phần tử của $X$.
+= $x_{11}=$ | 1 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[0,0]
+= $x_{12}=$ | 0 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[0,1]
+= $x_{21}=$ | 1 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[1,0]
+! Undo each factor on its own side: $X=A^{-1}CB^{-1}$. $A^{-1}C=\begin{bmatrix}1&-2\\0&1\end{bmatrix}\begin{bmatrix}9&2\\4&1\end{bmatrix}=\begin{bmatrix}1&0\\4&1\end{bmatrix}$.
+~ Gỡ từng thừa số ở đúng phía của nó: $X=A^{-1}CB^{-1}$. $A^{-1}C=\begin{bmatrix}1&-2\\0&1\end{bmatrix}\begin{bmatrix}9&2\\4&1\end{bmatrix}=\begin{bmatrix}1&0\\4&1\end{bmatrix}$.
+! Then multiply by $B^{-1}=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$ on the right. First row: $(1,0)B^{-1}=(1,0)$. Second row: $(4,1)B^{-1}=(4-3,1)=(1,1)$.
+~ Rồi nhân $B^{-1}$ bên phải. Dòng một: $(1,0)B^{-1}=(1,0)$. Dòng hai: $(4,1)B^{-1}=(4-3,1)=(1,1)$.
+?? $A$ is square with $A^2-3A+2I=0$. Which matrix is $A^{-1}$?
+~ $A$ vuông và thỏa $A^2-3A+2I=0$. $A^{-1}$ là ma trận nào?
+- $3I-A$
++ $\tfrac12(3I-A)$
+- $\tfrac12(A-3I)$
+- It cannot be known without the entries of $A$. ~ Không biết được nếu không có các phần tử của $A$.
+! Move $2I$ alone: $3A-A^2=2I$, so $A\cdot\tfrac12(3I-A)=I$. A matrix that gives $I$ with $A$ is the inverse.
+~ Tách $2I$ ra: $3A-A^2=2I$, nên $A\cdot\tfrac12(3I-A)=I$. Ma trận nào nhân với $A$ ra $I$ thì là nghịch đảo.
+?? $X$ is $6\times3$ with columns $\one,\mathbf u,\mathbf v$, where $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Find the diagonal of $(X^TX)^{-1}$.
+~ $X$ cỡ $6\times3$ có các cột $\one,\mathbf u,\mathbf v$, với $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Tìm đường chéo của $(X^TX)^{-1}$.
+= entry 1 ~ số thứ nhất | 1/6 | 1/6
+= entry 2 ~ số thứ hai | 1/4 | 1/4
+= entry 3 ~ số thứ ba | 1/12 | 1/12
+! Every entry of $X^TX$ is a dot product of two columns. All mixed ones are 0, so $X^TX=\operatorname{diag}(6,4,12)$.
+~ Mỗi phần tử của $X^TX$ là tích vô hướng của hai cột. Các tích chéo đều bằng 0, nên $X^TX=\operatorname{diag}(6,4,12)$.
+! A diagonal matrix is inverted entry by entry. In regression this means that each coefficient can be computed alone.
+~ Ma trận chéo thì nghịch đảo từng số. Trong hồi quy, điều đó có nghĩa là mỗi hệ số tính riêng được.

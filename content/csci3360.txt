@@ -1,0 +1,565 @@
+## c1-contain | Lists keep order, dictionaries answer questions | List giữ thứ tự, dictionary trả lời câu hỏi
+| Container | Use it for | Example |
+| `list` | things in order | `[52, 60, 61]` |
+| `tuple` | a fixed bundle | `("Ana", 52)` |
+| `dict` | look up by a key | `{"Ana": 52}` |
+| `set` | is it in there? no doubles | `{"stats", "ml"}` |
+~| Kiểu chứa | Dùng khi | Ví dụ |
+~|  | cần giữ thứ tự |  |
+~|  | một gói cố định |  |
+~|  | tra theo khóa |  |
+~|  | kiểm tra có hay không, không trùng |  |
+**Comprehension**: keep some, change them, in one line. Read it from the middle: *for every pair, if the score is at least 60, take the name.*
+~ **Comprehension**: giữ lại một số, biến đổi chúng, trong một dòng. Đọc từ giữa: *với mỗi cặp, nếu điểm ít nhất 60, lấy tên.*
+```
+score = {"Ana": 52, "Ben": 60, "Chi": 61}
+[n for n, s in score.items() if s >= 60]
+#> ['Ben', 'Chi']
+```
+>tip A missing key gives a `KeyError`. `score.get("Gus", 0)` gives 0 instead.
+~ Khóa không tồn tại sẽ gây `KeyError`. `score.get("Gus", 0)` thì trả về 0.
+@fig trace {o:{code:['score = {"Ana": 52, "Ben": 60,','         "Chi": 61}','keep = []','for n, s in score.items():','    if s >= 60:','        keep.append(n)'],st:[[2,{keep:'[]'},'the comprehension, written the long way'],[3,{n:'"Ana"',s:52,keep:'[]'},'first pair: Ana'],[4,{n:'"Ana"',s:52,keep:'[]'},'52 is too small'],[3,{n:'"Ben"',s:60,keep:'[]'},'next pair: Ben'],[5,{n:'"Ben"',s:60,keep:'["Ben"]'},'60 passes'],[3,{n:'"Chi"',s:61,keep:'["Ben"]'},'next pair: Chi'],[5,{n:'"Chi"',s:61,keep:'["Ben", "Chi"]'},'done']]}}
+
+## c1-fit | fit learns, predict uses, a baseline judges | fit để học, predict để dùng, baseline để đánh giá
+```
+m = LinearRegression()   # empty model
+m.fit(X, y)              # learns
+m.intercept_, m.coef_    #> 46.0, [6.]
+m.predict([[6]])         #> [82.]
+```
+Every scikit-learn model is an **object** with this pattern. What it learned ends with an underscore.
+~ Mọi mô hình scikit-learn là một **đối tượng (object)** theo khuôn này. Những gì nó học được có tên kết thúc bằng dấu gạch dưới.
+$X$ is a **table** (rows are observations, columns are features), so it needs two brackets. $y$ is one column.
+~ $X$ là một **bảng** (dòng là quan sát, cột là đặc trưng), nên cần hai ngoặc vuông. $y$ là một cột.
+**Is it good?** Compare with the baseline “always the mean”, 64 points here:
+~ **Có tốt không?** So với baseline “luôn đoán trung bình”, ở đây là 64 điểm:
+$$R^2=1-\frac{\text{MSE of the model}}{\text{MSE of the baseline}}=1-\frac{2.8}{74.8}=0.963$$
+@fig reg {o:{pts:[[1,52],[2,60],[3,61],[4,70],[5,77]],x:[0,6],y:[40,90],xl:'\\text{hours}',yl:'\\text{score}',sq:0,b0:[30,70,1],b1:[-2,10,.5]},v:{b0:64,b1:0}}
+@ok SCENES.reg.P(o,v).reduce((s,q)=>s+(q[1]-v.b0-v.b1*q[0])**2,0)<=20 ;; {b0:46,b1:6}
+>g You start at the baseline (SSE 374). Bring the SSE down to 20 or less.
+~ Bạn bắt đầu ở baseline (SSE 374). Kéo SSE xuống 20 hoặc thấp hơn.
+>w $\hat y=46+6x$ has SSE 14, so MSE $14/5=2.8$. One more hour goes with 6 more points.
+~ $\hat y=46+6x$ có SSE 14, nên MSE $14/5=2.8$. Thêm một giờ học đi cùng với thêm 6 điểm.
+
+## c1-prac | Practice | Luyện tập
+?? What does this return for `[4, 8, 15, 16]`?
+~ Với `[4, 8, 15, 16]`, hàm này trả về gì?
+```
+def g(v):
+    out = {}
+    for i, x in enumerate(v):
+        if x % 2 == 0:
+            out[x] = i
+    return sum(out.values()), len(out)
+```
+= first ~ thứ nhất | 4 | 0+1+3
+= second ~ thứ hai | 3 | 3
+! `enumerate` gives position and value. Even values: 4 at 0, 8 at 1, 16 at 3. The dictionary is `{4: 0, 8: 1, 16: 3}`: sum of positions 4, length 3.
+~ `enumerate` cho vị trí và giá trị. Các số chẵn: 4 ở 0, 8 ở 1, 16 ở 3. Dictionary là `{4: 0, 8: 1, 16: 3}`: tổng vị trí 4, độ dài 3.
+?? Model $\hat y=2+3x$, data $(1,4),(2,9),(3,11)$. Compute the MSE and $R^2$ against the mean baseline.
+~ Mô hình $\hat y=2+3x$, dữ liệu $(1,4),(2,9),(3,11)$. Tính MSE và $R^2$ so với baseline trung bình.
+= MSE | 0.667 | (1+1+0)/3
+= $R^2=$ | 0.923 | 1-2/26
+! Predictions 5, 8, 11: errors $-1,1,0$, SSE $=2$. The mean is 8, so SST $=16+1+9=26$. $R^2=1-\frac2{26}=0.923$.
+~ Dự đoán 5, 8, 11: sai số $-1,1,0$, SSE $=2$. Trung bình là 8, nên SST $=16+1+9=26$. $R^2=1-\frac2{26}=0.923$.
+?? After `a = [1, 2]`, `b = [a, a]`, `b[0].append(3)`: what is `len(b[1])`?
+~ Sau `a = [1, 2]`, `b = [a, a]`, `b[0].append(3)`: `len(b[1])` bằng bao nhiêu?
+= length ~ độ dài | 3 | 3
+! `b` holds two labels for the **same** list `a`. The append is visible through both.
+~ `b` chứa hai nhãn của **cùng** một danh sách `a`. Thao tác append nhìn thấy được qua cả hai.
+
+## c2-code | The same ideas in NumPy | Cùng những ý đó trong NumPy
+| Math | NumPy | Question it answers |
+| $\mathbf a\cdot\mathbf b$ | `a @ b` | do the arrows agree? |
+| $\lVert\mathbf a\rVert$ | `np.linalg.norm(a)` | how long? |
+| $X\mathbf b$ | `X @ b` | all predictions at once |
+| $X^TX$ | `X.T @ X` | how do the columns relate? |
+| solve $A\mathbf x=\mathbf b$ | `np.linalg.solve(A, b)` | which mix gives $\mathbf b$? |
+| rank | `np.linalg.matrix_rank(X)` | is a column wasted? |
+| least squares | `np.linalg.lstsq(X, y)[0]` | the closest mix |
+| eigenvectors | `np.linalg.eigh(S)` | directions that do not turn (symmetric $S$) |
+~| Toán | NumPy | Câu hỏi nó trả lời |
+~|  |  | hai mũi tên có cùng hướng không? |
+~|  |  | dài bao nhiêu? |
+~|  |  | mọi dự đoán cùng lúc |
+~|  |  | các cột liên quan thế nào? |
+~| giải $A\mathbf x=\mathbf b$ |  | cách trộn nào cho ra $\mathbf b$? |
+~| hạng |  | có cột nào thừa không? |
+~| bình phương tối thiểu |  | cách trộn gần nhất |
+~| vector riêng |  | các hướng không bị xoay ($S$ đối xứng) |
+```
+X = np.column_stack([np.ones(5), hours])
+np.linalg.solve(X.T @ X, X.T @ score)
+#> [46. 6.]
+```
+>trap `A * B` multiplies cell by cell. The matrix product is `A @ B`. And do not compute `inv(A) @ b`: `solve` is faster and more exact.
+~ `A * B` nhân từng ô. Tích ma trận là `A @ B`. Và đừng tính `inv(A) @ b`: `solve` nhanh hơn và chính xác hơn.
+
+## c2-prac | Practice | Luyện tập
+?? `X` has shape `(100, 4)`, `b` has shape `(4,)`, `y` has shape `(100,)`. What are the shapes of `X.T @ X` and `X.T @ (y - X @ b)`?
+~ `X` có shape `(100, 4)`, `b` có shape `(4,)`, `y` có shape `(100,)`. Shape của `X.T @ X` và `X.T @ (y - X @ b)` là gì?
+- `(100, 100)` and `(4,)`
++ `(4, 4)` and `(4,)`
+- `(4, 4)` and `(100,)`
+- `(4, 4)` and `(4, 1)`
+! $(4\times100)(100\times4)=4\times4$. The residual has 100 entries, and $X^T$ turns it into 4 dot products, one for each column.
+~ $(4\times100)(100\times4)=4\times4$. Phần dư có 100 số, và $X^T$ biến nó thành 4 tích vô hướng, mỗi cột một cái.
+?? Project $\mathbf y=(3,1,5)$ onto $\mathbf x=(1,1,1)$. Give the coefficient and the length of the leftover.
+~ Chiếu $\mathbf y=(3,1,5)$ lên $\mathbf x=(1,1,1)$. Cho hệ số và độ dài phần dư.
+= coefficient ~ hệ số | 3 | 9/3
+= length ~ độ dài | 2.828 | sqrt(0+4+4)
+! $\hat b=\frac{\mathbf x\cdot\mathbf y}{\mathbf x\cdot\mathbf x}=\frac93=3$: the mean! The leftover $(0,-2,2)$ has length $\sqrt8$, and its square is the SST.
+~ $\hat b=\frac{\mathbf x\cdot\mathbf y}{\mathbf x\cdot\mathbf x}=\frac93=3$: chính là trung bình! Phần dư $(0,-2,2)$ có độ dài $\sqrt8$, và bình phương của nó là SST.
+?? $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$ is a covariance matrix. Find both eigenvalues, and the share of the larger one.
+~ $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$ là ma trận hiệp phương sai. Tìm hai trị riêng, và tỉ lệ của trị lớn.
+= larger ~ lớn | 7 | ev([[6,2],[2,3]])[-1]
+= smaller ~ nhỏ | 2 | ev([[6,2],[2,3]])[0]
+= share ~ tỉ lệ | 0.778 | 7/9
+! $\lambda^2-9\lambda+14=(\lambda-7)(\lambda-2)$. The sum is the trace 9, the total variance. $7/9=78\%$ lies along the first eigenvector $(2,1)$.
+~ $\lambda^2-9\lambda+14=(\lambda-7)(\lambda-2)$. Tổng là vết (trace) 9, tức tổng phương sai. $7/9=78\%$ nằm dọc vector riêng thứ nhất $(2,1)$.
+
+## c3-norm | The normal curve: count standard deviations | Đường chuẩn: đếm số độ lệch chuẩn
+$$z=\frac{x-\mu}{\sigma}$$
+turns every normal question into one about the same curve. Inside 1, 2, 3 sds lie about 68%, 95%, 99.7%.
+~ biến mọi câu hỏi về phân phối chuẩn thành câu hỏi về cùng một đường cong. Trong phạm vi 1, 2, 3 độ lệch chuẩn có khoảng 68%, 95%, 99.7%.
+**Example.** Scores with mean 64 and sd 10. Above 84? $z=2$, so about 2.5%.
+~ **Ví dụ.** Điểm có trung bình 64, độ lệch chuẩn 10. Trên 84? $z=2$, nên khoảng 2.5%.
+```
+from scipy.stats import norm
+1 - norm.cdf(84, loc=64, scale=10)
+#> 0.0228
+```
+>trap Standardizing does not make skewed data normal. It only moves and stretches the picture.
+~ Chuẩn hóa không biến dữ liệu lệch thành phân phối chuẩn. Nó chỉ dời và co giãn hình.
+@fig dens {o:{k:'z',max:3.5,two:1},v:{c:1}}
+@ok near(v.c,1.96) ;; {c:1.96}
+>g Find the $z$ that leaves exactly 5% in the two tails together.
+~ Tìm $z$ để hai đuôi cộng lại đúng 5%.
+>w 1.96. That is where the “about 2 standard errors” of every 95% interval comes from.
+~ 1.96. Đó là nguồn gốc của “khoảng 2 sai số chuẩn” trong mọi khoảng tin cậy 95%.
+
+## c3-prac | Practice | Luyện tập
+?? 64 students have mean score 71 and sd 12. Give the standard error and the lower end of the 95% interval (use 2).
+~ 64 sinh viên có điểm trung bình 71, độ lệch chuẩn 12. Tính sai số chuẩn và đầu dưới của khoảng 95% (dùng 2).
+= SE | 1.5 | 12/8
+= lower end ~ đầu dưới | 68 | 71-3
+! $12/\sqrt{64}=1.5$, so $71\pm3$. For an interval half as wide you need $4\cdot64=256$ students.
+~ $12/\sqrt{64}=1.5$, nên $71\pm3$. Muốn khoảng hẹp một nửa cần $4\cdot64=256$ sinh viên.
+?? A machine makes 20% bad parts in the night shift and 5% in the day shift. 30% of all parts come from the night. A part is bad. How likely is it from the night?
+~ Một máy làm hỏng 20% sản phẩm ca đêm và 5% ca ngày. 30% sản phẩm là của ca đêm. Một sản phẩm bị hỏng. Xác suất nó là của ca đêm?
+= probability ~ xác suất | 0.632 | .06/(.06+.035)
+! Of 1000 parts: 300 night with 60 bad, 700 day with 35 bad. $60/95=0.632$.
+~ Trong 1000 sản phẩm: 300 ca đêm có 60 hỏng, 700 ca ngày có 35 hỏng. $60/95=0.632$.
+?? $X$ is binomial with $n=100$, $p=0.2$. Use the normal curve: what is the $z$ of 28, and is a result of 28 or more surprising at the 5% level (one-sided, 1.64)?
+~ $X$ là nhị thức với $n=100$, $p=0.2$. Dùng đường chuẩn: $z$ của 28 là bao nhiêu, và kết quả từ 28 trở lên có bất thường ở mức 5% không (một phía, 1.64)?
+= $z=$ | 2 | (28-20)/4
+! Mean $np=20$, sd $\sqrt{100\cdot0.2\cdot0.8}=4$. $z=8/4=2>1.64$: yes, surprising.
+~ Trung bình $np=20$, độ lệch chuẩn $\sqrt{100\cdot0.2\cdot0.8}=4$. $z=8/4=2>1.64$: có, bất thường.
+
+## c4-view | A slice of an array is a window, not a copy | Lát cắt của mảng là cửa sổ, không phải bản sao
+A NumPy slice looks at the **same memory**. Change the slice and you change the original. A mask or a list of positions (fancy indexing) makes a **copy**.
+~ Lát cắt NumPy nhìn vào **cùng một vùng nhớ**. Sửa lát cắt là sửa bản gốc. Còn mặt nạ hoặc danh sách vị trí (fancy indexing) thì tạo **bản sao**.
+This is different from Python lists, where a slice is always new.
+~ Điều này khác với list của Python, nơi lát cắt luôn là bản mới.
+**Whole-array math** replaces loops: `a * 2 + 1` works on every value in fast compiled code, often 50 times faster than a `for` loop.
+~ **Tính toán cả mảng** thay cho vòng lặp: `a * 2 + 1` chạy trên mọi giá trị bằng code đã biên dịch, thường nhanh hơn vòng `for` cỡ 50 lần.
+@fig trace {o:{code:['a = np.array([12, 15, 9, 20])','w = a[1:3]','w[0] = 99','c = a[a > 10]','c[0] = 0','d = a[1:3].copy()'],st:[[0,{a:'[12 15  9 20]'}],[1,{a:'[12 15  9 20]',w:'[15  9]'},'w is a window onto a'],[2,{a:'[12 99  9 20]',w:'[99  9]'},'a has changed'],[3,{a:'[12 99  9 20]',w:'[99  9]',c:'[12 99 20]'},'a mask makes a copy'],[4,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]'},'a stays as it is'],[5,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]',d:'[99  9]'},'copy() when you want to be safe']]}}
+
+## c4-prac | Practice | Luyện tập
+?? `M = np.arange(12).reshape(3, 4)`. Compute the results.
+~ `M = np.arange(12).reshape(3, 4)`. Tính các kết quả.
+= `M[1, 2]` | 6 | int(np.arange(12).reshape(3,4)[1,2])
+= `M.sum(axis=0)[3]` | 21 | int(np.arange(12).reshape(3,4).sum(axis=0)[3])
+= `M[M % 5 == 0].sum()` | 15 | int(sum(a for a in range(12) if a%5==0))
+! Rows: 0–3, 4–7, 8–11. `M[1, 2]` is 6. `axis=0` adds down the columns: $3+7+11=21$. Multiples of 5: $0+5+10=15$.
+~ Các dòng: 0–3, 4–7, 8–11. `M[1, 2]` là 6. `axis=0` cộng dọc theo cột: $3+7+11=21$. Bội của 5: $0+5+10=15$.
+?? Series `a` has labels x, y, z with values 1, 2, 3. Series `b` has labels z, y, w with values 10, 20, 30. What is `(a + b).sum()`?
+~ Series `a` có nhãn x, y, z với giá trị 1, 2, 3. Series `b` có nhãn z, y, w với giá trị 10, 20, 30. `(a + b).sum()` bằng bao nhiêu?
+= sum ~ tổng | 35 | 2+20+3+10
+! Matching by label: $y{:}\ 22$, $z{:}\ 13$. x and w have no partner and become `NaN`, which `sum` skips. $22+13=35$.
+~ Khớp theo nhãn: $y{:}\ 22$, $z{:}\ 13$. x và w không có bạn nên thành `NaN`, và `sum` bỏ qua. $22+13=35$.
+?? You want to set `score` to 0 for all rows where `score` is missing. Which line works safely?
+~ Bạn muốn đặt `score` bằng 0 cho mọi dòng bị thiếu `score`. Dòng nào chạy đúng và an toàn?
+- `df[df.score == np.nan]["score"] = 0`
+- `df.loc[df.score == np.nan, "score"] = 0`
+- `df[df.score.isna()]["score"] = 0`
++ `df.loc[df.score.isna(), "score"] = 0`
+! `NaN == NaN` is False, so the first two select nothing. The third changes a temporary copy. One `loc` with `isna()` is right.
+~ `NaN == NaN` là False, nên hai dòng đầu không chọn được gì. Dòng thứ ba sửa một bản sao tạm. Một lần `loc` với `isna()` là đúng.
+
+## c5-prac | Practice | Luyện tập
+?? Table `s` has 3 students, `v` has 5 visits: Ana, Ana, Ben, Ben, Gus. The students are Ana (52), Ben (60), Chi (61). After `s.merge(v, how="left")`, what is the mean of `score` over the rows?
+~ Bảng `s` có 3 sinh viên, `v` có 5 lượt: Ana, Ana, Ben, Ben, Gus. Sinh viên là Ana (52), Ben (60), Chi (61). Sau `s.merge(v, how="left")`, trung bình `score` trên các dòng là bao nhiêu?
+= rows ~ số dòng | 5 | 5
+= mean ~ trung bình | 57 | (52*2+60*2+61)/5
+! Rows: Ana twice, Ben twice, Chi once. $(104+120+61)/5=57$, although the true mean of the three students is 57.67. Compute means **before** the merge.
+~ Các dòng: Ana hai lần, Ben hai lần, Chi một lần. $(104+120+61)/5=57$, trong khi trung bình thật của ba sinh viên là 57.67. Hãy tính trung bình **trước khi** ghép.
+?? A wide table has 4 students and the columns `name`, `mon`, `tue`, `wed`. How many rows and columns does `melt(id_vars="name")` give?
+~ Bảng rộng có 4 sinh viên và các cột `name`, `mon`, `tue`, `wed`. `melt(id_vars="name")` cho bao nhiêu dòng và cột?
+= rows ~ số dòng | 12 | 4*3
+= columns ~ số cột | 3 | 3
+! Every cell of the 3 day columns becomes a row: $4\cdot3=12$. The columns are `name`, `variable`, `value`.
+~ Mỗi ô của 3 cột ngày thành một dòng: $4\cdot3=12$. Các cột là `name`, `variable`, `value`.
+?? A chart shows mean scores 70 and 74 as bars that start at 68. How many times as tall does the second bar look, and what is the true ratio?
+~ Biểu đồ cho thấy điểm trung bình 70 và 74 bằng cột bắt đầu từ 68. Cột thứ hai trông cao gấp mấy lần, và tỉ số thật là bao nhiêu?
+= looks ~ trông như | 3 | (74-68)/(70-68)
+= true ~ thật | 1.057 | 74/70
+! $6/2=3$ against $74/70=1.06$. Use points with error bars, or start at 0.
+~ $6/2=3$ so với $74/70=1.06$. Hãy dùng điểm kèm thanh sai số, hoặc bắt đầu từ 0.
+
+## c6-scale | Logs for long tails, scaling for fair comparison | Logarit cho đuôi dài, chuẩn hóa để so sánh công bằng
+**Logarithm.** Incomes 20, 30, 45, 60, 400: one value rules the picture. After $\ln$, equal **ratios** become equal steps, and the long tail is gone. Use `np.log1p` if there are zeros.
+~ **Logarit.** Thu nhập 20, 30, 45, 60, 400: một giá trị chi phối cả hình. Sau khi lấy $\ln$, các **tỉ số** bằng nhau thành các bước bằng nhau, và đuôi dài biến mất. Dùng `np.log1p` nếu có số 0.
+**Scaling** puts columns on the same footing:
+~ **Chuẩn hóa** đặt các cột lên cùng mặt bằng:
+$$z=\frac{x-\bar x}{s},\qquad x'=\frac{x-\min}{\max-\min}$$
+The first (standardizing) is the usual choice. The second squeezes into $[0,1]$ and is ruined by one outlier.
+~ Cách thứ nhất (standardize) là lựa chọn thông thường. Cách thứ hai ép vào $[0,1]$ và hỏng chỉ vì một outlier.
+Who needs it: distances (KNN, K-means), PCA, Ridge, Lasso, gradient descent. Who does not: trees, because they only ask “larger than?”.
+~ Ai cần: khoảng cách (KNN, K-means), PCA, Ridge, Lasso, gradient descent. Ai không cần: cây quyết định, vì nó chỉ hỏi “có lớn hơn không?”.
+@fig bars {o:{y:v=>[[0,420],[0,7],[0,1.1]][Math.round(v.k)],b:v=>[20,30,45,60,400].map((x,i)=>{const k=Math.round(v.k);return[String(x),k===0?x:k===1?Math.log(x):(x-20)/380,i===4?1:0]})},v:{k:0},ctl:[['k','show',0,2,1,['raw','ln','min-max']]],eq:v=>[R`\text{one value rules}`,R`\gd{\text{differences between the small ones are visible}}`,R`\og{\text{four values are pressed below }0.11}`][Math.round(v.k)]}
+@ok Math.round(v.k)===1 ;; {k:1}
+>g Choose the view in which you can compare all five people.
+~ Chọn cách hiển thị mà bạn so sánh được cả năm người.
+>w On the log scale 30 to 60 is the same step as 200 to 400, a doubling.
+~ Trên thang log, từ 30 tới 60 là cùng một bước với từ 200 tới 400, tức gấp đôi.
+
+## c6-cat | Turn categories into numbers without inventing an order | Đổi nhóm thành số mà không bịa ra thứ tự
+`1 = red, 2 = green, 3 = blue` tells a linear model that blue is three times red. **One-hot encoding** gives every category its own 0/1 column.
+~ `1 = red, 2 = green, 3 = blue` khiến mô hình tuyến tính hiểu rằng blue gấp ba lần red. **One-hot encoding** cho mỗi nhóm một cột 0/1 riêng.
+#. **Real order** (low, medium, high): numbers 0, 1, 2 are fine.
+~ **Có thứ tự thật** (thấp, vừa, cao): dùng số 0, 1, 2 là được.
+#. **Very many categories** (zip codes): target encoding, the mean of $y$ in that category. Compute it on the training folds only, or the answer leaks into $X$.
+~ **Rất nhiều nhóm** (mã bưu chính): target encoding, tức trung bình của $y$ trong nhóm đó. Chỉ tính trên các fold train, nếu không đáp án sẽ rò rỉ vào $X$.
+#. **New category at prediction time**: `OneHotEncoder(handle_unknown="ignore")`.
+~ **Nhóm mới lúc dự đoán**: `OneHotEncoder(handle_unknown="ignore")`.
+>trap All dummy columns plus an intercept is one column too many: they add up to the column of ones. In a linear model drop one, the **reference**.
+~ Đủ mọi cột dummy cộng với hệ số chặn là thừa một cột: cộng lại chúng bằng cột toàn số 1. Trong mô hình tuyến tính hãy bỏ một cột, gọi là **nhóm tham chiếu**.
+@fig tables {o:{t:v=>{const C=['red','blue','red','green'],k=Math.round(v.k),H=['blue','green','red'],q=k===2?['green','red']:H;const T=[{title:'data',head:['color'],rows:C.map(c=>[c])}];T.push(k===0?{title:'numbers',head:['code'],rows:C.map(c=>[{red:1,green:2,blue:3}[c]]),hl:()=>'o'}:{title:k===1?'one-hot':'drop one',head:k===2?['ones',...q]:q,rows:C.map(c=>[...(k===2?[1]:[]),...q.map(h=>+(h===c))]),hl:(i,j)=>{const h=(k===2?['',...q]:q)[j];return h===C[i]?'b':null}});return T}},v:{k:0},ctl:[['k','encoding',0,2,1,['1, 2, 3','one-hot','drop one']]],eq:v=>[R`\og{\text{invents: blue}=3\times\text{red}}`,R`\text{one column for each color}`,R`\text{blue is the reference: all zeros}`][Math.round(v.k)]}
+@see la-toomany
+
+## c6-imp | Which features help? Shuffle one and see | Đặc trưng nào có ích? Xáo một cột rồi xem
+**Permutation importance.** Shuffle one column of the **new** rows. Its values stay plausible, but the link to $y$ is cut. How much does the score fall? That fall is the importance.
+~ **Permutation importance.** Xáo một cột của các dòng **mới**. Giá trị vẫn hợp lý nhưng mối liên hệ với $y$ bị cắt. Điểm số giảm bao nhiêu? Mức giảm đó là độ quan trọng.
+New features from old ones often help more than a stronger model: area $=$ length $\times$ width, weekday from a date, price per person.
+~ Tạo đặc trưng mới từ đặc trưng cũ thường giúp nhiều hơn một mô hình mạnh hơn: diện tích $=$ dài $\times$ rộng, thứ trong tuần từ ngày, giá trên đầu người.
+>trap Two columns that say the same share the importance. Shuffle one, and the model reads the other: both look useless.
+~ Hai cột nói cùng một điều sẽ chia nhau độ quan trọng. Xáo một cột thì mô hình đọc cột kia: cả hai trông như vô dụng.
+>trap Importance is not a cause, and it does not tell the direction.
+~ Quan trọng không có nghĩa là nguyên nhân, và nó không cho biết chiều tác động.
+@fig bars {o:{y:[0,1],yl:'R^2',b:v=>{const k=Math.round(v.k),S=[.8,.3,.62,.8][k];return[['\\text{all columns}',.8,0],['\\text{after shuffling}',S,k?1:3]]}},v:{k:0},ctl:[['k','shuffle',0,3,1,['nothing','x4','x2','x6']]],eq:v=>{const k=Math.round(v.k),S=[.8,.3,.62,.8][k];return k?R`\text{importance of }x_{${[0,4,2,6][k]}}:\ 0.80-${S.toFixed(2)}=\gd{${(.8-S).toFixed(2)}}`:R`R^2=0.80`}}
+
+## c6-prac | Practice | Luyện tập
+?? Training values of one column: 2, 4, 6, 8. A test value is 11. Standardize it with the training numbers (sd with $n-1$).
+~ Giá trị train của một cột: 2, 4, 6, 8. Một giá trị test là 11. Chuẩn hóa nó bằng các con số của train (độ lệch chuẩn dùng $n-1$).
+= $z=$ | 2.32 | (11-5)/np.std([2,4,6,8],ddof=1) | .02
+= min-max | 1.5 | (11-2)/6
+! Mean 5, sd $\sqrt{20/3}=2.58$: $z=2.32$. Min-max gives 1.5, outside $[0,1]$. That is fine: a test value may be larger than everything seen before.
+~ Trung bình 5, độ lệch chuẩn $\sqrt{20/3}=2.58$: $z=2.32$. Min-max cho 1.5, ngoài $[0,1]$. Không sao: giá trị test có thể lớn hơn mọi thứ đã thấy.
+?? Which step leaks information?
+~ Bước nào làm rò rỉ thông tin?
+- Taking the logarithm of a price in all rows. ~ Lấy logarit của giá ở mọi dòng.
+- Splitting a date into weekday and month in all rows. ~ Tách ngày thành thứ và tháng ở mọi dòng.
++ Filling missing ages with the median of all rows, then splitting. ~ Điền tuổi thiếu bằng trung vị của mọi dòng, rồi mới chia.
+- Filling missing ages with the training median in both parts. ~ Điền tuổi thiếu bằng trung vị của train ở cả hai phần.
+! A logarithm and a date split use only the row itself. A median is learned from many rows, and here test rows were among them.
+~ Logarit và tách ngày chỉ dùng chính dòng đó. Trung vị thì học từ nhiều dòng, và ở đây có cả dòng test.
+?? City has 5 levels, size has 3 ordered levels, and there are 4 numeric columns. How many columns has $X$ for a linear model with intercept, city one-hot with one dropped, size as 0/1/2?
+~ City có 5 mức, size có 3 mức có thứ tự, và có 4 cột số. $X$ có bao nhiêu cột cho mô hình tuyến tính có hệ số chặn, city one-hot bỏ một, size là 0/1/2?
+= columns ~ số cột | 10 | 1+4+1+4
+! Intercept 1, city $5-1=4$, size 1, numeric 4: 10.
+~ Hệ số chặn 1, city $5-1=4$, size 1, cột số 4: 10.
+
+## c7-model | What no model can predict | Phần mà không mô hình nào đoán được
+$$Y=f(X)+\varepsilon$$
+$f$ is the pattern, $\varepsilon$ everything that is not in $X$: sleep, luck, mood. Even the **perfect** $\hat f=f$ still has the error $\operatorname{Var}(\varepsilon)$.
+~ $f$ là quy luật, $\varepsilon$ là mọi thứ không có trong $X$: giấc ngủ, may rủi, tâm trạng. Ngay cả $\hat f=f$ **hoàn hảo** vẫn có sai số $\operatorname{Var}(\varepsilon)$.
+$$E(Y-\hat Y)^2=\underbrace{(f-\hat f)^2}_{\text{reducible}}+\underbrace{\operatorname{Var}(\varepsilon)}_{\text{irreducible}}$$
+**Two goals.** *Prediction*: how good is $\hat Y$ on new rows? The model may be a black box. *Inference*: which $X$ matters, and how? Then you want a simple model you can read.
+~ **Hai mục đích.** *Dự đoán*: $\hat Y$ tốt cỡ nào trên dòng mới? Mô hình có thể là hộp đen. *Suy luận (inference)*: $X$ nào quan trọng, và tác động thế nào? Khi đó cần mô hình đơn giản, đọc được.
+**Parametric** models fix a shape first (a line) and need few data. **Non-parametric** ones (KNN, trees) follow the data and need many.
+~ Mô hình **tham số** cố định hình dạng trước (đường thẳng) và cần ít dữ liệu. Mô hình **phi tham số** (KNN, cây) đi theo dữ liệu và cần nhiều.
+@fig curve {v:{s:1,h:2},ctl:[['h','our $\\hat f$ is off by',0,3,.1],['s','noise $\\sigma$',0,2,.1]],o:{x:[0,10],y:[-1,12],xl:'x',yl:'y',f:[x=>5+3*Math.sin(x*.75),(x,v)=>5+3*Math.sin(x*.75)+v.h],c:[2,0],d:['5 5',''],dots:v=>{const e=[.4,-1.2,.9,1.5,-.6,-1.4,.2,1.1,-.9,.7,-1.6,1.3,-.2,.8,-1,.3];return e.map((z,i)=>{const x=.4+i*.61;return[x,5+3*Math.sin(x*.75)+z*v.s,3,6]})}},eq:v=>R`E(\text{error}^2)=\bl{${n(v.h*v.h)}}+\og{${n(v.s*v.s)}}=\gd{${n(v.h*v.h+v.s*v.s)}}`}
+@ok v.h<.05&&v.s>=.9 ;; {h:0,s:1.5}
+>g Make the model perfect, but keep some noise. How small can the error get?
+~ Làm cho mô hình hoàn hảo nhưng vẫn giữ nhiễu. Sai số nhỏ nhất được bao nhiêu?
+>w It stops at $\sigma^2$. If your error is already near that level, a better algorithm will not help. Better features might.
+~ Nó dừng ở $\sigma^2$. Nếu sai số của bạn đã gần mức đó thì thuật toán tốt hơn cũng không giúp được. Đặc trưng tốt hơn thì có thể.
+
+## c7-knn | KNN: ask the nearest neighbors | KNN: hỏi những người hàng xóm gần nhất
+To classify a new point, find the $K$ nearest training points and let them vote. For a number, take their mean.
+~ Để phân loại điểm mới, tìm $K$ điểm train gần nhất và cho chúng bỏ phiếu. Nếu cần dự đoán số thì lấy trung bình của chúng.
+**$K$ is the flexibility dial, turned backwards.** $K=1$: very flexible, training error 0, follows every accident. $K=n$: always the same answer. Choose $K$ by cross validation.
+~ **$K$ là núm chỉnh độ linh hoạt, nhưng ngược chiều.** $K=1$: rất linh hoạt, sai số train bằng 0, chạy theo mọi ngẫu nhiên. $K=n$: luôn cùng một câu trả lời. Chọn $K$ bằng cross validation.
+The best possible classifier (the **Bayes classifier**) always takes the most probable class at $x$. KNN tries to estimate these probabilities from the neighbors.
+~ Bộ phân loại tốt nhất có thể (**bộ phân loại Bayes**) luôn chọn lớp có xác suất cao nhất tại $x$. KNN cố ước lượng các xác suất đó từ hàng xóm.
+@fig knn
+@ok (()=>{const f=k=>{const a=SCENES.knn.near(o,v.q,k);return a.filter(z=>z[2]).length*2>a.length};return Math.round(v.k)===5&&f(1)!==f(5)})() ;; (()=>{const o=SCENES.knn.o,f=(q,k)=>{const a=SCENES.knn.near(o,q,k);return a.filter(z=>z[2]).length*2>a.length};for(let x=2;x<8;x+=.2)for(let y=1;y<6;y+=.2){const q=[r2(x),r2(y)];if(f(q,1)!==f(q,5))return{q,k:5}}})()
+>g Set $K=5$ and drag the point to a place where $K=1$ would answer differently.
+~ Đặt $K=5$ và kéo điểm tới chỗ mà $K=1$ sẽ trả lời khác.
+>w Next to a lonely point of the other color, one neighbor is a bad witness. A larger $K$ smooths such accidents away.
+~ Cạnh một điểm lẻ loi khác màu, một hàng xóm là nhân chứng tồi. $K$ lớn hơn làm mượt những ngẫu nhiên như vậy.
+
+## c7-prac | Practice | Luyện tập
+?? A model has squared bias 4, variance 3 and noise variance 2. Another one has squared bias 1 and variance 7. Give both expected test errors.
+~ Một mô hình có bias bình phương 4, variance 3 và phương sai nhiễu 2. Mô hình khác có bias bình phương 1 và variance 7. Tính sai số test kỳ vọng của cả hai.
+= first ~ mô hình một | 9 | 4+3+2
+= second ~ mô hình hai | 10 | 1+7+2
+! The noise 2 is the same for both: $4+3+2=9$, $1+7+2=10$. The more flexible model is less biased and still worse.
+~ Nhiễu 2 giống nhau cho cả hai: $4+3+2=9$, $1+7+2=10$. Mô hình linh hoạt hơn ít lệch hơn mà vẫn tệ hơn.
+?? Training points on a line: 1 (red), 2 (blue), 3 (red), 6 (blue), 7 (blue). Classify $x=2.2$ with $K=1$ and $K=3$, and $x=4.4$ with $K=3$. Which answer is right?
+~ Các điểm train trên một đường: 1 (đỏ), 2 (xanh), 3 (đỏ), 6 (xanh), 7 (xanh). Phân loại $x=2.2$ với $K=1$ và $K=3$, và $x=4.4$ với $K=3$. Đáp án nào đúng?
+- blue, blue, blue ~ xanh, xanh, xanh
++ blue, red, blue ~ xanh, đỏ, xanh
+- blue, red, red ~ xanh, đỏ, đỏ
+- red, red, blue ~ đỏ, đỏ, xanh
+! 2.2: nearest is 2 (blue). With 3 neighbors 2, 3, 1: red wins 2 to 1. 4.4: distances 1.4 (3, red), 1.6 (6, blue), 2.4 (2, blue): blue.
+~ 2.2: gần nhất là 2 (xanh). Với 3 hàng xóm 2, 3, 1: đỏ thắng 2–1. 4.4: khoảng cách 1.4 (3, đỏ), 1.6 (6, xanh), 2.4 (2, xanh): xanh.
+?? You compare 6 values of $K$ with 5-fold cross validation, then refit the winner. How many models are trained?
+~ Bạn so 6 giá trị $K$ bằng 5-fold cross validation, rồi học lại mô hình thắng. Có bao nhiêu mô hình được huấn luyện?
+= models ~ số mô hình | 31 | 6*5+1
+! $6\cdot5=30$, plus the final fit on all training rows. The test set is opened once, after that.
+~ $6\cdot5=30$, cộng lần học cuối trên toàn bộ dữ liệu train. Tập test chỉ mở một lần, sau đó.
+
+## c8-cat | Groups, interactions and curves are still linear models | Nhóm, tương tác và đường cong vẫn là mô hình tuyến tính
+With a 0/1 column $D$ (for example: attended the review session):
+~ Với cột 0/1 $D$ (ví dụ: có đi buổi ôn tập):
+$$\hat y=b_0+b_1x+b_2D+b_3\,xD$$
+$b_2$ shifts the line up, $b_3$ changes its **slope**. Without $b_3$ both groups are forced to be parallel.
+~ $b_2$ dời đường thẳng lên, $b_3$ đổi **độ dốc**. Không có $b_3$ thì hai nhóm bị buộc song song.
+**Curves** work the same way: add $x^2$ as a new column. “Linear” means linear in the $b$’s.
+~ **Đường cong** cũng vậy: thêm $x^2$ làm cột mới. “Tuyến tính” nghĩa là tuyến tính theo các $b$.
+>trap With an interaction, $b_1$ is the slope of the group $D=0$ only, and $b_2$ is the gap at $x=0$ only. Keep both main effects in the model.
+~ Khi có tương tác, $b_1$ chỉ là độ dốc của nhóm $D=0$, và $b_2$ chỉ là khoảng cách tại $x=0$. Giữ cả hai hiệu ứng chính trong mô hình.
+@fig curve {v:{b:8,c:0},ctl:[['b','$b_2$',-10,20,1],['c','$b_3$',-6,6,.5]],o:{x:[0,6],y:[30,100],xl:'\\text{hours}',yl:'\\text{score}',f:[x=>46+6*x,(x,v)=>46+6*x+v.b+v.c*x],c:[0,1],lab:[()=>[R`\bl{D=0}`,5.4,78.4,'',8,20],v=>[R`\og{D=1}`,1.2,53.2+v.b+1.2*v.c,'',-8,-18]]},eq:v=>R`\bl{46+6\,x}\qquad\og{${n(46+v.b)}${6+v.c<0?'-':'+'}${n(Math.abs(6+v.c))}\,x}`}
+@ok near(v.b+3*v.c,0)&&v.c<=-2 ;; {b:12,c:-4}
+>g Session helps beginners but not experts: let the lines cross at 3 hours, with $b_3\le-2$.
+~ Buổi ôn giúp người mới nhưng không giúp người giỏi: cho hai đường cắt nhau ở 3 giờ, với $b_3\le-2$.
+>w The gap at $x$ is $b_2+b_3x$. It is 0 at $x=-b_2/b_3$, for example $12/4=3$.
+~ Khoảng cách tại $x$ là $b_2+b_3x$. Nó bằng 0 tại $x=-b_2/b_3$, ví dụ $12/4=3$.
+
+## c8-prac | Practice | Luyện tập
+?? For the five students $\hat y=46+6x$, RSS $=14$, $S_{xx}=10$. Compute the standard error of the slope and $t$.
+~ Với năm sinh viên $\hat y=46+6x$, RSS $=14$, $S_{xx}=10$. Tính sai số chuẩn của độ dốc và $t$.
+= SE | 0.683 | sqrt(14/3/10)
+= $t=$ | 8.78 | 6/sqrt(14/3/10) | .03
+! RSE$^2=14/(5-2)=4.67$, SE $=\sqrt{4.67/10}=0.683$, $t=6/0.683=8.78$ on 3 df: far beyond 3.18.
+~ RSE$^2=14/(5-2)=4.67$, SE $=\sqrt{4.67/10}=0.683$, $t=6/0.683=8.78$ với 3 df: vượt xa 3.18.
+?? $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$. By about how many percent does a pool raise the price, with the same area?
+~ $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$. Có hồ bơi làm giá tăng khoảng bao nhiêu phần trăm, với cùng diện tích?
+= percent ~ phần trăm | 12.7 | (exp(.12)-1)*100
+! A step of 0.12 in $\ln$ multiplies the price by $e^{0.12}=1.127$. For small numbers the coefficient itself is a good approximation: 12%.
+~ Một bước 0.12 trong $\ln$ nhân giá với $e^{0.12}=1.127$. Với số nhỏ thì chính hệ số đã là xấp xỉ tốt: 12%.
+?? Adding 10 random columns raises $R^2$ from 0.50 to 0.62 with $n=40$ and first $p=2$. Compare the adjusted $R^2=1-(1-R^2)\frac{n-1}{n-p-1}$.
+~ Thêm 10 cột ngẫu nhiên làm $R^2$ tăng từ 0.50 lên 0.62 với $n=40$, ban đầu $p=2$. So sánh $R^2$ hiệu chỉnh $=1-(1-R^2)\frac{n-1}{n-p-1}$.
+= before ~ trước | 0.473 | 1-.5*39/37
+= after ~ sau | 0.451 | 1-.38*39/27
+! $1-0.5\cdot\frac{39}{37}=0.473$ and $1-0.38\cdot\frac{39}{27}=0.451$. The adjusted value falls: the new columns are not worth their price.
+~ $1-0.5\cdot\frac{39}{37}=0.473$ và $1-0.38\cdot\frac{39}{27}=0.451$. Giá trị hiệu chỉnh giảm: các cột mới không đáng giá.
+
+## c9-like | Maximum likelihood: which parameter makes the data least surprising? | Hợp lý cực đại: tham số nào làm dữ liệu ít bất ngờ nhất?
+7 of 10 students passed. How probable is that if the true rate is $p$?
+~ 7 trong 10 sinh viên đậu. Điều đó có xác suất bao nhiêu nếu tỉ lệ thật là $p$?
+$$L(p)=p^7(1-p)^3$$
+Choose the $p$ where this is largest: $0.7$. Products of many small numbers become tiny, so we use the logarithm, with a minus sign and the mean: the **log loss**.
+~ Chọn $p$ làm nó lớn nhất: $0.7$. Tích của nhiều số nhỏ sẽ cực nhỏ, nên ta lấy logarit, thêm dấu trừ và lấy trung bình: đó là **log loss**.
+$$-\frac1n\sum\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$$
+There is no formula for the best weights of logistic regression, but the gradient is simple, error times input:
+~ Không có công thức cho trọng số tốt nhất của hồi quy logistic, nhưng gradient rất đơn giản, sai số nhân đầu vào:
+$$\nabla=\frac1nX^T(\mathbf p-\mathbf y)$$
+**More than two classes.** Compute one score for each class, then **softmax**: $p_k=e^{z_k}/\sum_je^{z_j}$. The shares are positive and add up to 1.
+~ **Nhiều hơn hai lớp.** Tính một điểm cho mỗi lớp, rồi dùng **softmax**: $p_k=e^{z_k}/\sum_je^{z_j}$. Các tỉ lệ đều dương và cộng lại bằng 1.
+@fig curve {v:{p:.4},ctl:[['p','$p$',.02,.98,.01]],o:{x:[0,1],y:[0,1.15],xl:'p',yl:'L',noy:1,f:[p=>p**7*(1-p)**3/(.7**7*.3**3)],c:[0],dots:v=>[[v.p,v.p**7*(1-v.p)**3/(.7**7*.3**3),2,10,1]]},eq:v=>R`L=${v.p.toFixed(2)}^7\cdot${(1-v.p).toFixed(2)}^3=\gd{${(v.p**7*(1-v.p)**3).toFixed(5)}}\qquad\text{log loss }${(-(.7*Math.log(v.p)+.3*Math.log(1-v.p))).toFixed(3)}`}
+@ok near(v.p,.7) ;; {p:.7}
+>g Find the maximum likelihood estimate.
+~ Tìm ước lượng hợp lý cực đại.
+>w $p=0.7$, the share in the data. The log loss is smallest at the same place.
+~ $p=0.7$, đúng bằng tỉ lệ trong dữ liệu. Log loss nhỏ nhất tại cùng chỗ đó.
+
+## c9-roc | ROC: all thresholds in one picture | ROC: mọi ngưỡng trong một hình
+Move the threshold from high to low and record two numbers: the **recall** and the **false alarm rate** $FP/(FP+TN)$. The points form the ROC curve.
+~ Dời ngưỡng từ cao xuống thấp và ghi lại hai con số: **recall** và **tỉ lệ báo nhầm** $FP/(FP+TN)$. Các điểm tạo thành đường ROC.
+**AUC**, the area below it, has a nice meaning: the probability that a random “yes” gets a higher score than a random “no”. 0.5 is guessing, 1 is perfect.
+~ **AUC**, diện tích bên dưới, có ý nghĩa rất đẹp: xác suất để một ca “có” ngẫu nhiên được điểm cao hơn một ca “không” ngẫu nhiên. 0.5 là đoán mò, 1 là hoàn hảo.
+>trap AUC judges the ranking, not your threshold and not whether 0.8 really means 80%. With rare classes look at the precision too.
+~ AUC đánh giá thứ hạng, không đánh giá ngưỡng của bạn, cũng không cho biết 0.8 có thật là 80% không. Với lớp hiếm hãy xem cả precision.
+@fig roc
+@ok v.d<.05 ;; {d:0}
+>g Make the model worthless. What does the ROC curve look like?
+~ Làm cho mô hình vô dụng. Đường ROC trông thế nào?
+>w Both groups get the same scores, so the curve is the diagonal and AUC is 0.5. More separation bends it into the corner.
+~ Hai nhóm có cùng điểm số, nên đường ROC là đường chéo và AUC là 0.5. Tách biệt hơn thì nó cong về phía góc.
+
+## c9-split | A tree asks the question that cleans up most | Cây quyết định hỏi câu làm sạch nhiều nhất
+**Gini impurity** of a group with share $p$ of “yes”: the probability that two random members disagree.
+~ **Độ vẩn đục Gini** của một nhóm có tỉ lệ $p$ là “có”: xác suất hai thành viên ngẫu nhiên khác nhau.
+$$G=2p(1-p)$$
+Pure group: 0. Half and half: 0.5. Try every feature and every cut, and take the one with the smallest **weighted** impurity afterwards. Then repeat inside both parts.
+~ Nhóm thuần: 0. Nửa nọ nửa kia: 0.5. Thử mọi đặc trưng và mọi vị trí cắt, lấy cái cho độ vẩn đục **có trọng số** nhỏ nhất. Rồi lặp lại trong từng phần.
+For numbers instead of classes, use the squared error around the mean of each part.
+~ Nếu dự đoán số thay vì lớp, dùng sai số bình phương quanh trung bình của mỗi phần.
+**When to stop?** A full tree has one leaf for each row and knows the training data by heart. Limit the depth, or cut back with a price $\alpha$ for every leaf:
+~ **Khi nào dừng?** Cây đầy đủ có mỗi dòng một lá và thuộc lòng dữ liệu train. Hãy giới hạn độ sâu, hoặc cắt tỉa với giá $\alpha$ cho mỗi lá:
+$$\text{error}+\alpha\cdot(\text{number of leaves})$$
+@fig split
+@ok SCENES.split.ev(v,o).a<=[...Array(86)].reduce((m,_,i)=>Math.min(m,SCENES.split.ev({s:.5+i*.1},o).a),9)+1e-9 ;; {s:[...Array(86)].map((_,i)=>r2(.5+i*.1)).reduce((b,s)=>SCENES.split.ev({s},SCENES.split.o).a<SCENES.split.ev({s:b},SCENES.split.o).a-1e-9?s:b,.5)}
+>g Find the cut with the largest gain.
+~ Tìm vị trí cắt có gain lớn nhất.
+>w The best cut leaves one side completely pure. A cut that only separates one or two points gains little, because its weight is small.
+~ Vị trí cắt tốt nhất để lại một bên hoàn toàn thuần. Cắt chỉ tách một hai điểm thì gain ít, vì trọng số nhỏ.
+
+## c9-prac | Practice | Luyện tập
+?? A node has 10 rows, 5 yes. A cut sends 4 rows (1 yes) to the left and 6 rows (4 yes) to the right. Compute the Gini gain.
+~ Một nút có 10 dòng, 5 “có”. Một nhát cắt đưa 4 dòng (1 “có”) sang trái và 6 dòng (4 “có”) sang phải. Tính Gini gain.
+= weighted Gini after ~ Gini có trọng số sau khi cắt | 0.417 | .4*2*.25*.75+.6*2*(2/3)*(1/3)
+= gain | 0.083 | .5-(.4*.375+.6*4/9)
+! Before: 0.5. Left: $2\cdot\frac14\cdot\frac34=0.375$. Right: $2\cdot\frac23\cdot\frac13=0.444$. Weighted: $0.4\cdot0.375+0.6\cdot0.444=0.417$.
+~ Trước: 0.5. Trái: $2\cdot\frac14\cdot\frac34=0.375$. Phải: $2\cdot\frac23\cdot\frac13=0.444$. Có trọng số: $0.4\cdot0.375+0.6\cdot0.444=0.417$.
+?? Scores of the real yes: 0.9, 0.7, 0.4. Scores of the real no: 0.6, 0.3. What is the AUC?
+~ Điểm của các ca “có”: 0.9, 0.7, 0.4. Điểm của các ca “không”: 0.6, 0.3. AUC bằng bao nhiêu?
+= AUC | 0.833 | sum(a>b for a in (.9,.7,.4) for b in (.6,.3))/6
+! Compare all $3\cdot2=6$ pairs. Only (0.4, 0.6) is in the wrong order: $5/6=0.833$.
+~ So hết $3\cdot2=6$ cặp. Chỉ có (0.4, 0.6) sai thứ tự: $5/6=0.833$.
+?? The true class is 1. Model A says $p=0.9$, model B says $p=0.1$. What are their log losses for this row?
+~ Lớp thật là 1. Mô hình A nói $p=0.9$, mô hình B nói $p=0.1$. Log loss của mỗi mô hình cho dòng này là bao nhiêu?
+= A | 0.105 | -log(.9)
+= B | 2.303 | -log(.1)
+! $-\ln0.9=0.105$, $-\ln0.1=2.303$: 22 times as expensive. Claiming $p=0$ would cost infinitely much.
+~ $-\ln0.9=0.105$, $-\ln0.1=2.303$: đắt gấp 22 lần. Khẳng định $p=0$ thì phải trả giá vô hạn.
+
+## c10-dim | Many dimensions: nobody has near neighbors | Nhiều chiều: chẳng ai có hàng xóm gần
+KNN needs neighbors that are really near. Spread the data evenly over a cube with $d$ dimensions and ask: how long must the edge of a small box be to catch 1% of the data?
+~ KNN cần những hàng xóm thật sự gần. Rải đều dữ liệu trong khối lập phương $d$ chiều và hỏi: cạnh của một hộp nhỏ phải dài bao nhiêu để bắt được 1% dữ liệu?
+$$\text{edge}=0.01^{1/d}$$
+In 1 dimension 0.01, in 10 dimensions already 0.63. The “neighborhood” is then almost the whole space. This is the **curse of dimensionality**.
+~ Với 1 chiều là 0.01, với 10 chiều đã là 0.63. “Vùng lân cận” khi đó gần như là cả không gian. Đây là **lời nguyền số chiều (curse of dimensionality)**.
+What helps: scale the columns, drop useless ones, use PCA, or take a model with a shape, such as a line.
+~ Cách khắc phục: chuẩn hóa các cột, bỏ cột vô ích, dùng PCA, hoặc chọn mô hình có hình dạng sẵn như đường thẳng.
+@fig curve {v:{d:2},ctl:[['d','dimensions $d$',1,20,1]],o:{x:[1,20],y:[0,1],xl:'d',yl:'\\text{edge}',f:[d=>.01**(1/d)],c:[0],dots:v=>[[v.d,.01**(1/v.d),2,10,1]]},eq:v=>R`0.01^{1/${Math.round(v.d)}}=\gd{${(.01**(1/Math.round(v.d))).toFixed(2)}}`}
+@ok Math.round(v.d)===7 ;; {d:7}
+>g From which $d$ on must the box cover more than half of every axis?
+~ Từ $d$ nào trở đi thì hộp phải phủ hơn nửa mỗi trục?
+>w From $d=7$: $0.01^{1/7}=0.52$. Every useless column makes the neighbors worse.
+~ Từ $d=7$: $0.01^{1/7}=0.52$. Mỗi cột vô ích làm hàng xóm tệ hơn.
+
+## c10-bag | Averaging many nervous trees gives a calm forest | Lấy trung bình nhiều cây nhạy cảm được khu rừng ổn định
+A deep tree has little bias and much variance. So grow many and average them. With variance $\sigma^2$ each and correlation $\rho$ between trees:
+~ Cây sâu có bias nhỏ và variance lớn. Vì vậy hãy trồng nhiều cây rồi lấy trung bình. Với phương sai $\sigma^2$ mỗi cây và tương quan $\rho$ giữa các cây:
+$$\operatorname{Var}(\text{mean})=\rho\sigma^2+\frac{1-\rho}{B}\sigma^2$$
+More trees remove only the second part. To shrink the first, the trees must be **different**:
+~ Thêm cây chỉ xóa phần thứ hai. Muốn giảm phần thứ nhất thì các cây phải **khác nhau**:
+#. **Bagging**: every tree gets a bootstrap sample, $n$ rows drawn with replacement.
+~ **Bagging**: mỗi cây nhận một mẫu bootstrap, rút $n$ dòng có hoàn lại.
+#. **Random forest**: in addition, every split may look only at a few random features (often $\sqrt p$ for classes, $p/3$ for numbers).
+~ **Random forest**: thêm nữa, mỗi lần cắt chỉ được nhìn vài đặc trưng ngẫu nhiên (thường $\sqrt p$ cho phân lớp, $p/3$ cho dự đoán số).
+A bootstrap sample misses about $1/e=37\%$ of the rows. These **out-of-bag** rows are a free test set for that tree.
+~ Một mẫu bootstrap bỏ sót khoảng $1/e=37\%$ số dòng. Các dòng **out-of-bag** đó là tập test miễn phí cho cây ấy.
+@fig curve {v:{r:.6,b:5},ctl:[['r','correlation $\\rho$',0,1,.05],['b','trees $B$',1,60,1]],o:{x:[1,60],y:[0,1.05],xl:'B',yl:'\\operatorname{Var}',f:[(b,v)=>v.r+(1-v.r)/b,(b,v)=>v.r],c:[0,1],d:['','5 5'],q:240,dots:v=>[[v.b,v.r+(1-v.r)/v.b,2,10,1]]},eq:v=>R`\og{${n(v.r)}}+\dfrac{${n(1-v.r)}}{${Math.round(v.b)}}=\gd{${(v.r+(1-v.r)/Math.round(v.b)).toFixed(3)}}`}
+@ok v.r+(1-v.r)/Math.round(v.b)<=.25&&v.r>=.2 ;; {r:.2,b:40}
+>g With $\rho\ge0.2$, bring the variance down to a quarter.
+~ Với $\rho\ge0.2$, kéo phương sai xuống còn một phần tư.
+>w You need different trees **and** enough of them. With $\rho=0.6$ no number of trees gets below 0.6.
+~ Bạn cần các cây khác nhau **và** đủ số lượng. Với $\rho=0.6$ thì bao nhiêu cây cũng không xuống dưới 0.6.
+
+## c10-boost | Boosting: every small tree repairs the rest | Boosting: mỗi cây nhỏ sửa phần còn sai
+Bagging averages strong trees side by side. **Boosting** adds weak trees one after another:
+~ Bagging lấy trung bình các cây mạnh đứng cạnh nhau. **Boosting** cộng các cây yếu nối tiếp nhau:
+#. Start with the mean. Compute the residuals.
+~ Bắt đầu bằng trung bình. Tính phần dư.
+#. Fit a small tree to the **residuals**.
+~ Khớp một cây nhỏ vào **phần dư**.
+#. Add only a part of it, the learning rate $\eta$. Go back to 2.
+~ Chỉ cộng một phần của nó, theo tốc độ học $\eta$. Quay lại bước 2.
+$$\hat f\leftarrow\hat f+\eta\cdot\text{tree(residuals)}$$
+Small $\eta$ with many trees is usually better. But more trees **can** overfit here, unlike in a forest, so choose the number by cross validation (early stopping).
+~ $\eta$ nhỏ với nhiều cây thường tốt hơn. Nhưng ở đây thêm cây **có thể** gây overfitting, khác với random forest, nên hãy chọn số cây bằng cross validation (early stopping).
+**AdaBoost** is the older version for classes: rows that were wrong get more weight in the next round.
+~ **AdaBoost** là bản cũ hơn cho phân lớp: dòng bị đoán sai được tăng trọng số ở vòng sau.
+@fig boost
+@ok SCENES.boost.run(Math.round(v.m),r2(v.l)).e<.4 ;; {m:20,l:.5}
+>g Add trees until the training MSE is below 0.4.
+~ Thêm cây tới khi MSE train dưới 0.4.
+>w Each tree here has only one cut, yet the sum follows the wave. Go on, and it starts to follow single points.
+~ Mỗi cây ở đây chỉ có một nhát cắt, vậy mà tổng của chúng đi theo được con sóng. Thêm nữa thì nó bắt đầu chạy theo từng điểm.
+
+## c10-prac | Practice | Luyện tập
+?? 100 trees with variance 4 each and pairwise correlation 0.25. What is the variance of their mean? What is the limit for infinitely many trees?
+~ 100 cây, mỗi cây phương sai 4, tương quan từng cặp 0.25. Phương sai trung bình của chúng là bao nhiêu? Giới hạn khi có vô số cây?
+= 100 trees ~ 100 cây | 1.03 | .25*4+.75*4/100
+= limit ~ giới hạn | 1 | .25*4
+! $0.25\cdot4+\frac{0.75\cdot4}{100}=1+0.03$. After 100 trees there is nothing left to gain from more trees, only from less similar ones.
+~ $0.25\cdot4+\frac{0.75\cdot4}{100}=1+0.03$. Sau 100 cây thì thêm cây không còn lợi gì, chỉ còn cách làm các cây ít giống nhau hơn.
+?? Boosting: $y=(10,14,24)$, start with the mean, $\eta=0.5$. The first stump separates the third row from the other two. What is the prediction for row 3 after one round, and the new residual?
+~ Boosting: $y=(10,14,24)$, bắt đầu bằng trung bình, $\eta=0.5$. Stump đầu tiên tách dòng ba khỏi hai dòng kia. Dự đoán cho dòng 3 sau một vòng và phần dư mới là bao nhiêu?
+= prediction ~ dự đoán | 20 | 16+.5*8
+= residual ~ phần dư | 4 | 24-20
+! Mean 16, residuals $(-6,-2,8)$. The stump gives $-4$ on the left and $8$ on the right. $16+0.5\cdot8=20$, residual 4: halved.
+~ Trung bình 16, phần dư $(-6,-2,8)$. Stump cho $-4$ bên trái và $8$ bên phải. $16+0.5\cdot8=20$, phần dư 4: giảm một nửa.
+?? A forest has 500 trees. Which change most likely helps if training error is 0.02, out-of-bag error 0.18?
+~ Một random forest có 500 cây. Thay đổi nào có khả năng giúp nhất nếu sai số train là 0.02, sai số out-of-bag là 0.18?
+- grow 5000 trees ~ trồng 5000 cây
+- report 0.02 as the result ~ báo cáo 0.02 là kết quả
++ try fewer features per split or larger leaves ~ thử ít đặc trưng hơn mỗi lần cắt hoặc lá lớn hơn
+- remove the bootstrap ~ bỏ bootstrap
+! The training error of a forest is always too good and says little. 500 trees are enough: more only remove the $1/B$ part. Fewer features per split lower $\rho$, larger leaves lower the variance of each tree. Judge by the out-of-bag error.
+~ Sai số train của random forest luôn quá đẹp và chẳng nói lên nhiều. 500 cây là đủ: thêm chỉ xóa phần $1/B$. Ít đặc trưng hơn mỗi lần cắt làm giảm $\rho$, lá lớn hơn làm giảm phương sai mỗi cây. Hãy đánh giá bằng sai số out-of-bag.
+
+## c11-hier | Hierarchical clustering: merge the two nearest, again and again | Phân cụm phân cấp: gộp hai nhóm gần nhất, lặp lại
+Start with every point alone. Merge the two nearest groups. Repeat until one group is left. The **dendrogram** records it: the height of a bridge is the distance at which two groups were merged.
+~ Bắt đầu với mỗi điểm một mình. Gộp hai nhóm gần nhất. Lặp lại tới khi còn một nhóm. **Dendrogram** ghi lại điều đó: chiều cao của cây cầu là khoảng cách lúc hai nhóm được gộp.
+Cut the tree at some height, and every branch below is a cluster. You do not need to choose $k$ before.
+~ Cắt cây ở một độ cao, mỗi nhánh bên dưới là một cụm. Không cần chọn $k$ trước.
+| Linkage | Distance between groups | Character |
+| single | nearest pair | finds chains, sometimes too long ones |
+| complete | farthest pair | round, compact groups |
+| average, Ward | mean, or growth of the squared error | good first choice |
+~| Cách nối | Khoảng cách giữa hai nhóm | Đặc điểm |
+~|  | cặp gần nhất | tìm được chuỗi, đôi khi quá dài |
+~|  | cặp xa nhất | nhóm tròn, gọn |
+~|  | trung bình, hoặc mức tăng của sai số bình phương | lựa chọn đầu tiên hợp lý |
+>trap Only heights have a meaning. That two leaves stand next to each other does not mean they are similar.
+~ Chỉ có chiều cao mang ý nghĩa. Hai lá đứng cạnh nhau không có nghĩa là chúng giống nhau.
+@fig dendro
+@ok SCENES.dendro.o.d.length-SCENES.dendro.M().filter(j=>j.h<=v.h).length===3 ;; {h:2.5}
+>g Cut the tree so that you get 3 clusters.
+~ Cắt cây để được 3 cụm.
+>w $\{A,B\}$, $\{C,D,E\}$ and $\{F\}$. The cut may lie anywhere between 1.5 and 4: a long gap without merges is a good sign for that number of clusters.
+~ $\{A,B\}$, $\{C,D,E\}$ và $\{F\}$. Có thể cắt ở bất kỳ đâu giữa 1.5 và 4: khoảng dài không có lần gộp nào là dấu hiệu tốt cho số cụm đó.
+
+## c11-dbscan | DBSCAN: clusters are crowded places | DBSCAN: cụm là nơi đông đúc
+K-means looks for round groups around centers. DBSCAN looks for **dense regions** of any shape, and it may say “this point belongs to nobody”.
+~ K-means tìm các nhóm tròn quanh tâm. DBSCAN tìm **vùng dày đặc** hình dạng bất kỳ, và có thể nói “điểm này không thuộc nhóm nào”.
+#. **Core point**: at least *min. points* neighbors within the radius $\varepsilon$ (itself included).
+~ **Điểm lõi (core)**: có ít nhất *min. points* điểm trong bán kính $\varepsilon$ (tính cả nó).
+#. Core points within $\varepsilon$ of each other are in the same cluster. Points at the edge join in.
+~ Các điểm lõi cách nhau không quá $\varepsilon$ thì cùng cụm. Các điểm ở rìa được nhập vào.
+#. Everything else is **noise**.
+~ Mọi điểm còn lại là **nhiễu (noise)**.
+You choose no $k$, but you choose $\varepsilon$. It has trouble when groups have very different densities.
+~ Không cần chọn $k$, nhưng phải chọn $\varepsilon$. Nó gặp khó khi các nhóm có mật độ rất khác nhau.
+@fig db
+@ok (()=>{const q=SCENES.db.run(v.e,Math.round(v.m));return q.k===2&&q.z===4})() ;; {e:.95,m:4}
+>g Find a radius with exactly 2 clusters and 4 noise points.
+~ Tìm bán kính cho đúng 2 cụm và 4 điểm nhiễu.
+>w Too small: everything is noise. Too large: the two moons melt together. K-means would cut both moons in half.
+~ Quá nhỏ: mọi thứ là nhiễu. Quá lớn: hai vầng trăng nhập làm một. K-means thì sẽ cắt đôi cả hai vầng trăng.
+
+## c11-prac | Practice | Luyện tập
+?? Points on a line: 1, 3, 8, 9, 15. Do single linkage. At which distances are the last two merges?
+~ Các điểm trên một đường: 1, 3, 8, 9, 15. Dùng single linkage. Hai lần gộp cuối ở khoảng cách nào?
+= third merge ~ lần gộp thứ ba | 5 | 8-3
+= last merge ~ lần gộp cuối | 6 | 15-9
+! 8 and 9 merge at 1, then 1 and 3 at 2, then $\{1,3\}$ with $\{8,9\}$ at $8-3=5$, and 15 at $15-9=6$.
+~ 8 và 9 gộp ở 1, rồi 1 và 3 ở 2, rồi $\{1,3\}$ với $\{8,9\}$ ở $8-3=5$, và 15 ở $15-9=6$.
+?? DBSCAN on a line with $\varepsilon=1$ and min. points 3 (itself included): 0, 1, 2, 3.5, 7. How many core points and how many noise points?
+~ DBSCAN trên một đường với $\varepsilon=1$ và min. points 3 (tính cả nó): 0, 1, 2, 3.5, 7. Có bao nhiêu điểm lõi và bao nhiêu điểm nhiễu?
+= core ~ lõi | 1 | sum(sum(abs(a-b)<=1 for b in (0,1,2,3.5,7))>=3 for a in (0,1,2,3.5,7))
+= noise ~ nhiễu | 2 | 2
+! Only 1 has three points within distance 1 (0, 1, 2). 0 and 2 are border points. 3.5 and 7 are noise.
+~ Chỉ điểm 1 có ba điểm trong khoảng cách 1 (0, 1, 2). 0 và 2 là điểm rìa. 3.5 và 7 là nhiễu.
+?? PCA of 4 standardized columns gives $\lambda=2.6,\ 0.9,\ 0.3,\ 0.2$. Which share do the first two components explain, and how many do you need for 95%?
+~ PCA của 4 cột đã chuẩn hóa cho $\lambda=2.6,\ 0.9,\ 0.3,\ 0.2$. Hai thành phần đầu giải thích bao nhiêu phần, và cần bao nhiêu thành phần để đạt 95%?
+= first two ~ hai thành phần đầu | 0.875 | 3.5/4
+= needed ~ cần | 3 | 3
+! The sum is 4, one for each standardized column. $3.5/4=0.875$, with the third $3.8/4=0.95$.
+~ Tổng là 4, mỗi cột đã chuẩn hóa góp 1. $3.5/4=0.875$, thêm thành phần thứ ba là $3.8/4=0.95$.

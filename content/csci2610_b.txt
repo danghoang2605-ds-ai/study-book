@@ -1,0 +1,345 @@
+## d6-basic | Four questions before you count | Bốn câu hỏi trước khi đếm
+#. **Steps or cases?** “And then” multiplies, “or” adds. If the cases overlap, subtract the overlap once.
+~ **Từng bước hay từng trường hợp?** “Rồi sau đó” thì nhân, “hoặc” thì cộng. Nếu các trường hợp chồng nhau thì trừ phần chung một lần.
+#. **Is the opposite easier?** “At least one” $=$ all $-$ none.
+~ **Tính phần ngược lại có dễ hơn không?** “Ít nhất một” $=$ tất cả $-$ không có cái nào.
+#. **Does order matter?** Roles and rankings: yes. Teams and hands of cards: no.
+~ **Thứ tự có quan trọng không?** Vai trò, xếp hạng: có. Đội nhóm, bài trên tay: không.
+#. **Is repetition allowed?**
+~ **Có được lặp lại không?**
+| $r$ from $n$ | no repetition | repetition |
+| order matters: a **permutation** | $P(n,r)=\frac{n!}{(n-r)!}$ | $n^r$ |
+| order does not: a **combination** | $\binom nr=\frac{n!}{r!\,(n-r)!}$ | $\binom{n+r-1}{r}$ |
+~| chọn $r$ từ $n$ | không lặp | được lặp |
+~| có kể thứ tự: **hoán vị, chỉnh hợp** |  |  |
+~| không kể thứ tự: **tổ hợp** |  |  |
+Why divide by $r!$? Every team of $r$ people appears $r!$ times among the ordered lists.
+~ Vì sao chia cho $r!$? Mỗi đội $r$ người xuất hiện $r!$ lần trong các danh sách có thứ tự.
+@fig tables {o:{t:v=>{const L=['ABC','ACB','BAC','BCA','CAB','CBA'],T=['ABD','ADB','BAD','BDA','DAB','DBA'],U=['ACD','ADC','CAD','CDA','DAC','DCA'],W=['BCD','BDC','CBD','CDB','DBC','DCB'];return[{title:'choose 3 of A, B, C, D in order',head:['{A,B,C}','{A,B,D}','{A,C,D}','{B,C,D}'],rows:L.map((_,i)=>[L[i],T[i],U[i],W[i]]),w:[9,9,9,9],hl:(i,j)=>v.g>.5?(i===0?'g':null):j===Math.round(v.c)?'b':null,dim:i=>v.g>.5&&i>0}]}},v:{g:0,c:0},ctl:[['g','ignore the order',0,1,1,['no','yes']]],eq:v=>v.g>.5?R`\binom43=\dfrac{24}{3!}=\gd{4}\text{ teams}`:R`P(4,3)=4\cdot3\cdot2=\gd{24}\text{ ordered lists}`}
+
+## d6-stars | Identical things into boxes: stars and bars | Chia đồ giống nhau vào hộp: sao và vạch
+Seven identical cookies for three children. Write the cookies as stars and put two bars between the children. Every pattern of 7 stars and 2 bars is one way to share, and the other way round.
+~ Bảy cái bánh giống nhau cho ba đứa trẻ. Vẽ bánh thành ngôi sao và đặt hai vạch ngăn giữa các bé. Mỗi dãy gồm 7 sao và 2 vạch là một cách chia, và ngược lại.
+$$x_1+x_2+\dots+x_n=r,\ x_i\ge0:\qquad\binom{r+n-1}{n-1}\text{ solutions}$$
+**If everybody must get at least one**, hand out one each first, then share the rest: $r\to r-n$.
+~ **Nếu ai cũng phải có ít nhất một**, phát trước mỗi người một cái, rồi chia phần còn lại: $r\to r-n$.
+>trap Only for **identical** things. Seven different gifts for three children: $3^7$, because each gift chooses a child.
+~ Chỉ dùng khi đồ **giống hệt nhau**. Bảy món quà khác nhau cho ba bé: $3^7$, vì mỗi món quà chọn một bé.
+@fig stars
+@ok (()=>{const z=SCENES.stars.z(v,o);return z.join()==='3,0,4'})() ;; {a:3,b:3}
+>g Give 3 cookies to the first child, none to the second, 4 to the third.
+~ Chia 3 bánh cho bé thứ nhất, 0 cho bé thứ hai, 4 cho bé thứ ba.
+>w Two bars next to each other mean an empty share. You choose 2 bar places among 9: $\binom92=36$ ways.
+~ Hai vạch sát nhau nghĩa là phần rỗng. Bạn chọn 2 chỗ đặt vạch trong 9 chỗ: $\binom92=36$ cách.
+
+## d6-binom | Pascal's triangle holds every binomial coefficient | Tam giác Pascal chứa mọi hệ số nhị thức
+$$\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$$
+Look at one fixed person. Teams **with** that person: choose the other $k-1$. Teams **without**: choose all $k$ from the rest.
+~ Nhìn vào một người cố định. Đội **có** người đó: chọn thêm $k-1$ người. Đội **không có**: chọn đủ $k$ người từ số còn lại.
+$$(x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k$$
+Why the same numbers? In $(x+y)(x+y)\cdots$ you choose from which $k$ brackets the $y$ comes. For $(2x-3)^5$ the term with $x^3$ is $\binom52(2x)^3(-3)^2=720x^3$.
+~ Vì sao cùng những con số đó? Trong $(x+y)(x+y)\cdots$ bạn chọn $k$ dấu ngoặc nào cho ra $y$. Với $(2x-3)^5$, số hạng chứa $x^3$ là $\binom52(2x)^3(-3)^2=720x^3$.
+With $x=y=1$: the row sum is $2^n$, the number of subsets.
+~ Với $x=y=1$: tổng mỗi hàng là $2^n$, đúng bằng số tập con.
+@fig pas
+@ok v.ci===6&&v.cj===3 ;; {ci:6,cj:3}
+>g Find $\binom63$ and the two numbers it is made of.
+~ Tìm $\binom63$ và hai số tạo thành nó.
+>w $\binom63=\binom52+\binom53=10+10=20$. The row is symmetric, because choosing 2 to go means choosing 3 to stay.
+~ $\binom63=\binom52+\binom53=10+10=20$. Hàng này đối xứng, vì chọn 2 người đi cũng là chọn 3 người ở lại.
+
+## d6-pigeon | Pigeonhole: too many things for the boxes | Nguyên lý chuồng bồ câu: quá nhiều đồ so với số hộp
+Put $N$ objects into $k$ boxes. Then some box holds at least $\lceil N/k\rceil$ of them.
+~ Bỏ $N$ vật vào $k$ hộp. Khi đó có hộp chứa ít nhất $\lceil N/k\rceil$ vật.
+The whole art is to name the boxes. **Among 5 integers two have a difference divisible by 4**: the boxes are the remainders $0,1,2,3$. Two of the five share a remainder.
+~ Cái khó là đặt tên cho các hộp. **Trong 5 số nguyên luôn có hai số có hiệu chia hết cho 4**: hộp là các số dư $0,1,2,3$. Hai trong năm số có cùng số dư.
+“How many are needed to be sure?” Take the worst luck and add one: to get 3 cards of one suit you need $4\cdot2+1=9$ cards.
+~ “Cần bao nhiêu để chắc chắn?” Lấy trường hợp xui nhất rồi cộng một: muốn có 3 lá cùng chất cần $4\cdot2+1=9$ lá.
+@fig bars {o:{y:[0,5],b:v=>{const m=Math.round(v.n);return['\\spadesuit','\\heartsuit','\\diamondsuit','\\clubsuit'].map((s,i)=>{const c=Math.floor(m/4)+(i<m%4?1:0);return[s,c,c>=3?2:0]})}},v:{n:6},ctl:[['n','cards',1,16,1]],eq:v=>R`\text{worst luck: the fullest suit has }\lceil ${Math.round(v.n)}/4\rceil=\gd{${Math.ceil(Math.round(v.n)/4)}}`}
+@ok Math.round(v.n)===9 ;; {n:9}
+>g Find the smallest number of cards that forces 3 of one suit.
+~ Tìm số lá bài nhỏ nhất chắc chắn có 3 lá cùng chất.
+>w 9. With 8 cards you can still have 2 of each suit.
+~ 9. Với 8 lá vẫn có thể mỗi chất chỉ 2 lá.
+
+## d6-prac | Practice | Luyện tập
+?? From 7 women and 5 men, choose a team of 5 with **at least 3 women**. How many teams?
+~ Từ 7 nữ và 5 nam, chọn đội 5 người có **ít nhất 3 nữ**. Có bao nhiêu đội?
+= teams ~ số đội | 546 | sum(comb(7,k)*comb(5,5-k) for k in (3,4,5))
+! Cases: $\binom73\binom52+\binom74\binom51+\binom75=350+175+21=546$.
+~ Chia trường hợp: $\binom73\binom52+\binom74\binom51+\binom75=350+175+21=546$.
+! The tempting $\binom73\binom92=1260$ counts teams several times: a team with 4 women is counted once for each choice of the “first three”.
+~ Cách hấp dẫn $\binom73\binom92=1260$ đếm lặp: đội có 4 nữ bị đếm một lần cho mỗi cách chọn “ba người đầu”.
+?? How many integer solutions has $x_1+x_2+x_3+x_4=20$ with $x_1\ge3$, $x_2\ge1$ and $x_3,x_4\ge0$?
+~ $x_1+x_2+x_3+x_4=20$ có bao nhiêu nghiệm nguyên với $x_1\ge3$, $x_2\ge1$ và $x_3,x_4\ge0$?
+= solutions ~ số nghiệm | 969 | comb(19,3)
+! Give away the minimum first: $3+1=4$, so 16 stars are left for 4 boxes with 3 bars. $\binom{16+3}{3}=\binom{19}3=969$.
+~ Phát trước phần tối thiểu: $3+1=4$, còn 16 sao cho 4 hộp với 3 vạch. $\binom{16+3}{3}=\binom{19}3=969$.
+?? How many different words can be made from the letters of STATISTICS, and how many of them start with S?
+~ Xếp các chữ của STATISTICS được bao nhiêu từ khác nhau, và bao nhiêu từ bắt đầu bằng S?
+= all ~ tất cả | 50400 | factorial(10)//(6*6*2)
+= start with S ~ bắt đầu bằng S | 15120 | factorial(9)//(2*6*2)
+! 10 letters with 3 S, 3 T, 2 I: $\frac{10!}{3!\,3!\,2!}=50\,400$. With one S fixed: $\frac{9!}{2!\,3!\,2!}=15\,120$. That is $\frac3{10}$ of all, as it should be.
+~ 10 chữ cái gồm 3 S, 3 T, 2 I: $\frac{10!}{3!\,3!\,2!}=50\,400$. Cố định một S ở đầu: $\frac{9!}{2!\,3!\,2!}=15\,120$. Bằng đúng $\frac3{10}$ của tất cả, hợp lý.
+
+## d7-cond | “Given” shrinks the world | “Biết rằng” làm thế giới thu nhỏ lại
+$$P(E\mid F)=\frac{P(E\cap F)}{P(F)}$$
+Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
+~ Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
+**Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
+~ **Độc lập (independent)** nghĩa là biết $F$ chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
+>trap Disjoint is not independent. If $E$ and $F$ cannot happen together, then knowing $F$ tells you a lot: $E$ did not happen.
+~ Xung khắc (disjoint) không phải là độc lập. Nếu $E$ và $F$ không thể cùng xảy ra thì biết $F$ cho bạn thông tin rất lớn: $E$ không xảy ra.
+@fig tables {o:{t:v=>[{title:'two dice',head:['','1','2','3','4','5','6'],rows:[1,2,3,4,5,6].map(i=>[i,...[1,2,3,4,5,6].map(j=>i+j)]),w:Array(7).fill(4.4),hl:(i,j)=>{if(!j)return null;const s=i+1+j,E=s===8,F=v.f>.5?(i+1===5):v.f>-1;return E&&F?'g':E?'x':F&&v.f>.5?'b':null},dim:(i,j)=>v.f>.5&&j>0&&i!==4}]},v:{f:0},ctl:[['f','given: first die is 5',0,1,1,['no','yes']]],eq:v=>v.f>.5?R`P(\text{sum }8\mid\text{first}=5)=\gd{\tfrac16}`:R`P(\text{sum }8)=\gd{\tfrac5{36}}`}
+
+## d7-bayes | Bayes: turn the question around | Bayes: lật ngược câu hỏi
+A test tells you $P(+\mid\text{ill})$. You want to know $P(\text{ill}\mid+)$. These are different questions. Among all positives, which share is really ill?
+~ Xét nghiệm cho biết $P(+\mid\text{bệnh})$. Bạn muốn biết $P(\text{bệnh}\mid+)$. Đó là hai câu hỏi khác nhau. Trong mọi người dương tính, bao nhiêu phần thật sự bệnh?
+$$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)}$$
+In the picture, compare the blue area with blue plus orange. If the illness is rare, the few false alarms of the many healthy people win.
+~ Trong hình, so phần xanh với xanh cộng cam. Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
+@fig bayes
+@ok near(v.p,.01)&&v.s>=.985 ;; {p:.01,s:.99,f:.1}
+>g Make the illness rare (1%) and the test excellent (99%). How sure is a positive result?
+~ Cho bệnh hiếm (1%) và xét nghiệm rất tốt (99%). Kết quả dương tính đáng tin tới đâu?
+>w Only about 9%. Out of 1000 people about 10 are ill and test positive, but 99 healthy ones do too. Bring the false alarms down to see what really helps.
+~ Chỉ khoảng 9%. Trong 1000 người có khoảng 10 người bệnh dương tính, nhưng 99 người khỏe cũng dương tính. Hãy giảm tỉ lệ báo nhầm để thấy điều gì thật sự giúp ích.
+
+## d7-expect | Expected values always add | Kỳ vọng luôn cộng được
+$$E(X)=\sum_r r\,P(X=r),\qquad E(X+Y)=E(X)+E(Y)$$
+The second rule holds **even when $X$ and $Y$ depend on each other**. So split a count into 0/1 variables (**indicators**): $E(X_i)=P(X_i=1)$, then add.
+~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**. Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
+**Hats.** $n$ people get their hats back at random. Each has chance $\frac1n$ to get the right one. Expected number of right hats: $n\cdot\frac1n=1$, for every $n$.
+~ **Mũ.** $n$ người nhận lại mũ ngẫu nhiên. Mỗi người có xác suất $\frac1n$ nhận đúng mũ. Số mũ đúng trung bình: $n\cdot\frac1n=1$, với mọi $n$.
+$$V(X)=E(X^2)-E(X)^2,\qquad V(X+Y)=V(X)+V(Y)\text{ only if independent}$$
+**Binomial**: $n$ independent tries with success $p$. The bar picture balances at $np$.
+~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$. Hình cột cân bằng ở $np$.
+$$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E=np,\quad V=np(1-p)$$
+@fig binom {v:{n:10,p:.5,k:5}}
+@ok Math.round(v.n)===30&&near(v.p,.2)&&Math.round(v.k)===6 ;; {n:30,p:.2,k:6}
+>g For $n=30$, $p=0.2$, mark the expected value. How likely is exactly that number?
+~ Với $n=30$, $p=0.2$, đánh dấu giá trị kỳ vọng. Xác suất ra đúng số đó là bao nhiêu?
+>w $np=6$, but $P(X=6)$ is only about $0.18$. “Expected” means the long-run average, not the usual result.
+~ $np=6$, nhưng $P(X=6)$ chỉ khoảng $0.18$. “Kỳ vọng” là trung bình về lâu dài, không phải kết quả thường gặp.
+
+## d7-prac | Practice | Luyện tập
+?? 40% of all mails are spam. The word “offer” is in 30% of the spam mails and in 5% of the others. A mail contains “offer”. How likely is it spam?
+~ 40% thư là spam. Từ “offer” có trong 30% thư spam và 5% thư thường. Một thư có chữ “offer”. Xác suất nó là spam?
+= probability ~ xác suất | 0.8 | .4*.3/(.4*.3+.6*.05)
+! Take 1000 mails: 400 spam with 120 “offer”, 600 others with 30 “offer”. $\frac{120}{150}=0.8$.
+~ Lấy 1000 thư: 400 spam có 120 thư chứa “offer”, 600 thư thường có 30. $\frac{120}{150}=0.8$.
+?? A die is rolled 12 times. What is the expected number of **different** faces that appear?
+~ Gieo xúc xắc 12 lần. Kỳ vọng số mặt **khác nhau** xuất hiện là bao nhiêu?
+= expected number ~ kỳ vọng | 5.327 | 6*(1-(5/6)**12)
+! Let $X_i=1$ if face $i$ appears at least once: $P=1-(\frac56)^{12}=0.888$. Add six of them: $5.33$. The $X_i$ are dependent, but that does not matter.
+~ Đặt $X_i=1$ nếu mặt $i$ xuất hiện ít nhất một lần: $P=1-(\frac56)^{12}=0.888$. Cộng sáu biến: $5.33$. Các $X_i$ phụ thuộc nhau, nhưng không sao.
+?? A fair coin is flipped 3 times. $E$: the first flip is heads. $F$: exactly two heads. Are they independent? Give $P(E\cap F)$ and $P(E)P(F)$.
+~ Tung đồng xu công bằng 3 lần. $E$: lần đầu ngửa. $F$: có đúng hai lần ngửa. Chúng độc lập không? Cho $P(E\cap F)$ và $P(E)P(F)$.
+= $P(E\cap F)=$ | 1/4 | 2/8
+= $P(E)P(F)=$ | 3/16 | 1/2*3/8
+! $E\cap F=\{HHT,HTH\}$, so $\frac28$. $P(E)P(F)=\frac12\cdot\frac38=\frac3{16}$. Not equal, so dependent: two heads make a head at the start more likely.
+~ $E\cap F=\{HHT,HTH\}$, nên bằng $\frac28$. $P(E)P(F)=\frac12\cdot\frac38=\frac3{16}$. Không bằng nhau nên phụ thuộc: có hai lần ngửa làm lần đầu dễ là ngửa hơn.
+
+## d8-rec | A recurrence: ask what the last step can be | Hệ thức truy hồi: hỏi bước cuối cùng có thể là gì
+Climb $n$ stairs with steps of 1 or 2. The **last** step was a 1, coming from stair $n-1$, or a 2, coming from $n-2$:
+~ Leo $n$ bậc, mỗi bước 1 hoặc 2 bậc. Bước **cuối** là 1, đi từ bậc $n-1$, hoặc là 2, đi từ bậc $n-2$:
+$$a_n=a_{n-1}+a_{n-2},\qquad a_1=1,\ a_2=2$$
+**Solve** $a_n=c_1a_{n-1}+c_2a_{n-2}$: try $a_n=r^n$. This gives $r^2-c_1r-c_2=0$.
+~ **Giải** $a_n=c_1a_{n-1}+c_2a_{n-2}$: thử $a_n=r^n$. Được $r^2-c_1r-c_2=0$.
+| Roots | Solution |
+| $r_1\ne r_2$ | $\alpha r_1^n+\beta r_2^n$ |
+| double root $r_0$ | $(\alpha+\beta n)\,r_0^n$ |
+~| Nghiệm đặc trưng | Lời giải |
+~|  |  |
+~| nghiệm kép $r_0$ |  |
+**Example.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$. Roots $2$ and $-1$. From $\alpha+\beta=2$ and $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$. Check: $a_2=7+4=11=12-1$.
+~ **Ví dụ.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$. Nghiệm $2$ và $-1$. Từ $\alpha+\beta=2$ và $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$. Kiểm tra: $a_2=7+4=11=12-1$.
+>trap With an extra term, such as $a_n=3a_{n-1}+2$, first add a special solution (here $-1$), and use the initial values **last**.
+~ Nếu có số hạng thêm, như $a_n=3a_{n-1}+2$, hãy cộng nghiệm riêng trước (ở đây là $-1$), và dùng điều kiện đầu **sau cùng**.
+@fig bars {o:{y:[0,24],b:v=>{const a=[1,1];for(let i=2;i<8;i++)a.push(a[i-1]+a[i-2]);return a.slice(1).map((x,i)=>[String(i+1),x,i+1===Math.round(v.n)?2:i+1===Math.round(v.n)-1||i+1===Math.round(v.n)-2?0:3])}},v:{n:4},ctl:[['n','stairs',3,7,1]],eq:v=>{const a=[1,1];for(let i=2;i<9;i++)a.push(a[i-1]+a[i-2]);const m=Math.round(v.n);return R`a_{${m}}=\bl{${a[m-1]}}+\bl{${a[m-2]}}=\gd{${a[m]}}`}}
+
+## d8-master | The master theorem compares calls with shrinking | Định lý thợ so số lời gọi với tốc độ thu nhỏ
+Divide and conquer: $a$ calls on inputs of size $n/b$, plus $cn^d$ own work.
+~ Chia để trị: $a$ lời gọi với đầu vào cỡ $n/b$, cộng $cn^d$ việc của chính nó.
+$$f(n)=a\,f(n/b)+c\,n^d$$
+From one level of the tree to the next, the total work changes by the factor $a/b^d$.
+~ Từ tầng này sang tầng kế của cây, tổng công việc thay đổi theo hệ số $a/b^d$.
+#. $a<b^d$: the work shrinks, the top level wins: $O(n^d)$.
+~ $a<b^d$: công việc giảm dần, tầng trên cùng quyết định: $O(n^d)$.
+#. $a=b^d$: every level costs the same, and there are $\log n$ levels: $O(n^d\log n)$.
+~ $a=b^d$: mọi tầng tốn như nhau, và có $\log n$ tầng: $O(n^d\log n)$.
+#. $a>b^d$: the bottom level wins: $O(n^{\log_ba})$.
+~ $a>b^d$: tầng dưới cùng quyết định: $O(n^{\log_ba})$.
+@fig rtree {v:{a:1,b:2,d:1}}
+@ok Math.round(v.a)===Math.round(v.b)**Math.round(v.d)&&Math.round(v.d)===1 ;; {a:2,b:2,d:1}
+>g With linear work ($d=1$), make every level cost the same.
+~ Với công việc tuyến tính ($d=1$), làm cho mọi tầng tốn như nhau.
+>w That is merge sort: 2 halves and linear merging, $O(n\log n)$. Binary search has $a=1,b=2,d=0$: also equal levels, $O(\log n)$.
+~ Đó là merge sort: 2 nửa và trộn tuyến tính, $O(n\log n)$. Tìm kiếm nhị phân có $a=1,b=2,d=0$: các tầng cũng bằng nhau, $O(\log n)$.
+
+## d8-ie | Inclusion–exclusion repairs double counting | Bao hàm–loại trừ sửa lỗi đếm trùng
+$$\begin{aligned}|A\cup B\cup C|&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\cap C|\\&\quad+|A\cap B\cap C|\end{aligned}$$
+Follow one element of the middle: counted 3 times, removed 3 times, so it must be added once again.
+~ Theo dõi một phần tử ở giữa: được đếm 3 lần, bị trừ 3 lần, nên phải cộng lại một lần.
+**Derangements**: $n$ letters, no letter in its own envelope. All minus “at least one right”:
+~ **Hoán vị không điểm cố định (derangement)**: $n$ lá thư, không lá nào đúng phong bì. Lấy tất cả trừ “ít nhất một lá đúng”:
+$$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{e}$$
+@fig venn {o:{k:3,e:[['|A|+|B|+|C|',(a,b,c)=>a||b||c],['\\text{pairs are counted twice}',(a,b,c)=>a+b+c>=2],['\\text{the middle was counted 3 times, removed 3 times}',(a,b,c)=>a&&b&&c]]},eq:v=>[R`\bl{|A|+|B|+|C|}\text{ counts the overlaps too often}`,R`-|A\cap B|-|A\cap C|-|B\cap C|`,R`+\gd{|A\cap B\cap C|}\text{ goes back in}`][Math.round(v.e)]}
+
+## d8-prac | Practice | Luyện tập
+?? $a_n$ counts bit strings of length $n$ **without two 1s in a row**. Find the recurrence and $a_6$.
+~ $a_n$ đếm chuỗi bit độ dài $n$ **không có hai số 1 liền nhau**. Tìm hệ thức và $a_6$.
+= $a_1=$ | 2 | 2
+= $a_2=$ | 3 | 3
+= $a_6=$ | 21 | sum('11' not in format(i,'06b') for i in range(64))
+! Last digit 0: any good string of length $n-1$. Last digit 1: the one before must be 0, so a good string of length $n-2$. $a_n=a_{n-1}+a_{n-2}$: $2,3,5,8,13,21$.
+~ Chữ số cuối 0: chuỗi tốt bất kỳ độ dài $n-1$. Chữ số cuối 1: chữ số trước phải là 0, nên là chuỗi tốt độ dài $n-2$. $a_n=a_{n-1}+a_{n-2}$: $2,3,5,8,13,21$.
+?? Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$, $a_1=6$. Give $\alpha$, $\beta$ in $a_n=(\alpha+\beta n)3^n$ and check $a_2$.
+~ Giải $a_n=6a_{n-1}-9a_{n-2}$ với $a_0=1$, $a_1=6$. Cho $\alpha$, $\beta$ trong $a_n=(\alpha+\beta n)3^n$ và kiểm tra $a_2$.
+= $\alpha=$ | 1 | 1
+= $\beta=$ | 1 | 6/3-1
+= $a_2=$ | 27 | 6*6-9
+! $r^2-6r+9=(r-3)^2$. $a_0=\alpha=1$, $a_1=3(\alpha+\beta)=6$, so $\beta=1$ and $a_n=(1+n)3^n$. $a_2=3\cdot9=27=36-9$.
+~ $r^2-6r+9=(r-3)^2$. $a_0=\alpha=1$, $a_1=3(\alpha+\beta)=6$, nên $\beta=1$ và $a_n=(1+n)3^n$. $a_2=3\cdot9=27=36-9$.
+?? How many functions from a set of 5 elements **onto** a set of 3 elements are there?
+~ Có bao nhiêu hàm từ tập 5 phần tử **lên (toàn ánh)** tập 3 phần tử?
+= functions ~ số hàm | 150 | 3**5-3*2**5+3
+! All minus those that miss something: $3^5-\binom312^5+\binom321^5=243-96+3=150$.
+~ Tất cả trừ những hàm bỏ sót: $3^5-\binom312^5+\binom321^5=243-96+3=150$.
+
+## d9-props | A relation is a set of arrows | Quan hệ là một tập các mũi tên
+$aRb$ means: there is an arrow from $a$ to $b$. In the matrix, row $a$ and column $b$ hold a 1.
+~ $aRb$ nghĩa là có mũi tên từ $a$ tới $b$. Trong ma trận, dòng $a$ cột $b$ là 1.
+| Property | In arrows | In the matrix |
+| reflexive | a loop at every point | diagonal all 1 |
+| symmetric | every arrow has its return | mirror symmetric |
+| antisymmetric | no return arrows | no mirrored pair of 1s |
+| transitive | every two-step path has a shortcut | |
+~| Tính chất | Trên mũi tên | Trong ma trận |
+~| phản xạ | mọi điểm có vòng về chính nó | đường chéo toàn 1 |
+~| đối xứng | mũi tên nào cũng có chiều về | đối xứng qua đường chéo |
+~| phản đối xứng | không có chiều về | không có cặp 1 đối xứng nhau |
+~| bắc cầu | đi được hai bước thì có đường tắt |  |
+>trap Antisymmetric is not “not symmetric”. The relation $=$ is both.
+~ Phản đối xứng không phải là “không đối xứng”. Quan hệ $=$ có cả hai tính chất.
+@fig rel {v:{m:[1,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0]}}
+@ok (()=>{const q=SCENES.rel.pr(v.m,4);return q.r&&q.s&&q.t&&Math.round(v.m[1])===1})() ;; {m:[1,1,0,0,1,1,0,0,0,0,1,0,0,0,0,1]}
+>g Keep the arrow $1\to2$ and add as few pairs as possible until $R$ is reflexive, symmetric and transitive.
+~ Giữ mũi tên $1\to2$ và thêm ít cặp nhất để $R$ phản xạ, đối xứng và bắc cầu.
+>w Two pairs are enough: $(4,4)$ and $(2,1)$. The result is an equivalence relation with the groups $\{1,2\},\{3\},\{4\}$.
+~ Chỉ cần thêm hai cặp: $(4,4)$ và $(2,1)$. Kết quả là quan hệ tương đương với các nhóm $\{1,2\},\{3\},\{4\}$.
+
+## d9-equiv | Equivalence relations sort things into groups | Quan hệ tương đương chia đồ vật thành nhóm
+**Reflexive + symmetric + transitive.** It says “is the same as, in one respect”: same remainder, same length, same birthday.
+~ **Phản xạ + đối xứng + bắc cầu.** Nó nói “giống nhau ở một điểm”: cùng số dư, cùng độ dài, cùng ngày sinh.
+The **class** $[a]$ is everything related to $a$. Two classes are equal or have nothing in common, so together they cut the set into pieces, a **partition**.
+~ **Lớp tương đương** $[a]$ gồm mọi thứ có quan hệ với $a$. Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
+Congruence mod 3 cuts $\mathbb Z$ into $[0],[1],[2]$. Drawn as a matrix sorted by class, the 1s form square blocks, so the number of pairs is the sum of the squared block sizes.
+~ Đồng dư mod 3 cắt $\mathbb Z$ thành $[0],[1],[2]$. Vẽ thành ma trận đã sắp theo lớp, các số 1 tạo thành những khối vuông, nên số cặp bằng tổng bình phương kích thước các khối.
+@fig tables {o:{t:v=>{const m=Math.round(v.m),S=[0,1,2,3,4,5,6,7,8].sort((a,b)=>a%m-b%m||a-b);return[{title:'0 to 8, sorted by remainder',head:['',...S],rows:S.map(a=>[a,...S.map(b=>a%m===b%m?1:'')]),w:Array(10).fill(3.6),hl:(i,j)=>j&&S[i]%m===S[j-1]%m?['b','o','g','x'][S[i]%m%4]:null}]}},v:{m:3},ctl:[['m','mod',2,4,1]],eq:v=>{const m=Math.round(v.m),c=[...Array(m)].map((_,r)=>[0,1,2,3,4,5,6,7,8].filter(x=>x%m===r).length);return R`\text{pairs}=${c.map(x=>x+'^2').join('+')}=\gd{${c.reduce((s,x)=>s+x*x,0)}}`}}
+
+## d9-order | Partial orders are drawn from bottom to top | Thứ tự bộ phận vẽ từ dưới lên trên
+**Reflexive + antisymmetric + transitive**: “divides”, “is a subset of”, “must come before”. Some pairs may be impossible to compare: neither $2\mid3$ nor $3\mid2$.
+~ **Phản xạ + phản đối xứng + bắc cầu**: “chia hết”, “là tập con của”, “phải làm trước”. Có thể có những cặp không so sánh được: $2\nmid3$ và $3\nmid2$.
+A **Hasse diagram** shows only what is needed: no loops, no shortcuts, larger elements higher.
+~ **Sơ đồ Hasse** chỉ vẽ phần cần thiết: không vòng lặp, không đường tắt, phần tử lớn hơn nằm cao hơn.
+#. **Maximal**: nothing above it. There can be several.
+~ **Tối đại (maximal)**: không có gì ở trên nó. Có thể có nhiều cái.
+#. **Greatest**: above everything. At most one.
+~ **Lớn nhất (greatest)**: đứng trên mọi phần tử. Nhiều nhất là một.
+For “divides”, the least upper bound is the lcm and the greatest lower bound the gcd.
+~ Với quan hệ “chia hết”, chặn trên nhỏ nhất là bội chung nhỏ nhất (lcm), chặn dưới lớn nhất là ước chung lớn nhất (gcd).
+@fig graph {o:{mode:'pick',n:{1:[0,-2.7],2:[-2.6,-1],3:[0,-1],5:[2.6,-1],4:[-3.6,.8],6:[-1,.8],10:[1.8,.8],12:[-2,2.6]},e:[['1','2'],['1','3'],['1','5'],['2','4'],['2','6'],['3','6'],['2','10'],['5','10'],['4','12'],['6','12']],fill:(k,v,i)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)];return +k===s?2:+k%s===0?1:s%+k===0?3:0},q:(v,o)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)],u=K.filter(k=>+k%s===0&&+k!==s),d=K.filter(k=>s%+k===0&&+k!==s);return R`\text{above }${s}:\ \bl{${u.join(',')||R`\text{none}`}}\qquad\text{below: }${d.join(',')||R`\text{none}`}`}},v:{i:1}}
+@ok Math.round(v.i)===6 ;; {i:6}
+>g Tap a second maximal element. (12 is one.)
+~ Bấm vào một phần tử tối đại khác. (12 là một cái.)
+>w 10 has nothing above it, and 12 does not either. So there are two maximal elements and no greatest one.
+~ Không có gì ở trên 10, và 12 cũng vậy. Vậy có hai phần tử tối đại và không có phần tử lớn nhất.
+
+## d9-prac | Practice | Luyện tập
+?? On the real numbers, $aRb$ means $|a-b|\le1$. Which properties hold?
+~ Trên tập số thực, $aRb$ nghĩa là $|a-b|\le1$. Những tính chất nào đúng?
+- reflexive, symmetric, transitive ~ phản xạ, đối xứng, bắc cầu
++ reflexive, symmetric, not transitive ~ phản xạ, đối xứng, không bắc cầu
+- reflexive, antisymmetric, transitive ~ phản xạ, phản đối xứng, bắc cầu
+- symmetric only ~ chỉ đối xứng
+! $0R1$ and $1R2$, but $|0-2|=2>1$. “Close to” is not an equivalence relation, small steps add up.
+~ $0R1$ và $1R2$, nhưng $|0-2|=2>1$. “Gần nhau” không phải quan hệ tương đương, vì các bước nhỏ cộng dồn lại.
+?? How many relations on a set with 4 elements are both reflexive and symmetric?
+~ Trên tập 4 phần tử có bao nhiêu quan hệ vừa phản xạ vừa đối xứng?
+= relations ~ số quan hệ | 64 | 2**6
+! The diagonal is fixed to 1. Below it everything mirrors the part above. So only the $\binom42=6$ cells above the diagonal are free: $2^6=64$.
+~ Đường chéo cố định là 1. Phần dưới là ảnh gương của phần trên. Chỉ $\binom42=6$ ô phía trên được tự do: $2^6=64$.
+?? An equivalence relation on 10 elements has classes of size 5, 3 and 2. How many pairs $(a,b)$ does it contain?
+~ Một quan hệ tương đương trên 10 phần tử có các lớp cỡ 5, 3 và 2. Nó chứa bao nhiêu cặp $(a,b)$?
+= pairs ~ số cặp | 38 | 25+9+4
+! In a class of size $s$ every element is related to every element: $s^2$ pairs. $25+9+4=38$.
+~ Trong lớp cỡ $s$, mọi phần tử đều quan hệ với nhau: $s^2$ cặp. $25+9+4=38$.
+
+## d10-deg | Count the ends of the lines | Đếm các đầu mút của cạnh
+A graph: points (vertices) joined by lines (edges). The **degree** is the number of line ends at a point.
+~ Đồ thị: các điểm (đỉnh) nối bằng các đường (cạnh). **Bậc (degree)** là số đầu cạnh tại một đỉnh.
+$$\sum_v\deg(v)=2|E|$$
+So the number of vertices with odd degree is always even. Edges of the usual graphs: $K_n$ has $\binom n2$, the cycle $C_n$ has $n$, $K_{m,n}$ has $mn$.
+~ Vì vậy số đỉnh bậc lẻ luôn chẵn. Số cạnh của các đồ thị quen thuộc: $K_n$ có $\binom n2$, chu trình $C_n$ có $n$, $K_{m,n}$ có $mn$.
+**Same graph?** To prove that two graphs are isomorphic, give a matching of the vertices that keeps every edge. To disprove it, one difference is enough, such as the list of degrees.
+~ **Có phải cùng một đồ thị?** Để chứng minh hai đồ thị đẳng cấu, đưa ra cách ghép đỉnh giữ nguyên mọi cạnh. Để bác bỏ, chỉ cần một điểm khác, ví dụ danh sách bậc.
+@fig graph {o:{mode:'pick',showdeg:1,n:{A:[-3,1.6],B:[0,2.6],C:[3,1.6],D:[2,-1.8],E:[-2,-1.8]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['B','E'],['B','D']],fill:(k,v,i)=>i===Math.round(v.i)?2:0,hot:(e,v)=>e.includes('ABCDE'[Math.round(v.i)]),q:(v,o)=>{const k='ABCDE'[Math.round(v.i)];return R`\deg(${k})=\gd{${SCENES.graph.deg(o,k)}}\qquad\textstyle\sum\deg=2+4+2+3+3=14=2\cdot7`}},v:{i:1}}
+
+## d10-euler | Every edge once: look only at the degrees | Đi qua mỗi cạnh một lần: chỉ cần nhìn bậc
+An **Euler circuit** uses every edge exactly once and returns to the start. Each visit to a vertex uses two edges: one in, one out. So in a connected graph:
+~ **Chu trình Euler** đi qua mỗi cạnh đúng một lần và quay về chỗ đầu. Mỗi lần ghé một đỉnh dùng hai cạnh: một vào, một ra. Vậy trong đồ thị liên thông:
+#. circuit exists $\iff$ all degrees are even,
+~ có chu trình $\iff$ mọi bậc đều chẵn,
+#. a path (not closed) exists $\iff$ exactly two degrees are odd. Start at one of them.
+~ có đường đi (không khép kín) $\iff$ đúng hai đỉnh bậc lẻ. Bắt đầu ở một trong hai.
+A **Hamilton** circuit visits every **vertex** once. For this no simple test is known.
+~ Chu trình **Hamilton** đi qua mỗi **đỉnh** một lần. Bài này không có phép thử đơn giản nào.
+@fig graph {o:{mode:'euler',n:{A:[-2,-2.4],B:[2,-2.4],C:[2,.6],D:[-2,.6],E:[0,2.8]},e:[['A','B'],['B','C'],['C','D'],['D','A'],['A','C'],['B','D'],['D','E'],['E','C']],showdeg:1}}
+@ok SCENES.graph.used(v.path.map(Math.round)).size===8 ;; {path:[0,1,2,3,4,2,0,3,1]}
+>g Draw the house in one line: tap the vertices one after another, each edge only once.
+~ Vẽ ngôi nhà bằng một nét: bấm lần lượt các đỉnh, mỗi cạnh chỉ đi một lần.
+>w Only $A$ and $B$ have odd degree 3, so you must start at one and end at the other.
+~ Chỉ $A$ và $B$ có bậc lẻ là 3, nên phải bắt đầu ở một đỉnh và kết thúc ở đỉnh kia.
+
+## d10-dij | Dijkstra: finish the nearest vertex first | Dijkstra: chốt đỉnh gần nhất trước
+Every vertex carries the best distance known so far. Repeat: take the unfinished vertex with the **smallest** label, declare it final, and improve its neighbors.
+~ Mỗi đỉnh mang khoảng cách tốt nhất biết được tới giờ. Lặp lại: lấy đỉnh chưa chốt có nhãn **nhỏ nhất**, chốt nó, rồi cải thiện các đỉnh kề.
+Why is the smallest label final? Every other route would first pass a vertex that is already farther away. This needs weights that are not negative.
+~ Vì sao nhãn nhỏ nhất là cuối cùng? Mọi đường khác đều phải đi qua một đỉnh vốn đã xa hơn. Điều này cần trọng số không âm.
+@fig graph {o:{mode:'dij',n:{A:[-3.8,0],B:[-1.2,2],C:[-1.2,-2],D:[1.6,2],E:[1.6,-2],F:[4,0]},e:[['A','B',4],['A','C',2],['C','B',1],['B','D',5],['C','D',8],['C','E',10],['D','E',2],['D','F',6],['E','F',3]],st:[{d:{A:0},f:[],t:'start at A with distance 0'},{d:{A:0,B:4,C:2},f:['A'],t:'finish A: B gets 4, C gets 2'},{d:{A:0,B:3,C:2,D:10,E:12},f:['A','C'],e:['AC'],t:'finish C: B improves from 4 to 3'},{d:{A:0,B:3,C:2,D:8,E:12},f:['A','C','B'],e:['AC','CB'],t:'finish B: D improves from 10 to 8'},{d:{A:0,B:3,C:2,D:8,E:10,F:14},f:['A','C','B','D'],e:['AC','CB','BD'],t:'finish D: E improves to 10, F gets 14'},{d:{A:0,B:3,C:2,D:8,E:10,F:13},f:['A','C','B','D','E'],e:['AC','CB','BD','DE'],t:'finish E: F improves to 13'},{d:{A:0,B:3,C:2,D:8,E:10,F:13},f:['A','C','B','D','E','F'],e:['AC','CB','BD','DE','EF'],t:'shortest path A C B D E F, length 13'}]}}
+
+## d10-color | Coloring, and why some graphs cannot be drawn flat | Tô màu, và vì sao có đồ thị không vẽ phẳng được
+Give neighbors different colors with as few colors as possible: the **chromatic number** $\chi$. Exams in the same time slot, radio stations on the same frequency.
+~ Tô các đỉnh kề khác màu với ít màu nhất có thể: **sắc số (chromatic number)** $\chi$. Ví dụ xếp ca thi, chia tần số đài phát thanh.
+To prove $\chi=k$ you need two things: a coloring with $k$ colors, **and** a reason why $k-1$ is not enough, such as a triangle or an odd cycle.
+~ Muốn chứng minh $\chi=k$ cần hai điều: một cách tô bằng $k$ màu, **và** lý do vì sao $k-1$ màu không đủ, như có tam giác hoặc chu trình lẻ.
+**Planar** graphs can be drawn without crossings. Then $v-e+r=2$ (Euler), with $r$ regions, the outside included. It follows that $e\le3v-6$ for $v\ge3$. $K_5$ has $10>9$ edges, so it is not planar.
+~ Đồ thị **phẳng (planar)** vẽ được mà không cắt nhau. Khi đó $v-e+r=2$ (Euler), với $r$ miền, kể cả miền ngoài. Suy ra $e\le3v-6$ khi $v\ge3$. $K_5$ có $10>9$ cạnh nên không phẳng.
+@fig graph {o:{mode:'color',n:{A:[0,2.7],B:[2.9,.7],C:[1.8,-2.5],D:[-1.8,-2.5],E:[-2.9,.7],F:[0,0]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['F','A'],['F','B'],['F','C'],['F','D'],['F','E']]}}
+@ok SCENES.graph.done(v,o)===4 ;; {c:[1,2,1,2,3,4]}
+>g Color the wheel with as few colors as possible. Tap a vertex to change its color.
+~ Tô bánh xe này với ít màu nhất. Bấm vào đỉnh để đổi màu.
+>w Four. The outer ring is an odd cycle and needs 3. The center touches everybody and needs a fourth.
+~ Bốn màu. Vòng ngoài là chu trình lẻ nên cần 3. Đỉnh giữa kề với tất cả nên cần màu thứ tư.
+
+## d10-prac | Practice | Luyện tập
+?? A connected planar graph has 12 vertices, all of degree 3. How many edges and how many regions?
+~ Một đồ thị phẳng liên thông có 12 đỉnh, mọi đỉnh bậc 3. Có bao nhiêu cạnh và bao nhiêu miền?
+= edges ~ số cạnh | 18 | 12*3/2
+= regions ~ số miền | 8 | 2-12+18
+! $2e=36$, so $e=18$. Euler: $r=2-v+e=2-12+18=8$.
+~ $2e=36$, nên $e=18$. Euler: $r=2-v+e=2-12+18=8$.
+?? For which $n\ge3$ does the complete graph $K_n$ have an Euler circuit?
+~ Với $n\ge3$ nào thì đồ thị đầy đủ $K_n$ có chu trình Euler?
+- for all $n$ ~ với mọi $n$
+- for even $n$ ~ với $n$ chẵn
++ for odd $n$ ~ với $n$ lẻ
+- only for $n=3$ ~ chỉ với $n=3$
+! Every vertex has degree $n-1$. It must be even, so $n$ is odd.
+~ Mọi đỉnh có bậc $n-1$. Bậc phải chẵn nên $n$ lẻ.
+?? In Dijkstra's algorithm the labels are $A{:}0$ (final), $B{:}7$, $C{:}3$, $D{:}\infty$, with edges $C$–$B$ of weight 2 and $C$–$D$ of weight 9, $B$–$D$ of weight 3. What is the final label of $D$?
+~ Trong thuật toán Dijkstra, các nhãn là $A{:}0$ (đã chốt), $B{:}7$, $C{:}3$, $D{:}\infty$, với cạnh $C$–$B$ trọng số 2, $C$–$D$ trọng số 9, $B$–$D$ trọng số 3. Nhãn cuối của $D$ là gì?
+= $D=$ | 8 | min(3+9, 3+2+3)
+! Finish $C$ (3): $B$ becomes $\min(7,5)=5$, $D$ becomes 12. Finish $B$ (5): $D$ becomes $\min(12,8)=8$.
+~ Chốt $C$ (3): $B$ thành $\min(7,5)=5$, $D$ thành 12. Chốt $B$ (5): $D$ thành $\min(12,8)=8$.

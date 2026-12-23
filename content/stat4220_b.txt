@@ -1,0 +1,384 @@
+## s6-latin | A Latin square blocks two nuisances at once | Hình vuông Latin chặn hai yếu tố gây nhiễu cùng lúc
+Rows are one nuisance (days), columns another (drivers), letters are the treatments. Every letter appears **once in every row and once in every column**, so each treatment sees all days and all drivers equally.
+~ Dòng là một yếu tố gây nhiễu (ngày), cột là yếu tố khác (tài xế), chữ cái là nghiệm thức. Mỗi chữ xuất hiện **đúng một lần trong mỗi dòng và mỗi cột**, nên nghiệm thức nào cũng gặp đủ mọi ngày và mọi tài xế như nhau.
+To build one, shift the first row by one place in each new row. Then randomize: shuffle the rows, the columns and the names of the letters.
+~ Muốn dựng, dịch dòng đầu đi một chỗ ở mỗi dòng mới. Sau đó ngẫu nhiên hóa: xáo dòng, xáo cột và xáo tên các chữ.
+@fig latin {o:{k:4,fix:[0,1,2,3,4,8,12,5]},v:{g:[1,2,3,4,2,1,0,0,3,0,0,0,4,0,0,0]}}
+@ok SCENES.latin.good(v.g,4) ;; {g:[1,2,3,4,2,1,4,3,3,4,1,2,4,3,2,1]}
+>g Complete the square. Tap an open cell to change its letter.
+~ Điền cho đủ hình vuông. Bấm vào ô trống để đổi chữ.
+>w $k^2=16$ runs do the work of a $4\times4\times4$ layout with 64 runs. The price: you must assume that days, drivers and treatments do not interact.
+~ $k^2=16$ lần chạy làm thay việc của bố trí $4\times4\times4$ với 64 lần. Cái giá: phải giả định ngày, tài xế và nghiệm thức không tương tác.
+
+## s6-table | Three sums of squares of the same kind | Ba tổng bình phương cùng một kiểu
+$$y_{ijl}=\eta+\alpha_i+\beta_j+\tau_l+\varepsilon_{ijl},\qquad (i,j,l)\in S$$
+$S$ is the set of the $k^2$ runs that really happened. Rows, columns and letters each get SS $=k\sum(\text{mean}-\bar y_{\cdots})^2$ on $k-1$ df.
+~ $S$ là tập $k^2$ lần chạy thực sự có. Dòng, cột và chữ đều có SS $=k\sum(\text{trung bình}-\bar y_{\cdots})^2$ với $k-1$ df.
+$$\text{residual df}=(k^2-1)-3(k-1)=(k-1)(k-2)$$
+The residual subtracts three means and gives the grand mean back **twice**: $r=y-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot l}+2\bar y_{\cdots}$.
+~ Phần dư trừ đi ba trung bình và trả lại trung bình chung **hai lần**: $r=y-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot l}+2\bar y_{\cdots}$.
+>trap The letter means must be collected from all over the square. Mark the cells of one letter before you add.
+~ Trung bình của mỗi chữ phải gom từ khắp hình vuông. Hãy đánh dấu các ô của một chữ trước khi cộng.
+@fig latin {o:{k:4,fix:[...Array(16).keys()]},v:{hi:1},ctl:[['hi','letter',1,4,1,['A','B','C','D']]],eq:v=>{const y=[18,22,21,25,23,20,26,24,22,27,19,25,28,25,24,21],g=SCENES.latin.base.g,h=Math.round(v.hi),q=y.filter((_,i)=>g[i]===h);return R`\bar y_{${'ABCD'[h-1]}}=\dfrac{${q.join('+')}}{4}=\gd{${n(mean(q))}}\qquad\bar y_{\cdots}=23.13`}}
+
+## s6-graeco | A second alphabet blocks a third nuisance | Bảng chữ cái thứ hai chặn yếu tố thứ ba
+Lay a Greek square on a Latin one. They are **orthogonal** if every pair (Latin, Greek) appears exactly once. Then a third nuisance, such as the machine, is balanced as well.
+~ Đặt một hình vuông chữ Hy Lạp chồng lên hình vuông Latin. Chúng **trực giao (orthogonal)** nếu mỗi cặp (Latin, Hy Lạp) xuất hiện đúng một lần. Khi đó yếu tố gây nhiễu thứ ba, như máy móc, cũng được cân bằng.
+$$\text{residual df}=(k-1)(k-3)$$
+With $k=3$ nothing is left for the residual, so there is no $F$ test. There are no orthogonal pairs for $k=2$ and $k=6$.
+~ Với $k=3$ thì không còn gì cho phần dư, nên không có kiểm định $F$. Không tồn tại cặp trực giao cho $k=2$ và $k=6$.
+**Latin square or $k\times k\times k$ layout?** Use the square when two factors are only nuisances. If you care about interactions between them, you need the full layout.
+~ **Hình vuông Latin hay bố trí $k\times k\times k$?** Dùng hình vuông khi hai yếu tố chỉ là gây nhiễu. Nếu bạn quan tâm tương tác giữa chúng thì cần bố trí đầy đủ.
+@fig latin {o:{k:4,fix:[...Array(16).keys()],G:[1,2,3,4,3,4,1,2,4,3,2,1,2,1,4,3]},v:{hi:1},ctl:[['hi','letter',1,4,1,['A','B','C','D']]],eq:v=>R`\text{${'ABCD'[Math.round(v.hi)-1]} meets each Greek letter exactly once}`}
+
+## s6-prac | Practice | Luyện tập
+?? A $5\times5$ Latin square has SSRow $=20$, SSCol $=36$, SSTrt $=80$, SSTotal $=160$. Test the treatments.
+~ Hình vuông Latin $5\times5$ có SSRow $=20$, SSCol $=36$, SSTrt $=80$, SSTotal $=160$. Kiểm định nghiệm thức.
+= residual df ~ df phần dư | 12 | 4*3
+= MSE | 2 | (160-20-36-80)/12
+= $F$ | 10 | (80/4)/2
+! SSE $=160-136=24$ on $(5-1)(5-2)=12$ df, so MSE $=2$ and $F=20/2=10$ on 4 and 12 df.
+~ SSE $=160-136=24$ với $(5-1)(5-2)=12$ df, nên MSE $=2$ và $F=20/2=10$ với 4 và 12 df.
+?? In the same square, somebody forgets the row and column factors and runs a one-way analysis. What $F$ comes out?
+~ Cũng hình vuông đó, có người quên yếu tố dòng và cột rồi phân tích một yếu tố. $F$ ra bao nhiêu?
+= $F$ | 5 | (80/4)/((160-80)/20)
+! The row and column sums of squares fall into the residual: SSE $=24+20+36=80$ on $25-5=20$ df. $F=20/4=5$. The treatments look half as clear as they are.
+~ Tổng bình phương của dòng và cột rơi vào phần dư: SSE $=24+20+36=80$ với $25-5=20$ df. $F=20/4=5$. Nghiệm thức trông chỉ rõ bằng một nửa so với thực tế.
+?? Which first two rows can still be completed to a $3\times3$ Latin square that is orthogonal to the cyclic square with rows ABC, BCA, CAB?
+~ Hai dòng đầu nào có thể hoàn thành thành hình vuông $3\times3$ trực giao với hình vuông vòng có các dòng ABC, BCA, CAB?
+- $\alpha\beta\gamma$ / $\beta\gamma\alpha$
++ $\alpha\beta\gamma$ / $\gamma\alpha\beta$
+- $\alpha\beta\gamma$ / $\alpha\gamma\beta$
+- $\alpha\beta\gamma$ / $\beta\alpha\gamma$
+! In row 1 the pairs are A$\alpha$, B$\beta$, C$\gamma$. Row 2 of the Latin square is B, C, A. With $\beta\gamma\alpha$ you repeat B$\beta$, C$\gamma$, A$\alpha$. With $\gamma\alpha\beta$ you get B$\gamma$, C$\alpha$, A$\beta$: all new. The last two choices repeat a letter in a column or a pair.
+~ Dòng 1 cho các cặp A$\alpha$, B$\beta$, C$\gamma$. Dòng 2 của hình vuông Latin là B, C, A. Với $\beta\gamma\alpha$ thì lặp lại B$\beta$, C$\gamma$, A$\alpha$. Với $\gamma\alpha\beta$ thì được B$\gamma$, C$\alpha$, A$\beta$: toàn cặp mới. Hai lựa chọn cuối lặp chữ trong cột hoặc lặp cặp.
+
+## s7-balance | When a block is too small, keep every pair balanced | Khối quá nhỏ thì giữ cân bằng cho từng cặp
+Only 2 teas fit into one tasting, but there are 4 teas. In a **balanced incomplete block design** every pair of treatments meets in the same number $\lambda$ of blocks. So every comparison is equally fair.
+~ Mỗi lần nếm chỉ thử được 2 loại trà, nhưng có 4 loại. Trong **thiết kế khối không đầy đủ cân bằng (BIBD)**, mọi cặp nghiệm thức gặp nhau trong cùng số $\lambda$ khối. Nhờ vậy mọi so sánh đều công bằng như nhau.
+$$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
+Both come from counting twice. First: the number of cups, by blocks or by treatments. Second: treatment A has $r$ blocks with $k-1$ partners each, and it meets each of the $t-1$ others $\lambda$ times.
+~ Cả hai đến từ việc đếm hai lần. Thứ nhất: số tách trà, đếm theo khối hoặc theo nghiệm thức. Thứ hai: nghiệm thức A có $r$ khối, mỗi khối $k-1$ bạn cùng khối, và nó gặp mỗi loại trong $t-1$ loại kia $\lambda$ lần.
+>trap If $r$ or $\lambda$ is not a whole number, the design is impossible. Whole numbers alone do not prove that it exists.
+~ Nếu $r$ hoặc $\lambda$ không nguyên thì thiết kế không thể có. Nhưng số nguyên chưa chứng minh được là nó tồn tại.
+@fig bibd {o:{t:7,B:[[0,1,3],[1,2,4],[2,3,5],[3,4,6],[4,5,0],[5,6,1],[6,0,2]]}}
+@ok v.i!==undefined&&(v.i===3&&v.j===6||v.i===6&&v.j===3) ;; {i:3,j:6}
+>g Choose D and G. In how many blocks do they meet? Then try other pairs.
+~ Chọn D và G. Chúng gặp nhau trong mấy khối? Rồi thử các cặp khác.
+>w Always exactly one: $\lambda=1$. Seven blocks of 3 cover all 21 pairs, because $r(k-1)=3\cdot2=6=1\cdot(7-1)$.
+~ Luôn đúng một: $\lambda=1$. Bảy khối cỡ 3 phủ hết 21 cặp, vì $r(k-1)=3\cdot2=6=1\cdot(7-1)$.
+
+## s7-adj | Compare each treatment with its own blocks | So mỗi nghiệm thức với chính các khối của nó
+Raw means are unfair: one treatment may have met only the generous judges. So subtract what its blocks would give anyway.
+~ Trung bình thô không công bằng: có thể một nghiệm thức chỉ gặp toàn giám khảo dễ tính. Vì vậy hãy trừ đi phần mà các khối của nó đằng nào cũng cho.
+$$Q_j=\text{total of }j-\sum_{\text{blocks with }j}\text{block mean},\qquad \hat\tau_j=\frac{k}{\lambda t}\,Q_j$$
+$$\text{SSTrt(adj)}=\frac{k}{\lambda t}\sum Q_j^2,\qquad \text{residual df}=bk-b-t+1$$
+| Tea | total | block means | $Q_j$ | $\hat\tau_j$ |
+| A | 33 | $11.5+14.5+13=39$ | $-6$ | $-3$ |
+| B | 47 | $11.5+20+17.5=49$ | $-2$ | $-1$ |
+| C | 60 | $14.5+20+22=56.5$ | $3.5$ | $1.75$ |
+| D | 57 | $13+17.5+22=52.5$ | $4.5$ | $2.25$ |
+~| Trà | tổng | trung bình các khối |  |  |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+Always check $\sum Q_j=0$. Here SSTrt(adj) $=\frac{2}{4}(36+4+12.25+20.25)=36.25$ and $F=11.15$ on 3 and 3 df.
+~ Luôn kiểm tra $\sum Q_j=0$. Ở đây SSTrt(adj) $=\frac{2}{4}(36+4+12.25+20.25)=36.25$ và $F=11.15$ với 3 và 3 df.
+>trap In R the block goes **first**: `lm(y ~ factor(block) + factor(trt))`. `anova` adjusts each row for the rows above it.
+~ Trong R, khối phải viết **trước**: `lm(y ~ factor(block) + factor(trt))`. `anova` hiệu chỉnh mỗi dòng theo các dòng bên trên.
+@fig tables {o:{Y:[[10,13,'',''],[12,'',17,''],[11,'','',15],['',18,22,''],['',16,'',19],['','',21,23]],t:(v)=>{const Y=[[10,13,'',''],[12,'',17,''],[11,'','',15],['',18,22,''],['',16,'',19],['','',21,23]],k=Math.round(v.k);return[{title:'tasting scores',head:['block','A','B','C','D','mean'],rows:Y.map((r,i)=>[i+1,...r,(r.filter(x=>x!=='').reduce((a,b)=>a+b,0)/2).toFixed(1)]),w:[6.5,5,5,5,5,6.5],hl:(i,j)=>Y[i][k]===''?null:j===k+1?'b':j===5?'o':null,dim:i=>Y[i][k]===''}]}},v:{k:2},ctl:[['k','tea',0,3,1,['A','B','C','D']]],eq:(v,o)=>{const k=Math.round(v.k),B=o.Y.filter(r=>r[k]!==''),T=B.reduce((s,r)=>s+r[k],0),M=B.map(r=>r.filter(x=>x!=='').reduce((a,b)=>a+b,0)/2),m=M.reduce((a,b)=>a+b,0),c='ABCD'[k];return lines([R`\text{raw mean of ${c}}=${n(T/3)}`,R`Q_${c}=\bl{${T}}-\og{(${M.map(n).join('+')})}=${n(T-m)}`,R`\hat\tau_${c}=\tfrac24\,Q_${c}=\gd{${n((T-m)/2)}}`])}}
+@ok Math.round(v.k)===3 ;; {k:3}
+>g By raw means tea C wins (20 against 19 for D). Which tea wins after the adjustment?
+~ Theo trung bình thô, trà C thắng (20 so với 19 của D). Sau khi hiệu chỉnh thì trà nào thắng?
+>w D: $\hat\tau_D=2.25$ against $\hat\tau_C=1.75$. C had met the more generous blocks (means 14.5, 20, 22), D the stricter ones (13, 17.5, 22). The adjustment removes this luck.
+~ D: $\hat\tau_D=2.25$ so với $\hat\tau_C=1.75$. C đã gặp các khối dễ tính hơn (trung bình 14.5, 20, 22), D gặp các khối khó hơn (13, 17.5, 22). Phép hiệu chỉnh loại bỏ sự may mắn này.
+
+## s7-prac | Practice | Luyện tập
+?? You want to compare $t=6$ recipes, 3 fit in one oven run, and you have $b=10$ runs. Is a BIBD possible by the two identities? Give $r$ and $\lambda$.
+~ Bạn muốn so $t=6$ công thức, mỗi mẻ lò chứa 3, và có $b=10$ mẻ. Theo hai đẳng thức thì BIBD có thể có không? Cho $r$ và $\lambda$.
+= $r=$ | 5 | 10*3/6
+= $\lambda=$ | 2 | 5*2/5
+! $r=bk/t=30/6=5$, and $\lambda=r(k-1)/(t-1)=10/5=2$. Both are whole numbers, and such a design does exist.
+~ $r=bk/t=30/6=5$, và $\lambda=r(k-1)/(t-1)=10/5=2$. Cả hai đều nguyên, và thiết kế này thực sự tồn tại.
+! With $b=8$ runs, $r=4$ would give $\lambda=8/5$: impossible.
+~ Với $b=8$ mẻ, $r=4$ sẽ cho $\lambda=8/5$: không thể.
+?? Three treatments in blocks of 2: block 1 (A 10, B 14), block 2 (A 20, C 23), block 3 (B 9, C 10). Find $Q_A$ and $\hat\tau_A$.
+~ Ba nghiệm thức, khối cỡ 2: khối 1 (A 10, B 14), khối 2 (A 20, C 23), khối 3 (B 9, C 10). Tìm $Q_A$ và $\hat\tau_A$.
+= $Q_A=$ | -3.5 | 30-12-21.5
+= $\hat\tau_A=$ | -2.333 | 2/3*(30-12-21.5)
+! A has total 30, and its block means are 12 and 21.5, so $Q_A=30-33.5=-3.5$. Here $t=3,k=2,\lambda=1$, so $\hat\tau_A=\frac23(-3.5)=-2.33$.
+~ A có tổng 30, trung bình các khối của nó là 12 và 21.5, nên $Q_A=30-33.5=-3.5$. Ở đây $t=3,k=2,\lambda=1$, nên $\hat\tau_A=\frac23(-3.5)=-2.33$.
+! The raw means say A 15, B 11.5: A looks better than B. Inside blocks A is always the lower one.
+~ Trung bình thô nói A 15, B 11.5: A có vẻ hơn B. Nhưng bên trong khối, A luôn thấp hơn.
+?? Why must $\sum_jQ_j=0$?
+~ Vì sao luôn có $\sum_jQ_j=0$?
+- Because $\sum\tau_j=0$ is an assumption about the truth. ~ Vì $\sum\tau_j=0$ là giả định về giá trị thật.
++ All treatment totals add up to $\sum y$, and all block means, each used $k$ times, also add up to $\sum y$. ~ Tổng mọi nghiệm thức cộng lại là $\sum y$, và các trung bình khối, mỗi cái dùng $k$ lần, cũng cộng lại là $\sum y$.
+- Because the design is balanced. ~ Vì thiết kế cân bằng.
+- It is only approximately 0. ~ Nó chỉ xấp xỉ 0.
+! Each block mean is subtracted once for every treatment in the block, so $k$ times, and $k\cdot\bar y_{\text{block}}$ is the block total. So the sum is $\sum y-\sum y=0$, whether the design is balanced or not.
+~ Mỗi trung bình khối bị trừ một lần cho mỗi nghiệm thức trong khối, tức $k$ lần, và $k\cdot\bar y_{\text{khối}}$ chính là tổng khối. Vậy tổng là $\sum y-\sum y=0$, dù thiết kế có cân bằng hay không.
+
+## s8-cube | An effect is half the cube against the other half | Một hiệu ứng là nửa khối lập phương so với nửa kia
+A $2^3$ design runs all 8 corners of a cube. Every effect uses **all 8 runs**: the mean where the sign is $+$ minus the mean where it is $-$. The sign of $AB$ is the product of the signs of $A$ and $B$.
+~ Thiết kế $2^3$ chạy đủ 8 đỉnh của khối lập phương. Mỗi hiệu ứng dùng **cả 8 lần chạy**: trung bình ở chỗ dấu $+$ trừ trung bình ở chỗ dấu $-$. Dấu của $AB$ là tích dấu của $A$ và $B$.
+$$\text{effect}=\bar y_+-\bar y_-=\frac{\sum(\text{sign}\times y)}{N/2}=2\hat\beta,\qquad \operatorname{Var}=\frac{4\sigma^2}{N}$$
+All columns are perpendicular, so each effect is computed alone. Changing one factor at a time would need more runs, and would never see an interaction.
+~ Các cột đều vuông góc với nhau, nên mỗi hiệu ứng tính riêng được. Thay đổi từng yếu tố một thì tốn nhiều lần chạy hơn và không bao giờ thấy tương tác.
+>trap Divide by $N/2$, not by $N$. And predict with **half** the effect: $\hat y=\bar y+\sum\frac12(\text{effect})(\text{sign})$.
+~ Chia cho $N/2$, không phải $N$. Và khi dự đoán thì dùng **một nửa** hiệu ứng: $\hat y=\bar y+\sum\frac12(\text{hiệu ứng})(\text{dấu})$.
+@fig cube
+@ok Math.round(v.e)===4 ;; {e:4}
+>g Walk through the seven effects and find the largest interaction.
+~ Đi qua bảy hiệu ứng và tìm tương tác lớn nhất.
+>w $AC=10$. The gold corners are those where $A$ and $C$ have equal signs, two diagonal edges of the cube. Main effects are faces, interactions are diagonal pairs.
+~ $AC=10$. Các đỉnh vàng là nơi $A$ và $C$ cùng dấu, hai cạnh chéo nhau của khối. Hiệu ứng chính là hai mặt đối diện, tương tác là các cặp chéo.
+
+## s8-int | An interaction says how one effect changes another | Tương tác cho biết hiệu ứng này đổi theo yếu tố kia ra sao
+$$\text{INT}(A,B)=\tfrac12\big[\text{ME}(B\mid A^+)-\text{ME}(B\mid A^-)\big],\qquad \text{ME}(B\mid A^\pm)=\text{ME}(B)\pm\text{INT}(A,B)$$
+**Synergistic**: both lines go the same way, one steeper. **Antagonistic**: they go opposite ways, so the best level of $B$ depends on $A$.
+~ **Cùng chiều (synergistic)**: hai đường cùng hướng, một đường dốc hơn. **Ngược chiều (antagonistic)**: hai đường ngược hướng, nên mức tốt nhất của $B$ phụ thuộc vào $A$.
+The words can change when you swap the axes, so draw both plots.
+~ Kết luận có thể đổi khi đổi trục, nên hãy vẽ cả hai hình.
+@fig inter {v:{p:[0,8],q:[1,12],r:[0,10],s:[1,11]}}
+@ok (()=>{const e=SCENES.inter.E(v);return near(e.B,2)&&near(e.AB,3)})() ;; {p:[0,9],q:[1,8],r:[0,6],s:[1,11]}
+>g Build a picture with $B=2$ and $A\times B=3$.
+~ Tạo hình có $B=2$ và $A\times B=3$.
+>w Then $\text{ME}(B\mid A^+)=2+3=5$ and $\text{ME}(B\mid A^-)=2-3=-1$: opposite directions, so antagonistic.
+~ Khi đó $\text{ME}(B\mid A^+)=2+3=5$ và $\text{ME}(B\mid A^-)=2-3=-1$: ngược hướng, nên là antagonistic.
+
+## s8-halfn | Find real effects without any replicate | Tìm hiệu ứng thật dù không có lần lặp
+With one run per corner there is no residual, so no $F$ test. But most effects are only noise, and noise follows a bell curve. Plot the sorted $|\text{effects}|$ against half-normal quantiles:
+~ Mỗi đỉnh chỉ chạy một lần thì không có phần dư, nên không có kiểm định $F$. Nhưng đa số hiệu ứng chỉ là nhiễu, và nhiễu theo hình chuông. Vẽ $|\text{hiệu ứng}|$ đã sắp xếp theo phân vị nửa chuẩn (half-normal):
+$$\left(\Phi^{-1}\!\left(0.5+0.5\,\tfrac{i-0.5}{I}\right),\ |\hat\theta|_{(i)}\right)$$
+Noise lies on a line through the origin. Points far above the line through the small ones are active.
+~ Nhiễu nằm trên một đường qua gốc. Những điểm nằm cao hẳn so với đường đi qua các điểm nhỏ là hiệu ứng thật (active).
+Three habits of nature help you: low orders matter more (**hierarchy**), few effects matter (**sparsity**), and an interaction usually has an active parent (**heredity**).
+~ Ba thói quen của tự nhiên giúp bạn: bậc thấp quan trọng hơn (**hierarchy**), chỉ ít hiệu ứng quan trọng (**sparsity**), và tương tác thường có ít nhất một yếu tố cha mẹ quan trọng (**heredity**).
+@fig halfn {o:{e:{A:23,B:-5,C:1.5,AB:1.5,AC:10,BC:0,ABC:.5}}}
+@ok Math.round(v.k)===3 ;; {k:3}
+>g Declare effects active one by one until the remaining points lie on the line.
+~ Lần lượt coi các hiệu ứng lớn là thật cho tới khi các điểm còn lại nằm trên đường.
+>w $A$, $AC$ and $B$ stand out. $C$ alone is small, but it matters through $AC$, so set $A$ and $C$ together.
+~ $A$, $AC$ và $B$ nổi bật. Một mình $C$ thì nhỏ, nhưng nó quan trọng thông qua $AC$, nên phải chọn mức của $A$ và $C$ cùng nhau.
+
+## s8-block | Blocking a cube costs you an interaction | Chia khối cho thiết kế $2^k$ phải trả giá bằng một tương tác
+Eight runs, but only four fit into one day. Send the runs with $ABC=+$ to one day and those with $ABC=-$ to the other. The day effect is then mixed up (confounded) with $ABC$ only.
+~ Tám lần chạy nhưng mỗi ngày chỉ làm được bốn. Đưa các lần có $ABC=+$ vào một ngày, $ABC=-$ vào ngày kia. Khi đó hiệu ứng ngày chỉ bị lẫn (confounded) với $ABC$.
+All other effects stay clean, because half of their $+$ runs and half of their $-$ runs lie in each block, so the day cancels.
+~ Mọi hiệu ứng khác vẫn sạch, vì mỗi khối chứa một nửa số lần $+$ và một nửa số lần $-$ của chúng, nên ngày bị triệt tiêu.
+Four blocks need two generators, and their **product** is lost too. For $2^3$: $B_1=AB$ and $B_2=AC$ also lose $AB\cdot AC=BC$.
+~ Bốn khối cần hai phần tử sinh (generator), và **tích** của chúng cũng mất theo. Với $2^3$: $B_1=AB$ và $B_2=AC$ thì mất luôn $AB\cdot AC=BC$.
+>trap $B_1=ABC$ and $B_2=BC$ look clever, but $ABC\cdot BC=A$: you lose a main effect. Always multiply the generators.
+~ $B_1=ABC$ và $B_2=BC$ trông có vẻ hay, nhưng $ABC\cdot BC=A$: bạn mất một hiệu ứng chính. Luôn nhân các generator với nhau.
+@fig cube {v:{e:6},eq:v=>{const w=SCENES.cube.o.w[Math.round(v.e)],S=SCENES.cube,o=S.o;let c=0;for(let i=0;i<8;i++)c+=S.sg(i,w,o)*(S.sg(i,'ABC',o)>0?1:0);return w==='ABC'?R`\text{gold = day 1: a day effect goes fully into }\og{ABC}`:R`\text{day 1 holds two }+\text{ and two }-\text{ runs of }${w}:\ \gd{\text{clean}}`}}
+
+## s8-prac | Practice | Luyện tập
+?? Four runs of a $2^2$ design: $(A,B)=(-,-)$: 20, $(-,+)$: 30, $(+,-)$: 26, $(+,+)$: 52. Find all three effects, then predict the mean at $A=+,B=-$ from the model.
+~ Bốn lần chạy của thiết kế $2^2$: $(A,B)=(-,-)$: 20, $(-,+)$: 30, $(+,-)$: 26, $(+,+)$: 52. Tìm cả ba hiệu ứng, rồi dùng mô hình dự đoán tại $A=+,B=-$.
+= $A=$ | 14 | (26+52)/2-(20+30)/2
+= $B=$ | 18 | (30+52)/2-(20+26)/2
+= $AB=$ | 8 | (20+52)/2-(30+26)/2
+= prediction without $AB$ ~ dự đoán khi bỏ $AB$ | 30 | 32+7-9
+! $A=39-25=14$, $B=41-23=18$, $AB=36-28=8$. The grand mean is 32.
+~ $A=39-25=14$, $B=41-23=18$, $AB=36-28=8$. Trung bình chung là 32.
+! With half effects: $32+7-9=30$. Adding the interaction $\frac12\cdot8\cdot(+)(-)=-4$ gives back 26, the observed value.
+~ Dùng nửa hiệu ứng: $32+7-9=30$. Cộng thêm tương tác $\frac12\cdot8\cdot(+)(-)=-4$ thì ra lại 26, đúng giá trị quan sát.
+?? A $2^4$ design is run twice (32 runs) and $\hat\sigma^2=8$. What is the standard error of any effect, and how large must an effect be to exceed $t_{16,0.025}=2.12$?
+~ Thiết kế $2^4$ chạy hai lần (32 lần), $\hat\sigma^2=8$. Sai số chuẩn của mỗi hiệu ứng là bao nhiêu, và hiệu ứng phải lớn cỡ nào để vượt $t_{16,0.025}=2.12$?
+= se | 1 | sqrt(4*8/32)
+= smallest effect ~ hiệu ứng nhỏ nhất | 2.12 | 2.12*sqrt(4*8/32)
+! $\operatorname{Var}=4\sigma^2/N=4\cdot8/32=1$, the same for all 15 effects. The residual has $2^4(2-1)=16$ df.
+~ $\operatorname{Var}=4\sigma^2/N=4\cdot8/32=1$, như nhau cho cả 15 hiệu ứng. Phần dư có $2^4(2-1)=16$ df.
+?? A $2^4$ design goes into 4 blocks with generators $B_1=ABC$ and $B_2=BCD$. Which effects are lost?
+~ Thiết kế $2^4$ chia vào 4 khối với generator $B_1=ABC$ và $B_2=BCD$. Những hiệu ứng nào bị mất?
+- $ABC$ and $BCD$ ~ $ABC$ và $BCD$
++ $ABC$, $BCD$ and $AD$ ~ $ABC$, $BCD$ và $AD$
+- $ABC$, $BCD$ and $ABCD$ ~ $ABC$, $BCD$ và $ABCD$
+- $ABC$, $BCD$ and $BC$ ~ $ABC$, $BCD$ và $BC$
+! Four blocks have 3 df, so three effects are lost: both generators and their product. $ABC\cdot BCD=A\,B^2C^2D=AD$. If you need $AD$, use $ABC$ and $ACD$ (lost: $BD$) or name the factors differently.
+~ Bốn khối có 3 df nên mất ba hiệu ứng: hai generator và tích của chúng. $ABC\cdot BCD=A\,B^2C^2D=AD$. Nếu cần $AD$, dùng $ABC$ và $ACD$ (mất $BD$) hoặc đặt lại tên yếu tố.
+
+## s9-alias | Half the runs, but effects come in pairs | Nửa số lần chạy, nhưng các hiệu ứng dính thành cặp
+Four factors need 16 runs. Run only 8: take the full design for $A,B,C$ and set $D=ABC$. Now some columns are **identical**. Such effects are **aliased**: one number estimates their sum.
+~ Bốn yếu tố cần 16 lần chạy. Chỉ chạy 8 thôi: lấy thiết kế đầy đủ cho $A,B,C$ rồi đặt $D=ABC$. Giờ có những cột **giống hệt nhau**. Các hiệu ứng đó bị **alias**: một con số ước lượng tổng của chúng.
+More replicates of the same 8 runs do not help. The columns stay identical.
+~ Lặp lại đúng 8 lần chạy đó nhiều hơn cũng không giúp được. Các cột vẫn giống nhau.
+@fig signs {v:{c:0}}
+@ok ['AB','CD'].includes(o.cols[Math.round(v.c)]) ;; {c:4}
+>g Tap the columns until you find the twin of $AB$.
+~ Bấm vào các cột tới khi tìm được cột sinh đôi của $AB$.
+>w $AB=CD$. If this estimate is large, the data cannot say which of the two did it. Experience (hierarchy, heredity) or extra runs must decide.
+~ $AB=CD$. Nếu ước lượng này lớn, dữ liệu không nói được cái nào trong hai gây ra. Phải dựa vào kinh nghiệm (hierarchy, heredity) hoặc chạy thêm.
+
+## s9-words | Word algebra finds every alias | Đại số từ tìm ra mọi alias
+Multiply columns like letters, where a letter times itself disappears: $AA=I$. The generator $D=ABC$ gives the **defining relation**
+~ Nhân các cột như nhân chữ cái, chữ nào nhân với chính nó thì biến mất: $AA=I$. Generator $D=ABC$ cho **quan hệ xác định (defining relation)**
+$$I=ABCD$$
+The alias of an effect is that effect times every word: $A\cdot ABCD=BCD$ and $AB\cdot ABCD=CD$.
+~ Alias của một hiệu ứng là hiệu ứng đó nhân với mỗi từ: $A\cdot ABCD=BCD$ và $AB\cdot ABCD=CD$.
+A $2^{k-p}$ design has $p$ generators and $2^p-1$ words, **including all products**. For $D=AB$, $E=AC$: $I=ABD=ACE=BCDE$.
+~ Thiết kế $2^{k-p}$ có $p$ generator và $2^p-1$ từ, **kể cả mọi tích**. Với $D=AB$, $E=AC$: $I=ABD=ACE=BCDE$.
+>trap For $p\ge2$ the product words are forgotten most often. Here $ABD\cdot ACE=BCDE$.
+~ Với $p\ge2$, người ta hay quên các từ là tích. Ở đây $ABD\cdot ACE=BCDE$.
+@fig signs {o:{gen:{D:'AB',E:'AC'},cols:['A','B','C','D','E','AB','AC','BC','BD','CE','DE']},v:{c:7}}
+
+## s9-res | Resolution: the shortest word tells the quality | Độ phân giải: từ ngắn nhất cho biết chất lượng
+The **resolution** $R$ is the length of the shortest word. Effects of order $i$ are aliased with effects of order $R-i$ or higher.
+~ **Độ phân giải (resolution)** $R$ là độ dài của từ ngắn nhất. Hiệu ứng bậc $i$ bị alias với hiệu ứng bậc $R-i$ trở lên.
+| Resolution | Main effects are aliased with | Example |
+| III | two-factor interactions | $2^{3-1}$, $I=ABC$ |
+| IV | three-factor interactions, but 2 with 2 | $2^{4-1}$, $I=ABCD$ |
+| V | four-factor interactions, 2 with 3 | $2^{5-1}$, $I=ABCDE$ |
+~| Độ phân giải | Hiệu ứng chính bị trùng với | Ví dụ |
+~|  | tương tác hai yếu tố |  |
+~|  | tương tác ba yếu tố, nhưng 2 trùng với 2 |  |
+~|  | tương tác bốn yếu tố, 2 trùng với 3 |  |
+Two designs with the same resolution? Compare the **wordlength patterns** $(A_3,A_4,\dots)$. The one with fewer short words has **minimum aberration** and is better.
+~ Hai thiết kế cùng độ phân giải? So **mẫu độ dài từ (wordlength pattern)** $(A_3,A_4,\dots)$. Thiết kế có ít từ ngắn hơn có **minimum aberration** và tốt hơn.
+A gift: any $R-1$ factors form a complete design. In the picture, look at the 4 runs with $ABC=+$ from above, from the front or from the side: you always see a full square.
+~ Một món quà: bất kỳ $R-1$ yếu tố nào cũng tạo thành thiết kế đầy đủ. Trong hình, nhìn 4 lần chạy có $ABC=+$ từ trên, từ trước hay từ bên cạnh: luôn thấy một hình vuông đủ bốn góc.
+@fig cube {o:{half:'ABC'},v:{e:0},eq:v=>{const w=['A','B','C','AB','AC','BC','ABC'][Math.round(v.e)],t={A:'BC',B:'AC',C:'AB',AB:'C',AC:'B',BC:'A',ABC:'I'}[w];return R`2^{3-1},\ I=ABC:\quad\gd{${w}=${t}}`}}
+
+## s9-more | Untangle aliases with a few new runs | Gỡ alias bằng vài lần chạy mới
+Suppose $AB+CD$ is large. What now?
+~ Giả sử $AB+CD$ lớn. Làm gì tiếp?
+#. **Think**: does heredity favor one of them? It costs nothing.
+~ **Suy nghĩ**: heredity có nghiêng về cái nào không? Không tốn gì cả.
+#. **Fold over all columns**: repeat the design with every sign reversed. Words of odd length vanish, so main effects become free of two-factor interactions.
+~ **Fold-over mọi cột**: lặp lại thiết kế với mọi dấu đảo ngược. Các từ có độ dài lẻ biến mất, nên hiệu ứng chính thoát khỏi tương tác hai yếu tố.
+#. **Fold over one column** $D$: every word with $D$ vanishes, so $D$ and all its two-factor interactions become clear.
+~ **Fold-over một cột** $D$: mọi từ có $D$ biến mất, nên $D$ và mọi tương tác hai yếu tố của nó trở nên rõ ràng.
+#. **A few optimal runs**: choose runs that make $|X^TX|$ as large as possible. Very cheap, but it needs a working model.
+~ **Vài lần chạy tối ưu**: chọn các lần chạy làm $|X^TX|$ lớn nhất. Rất rẻ, nhưng cần có mô hình tạm.
+Why odd words vanish: in the mirror half, a product of 3 signs changes its sign, a product of 4 does not. So $I=ABD$ becomes $I=-ABD$, and the two halves cancel it.
+~ Vì sao từ lẻ biến mất: ở nửa đảo dấu, tích của 3 dấu đổi dấu, tích của 4 dấu thì không. Vậy $I=ABD$ thành $I=-ABD$, và hai nửa triệt tiêu nó.
+>tip After adding runs on another day, put a block term into the model.
+~ Khi chạy thêm vào ngày khác, nhớ thêm hiệu ứng khối vào mô hình.
+@fig fold
+@ok v.f>.5 ;; {f:1}
+>g Four runs with $D=AB$, so $I=ABD$, an odd word. Add the mirror half and compare the columns $D$ and $AB$.
+~ Bốn lần chạy với $D=AB$, tức là $I=ABD$, một từ lẻ. Thêm nửa đảo dấu rồi so cột $D$ với cột $AB$.
+>w In the mirror half $D$ changes its sign, but $AB$ does not: minus times minus is plus. Equal in four runs, opposite in the other four, so the data can now tell them apart.
+~ Ở nửa đảo dấu, $D$ đổi dấu còn $AB$ thì không: trừ nhân trừ là cộng. Bốn lần chạy giống nhau, bốn lần kia ngược nhau, nên giờ dữ liệu phân biệt được hai hiệu ứng.
+
+## s9-prac | Practice | Luyện tập
+?? A $2^{6-2}$ design uses $E=ABC$ and $F=BCD$. Which is the complete defining relation, and what is its resolution?
+~ Thiết kế $2^{6-2}$ dùng $E=ABC$ và $F=BCD$. Quan hệ xác định đầy đủ là gì, độ phân giải bao nhiêu?
+- $I=ABCE=BCDF$, resolution IV ~ $I=ABCE=BCDF$, độ phân giải IV
++ $I=ABCE=BCDF=ADEF$, resolution IV ~ $I=ABCE=BCDF=ADEF$, độ phân giải IV
+- $I=ABCE=BCDF=ABCDEF$, resolution IV ~ $I=ABCE=BCDF=ABCDEF$, độ phân giải IV
+- $I=ABCE=BCDF=ADEF$, resolution III ~ $I=ABCE=BCDF=ADEF$, độ phân giải III
+! Multiply the words: $ABCE\cdot BCDF=A\,B^2C^2\,DEF=ADEF$. All three have length 4, so the resolution is IV and main effects are clear of two-factor interactions.
+~ Nhân các từ: $ABCE\cdot BCDF=A\,B^2C^2\,DEF=ADEF$. Cả ba dài 4, nên độ phân giải là IV và hiệu ứng chính không dính tương tác hai yếu tố.
+?? In that design, how many two-factor interactions are aliased with $AE$, not counting $AE$ itself?
+~ Trong thiết kế đó, có bao nhiêu tương tác hai yếu tố bị alias với $AE$, không tính chính $AE$?
+= number ~ số lượng | 2 | sum(len(set('AE')^set(w))==2 for w in ('ABCE','BCDF','ADEF'))
+! $AE\cdot ABCE=BC$, $AE\cdot ADEF=DF$, and $AE\cdot BCDF=ABCDEF$ (order 6). So the estimate is $AE+BC+DF$.
+~ $AE\cdot ABCE=BC$, $AE\cdot ADEF=DF$, và $AE\cdot BCDF=ABCDEF$ (bậc 6). Vậy ước lượng là $AE+BC+DF$.
+?? A $2^{3-1}$ experiment with $I=ABC$ estimates $A+BC=8$. The fold-over half ($I=-ABC$) estimates $A-BC=2$. Find $A$ and $BC$.
+~ Thí nghiệm $2^{3-1}$ với $I=ABC$ ước lượng $A+BC=8$. Nửa fold-over ($I=-ABC$) ước lượng $A-BC=2$. Tìm $A$ và $BC$.
+= $A=$ | 5 | (8+2)/2
+= $BC=$ | 3 | (8-2)/2
+! Add the two: $2A=10$. Subtract: $2BC=6$. That is exactly what combining the halves into the full $2^3$ does.
+~ Cộng hai cái: $2A=10$. Trừ: $2BC=6$. Đó đúng là điều xảy ra khi ghép hai nửa thành $2^3$ đầy đủ.
+
+## s10-model | Two kinds of error live at two levels | Hai loại sai số nằm ở hai tầng
+Pots get the treatment, plants are measured. Plants in one pot share the luck of that pot.
+~ Chậu nhận nghiệm thức, cây được đo. Các cây trong cùng một chậu chia nhau may rủi của chậu đó.
+$$y_{ijk}=\mu+\tau_i+\epsilon_{ij}+\eta_{ijk}$$
+$\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ is the **experimental** error (pot), $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ the **observational** error (plant). Two plants of the same pot have covariance $\sigma_\epsilon^2$, so they are not independent.
+~ $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ là sai số **thí nghiệm** (chậu), $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ là sai số **quan sát** (cây). Hai cây cùng chậu có hiệp phương sai $\sigma_\epsilon^2$, nên không độc lập.
+**Fixed or random?** Ask: would other levels do just as well? Other pots, yes: random. Other fertilizers, no: fixed.
+~ **Cố định hay ngẫu nhiên?** Hãy hỏi: dùng mức khác có được không? Chậu khác thì được: ngẫu nhiên (random). Phân bón khác thì không: cố định (fixed).
+@fig nested {v:{r:3,n:4,sp:2.4,so:.8}}
+@ok v.sp<.06&&v.r>=3 ;; {sp:0,r:3}
+>g Set the pot sd to 0. What happens to the orange pot means?
+~ Đặt độ lệch chuẩn giữa các chậu bằng 0. Trung bình của các chậu (màu cam) ra sao?
+>w They line up. Only then do 12 plants behave like 12 independent observations. In every other case counting plants makes the noise look too small.
+~ Chúng thẳng hàng. Chỉ khi đó 12 cây mới hành xử như 12 quan sát độc lập. Trong mọi trường hợp khác, đếm số cây sẽ làm nhiễu trông nhỏ hơn thực tế.
+
+## s10-f | Divide by the pot row, not by the plant row | Chia cho dòng chậu, không chia cho dòng cây
+| Source | df | Expected mean square |
+| Treatment | $t-1$ | $\sigma_\eta^2+n\sigma_\epsilon^2+\text{effects}$ |
+| Experimental error (pots) | $t(r-1)$ | $\sigma_\eta^2+n\sigma_\epsilon^2$ |
+| Observational error (plants) | $tr(n-1)$ | $\sigma_\eta^2$ |
+~| Nguồn |  | Trung bình bình phương kỳ vọng |
+~| Nghiệm thức |  |  |
+~| Sai số thí nghiệm (chậu) |  |  |
+~| Sai số quan sát (cây) |  |  |
+The denominator of $F$ must have the same expected value as the numerator when there is no effect. That is the **pot** row:
+~ Mẫu số của $F$ phải có cùng kỳ vọng với tử số khi không có hiệu ứng. Đó là dòng **chậu**:
+$$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)\text{ df}$$
+**Shortcut** for equal $n$: average each pot, then run a one-way ANOVA on the pot means. You get exactly the same $F$.
+~ **Đường tắt** khi $n$ bằng nhau: lấy trung bình mỗi chậu rồi chạy ANOVA một yếu tố trên các trung bình chậu. Được đúng cùng một $F$.
+```
+> m <- aggregate(y ~ feed + tank, fish, mean)
+> anova(lm(y ~ feed, m))
+#>           Df Sum Sq Mean Sq F value Pr(>F)
+#> feed       1     96      96    10.7  0.031
+#> Residuals  4     36       9
+```
+@fig bars {o:{y:[0,220],l:50,b:v=>[['\\text{treatment}',192,0],['\\text{tanks}',18,2],['\\text{fish}',2,1]]},ctl:[['w','divide by',0,1,1,['fish','tanks']]],v:{w:0},eq:v=>v.w>.5?R`F=\dfrac{192}{18}=\gd{10.7}\text{ on }1,4\text{ df}:\ p=0.031`:R`\og{F=\dfrac{192}{2}=96\text{ on }1,6\text{ df}:\ \text{far too optimistic}}`}
+@ok v.w>.5 ;; {w:1}
+>g Choose the correct denominator for the feed experiment.
+~ Chọn mẫu số đúng cho thí nghiệm thức ăn cá.
+>w Feed was given to tanks, so tanks measure the right noise. $F$ falls from 96 to 10.7, and only this one is honest.
+~ Thức ăn được cho theo bể, nên bể mới đo đúng loại nhiễu. $F$ giảm từ 96 xuống 10.7, và chỉ con số này là trung thực.
+
+## s10-map | Which design is it? Ask five questions | Đây là thiết kế nào? Hỏi năm câu
+Most lost points come from starting the wrong analysis. Ask in this order.
+~ Đa số điểm bị mất là vì bắt đầu sai phép phân tích. Hãy hỏi theo thứ tự này.
+| Question | If yes |
+| Was each unit measured more than once? | subsampling, Unit 10, or average first |
+| Are all factors at two levels? | $2^k$ (Unit 8), or a fraction (Unit 9): find the generator |
+| One nuisance, all treatments fit in a block? | RCBD, Unit 4 |
+| One nuisance, blocks too small? | BIBD, Unit 7 |
+| Two or three nuisances? | Latin or Graeco-Latin square, Unit 6 |
+| Two or more factors you care about? | two-way layout, Unit 5: interaction first |
+| None of these | one-way layout, Unit 3 |
+~| Câu hỏi | Nếu có |
+~| Mỗi đơn vị có được đo hơn một lần không? | lấy mẫu con, Unit 10, hoặc lấy trung bình trước |
+~| Mọi yếu tố đều có hai mức? | $2^k$ (Unit 8), hoặc một phần (Unit 9): tìm generator |
+~| Một yếu tố gây nhiễu, một khối chứa đủ mọi nghiệm thức? |  |
+~| Một yếu tố gây nhiễu, khối quá nhỏ? |  |
+~| Hai hoặc ba yếu tố gây nhiễu? | hình vuông Latin hoặc Graeco-Latin, Unit 6 |
+~| Hai yếu tố trở lên mà bạn quan tâm? | bố trí hai chiều, Unit 5: xem tương tác trước |
+~| Không có gì ở trên | bố trí một chiều, Unit 3 |
+@fig layout
+@ok Math.round(v.d)===3 ;; {d:3}
+>g Four machines, four operators, four treatments, and only 16 runs. Choose the design.
+~ Bốn máy, bốn người vận hành, bốn nghiệm thức, và chỉ 16 lần chạy. Hãy chọn thiết kế.
+>w Two nuisances (machine and operator) and one factor: a Latin square. Every treatment meets every machine once and every operator once.
+~ Hai yếu tố gây nhiễu (máy và người) và một yếu tố quan tâm: hình vuông Latin. Mỗi nghiệm thức gặp mỗi máy một lần và mỗi người một lần.
+**One pattern for every table.** SS $=$ (values behind each mean) $\times$ (sum of squared effects). Residual: subtract every mean, then give the grand mean back as often as it was taken too much.
+~ **Một khuôn cho mọi bảng.** SS $=$ (số giá trị đứng sau mỗi trung bình) $\times$ (tổng bình phương hiệu ứng). Phần dư: trừ mọi trung bình, rồi trả lại trung bình chung đúng số lần đã trừ thừa.
+$$\operatorname{se}(\text{difference})=\hat\sigma\sqrt{2/m},\qquad \text{HSD}=q\,\hat\sigma/\sqrt m$$
+with $m$ values behind each mean. The BIBD is the only exception.
+~ với $m$ giá trị đứng sau mỗi trung bình. BIBD là ngoại lệ duy nhất.
+
+## s10-prac | Practice | Luyện tập
+?? 3 fertilizers, 4 pots each, 5 plants per pot. MS: fertilizer 90, pots 15, plants 5. Find the correct $F$, and estimate both variance components.
+~ 3 loại phân, mỗi loại 4 chậu, mỗi chậu 5 cây. MS: phân bón 90, chậu 15, cây 5. Tìm $F$ đúng, và ước lượng hai thành phần phương sai.
+= $F=$ | 6 | 90/15
+= denominator df ~ df mẫu số | 9 | 3*3
+= $\hat\sigma_\epsilon^2=$ | 2 | (15-5)/5
+! Fertilizer was given to pots: $F=90/15=6$ on 2 and $3(4-1)=9$ df, above 4.26.
+~ Phân bón được cho theo chậu: $F=90/15=6$ với 2 và $3(4-1)=9$ df, vượt 4.26.
+! $E(\text{MS}_{\text{pots}})=\sigma_\eta^2+5\sigma_\epsilon^2$ and $E(\text{MS}_{\text{plants}})=\sigma_\eta^2$, so $\hat\sigma_\eta^2=5$ and $\hat\sigma_\epsilon^2=(15-5)/5=2$.
+~ $E(\text{MS}_{\text{chậu}})=\sigma_\eta^2+5\sigma_\epsilon^2$ và $E(\text{MS}_{\text{cây}})=\sigma_\eta^2$, nên $\hat\sigma_\eta^2=5$ và $\hat\sigma_\epsilon^2=(15-5)/5=2$.
+?? With $\sigma_\epsilon^2=2$ and $\sigma_\eta^2=5$, compare two plans with 20 plants per treatment: 4 pots of 5, or 10 pots of 2. Give both variances of a treatment mean.
+~ Với $\sigma_\epsilon^2=2$ và $\sigma_\eta^2=5$, so hai kế hoạch cùng 20 cây mỗi nghiệm thức: 4 chậu 5 cây, hoặc 10 chậu 2 cây. Cho phương sai của trung bình nghiệm thức ở mỗi kế hoạch.
+= 4 pots of 5 ~ 4 chậu 5 cây | 0.75 | 2/4+5/20
+= 10 pots of 2 ~ 10 chậu 2 cây | 0.45 | 2/10+5/20
+! $\operatorname{Var}=\sigma_\epsilon^2/r+\sigma_\eta^2/(rn)$. The second term is $5/20$ both times. Only more pots shrink the first: $2/4$ against $2/10$.
+~ $\operatorname{Var}=\sigma_\epsilon^2/r+\sigma_\eta^2/(rn)$. Số hạng thứ hai đều là $5/20$. Chỉ có thêm chậu mới làm nhỏ số hạng đầu: $2/4$ so với $2/10$.
+?? “Six ovens bake at once. Each of 3 recipes is baked in 2 ovens, chosen at random. From every oven 4 cakes are measured.” Which analysis fits?
+~ “Sáu lò nướng cùng lúc. Mỗi công thức trong 3 công thức được nướng ở 2 lò chọn ngẫu nhiên. Mỗi lò đo 4 bánh.” Phân tích nào phù hợp?
+- RCBD with ovens as blocks ~ RCBD với lò là khối
+- Two-way layout: recipe and oven ~ Bố trí hai yếu tố: công thức và lò
++ Subsampling: ovens are the units, cakes are repetitions ~ Subsampling: lò là đơn vị, bánh là lần đo lặp
+- One-way layout with $N=24$ ~ Bố trí một yếu tố với $N=24$
+! Each oven has only **one** recipe, so ovens are nested in recipes: neither a block (it would hold all recipes) nor crossed. The recipe was assigned to ovens, so the test uses $3(2-1)=3$ residual df.
+~ Mỗi lò chỉ có **một** công thức, nên lò nằm lồng (nested) trong công thức: không phải khối (khối phải chứa đủ công thức), cũng không chéo nhau. Công thức được gán cho lò, nên phép thử dùng $3(2-1)=3$ df phần dư.
