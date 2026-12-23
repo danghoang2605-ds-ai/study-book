@@ -24,6 +24,8 @@ The message after a crash is called a **traceback**. The last line says **what**
 @fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
 
 ## r-py | R and Python: the same job in two languages | R và Python: cùng một việc bằng hai ngôn ngữ
+Your courses use both. The ideas are the same, only the words differ.
+~ Các môn của bạn dùng cả hai. Ý tưởng giống nhau, chỉ khác từ ngữ.
 | Job | R | Python |
 | assign | `x <- c(4, 8, 15)` | `x = np.array([4, 8, 15])` |
 | first value | `x[1]` | `x[0]` |
@@ -58,6 +60,8 @@ The message after a crash is called a **traceback**. The last line says **what**
 ~ Nghiệm thức mã hóa 1, 2, 3 là **số** đối với cả hai ngôn ngữ. Phải nói rõ đó là nhóm: `factor(trt)` trong R, `C(trt)` trong công thức Python.
 
 ## io-files | Loading a file: look before you calculate | Đọc file: nhìn trước khi tính
+A file is only text. You must tell pandas how to read it, then check that it understood.
+~ Một file chỉ là văn bản. Bạn phải nói cho pandas cách đọc, rồi kiểm tra xem nó hiểu đúng chưa.
 ```
 df = pd.read_csv("sales.csv", sep=";",
         decimal=",", dtype={"zip": str},
@@ -142,6 +146,8 @@ To compare groups, divide by the group you **start from**. That is the condition
 ~ Mỗi dòng cộng thành 100%: 80% so với 40%. Hai nhóm có 30 và 20 người nên số đếm thô sẽ gây hiểu lầm.
 
 ## st-cov | The covariance matrix holds every pair at once | Ma trận hiệp phương sai chứa mọi cặp cùng lúc
+With many columns you want to know for every pair whether they move together. One table holds all the answers:
+~ Khi có nhiều cột, bạn muốn biết từng cặp có biến động cùng nhau không. Một bảng chứa mọi câu trả lời:
 $$S=\frac1{n-1}X_c^TX_c,\qquad S_{jk}=\text{cov}(x_j,x_k)$$
 $X_c$ is the data table with the mean of each column subtracted. Every cell is a dot product of two columns. On the **diagonal** stand the variances, and the matrix is symmetric.
 ~ $X_c$ là bảng dữ liệu sau khi trừ trung bình từng cột. Mỗi ô là tích vô hướng của hai cột. Trên **đường chéo** là các phương sai, và ma trận đối xứng.
@@ -153,6 +159,9 @@ sns.heatmap(df.corr(), annot=True,
 ```
 Where it returns: PCA takes the eigenvectors of this matrix. In a regression, two predictors with $|r|$ near 1 are a warning.
 ~ Gặp lại ở đâu: PCA lấy vector riêng của ma trận này. Trong hồi quy, hai biến giải thích có $|r|$ gần 1 là một cảnh báo.
+**By hand**, with the columns $(1,2,3)$ and $(2,4,3)$. Centered: $(-1,0,1)$ and $(-1,1,0)$. Dot products: $2$ and $2$ on the diagonal, $1$ beside it. Divide by $n-1=2$:
+~ **Tính tay** với hai cột $(1,2,3)$ và $(2,4,3)$. Sau khi trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$. Tích vô hướng: $2$ và $2$ trên đường chéo, $1$ ở bên cạnh. Chia cho $n-1=2$:
+$$S=\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}$$
 >trap Fix the color scale to $-1$ and $1$. Otherwise a harmless 0.2 can look as dark as 0.9.
 ~ Cố định thang màu từ $-1$ tới $1$. Nếu không, giá trị 0.2 vô hại có thể trông đậm như 0.9.
 @fig tables {o:(()=>{const D=[[50,20,4,3.1],[55,18,6,2.9],[60,15,9,3.2],[65,14,10,2.8],[70,11,14,3.1],[75,9,15,2.9]],m=[0,1,2,3].map(j=>mean(D.map(r=>r[j]))),S=[0,1,2,3].map(a=>[0,1,2,3].map(b=>D.reduce((s,r)=>s+(r[a]-m[a])*(r[b]-m[b]),0)/5)),C=S.map((r,a)=>r.map((x,b)=>x/Math.sqrt(S[a][a]*S[b][b]))),N=['temp','hot','iced','price'];return{t:v=>{const k=Math.round(v.k),M=k?C:S;return[{title:k?'correlation':'covariance',head:['',...N],rows:N.map((q,i)=>[q,...M[i].map(x=>x.toFixed(k?2:Math.abs(x)<1?2:1))]),w:[9,9,9,9,9],hl:(i,j)=>!j?null:i===j-1?'x':C[i][j-1]>.5?'b':C[i][j-1]<-.5?'o':null}]}}})(),v:{k:0},ctl:[['k','show',0,1,1,['covariance','correlation']]],eq:v=>v.k>.5?R`\bl{\text{blue: rise together}}\qquad\og{\text{orange: one rises, the other falls}}`:R`\text{the diagonal holds the variances: }87.5,\ 17.1,\ \dots`}
@@ -163,6 +172,8 @@ Where it returns: PCA takes the eigenvectors of this matrix. In a regression, tw
 ~ Giá (price): dòng của nó không có màu. Cà phê nóng và đá gần như ngược hẳn nhau, vì cả hai đều đi theo nhiệt độ.
 
 ## sql-join | JOIN: put two tables together by a key | JOIN: ghép hai bảng theo một khóa
+Names are in one table, orders in another. The customer number connects them:
+~ Tên nằm ở một bảng, đơn hàng nằm ở bảng khác. Mã khách hàng nối chúng lại:
 ```
 SELECT c.name, COUNT(o.id) AS n
 FROM customers AS c
@@ -225,6 +236,8 @@ Both are narrowest at $\bar x$ and open outwards, because a small error in the s
 ~ Cả hai hẹp nhất tại $\bar x$ và mở rộng ra ngoài, vì sai lệch nhỏ của độ dốc càng đi xa càng lớn.
 In R: `predict(m, new, interval = "prediction")`.
 ~ Trong R: `predict(m, new, interval = "prediction")`.
+**By hand**, for the five points with $\bar x=3$, $\hat\sigma=0.796$, $t^*=3.18$. At $x_0=3$ the line says 7, and the fraction with $x_0$ is 0. The mean: $7\pm3.18\cdot0.796\sqrt{0.2}=7\pm1.13$. One new person: $7\pm3.18\cdot0.796\sqrt{1.2}=7\pm2.77$.
+~ **Tính tay** cho năm điểm với $\bar x=3$, $\hat\sigma=0.796$, $t^*=3.18$. Tại $x_0=3$ đường cho 7, và phân số chứa $x_0$ bằng 0. Trung bình: $7\pm3.18\cdot0.796\sqrt{0.2}=7\pm1.13$. Một người mới: $7\pm3.18\cdot0.796\sqrt{1.2}=7\pm2.77$.
 >trap With more data the confidence band shrinks to the line. The prediction band never gets narrower than about $\pm2\hat\sigma$: people stay different.
 ~ Có thêm dữ liệu thì dải tin cậy co lại sát đường thẳng. Dải dự đoán không bao giờ hẹp hơn khoảng $\pm2\hat\sigma$: con người vẫn khác nhau.
 @fig curve {v:{c:1,x:3},ctl:[['x','$x_0$',0,8,.5],['c','copies of the 5 students',1,40,1]],o:(()=>{const se=(v,x,one)=>{const c=Math.round(v.c),d=5*c-2,s=Math.sqrt(14*c/d);return Tq(.975,d)*s*Math.sqrt(one+1/(5*c)+(x-3)**2/(10*c))},f=x=>46+6*x;return{se,x:[0,8.2],y:[30,110],xl:'\\text{hours}',yl:'\\text{score}',f:[f,(x,v)=>f(x)-se(v,x,0),(x,v)=>f(x)+se(v,x,0),(x,v)=>f(x)-se(v,x,1),(x,v)=>f(x)+se(v,x,1)],c:[3,0,0,1,1],w:[1.6,2.4,2.4,2.4,2.4],d:['','','','6 5','6 5'],under:(p,F,v)=>p.ln(F.P(v.x,f(v.x)-se(v,v.x,0)),F.P(v.x,f(v.x)+se(v,v.x,0)),BL,6,'',.6),dots:v=>[...[[1,52],[2,60],[3,61],[4,70],[5,77]].map(z=>[...z,3,7]),[v.x,f(v.x),2,8]]}})(),eq:(v,o)=>lines([R`\hat y_0=46+6\cdot${n(v.x)}=\gd{${n(46+6*v.x)}}`,R`\bl{\text{mean: }\pm${o.se(v,v.x,0).toFixed(1)}}\qquad\og{\text{new student: }\pm${o.se(v,v.x,1).toFixed(1)}}`])}
@@ -258,6 +271,8 @@ c.most_common(1)        #> [('red', 2)]
 @fig trace {o:{code:['class MeanModel:','    def __init__(self):','        self.mean_ = None','    def fit(self, y):','        self.mean_ = sum(y) / len(y)','        return self','    def predict(self, n):','        return [self.mean_] * n','','m = MeanModel()','m.fit([52, 60, 68])','p = m.predict(2)'],st:[[9,{},'build one object from the plan'],[2,{'m.mean_':'None'},'__init__ runs: nothing is learned yet'],[10,{'m.mean_':'None'},'call fit: self is m'],[4,{'m.mean_':60},'180 / 3 = 60 is stored in the object'],[11,{'m.mean_':60},'call predict'],[7,{'m.mean_':60,p:'[60, 60]'},'predict remembers what fit has learned']]}}
 
 ## c7-diff | No formula for the slope? Take a tiny step | Không có công thức độ dốc? Bước một bước thật nhỏ
+Gradient descent needs the slope of the cost. If you cannot find it by hand, measure it:
+~ Gradient descent cần độ dốc của hàm chi phí. Nếu không tính tay được thì đo nó:
 $$J'(\theta)\approx\frac{J(\theta+h)-J(\theta)}h,\qquad\text{better: }\frac{J(\theta+h)-J(\theta-h)}{2h}$$
 Move a little, see how much $J$ changes, divide. The smaller $h$, the closer the secant is to the tangent.
 ~ Nhích một chút, xem $J$ thay đổi bao nhiêu, rồi chia. $h$ càng nhỏ, cát tuyến càng gần tiếp tuyến.
@@ -265,6 +280,8 @@ Move a little, see how much $J$ changes, divide. The smaller $h$, the closer the
 ~ **Nhiều trọng số.** **Đạo hàm riêng** $\partial J/\partial\theta_1$ chỉ nhích $\theta_1$ và giữ nguyên các biến khác. Gộp mọi đạo hàm riêng ta được **gradient**. Nó chỉ hướng lên dốc, nên gradient descent đi ngược lại.
 **When is the bottom the real bottom?** If $J$ is **convex** (a bowl: every chord lies above the curve), any flat point is the global minimum. MSE and log loss of linear models are convex, neural networks are not.
 ~ **Khi nào đáy là đáy thật?** Nếu $J$ **lồi** (cái bát: mọi dây cung nằm trên đường cong), mọi điểm phẳng đều là cực tiểu toàn cục. MSE và log loss của mô hình tuyến tính là lồi, mạng nơ-ron thì không.
+**With numbers.** $J=\theta^2$ at $\theta=3$, where the true slope is 6. With $h=0.1$ the first formula gives $\frac{9.61-9}{0.1}=6.1$, the second $\frac{9.61-8.41}{0.2}=6.0$.
+~ **Bằng số.** $J=\theta^2$ tại $\theta=3$, nơi độ dốc thật là 6. Với $h=0.1$, công thức đầu cho $\frac{9.61-9}{0.1}=6.1$, công thức sau cho $\frac{9.61-8.41}{0.2}=6.0$.
 >tip Test your own gradient code this way: compare your formula with the difference quotient at one random point. If they differ in the second digit, there is a mistake.
 ~ Kiểm tra code gradient của bạn theo cách này: so công thức với tỷ sai phân tại một điểm ngẫu nhiên. Nếu lệch từ chữ số thứ hai thì có lỗi.
 @fig curve {v:{h:2.5,x:2},ctl:[['x','$\\theta$',-2,4,.5],['h','step $h$',.05,3,.05]],o:{x:[-4,8],y:[-1,14],xl:'\\theta',yl:'J',f:[x=>.25*x*x+1,(x,v)=>.25*v.x*v.x+1+(.5*v.x+.25*v.h)*(x-v.x),(x,v)=>.25*v.x*v.x+1+.5*v.x*(x-v.x)],c:[0,1,2],d:['','','5 5'],w:[2.6,2.4,1.8],dots:v=>[[v.x,.25*v.x*v.x+1,3,8],[v.x+v.h,.25*(v.x+v.h)**2+1,1,8]]},eq:v=>R`\og{\dfrac{J(\theta+h)-J(\theta)}{h}=${(.5*v.x+.25*v.h).toFixed(3)}}\qquad\gd{J'(\theta)=${(.5*v.x).toFixed(3)}}`}
@@ -288,6 +305,8 @@ With $p$ features there are $2^p$ possible models. For 20 features that is alrea
 $$R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-p-1},\qquad \text{AIC}=n\ln\frac{\text{RSS}}n+2p$$
 High adjusted $R^2$ is good, **low** AIC is good.
 ~ Adjusted $R^2$ cao là tốt, AIC **thấp** là tốt.
+**By hand.** $n=50$. A new feature lowers RSS from 100 to 95. The first part of AIC falls from $50\ln2=34.7$ to $50\ln1.9=32.1$, a gain of 2.6. The feature costs 2. So AIC falls by 0.6: just worth it.
+~ **Tính tay.** $n=50$. Một đặc trưng mới làm RSS giảm từ 100 xuống 95. Phần đầu của AIC giảm từ $50\ln2=34.7$ xuống $50\ln1.9=32.1$, lợi 2.6. Đặc trưng tốn 2. Vậy AIC giảm 0.6: vừa đủ đáng.
 >trap The search belongs **inside** cross validation. If you select with all rows first and validate afterwards, the test folds have already helped to choose. And p-values after a search are too small.
 ~ Việc tìm kiếm phải nằm **bên trong** cross validation. Nếu chọn bằng mọi dòng trước rồi mới kiểm tra, các fold kiểm tra đã góp phần chọn mất rồi. Và p-value sau khi tìm kiếm thì quá nhỏ.
 @fig bars {o:{y:[0,10],yl:'\\text{CV error}',b:v=>{const k=Math.round(v.k),T=[['\\text{none}',8.6,0]],A=[[['\\text{hours}',4.1],['\\text{sleep}',6.9],['\\text{coffee}',8.2],['\\text{shoes}',8.7]],[['\\text{+ sleep}',3.2],['\\text{+ coffee}',4.0],['\\text{+ shoes}',4.2]],[['\\text{+ coffee}',3.3],['\\text{+ shoes}',3.4]]][k],cur=[8.6,4.1,3.2][k],m=Math.min(...A.map(a=>a[1]));return[['\\text{now}',cur,3],...A.map(a=>[a[0],a[1],a[1]===m&&m<cur?2:a[1]>=cur?1:0])]}},v:{k:0},ctl:[['k','round',0,2,1,['1','2','3']]],eq:v=>[R`\text{start: none}\qquad\text{best addition: }\gd{\text{hours, }8.6\to4.1}`,R`\text{model: hours}\qquad\text{best addition: }\gd{\text{sleep, }4.1\to3.2}`,R`\text{model: hours, sleep}\qquad\og{\text{nothing gets below }3.2\text{: stop}}`][Math.round(v.k)]}
@@ -350,6 +369,8 @@ With $g=\sigma$ that is exactly a logistic regression. A **layer** is many neuro
 ~ **Vì sao cần lớp ẩn?** “Đúng một trong hai bật” (XOR) không tách được bằng một đường thẳng. Các nơ-ron ẩn tạo hai đặc trưng mới, “ít nhất một” và “không phải cả hai”. Với chúng, một đường là đủ.
 **Count the weights**: (inputs $+1$) $\times$ neurons for every layer. Here $(2+1)\cdot2+(2+1)\cdot1=9$.
 ~ **Đếm trọng số**: (đầu vào $+1$) $\times$ số nơ-ron cho mỗi lớp. Ở đây $(2+1)\cdot2+(2+1)\cdot1=9$.
+**One neuron by hand.** Inputs $(1,1)$, weights $2$ and $-1$, bias $-0.5$: $z=2-1-0.5=0.5$. ReLU gives $0.5$, the sigmoid gives $0.62$. With the inputs $(0,1)$ you get $z=-1.5$, and ReLU gives 0.
+~ **Một nơ-ron tính tay.** Đầu vào $(1,1)$, trọng số $2$ và $-1$, bias $-0.5$: $z=2-1-0.5=0.5$. ReLU cho $0.5$, sigmoid cho $0.62$. Với đầu vào $(0,1)$ thì $z=-1.5$, và ReLU cho 0.
 >trap Without the bend, ten layers are no better than one: a product of matrices is just another matrix.
 ~ Không có phần uốn cong thì mười lớp cũng không hơn một lớp: tích các ma trận chỉ là một ma trận khác.
 @fig net
@@ -371,6 +392,8 @@ $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 ~ **Bước**: $w\leftarrow w-\alpha\,\dfrac{dJ}{dw}$, rồi tới nhóm dòng nhỏ tiếp theo (**batch**). Đi hết mọi dòng một lần là một **epoch**.
 If a value feeds several neurons, **add** the slopes of all paths.
 ~ Nếu một giá trị đi vào nhiều nơ-ron thì **cộng** độ dốc của mọi đường.
+**By hand**, for $J=(wx-1)^2$ with $x=2$, $w=2$. Forward: $z=wx=4$, $h=z-1=3$, $J=h^2=9$. Backward: $\frac{dJ}{dh}=2h=6$, $\frac{dh}{dz}=1$, $\frac{dz}{dw}=x=2$, so $\frac{dJ}{dw}=12$. Step with $\alpha=0.01$: $w=2-0.12=1.88$, and $J$ falls to 7.62.
+~ **Tính tay** cho $J=(wx-1)^2$ với $x=2$, $w=2$. Đi xuôi: $z=wx=4$, $h=z-1=3$, $J=h^2=9$. Đi ngược: $\frac{dJ}{dh}=2h=6$, $\frac{dh}{dz}=1$, $\frac{dz}{dw}=x=2$, nên $\frac{dJ}{dw}=12$. Bước với $\alpha=0.01$: $w=2-0.12=1.88$, và $J$ giảm xuống 7.62.
 >trap The sigmoid has slope at most $\frac14$. Ten of them in a row multiply to less than a millionth, and early layers stop learning (**vanishing gradient**). That is why hidden layers mostly use ReLU.
 ~ Sigmoid có độ dốc tối đa $\frac14$. Mười cái liên tiếp nhân lại nhỏ hơn một phần triệu, và các lớp đầu ngừng học (**vanishing gradient**). Vì thế lớp ẩn thường dùng ReLU.
 @fig chain

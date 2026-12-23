@@ -75,6 +75,8 @@ Two steps look similar and are **wrong** (fallacies). From $q$ and $p\to q$ you 
 ~ $p$ sai, $q$ đúng. Cả hai tiền đề đều đúng mà kết luận sai. Chỉ cần một dòng như vậy.
 
 ## d1-more | Cases, examples, and how to find the hole in a proof | Chia trường hợp, ví dụ, và cách tìm lỗ hổng trong chứng minh
+Not every claim needs the same work. First ask what kind of claim it is.
+~ Không phải khẳng định nào cũng cần công sức như nhau. Trước hết hỏi xem nó thuộc loại nào.
 | The claim says | What is enough |
 | “for all $n$ …” is **false** | one counterexample |
 | “there is an $x$ with …” | show one (constructive), or prove that one must exist |
@@ -112,6 +114,8 @@ The empty set $\varnothing$ is a subset of every set. It has no elements, but $\
 ~ Bốn lần “không lấy”. Đó là một trong 16 cách chọn, nên $\varnothing\subseteq S$ với mọi $S$.
 
 ## d2-comp | Compose functions from the inside out | Hợp hàm: làm từ trong ra ngoài
+The output of one function becomes the input of the next:
+~ Đầu ra của hàm này trở thành đầu vào của hàm kia:
 $$(f\circ g)(x)=f(g(x))$$
 First $g$, then $f$, although $f$ is written first. It works only if the outputs of $g$ are allowed inputs of $f$.
 ~ $g$ trước rồi mới tới $f$, dù $f$ được viết trước. Chỉ làm được nếu đầu ra của $g$ là đầu vào hợp lệ của $f$.
@@ -142,6 +146,8 @@ $$\lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lfloor x+n\rfloor=\lfloor x\r
 ~ Bất kỳ số nào nằm hẳn giữa $-3$ và $-2$. Floor và ceiling chênh nhau 1, trừ khi $x$ là số nguyên.
 
 ## d2-seq | Add the same number, or multiply by the same number | Cộng cùng một số, hoặc nhân cùng một số
+Two patterns appear again and again: 2, 5, 8, 11 (add 3) and 2, 6, 18, 54 (multiply by 3).
+~ Có hai kiểu dãy gặp đi gặp lại: 2, 5, 8, 11 (cộng 3) và 2, 6, 18, 54 (nhân 3).
 | | Arithmetic | Geometric |
 | rule | add $d$ every time | multiply by $r$ every time |
 | term $n$, starting at $n=0$ | $a+nd$ | $a\,r^n$ |

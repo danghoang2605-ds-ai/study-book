@@ -1,9 +1,13 @@
 ## ml-cost | A cost function says how bad a guess is | Hàm mất mát cho biết một dự đoán tệ tới mức nào
+Every guess misses a little. Turn all the misses into one number, and you can say which guess is better:
+~ Phỏng đoán nào cũng lệch một chút. Gộp mọi độ lệch thành một con số thì bạn nói được phỏng đoán nào tốt hơn:
 $$\text{MSE}=\frac1n\sum(y_i-\hat y_i)^2,\qquad \text{MAE}=\frac1n\sum|y_i-\hat y_i|$$
 Predict the same number $c$ for every day. Which $c$ is best? It depends on what you punish. Squares punish large misses much more, so they pull $c$ towards far values: the best $c$ is the **mean**. Absolute values give the **median**.
 ~ Dự đoán cùng một số $c$ cho mọi ngày. $c$ nào tốt nhất? Tùy bạn phạt cái gì. Bình phương phạt lỗi lớn nặng hơn nhiều, nên kéo $c$ về phía các giá trị xa: $c$ tốt nhất là **trung bình**. Trị tuyệt đối cho **trung vị**.
 “Always predict the mean” is your **baseline**. A model that does not beat it has learned nothing.
 ~ “Luôn đoán trung bình” là **mốc so sánh (baseline)** của bạn. Mô hình không hơn được nó thì chưa học được gì.
+**By hand.** Three days: 10, 12, 20. Guess the mean, 14: MSE $=\frac{16+4+36}3=18.7$, MAE $=\frac{4+2+6}3=4$. Guess the median, 12: MSE $=\frac{4+0+64}3=22.7$, MAE $=\frac{2+0+8}3=3.3$. Each wins at its own game.
+~ **Tính tay.** Ba ngày: 10, 12, 20. Đoán trung bình, 14: MSE $=\frac{16+4+36}3=18.7$, MAE $=\frac{4+2+6}3=4$. Đoán trung vị, 12: MSE $=\frac{4+0+64}3=22.7$, MAE $=\frac{2+0+8}3=3.3$. Mỗi cách thắng ở thước đo của mình.
 >tip RMSE $=\sqrt{\text{MSE}}$ has the unit of $y$ again, such as cups. MSE is in squared cups.
 ~ RMSE $=\sqrt{\text{MSE}}$ trở lại đơn vị của $y$, ví dụ số ly. MSE có đơn vị là ly bình phương.
 @fig curve {v:{c:18},ctl:[['c','guess $c$',8,42,.5]],o:{x:[8,42],y:[0,30],xl:'c',f:[c=>Math.sqrt(mean([12,15,9,20,40].map(y=>(y-c)**2))),c=>mean([12,15,9,20,40].map(y=>Math.abs(y-c)))],c:[0,1],lab:[()=>[R`\bl{\text{RMSE}}`,28,17.4,'',-6,-12],()=>[R`\og{\text{MAE}}`,33,15,'',20,16]],dots:v=>[[v.c,Math.sqrt(mean([12,15,9,20,40].map(y=>(y-v.c)**2))),0],[v.c,mean([12,15,9,20,40].map(y=>Math.abs(y-v.c))),1],...[12,15,9,20,40].map(y=>[y,.6,3,6])]},eq:v=>{const Y=[12,15,9,20,40];return R`\text{RMSE}=\bl{${n(Math.sqrt(mean(Y.map(y=>(y-v.c)**2))))}}\qquad\text{MAE}=\og{${n(mean(Y.map(y=>Math.abs(y-v.c))))}}`}}
@@ -14,6 +18,8 @@ Predict the same number $c$ for every day. Which $c$ is best? It depends on what
 ~ 15, trung vị của 9, 12, 15, 20, 40. RMSE nhỏ nhất tại trung bình, 19.2, vì số 40 kéo nó đi.
 
 ## ml-gd | Gradient descent: feel the slope, step downhill | Gradient descent: cảm nhận độ dốc rồi bước xuống
+You stand on a hillside in the fog and want to reach the valley. Feel the slope under your feet, take a step down, repeat:
+~ Bạn đứng trên sườn đồi trong sương mù và muốn xuống thung lũng. Cảm nhận độ dốc dưới chân, bước một bước xuống, lặp lại:
 $$\theta\leftarrow\theta-\alpha\,J'(\theta)$$
 If the slope is positive, the valley is on the left, so subtract. The step is large where it is steep and becomes small by itself near the bottom.
 ~ Nếu độ dốc dương thì đáy nằm bên trái, nên phải trừ. Bước dài ở chỗ dốc và tự ngắn lại khi gần đáy.
@@ -22,6 +28,8 @@ If the slope is positive, the valley is on the left, so subtract. The step is la
 For a line with $n$ rows the same rule moves all coefficients together:
 ~ Với một đường thẳng và $n$ dòng, cùng quy tắc đó dời mọi hệ số cùng lúc:
 $$\mathbf b\leftarrow\mathbf b+\alpha\,\frac2nX^T(\mathbf y-X\mathbf b)$$
+**Two steps by hand.** $J=\theta^2$, slope $2\theta$, start at $\theta=3$. With $\alpha=0.1$: $3-0.1\cdot6=2.4$, then $2.4-0.1\cdot4.8=1.92$. With $\alpha=1.1$: $3-1.1\cdot6=-3.6$. That is farther from 0 than before, so it runs away.
+~ **Hai bước tính tay.** $J=\theta^2$, độ dốc $2\theta$, bắt đầu ở $\theta=3$. Với $\alpha=0.1$: $3-0.1\cdot6=2.4$, rồi $2.4-0.1\cdot4.8=1.92$. Với $\alpha=1.1$: $3-1.1\cdot6=-3.6$. Nó xa 0 hơn lúc đầu, nên chạy ra xa mãi.
 >tip Scale the columns first. Otherwise the valley is a long narrow canyon and no single $\alpha$ fits all directions.
 ~ Chuẩn hóa các cột trước. Nếu không, thung lũng thành hẻm núi dài và hẹp, không có $\alpha$ nào hợp với mọi hướng.
 @fig gd {o:{x:[-3,9],y:[0,34]},v:{a:.1,k:3,s:-.5}}
@@ -54,6 +62,8 @@ We accept a little bias and get much less variance. Choose $\lambda$ by cross va
 ~ Ta chấp nhận một ít bias để giảm nhiều variance. Chọn $\lambda$ bằng cross validation.
 **Why does only Lasso give exact zeros?** Near 0 the Ridge penalty $b^2$ is flat, so there is no reason to go the last bit. The penalty $|b|$ has a corner: its pull stays equally strong all the way to 0.
 ~ **Vì sao chỉ Lasso cho đúng số 0?** Gần 0, phần phạt $b^2$ của Ridge rất phẳng, nên không có lý do đi nốt đoạn cuối. Phần phạt $|b|$ có góc nhọn: lực kéo vẫn mạnh như vậy cho tới tận 0.
+**With numbers.** One coefficient, SSE $=(b-3)^2$. Without a penalty the best $b$ is 3. Ridge gives $b=\frac3{1+\lambda}$: 1.5 for $\lambda=1$, 0.43 for $\lambda=6$, never exactly 0. Lasso gives $b=3-\frac\lambda2$: 2.5 for $\lambda=1$, exactly 0 for $\lambda=6$.
+~ **Bằng số.** Một hệ số, SSE $=(b-3)^2$. Không có mức phạt thì $b$ tốt nhất là 3. Ridge cho $b=\frac3{1+\lambda}$: 1.5 khi $\lambda=1$, 0.43 khi $\lambda=6$, không bao giờ đúng bằng 0. Lasso cho $b=3-\frac\lambda2$: 2.5 khi $\lambda=1$, đúng bằng 0 khi $\lambda=6$.
 >trap Standardize first. The penalty compares sizes of coefficients, and these depend on the units. The intercept is not punished.
 ~ Chuẩn hóa trước. Phần phạt so độ lớn của các hệ số, mà chúng phụ thuộc đơn vị. Hệ số chặn thì không bị phạt.
 @fig curve {v:{l:1},ctl:[['l','$\\lambda$',0,6,.1]],o:{x:[-1.5,4],y:[0,14],xl:'b',f:[(b,v)=>(b-2)**2+v.l*b*b,(b,v)=>(b-2)**2+v.l*Math.abs(b),b=>(b-2)**2],c:[0,1,3],w:[2.8,2.8,1.4],d:['','','5 5'],q:220,dots:v=>[[2/(1+v.l),(2/(1+v.l)-2)**2+v.l*(2/(1+v.l))**2,0,10,1],[Math.max(0,2-v.l/2),(Math.max(0,2-v.l/2)-2)**2+v.l*Math.max(0,2-v.l/2),1,10,1]]},eq:v=>R`\bl{\text{Ridge: }b=${n(2/(1+v.l))}}\qquad\og{\text{Lasso: }b=${n(Math.max(0,2-v.l/2))}}`}
@@ -71,6 +81,8 @@ $$p=\frac1{1+e^{-(b_0+b_1x)}}\quad\Longleftrightarrow\quad\ln\frac p{1-p}=b_0+b_
 ~ **Odds** $=p/(1-p)$: với $p=0.8$ thì cứ 4 lần thắng có 1 lần thua. Thêm một đơn vị $x$ thì **odds nhân với** $e^{b_1}$.
 The coefficients minimize the **log loss**: take the probability that was given to what really happened, then $-\ln$ of it, then the mean. To be sure and wrong is extremely expensive.
 ~ Các hệ số làm nhỏ nhất **log loss**: lấy xác suất đã gán cho điều thực sự xảy ra, tính $-\ln$ của nó, rồi lấy trung bình. Chắc chắn mà sai thì bị phạt cực nặng.
+**By hand.** $b_0=-4$, $b_1=1$. After 4 hours the log-odds are 0, so $p=0.5$. After 5 hours they are 1: the odds are $e^1=2.72$ and $p=\frac{2.72}{3.72}=0.73$. If this student passes, the loss is $-\ln0.73=0.31$. If not, $-\ln0.27=1.31$.
+~ **Tính tay.** $b_0=-4$, $b_1=1$. Sau 4 giờ học, log-odds bằng 0, nên $p=0.5$. Sau 5 giờ là 1: odds là $e^1=2.72$ và $p=\frac{2.72}{3.72}=0.73$. Nếu sinh viên này đậu, mất mát là $-\ln0.73=0.31$. Nếu không, $-\ln0.27=1.31$.
 >trap $e^{b_1}=2$ doubles the odds, not the probability. From $p=0.5$ (odds 1) you get odds 2, so $p=0.67$.
 ~ $e^{b_1}=2$ nhân đôi odds, không nhân đôi xác suất. Từ $p=0.5$ (odds 1) thành odds 2, tức $p=0.67$.
 @fig logit {o:{show:'ll'},v:{m:6.5,b:.6,t:.5},ctl:[['m','middle',1,8,.1],['b','steepness $b_1$',.1,4,.1]]}
@@ -81,6 +93,8 @@ The coefficients minimize the **log loss**: take the probability that was given 
 ~ Đây là việc `fit` làm. Đường dốc hơn thì tự tin hơn, nhưng hai điểm nằm sai phía khiến điều đó phải trả giá đắt.
 
 ## ml-threshold | From probability to decision: which mistake hurts more? | Từ xác suất tới quyết định: lỗi nào đau hơn?
+A yes–no decision can be right in two ways and wrong in two ways:
+~ Một quyết định có–không có thể đúng theo hai cách và sai theo hai cách:
 | | really yes | really no |
 | I say yes | TP | FP (false alarm) |
 | I say no | FN (missed) | TN |
@@ -92,6 +106,8 @@ $$\text{recall}=\frac{TP}{TP+FN},\qquad\text{precision}=\frac{TP}{TP+FP}$$
 ~ **Recall**: trong những cái thật sự là có, tôi tìm được bao nhiêu? **Precision**: trong những cái tôi nói có, bao nhiêu đúng?
 The model gives a probability, **you** choose the threshold. Lower it, and recall rises while precision usually falls. Missing an illness is worse than a second test, so there you choose a low threshold.
 ~ Mô hình cho xác suất, còn **bạn** chọn ngưỡng (threshold). Hạ ngưỡng thì recall tăng, precision thường giảm. Bỏ sót bệnh tệ hơn phải xét nghiệm lại, nên ở đó chọn ngưỡng thấp.
+**By hand.** 100 people, 10 are ill. The model raises 18 alarms, 8 of them right. So TP $=8$, FN $=2$, FP $=10$, TN $=80$. Recall $=8/10=0.8$, precision $=8/18=0.44$, accuracy $=88/100$. “Nobody is ill” would have accuracy $90/100$ and recall 0.
+~ **Tính tay.** 100 người, 10 người bệnh. Mô hình báo động 18 lần, 8 lần đúng. Vậy TP $=8$, FN $=2$, FP $=10$, TN $=80$. Recall $=8/10=0.8$, precision $=8/18=0.44$, accuracy $=88/100$. Nói “không ai bệnh” sẽ có accuracy $90/100$ nhưng recall bằng 0.
 >trap Accuracy lies if one class is rare. With 1% ill people, “nobody is ill” is 99% accurate and useless.
 ~ Accuracy đánh lừa khi một lớp rất hiếm. Với 1% người bệnh, câu “không ai bệnh” đúng 99% mà vô dụng.
 @fig logit {ctl:[['t','threshold',.05,.95,.05]]}
@@ -128,6 +144,14 @@ Both steps can only make this sum smaller, so the method must stop:
 $$W=\sum_{\text{points}}\lVert\mathbf x-\text{own center}\rVert^2$$
 It may stop in a bad place. So start 10 times (`n_init=10`) and keep the smallest $W$. And scale the columns first, because distances depend on units.
 ~ Nó có thể dừng ở chỗ không tốt. Vì vậy chạy 10 lần từ các điểm khác nhau (`n_init=10`) và giữ $W$ nhỏ nhất. Và chuẩn hóa các cột trước, vì khoảng cách phụ thuộc đơn vị.
+**By hand**, with the points 1, 2, 9 on a line and starting centers 1 and 2.
+~ **Tính tay** với các điểm 1, 2, 9 trên một đường và tâm ban đầu là 1 và 2.
+#. 1 joins the first center, 2 and 9 join the second. New centers: 1 and 5.5.
+~ 1 theo tâm thứ nhất, 2 và 9 theo tâm thứ hai. Tâm mới: 1 và 5.5.
+#. Now 2 is nearer to 1 and changes sides. New centers: 1.5 and 9.
+~ Giờ 2 gần 1 hơn nên đổi bên. Tâm mới: 1.5 và 9.
+#. Nobody changes any more. Finished.
+~ Không ai đổi nữa. Xong.
 @fig km {v:{i:0,k:3}}
 @ok v.i>=5&&Math.round(v.k)===3 ;; {i:10,k:3}
 >g Step until nothing moves any more.
@@ -145,6 +169,8 @@ $W$ always falls when $k$ grows, so its minimum is useless. Two tools:
 $$s=\frac{b-a}{\max(a,b)}$$
 Near 1: clearly at home. Near 0: on the border. Negative: probably in the wrong group. Choose the $k$ with the highest mean silhouette, and ask whether the groups make sense.
 ~ Gần 1: rõ ràng đúng nhóm. Gần 0: nằm ở ranh giới. Âm: có lẽ sai nhóm. Chọn $k$ có silhouette trung bình cao nhất, rồi tự hỏi các nhóm có ý nghĩa không.
+**By hand.** $a=2$, $b=5$: $s=\frac{5-2}5=0.6$, clearly at home. $a=4$, $b=3$: $s=\frac{3-4}4=-0.25$, the neighbor group would fit better.
+~ **Tính tay.** $a=2$, $b=5$: $s=\frac{5-2}5=0.6$, rõ ràng đúng nhóm. $a=4$, $b=3$: $s=\frac{3-4}4=-0.25$, nhóm bên cạnh hợp hơn.
 @fig bars {o:{y:[0,115],yl:'W',b:v=>[1,2,3,4].map(k=>[String(k),SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k===Math.round(v.k)?2:0])},v:{k:1},ctl:[['k','$k$',1,4,1]],eq:v=>{const W=k=>SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k=Math.round(v.k);return k>1?R`\text{from }${k-1}\text{ to }${k}:\ W\text{ falls by }\gd{${n(W(k-1)-W(k))}}`:R`W=\gd{${n(W(1))}}`}}
 @ok Math.round(v.k)===3 ;; {k:3}
 >g Where is the elbow?
@@ -166,6 +192,8 @@ These directions, the **principal components**, are the **eigenvectors** of the 
 ~ Các cột mới là **scores** $Z\mathbf v_1, Z\mathbf v_2,\dots$ Giữ lại vài cột đầu.
 Two standardized columns with correlation $r$: $\lambda=1\pm r$, in the directions $(1,1)$ and $(1,-1)$.
 ~ Hai cột đã chuẩn hóa với tương quan $r$: $\lambda=1\pm r$, theo hướng $(1,1)$ và $(1,-1)$.
+**With numbers.** Two standardized columns with $r=0.8$: $\lambda=1.8$ and $0.2$, sum 2. The first direction explains $1.8/2=90\%$ of the spread, so one column can nearly replace two.
+~ **Bằng số.** Hai cột đã chuẩn hóa với $r=0.8$: $\lambda=1.8$ và $0.2$, tổng 2. Hướng đầu giải thích $1.8/2=90\%$ độ phân tán, nên một cột gần như thay được hai cột.
 >trap Without scaling, the column with the largest unit wins. And PCA never looks at $y$: a direction with little spread can still be the important one.
 ~ Không chuẩn hóa thì cột có đơn vị lớn nhất sẽ thắng. Và PCA không hề nhìn $y$: hướng ít phân tán vẫn có thể là hướng quan trọng.
 @fig pca

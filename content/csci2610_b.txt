@@ -15,6 +15,18 @@
 ~| không kể thứ tự: **tổ hợp** |  |  |
 Why divide by $r!$? Every team of $r$ people appears $r!$ times among the ordered lists.
 ~ Vì sao chia cho $r!$? Mỗi đội $r$ người xuất hiện $r!$ lần trong các danh sách có thứ tự.
+**All four cells with $n=10$, $r=2$.**
+~ **Cả bốn ô với $n=10$, $r=2$.**
+| Question | Count |
+| president and secretary from 10 people | $10\cdot9=90$ |
+| a team of 2 from 10 people | $90/2=45$ |
+| a code with 2 digits | $10\cdot10=100$ |
+| 2 scoops from 10 flavors, doubles allowed | $\binom{11}2=55$ |
+~| Câu hỏi | Số cách |
+~| chủ tịch và thư ký từ 10 người |  |
+~| một nhóm 2 người từ 10 người |  |
+~| một mã gồm 2 chữ số |  |
+~| 2 viên kem từ 10 vị, được trùng |  |
 @fig tables {o:{t:v=>{const L=['ABC','ACB','BAC','BCA','CAB','CBA'],T=['ABD','ADB','BAD','BDA','DAB','DBA'],U=['ACD','ADC','CAD','CDA','DAC','DCA'],W=['BCD','BDC','CBD','CDB','DBC','DCB'];return[{title:'choose 3 of A, B, C, D in order',head:['{A,B,C}','{A,B,D}','{A,C,D}','{B,C,D}'],rows:L.map((_,i)=>[L[i],T[i],U[i],W[i]]),w:[9,9,9,9],hl:(i,j)=>v.g>.5?(i===0?'g':null):j===Math.round(v.c)?'b':null,dim:i=>v.g>.5&&i>0}]}},v:{g:0,c:0},ctl:[['g','ignore the order',0,1,1,['no','yes']]],eq:v=>v.g>.5?R`\binom43=\dfrac{24}{3!}=\gd{4}\text{ teams}`:R`P(4,3)=4\cdot3\cdot2=\gd{24}\text{ ordered lists}`}
 
 ## d6-stars | Identical things into boxes: stars and bars | Chia đồ giống nhau vào hộp: sao và vạch
@@ -23,6 +35,8 @@ Seven identical cookies for three children. Write the cookies as stars and put t
 $$x_1+x_2+\dots+x_n=r,\ x_i\ge0:\qquad\binom{r+n-1}{n-1}\text{ solutions}$$
 **If everybody must get at least one**, hand out one each first, then share the rest: $r\to r-n$.
 ~ **Nếu ai cũng phải có ít nhất một**, phát trước mỗi người một cái, rồi chia phần còn lại: $r\to r-n$.
+**Read one pattern.** $\star\star\,|\,\star\star\star\star\,|\,\star$ means 2, 4 and 1 cookies. There are 9 places, and you choose 2 of them for the bars: $\binom92=36$ ways. If every child must get one, only 4 cookies are left to share: $\binom62=15$.
+~ **Đọc một mẫu.** $\star\star\,|\,\star\star\star\star\,|\,\star$ nghĩa là 2, 4 và 1 cái bánh. Có 9 chỗ, và bạn chọn 2 chỗ đặt vạch: $\binom92=36$ cách. Nếu mỗi bé phải có ít nhất một cái thì chỉ còn 4 cái để chia: $\binom62=15$.
 >trap Only for **identical** things. Seven different gifts for three children: $3^7$, because each gift chooses a child.
 ~ Chỉ dùng khi đồ **giống hệt nhau**. Bảy món quà khác nhau cho ba bé: $3^7$, vì mỗi món quà chọn một bé.
 @fig stars
@@ -33,6 +47,8 @@ $$x_1+x_2+\dots+x_n=r,\ x_i\ge0:\qquad\binom{r+n-1}{n-1}\text{ solutions}$$
 ~ Hai vạch sát nhau nghĩa là phần rỗng. Bạn chọn 2 chỗ đặt vạch trong 9 chỗ: $\binom92=36$ cách.
 
 ## d6-binom | Pascal's triangle holds every binomial coefficient | Tam giác Pascal chứa mọi hệ số nhị thức
+$\binom nk$ is the number of ways to choose $k$ people from $n$. Each such number is the sum of two smaller ones:
+~ $\binom nk$ là số cách chọn $k$ người từ $n$ người. Mỗi số như vậy là tổng của hai số nhỏ hơn:
 $$\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$$
 Look at one fixed person. Teams **with** that person: choose the other $k-1$. Teams **without**: choose all $k$ from the rest.
 ~ Nhìn vào một người cố định. Đội **có** người đó: chọn thêm $k-1$ người. Đội **không có**: chọn đủ $k$ người từ số còn lại.
@@ -83,11 +99,15 @@ The whole art is to name the boxes. **Among 5 integers two have a difference div
 ~ 10 chữ cái gồm 3 S, 3 T, 2 I: $\frac{10!}{3!\,3!\,2!}=50\,400$. Cố định một S ở đầu: $\frac{9!}{2!\,3!\,2!}=15\,120$. Bằng đúng $\frac3{10}$ của tất cả, hợp lý.
 
 ## d7-cond | “Given” shrinks the world | “Biết rằng” làm thế giới thu nhỏ lại
+How likely is $E$ if you already know that $F$ happened? Look only at the cases inside $F$:
+~ $E$ có xác suất bao nhiêu khi bạn đã biết $F$ xảy ra? Chỉ nhìn vào các trường hợp nằm trong $F$:
 $$P(E\mid F)=\frac{P(E\cap F)}{P(F)}$$
 This is the **conditional probability** of $E$ given $F$. Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
 ~ Đây là **xác suất có điều kiện (conditional probability)** của $E$ khi biết $F$. Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
 **Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
 ~ **Độc lập (independent)** nghĩa là biết $F$ chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
+**By hand.** Two dice. How likely is a sum of at least 10? Without any hint: 6 of 36 pairs, so $\frac16$. Now you see that the first die shows 5. Only 6 pairs are left, and two of them work, $(5,5)$ and $(5,6)$: $\frac26=\frac13$.
+~ **Tính tay.** Hai con xúc xắc. Tổng ít nhất 10 có xác suất bao nhiêu? Khi chưa biết gì: 6 trong 36 cặp, tức $\frac16$. Giờ bạn thấy con đầu ra 5. Chỉ còn 6 cặp, và hai cặp dùng được, $(5,5)$ và $(5,6)$: $\frac26=\frac13$.
 >trap Disjoint is not independent. If $E$ and $F$ cannot happen together, then knowing $F$ tells you a lot: $E$ did not happen.
 ~ Xung khắc (disjoint) không phải là độc lập. Nếu $E$ và $F$ không thể cùng xảy ra thì biết $F$ cho bạn thông tin rất lớn: $E$ không xảy ra.
 @fig tables {o:{t:v=>[{title:'two dice',head:['','1','2','3','4','5','6'],rows:[1,2,3,4,5,6].map(i=>[i,...[1,2,3,4,5,6].map(j=>i+j)]),w:Array(7).fill(4.4),hl:(i,j)=>{if(!j)return null;const s=i+1+j,E=s===8,F=v.f>.5?(i+1===5):v.f>-1;return E&&F?'g':E?'x':F&&v.f>.5?'b':null},dim:(i,j)=>v.f>.5&&j>0&&i!==4}]},v:{f:0},ctl:[['f','given: first die is 5',0,1,1,['no','yes']]],eq:v=>v.f>.5?R`P(\text{sum }8\mid\text{first}=5)=\gd{\tfrac16}`:R`P(\text{sum }8)=\gd{\tfrac5{36}}`}
@@ -98,6 +118,14 @@ A test tells you $P(+\mid\text{ill})$. You want to know $P(\text{ill}\mid+)$. Th
 $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)}$$
 $P(F)$, what you know before the test, is called the **prior** or base rate. In the picture, compare the blue area with blue plus orange. If the illness is rare, the few false alarms of the many healthy people win.
 ~ $P(F)$, điều bạn biết trước khi xét nghiệm, gọi là **xác suất ban đầu (prior, base rate)**. Trong hình, so phần xanh với xanh cộng cam. Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
+**Count people instead of percentages.** Take 1000 people, 10% ill. The test finds 90% of the ill and wrongly alarms 10% of the healthy.
+~ **Đếm người thay vì phần trăm.** Lấy 1000 người, 10% bị bệnh. Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10% người khỏe.
+#. 100 are ill, and 90 of them test positive.
+~ 100 người bệnh, 90 người trong đó dương tính.
+#. 900 are healthy, and 90 of them test positive as well.
+~ 900 người khỏe, 90 người trong đó cũng dương tính.
+#. So 180 are positive, and only 90 of them are ill: 50%.
+~ Vậy có 180 người dương tính, chỉ 90 người thật sự bệnh: 50%.
 @fig bayes
 @ok near(v.p,.01)&&v.s>=.985 ;; {p:.01,s:.99,f:.1}
 >g Make the illness rare (1%) and the test excellent (99%). How sure is a positive result?
@@ -106,6 +134,8 @@ $P(F)$, what you know before the test, is called the **prior** or base rate. In 
 ~ Chỉ khoảng 9%. Trong 1000 người có khoảng 10 người bệnh dương tính, nhưng 99 người khỏe cũng dương tính. Hãy giảm tỉ lệ báo nhầm để thấy điều gì thật sự giúp ích.
 
 ## d7-expect | Expected values always add | Kỳ vọng luôn cộng được
+The **expected value** is the average result if you repeat the game very often. Multiply every result by its probability and add up.
+~ **Giá trị kỳ vọng (expected value)** là kết quả trung bình nếu chơi lại rất nhiều lần. Nhân mỗi kết quả với xác suất của nó rồi cộng lại.
 $$E(X)=\sum_r r\,P(X=r),\qquad E(X+Y)=E(X)+E(Y)$$
 The second rule holds **even when $X$ and $Y$ depend on each other**. So split a count into 0/1 variables (**indicators**): $E(X_i)=P(X_i=1)$, then add.
 ~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**. Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
@@ -114,6 +144,8 @@ The second rule holds **even when $X$ and $Y$ depend on each other**. So split a
 **Binomial**: $n$ independent tries with success $p$. The bar picture balances at $np$.
 ~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$. Hình cột cân bằng ở $np$.
 $$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np$$
+**By hand.** Roll 4 dice and count the sixes. Expected: $4\cdot\frac16=0.67$. Exactly one six: choose which die it is, $\binom41=4$ ways, each with chance $\frac16\cdot\left(\frac56\right)^3$. Together $0.386$.
+~ **Tính tay.** Tung 4 xúc xắc và đếm số mặt 6. Kỳ vọng: $4\cdot\frac16=0.67$. Đúng một mặt 6: chọn xem đó là con nào, $\binom41=4$ cách, mỗi cách có xác suất $\frac16\cdot\left(\frac56\right)^3$. Tổng cộng $0.386$.
 @fig binom {v:{n:10,p:.5,k:5}}
 @ok Math.round(v.n)===30&&near(v.p,.2)&&Math.round(v.k)===6 ;; {n:30,p:.2,k:6}
 >g For $n=30$, $p=0.2$, mark the expected value. How likely is exactly that number?
@@ -169,6 +201,16 @@ From one level of the tree to the next, the total work changes by the factor $a/
 ~ $a=b^d$: mọi tầng tốn như nhau, và có $\log n$ tầng: $O(n^d\log n)$.
 #. $a>b^d$: the bottom level wins: $O(n^{\log_ba})$.
 ~ $a>b^d$: tầng dưới cùng quyết định: $O(n^{\log_ba})$.
+**Three examples.**
+~ **Ba ví dụ.**
+| Method | $a,\,b,\,d$ | Compare | Result |
+| merge sort | $2,\,2,\,1$ | $2=2^1$ | $O(n\log n)$ |
+| binary search | $1,\,2,\,0$ | $1=2^0$ | $O(\log n)$ |
+| four half-size calls, linear work | $4,\,2,\,1$ | $4>2^1$ | $O(n^2)$ |
+~| Phương pháp |  | So sánh | Kết quả |
+~| sắp xếp trộn |  |  |  |
+~| tìm nhị phân |  |  |  |
+~| bốn lời gọi cỡ một nửa, việc tuyến tính |  |  |  |
 @fig rtree {v:{a:1,b:2,d:1}}
 @ok Math.round(v.a)===Math.round(v.b)**Math.round(v.d)&&Math.round(v.d)===1 ;; {a:2,b:2,d:1}
 >g With linear work ($d=1$), make every level cost the same.
@@ -177,12 +219,16 @@ From one level of the tree to the next, the total work changes by the factor $a/
 ~ Đó là merge sort: 2 nửa và trộn tuyến tính, $O(n\log n)$. Tìm kiếm nhị phân có $a=1,b=2,d=0$: các tầng cũng bằng nhau, $O(\log n)$.
 
 ## d8-ie | Inclusion–exclusion repairs double counting | Bao hàm–loại trừ sửa lỗi đếm trùng
+How many elements lie in at least one of the sets? If you simply add the sizes, the overlaps are counted more than once. So subtract and add in turn:
+~ Có bao nhiêu phần tử nằm trong ít nhất một tập? Nếu chỉ cộng kích thước thì phần chồng nhau bị đếm nhiều lần. Vì vậy trừ rồi cộng luân phiên:
 $$\begin{aligned}|A\cup B\cup C|&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\cap C|\\&\quad+|A\cap B\cap C|\end{aligned}$$
 Follow one element of the middle: counted 3 times, removed 3 times, so it must be added once again.
 ~ Theo dõi một phần tử ở giữa: được đếm 3 lần, bị trừ 3 lần, nên phải cộng lại một lần.
 **Derangements**: $n$ letters, no letter in its own envelope. All minus “at least one right”:
 ~ **Hoán vị không điểm cố định (derangement)**: $n$ lá thư, không lá nào đúng phong bì. Lấy tất cả trừ “ít nhất một lá đúng”:
 $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{e}$$
+**By hand.** How many numbers from 1 to 100 are divisible by 2, 3 or 5? Singles: $50+33+20=103$. Pairs (by 6, 10, 15): $16+10+6=32$. All three (by 30): 3. So $103-32+3=74$.
+~ **Tính tay.** Có bao nhiêu số từ 1 đến 100 chia hết cho 2, 3 hoặc 5? Từng số: $50+33+20=103$. Từng cặp (cho 6, 10, 15): $16+10+6=32$. Cả ba (cho 30): 3. Vậy $103-32+3=74$.
 @fig venn {o:{k:3,e:[['|A|+|B|+|C|',(a,b,c)=>a||b||c],['\\text{pairs are counted twice}',(a,b,c)=>a+b+c>=2],['\\text{the middle was counted 3 times, removed 3 times}',(a,b,c)=>a&&b&&c]]},eq:v=>[R`\bl{|A|+|B|+|C|}\text{ counts the overlaps too often}`,R`-|A\cap B|-|A\cap C|-|B\cap C|`,R`+\gd{|A\cap B\cap C|}\text{ goes back in}`][Math.round(v.e)]}
 
 ## d8-prac | Practice | Luyện tập
@@ -219,6 +265,8 @@ $aRb$ means: there is an arrow from $a$ to $b$. In the matrix, row $a$ and colum
 ~| đối xứng | mũi tên nào cũng có chiều về | đối xứng qua đường chéo |
 ~| phản đối xứng | không có chiều về | không có cặp 1 đối xứng nhau |
 ~| bắc cầu | đi được hai bước thì có đường tắt |  |
+**Test one relation.** On $\{1,2,3\}$ take $R=\{(1,1),(2,2),(1,2)\}$. Reflexive? No, $(3,3)$ is missing. Symmetric? No, $(2,1)$ is missing. Antisymmetric? Yes, no arrow has its return. Transitive? Yes, every two-step path stays in $R$.
+~ **Kiểm tra một quan hệ.** Trên $\{1,2,3\}$ lấy $R=\{(1,1),(2,2),(1,2)\}$. Phản xạ? Không, thiếu $(3,3)$. Đối xứng? Không, thiếu $(2,1)$. Phản đối xứng? Có, không mũi tên nào có chiều ngược lại. Bắc cầu? Có, mọi đường hai bước đều nằm trong $R$.
 >trap Antisymmetric is not “not symmetric”. The relation $=$ is both.
 ~ Phản đối xứng không phải là “không đối xứng”. Quan hệ $=$ có cả hai tính chất.
 @fig rel {v:{m:[1,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0]}}
@@ -235,6 +283,8 @@ The **equivalence class** $[a]$ is everything related to $a$. Two classes are eq
 ~ **Lớp tương đương (equivalence class)** $[a]$ gồm mọi thứ có quan hệ với $a$. Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
 Congruence mod 3 cuts $\mathbb Z$ into $[0],[1],[2]$. Drawn as a matrix sorted by class, the 1s form square blocks, so the number of pairs is the sum of the squared block sizes.
 ~ Đồng dư mod 3 cắt $\mathbb Z$ thành $[0],[1],[2]$. Vẽ thành ma trận đã sắp theo lớp, các số 1 tạo thành những khối vuông, nên số cặp bằng tổng bình phương kích thước các khối.
+**By hand.** Sort $0,1,\dots,8$ by the remainder mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$. Each number is related to the 3 members of its own class, so the relation has $9+9+9=27$ pairs.
+~ **Tính tay.** Xếp $0,1,\dots,8$ theo số dư mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$. Mỗi số có quan hệ với 3 phần tử của lớp mình, nên quan hệ có $9+9+9=27$ cặp.
 @fig tables {o:{t:v=>{const m=Math.round(v.m),S=[0,1,2,3,4,5,6,7,8].sort((a,b)=>a%m-b%m||a-b);return[{title:'0 to 8, sorted by remainder',head:['',...S],rows:S.map(a=>[a,...S.map(b=>a%m===b%m?1:'')]),w:Array(10).fill(3.6),hl:(i,j)=>j&&S[i]%m===S[j-1]%m?['b','o','g','x'][S[i]%m%4]:null}]}},v:{m:3},ctl:[['m','mod',2,4,1]],eq:v=>{const m=Math.round(v.m),c=[...Array(m)].map((_,r)=>[0,1,2,3,4,5,6,7,8].filter(x=>x%m===r).length);return R`\text{pairs}=${c.map(x=>x+'^2').join('+')}=\gd{${c.reduce((s,x)=>s+x*x,0)}}`}}
 
 ## d9-order | Partial orders are drawn from bottom to top | Thứ tự bộ phận vẽ từ dưới lên trên
@@ -248,6 +298,8 @@ A **Hasse diagram** shows only what is needed: no loops, no shortcuts, larger el
 ~ **Lớn nhất (greatest)**: đứng trên mọi phần tử. Nhiều nhất là một.
 For “divides”, the least upper bound is the lcm and the greatest lower bound the gcd.
 ~ Với quan hệ “chia hết”, chặn trên nhỏ nhất là bội chung nhỏ nhất (lcm), chặn dưới lớn nhất là ước chung lớn nhất (gcd).
+**Example.** “Divides” on $\{1,2,3,4,6\}$. Nothing in the set is above 4 or above 6, so both are maximal. Neither is above the other, so there is no greatest element. But 1 divides everything: it is the least element.
+~ **Ví dụ.** “Chia hết” trên $\{1,2,3,4,6\}$. Không gì trong tập nằm trên 4 hay trên 6, nên cả hai là cực đại. Không số nào nằm trên số kia, nên không có phần tử lớn nhất. Nhưng 1 chia hết mọi số: nó là phần tử nhỏ nhất.
 @fig graph {o:{mode:'pick',n:{1:[0,-2.7],2:[-2.6,-1],3:[0,-1],5:[2.6,-1],4:[-3.6,.8],6:[-1,.8],10:[1.8,.8],12:[-2,2.6]},e:[['1','2'],['1','3'],['1','5'],['2','4'],['2','6'],['3','6'],['2','10'],['5','10'],['4','12'],['6','12']],fill:(k,v,i)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)];return +k===s?2:+k%s===0?1:s%+k===0?3:0},q:(v,o)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)],u=K.filter(k=>+k%s===0&&+k!==s),d=K.filter(k=>s%+k===0&&+k!==s);return R`\text{above }${s}:\ \bl{${u.join(',')||R`\text{none}`}}\qquad\text{below: }${d.join(',')||R`\text{none}`}`}},v:{i:1}}
 @ok Math.round(v.i)===6 ;; {i:6}
 >g Tap a second maximal element. (12 is one.)
@@ -283,6 +335,8 @@ So the number of vertices with odd degree is always even. Edges of the usual gra
 ~ Vì vậy số đỉnh bậc lẻ luôn chẵn. Số cạnh của các đồ thị quen thuộc: $K_n$ có $\binom n2$, chu trình $C_n$ có $n$, $K_{m,n}$ có $mn$.
 **Same graph?** To prove that two graphs are isomorphic, give a matching of the vertices that keeps every edge. To disprove it, one difference is enough, such as the list of degrees.
 ~ **Có phải cùng một đồ thị?** Để chứng minh hai đồ thị đẳng cấu, đưa ra cách ghép đỉnh giữ nguyên mọi cạnh. Để bác bỏ, chỉ cần một điểm khác, ví dụ danh sách bậc.
+**Use it at once.** Can 5 people each shake hands with exactly 3 others? The degrees would add up to $5\cdot3=15$. But the sum is twice the number of edges, so it must be even. Impossible. With 6 people it is $18=2\cdot9$: 9 handshakes.
+~ **Dùng ngay.** 5 người có thể mỗi người bắt tay đúng 3 người khác không? Tổng bậc sẽ là $5\cdot3=15$. Nhưng tổng đó bằng hai lần số cạnh, nên phải chẵn. Không thể. Với 6 người thì $18=2\cdot9$: 9 lần bắt tay.
 @fig graph {o:{mode:'pick',showdeg:1,n:{A:[-3,1.6],B:[0,2.6],C:[3,1.6],D:[2,-1.8],E:[-2,-1.8]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['B','E'],['B','D']],fill:(k,v,i)=>i===Math.round(v.i)?2:0,hot:(e,v)=>e.includes('ABCDE'[Math.round(v.i)]),q:(v,o)=>{const k='ABCDE'[Math.round(v.i)];return R`\deg(${k})=\gd{${SCENES.graph.deg(o,k)}}\qquad\textstyle\sum\deg=2+4+2+3+3=14=2\cdot7`}},v:{i:1}}
 
 ## d10-euler | Every edge once: look only at the degrees | Đi qua mỗi cạnh một lần: chỉ cần nhìn bậc

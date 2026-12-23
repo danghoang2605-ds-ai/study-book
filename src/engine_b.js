@@ -31,8 +31,8 @@ const inl=s=>{const H=[];return s.replace(/`([^`]+)`|\$[^$]+\$/g,(m,c)=>'\u0001'
 const MT=[];
 /* long formulas: stack the parts, then shrink a little, so nothing is cut off */
 const fit=r=>{for(const e of r.querySelectorAll('.m')){const a=MT[e.dataset.m];if(!a||!e.clientWidth)continue;const over=()=>{let a=1e9,b=-1e9;for(const k of e.querySelectorAll('.katex-html>.katex-base')){const r=k.getBoundingClientRect();a=Math.min(a,r.left);b=Math.max(b,r.right)}return b-a>e.clientWidth+1};if(e.dataset.f){e.innerHTML=tex(a,1);e.style.fontSize='';delete e.dataset.f}if(!over())continue;e.dataset.f=1;const q=a.split(/,?\\qquad ?|,?\\quad\\Rightarrow\\quad/);if(q.length>1&&!/\\begin\{(aligned|gathered)/.test(a))e.innerHTML=tex('\\begin{gathered}'+q.map(x=>x.trim()).join('\\\\[5pt]')+'\\end{gathered}',1);for(const z of[.94,.88,.82,.76])if(over())e.style.fontSize=z+'em'}};
-const blocks=bs=>{let h='',ol=0;for(const b of bs){const[k,a,v]=b;if(k!=='li'&&ol){h+='</ol>';ol=0}
- if(k==='p')h+=`<p>${T(inl(a),v&&inl(v))}</p>`;else if(k==='m'){MT.push(a);h+=`<div class="m" data-m="${MT.length-1}">${tex(a,1)}</div>`}else if(k==='li'){if(!ol){h+='<ol class="d">';ol=1}h+=`<li>${T(inl(a),v&&inl(v))}</li>`}
+const blocks=bs=>{let h='',ol=0,no=0;/* a formula inside a list does not restart its numbers */for(const b of bs){const[k,a,v]=b;if(k==='li')no++;else if(k!=='m')no=0;if(k!=='li'&&ol){h+='</ol>';ol=0}
+ if(k==='p')h+=`<p>${T(inl(a),v&&inl(v))}</p>`;else if(k==='m'){MT.push(a);h+=`<div class="m" data-m="${MT.length-1}">${tex(a,1)}</div>`}else if(k==='li'){if(!ol){h+=`<ol class="d"${no>1?` start="${no}"`:''}>`;ol=1}h+=`<li>${T(inl(a),v&&inl(v))}</li>`}
  else if(k==='tip'||k==='trap')h+=`<p class="note"><b>${k==='tip'?U('Tip','Mẹo'):U('Common mistake','Lỗi hay gặp')}.</b> ${T(inl(a),v&&inl(v))}</p>`;
  else if(k==='code')h+=code(a);else if(k==='tab')h+=`<div class="tb"><table>${a.map((r,i)=>`<tr>${r.map((c,j)=>{const w=v?.[i]?.[j],z=T(inl(c),w&&inl(w));return i?`<td>${z}</td>`:c?`<th scope="col">${/^\s*\$[^$]+\$\s*$/.test(c)?`<span class="sr">${plain(c)}</span>`:''}${z}</th>`:'<td></td>'}).join('')}</tr>`).join('')}</table></div>`}
  return h+(ol?'</ol>':'')};

@@ -31,6 +31,8 @@ A sum, a mean, a count, a maximum, even gradient descent: all have the same thre
 @fig trace {o:{code:['cups = [12, 15, 9, 20]','total, n = 0, 0','for c in cups:','    if c < 10:','        continue','    total += c','    n += 1','print(total / n)'],st:[[1,{c:'',total:0,n:0},'start'],[2,{c:12,total:0,n:0}],[5,{c:12,total:12,n:0},'update'],[6,{c:12,total:12,n:1}],[2,{c:15,total:12,n:1}],[6,{c:15,total:27,n:2},'both updates done'],[2,{c:9,total:27,n:2}],[4,{c:9,total:27,n:2},'9 is below 10: skip this round'],[2,{c:20,total:27,n:2}],[6,{c:20,total:47,n:3},'both updates done'],[7,{c:20,total:47,n:3},'use: 47 / 3 = 15.67']]}}
 
 ## py-func | A function returns a value. Printing is not returning | Hàm trả về giá trị. In ra không phải là trả về
+A function is a small machine with a name: values go in, one result comes out.
+~ Hàm là một cỗ máy nhỏ có tên: giá trị đi vào, một kết quả đi ra.
 ```
 def mean(values):
     """Return the mean of a non-empty list."""
@@ -61,6 +63,8 @@ A - A.mean(axis=1, keepdims=True)
 A - A.mean(axis=1)
 #> (2, 3) - (2,)   error
 ```
+**With these numbers**: `A.mean(axis=0)` is `[21, 20.5, 15.5]`, three columns, three results. `A.mean(axis=1)` is `[12, 26]`, two rows, two results.
+~ **Với các số này**: `A.mean(axis=0)` là `[21, 20.5, 15.5]`, ba cột, ba kết quả. `A.mean(axis=1)` là `[12, 26]`, hai dòng, hai kết quả.
 >trap `np.std` divides by $n$, pandas `.std()` by $n-1$. For the sample sd in NumPy write `ddof=1`.
 ~ `np.std` chia cho $n$, còn `.std()` của pandas chia cho $n-1$. Muốn độ lệch chuẩn mẫu trong NumPy thì viết `ddof=1`.
 @fig tables {o:{t:v=>{const A=[[12,15,9],[30,26,22]],x=v.x>.5;return x?[{title:'A, shape (2, 3)',head:['','Mon','Tue','Wed','mean'],rows:[['Broad',...A[0],'12.0'],['Campus',...A[1],'26.0']],hl:(i,j)=>j===4?'g':j?(i?'o':'b'):null}]:[{title:'A, shape (2, 3)',head:['','Mon','Tue','Wed'],rows:[['Broad',...A[0]],['Campus',...A[1]],['mean','21.0','20.5','15.5']],hl:(i,j)=>!j?null:i===2?'g':['b','o','x'][j-1]}]}},v:{x:0},ctl:[['x','axis',0,1,1,['0','1']]],eq:v=>v.x>.5?R`\texttt{axis=1}:\ (2,3)\to\gd{(2,)}`:R`\texttt{axis=0}:\ (2,3)\to\gd{(3,)}`}
@@ -153,11 +157,15 @@ long = wide.reset_index().melt(
 @fig tables {o:{t:v=>{const L=[['Broad','Mon',12],['Broad','Tue',15],['Broad','Wed',9],['Campus','Mon',30],['Campus','Tue',26],['Campus','Wed',22]],q=Math.round(v.q),D=['Mon','Tue','Wed'];return[{title:'long',head:['stand','day','cups'],rows:L,hl:i=>i===q?'g':null},{title:'wide',head:['stand',...D],rows:['Broad','Campus'].map(s=>[s,...D.map(d=>L.find(z=>z[0]===s&&z[1]===d)[2])]),hl:(i,j)=>i*3+j-1===q&&j?'g':null,mid:1}]}},v:{q:4},ctl:[['q','row',0,5,1]],eq:v=>R`\text{one long row}=\text{one wide cell}`}
 
 ## st-center | One wild value moves the mean, not the median | Một giá trị lạ kéo trung bình, không kéo trung vị
+Two questions about a list of numbers: where is its middle, and how far do the values spread around it?
+~ Hai câu hỏi về một danh sách số: giữa của nó ở đâu, và các giá trị phân tán quanh đó bao xa?
 $$\bar x=\frac1n\sum x_i,\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$$
 The **mean** is the balance point, so a far value pulls hard. The **median** is the middle of the sorted list. It asks only for the order, so it hardly moves: it is **robust**. The **quartiles** $Q_1$ and $Q_3$ cut off the lowest and the highest quarter. Their distance, the IQR $=Q_3-Q_1$, is robust too. The sd is not.
 ~ **Trung bình (mean)** là điểm cân bằng, nên giá trị ở xa kéo rất mạnh. **Trung vị (median)** là giá trị giữa của danh sách đã sắp xếp. Nó chỉ cần thứ tự nên hầu như không dịch: nó **bền vững (robust)**. **Tứ phân vị (quartiles)** $Q_1$ và $Q_3$ cắt ra một phần tư thấp nhất và cao nhất. Khoảng cách giữa chúng, IQR $=Q_3-Q_1$, cũng robust. Độ lệch chuẩn thì không.
 **The fence rule.** Look closely at values outside $Q_1-1.5\,\text{IQR}$ and $Q_3+1.5\,\text{IQR}$.
 ~ **Quy tắc hàng rào.** Hãy xem kỹ các giá trị nằm ngoài $Q_1-1.5\,\text{IQR}$ và $Q_3+1.5\,\text{IQR}$.
+**By hand.** 9, 12, 14, 15, 20: mean 14, median 14. The distances are $-5,-2,0,1,6$, their squares add up to 66, so $s^2=66/4=16.5$ and $s=4.06$. Now change 20 to 70: the mean jumps to 24, the median is still 14.
+~ **Tính tay.** 9, 12, 14, 15, 20: trung bình 14, trung vị 14. Các khoảng cách là $-5,-2,0,1,6$, tổng bình phương là 66, nên $s^2=66/4=16.5$ và $s=4.06$. Giờ đổi 20 thành 70: trung bình nhảy lên 24, trung vị vẫn là 14.
 >trap An outlier is a question, not an error. A typing mistake: repair it. A real rare day: keep it, and report the result with and without it.
 ~ Giá trị ngoại lai (outlier) là một câu hỏi, không phải một lỗi. Gõ nhầm: sửa. Một ngày hiếm có thật: giữ lại, và báo cáo kết quả cả khi có và khi không có nó.
 @fig box
@@ -168,6 +176,8 @@ The **mean** is the balance point, so a far value pulls hard. The **median** is 
 ~ Trung bình đã rời khỏi đám đông, trung vị không nhúc nhích. z-score dùng trung bình và độ lệch chuẩn, nên một giá trị rất lớn có thể tự che mình (**masking**).
 
 ## st-corr | Correlation is the angle between two columns | Tương quan là góc giữa hai cột
+Do two columns rise and fall together? One number between $-1$ and $1$ tells you:
+~ Hai cột có cùng tăng cùng giảm không? Một con số giữa $-1$ và $1$ cho bạn biết:
 $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
 Center both columns. Each column is then an arrow with $n$ entries, and $r$ is the cosine of the angle between them. Same direction: $r=1$. Right angle: $r=0$.
 ~ Trừ trung bình của cả hai cột. Khi đó mỗi cột là một mũi tên có $n$ thành phần, và $r$ là cosin của góc giữa chúng. Cùng hướng: $r=1$. Vuông góc: $r=0$.
@@ -175,6 +185,8 @@ Covariance has the sign but awkward units. Dividing by both sds removes the unit
 ~ Hiệp phương sai (covariance) cho dấu nhưng đơn vị khó hiểu. Chia cho hai độ lệch chuẩn thì mất đơn vị, nên $-1\le r\le1$.
 Three warnings: $r$ sees only **straight** lines (a perfect U can have $r=0$), one outlier can create it, and it says nothing about **cause**.
 ~ Ba lưu ý: $r$ chỉ thấy quan hệ **thẳng** (hình chữ U hoàn hảo vẫn có thể có $r=0$), một outlier cũng có thể tạo ra nó, và nó không nói gì về **nguyên nhân**.
+**By hand.** $x=(1,2,3)$ and $y=(2,4,3)$. Centered: $(-1,0,1)$ and $(-1,1,0)$. Dot product: $1+0+0=1$. Both lengths are $\sqrt2$. So $r=\dfrac1{\sqrt2\cdot\sqrt2}=0.5$, an angle of 60°.
+~ **Tính tay.** $x=(1,2,3)$ và $y=(2,4,3)$. Sau khi trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$. Tích vô hướng: $1+0+0=1$. Cả hai độ dài là $\sqrt2$. Vậy $r=\dfrac1{\sqrt2\cdot\sqrt2}=0.5$, góc 60°.
 @fig corr
 @ok near(v.r,0,.03) ;; {r:0}
 >g Move $r$ until the two arrows form a right angle. What does the cloud look like now?
@@ -191,6 +203,8 @@ $$\text{SE}=\frac{s}{\sqrt n},\qquad \bar x\pm t^*\,\text{SE}$$
 ~ **Định lý giới hạn trung tâm**: dù từng giá trị rất lệch, các trung bình vẫn có hình chuông khi $n$ đủ lớn.
 The sd describes the **people**, the SE describes your **estimate**. More data shrinks only the SE, and to halve it you need 4 times as much.
 ~ Độ lệch chuẩn mô tả **từng cá thể**, SE mô tả **ước lượng** của bạn. Thêm dữ liệu chỉ làm nhỏ SE, và muốn giảm một nửa thì cần gấp 4 lần.
+**By hand.** 25 students, mean 60, $s=10$. SE $=10/\sqrt{25}=2$. With $t^*=2.06$ (24 df) the interval is $60\pm4.1$, so from 55.9 to 64.1. With 100 students the SE would be 1.
+~ **Tính tay.** 25 sinh viên, trung bình 60, $s=10$. SE $=10/\sqrt{25}=2$. Với $t^*=2.06$ (24 df), khoảng là $60\pm4.1$, tức từ 55.9 tới 64.1. Với 100 sinh viên thì SE là 1.
 >trap “95% confident” is about the method: in 95 of 100 repetitions such an interval catches the truth. It does not say that 95% of the data lie inside.
 ~ “Tin cậy 95%” nói về phương pháp: lặp lại 100 lần thì khoảng 95 lần khoảng này chứa giá trị thật. Nó không nói 95% dữ liệu nằm bên trong.
 @fig clt
@@ -201,6 +215,8 @@ The sd describes the **people**, the SE describes your **estimate**. More data s
 ~ $10/\sqrt{25}=2$. Từng giá trị thì rất lệch ($n=1$), nhưng ở 25 hình gần như là một cái chuông.
 
 ## cl-missing | Ask why a value is missing before you repair it | Hỏi vì sao giá trị bị thiếu trước khi sửa
+An empty cell always has a reason, and the reason decides what you may do.
+~ Một ô trống luôn có lý do, và lý do đó quyết định bạn được làm gì.
 | Name | Reason | What to do |
 | **MCAR** | pure accident | deleting is fair, you only lose rows |
 | **MAR** | explained by a column you have | fill in with help of that column |
@@ -255,6 +271,8 @@ Other leaks: a column that is only known **after** the event, the same person in
 ~ Chỉ dùng số của phần train, các ngày test có $z$ trên 5. Đó là điều bất ngờ bạn cần thấy trước khi dùng thật.
 
 ## viz-choose | The types of the variables choose the chart | Kiểu biến quyết định loại biểu đồ
+Do not start with a chart type. Start with the question.
+~ Đừng bắt đầu từ loại biểu đồ. Hãy bắt đầu từ câu hỏi.
 | Question | Chart |
 | one number: what shape? | histogram |
 | one category: how many? | sorted bars |

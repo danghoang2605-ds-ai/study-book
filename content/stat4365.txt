@@ -55,6 +55,8 @@ rng.normal(14, 4, 5)    # 5 random days
 ~ Mỗi đầu vào có đúng một mũi tên, nên đây là hàm số. Một quan hệ thì có thể có hai mũi tên xuất phát từ cùng số 60.
 
 ## p2-sim | Too hard to compute? Play the game many times | Khó tính quá? Chơi thử thật nhiều lần
+How likely is at least one six in four rolls? Let the computer play 10,000 games and count:
+~ Tung bốn lần thì khả năng có ít nhất một mặt 6 là bao nhiêu? Cho máy chơi 10,000 ván rồi đếm:
 ```
 rng = np.random.default_rng(1)
 rolls = rng.integers(1, 7, size=(10000, 4))
@@ -68,6 +70,8 @@ How exact is it? The standard error of a share is
 $$\sqrt{\hat p(1-\hat p)/n}$$
 With $n=10\,000$ that is $0.005$. For one more digit you need 100 times as many games.
 ~ Với $n=10\,000$ là $0.005$. Muốn chính xác thêm một chữ số thì cần gấp 100 lần số ván.
+**Compare with the exact answer.** No six in four rolls has the chance $(5/6)^4=0.482$. So at least one six: $0.518$. The simulation should land within about $\pm0.01$ of it.
+~ **So với đáp án chính xác.** Không có mặt 6 nào trong bốn lần tung có xác suất $(5/6)^4=0.482$. Vậy ít nhất một mặt 6: $0.518$. Mô phỏng nên rơi trong khoảng $\pm0.01$ quanh số này.
 @fig curve {v:{n:2},ctl:[['n','games $10^n$',1,4,.05]],o:(()=>{const u=rng(5),P=1-(5/6)**4,S=[];let w=0;for(let i=1;i<=10000;i++){let k=0;for(let j=0;j<4;j++)if(u()<1/6)k=1;w+=k;S.push(w/i)}return{S,P,x:[1,4],y:[.2,.85],xl:'\\log_{10}n',yl:'\\text{share}',q:500,f:[(x,v)=>x<=v.n+.001?S[Math.max(0,Math.round(10**x)-1)]:NaN,x=>P+2*Math.sqrt(P*(1-P)/10**x),x=>P-2*Math.sqrt(P*(1-P)/10**x),x=>P],c:[0,1,1,2],w:[2.4,1.5,1.5,1.4],d:['','5 5','5 5','2 4']}})(),eq:(v,o)=>{const m=Math.round(10**v.n);return R`n=${m}:\quad\hat p=\bl{${o.S[m-1].toFixed(3)}}\qquad\text{exact }\gd{${o.P.toFixed(3)}}`}}
 @ok v.n>3.9 ;; {n:4}
 >g Play 10,000 games and watch the share settle down.
@@ -188,6 +192,8 @@ It is simple and explains itself, but it does not understand “not good”, iro
 ~ Tự đọc 20 văn bản và so sánh. Không kiểm tra như vậy thì bạn không biết con số nghĩa là gì.
 #. Between two groups, compare means with a standard error or a permutation test.
 ~ Khi so hai nhóm, so trung bình kèm sai số chuẩn hoặc kiểm định hoán vị.
+**By hand.** “great latte but cold”: great $+2$, cold $-1$, the other words 0. Sum $+1$, divided by 4 words: $0.25$, slightly positive.
+~ **Tính tay.** “great latte but cold”: great $+2$, cold $-1$, các từ khác 0. Tổng $+1$, chia cho 4 từ: $0.25$, hơi tích cực.
 @fig tables {o:{t:v=>{const n=v.n>.5;return[{title:'lexicon scores',head:['review','simple','negation'],rows:[['great latte','+2','+2'],['not good','+1','-1'],['cold and awful','-3','-3'],['not awful at all','-2','+2']],hl:(i,j)=>j===(n?2:1)?((i===1||i===3)?(n?'g':'o'):'b'):null}]}},v:{n:0},ctl:[['n','method',0,1,1,['simple','with negation']]],eq:v=>v.n>.5?R`\gd{\text{all four signs are right}}`:R`\og{\text{two of four signs are wrong}}`}
 
 ## p4-prac | Practice | Luyện tập
@@ -251,6 +257,8 @@ It is simple and explains itself, but it does not understand “not good”, iro
 ~ “Trong mọi ngày đông khách” cho biết mẫu số: $10+30=40$ ngày đông, nên $10/40=25\%$. Trong crosstab với mưa ở dòng, cần `normalize="columns"`.
 
 ## st-dist | Correlation compares columns, distance compares rows | Tương quan so các cột, khoảng cách so các dòng
+Which two customers are alike? You need a number for “how far apart are two rows”.
+~ Hai khách hàng nào giống nhau? Bạn cần một con số cho “hai dòng cách nhau bao xa”.
 | Name | Formula | Good for |
 | **Euclid** | $\sqrt{\sum(a_j-b_j)^2}$ | the usual straight line |
 | **Manhattan** | $\sum\lvert a_j-b_j\rvert$ | one odd column matters less |
@@ -262,6 +270,8 @@ It is simple and explains itself, but it does not understand “not good”, iro
 **Scale first.** Income in dollars and age in years: without scaling, the distance is only the income.
 ~ **Chuẩn hóa trước.** Thu nhập tính bằng đô la và tuổi tính bằng năm: không chuẩn hóa thì khoảng cách chỉ là thu nhập.
 $$z=\frac{x-\bar x}{s}$$
+**By hand**, for $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$. Euclid: $\sqrt{3^2+4^2}=5$. Manhattan: $3+4=7$. Cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$. So the points are far apart, but they point in almost the same direction.
+~ **Tính tay** cho $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$. Euclid: $\sqrt{3^2+4^2}=5$. Manhattan: $3+4=7$. Cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$. Vậy hai điểm cách xa nhau nhưng gần như cùng hướng.
 @fig dist
 @ok (()=>{const c=dot(v.a,v.b)/(len(v.a)*len(v.b)||1);return c>.99&&len(sub(v.a,v.b))>2.4})() ;; {a:[4,2],b:[1.5,.75]}
 >g Put the points far apart (more than 2.4) but with cosine 1.
@@ -331,6 +341,8 @@ $$z=\frac{x-\bar x}{s}$$
 ~ $(5-2)/5=0.6$: đúng nhóm. $(3-4)/4=-0.25$: hợp với nhóm kia hơn.
 
 ## ts-trend | A series is trend plus season plus rest | Chuỗi thời gian là xu hướng cộng mùa vụ cộng phần còn lại
+Daily sales go up and down for several reasons at once. Take them apart:
+~ Doanh số hằng ngày lên xuống vì nhiều lý do cùng lúc. Tách chúng ra:
 $$y_t=T_t+S_t+R_t$$
 The **moving average** over one full period removes the season: every window of 7 days contains one Monday, one Tuesday, and so on. What is left is the trend.
 ~ **Trung bình trượt** trên đúng một chu kỳ loại bỏ mùa vụ: mỗi cửa sổ 7 ngày chứa đúng một thứ Hai, một thứ Ba, v.v. Phần còn lại là xu hướng.
@@ -359,6 +371,8 @@ A high bar at $k=7$ means: this Friday is like last Friday. Bars inside $\pm1.96
 ~ Cột cao tại $k=7$ nghĩa là: thứ Sáu này giống thứ Sáu trước. Những cột nằm trong $\pm1.96/\sqrt n$ có thể chỉ là may rủi.
 **Beat the simple forecast.** “Same as one week ago” (seasonal naive) is a strong baseline. Test on the **last** weeks and never shuffle time.
 ~ **Hãy thắng dự báo đơn giản.** “Giống tuần trước” (seasonal naive) là mốc so sánh rất mạnh. Kiểm tra trên các tuần **cuối cùng** và không bao giờ xáo thời gian.
+**By hand.** Take 1, 3, 1, 3. The mean is 2, the distances are $-1,1,-1,1$, and their squares add up to 4. Moved by one day: three products, all $-1$, so $r_1=-3/4$. Moved by two days: two products, both $+1$, so $r_2=2/4$. The series repeats every two days.
+~ **Tính tay.** Lấy 1, 3, 1, 3. Trung bình là 2, các khoảng cách là $-1,1,-1,1$, tổng bình phương là 4. Dời một ngày: ba tích, đều bằng $-1$, nên $r_1=-3/4$. Dời hai ngày: hai tích, đều bằng $+1$, nên $r_2=2/4$. Chuỗi lặp lại sau mỗi hai ngày.
 @fig ts {o:{m:1},v:{k:1}}
 @ok Math.round(v.k)===7 ;; {k:7}
 >g Which lag remembers best?
@@ -367,6 +381,8 @@ A high bar at $k=7$ means: this Friday is like last Friday. Bars inside $\pm1.96
 ~ Bảy, rồi lại 14 và 21. Ở giữa thì ngày thường bị so với cuối tuần, nên cột chuyển sang âm.
 
 ## sql-query | SQL: say what you want, in this order | SQL: nói điều bạn muốn, theo thứ tự này
+“Which stands sell the most on dry days?” One query answers it:
+~ “Quầy nào bán nhiều nhất vào ngày khô ráo?” Một câu truy vấn trả lời:
 ```
 SELECT stand, COUNT(*) AS n, AVG(cups) AS mean
 FROM sales

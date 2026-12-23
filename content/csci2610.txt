@@ -4,6 +4,16 @@
 $$p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p$$
 The last form is the **contrapositive**: same truth table, often easier to prove. The **converse** $q\to p$ is a different statement.
 ~ Dạng cuối là **phản đảo (contrapositive)**: cùng bảng chân trị, thường dễ chứng minh hơn. **Mệnh đề đảo (converse)** $q\to p$ là một câu khác hẳn.
+**The four sentences side by side.** “If it rains ($p$), I bring an umbrella ($q$).”
+~ **Bốn câu đặt cạnh nhau.** “Nếu trời mưa ($p$) thì tôi mang ô ($q$).”
+| Name | Sentence | Same as the original? |
+| contrapositive | No umbrella, so it does not rain. | yes |
+| converse | Umbrella, so it rains. | no |
+| inverse | No rain, so no umbrella. | no |
+~| Tên | Câu | Cùng nghĩa câu gốc? |
+~| phản đảo | Không mang ô, vậy trời không mưa. | có |
+~| đảo | Mang ô, vậy trời mưa. | không |
+~| phản | Trời không mưa, vậy không mang ô. | không |
 >trap The negation of $p\to q$ is **not** another “if”. It is $p\land\neg q$: it rained and there was no umbrella.
 ~ Phủ định của $p\to q$ **không phải** là một câu “nếu” khác. Nó là $p\land\neg q$: trời mưa và không có ô.
 @fig truth {o:{v:['p','q'],c:[['\\neg p\\lor q',(p,q)=>!p||q],['\\neg q\\to\\neg p',(p,q)=>q||!p,2],['q\\to p',(p,q)=>!q||p],['p\\to q',(p,q)=>!p||q]]}}
@@ -14,12 +24,16 @@ The last form is the **contrapositive**: same truth table, often easier to prove
 ~ $p$ đúng và $q$ sai. So các cột: $\neg p\lor q$ và phản đảo giống nhau ở mọi dòng, còn mệnh đề đảo thì không.
 
 ## d1-demorgan | De Morgan: “not” flips “and” into “or” | De Morgan: “không” biến “và” thành “hoặc”
+What is the opposite of “A and B”, and of “A or B”? Move the “not” inside, and the connecting word changes.
+~ Phủ định của “A và B”, của “A hoặc B” là gì? Đưa chữ “không” vào trong thì từ nối đổi theo.
 $$\neg(p\land q)\equiv\neg p\lor\neg q,\qquad \neg(p\lor q)\equiv\neg p\land\neg q$$
 “Not both” means that at least one is missing. “Neither” means that both are missing. The same rule works for quantifiers, because “for all” is a long “and” and “there exists” a long “or”:
 ~ “Không phải cả hai” nghĩa là thiếu ít nhất một. “Không cái nào” nghĩa là thiếu cả hai. Quy tắc này đúng cả với lượng từ, vì “với mọi” là một chuỗi “và” dài, “tồn tại” là một chuỗi “hoặc” dài:
 $$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$$
 To negate nested quantifiers, flip every quantifier, keep the order, and negate the inside.
 ~ Muốn phủ định lượng từ lồng nhau: đổi mọi lượng từ, giữ nguyên thứ tự, rồi phủ định phần bên trong.
+**In use.** “Not ($x>3$ and $y<5$)” is “$x\le3$ or $y\ge5$”. And the opposite of $\forall x\,\exists y\,(x+y=0)$ is $\exists x\,\forall y\,(x+y\ne0)$: there is an $x$ for which no $y$ works.
+~ **Dùng thử.** “Không ($x>3$ và $y<5$)” là “$x\le3$ hoặc $y\ge5$”. Còn phủ định của $\forall x\,\exists y\,(x+y=0)$ là $\exists x\,\forall y\,(x+y\ne0)$: có một $x$ mà không $y$ nào dùng được.
 >trap “Not all students passed” does not mean “all students failed”. One failure is enough.
 ~ “Không phải mọi sinh viên đều đậu” không có nghĩa “mọi sinh viên đều rớt”. Chỉ cần một người rớt.
 @fig truth {o:{v:['p','q'],c:[['p\\land q',(p,q)=>p&&q],['\\neg(p\\land q)',(p,q)=>!(p&&q),2.1],['\\neg p\\lor\\neg q',(p,q)=>!p||!q,2.2],['\\neg p\\land\\neg q',(p,q)=>!p&&!q,2.2]]}}
@@ -102,6 +116,8 @@ A function gives every input exactly one output. **One-to-one**: different input
 ~ Chứng minh toàn ánh: lấy $y$ bất kỳ và **tìm** một $x$ trong miền xác định sao cho $f(x)=y$.
 The codomain matters. $f(n)=2n+1$ is one-to-one on $\mathbb Z$, but not onto $\mathbb Z$: nothing gives 0.
 ~ Tập đích rất quan trọng. $f(n)=2n+1$ là đơn ánh trên $\mathbb Z$ nhưng không toàn ánh lên $\mathbb Z$: không số nào cho ra 0.
+**Both proofs for** $f(x)=2x+1$ on the real numbers. One-to-one: $2a+1=2b+1$ gives $2a=2b$, so $a=b$. Onto: for any $y$ take $x=\frac{y-1}2$, then $f(x)=y$. For $y=10$ that is $x=4.5$, and this is why it fails on the integers.
+~ **Cả hai chứng minh cho** $f(x)=2x+1$ trên số thực. Đơn ánh: $2a+1=2b+1$ cho $2a=2b$, nên $a=b$. Toàn ánh: với $y$ bất kỳ, lấy $x=\frac{y-1}2$, khi đó $f(x)=y$. Với $y=10$ thì $x=4.5$, và đó là lý do nó không toàn ánh trên số nguyên.
 @fig map
 @ok SCENES.map.is(v,o).i&&SCENES.map.is(v,o).s ;; {m:[2,0,1]}
 >g Tap the numbers to move their arrows until $f$ is a bijection.
@@ -110,6 +126,8 @@ The codomain matters. $f(n)=2n+1$ is one-to-one on $\mathbb Z$, but not onto $\m
 ~ Với hai tập hữu hạn cùng số phần tử, đơn ánh và toàn ánh luôn đi cùng nhau. Với 3 phần tử, có $3!=6$ song ánh trong $3^3=27$ hàm.
 
 ## d2-sums | A few sums and one trick cover most problems | Vài công thức tổng và một mẹo là đủ cho đa số bài
+Three long sums have a short answer. Learn these, and most others can be built from them.
+~ Ba tổng dài có đáp án ngắn. Nhớ ba cái này thì ghép ra được phần lớn các tổng khác.
 $$\sum_{k=1}^nk=\frac{n(n+1)}2,\qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad \sum_{k=0}^nr^k=\frac{r^{n+1}-1}{r-1}$$
 The first one is a staircase: two copies fit together into an $n\times(n+1)$ rectangle.
 ~ Công thức đầu là một cầu thang: hai bản ghép lại thành hình chữ nhật $n\times(n+1)$.
@@ -166,6 +184,8 @@ To **disprove**: suppose $x^2\le Cx$ for all $x>k$. Divide by $x$: $x\le C$ for 
 ~ Có nhiều cặp dùng được, ví dụ $C=4$, $k=5$. $C$ lớn hơn thì bắt đầu sớm hơn. Với $C=1$ thì không bao giờ được.
 
 ## d3-ladder | The growth ladder, and how to count steps | Thang tăng trưởng, và cách đếm số bước
+How fast does the work grow when the input gets longer? These are the usual speeds, from slowest to fastest growth.
+~ Khi đầu vào dài ra thì khối lượng việc tăng nhanh cỡ nào? Đây là các tốc độ thường gặp, từ tăng chậm nhất tới nhanh nhất.
 $$1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n!$$
 In a sum the larger term wins. In a product you multiply. $\Theta$ means “same step of the ladder”: both $O$ and $\Omega$.
 ~ Trong tổng, số hạng lớn hơn thắng. Trong tích thì nhân. $\Theta$ nghĩa là “cùng một nấc thang”: vừa $O$ vừa $\Omega$.
@@ -181,6 +201,8 @@ In a sum the larger term wins. In a product you multiply. $\Theta$ means “same
 ~| tìm nhị phân, danh sách đã sắp xếp |  |
 ~| sắp xếp nổi bọt và chèn | tới $n(n-1)/2$ phép so sánh |
 ~| sắp xếp trộn |  |
+**With numbers.** A double loop over $n$ items, followed by one single loop, takes $n^2+n$ steps. For $n=1000$ that is $1\,000\,000+1000$: the single loop hardly counts, so $\Theta(n^2)$. Sorting with $n\log_2n$ needs only about $10\,000$ steps.
+~ **Bằng số.** Hai vòng lặp lồng nhau trên $n$ phần tử, rồi thêm một vòng đơn, tốn $n^2+n$ bước. Với $n=1000$ là $1\,000\,000+1000$: vòng đơn gần như không đáng kể, nên $\Theta(n^2)$. Sắp xếp với $n\log_2n$ chỉ cần khoảng $10\,000$ bước.
 @fig curve {v:{n:4},ctl:[['n','$n$',1,20,1]],o:{x:[1,20],y:[0,100],xl:'n',f:[x=>x*Math.log2(x),x=>x*x,x=>2**x,x=>x],c:[0,2,1,3],lab:[()=>[R`\bl{n\log_2n}`,17,69,'',-30,-12],()=>[R`\gd{n^2}`,9,81,'',22,0],()=>[R`\og{2^n}`,6.4,84,'',-20,0],()=>['n',18,18,'',0,14]],dots:v=>[[v.n,v.n*Math.log2(v.n),0],[v.n,v.n*v.n,2],[v.n,2**v.n,1],[v.n,v.n,3]]},eq:v=>{const m=Math.round(v.n);return R`n=${m}:\quad n\log_2n=${Math.round(m*Math.log2(m))}\quad n^2=\gd{${m*m}}\quad 2^n=\og{${2**m}}`}}
 
 ## d3-binary | Binary search throws away half each time | Tìm kiếm nhị phân bỏ đi một nửa mỗi lần
@@ -224,6 +246,8 @@ The remainder is never negative: $-11=3\cdot(-4)+1$, so $-11\bmod3=1$.
 ~ Số dư không bao giờ âm: $-11=3\cdot(-4)+1$, nên $-11\bmod3=1$.
 Jump by $a$ on a clock with $m$ hours. You visit **every** hour exactly when $\gcd(a,m)=1$. Then some multiple of $a$ hits 1, and that multiple is the **inverse** of $a$.
 ~ Nhảy từng bước $a$ trên đồng hồ $m$ giờ. Bạn đi qua **mọi** giờ đúng khi $\gcd(a,m)=1$. Khi đó có một bội của $a$ rơi vào 1, và số lần nhảy đó là **nghịch đảo (inverse)** của $a$.
+**Reduce early, by hand.** $17\cdot29\bmod12$: 17 leaves 5 and 29 leaves 5, so $5\cdot5=25$, which leaves 1. The long way gives the same: $493=41\cdot12+1$.
+~ **Rút gọn sớm, tính tay.** $17\cdot29\bmod12$: 17 dư 5 và 29 dư 5, nên $5\cdot5=25$, dư 1. Đi đường dài cũng ra vậy: $493=41\cdot12+1$.
 >trap You may cancel $c$ from $ac\equiv bc\pmod m$ only if $\gcd(c,m)=1$. $2\cdot1\equiv2\cdot4\pmod6$, but $1\not\equiv4$.
 ~ Chỉ được giản ước $c$ trong $ac\equiv bc\pmod m$ khi $\gcd(c,m)=1$. $2\cdot1\equiv2\cdot4\pmod6$, nhưng $1\not\equiv4$.
 @fig clock {v:{m:7,a:3,k:2}}
@@ -234,6 +258,8 @@ Jump by $a$ on a clock with $m$ hours. You visit **every** hour exactly when $\g
 ~ $5\cdot3=15\equiv1$, nên $\bar3=5$. Muốn giải $3x\equiv4$ thì nhân với 5: $x\equiv20\equiv6\pmod7$.
 
 ## d4-euclid | Euclid finds the gcd, and backwards it finds inverses | Euclid tìm gcd, chạy ngược thì tìm được nghịch đảo
+You want the largest number that divides both $a$ and $b$. Replace the larger number by a remainder, again and again, until 0 is left.
+~ Bạn muốn tìm số lớn nhất chia hết cả $a$ và $b$. Cứ thay số lớn hơn bằng một số dư, lặp lại cho tới khi còn 0.
 $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 Whatever divides $a$ and $b$ also divides $a-qb$, the remainder. So the gcd survives every step, while the numbers shrink fast.
 ~ Số nào chia hết cả $a$ và $b$ thì cũng chia hết $a-qb$, tức là số dư. Vì vậy gcd được giữ nguyên qua mỗi bước, còn các số thì nhỏ đi rất nhanh.
@@ -242,6 +268,14 @@ Run it backwards to write the gcd as $sa+tb$ (Bézout). If $a$ and $m$ are **rel
 $$\begin{aligned}1&=16-3\cdot5\\&=16-3(37-2\cdot16)=7\cdot16-3\cdot37\end{aligned}$$
 So $16\cdot7\equiv1\pmod{37}$, and $\overline{16}=7$.
 ~ Vậy $16\cdot7\equiv1\pmod{37}$, và $\overline{16}=7$.
+**Where do these lines come from?** Go forwards first and keep every remainder:
+~ **Các dòng trên từ đâu ra?** Trước hết đi xuôi và giữ lại mọi số dư:
+#. $37=2\cdot16+5$, so $5=37-2\cdot16$.
+~ $37=2\cdot16+5$, nên $5=37-2\cdot16$.
+#. $16=3\cdot5+1$, so $1=16-3\cdot5$.
+~ $16=3\cdot5+1$, nên $1=16-3\cdot5$.
+#. Put the first into the second: $1=16-3\,(37-2\cdot16)$. Count the 16s: $1+6=7$.
+~ Thế dòng đầu vào dòng hai: $1=16-3\,(37-2\cdot16)$. Đếm số lần 16: $1+6=7$.
 @fig trace {o:{code:['def gcd(a, b):','    while b != 0:','        a, b = b, a % b','    return a'],st:[[0,{a:252,b:198}],[2,{a:198,b:54},'252 = 1 times 198 + 54'],[2,{a:54,b:36},'198 = 3 times 54 + 36'],[2,{a:36,b:18},'54 = 1 times 36 + 18'],[2,{a:18,b:0},'36 = 2 times 18 + 0'],[3,{a:18,b:0},'the last nonzero remainder: gcd = 18']]}}
 
 ## d4-fermat | Huge powers collapse mod a prime | Lũy thừa khổng lồ thu nhỏ lại theo mod số nguyên tố
@@ -253,6 +287,10 @@ If $m$ is not prime, square repeatedly: $a,a^2,a^4,a^8,\dots$, reduce each time,
 ~ Nếu $m$ không nguyên tố thì bình phương liên tiếp: $a,a^2,a^4,a^8,\dots$, rút gọn mỗi lần, rồi nhân những cái cần.
 **RSA** uses it: with $n=pq$ and $ed\equiv1\pmod{(p-1)(q-1)}$, everybody can compute $C=M^e\bmod n$, but only the owner of $d$ gets back $M=C^d\bmod n$.
 ~ **RSA** dùng ý này: với $n=pq$ và $ed\equiv1\pmod{(p-1)(q-1)}$, ai cũng tính được $C=M^e\bmod n$, nhưng chỉ người có $d$ mới lấy lại được $M=C^d\bmod n$.
+**By hand.** $3^{100}\bmod7$: the exponent counts mod 6, and $100=16\cdot6+4$. So $3^{100}\equiv3^4=81\equiv4$.
+~ **Tính tay.** $3^{100}\bmod7$: số mũ tính theo mod 6, và $100=16\cdot6+4$. Vậy $3^{100}\equiv3^4=81\equiv4$.
+**A tiny RSA.** $p=3$, $q=11$: $n=33$ and $(p-1)(q-1)=20$. Take $e=3$, $d=7$, because $21\equiv1\pmod{20}$. The message $M=4$ is sent as $4^3=64\equiv31$, and $31^7\bmod33$ is 4 again.
+~ **RSA tí hon.** $p=3$, $q=11$: $n=33$ và $(p-1)(q-1)=20$. Lấy $e=3$, $d=7$, vì $21\equiv1\pmod{20}$. Tin nhắn $M=4$ được gửi thành $4^3=64\equiv31$, và $31^7\bmod33$ lại ra 4.
 >trap Reduce the **exponent** mod $p-1$, not mod $p$: $3^{10}\pmod7$ is $3^{4}$, because $10\equiv4\pmod6$.
 ~ Rút gọn **số mũ** theo mod $p-1$, không phải mod $p$: $3^{10}\pmod7$ là $3^{4}$, vì $10\equiv4\pmod6$.
 @fig clock {o:{pow:1,max:16},v:{m:7,a:3,k:2}}
@@ -291,6 +329,14 @@ Two facts make all dominoes fall: the **first** one falls, and **each one** knoc
 ~ Bước quy nạp: giả sử $P(k)$ với **một $k$ bất kỳ** (giả thiết quy nạp, IH) rồi chứng minh $P(k+1)$.
 You never prove $P(k)$ itself. You prove the arrow $P(k)\to P(k+1)$.
 ~ Bạn không chứng minh $P(k)$. Bạn chứng minh mũi tên $P(k)\to P(k+1)$.
+**A complete proof.** Claim: $1+3+5+\dots+(2n-1)=n^2$.
+~ **Một chứng minh trọn vẹn.** Khẳng định: $1+3+5+\dots+(2n-1)=n^2$.
+#. Basis, $n=1$: the left side is 1, the right side is $1^2=1$.
+~ Cơ sở, $n=1$: vế trái là 1, vế phải là $1^2=1$.
+#. Assume the first $k$ odd numbers add up to $k^2$. The next odd number is $2k+1$.
+~ Giả sử $k$ số lẻ đầu tiên cộng lại bằng $k^2$. Số lẻ tiếp theo là $2k+1$.
+#. Add it: $k^2+2k+1=(k+1)^2$. That is the claim for $k+1$.
+~ Cộng nó vào: $k^2+2k+1=(k+1)^2$. Đó chính là khẳng định cho $k+1$.
 >trap Do not assume “$P(k)$ for all $k$”. That is the claim itself.
 ~ Đừng giả sử “$P(k)$ với mọi $k$”. Đó chính là điều cần chứng minh.
 @fig dom

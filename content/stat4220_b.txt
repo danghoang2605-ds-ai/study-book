@@ -11,12 +11,18 @@ To build one, shift the first row by one place in each new row. Then randomize: 
 ~ $k^2=16$ lần chạy làm thay việc của bố trí $4\times4\times4$ với 64 lần. Cái giá: phải giả định ngày, tài xế và nghiệm thức không tương tác.
 
 ## s6-table | Three sums of squares of the same kind | Ba tổng bình phương cùng một kiểu
+Every value is the overall level, plus a row effect, a column effect, a letter effect and noise:
+~ Mỗi giá trị là mức chung, cộng hiệu ứng dòng, hiệu ứng cột, hiệu ứng chữ cái và nhiễu:
 $$y_{ijl}=\eta+\alpha_i+\beta_j+\tau_l+\varepsilon_{ijl},\qquad (i,j,l)\in S$$
 $S$ is the set of the $k^2$ runs that really happened. Rows, columns and letters each get SS $=k\sum(\text{mean}-\bar y_{\cdots})^2$ on $k-1$ df.
 ~ $S$ là tập $k^2$ lần chạy thực sự có. Dòng, cột và chữ đều có SS $=k\sum(\text{trung bình}-\bar y_{\cdots})^2$ với $k-1$ df.
 $$\text{residual df}=(k^2-1)-3(k-1)=(k-1)(k-2)$$
 The residual subtracts three means and gives the grand mean back **twice**: $r=y-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot l}+2\bar y_{\cdots}$.
 ~ Phần dư trừ đi ba trung bình và trả lại trung bình chung **hai lần**: $r=y-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}-\bar y_{\cdot\cdot l}+2\bar y_{\cdots}$.
+**By hand**, for the square in the picture. Letter A stands in the cells 18, 20, 19, 21, so its mean is 19.5. In the same way B has 23.5, C has 23 and D has 26.5. The grand mean is 23.125.
+~ **Tính tay** cho hình vuông trong hình. Chữ A nằm ở các ô 18, 20, 19, 21, nên trung bình là 19.5. Tương tự B có 23.5, C có 23 và D có 26.5. Trung bình chung là 23.125.
+The distances to it are $-3.625,\ 0.375,\ -0.125,\ 3.375$. Their squares add up to 24.6875, so SS $=4\cdot24.6875=98.75$ on 3 df.
+~ Khoảng cách tới đó là $-3.625,\ 0.375,\ -0.125,\ 3.375$. Tổng bình phương là 24.6875, nên SS $=4\cdot24.6875=98.75$ với 3 df.
 >trap The letter means must be collected from all over the square. Mark the cells of one letter before you add.
 ~ Trung bình của mỗi chữ phải gom từ khắp hình vuông. Hãy đánh dấu các ô của một chữ trước khi cộng.
 @fig latin {o:{k:4,fix:[...Array(16).keys()]},v:{hi:1},ctl:[['hi','letter',1,4,1,['A','B','C','D']]],eq:v=>{const y=[18,22,21,25,23,20,26,24,22,27,19,25,28,25,24,21],g=SCENES.latin.base.g,h=Math.round(v.hi),q=y.filter((_,i)=>g[i]===h);return R`\bar y_{${'ABCD'[h-1]}}=\dfrac{${q.join('+')}}{4}=\gd{${n(mean(q))}}\qquad\bar y_{\cdots}=23.13`}}
@@ -59,6 +65,8 @@ Only 2 teas fit into one tasting, but there are 4 teas. In a **balanced incomple
 $$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
 Both come from counting twice. First: the number of cups, by blocks or by treatments. Second: treatment A has $r$ blocks with $k-1$ partners each, and it meets each of the $t-1$ others $\lambda$ times.
 ~ Cả hai đến từ việc đếm hai lần. Thứ nhất: số tách trà, đếm theo khối hoặc theo nghiệm thức. Thứ hai: nghiệm thức A có $r$ khối, mỗi khối $k-1$ bạn cùng khối, và nó gặp mỗi loại trong $t-1$ loại kia $\lambda$ lần.
+**With numbers.** 4 teas, 2 per tasting, 6 tastings. Cups: $6\cdot2=12=4\,r$, so every tea is tasted $r=3$ times. Partners: $3\cdot1=3=\lambda\cdot3$, so every pair meets $\lambda=1$ time. Both are whole numbers: fine.
+~ **Bằng số.** 4 loại trà, mỗi lượt nếm 2 loại, 6 lượt. Số cốc: $6\cdot2=12=4\,r$, nên mỗi loại được nếm $r=3$ lần. Số lần gặp: $3\cdot1=3=\lambda\cdot3$, nên mỗi cặp gặp nhau $\lambda=1$ lần. Cả hai đều nguyên: ổn.
 >trap If $r$ or $\lambda$ is not a whole number, the design is impossible. Whole numbers alone do not prove that it exists.
 ~ Nếu $r$ hoặc $\lambda$ không nguyên thì thiết kế không thể có. Nhưng số nguyên chưa chứng minh được là nó tồn tại.
 @fig bibd {o:{t:7,B:[[0,1,3],[1,2,4],[2,3,5],[3,4,6],[4,5,0],[5,6,1],[6,0,2]]}}
@@ -126,6 +134,8 @@ A $2^3$ design runs all 8 corners of a cube. Every effect uses **all 8 runs**: t
 $$\text{effect}=\bar y_+-\bar y_-=\frac{\sum(\text{sign}\times y)}{N/2}=2\hat\beta,\qquad \operatorname{Var}=\frac{4\sigma^2}{N}$$
 All columns are perpendicular, so each effect is computed alone. Changing one factor at a time would need more runs, and would never see an interaction.
 ~ Các cột đều vuông góc với nhau, nên mỗi hiệu ứng tính riêng được. Thay đổi từng yếu tố một thì tốn nhiều lần chạy hơn và không bao giờ thấy tương tác.
+**By hand**, the effect of $A$ in the picture. The four runs with $A=+$ gave 72, 83, 68, 80, mean 75.75. The four with $A=-$ gave 60, 52, 54, 45, mean 52.75. The effect is $75.75-52.75=23$.
+~ **Tính tay** hiệu ứng của $A$ trong hình. Bốn lần chạy có $A=+$ cho 72, 83, 68, 80, trung bình 75.75. Bốn lần có $A=-$ cho 60, 52, 54, 45, trung bình 52.75. Hiệu ứng là $75.75-52.75=23$.
 >trap Divide by $N/2$, not by $N$. And predict with **half** the effect: $\hat y=\bar y+\sum\frac12(\text{effect})(\text{sign})$.
 ~ Chia cho $N/2$, không phải $N$. Và khi dự đoán thì dùng **một nửa** hiệu ứng: $\hat y=\bar y+\sum\frac12(\text{hiệu ứng})(\text{dấu})$.
 @fig cube
@@ -136,11 +146,15 @@ All columns are perpendicular, so each effect is computed alone. Changing one fa
 ~ $AC=10$. Các đỉnh vàng là nơi $A$ và $C$ cùng dấu, hai cạnh chéo nhau của khối. Hiệu ứng chính là hai mặt đối diện, tương tác là các cặp chéo.
 
 ## s8-int | An interaction says how one effect changes another | Tương tác cho biết hiệu ứng này đổi theo yếu tố kia ra sao
+How much does $B$ help when $A$ is high, and how much when $A$ is low? Half of that difference is the interaction. ME is a main effect, and $\mid A^+$ means “only the runs with $A$ high”:
+~ $B$ giúp được bao nhiêu khi $A$ cao, và bao nhiêu khi $A$ thấp? Một nửa chênh lệch đó là tương tác. ME là hiệu ứng chính, còn $\mid A^+$ nghĩa là “chỉ các lần chạy có $A$ cao”:
 $$\text{INT}(A,B)=\tfrac12\big[\text{ME}(B\mid A^+)-\text{ME}(B\mid A^-)\big],\qquad \text{ME}(B\mid A^\pm)=\text{ME}(B)\pm\text{INT}(A,B)$$
 **Synergistic**: both lines go the same way, one steeper. **Antagonistic**: they go opposite ways, so the best level of $B$ depends on $A$.
 ~ **Cùng chiều (synergistic)**: hai đường cùng hướng, một đường dốc hơn. **Ngược chiều (antagonistic)**: hai đường ngược hướng, nên mức tốt nhất của $B$ phụ thuộc vào $A$.
 The words can change when you swap the axes, so draw both plots.
 ~ Kết luận có thể đổi khi đổi trục, nên hãy vẽ cả hai hình.
+**With numbers.** Raising $B$ adds 10 when $A$ is high and 2 when $A$ is low. Then $\text{ME}(B)=\frac12(10+2)=6$ and $\text{INT}(A,B)=\frac12(10-2)=4$. Check: $6+4=10$ and $6-4=2$. Both positive, so synergistic.
+~ **Bằng số.** Tăng $B$ làm kết quả thêm 10 khi $A$ cao và thêm 2 khi $A$ thấp. Khi đó $\text{ME}(B)=\frac12(10+2)=6$ và $\text{INT}(A,B)=\frac12(10-2)=4$. Kiểm tra: $6+4=10$ và $6-4=2$. Cả hai đều dương, nên là cùng chiều (synergistic).
 @fig inter {v:{p:[0,8],q:[1,12],r:[0,10],s:[1,11]}}
 @ok (()=>{const e=SCENES.inter.E(v);return near(e.B,2)&&near(e.AB,3)})() ;; {p:[0,9],q:[1,8],r:[0,6],s:[1,11]}
 >g Build a picture with $B=2$ and $A\times B=3$.
@@ -156,6 +170,8 @@ Noise lies on a line through the origin. Points far above the line through the s
 ~ Nhiễu nằm trên một đường qua gốc. Những điểm nằm cao hẳn so với đường đi qua các điểm nhỏ là hiệu ứng thật (active).
 Three habits of nature help you: low orders matter more (**hierarchy**), few effects matter (**sparsity**), and an interaction usually has an active parent (**heredity**).
 ~ Ba thói quen của tự nhiên giúp bạn: bậc thấp quan trọng hơn (**hierarchy**), chỉ ít hiệu ứng quan trọng (**sparsity**), và tương tác thường có ít nhất một yếu tố cha mẹ quan trọng (**heredity**).
+**Where does a point go?** There are $I=7$ effects. The largest, $A=23$, has rank $i=7$: $0.5+0.5\cdot\frac{6.5}7=0.964$, and the normal table gives 1.80. So $A$ is drawn at $(1.80,\,23)$. In R: `qnorm(0.964)`.
+~ **Một điểm được vẽ ở đâu?** Có $I=7$ hiệu ứng. Hiệu ứng lớn nhất, $A=23$, có hạng $i=7$: $0.5+0.5\cdot\frac{6.5}7=0.964$, và bảng chuẩn cho 1.80. Vậy $A$ được vẽ tại $(1.80,\,23)$. Trong R: `qnorm(0.964)`.
 @fig halfn {o:{e:{A:23,B:-5,C:1.5,AB:1.5,AC:10,BC:0,ABC:.5}}}
 @ok Math.round(v.k)===3 ;; {k:3}
 >g Declare effects active one by one until the remaining points lie on the line.
@@ -205,6 +221,8 @@ Four factors need 16 runs. Run only 8: take the full design for $A,B,C$ and set 
 ~ Bốn yếu tố cần 16 lần chạy. Chỉ chạy 8 thôi: lấy thiết kế đầy đủ cho $A,B,C$ rồi đặt $D=ABC$. Giờ có những cột **giống hệt nhau**. Các hiệu ứng đó bị **alias**: một con số ước lượng tổng của chúng.
 More replicates of the same 8 runs do not help. The columns stay identical.
 ~ Lặp lại đúng 8 lần chạy đó nhiều hơn cũng không giúp được. Các cột vẫn giống nhau.
+**Check two runs.** $A=+,B=+,C=-$: then $D=ABC=-$. So $AB=+$ and $CD=(-)(-)=+$. Now $A=+,B=-,C=-$: then $D=+$. So $AB=-$ and $CD=(-)(+)=-$. The two signs agree in every run.
+~ **Kiểm tra hai lần chạy.** $A=+,B=+,C=-$: khi đó $D=ABC=-$. Vậy $AB=+$ và $CD=(-)(-)=+$. Giờ $A=+,B=-,C=-$: khi đó $D=+$. Vậy $AB=-$ và $CD=(-)(+)=-$. Hai dấu trùng nhau ở mọi lần chạy.
 @fig signs {v:{c:0}}
 @ok ['AB','CD'].includes(o.cols[Math.round(v.c)]) ;; {c:4}
 >g Tap the columns until you find the twin of $AB$.
@@ -239,6 +257,8 @@ Two designs with the same resolution? Compare the **wordlength patterns** $(A_3,
 ~ Hai thiết kế cùng độ phân giải? So **mẫu độ dài từ (wordlength pattern)** $(A_3,A_4,\dots)$. Thiết kế có ít từ ngắn hơn có **minimum aberration** và tốt hơn.
 A gift: any $R-1$ factors form a complete design. In the picture, look at the 4 runs with $ABC=+$ from above, from the front or from the side: you always see a full square.
 ~ Một món quà: bất kỳ $R-1$ yếu tố nào cũng tạo thành thiết kế đầy đủ. Trong hình, nhìn 4 lần chạy có $ABC=+$ từ trên, từ trước hay từ bên cạnh: luôn thấy một hình vuông đủ bốn góc.
+**Example.** $D=AB$ and $E=AC$ gave the words $ABD$, $ACE$ and $BCDE$. Their lengths are 3, 3, 4. The shortest is 3, so the resolution is III, and the pattern is $(A_3,A_4)=(2,1)$.
+~ **Ví dụ.** $D=AB$ và $E=AC$ cho các từ $ABD$, $ACE$ và $BCDE$. Độ dài của chúng là 3, 3, 4. Từ ngắn nhất dài 3, nên độ phân giải là III, và mẫu độ dài là $(A_3,A_4)=(2,1)$.
 @fig cube {o:{half:'ABC'},v:{e:0},eq:v=>{const w=['A','B','C','AB','AC','BC','ABC'][Math.round(v.e)],t={A:'BC',B:'AC',C:'AB',AB:'C',AC:'B',BC:'A',ABC:'I'}[w];return R`2^{3-1},\ I=ABC:\quad\gd{${w}=${t}}`}}
 
 ## s9-more | Untangle aliases with a few new runs | Gỡ alias bằng vài lần chạy mới
@@ -292,6 +312,8 @@ $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ is the **experimental** error (pot), 
 ~ $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ là sai số **thí nghiệm** (chậu), $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ là sai số **quan sát** (cây). Hai cây cùng chậu có hiệp phương sai $\sigma_\epsilon^2$, nên không độc lập.
 **Fixed or random?** Ask: would other levels do just as well? Other pots, yes: random. Other fertilizers, no: fixed.
 ~ **Cố định hay ngẫu nhiên?** Hãy hỏi: dùng mức khác có được không? Chậu khác thì được: ngẫu nhiên (random). Phân bón khác thì không: cố định (fixed).
+**With numbers.** The fertilizer gives 20 on average. One pot stands in a good place: $+1.5$. Two of its plants add their own luck, $-0.4$ and $+0.7$. You measure $21.1$ and $22.2$. Both are above 20 for the **same** reason, the pot.
+~ **Bằng số.** Loại phân này cho trung bình 20. Một chậu được đặt chỗ tốt: $+1.5$. Hai cây trong chậu có thêm may rủi riêng, $-0.4$ và $+0.7$. Bạn đo được $21.1$ và $22.2$. Cả hai đều trên 20 vì **cùng một** lý do: cái chậu.
 @fig nested {v:{r:3,n:4,sp:2.4,so:.8}}
 @ok v.sp<.06&&v.r>=3 ;; {sp:0,r:3}
 >g Set the pot sd to 0. What happens to the orange pot means?
@@ -300,6 +322,8 @@ $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ is the **experimental** error (pot), 
 ~ Chúng thẳng hàng. Chỉ khi đó 12 cây mới hành xử như 12 quan sát độc lập. Trong mọi trường hợp khác, đếm số cây sẽ làm nhiễu trông nhỏ hơn thực tế.
 
 ## s10-f | Divide by the pot row, not by the plant row | Chia cho dòng chậu, không chia cho dòng cây
+There are two noise rows in the table. Which one belongs under the treatment? Look at what each row estimates:
+~ Trong bảng có hai dòng nhiễu. Dòng nào phải đứng dưới nghiệm thức? Hãy xem mỗi dòng ước lượng cái gì:
 | Source | df | Expected mean square |
 | Treatment | $t-1$ | $\sigma_\eta^2+n\sigma_\epsilon^2+\text{effects}$ |
 | Experimental error (pots) | $t(r-1)$ | $\sigma_\eta^2+n\sigma_\epsilon^2$ |

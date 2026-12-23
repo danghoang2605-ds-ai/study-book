@@ -206,6 +206,8 @@ Any function is allowed as a column: $\sin x$ for a yearly rhythm, $\ln x$, a se
 ~ Parabol. Bước từ đường thẳng lên parabol bỏ gần hết phần dư, còn bậc ba gần như không thêm gì.
 
 ## m8-qr | QR: write down what Gram–Schmidt did | QR: ghi lại những gì Gram–Schmidt đã làm
+Gram–Schmidt turned the columns of $A$ into perpendicular ones. Keep the new columns in $Q$, and the numbers you used on the way in $R$:
+~ Gram–Schmidt đã biến các cột của $A$ thành các cột vuông góc. Giữ các cột mới trong $Q$, và các con số đã dùng trên đường đi trong $R$:
 $$A=QR,\qquad Q\text{ has perpendicular unit columns},\qquad R\text{ is upper triangular}$$
 **By hand**, for $A$ with columns $\mathbf a_1=(3,4)$ and $\mathbf a_2=(5,10)$:
 ~ **Bằng tay**, với $A$ có các cột $\mathbf a_1=(3,4)$ và $\mathbf a_2=(5,10)$:

@@ -3,6 +3,8 @@ Three plants mean three dimensions, one axis per plant. The columns of $X$ are t
 ~ Ba cây nghĩa là ba chiều, mỗi cây một trục. Các cột của $X$ là hai mũi tên trong không gian đó, $\one=(1,1,1)$ và $\vx=(1,2,3)$. Mọi hỗn hợp của chúng lấp đầy một tấm phẳng: **không gian cột (column space)**.
 It is the menu of possible outputs. $A\mathbf x=\mathbf b$ can be solved exactly when $\mathbf b$ is on the menu. Fitting a model means choosing one item from it.
 ~ Đó là thực đơn các kết quả có thể có. $A\mathbf x=\mathbf b$ giải được đúng khi $\mathbf b$ có trong thực đơn. Khớp mô hình nghĩa là chọn một món trong đó.
+**Is a target on the sheet?** The outputs are $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, so the two steps between neighbors must be equal. $(2,4,6)$ has steps 2 and 2: on the sheet. $(1,3,2)$ has steps 2 and $-1$: not on it.
+~ **Một mục tiêu có nằm trên tấm phẳng không?** Đầu ra là $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, nên hai bước giữa các số cạnh nhau phải bằng nhau. $(2,4,6)$ có bước 2 và 2: nằm trên tấm. $(1,3,2)$ có bước 2 và $-1$: không nằm trên đó.
 @fig sheet {v:{y:[2.5,2,1.5],tg:1},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
 @ok len(sub(v.y,fit3(v.b0,v.b1)))<.01 ;; {b0:3,b1:-.5}
 >g Hit the target $(2.5,2,1.5)$ exactly. Drag the picture to turn it.
@@ -29,6 +31,8 @@ For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ the whole plane lands on one line, 
 ~ Với $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, cả mặt phẳng rơi xuống một đường thẳng, và mọi bội của $(-2,1)$ rơi về 0.
 To find it, reduce $A$. Each free variable gives one basis vector: set that variable to 1, the other free ones to 0, and solve.
 ~ Muốn tìm nó, khử $A$. Mỗi ẩn tự do cho một vector cơ sở: đặt ẩn đó bằng 1, các ẩn tự do khác bằng 0, rồi giải.
+**By hand**, for this $A$: subtract twice row 1 from row 2 and get $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. So $x_1=-2x_2$, and $x_2$ is free. Set $x_2=1$: the basis vector is $(-2,1)$. Check: $1\cdot(-2)+2\cdot1=0$.
+~ **Tính tay** cho ma trận $A$ này: lấy dòng 2 trừ hai lần dòng 1, được $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. Vậy $x_1=-2x_2$, và $x_2$ tự do. Đặt $x_2=1$: vectơ cơ sở là $(-2,1)$. Kiểm tra: $1\cdot(-2)+2\cdot1=0$.
 @fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
 @ok v.t>.99 ;; {t:1}
 >g Apply $A$ and watch the plane collapse.
@@ -53,6 +57,16 @@ Let $A$ be $m\times n$ with $r$ pivots.
 ~ **Định lý hạng–số khuyết (rank–nullity)**: $r+(n-r)=n$. Mỗi cột hoặc là cột pivot hoặc là cột tự do.
 The row space is perpendicular to the null space, because $A\mathbf x=\mathbf 0$ says exactly that every row dotted with $\mathbf x$ is 0.
 ~ Không gian dòng vuông góc với không gian không, vì $A\mathbf x=\mathbf 0$ nói đúng điều này: mọi dòng nhân vô hướng với $\mathbf x$ đều bằng 0.
+**One matrix, all four.** $A=\begin{bmatrix}1&2&1\\2&4&3\end{bmatrix}$ reduces to $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$, so $m=2$, $n=3$, $r=2$.
+~ **Một ma trận, đủ bốn không gian.** $A=\begin{bmatrix}1&2&1\\2&4&3\end{bmatrix}$ khử thành $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$, nên $m=2$, $n=3$, $r=2$.
+#. $\operatorname{Col}(A)$: columns 1 and 3 of the original, $(1,2)$ and $(1,3)$.
+~ $\operatorname{Col}(A)$: cột 1 và 3 của ma trận gốc, $(1,2)$ và $(1,3)$.
+#. $\operatorname{Row}(A)$: $(1,2,0)$ and $(0,0,1)$.
+~ $\operatorname{Row}(A)$: $(1,2,0)$ và $(0,0,1)$.
+#. $\operatorname{Nul}(A)$: $x_2$ is free, which gives $(-2,1,0)$. Dimension $3-2=1$.
+~ $\operatorname{Nul}(A)$: $x_2$ tự do, cho ra $(-2,1,0)$. Số chiều $3-2=1$.
+#. $\operatorname{Nul}(A^T)$: dimension $2-2=0$, only $\mathbf 0$.
+~ $\operatorname{Nul}(A^T)$: số chiều $2-2=0$, chỉ có $\mathbf 0$.
 >trap Never take the pivot columns of the reduced matrix as a basis of $\operatorname{Col}(A)$. Row operations change the column space. Go back to the original columns.
 ~ Đừng lấy các cột pivot của ma trận đã rút gọn làm cơ sở của $\operatorname{Col}(A)$. Phép biến đổi dòng làm đổi không gian cột. Hãy quay lại lấy cột ban đầu.
 @fig dims
@@ -67,6 +81,8 @@ The classic failure in statistics: three brands, an intercept, **and** a 0/1 col
 ~ Lỗi kinh điển trong thống kê: ba nhãn hiệu, một hệ số chặn, **và** một cột 0/1 cho mỗi nhãn. Các cột nhãn cộng lại đúng bằng cột số 1, tức là $\one=A+B+C$. Bốn cột nhưng hạng chỉ là 3.
 Move $t$: the recipe $\bb$ changes, the predictions do not. $X^TX$ has no inverse, and the data can never tell you which recipe is right. The repair is to drop one column (a baseline) or to add a rule such as “effects sum to 0”.
 ~ Kéo $t$: công thức $\bb$ đổi, dự đoán không đổi. $X^TX$ không có nghịch đảo, và dữ liệu không bao giờ cho biết công thức nào đúng. Cách sửa: bỏ một cột (làm mốc so sánh, baseline) hoặc thêm quy tắc như “tổng các hiệu ứng bằng 0”.
+**With numbers.** The recipe is (intercept, A, B, C). With $(0,5,10,6)$ the brands get $5$, $10$, $6$. With $(5,0,5,1)$ they get $5+0$, $5+5$, $5+1$: again $5$, $10$, $6$. Nothing in the data can tell the two apart.
+~ **Bằng số.** Công thức là (hệ số chặn, A, B, C). Với $(0,5,10,6)$ các hãng nhận $5$, $10$, $6$. Với $(5,0,5,1)$ chúng nhận $5+0$, $5+5$, $5+1$: vẫn là $5$, $10$, $6$. Không có gì trong dữ liệu phân biệt được hai công thức.
 @fig brand {ctl:[['t','$t$',0,10,.5]],eq:v=>R`\bb=(\og{${n(v.t)}},\,\og{${n(5-v.t)}},\,\og{${n(10-v.t)}},\,\og{${n(6-v.t)}})`}
 @ok near(v.t,6) ;; {t:6}
 >g Make the coefficient of brand C equal to 0.
@@ -106,6 +122,8 @@ A unit square becomes a parallelogram whose sides are the columns of $A$. Its ar
 $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$$
 The sign says whether the plane was flipped over (look at the F). Zero means that the plane was squashed flat, so $A$ has no inverse.
 ~ Dấu cho biết mặt phẳng có bị lật không (nhìn chữ F). Bằng 0 nghĩa là mặt phẳng bị ép dẹt, nên $A$ không có nghịch đảo.
+**With numbers.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: a shape with area 4 becomes one with area 20. $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: the second column is 3 times the first, so everything lands on one line.
+~ **Bằng số.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: hình có diện tích 4 sẽ thành diện tích 20. $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: cột thứ hai gấp 3 lần cột thứ nhất, nên mọi thứ rơi lên một đường thẳng.
 @fig warp {drag:['p','q'],eq:v=>R`\det A=${par(v.p[0])}(${n(v.q[1])})-${par(v.q[0])}(${n(v.p[1])})=\gd{${n(det(v.p,v.q))}}`}
 @ok near(det(v.p,v.q),0)&&len(v.p)>.4&&len(v.q)>.4 ;; {p:[2,1],q:[3,1.5]}
 >g Squash the plane flat: make the determinant 0.
@@ -124,6 +142,11 @@ For a triangular matrix the determinant is the product of the diagonal. So reduc
 ~ Nhân một dòng với $c$: định thức nhân với $c$.
 Why does the first one change nothing? It slides one side of the parallelogram along the other. Base and height stay the same.
 ~ Vì sao bước đầu không đổi gì? Vì nó trượt một cạnh của hình bình hành dọc theo cạnh kia. Đáy và chiều cao vẫn như cũ.
+**By hand.**
+~ **Tính tay.**
+$$\begin{bmatrix}1&2&1\\2&5&3\\1&4&6\end{bmatrix}\to\begin{bmatrix}1&2&1\\0&1&1\\0&2&5\end{bmatrix}\to\begin{bmatrix}1&2&1\\0&1&1\\0&0&3\end{bmatrix}$$
+Only multiples of rows were added, so nothing changed: $\det=1\cdot1\cdot3=3$.
+~ Ta chỉ cộng bội của dòng này vào dòng khác, nên không gì thay đổi: $\det=1\cdot1\cdot3=3$.
 >trap $\det(2A)$ is not $2\det A$. All $n$ rows are doubled, so it is $2^n\det A$. And $\det(A+B)$ is not $\det A+\det B$. But $\det(AB)=\det A\det B$ always holds.
 ~ $\det(2A)$ không phải $2\det A$. Cả $n$ dòng đều nhân đôi nên nó là $2^n\det A$. Còn $\det(A+B)$ không bằng $\det A+\det B$. Nhưng $\det(AB)=\det A\det B$ luôn đúng.
 @fig warp {v:{p:[2,0],q:[0,1.5],k:0},drag:[],ctl:[['k','slide the top',-2,2,.25]],eq:v=>{v.q=[v.k,1.5];return R`\det\begin{bmatrix}2&${n(v.k)}\\0&1.5\end{bmatrix}=2(1.5)-${par(v.k)}(0)=\gd{3}`}}
@@ -169,6 +192,8 @@ Most arrows turn when a matrix acts on them. A few special ones stay on their ow
 $$A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0$$
 $\mathbf v$ is an **eigenvector**, the stretch $\lambda$ is its **eigenvalue**. In these directions the matrix acts like a plain number, and that makes hard questions easy.
 ~ $\mathbf v$ là **vector riêng (eigenvector)**, độ giãn $\lambda$ là **trị riêng (eigenvalue)**. Theo các hướng này, ma trận hành xử như một con số bình thường, nhờ vậy câu hỏi khó thành dễ.
+**Test two arrows** for $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ points somewhere else: no eigenvector. $A(1,-1)=(1,-1)$ is the same arrow again: an eigenvector with $\lambda=1$.
+~ **Thử hai mũi tên** với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ chỉ sang hướng khác: không phải vectơ riêng. $A(1,-1)=(1,-1)$ vẫn là mũi tên đó: vectơ riêng với $\lambda=1$.
 @fig eig {v:{th:15}}
 @ok near(v.th,45,.6) ;; {th:45}
 >g Turn the blue arrow until $A\mathbf x$ lies on the same line and is three times as long.
@@ -203,6 +228,14 @@ Then $A$ is called **diagonalizable**. Read it as three motions: go to eigenvect
 ~ Khi đó $A$ gọi là **chéo hóa được (diagonalizable)**. Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại. Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
 In the long run the largest $|\lambda|$ wins. If $|\lambda|<1$, that part dies out.
 ~ Về lâu dài, $|\lambda|$ lớn nhất thắng. Phần nào có $|\lambda|<1$ sẽ tắt dần.
+**By hand.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ has $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$. What is $A^3(2,-1)$?
+~ **Tính tay.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ có $\lambda=5$ với $(1,1)$ và $\lambda=2$ với $(1,-2)$. $A^3(2,-1)$ bằng bao nhiêu?
+#. Split: $(2,-1)=1\,(1,1)+1\,(1,-2)$.
+~ Tách: $(2,-1)=1\,(1,1)+1\,(1,-2)$.
+#. Stretch each part three times: $5^3(1,1)+2^3(1,-2)$.
+~ Kéo giãn mỗi phần ba lần: $5^3(1,1)+2^3(1,-2)$.
+#. Add: $(125+8,\ 125-16)=(133,\,109)$. No matrix was multiplied.
+~ Cộng: $(125+8,\ 125-16)=(133,\,109)$. Không phải nhân ma trận nào.
 >trap Not every matrix has enough eigenvectors. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has only one direction, so it cannot be diagonalized. A rotation has none at all (complex eigenvalues).
 ~ Không phải ma trận nào cũng đủ vector riêng. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ chỉ có một hướng nên không chéo hóa được. Phép quay thì không có hướng nào (trị riêng phức).
 @fig curve {v:{k:0},ctl:[['k','$k$',0,8,1]],o:{x:[0,8.4],y:[0,1.6],xl:'k',f:[x=>Math.pow(1.05,x),x=>Math.pow(.6,x)],c:[0,1],lab:[()=>[R`\bl{1.05^k}`,7,1.41,'',0,-18],()=>[R`\og{0.6^k}`,3.2,.2,'',26,-14]],dots:v=>[[v.k,1.05**v.k,0,9],[v.k,.6**v.k,1,9]]},eq:v=>R`D^{${Math.round(v.k)}}=\begin{bmatrix}\bl{${(1.05**v.k).toFixed(3)}}&0\\0&\og{${(.6**v.k).toFixed(3)}}\end{bmatrix}`}
@@ -215,6 +248,9 @@ Why perpendicular? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mat
 ~ Vì sao vuông góc? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$. Nếu $\lambda_1\ne\lambda_2$ thì chỉ có $\mathbf v_1\cdot\mathbf v_2=0$ là khớp.
 Every covariance matrix is symmetric, so its best directions always form a right angle. That is PCA.
 ~ Mọi ma trận hiệp phương sai (covariance) đều đối xứng, nên các hướng chính của nó luôn vuông góc. Đó là PCA.
+**With numbers.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has $\lambda=3$ with $(1,1)$ and $\lambda=1$ with $(1,-1)$. Their dot product is $1-1=0$. Divide by the length $\sqrt2$ and you have $Q$:
+~ **Bằng số.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ có $\lambda=3$ với $(1,1)$ và $\lambda=1$ với $(1,-1)$. Tích vô hướng của chúng là $1-1=0$. Chia cho độ dài $\sqrt2$ là được $Q$:
+$$Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad D=\begin{bmatrix}3&0\\0&1\end{bmatrix}$$
 @fig eig {o:{A:[[2.5,-.866],[-.866,1.5]]},v:{th:20}}
 @ok near(v.th,150,.6)||near(v.th,60,.6) ;; {th:150}
 >g Find one eigenvector, then add 90° and look again.
@@ -270,6 +306,8 @@ At the best point the leftover $\vr=\vy-b\va$ is perpendicular to $\va$. Write t
 $$\va\cdot(\vy-b\va)=0\ \Rightarrow\ b=\frac{\va\cdot\vy}{\va\cdot\va}$$
 Nothing can beat it: any other point $\mathbf q$ on the line makes a right triangle, and $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ is larger.
 ~ Không điểm nào tốt hơn: mọi điểm $\mathbf q$ khác trên đường tạo thành tam giác vuông, và $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ luôn lớn hơn.
+**By hand.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. The closest point is $(4,2)$, the leftover is $(-1,2)$. Check: $(2,1)\cdot(-1,2)=0$.
+~ **Tính tay.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. Điểm gần nhất là $(4,2)$, phần dư là $(-1,2)$. Kiểm tra: $(2,1)\cdot(-1,2)=0$.
 @fig proj {ctl:[['b','$b$',-.5,2,.05]],eq:v=>{const r=sub(v.y,mul(v.b,v.a));return R`\|\vr\|^2=\og{${n(dot(r,r))}}\qquad\va\cdot\vr=${n(dot(v.a,r))}`}}
 @ok near(v.b,1,.02) ;; {b:1}
 >g Shrink the orange square as far as it goes. Watch the second number.
@@ -283,6 +321,14 @@ Now two columns, $\one$ and $\vx$, and three plants with $\vy=(1,3,2)$. The smal
 The leftover must be perpendicular to the whole sheet, so to **both** columns. That is one line of matrix algebra, the **normal equations**:
 ~ Phần dư phải vuông góc với cả tấm phẳng, tức là với **cả hai** cột. Viết bằng ma trận chỉ một dòng, gọi là **phương trình chuẩn (normal equations)**:
 $$\begin{aligned}X^T(\vy-X\bh)&=\mathbf 0\\X^TX\,\bh&=X^T\vy\\\bh&=(X^TX)^{-1}X^T\vy\end{aligned}$$
+**By hand**, for $\vx=(1,2,3)$ and $\vy=(1,3,2)$:
+~ **Tính tay** cho $\vx=(1,2,3)$ và $\vy=(1,3,2)$:
+#. Collect the dot products: $3b_0+6b_1=6$ and $6b_0+14b_1=13$.
+~ Gom các tích vô hướng: $3b_0+6b_1=6$ và $6b_0+14b_1=13$.
+#. Second minus twice the first: $2b_1=1$, so $b_1=0.5$ and $b_0=1$.
+~ Phương trình hai trừ hai lần phương trình đầu: $2b_1=1$, nên $b_1=0.5$ và $b_0=1$.
+#. Fit $(1.5,\,2,\,2.5)$, leftover $(-0.5,\,1,\,-0.5)$. It adds up to 0, and dotted with $\vx$ it gives $-0.5+2-1.5=0$.
+~ Giá trị khớp $(1.5,\,2,\,2.5)$, phần dư $(-0.5,\,1,\,-0.5)$. Tổng của nó bằng 0, và tích vô hướng với $\vx$ là $-0.5+2-1.5=0$.
 @fig sheet {v:{cols:0,dat:1,mini:1,b0:2.8,b1:-.9},ctl:[['b0',R`$\beta_0$`,-1,4,.05],['b1',R`$\beta_1$`,-1.5,1.5,.05]],eq:v=>{const r=sub(v.y,fit3(v.b0,v.b1));return lines([R`\one\cdot\vr=${n(dot([1,1,1],r))}\qquad\mathbf x\cdot\vr=${n(dot([1,2,3],r))}`,R`\|\vr\|^2=\og{${n(dot(r,r))}}`])}}
 @ok near(v.b0,1,.02)&&near(v.b1,.5,.02) ;; {b0:1,b1:.5}
 >g Make both dot products 0.
@@ -296,6 +342,8 @@ For $x=(1,2,3,4,5)$ and $y=(3,4,8,9,11)$ the normal equations are
 $$\bl{5b_0+15b_1=35}\qquad\gd{15b_0+55b_1=126}$$
 They cross at $(0.7,\,2.1)$, so $\hat y=0.7+2.1x$. But the lines are almost parallel, so the crossing is delicate. Now subtract $m$ from every $x$ before fitting.
 ~ Chúng cắt nhau ở $(0.7,\,2.1)$, nên $\hat y=0.7+2.1x$. Nhưng hai đường gần song song nên giao điểm rất nhạy. Giờ hãy trừ $m$ khỏi mọi $x$ trước khi khớp.
+**Where do the numbers come from?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$. **Solve:** second minus 3 times the first gives $10b_1=21$, so $b_1=2.1$. Then $5b_0=35-31.5=3.5$, so $b_0=0.7$.
+~ **Các con số từ đâu ra?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$. **Giải:** phương trình hai trừ 3 lần phương trình đầu cho $10b_1=21$, nên $b_1=2.1$. Khi đó $5b_0=35-31.5=3.5$, nên $b_0=0.7$.
 @fig cross {v:{s:0,m:[5,15,35],k:[15,55,126],view:[3.4,2.1,10,6.2]},ctl:[['s','$m$',0,5,.25]],eq:v=>{const s=v.s;v.m=[5,15-5*s,35];v.k=[15-5*s,55-30*s+5*s*s,126-35*s];return R`X^TX=${mat([[5,15-5*s],[15-5*s,55-30*s+5*s*s]])}\quad\mathbf b=${tv([.7+2.1*s,2.1])}`}}
 @ok near(v.s,3) ;; {s:3}
 >g Make the two lines perpendicular.
@@ -309,6 +357,8 @@ With perpendicular basis vectors every weight is one simple division, and projec
 $$\mathbf w_1=\mathbf a_1,\qquad \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1$$
 What remains is the part of $\mathbf a_2$ that $\mathbf a_1$ cannot explain. Divide by the lengths to get $Q$. Then $A=QR$, and least squares becomes the easy triangle $R\hat{\mathbf x}=Q^T\mathbf b$.
 ~ Phần còn lại là phần của $\mathbf a_2$ mà $\mathbf a_1$ không giải thích được. Chia cho độ dài để được $Q$. Khi đó $A=QR$, và bình phương tối thiểu thành hệ tam giác dễ $R\hat{\mathbf x}=Q^T\mathbf b$.
+**By hand.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. The weight is $\frac{3+1}{1+1}=2$, so $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Check: $(1,1)\cdot(1,-1)=0$.
+~ **Tính tay.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. Trọng số là $\frac{3+1}{1+1}=2$, nên $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Kiểm tra: $(1,1)\cdot(1,-1)=0$.
 >trap The formula “add the projections” works **only** for a perpendicular basis. For any other basis use the normal equations.
 ~ Công thức “cộng các hình chiếu” **chỉ** đúng với cơ sở vuông góc. Với cơ sở khác, dùng phương trình chuẩn.
 @fig proj {v:{lock:1,b:1,sq:0},drag:['a','y'],eq:v=>{const b=dot(v.a,v.y)/(dot(v.a,v.a)||1),r=sub(v.y,mul(b,v.a));return R`\mathbf w_2=\vy-${n(b)}\,\va=\og{${tv(r)}}\qquad\mathbf w_2\cdot\va=${n(dot(r,v.a))}`}}
@@ -345,6 +395,8 @@ The same point has different coordinates in different bases. $\{\mathbf x\}_{\ma
 Put the basis vectors into the columns of $P_{\mathcal B}$. Then
 ~ Xếp các vector cơ sở vào cột của $P_{\mathcal B}$. Khi đó
 $$\mathbf x=P_{\mathcal B}\{\mathbf x\}_{\mathcal B},\qquad \{\mathbf x\}_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x$$
+**By hand.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. To find the coordinates of $(4,3)$, solve $2c_1+c_2=4$ and $c_1+c_2=3$. Subtract: $c_1=1$, so $c_2=2$. Walk it: $(2,1)+2\,(1,1)=(4,3)$.
+~ **Tính tay.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. Muốn tìm tọa độ của $(4,3)$, giải $2c_1+c_2=4$ và $c_1+c_2=3$. Trừ đi: $c_1=1$, nên $c_2=2$. Đi thử: $(2,1)+2\,(1,1)=(4,3)$.
 >trap $P_{\mathcal B}$ goes **from** $\mathcal B$ **to** standard, although it is built from standard numbers. Test with $(1,0)$: the output is $\mathbf b_1$, a standard vector.
 ~ $P_{\mathcal B}$ đi **từ** $\mathcal B$ **sang** tọa độ chuẩn, dù nó được viết bằng số chuẩn. Thử với $(1,0)$: kết quả là $\mathbf b_1$, một vector chuẩn.
 @fig basis {v:{b1:[2,1],b2:[1,1],x:[4,3]},drag:['x']}
@@ -397,6 +449,8 @@ Here 100 cars enter at $A$ and leave at $D$. With $x_1=t$ on the road $A\to B$, 
 ~ Ở đây 100 xe vào ở $A$ và ra ở $D$. Đặt $x_1=t$ trên đường $A\to B$ thì mọi đường khác suy ra theo.
 The mathematics allows any $t$. The real world adds limits: one-way streets need $x_i\ge0$, and that gives $20\le t\le100$ here.
 ~ Toán học cho phép $t$ bất kỳ. Thực tế thêm giới hạn: đường một chiều cần $x_i\ge0$, nên ở đây $20\le t\le100$.
+**Junction by junction**, with $t=60$. At $A$: 100 come in, 60 go to $B$, so 40 go to $C$. At $B$: 60 come in, 20 go to $C$, so 40 go to $D$. At $C$: $40+20=60$ go to $D$. At $D$: $40+60=100$ leave. It fits.
+~ **Từng nút một**, với $t=60$. Tại $A$: 100 xe vào, 60 xe sang $B$, nên 40 xe sang $C$. Tại $B$: 60 xe vào, 20 xe sang $C$, nên 40 xe sang $D$. Tại $C$: $40+20=60$ xe sang $D$. Tại $D$: $40+60=100$ xe ra. Khớp.
 @fig graph {o:{mode:'none',dir:1,n:{A:[-3.8,0],B:[0,2],C:[0,-2],D:[3.8,0]},e:[['A','B'],['A','C'],['B','D'],['C','D'],['B','C']],el:(e,v)=>{const t=v.t;return{AB:n(t),AC:n(100-t),BC:'20',BD:n(t-20),CD:n(120-t)}[e[0]+e[1]]},q:v=>v.t<20?R`\og{B\to D\text{ would be negative}}`:R`\text{into }B:${n(v.t)}\qquad\text{out of }B:20+${n(v.t-20)}`,ctl:[['t','$t$',0,100,5]]},v:{t:60}}
 
 ## m10-markov | A Markov chain settles at an eigenvector | Xích Markov ổn định ở một vector riêng
@@ -407,6 +461,8 @@ The **steady state** does not move: $P\mathbf q=\mathbf q$. It is the eigenvecto
 $$\begin{bmatrix}0.9&0.5\\0.1&0.5\end{bmatrix}\mathbf q=\mathbf q\ \Rightarrow\ \mathbf q=\left(\tfrac56,\tfrac16\right)$$
 PageRank is the same idea: a page is important if important pages link to it.
 ~ PageRank là đúng ý tưởng này: một trang quan trọng nếu các trang quan trọng trỏ link tới nó.
+**The first steps by hand.** Start with everybody in B: $(0,\,1)$. After one step: $(0.5,\,0.5)$. After two: $0.9\cdot0.5+0.5\cdot0.5=0.7$, so $(0.7,\,0.3)$. After three: $(0.78,\,0.22)$. It creeps towards $(0.833,\,0.167)$.
+~ **Vài bước đầu tính tay.** Lúc đầu mọi người ở B: $(0,\,1)$. Sau một bước: $(0.5,\,0.5)$. Sau hai bước: $0.9\cdot0.5+0.5\cdot0.5=0.7$, nên $(0.7,\,0.3)$. Sau ba bước: $(0.78,\,0.22)$. Nó tiến dần tới $(0.833,\,0.167)$.
 @fig mk
 @ok v.k>9 ;; {k:12}
 >g Run the chain until it stops changing. Everybody starts in state B.
@@ -421,6 +477,8 @@ Maximize the profit $3x+4y$ with $x+y\le6$, $x+3y\le12$, $x,y\ge0$. The limits c
 ~ Vẽ miền. Mỗi đỉnh là một hệ $2\times2$.
 #. Test every corner in the goal and compare.
 ~ Thay từng đỉnh vào hàm mục tiêu rồi so sánh.
+**Test the corners.** $(0,0)$ gives 0, $(6,0)$ gives 18, $(0,4)$ gives 16. The last corner is where both limits meet: $x+y=6$ and $x+3y=12$, subtract, $2y=6$, so $(3,3)$ with $9+12=21$. That is the best.
+~ **Thử các góc.** $(0,0)$ cho 0, $(6,0)$ cho 18, $(0,4)$ cho 16. Góc cuối là chỗ hai giới hạn gặp nhau: $x+y=6$ và $x+3y=12$, trừ đi, $2y=6$, nên $(3,3)$ với $9+12=21$. Đó là góc tốt nhất.
 @fig lp
 @ok near(v.z,21) ;; {z:21}
 >g Push the gold line as far out as possible while it still touches the region.
@@ -434,6 +492,8 @@ A $2\times2$ matrix can never move the origin. Computer graphics adds a 1 to eve
 $$\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix}$$
 To rotate about a point $\mathbf p$ instead of the origin: shift $\mathbf p$ to the origin, rotate, shift back. As a product it is $T\,R\,T^{-1}$, read from right to left.
 ~ Muốn quay quanh điểm $\mathbf p$ thay vì gốc: dời $\mathbf p$ về gốc, quay, rồi dời trả lại. Viết thành tích là $T\,R\,T^{-1}$, đọc từ phải sang trái.
+**With numbers.** Shift by $a=3$, $b=1$. The point $(2,5)$ becomes $(2,5,1)$. First row: $1\cdot2+0\cdot5+3\cdot1=5$. Second row: $0\cdot2+1\cdot5+1\cdot1=6$. The point is now $(5,6)$.
+~ **Bằng số.** Tịnh tiến theo $a=3$, $b=1$. Điểm $(2,5)$ thành $(2,5,1)$. Dòng đầu: $1\cdot2+0\cdot5+3\cdot1=5$. Dòng hai: $0\cdot2+1\cdot5+1\cdot1=6$. Điểm mới là $(5,6)$.
 @fig homog
 @ok v.t>2.97 ;; {t:3}
 >g Turn the F about the gold point. Move through the three stages.
