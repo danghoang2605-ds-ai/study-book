@@ -2,8 +2,10 @@
 Every model of this course has the same form: what the design explains, plus an error that nobody controls.
 ~ Mọi mô hình trong môn này đều có chung một dạng: phần mà thiết kế giải thích được, cộng với sai số không ai kiểm soát được.
 $$y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2)\text{ independent}$$
-The betas are fixed and unknown. The $\varepsilon_i$ are new in every experiment, and $\sigma$ is their typical size, so $y$, $\hat\beta_1$ and every result computed from $y$ would come out a little different next time.
-~ Các beta cố định nhưng ta không biết. Các $\varepsilon_i$ thay đổi ở mỗi lần thí nghiệm, và $\sigma$ là độ lớn điển hình của chúng, nên $y$, $\hat\beta_1$ và mọi kết quả tính từ $y$ lần sau sẽ hơi khác đi.
+- The betas are fixed and unknown.
+~ Các beta cố định nhưng ta không biết.
+- The $\varepsilon_i$ are new in every experiment, and $\sigma$ is their typical size, so $y$, $\hat\beta_1$ and every result computed from $y$ would come out a little different next time.
+~ Các $\varepsilon_i$ thay đổi ở mỗi lần thí nghiệm, và $\sigma$ là độ lớn điển hình của chúng, nên $y$, $\hat\beta_1$ và mọi kết quả tính từ $y$ lần sau sẽ hơi khác đi.
 >h The parts, from left to right ~ Từng phần, từ trái sang phải
 #. $y_i$ is the **response** of unit $i$: the value you measured. The units are numbered $i=1,\dots,N$.
 ~ $y_i$ là **đáp ứng (response)** của đơn vị $i$: giá trị bạn đo được. Các đơn vị được đánh số $i=1,\dots,N$.
@@ -22,30 +24,62 @@ The betas are fixed and unknown. The $\varepsilon_i$ are new in every experiment
 ~ **Độc lập**: một sai số không cho biết gì về sai số tiếp theo.
 #. **Normal**: small errors are common, large ones are rare. About 95% lie between $-2\sigma$ and $2\sigma$.
 ~ **Chuẩn (normal)**: sai số nhỏ thì hay gặp, sai số lớn thì hiếm. Khoảng 95% nằm giữa $-2\sigma$ và $2\sigma$.
-The first three make the standard errors correct. The normal shape is what allows the exact $t$ and $F$ tables when $N$ is small.
-~ Ba điều đầu làm cho sai số chuẩn đúng. Hình dạng chuẩn là thứ cho phép dùng chính xác bảng $t$ và $F$ khi $N$ nhỏ.
+- The first three make the standard errors correct.
+~ Ba điều đầu làm cho sai số chuẩn đúng.
+- The normal shape is what allows the exact $t$ and $F$ tables when $N$ is small.
+~ Hình dạng chuẩn là thứ cho phép dùng chính xác bảng $t$ và $F$ khi $N$ nhỏ.
 >h An error is not a residual ~ Sai số không phải là phần dư
-The error $\varepsilon_i$ is the distance to the **true** line. Nobody can compute it, because nobody knows the betas. The **residual** $r_i=y_i-\hat y_i$ is the distance to the line you **fitted**. You can compute it, so it stands in for the error: with the residuals you estimate $\sigma$ and check the four promises.
-~ Sai số $\varepsilon_i$ là khoảng cách tới đường **thật**. Không ai tính được nó, vì không ai biết các beta. **Phần dư (residual)** $r_i=y_i-\hat y_i$ là khoảng cách tới đường bạn **khớp được**. Cái này tính được, nên nó đứng thay cho sai số: nhờ các phần dư mà bạn ước lượng $\sigma$ và kiểm tra bốn lời hứa trên.
+- The error $\varepsilon_i$ is the distance to the **true** line.
+~ Sai số $\varepsilon_i$ là khoảng cách tới đường **thật**.
+- Nobody can compute it, because nobody knows the betas.
+~ Không ai tính được nó, vì không ai biết các beta.
+- The **residual** $r_i=y_i-\hat y_i$ is the distance to the line you **fitted**.
+~ **Phần dư (residual)** $r_i=y_i-\hat y_i$ là khoảng cách tới đường bạn **khớp được**.
+- You can compute it, so it stands in for the error: with the residuals you estimate $\sigma$ and check the four promises.
+~ Cái này tính được, nên nó đứng thay cho sai số: nhờ các phần dư mà bạn ước lượng $\sigma$ và kiểm tra bốn lời hứa trên.
 >h Worked example ~ Ví dụ tính tay
-**Read it with numbers.** Suppose the truth is $y=2+x$. A plant with $x=3$ should give $2+3=5$. You measure 5.8, so its error is $\varepsilon=0.8$. In real life you only ever see the 5.8.
-~ **Đọc bằng số.** Giả sử sự thật là $y=2+x$. Một cây có $x=3$ đáng lẽ cho $2+3=5$. Bạn đo được 5.8, vậy sai số của nó là $\varepsilon=0.8$. Ngoài đời bạn chỉ thấy con số 5.8.
+- **Read it with numbers.** Suppose the truth is $y=2+x$.
+~ **Đọc bằng số.** Giả sử sự thật là $y=2+x$.
+- A plant with $x=3$ should give $2+3=5$.
+~ Một cây có $x=3$ đáng lẽ cho $2+3=5$.
+- You measure 5.8, so its error is $\varepsilon=0.8$.
+~ Bạn đo được 5.8, vậy sai số của nó là $\varepsilon=0.8$.
+- In real life you only ever see the 5.8.
+~ Ngoài đời bạn chỉ thấy con số 5.8.
 >trap “Linear” means linear in the $\beta$’s, not in $x$. So $y=\beta_0+\beta_1x+\beta_2x^2+\varepsilon$ is a linear model, and $y=\beta_0e^{\beta_1x}+\varepsilon$ is not.
 ~ “Tuyến tính” là tuyến tính theo các $\beta$, không phải theo $x$. Vì vậy $y=\beta_0+\beta_1x+\beta_2x^2+\varepsilon$ là mô hình tuyến tính, còn $y=\beta_0e^{\beta_1x}+\varepsilon$ thì không.
 @fig wob {v:{n:6,s:2,w:1},eq:v=>R`\text{gold: the truth }y=2+x\qquad\bl{\text{blue: 60 experiments}}`}
 
 ## reg-ls | Least squares picks the line with the smallest total square | Bình phương tối thiểu chọn đường có tổng ô vuông nhỏ nhất
-For any line, each point leaves a residual $y_i-\hat y_i$. Draw a square on it. The best line makes the total area, the **SSE**, as small as possible.
-~ Với một đường bất kỳ, mỗi điểm để lại một phần dư (residual) $y_i-\hat y_i$. Vẽ một ô vuông trên đó. Đường tốt nhất làm tổng diện tích, gọi là **SSE**, nhỏ nhất.
+For any line, each point leaves a residual $y_i-\hat y_i$.
+~ Với một đường bất kỳ, mỗi điểm để lại một phần dư (residual) $y_i-\hat y_i$.
+- Draw a square on it.
+~ Vẽ một ô vuông trên đó.
+- The best line makes the total area, the **SSE**, as small as possible.
+~ Đường tốt nhất làm tổng diện tích, gọi là **SSE**, nhỏ nhất.
 $$\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
-The **slope** $\hat\beta_1$ is the change in $\hat y$ per unit of $x$. The **intercept** $\hat\beta_0$ is the height at $x=0$. Two facts to remember: the line always passes through $(\bar x,\bar y)$, and the residuals add up to 0. In CSCI 3360 the SSE is written RSS and the total SST is written TSS.
-~ **Độ dốc (slope)** $\hat\beta_1$ là mức thay đổi của $\hat y$ khi $x$ tăng một đơn vị. **Hệ số chặn (intercept)** $\hat\beta_0$ là độ cao tại $x=0$. Hai điều cần nhớ: đường luôn đi qua $(\bar x,\bar y)$, và tổng các phần dư bằng 0. Ở CSCI 3360, SSE viết là RSS và SST viết là TSS.
+- The **slope** $\hat\beta_1$ is the change in $\hat y$ per unit of $x$.
+~ **Độ dốc (slope)** $\hat\beta_1$ là mức thay đổi của $\hat y$ khi $x$ tăng một đơn vị.
+- The **intercept** $\hat\beta_0$ is the height at $x=0$.
+~ **Hệ số chặn (intercept)** $\hat\beta_0$ là độ cao tại $x=0$.
+- Two facts to remember: the line always passes through $(\bar x,\bar y)$, and the residuals add up to 0.
+~ Hai điều cần nhớ: đường luôn đi qua $(\bar x,\bar y)$, và tổng các phần dư bằng 0.
+- In CSCI 3360 the SSE is written RSS and the total SST is written TSS.
+~ Ở CSCI 3360, SSE viết là RSS và SST viết là TSS.
 >h Why squares and not plain distances? ~ Vì sao bình phương mà không lấy khoảng cách thường?
-If you simply add the residuals, $+3$ and $-3$ cancel, and a terrible line can have the sum 0. Squares never cancel. They also punish one big miss harder than many small ones: one miss of 4 costs 16, four misses of 1 cost only 4 together.
-~ Nếu chỉ cộng các phần dư, $+3$ và $-3$ triệt tiêu nhau, và một đường rất tệ vẫn có thể có tổng bằng 0. Bình phương thì không bao giờ triệt tiêu. Nó còn phạt một lần lệch lớn nặng hơn nhiều lần lệch nhỏ: lệch 4 một lần tốn 16, lệch 1 bốn lần cộng lại chỉ tốn 4.
+- If you simply add the residuals, $+3$ and $-3$ cancel, and a terrible line can have the sum 0.
+~ Nếu chỉ cộng các phần dư, $+3$ và $-3$ triệt tiêu nhau, và một đường rất tệ vẫn có thể có tổng bằng 0.
+- Squares never cancel.
+~ Bình phương thì không bao giờ triệt tiêu.
+- They also punish one big miss harder than many small ones: one miss of 4 costs 16, four misses of 1 cost only 4 together.
+~ Nó còn phạt một lần lệch lớn nặng hơn nhiều lần lệch nhỏ: lệch 4 một lần tốn 16, lệch 1 bốn lần cộng lại chỉ tốn 4.
 >h Where the two formulas come from ~ Hai công thức đến từ đâu
-The SSE depends on two numbers you may choose, $b_0$ and $b_1$. At its lowest point, moving either of them a little changes nothing, so both slopes (partial derivatives) are 0. This gives two equations:
-~ SSE phụ thuộc hai con số bạn được chọn, $b_0$ và $b_1$. Tại điểm thấp nhất, nhích một trong hai số một chút không làm thay đổi gì, nên cả hai độ dốc (đạo hàm riêng) bằng 0. Ta được hai phương trình:
+- The SSE depends on two numbers you may choose, $b_0$ and $b_1$.
+~ SSE phụ thuộc hai con số bạn được chọn, $b_0$ và $b_1$.
+- At its lowest point, moving either of them a little changes nothing, so both slopes (partial derivatives) are 0.
+~ Tại điểm thấp nhất, nhích một trong hai số một chút không làm thay đổi gì, nên cả hai độ dốc (đạo hàm riêng) bằng 0.
+This gives two equations:
+~ Ta được hai phương trình:
 $$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
 #. The first one says that the residuals add up to 0. Divide it by $N$: $\bar y=b_0+b_1\bar x$. So the line goes through $(\bar x,\bar y)$, and $b_0=\bar y-b_1\bar x$.
 ~ Phương trình đầu nói các phần dư cộng lại bằng 0. Chia cho $N$: $\bar y=b_0+b_1\bar x$. Vậy đường đi qua $(\bar x,\bar y)$, và $b_0=\bar y-b_1\bar x$.
@@ -54,8 +88,16 @@ $$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
 #. Solve for $b_1$. You may write $x_i-\bar x$ in place of $x_i$, because the distances from a mean add up to 0. What remains is $b_1=S_{xy}/S_{xx}$.
 ~ Giải ra $b_1$. Bạn được viết $x_i-\bar x$ thay cho $x_i$, vì các khoảng cách tới trung bình cộng lại bằng 0. Còn lại $b_1=S_{xy}/S_{xx}$.
 >h How to read $S_{xy}$ ~ Đọc $S_{xy}$ thế nào
-Every point casts a vote. If $x$ and $y$ are both above average, or both below, the product is positive and speaks for a rising line. Points far from $\bar x$ vote loudest. Dividing by $S_{xx}$ turns the vote into “change in $y$ per unit of $x$”. The hat on $\hat\beta_1$ means: computed from data, an estimate of the unknown $\beta_1$.
-~ Mỗi điểm bỏ một lá phiếu. Nếu $x$ và $y$ cùng trên trung bình, hoặc cùng dưới, tích sẽ dương và ủng hộ một đường đi lên. Điểm càng xa $\bar x$ thì phiếu càng nặng. Chia cho $S_{xx}$ biến phiếu bầu thành “$y$ đổi bao nhiêu khi $x$ tăng một đơn vị”. Dấu mũ trên $\hat\beta_1$ nghĩa là: tính từ dữ liệu, là ước lượng của $\beta_1$ chưa biết.
+- Every point casts a vote.
+~ Mỗi điểm bỏ một lá phiếu.
+- If $x$ and $y$ are both above average, or both below, the product is positive and speaks for a rising line.
+~ Nếu $x$ và $y$ cùng trên trung bình, hoặc cùng dưới, tích sẽ dương và ủng hộ một đường đi lên.
+- Points far from $\bar x$ vote loudest.
+~ Điểm càng xa $\bar x$ thì phiếu càng nặng.
+- Dividing by $S_{xx}$ turns the vote into “change in $y$ per unit of $x$”.
+~ Chia cho $S_{xx}$ biến phiếu bầu thành “$y$ đổi bao nhiêu khi $x$ tăng một đơn vị”.
+- The hat on $\hat\beta_1$ means: computed from data, an estimate of the unknown $\beta_1$.
+~ Dấu mũ trên $\hat\beta_1$ nghĩa là: tính từ dữ liệu, là ước lượng của $\beta_1$ chưa biết.
 >h Worked example ~ Ví dụ tính tay
 **By hand**, for the five points of the picture, with $\bar x=3$ and $\bar y=7$:
 ~ **Tính tay** cho năm điểm trong hình, với $\bar x=3$ và $\bar y=7$:
@@ -73,7 +115,7 @@ Every point casts a vote. If $x$ and $y$ are both above average, or both below, 
 ~|  |  |  |  |
 ~|  |  |  |  |
 ~|  | tổng |  |  |
-So $\hat\beta_1=21/10=2.1$ and $\hat\beta_0=7-2.1\cdot3=0.7$.
+- So $\hat\beta_1=21/10=2.1$ and $\hat\beta_0=7-2.1\cdot3=0.7$.
 ~ Vậy $\hat\beta_1=21/10=2.1$ và $\hat\beta_0=7-2.1\cdot3=0.7$.
 @fig reg {o:{mean:1}}
 @ok near(v.b0,.7,.11)&&near(v.b1,2.1,.06) ;; {b0:.7,b1:2.1}
@@ -83,9 +125,15 @@ So $\hat\beta_1=21/10=2.1$ and $\hat\beta_0=7-2.1\cdot3=0.7$.
 ~ $S_{xy}=21$ và $S_{xx}=10$ cho $\hat\beta_1=2.1$, rồi $\hat\beta_0=7-2.1\cdot3=0.7$. Điểm vàng là tâm dữ liệu, và đường tốt nhất đi qua nó.
 
 ## st-df | Degrees of freedom: how many numbers are still free | Bậc tự do: còn bao nhiêu con số được tự do
-Take 4 values and their mean. The 4 distances from the mean always add up to 0. So you can choose three of them freely, and the fourth is **forced**. We say: 4 values, but only **3 degrees of freedom** (df).
-~ Lấy 4 giá trị và trung bình của chúng. Tổng 4 khoảng cách tới trung bình luôn bằng 0. Vì vậy bạn chỉ chọn tự do được ba cái, cái thứ tư **bị ép**. Ta nói: 4 giá trị nhưng chỉ có **3 bậc tự do (df)**.
-**One rule for the whole course:** every number that you estimate from the data costs one df.
+Take 4 values and their mean.
+~ Lấy 4 giá trị và trung bình của chúng.
+- The 4 distances from the mean always add up to 0.
+~ Tổng 4 khoảng cách tới trung bình luôn bằng 0.
+- So you can choose three of them freely, and the fourth is **forced**.
+~ Vì vậy bạn chỉ chọn tự do được ba cái, cái thứ tư **bị ép**.
+- We say: 4 values, but only **3 degrees of freedom** (df).
+~ Ta nói: 4 giá trị nhưng chỉ có **3 bậc tự do (df)**.
+- **One rule for the whole course:** every number that you estimate from the data costs one df.
 ~ **Một quy tắc cho cả môn:** mỗi con số bạn ước lượng từ dữ liệu tốn một df.
 | Leftovers after estimating | df |
 | one mean | $N-1$ |
@@ -97,11 +145,17 @@ Take 4 values and their mean. The 4 distances from the mean always add up to 0. 
 ~| một đường thẳng: hệ số chặn và độ dốc |  |
 ~| $p$ biến dự đoán và hệ số chặn |  |
 ~| $k$ trung bình nhóm |  |
-Why divide by the df and not by $N$? The mean and the line were chosen to lie close to **these** data, so the leftovers are a little too small. Dividing by a smaller number repairs that.
-~ Vì sao chia cho df mà không chia cho $N$? Trung bình và đường thẳng được chọn để nằm gần **chính** dữ liệu này, nên phần dư hơi nhỏ quá. Chia cho số nhỏ hơn sẽ bù lại.
+- Why divide by the df and not by $N$?
+~ Vì sao chia cho df mà không chia cho $N$?
+- The mean and the line were chosen to lie close to **these** data, so the leftovers are a little too small.
+~ Trung bình và đường thẳng được chọn để nằm gần **chính** dữ liệu này, nên phần dư hơi nhỏ quá.
+- Dividing by a smaller number repairs that.
+~ Chia cho số nhỏ hơn sẽ bù lại.
 >h Why exactly one is lost ~ Vì sao mất đúng một
-Let $\mu$ be the true mean. Measure the spread around $\mu$ and split it at $\bar y$:
-~ Gọi $\mu$ là trung bình thật. Đo độ phân tán quanh $\mu$ rồi tách tại $\bar y$:
+- Let $\mu$ be the true mean.
+~ Gọi $\mu$ là trung bình thật.
+Measure the spread around $\mu$ and split it at $\bar y$:
+~ Đo độ phân tán quanh $\mu$ rồi tách tại $\bar y$:
 $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
 #. On average the left side is $N\sigma^2$: $N$ values, each with variance $\sigma^2$.
 ~ Về trung bình, vế trái là $N\sigma^2$: $N$ giá trị, mỗi giá trị có phương sai $\sigma^2$.
@@ -109,11 +163,19 @@ $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
 ~ Số hạng cuối trung bình là $N\cdot\sigma^2/N=\sigma^2$, vì phương sai của một trung bình là $\sigma^2/N$.
 #. So the middle term is on average $(N-1)\sigma^2$. Divide it by $N-1$ and you hit $\sigma^2$ exactly.
 ~ Vậy số hạng giữa trung bình là $(N-1)\sigma^2$. Chia cho $N-1$ là trúng đúng $\sigma^2$.
-Every further estimated number eats one more $\sigma^2$ in the same way. That is the rule in the table.
-~ Mỗi con số ước lượng thêm lại ăn mất một $\sigma^2$ nữa theo cùng cách đó. Đó chính là quy tắc trong bảng.
+- Every further estimated number eats one more $\sigma^2$ in the same way.
+~ Mỗi con số ước lượng thêm lại ăn mất một $\sigma^2$ nữa theo cùng cách đó.
+- That is the rule in the table.
+~ Đó chính là quy tắc trong bảng.
 >h What the df do later ~ Về sau df dùng làm gì
-They tell you how far you can trust $\hat\sigma$. With few df, $\hat\sigma$ itself is shaky, so tests need larger cutoffs. For a two-sided 5% test the cutoff of $t$ is 3.18 with 3 df, 2.23 with 10 df, and 1.96 with endless data. This is why a design should leave enough df for the residual.
-~ Chúng cho biết $\hat\sigma$ đáng tin tới đâu. Khi ít df, bản thân $\hat\sigma$ cũng chông chênh, nên kiểm định cần ngưỡng lớn hơn. Với kiểm định hai phía 5%, ngưỡng của $t$ là 3.18 khi có 3 df, 2.23 khi có 10 df, và 1.96 khi dữ liệu vô hạn. Vì vậy một thiết kế nên chừa đủ df cho phần dư.
+- They tell you how far you can trust $\hat\sigma$.
+~ Chúng cho biết $\hat\sigma$ đáng tin tới đâu.
+- With few df, $\hat\sigma$ itself is shaky, so tests need larger cutoffs.
+~ Khi ít df, bản thân $\hat\sigma$ cũng chông chênh, nên kiểm định cần ngưỡng lớn hơn.
+- For a two-sided 5% test the cutoff of $t$ is 3.18 with 3 df, 2.23 with 10 df, and 1.96 with endless data.
+~ Với kiểm định hai phía 5%, ngưỡng của $t$ là 3.18 khi có 3 df, 2.23 khi có 10 df, và 1.96 khi dữ liệu vô hạn.
+- This is why a design should leave enough df for the residual.
+~ Vì vậy một thiết kế nên chừa đủ df cho phần dư.
 @fig dfree
 @ok near(v.a+v.b+v.c,5) ;; {a:4,b:-2,c:3}
 >g Choose the first three so that the last one must be $-5$.
@@ -122,11 +184,19 @@ They tell you how far you can trust $\hat\sigma$. With few df, $\hat\sigma$ itse
 ~ Ba số bất kỳ có tổng bằng 5 đều được. Bạn có ba lựa chọn tự do, sau đó không còn gì để quyết định. “3 df” nghĩa là vậy.
 
 ## reg-se | The slope wobbles, and you can control how much | Độ dốc dao động, và bạn điều khiển được mức dao động
-Repeat the experiment 60 times and you get 60 lines. The spread of their slopes is the **standard error**. It depends on only two things:
-~ Lặp lại thí nghiệm 60 lần sẽ được 60 đường. Độ phân tán của các độ dốc gọi là **sai số chuẩn (standard error)**. Nó chỉ phụ thuộc hai thứ:
+Repeat the experiment 60 times and you get 60 lines.
+~ Lặp lại thí nghiệm 60 lần sẽ được 60 đường.
+- The spread of their slopes is the **standard error**.
+~ Độ phân tán của các độ dốc gọi là **sai số chuẩn (standard error)**.
+It depends on only two things:
+~ Nó chỉ phụ thuộc hai thứ:
 $$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad \operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}},\qquad \hat\sigma^2=\frac{\text{SSE}}{N-p-1}$$
-You cannot choose $\sigma$, but you choose the $x$ values. Points far from $\bar x$ hold the line steady. This is the first design decision of the course.
-~ Bạn không chọn được $\sigma$, nhưng chọn được các giá trị $x$. Các điểm nằm xa $\bar x$ giữ cho đường đứng vững. Đây là quyết định thiết kế đầu tiên của môn học.
+- You cannot choose $\sigma$, but you choose the $x$ values.
+~ Bạn không chọn được $\sigma$, nhưng chọn được các giá trị $x$.
+- Points far from $\bar x$ hold the line steady.
+~ Các điểm nằm xa $\bar x$ giữ cho đường đứng vững.
+- This is the first design decision of the course.
+~ Đây là quyết định thiết kế đầu tiên của môn học.
 >h Three spreads that look alike ~ Ba độ phân tán dễ nhầm
 #. $\sigma$ is the spread of **single measurements** around the true line. It is a fact of nature.
 ~ $\sigma$ là độ phân tán của **từng lần đo** quanh đường thật. Đó là chuyện của tự nhiên.
@@ -142,11 +212,23 @@ You cannot choose $\sigma$, but you choose the $x$ values. Points far from $\bar
 #. $\sum c_i^2=\sum(x_i-\bar x)^2/S_{xx}^2=S_{xx}/S_{xx}^2=1/S_{xx}$. Done.
 ~ $\sum c_i^2=\sum(x_i-\bar x)^2/S_{xx}^2=S_{xx}/S_{xx}^2=1/S_{xx}$. Xong.
 >h Three ways to a steadier slope ~ Ba cách để độ dốc vững hơn
-**Spread the $x$ values**: twice as far from $\bar x$ makes $S_{xx}$ four times as large and the standard error half as large. **Take more points**: every one adds to $S_{xx}$. **Lower $\sigma$**: better tools, or blocks (Unit 2). Do not put all points at the two ends, though. That is best for the slope, but you could never see a curve, so keep a few in the middle.
-~ **Trải rộng các giá trị $x$**: xa $\bar x$ gấp đôi thì $S_{xx}$ lớn gấp bốn và sai số chuẩn còn một nửa. **Lấy thêm điểm**: mỗi điểm đều làm $S_{xx}$ tăng. **Giảm $\sigma$**: dụng cụ tốt hơn, hoặc chia khối (Unit 2). Nhưng đừng dồn hết điểm về hai đầu. Như thế tốt nhất cho độ dốc, nhưng bạn sẽ không bao giờ thấy được đường cong, nên hãy giữ vài điểm ở giữa.
+- **Spread the $x$ values**: twice as far from $\bar x$ makes $S_{xx}$ four times as large and the standard error half as large.
+~ **Trải rộng các giá trị $x$**: xa $\bar x$ gấp đôi thì $S_{xx}$ lớn gấp bốn và sai số chuẩn còn một nửa.
+- **Take more points**: every one adds to $S_{xx}$.
+~ **Lấy thêm điểm**: mỗi điểm đều làm $S_{xx}$ tăng.
+- **Lower $\sigma$**: better tools, or blocks (Unit 2).
+~ **Giảm $\sigma$**: dụng cụ tốt hơn, hoặc chia khối (Unit 2).
+- Do not put all points at the two ends, though.
+~ Nhưng đừng dồn hết điểm về hai đầu.
+- That is best for the slope, but you could never see a curve, so keep a few in the middle.
+~ Như thế tốt nhất cho độ dốc, nhưng bạn sẽ không bao giờ thấy được đường cong, nên hãy giữ vài điểm ở giữa.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, same five points: SSE $=1.9$ on $5-2=3$ df, so $\hat\sigma^2=1.9/3=0.633$. With $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$. So the slope 2.1 is typically off by about 0.25.
-~ **Tính tay**, vẫn năm điểm đó: SSE $=1.9$ với $5-2=3$ df, nên $\hat\sigma^2=1.9/3=0.633$. Với $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$. Vậy độ dốc 2.1 thường lệch khoảng 0.25.
+- **By hand**, same five points: SSE $=1.9$ on $5-2=3$ df, so $\hat\sigma^2=1.9/3=0.633$.
+~ **Tính tay**, vẫn năm điểm đó: SSE $=1.9$ với $5-2=3$ df, nên $\hat\sigma^2=1.9/3=0.633$.
+- With $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$.
+~ Với $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$.
+- So the slope 2.1 is typically off by about 0.25.
+~ Vậy độ dốc 2.1 thường lệch khoảng 0.25.
 @fig wob
 @ok v.s/Math.sqrt(ss(SCENES.wob.sim(Math.round(v.n),r2(v.s),r2(v.w)).x))<.2&&near(v.s,2) ;; {n:20,w:1.5,s:2}
 >g Keep $\sigma=2$ and bring the standard error below 0.2.
@@ -158,9 +240,17 @@ You cannot choose $\sigma$, but you choose the $x$ values. Points far from $\bar
 The $t$ value says how many standard errors the estimate lies from 0:
 ~ Giá trị $t$ cho biết ước lượng cách 0 bao nhiêu sai số chuẩn:
 $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ df},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j)$$
-The dull claim “the true slope is 0” is called the **null hypothesis**, $H_0$. If $H_0$ were true, how often would luck alone give a $t$ at least this large? That share is the **p-value**. A small $p$ means: luck is a poor explanation, so we reject $H_0$. A 95% interval that contains 0 means $p>0.05$.
-~ Khẳng định nhàm chán “độ dốc thật bằng 0” gọi là **giả thuyết không (null hypothesis)**, $H_0$. Nếu $H_0$ đúng, may rủi thuần túy tạo ra $t$ lớn cỡ này thường xuyên đến đâu? Tỉ lệ đó là **p-value**. $p$ nhỏ nghĩa là: may rủi không giải thích nổi, nên ta bác bỏ $H_0$. Khoảng tin cậy 95% chứa số 0 nghĩa là $p>0.05$.
-Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3 df, $p=0.0036$.
+- The dull claim “the true slope is 0” is called the **null hypothesis**, $H_0$.
+~ Khẳng định nhàm chán “độ dốc thật bằng 0” gọi là **giả thuyết không (null hypothesis)**, $H_0$.
+- If $H_0$ were true, how often would luck alone give a $t$ at least this large?
+~ Nếu $H_0$ đúng, may rủi thuần túy tạo ra $t$ lớn cỡ này thường xuyên đến đâu?
+- That share is the **p-value**.
+~ Tỉ lệ đó là **p-value**.
+- A small $p$ means: luck is a poor explanation, so we reject $H_0$.
+~ $p$ nhỏ nghĩa là: may rủi không giải thích nổi, nên ta bác bỏ $H_0$.
+- A 95% interval that contains 0 means $p>0.05$.
+~ Khoảng tin cậy 95% chứa số 0 nghĩa là $p>0.05$.
+- Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3 df, $p=0.0036$.
 ~ Với năm cây: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ với 3 bậc tự do (df), $p=0.0036$.
 >h The logic of a test, step by step ~ Logic của kiểm định, từng bước
 #. State $H_0:\beta_j=0$, “this predictor does nothing”, and $H_A:\beta_j\neq0$. Fix $\alpha$ now, usually 0.05.
@@ -172,14 +262,34 @@ Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3
 #. $p\le\alpha$: reject $H_0$. $p>\alpha$: you have not shown an effect. You have **not** shown that there is none.
 ~ $p\le\alpha$: bác bỏ $H_0$. $p>\alpha$: bạn chưa chứng tỏ được tác dụng. Bạn **không** chứng tỏ được là không có tác dụng.
 >h Why $t$ and not the normal curve? ~ Vì sao dùng $t$ mà không dùng đường chuẩn?
-We divide by $\hat\sigma$, not by the true $\sigma$. Sometimes $\hat\sigma$ comes out too small by luck, and then the ratio is too large. So large values are more common than under the normal curve: the $t$ curve has fatter tails. With many df the two curves are the same.
-~ Ta chia cho $\hat\sigma$, không phải $\sigma$ thật. Có lúc $\hat\sigma$ tình cờ quá nhỏ, và khi đó tỉ số quá lớn. Vì vậy giá trị lớn hay gặp hơn so với đường chuẩn: đường $t$ có đuôi dày hơn. Khi nhiều df, hai đường trùng nhau.
+- We divide by $\hat\sigma$, not by the true $\sigma$.
+~ Ta chia cho $\hat\sigma$, không phải $\sigma$ thật.
+- Sometimes $\hat\sigma$ comes out too small by luck, and then the ratio is too large.
+~ Có lúc $\hat\sigma$ tình cờ quá nhỏ, và khi đó tỉ số quá lớn.
+- So large values are more common than under the normal curve: the $t$ curve has fatter tails.
+~ Vì vậy giá trị lớn hay gặp hơn so với đường chuẩn: đường $t$ có đuôi dày hơn.
+- With many df the two curves are the same.
+~ Khi nhiều df, hai đường trùng nhau.
 >h The interval says more than the test ~ Khoảng tin cậy nói nhiều hơn kiểm định
-The 95% interval collects every slope that a 5% test would not reject. So “0 lies outside” and “$p<0.05$” are the same statement. For our plants it is $2.1\pm3.18\cdot0.252$, from 1.30 to 2.90: not only “there is an effect” but also how large it may be. “95%” describes the method: in 95 of 100 experiments an interval made this way catches the true slope.
-~ Khoảng 95% gom mọi độ dốc mà kiểm định 5% không bác bỏ. Vì vậy “0 nằm ngoài” và “$p<0.05$” là cùng một câu. Với các cây của ta là $2.1\pm3.18\cdot0.252$, từ 1.30 tới 2.90: không chỉ “có tác dụng” mà còn cho biết tác dụng có thể lớn cỡ nào. “95%” mô tả phương pháp: trong 100 thí nghiệm, khoảng 95 lần khoảng làm theo cách này bắt được độ dốc thật.
+- The 95% interval collects every slope that a 5% test would not reject.
+~ Khoảng 95% gom mọi độ dốc mà kiểm định 5% không bác bỏ.
+- So “0 lies outside” and “$p<0.05$” are the same statement.
+~ Vì vậy “0 nằm ngoài” và “$p<0.05$” là cùng một câu.
+- For our plants it is $2.1\pm3.18\cdot0.252$, from 1.30 to 2.90: not only “there is an effect” but also how large it may be.
+~ Với các cây của ta là $2.1\pm3.18\cdot0.252$, từ 1.30 tới 2.90: không chỉ “có tác dụng” mà còn cho biết tác dụng có thể lớn cỡ nào.
+- “95%” describes the method: in 95 of 100 experiments an interval made this way catches the true slope.
+~ “95%” mô tả phương pháp: trong 100 thí nghiệm, khoảng 95 lần khoảng làm theo cách này bắt được độ dốc thật.
 >h Two ways to be wrong ~ Hai kiểu sai
-**Type I error**: you reject a true $H_0$, a false alarm. Its chance is $\alpha$. **Type II error**: you miss a real effect. The chance of finding a real effect is called **power**. It grows with more units, less noise and a larger effect.
-~ **Sai lầm loại I**: bạn bác bỏ một $H_0$ đúng, tức báo động nhầm. Xác suất của nó là $\alpha$. **Sai lầm loại II**: bạn bỏ sót một tác dụng có thật. Xác suất tìm ra tác dụng có thật gọi là **power (lực kiểm định)**. Nó tăng khi có nhiều đơn vị hơn, ít nhiễu hơn và tác dụng lớn hơn.
+- **Type I error**: you reject a true $H_0$, a false alarm.
+~ **Sai lầm loại I**: bạn bác bỏ một $H_0$ đúng, tức báo động nhầm.
+- Its chance is $\alpha$.
+~ Xác suất của nó là $\alpha$.
+- **Type II error**: you miss a real effect.
+~ **Sai lầm loại II**: bạn bỏ sót một tác dụng có thật.
+- The chance of finding a real effect is called **power**.
+~ Xác suất tìm ra tác dụng có thật gọi là **power (lực kiểm định)**.
+- It grows with more units, less noise and a larger effect.
+~ Nó tăng khi có nhiều đơn vị hơn, ít nhiễu hơn và tác dụng lớn hơn.
 >trap A p-value is not the probability that “no effect” is true. It is computed assuming that there is no effect.
 ~ p-value không phải xác suất để “không có hiệu ứng” là đúng. Nó được tính với giả định rằng không có hiệu ứng.
 @fig dens {o:{k:'t',max:5,two:1},v:{b:3,c:2}}
@@ -190,8 +300,14 @@ The 95% interval collects every slope that a 5% test would not reject. So “0 l
 ~ Khoảng 3.18. Với 40 df thì chỉ cần 2.02. Ít quan sát thì đuôi phân phối dày, nên cần bằng chứng mạnh hơn.
 
 ## reg-anova | The ANOVA table splits the variation in two | Bảng ANOVA tách biến động làm hai phần
-Total variation = explained + left over. Each part is a **sum of squares** (SS). Divided by its degrees of freedom it becomes a **mean square** (MS). The split is Pythagoras in the data space, because the fit and the residual are perpendicular.
-~ Tổng biến động = phần giải thích được + phần còn lại. Mỗi phần là một **tổng bình phương (sum of squares, SS)**. Chia cho bậc tự do của nó thì được **bình phương trung bình (mean square, MS)**. Cách tách này chính là Pythagoras trong không gian dữ liệu, vì phần khớp và phần dư vuông góc với nhau.
+Total variation = explained + left over.
+~ Tổng biến động = phần giải thích được + phần còn lại.
+- Each part is a **sum of squares** (SS).
+~ Mỗi phần là một **tổng bình phương (sum of squares, SS)**.
+- Divided by its degrees of freedom it becomes a **mean square** (MS).
+~ Chia cho bậc tự do của nó thì được **bình phương trung bình (mean square, MS)**.
+- The split is Pythagoras in the data space, because the fit and the residual are perpendicular.
+~ Cách tách này chính là Pythagoras trong không gian dữ liệu, vì phần khớp và phần dư vuông góc với nhau.
 $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)^2}_{\text{SSR}}+\underbrace{\sum(y_i-\hat y_i)^2}_{\text{SSE}}$$
 | Source | df | SS | MS | F |
 | Regression | $p$ | SSR | SSR$/p$ | MSR$/$MSE |
@@ -201,16 +317,32 @@ $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)
 ~| Hồi quy |  |  |  |  |
 ~| Phần dư |  |  |  |  |
 ~| Tổng |  |  |  |  |
-$R^2=\text{SSR}/\text{SST}$ is the explained share. The $F$ test asks whether **any** predictor helps. With one predictor $F=t^2$.
-~ $R^2=\text{SSR}/\text{SST}$ là tỉ lệ được giải thích. Kiểm định $F$ hỏi liệu có **biến nào** giúp ích không. Khi chỉ có một biến, $F=t^2$.
+- $R^2=\text{SSR}/\text{SST}$ is the explained share.
+~ $R^2=\text{SSR}/\text{SST}$ là tỉ lệ được giải thích.
+- The $F$ test asks whether **any** predictor helps.
+~ Kiểm định $F$ hỏi liệu có **biến nào** giúp ích không.
+- With one predictor $F=t^2$.
+~ Khi chỉ có một biến, $F=t^2$.
 >h Why the split has no leftover term ~ Vì sao phép tách không dư ra gì
-Start with one point: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$. Now square and add over all points. A cross term appears, $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, and it is 0. The reason: $\hat y_i-\bar y$ is built only from the constant and $x$, and the residuals are perpendicular to both. That is what the two equations of least squares said.
-~ Bắt đầu với một điểm: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$. Giờ bình phương rồi cộng qua mọi điểm. Sẽ xuất hiện số hạng chéo $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, và nó bằng 0. Lý do: $\hat y_i-\bar y$ chỉ được tạo từ hằng số và $x$, mà phần dư vuông góc với cả hai. Đó chính là điều hai phương trình của bình phương tối thiểu đã nói.
-The degrees of freedom split in the same way: $N-1=p+(N-p-1)$.
+- Start with one point: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$.
+~ Bắt đầu với một điểm: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$.
+- Now square and add over all points.
+~ Giờ bình phương rồi cộng qua mọi điểm.
+- A cross term appears, $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, and it is 0.
+~ Sẽ xuất hiện số hạng chéo $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, và nó bằng 0.
+- The reason: $\hat y_i-\bar y$ is built only from the constant and $x$, and the residuals are perpendicular to both.
+~ Lý do: $\hat y_i-\bar y$ chỉ được tạo từ hằng số và $x$, mà phần dư vuông góc với cả hai.
+- That is what the two equations of least squares said.
+~ Đó chính là điều hai phương trình của bình phương tối thiểu đã nói.
+- The degrees of freedom split in the same way: $N-1=p+(N-p-1)$.
 ~ Bậc tự do cũng tách y như vậy: $N-1=p+(N-p-1)$.
 >h Why compare mean squares? ~ Vì sao so sánh các mean square?
-A sum of squares grows just by adding more terms, so SSR and SSE cannot be compared directly. Per degree of freedom they can. The hypothesis is $H_0:\beta_1=\dots=\beta_p=0$.
-~ Tổng bình phương lớn lên chỉ vì có thêm số hạng, nên không so trực tiếp SSR với SSE được. Tính trên mỗi bậc tự do thì so được. Giả thuyết là $H_0:\beta_1=\dots=\beta_p=0$.
+- A sum of squares grows just by adding more terms, so SSR and SSE cannot be compared directly.
+~ Tổng bình phương lớn lên chỉ vì có thêm số hạng, nên không so trực tiếp SSR với SSE được.
+- Per degree of freedom they can.
+~ Tính trên mỗi bậc tự do thì so được.
+- The hypothesis is $H_0:\beta_1=\dots=\beta_p=0$.
+~ Giả thuyết là $H_0:\beta_1=\dots=\beta_p=0$.
 #. If $H_0$ is true, MSR and MSE are two estimates of the same $\sigma^2$. Their ratio $F$ lies near 1.
 ~ Nếu $H_0$ đúng, MSR và MSE là hai ước lượng của cùng $\sigma^2$. Tỉ số $F$ của chúng nằm gần 1.
 #. If some slope is not 0, MSR also contains that effect and becomes larger. MSE does not change.
@@ -218,29 +350,47 @@ A sum of squares grows just by adding more terms, so SSR and SSE cannot be compa
 #. So only a **large** $F$ speaks against $H_0$. Read the p-value from the $F$ curve with $p$ and $N-p-1$ df.
 ~ Vì vậy chỉ $F$ **lớn** mới chống lại $H_0$. Đọc p-value từ đường cong $F$ với $p$ và $N-p-1$ df.
 >h $F$ and $R^2$ answer different questions ~ $F$ và $R^2$ trả lời hai câu hỏi khác nhau
-$F$ asks: is there anything at all? $R^2$ asks: how much of the variation is it? With thousands of rows a tiny effect gives a small p-value although $R^2$ is only 0.02. And a significant $F$ does not say **which** predictor helps. For that you look at the single $t$ tests.
-~ $F$ hỏi: có gì ở đó không? $R^2$ hỏi: nó chiếm bao nhiêu biến động? Với hàng nghìn dòng dữ liệu, một tác dụng tí xíu vẫn cho p-value nhỏ dù $R^2$ chỉ là 0.02. Và $F$ có ý nghĩa không nói **biến nào** có ích. Muốn biết thì xem từng kiểm định $t$.
+- $F$ asks: is there anything at all?
+~ $F$ hỏi: có gì ở đó không?
+- $R^2$ asks: how much of the variation is it?
+~ $R^2$ hỏi: nó chiếm bao nhiêu biến động?
+- With thousands of rows a tiny effect gives a small p-value although $R^2$ is only 0.02.
+~ Với hàng nghìn dòng dữ liệu, một tác dụng tí xíu vẫn cho p-value nhỏ dù $R^2$ chỉ là 0.02.
+- And a significant $F$ does not say **which** predictor helps.
+~ Và $F$ có ý nghĩa không nói **biến nào** có ích.
+- For that you look at the single $t$ tests.
+~ Muốn biết thì xem từng kiểm định $t$.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, the five points again. SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ and SSE $=1.9$, so SSR $=44.1$. Then $R^2=44.1/46=0.959$ and $F=\dfrac{44.1/1}{1.9/3}=69.6$.
-~ **Tính tay**, lại năm điểm đó. SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ và SSE $=1.9$, nên SSR $=44.1$. Khi đó $R^2=44.1/46=0.959$ và $F=\dfrac{44.1/1}{1.9/3}=69.6$.
+- **By hand**, the five points again.
+~ **Tính tay**, lại năm điểm đó.
+- SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ and SSE $=1.9$, so SSR $=44.1$.
+~ SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ và SSE $=1.9$, nên SSR $=44.1$.
+- Then $R^2=44.1/46=0.959$ and $F=\dfrac{44.1/1}{1.9/3}=69.6$.
+~ Khi đó $R^2=44.1/46=0.959$ và $F=\dfrac{44.1/1}{1.9/3}=69.6$.
 >trap $R^2$ never falls when you add a predictor, even a useless one. Do not choose a model by $R^2$ alone.
 ~ $R^2$ không bao giờ giảm khi thêm biến, kể cả biến vô dụng. Đừng chọn mô hình chỉ bằng $R^2$.
 @fig bars {o:{y:[0,56],b:v=>{const s=1.9*v.s*v.s;return[['\\text{SST}',44.1+s,3],['\\text{SSR}',44.1,0],['\\text{SSE}',s,1]]}},v:{s:1},ctl:[['s','noise',0,2,.05]],eq:v=>{const s=1.9*v.s*v.s;return R`R^2=\bl{${(44.1/(44.1+s)).toFixed(3)}}\qquad F=\dfrac{44.1/1}{${n(s)}/3}=\gd{${s<.05?R`\infty`:n(44.1/(s/3))}}`}}
 
 ## reg-resid | Residual plots tell you what the model missed | Đồ thị phần dư cho biết mô hình bỏ sót gì
-If the model is right, the residuals are pure noise: an even band around 0. Every visible pattern is a message.
-~ Nếu mô hình đúng, phần dư chỉ là nhiễu: một dải đều quanh số 0. Mọi hình dạng nhìn thấy được đều là một lời nhắn.
+If the model is right, the residuals are pure noise: an even band around 0.
+~ Nếu mô hình đúng, phần dư chỉ là nhiễu: một dải đều quanh số 0.
+- Every visible pattern is a message.
+~ Mọi hình dạng nhìn thấy được đều là một lời nhắn.
 #. **Curve**: the shape is wrong. Add $x^2$ or transform $x$.
 ~ **Đường cong**: dạng mô hình sai. Thêm $x^2$ hoặc biến đổi $x$.
 #. **Funnel**: the variance grows with the mean. Transform $y$: $\log y$ if the sd grows like the mean, $\sqrt y$ if the variance does.
 ~ **Hình phễu**: phương sai tăng theo trung bình. Biến đổi $y$: $\log y$ nếu độ lệch chuẩn tăng theo trung bình, $\sqrt y$ nếu phương sai tăng theo trung bình.
 #. **Drift over run order**: the errors are not independent. Something changed while you were working.
 ~ **Trôi theo thứ tự chạy**: các sai số không độc lập. Có gì đó đã thay đổi trong lúc bạn làm.
-Plot residuals against $\hat y$, not against $y$. Residuals are always correlated with $y$, even in a perfect model.
-~ Vẽ phần dư theo $\hat y$, đừng vẽ theo $y$. Phần dư luôn tương quan với $y$, kể cả khi mô hình hoàn hảo.
+- Plot residuals against $\hat y$, not against $y$.
+~ Vẽ phần dư theo $\hat y$, đừng vẽ theo $y$.
+- Residuals are always correlated with $y$, even in a perfect model.
+~ Phần dư luôn tương quan với $y$, kể cả khi mô hình hoàn hảo.
 >h Each plot checks one promise ~ Mỗi hình kiểm tra một lời hứa
-The errors are hidden, so we look at their stand-ins, the residuals. Each promise of the model has its own plot.
-~ Sai số bị giấu đi, nên ta nhìn vào thứ đứng thay nó là phần dư. Mỗi lời hứa của mô hình có một hình riêng.
+- The errors are hidden, so we look at their stand-ins, the residuals.
+~ Sai số bị giấu đi, nên ta nhìn vào thứ đứng thay nó là phần dư.
+- Each promise of the model has its own plot.
+~ Mỗi lời hứa của mô hình có một hình riêng.
 | Plot | Promise | Broken if you see |
 | residuals against $\hat y$ | right shape, equal variance | a curve, a funnel |
 | residuals against each $x$ | enough terms for this $x$ | a curve |
@@ -252,11 +402,25 @@ The errors are hidden, so we look at their stand-ins, the residuals. Each promis
 ~| phần dư theo thứ tự chạy | độc lập | trôi dần, nhiều giá trị liền cùng dấu |
 ~| đồ thị Q–Q chuẩn | hình dạng chuẩn | hai đầu lệch khỏi đường thẳng |
 >h Why never against $y$? ~ Vì sao không bao giờ vẽ theo $y$?
-Because $r=y-\hat y$ contains $y$ itself. A large $y$ is often large because its error was positive, so its residual is positive too. The correlation of $r$ and $y$ is $\sqrt{1-R^2}$, a rising trend in every plot, even when the model is perfect. The fitted values are perpendicular to the residuals, so against $\hat y$ any trend is real news.
-~ Vì $r=y-\hat y$ chứa chính $y$. Một $y$ lớn thường lớn do sai số của nó dương, nên phần dư cũng dương. Tương quan giữa $r$ và $y$ là $\sqrt{1-R^2}$, hình nào cũng có xu hướng đi lên, kể cả khi mô hình hoàn hảo. Giá trị khớp thì vuông góc với phần dư, nên khi vẽ theo $\hat y$, mọi xu hướng đều là tin thật.
+- Because $r=y-\hat y$ contains $y$ itself.
+~ Vì $r=y-\hat y$ chứa chính $y$.
+- A large $y$ is often large because its error was positive, so its residual is positive too.
+~ Một $y$ lớn thường lớn do sai số của nó dương, nên phần dư cũng dương.
+- The correlation of $r$ and $y$ is $\sqrt{1-R^2}$, a rising trend in every plot, even when the model is perfect.
+~ Tương quan giữa $r$ và $y$ là $\sqrt{1-R^2}$, hình nào cũng có xu hướng đi lên, kể cả khi mô hình hoàn hảo.
+- The fitted values are perpendicular to the residuals, so against $\hat y$ any trend is real news.
+~ Giá trị khớp thì vuông góc với phần dư, nên khi vẽ theo $\hat y$, mọi xu hướng đều là tin thật.
 >h A single point far away ~ Một điểm nằm rất xa
-First look for a typing error or something unusual on that day. If you find a reason, correct or remove the value and say so. If not, fit the model with and without it. If the conclusion stays the same, all is well. If it changes, report both.
-~ Trước hết tìm lỗi gõ số hoặc điều bất thường hôm đó. Nếu tìm được lý do, sửa hoặc bỏ giá trị đó và nói rõ. Nếu không, khớp mô hình cả khi có và khi không có nó. Kết luận vẫn vậy thì ổn. Kết luận thay đổi thì báo cáo cả hai.
+- First look for a typing error or something unusual on that day.
+~ Trước hết tìm lỗi gõ số hoặc điều bất thường hôm đó.
+- If you find a reason, correct or remove the value and say so.
+~ Nếu tìm được lý do, sửa hoặc bỏ giá trị đó và nói rõ.
+- If not, fit the model with and without it.
+~ Nếu không, khớp mô hình cả khi có và khi không có nó.
+- If the conclusion stays the same, all is well.
+~ Kết luận vẫn vậy thì ổn.
+- If it changes, report both.
+~ Kết luận thay đổi thì báo cáo cả hai.
 @fig resid
 @ok near(v.k,2,.02) ;; {k:2}
 >g Which pattern calls for $\log y$? Show it.
@@ -265,28 +429,54 @@ First look for a typing error or something unusual on that day. If you find a re
 ~ Hình phễu. Sau khi lấy log, độ phân tán tỉ lệ với trung bình trở thành độ phân tán không đổi.
 
 ## reg-mult | With several predictors, a slope means “others fixed” | Có nhiều biến, độ dốc nghĩa là “giữ các biến khác cố định”
-$\hat\beta_j$ is the change in $\hat y$ for one more unit of $x_j$ **while the other predictors stay the same**. So the same variable can have very different slopes in different models.
-~ $\hat\beta_j$ là mức thay đổi của $\hat y$ khi $x_j$ tăng một đơn vị **trong khi các biến khác giữ nguyên**. Vì vậy cùng một biến có thể có độ dốc rất khác nhau ở các mô hình khác nhau.
-Two groups, each with slope $+1$, can produce a **negative** slope if you ignore the group (Simpson’s paradox). The colored lines are the model $y=\beta_0+\beta_1x+\beta_2D$ with a 0/1 variable $D$.
-~ Hai nhóm, nhóm nào cũng có độ dốc $+1$, vẫn có thể cho độ dốc **âm** nếu bạn bỏ qua nhóm (nghịch lý Simpson). Các đường màu là mô hình $y=\beta_0+\beta_1x+\beta_2D$ với biến 0/1 $D$.
+$\hat\beta_j$ is the change in $\hat y$ for one more unit of $x_j$ **while the other predictors stay the same**.
+~ $\hat\beta_j$ là mức thay đổi của $\hat y$ khi $x_j$ tăng một đơn vị **trong khi các biến khác giữ nguyên**.
+- So the same variable can have very different slopes in different models.
+~ Vì vậy cùng một biến có thể có độ dốc rất khác nhau ở các mô hình khác nhau.
+- Two groups, each with slope $+1$, can produce a **negative** slope if you ignore the group (Simpson’s paradox).
+~ Hai nhóm, nhóm nào cũng có độ dốc $+1$, vẫn có thể cho độ dốc **âm** nếu bạn bỏ qua nhóm (nghịch lý Simpson).
+- The colored lines are the model $y=\beta_0+\beta_1x+\beta_2D$ with a 0/1 variable $D$.
+~ Các đường màu là mô hình $y=\beta_0+\beta_1x+\beta_2D$ với biến 0/1 $D$.
 >h Why a slope changes with the model ~ Vì sao độ dốc đổi theo mô hình
-Suppose the truth is $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, but you leave out $x_2$. If $x_2$ rises by $\delta$ whenever $x_1$ rises by 1, then $x_1$ gets the credit for both:
-~ Giả sử sự thật là $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, nhưng bạn bỏ quên $x_2$. Nếu $x_2$ tăng $\delta$ mỗi khi $x_1$ tăng 1, thì $x_1$ được ghi công cho cả hai:
+- Suppose the truth is $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, but you leave out $x_2$.
+~ Giả sử sự thật là $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, nhưng bạn bỏ quên $x_2$.
+If $x_2$ rises by $\delta$ whenever $x_1$ rises by 1, then $x_1$ gets the credit for both:
+~ Nếu $x_2$ tăng $\delta$ mỗi khi $x_1$ tăng 1, thì $x_1$ được ghi công cho cả hai:
 $$\text{slope without }x_2=\beta_1+\beta_2\,\delta$$
-With $\beta_1=1$, $\beta_2=-4$ and $\delta=0.5$ this is $1-2=-1$. The sign has flipped, although $x_1$ really helps. The extra part is 0 only if $x_2$ has no effect or if $\delta=0$, that is, if the two predictors are not related. A good **design** makes $\delta=0$ on purpose, and this is why we design experiments.
-~ Với $\beta_1=1$, $\beta_2=-4$ và $\delta=0.5$ thì được $1-2=-1$. Dấu đã đảo, dù $x_1$ thật sự có ích. Phần thêm chỉ bằng 0 nếu $x_2$ không có tác dụng hoặc $\delta=0$, tức là hai biến không liên quan nhau. Một **thiết kế** tốt cố ý làm cho $\delta=0$, và đó là lý do ta thiết kế thí nghiệm.
+- With $\beta_1=1$, $\beta_2=-4$ and $\delta=0.5$ this is $1-2=-1$.
+~ Với $\beta_1=1$, $\beta_2=-4$ và $\delta=0.5$ thì được $1-2=-1$.
+- The sign has flipped, although $x_1$ really helps.
+~ Dấu đã đảo, dù $x_1$ thật sự có ích.
+- The extra part is 0 only if $x_2$ has no effect or if $\delta=0$, that is, if the two predictors are not related.
+~ Phần thêm chỉ bằng 0 nếu $x_2$ không có tác dụng hoặc $\delta=0$, tức là hai biến không liên quan nhau.
+- A good **design** makes $\delta=0$ on purpose, and this is why we design experiments.
+~ Một **thiết kế** tốt cố ý làm cho $\delta=0$, và đó là lý do ta thiết kế thí nghiệm.
 >h Groups enter as 0/1 variables ~ Nhóm đi vào mô hình bằng biến 0/1
-In $y=\beta_0+\beta_1x+\beta_2D$ let $D=0$ for group A and $D=1$ for group B. Then
-~ Trong $y=\beta_0+\beta_1x+\beta_2D$, đặt $D=0$ cho nhóm A và $D=1$ cho nhóm B. Khi đó
+- In $y=\beta_0+\beta_1x+\beta_2D$ let $D=0$ for group A and $D=1$ for group B.
+~ Trong $y=\beta_0+\beta_1x+\beta_2D$, đặt $D=0$ cho nhóm A và $D=1$ cho nhóm B.
+- Then
+~ Khi đó
 $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
-Two parallel lines, and $\beta_2$ is the vertical distance between them. With $k$ groups you need $k-1$ such variables, because the last group is recognized by all of them being 0. The one-way layout of Unit 3 is exactly this, without an $x$.
-~ Hai đường song song, và $\beta_2$ là khoảng cách thẳng đứng giữa chúng. Với $k$ nhóm cần $k-1$ biến như vậy, vì nhóm cuối được nhận ra khi tất cả đều bằng 0. Bố trí một yếu tố ở Unit 3 chính là cái này, chỉ là không có $x$.
+- Two parallel lines, and $\beta_2$ is the vertical distance between them.
+~ Hai đường song song, và $\beta_2$ là khoảng cách thẳng đứng giữa chúng.
+- With $k$ groups you need $k-1$ such variables, because the last group is recognized by all of them being 0.
+~ Với $k$ nhóm cần $k-1$ biến như vậy, vì nhóm cuối được nhận ra khi tất cả đều bằng 0.
+- The one-way layout of Unit 3 is exactly this, without an $x$.
+~ Bố trí một yếu tố ở Unit 3 chính là cái này, chỉ là không có $x$.
 >h Why nearly equal predictors hurt ~ Vì sao hai biến gần giống nhau gây hại
-If $x_1$ and $x_2$ always move together, the data never show one changing while the other rests. So the sum of the two effects is known well, but not who did it. The estimates then swing wildly, while the predictions stay fine.
-~ Nếu $x_1$ và $x_2$ luôn đi cùng nhau, dữ liệu không bao giờ cho thấy biến này đổi khi biến kia đứng yên. Vì vậy tổng của hai tác dụng thì biết rõ, nhưng không biết ai làm. Khi đó ước lượng dao động rất mạnh, dù dự đoán vẫn ổn.
+- If $x_1$ and $x_2$ always move together, the data never show one changing while the other rests.
+~ Nếu $x_1$ và $x_2$ luôn đi cùng nhau, dữ liệu không bao giờ cho thấy biến này đổi khi biến kia đứng yên.
+- So the sum of the two effects is known well, but not who did it.
+~ Vì vậy tổng của hai tác dụng thì biết rõ, nhưng không biết ai làm.
+- The estimates then swing wildly, while the predictions stay fine.
+~ Khi đó ước lượng dao động rất mạnh, dù dự đoán vẫn ổn.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** $\hat y=10+2x_1+3x_2$. From $(4,1)$ to $(5,1)$ only $x_1$ changes, and $\hat y$ goes from 21 to 23: that is the slope 2. From $(4,1)$ to $(5,2)$ both change, and $\hat y$ rises by $2+3=5$.
-~ **Bằng số.** $\hat y=10+2x_1+3x_2$. Từ $(4,1)$ tới $(5,1)$ chỉ có $x_1$ đổi, và $\hat y$ đi từ 21 lên 23: đó chính là độ dốc 2. Từ $(4,1)$ tới $(5,2)$ cả hai cùng đổi, và $\hat y$ tăng $2+3=5$.
+- **With numbers.** $\hat y=10+2x_1+3x_2$.
+~ **Bằng số.** $\hat y=10+2x_1+3x_2$.
+- From $(4,1)$ to $(5,1)$ only $x_1$ changes, and $\hat y$ goes from 21 to 23: that is the slope 2.
+~ Từ $(4,1)$ tới $(5,1)$ chỉ có $x_1$ đổi, và $\hat y$ đi từ 21 lên 23: đó chính là độ dốc 2.
+- From $(4,1)$ to $(5,2)$ both change, and $\hat y$ rises by $2+3=5$.
+~ Từ $(4,1)$ tới $(5,2)$ cả hai cùng đổi, và $\hat y$ tăng $2+3=5$.
 >tip If two predictors carry almost the same information (**multicollinearity**), their standard errors explode. The variance inflation factor $1/(1-R_j^2)$ above 5 to 10 is a warning.
 ~ Nếu hai biến gần như mang cùng thông tin (**đa cộng tuyến, multicollinearity**), sai số chuẩn của chúng phình to. Hệ số VIF $1/(1-R_j^2)$ trên 5 đến 10 là dấu hiệu cảnh báo.
 @fig curve {v:{g:6},ctl:[['g','group shift',-8,8,.5]],o:{x:[0,10],y:[-6,18],xl:'x',yl:'y',f:[(x,v)=>x<=5?3+x-v.g*0:NaN,(x,v)=>x>=4?3+x-v.g:NaN,(x,v)=>{const P=SCENES.curve.sp(v),[a,b]=line1(P.map(q=>[q[0],q[1]]));return a+b*x}],c:[0,1,2],d:['','','6 6'],dots:v=>SCENES.curve.sp(v)},eq:v=>{const[a,b]=line1(SCENES.curve.sp(v).map(q=>[q[0],q[1]]));return R`\text{group ignored: slope }\gd{${n(b)}}\qquad\text{inside each group: slope }1`}}
@@ -318,8 +508,10 @@ If $x_1$ and $x_2$ always move together, the data never show one changing while 
 ~ $t_1=4/1.6=2.5$ và $t_2=0.9/0.3=3$, đều vượt 2.05. Ước lượng phụ thuộc đơn vị của $x$ (gram hay kilogram), nên chỉ nhìn độ lớn thì không nói được gì về tầm quan trọng.
 
 ## s2-words | The words of an experiment, all in one picture | Các từ của một thí nghiệm, trong một bức hình
-Three seed types are tested on four fields. Every later unit uses the same six words, so learn them here once.
-~ Ba loại hạt giống được thử trên bốn thửa ruộng. Các chương sau đều dùng lại sáu từ này, nên hãy học chúng một lần ở đây.
+Three seed types are tested on four fields.
+~ Ba loại hạt giống được thử trên bốn thửa ruộng.
+- Every later unit uses the same six words, so learn them here once.
+~ Các chương sau đều dùng lại sáu từ này, nên hãy học chúng một lần ở đây.
 | Word | Meaning | Here |
 | experimental unit | the smallest piece that gets a treatment | one plot |
 | response $y$ | what you measure | the yield |
@@ -334,19 +526,43 @@ Three seed types are tested on four fields. Every later unit uses the same six w
 ~| mức | một giá trị của yếu tố | S1, S2 hoặc S3 |
 ~| lần lặp | thêm một đơn vị có cùng nghiệm thức | S2 được trồng trên 4 ô |
 ~| khối | nhóm các đơn vị giống nhau | một thửa ruộng |
-A **treatment** is what a unit receives. With one factor it is simply a level. With two factors it is a combination, for example seed S2 **and** much water.
-~ **Nghiệm thức (treatment)** là thứ mà một đơn vị nhận được. Khi có một yếu tố, nó chính là một mức. Khi có hai yếu tố, nó là một tổ hợp, ví dụ hạt S2 **và** nhiều nước.
+- A **treatment** is what a unit receives.
+~ **Nghiệm thức (treatment)** là thứ mà một đơn vị nhận được.
+- With one factor it is simply a level.
+~ Khi có một yếu tố, nó chính là một mức.
+- With two factors it is a combination, for example seed S2 **and** much water.
+~ Khi có hai yếu tố, nó là một tổ hợp, ví dụ hạt S2 **và** nhiều nước.
 >h Find the experimental unit ~ Tìm đơn vị thí nghiệm
-Ask what the lottery was about, not what you measured. If whole classes are assigned to a teaching method and every student writes a test, the unit is the **class**. The students are measurements inside it. If each student draws a method, the unit is the student. Almost every wrong analysis in this course begins with the wrong unit.
-~ Hãy hỏi cái gì được đem bốc thăm, đừng hỏi bạn đo cái gì. Nếu cả lớp được gán một phương pháp dạy và từng sinh viên làm bài kiểm tra, đơn vị là **lớp**. Sinh viên là các lần đo bên trong. Nếu từng sinh viên bốc thăm phương pháp, đơn vị là sinh viên. Gần như mọi phân tích sai trong môn này đều bắt đầu từ việc nhầm đơn vị.
+- Ask what the lottery was about, not what you measured.
+~ Hãy hỏi cái gì được đem bốc thăm, đừng hỏi bạn đo cái gì.
+- If whole classes are assigned to a teaching method and every student writes a test, the unit is the **class**.
+~ Nếu cả lớp được gán một phương pháp dạy và từng sinh viên làm bài kiểm tra, đơn vị là **lớp**.
+- The students are measurements inside it.
+~ Sinh viên là các lần đo bên trong.
+- If each student draws a method, the unit is the student.
+~ Nếu từng sinh viên bốc thăm phương pháp, đơn vị là sinh viên.
+- Almost every wrong analysis in this course begins with the wrong unit.
+~ Gần như mọi phân tích sai trong môn này đều bắt đầu từ việc nhầm đơn vị.
 >h Two kinds of factors ~ Hai loại yếu tố
-A **quantitative** factor has levels on a number line, such as 20°, 40° and 60°. You can ask how the response changes along the line, and look between the levels. A **qualitative** factor has names for levels, such as S1, S2 and S3. Then only the differences between levels make sense.
-~ Yếu tố **định lượng (quantitative)** có các mức nằm trên trục số, như 20°, 40° và 60°. Bạn có thể hỏi đáp ứng thay đổi thế nào dọc trục, và nhìn vào giữa các mức. Yếu tố **định tính (qualitative)** có mức là tên gọi, như S1, S2 và S3. Khi đó chỉ chênh lệch giữa các mức mới có ý nghĩa.
+- A **quantitative** factor has levels on a number line, such as 20°, 40° and 60°.
+~ Yếu tố **định lượng (quantitative)** có các mức nằm trên trục số, như 20°, 40° và 60°.
+- You can ask how the response changes along the line, and look between the levels.
+~ Bạn có thể hỏi đáp ứng thay đổi thế nào dọc trục, và nhìn vào giữa các mức.
+- A **qualitative** factor has names for levels, such as S1, S2 and S3.
+~ Yếu tố **định tính (qualitative)** có mức là tên gọi, như S1, S2 và S3.
+- Then only the differences between levels make sense.
+~ Khi đó chỉ chênh lệch giữa các mức mới có ý nghĩa.
 >h Nuisance factors ~ Yếu tố gây nhiễu
-A **nuisance factor** changes $y$, but nobody asks about it: the field, the day, the operator. If you know it before you start, make it a block. If you do not know it, only randomization protects you.
-~ **Yếu tố gây nhiễu (nuisance factor)** làm $y$ thay đổi nhưng không ai quan tâm tới nó: thửa ruộng, ngày, người vận hành. Nếu biết trước khi bắt đầu, hãy biến nó thành khối. Nếu không biết, chỉ có ngẫu nhiên hóa bảo vệ bạn.
-**Count treatments** by multiplying: 3 seeds and 2 amounts of water make $3\cdot2=6$ treatments. With 4 replicates each, that is 24 units.
-~ **Đếm nghiệm thức** bằng phép nhân: 3 giống và 2 lượng nước tạo $3\cdot2=6$ nghiệm thức. Mỗi cái lặp 4 lần thì cần 24 đơn vị.
+- A **nuisance factor** changes $y$, but nobody asks about it: the field, the day, the operator.
+~ **Yếu tố gây nhiễu (nuisance factor)** làm $y$ thay đổi nhưng không ai quan tâm tới nó: thửa ruộng, ngày, người vận hành.
+- If you know it before you start, make it a block.
+~ Nếu biết trước khi bắt đầu, hãy biến nó thành khối.
+- If you do not know it, only randomization protects you.
+~ Nếu không biết, chỉ có ngẫu nhiên hóa bảo vệ bạn.
+- **Count treatments** by multiplying: 3 seeds and 2 amounts of water make $3\cdot2=6$ treatments.
+~ **Đếm nghiệm thức** bằng phép nhân: 3 giống và 2 lượng nước tạo $3\cdot2=6$ nghiệm thức.
+- With 4 replicates each, that is 24 units.
+~ Mỗi cái lặp 4 lần thì cần 24 đơn vị.
 @fig words
 @ok Math.round(v.w)===5 ;; {w:5}
 >g The four fields have different soil. Which word describes a field?
@@ -355,8 +571,10 @@ A **nuisance factor** changes $y$, but nobody asks about it: the field, the day,
 ~ Khối (block). Các ô trong cùng một thửa có chung loại đất, nên so sánh các hạt giống bên trong một thửa là công bằng.
 
 ## s2-why | Only an experiment separates cause from company | Chỉ thí nghiệm mới tách được nguyên nhân khỏi thứ đi kèm
-In observed data a hidden variable can move both $x$ and $y$. In an experiment **you** decide who gets which treatment, so nothing hidden can be linked to it.
-~ Trong dữ liệu quan sát, một biến ẩn có thể làm cả $x$ lẫn $y$ thay đổi. Trong thí nghiệm, **bạn** quyết định ai nhận nghiệm thức (treatment) nào, nên không có gì ẩn dính với nó được.
+In observed data a hidden variable can move both $x$ and $y$.
+~ Trong dữ liệu quan sát, một biến ẩn có thể làm cả $x$ lẫn $y$ thay đổi.
+- In an experiment **you** decide who gets which treatment, so nothing hidden can be linked to it.
+~ Trong thí nghiệm, **bạn** quyết định ai nhận nghiệm thức (treatment) nào, nên không có gì ẩn dính với nó được.
 Three defenses, each against a different enemy:
 ~ Ba lớp phòng thủ, mỗi lớp chống một kẻ thù khác nhau:
 | Principle | Enemy | What it does |
@@ -367,26 +585,46 @@ Three defenses, each against a different enemy:
 ~| Lặp lại | nhiễu lớn | ước lượng nhiễu và làm nó nhỏ đi |
 ~| Ngẫu nhiên hóa | nguyên nhân chưa biết | biến độ lệch ẩn thành nhiễu |
 ~| Chia khối | nguyên nhân đã biết | khử chúng hoàn toàn |
-Block what you can, randomize what you cannot.
+- Block what you can, randomize what you cannot.
 ~ Cái gì biết thì tạo khối (block), cái gì không biết thì ngẫu nhiên hóa (randomize).
 >trap More replicates never cure confounding. If all of treatment A ran in the morning, a thousand more mornings only repeat the same bias more precisely.
 ~ Thêm lần lặp không bao giờ chữa được nhiễu lẫn (confounding). Nếu toàn bộ nghiệm thức A chạy buổi sáng, thêm một nghìn buổi sáng chỉ lặp lại cùng một sai lệch, chính xác hơn mà thôi.
-In the picture B is really 2 better than A, but the values also creep up during the day, whatever you run.
+- In the picture B is really 2 better than A, but the values also creep up during the day, whatever you run.
 ~ Trong hình, B thật sự tốt hơn A đúng 2, nhưng các giá trị cũng tăng dần trong ngày, dù bạn chạy gì.
 >h What confounding does to a comparison ~ Gây nhiễu (confounding) làm gì với phép so sánh
-Suppose all of A ran in the morning and all of B in the afternoon. Then what you compute is
-~ Giả sử toàn bộ A chạy buổi sáng và toàn bộ B chạy buổi chiều. Khi đó thứ bạn tính được là
+- Suppose all of A ran in the morning and all of B in the afternoon.
+~ Giả sử toàn bộ A chạy buổi sáng và toàn bộ B chạy buổi chiều.
+- Then what you compute is
+~ Khi đó thứ bạn tính được là
 $$\bar y_B-\bar y_A=(\text{B}-\text{A})+(\text{afternoon}-\text{morning})+\text{noise}$$
-One number, two causes. No formula can take them apart afterwards, because in the data they always change together. The two causes are **confounded**.
-~ Một con số, hai nguyên nhân. Về sau không công thức nào tách được chúng, vì trong dữ liệu chúng luôn thay đổi cùng nhau. Hai nguyên nhân bị **trộn lẫn (confounded)**.
+- One number, two causes.
+~ Một con số, hai nguyên nhân.
+- No formula can take them apart afterwards, because in the data they always change together.
+~ Về sau không công thức nào tách được chúng, vì trong dữ liệu chúng luôn thay đổi cùng nhau.
+- The two causes are **confounded**.
+~ Hai nguyên nhân bị **trộn lẫn (confounded)**.
 >h Why a lottery helps ~ Vì sao bốc thăm lại giúp được
-With a lottery every unit has the same chance to get A or B. So any hidden cause, known or unknown, is spread over both groups by pure luck. In one single lottery the groups are not perfectly equal. But the difference that is left is random, it is 0 on average, and the standard error already counts it. That is what “randomization turns bias into noise” means.
-~ Khi bốc thăm, mỗi đơn vị có cùng cơ hội nhận A hoặc B. Vì vậy mọi nguyên nhân ẩn, biết hay không biết, được rải vào cả hai nhóm hoàn toàn do may rủi. Trong một lần bốc thăm, hai nhóm không bằng nhau tuyệt đối. Nhưng phần chênh còn lại là ngẫu nhiên, trung bình bằng 0, và sai số chuẩn đã tính tới nó. Đó là ý nghĩa của câu “ngẫu nhiên hóa biến độ lệch thành nhiễu”.
-Random is not the same as “without a plan”. Use a real lottery, for example `sample(rep(c("A","B"), each = 4))` in R, and randomize the **run order** as well.
-~ Ngẫu nhiên không có nghĩa là “làm đại”. Hãy bốc thăm thật, ví dụ `sample(rep(c("A","B"), each = 4))` trong R, và ngẫu nhiên hóa cả **thứ tự chạy**.
+- With a lottery every unit has the same chance to get A or B.
+~ Khi bốc thăm, mỗi đơn vị có cùng cơ hội nhận A hoặc B.
+- So any hidden cause, known or unknown, is spread over both groups by pure luck.
+~ Vì vậy mọi nguyên nhân ẩn, biết hay không biết, được rải vào cả hai nhóm hoàn toàn do may rủi.
+- In one single lottery the groups are not perfectly equal.
+~ Trong một lần bốc thăm, hai nhóm không bằng nhau tuyệt đối.
+- But the difference that is left is random, it is 0 on average, and the standard error already counts it.
+~ Nhưng phần chênh còn lại là ngẫu nhiên, trung bình bằng 0, và sai số chuẩn đã tính tới nó.
+- That is what “randomization turns bias into noise” means.
+~ Đó là ý nghĩa của câu “ngẫu nhiên hóa biến độ lệch thành nhiễu”.
+- Random is not the same as “without a plan”.
+~ Ngẫu nhiên không có nghĩa là “làm đại”.
+- Use a real lottery, for example `sample(rep(c("A","B"), each = 4))` in R, and randomize the **run order** as well.
+~ Hãy bốc thăm thật, ví dụ `sample(rep(c("A","B"), each = 4))` trong R, và ngẫu nhiên hóa cả **thứ tự chạy**.
 >h The three work together ~ Ba nguyên tắc phối hợp với nhau
-First form blocks from what you know. Then run a separate lottery **inside** each block for everything you do not know. Replication gives the ruler: without it you cannot say whether a difference of 2 is large or small.
-~ Trước hết tạo khối từ những gì bạn biết. Sau đó bốc thăm riêng **bên trong** mỗi khối cho mọi thứ bạn không biết. Lặp lại cho bạn cây thước: không có nó thì không thể nói chênh lệch 2 là lớn hay nhỏ.
+- First form blocks from what you know.
+~ Trước hết tạo khối từ những gì bạn biết.
+- Then run a separate lottery **inside** each block for everything you do not know.
+~ Sau đó bốc thăm riêng **bên trong** mỗi khối cho mọi thứ bạn không biết.
+- Replication gives the ruler: without it you cannot say whether a difference of 2 is large or small.
+~ Lặp lại cho bạn cây thước: không có nó thì không thể nói chênh lệch 2 là lớn hay nhỏ.
 @fig conf
 @ok Math.round(v.m)===2 ;; {m:2,s:4}
 >g Try the three orders and several lotteries. Which order stays close to the true 2 every time?
@@ -395,11 +633,15 @@ First form blocks from what you know. Then run a separate lottery **inside** eac
 ~ Theo cặp. **A trước, B sau** luôn cho 4.4, vì B chiếm hết buổi tối. **Ngẫu nhiên** thì đúng về trung bình nhưng nhảy lung tung: độ lệch đã thành nhiễu. Theo **cặp**, A và B chạy liền nhau nên nguyên nhân ẩn gần như giống nhau cho cả hai.
 
 ## s2-rep | A replicate is a new unit, a repetition is not | Lần lặp thật là một đơn vị mới, đo lại thì không phải
-The **experimental unit** is what the treatment was assigned to. Ask: “What was the coin tossed for?” Ten plants in one watered pot are one unit measured ten times.
-~ **Đơn vị thí nghiệm (experimental unit)** là thứ được gán nghiệm thức. Hãy hỏi: “Đồng xu được tung cho cái gì?” Mười cây trong một chậu được tưới là một đơn vị đo mười lần.
+The **experimental unit** is what the treatment was assigned to.
+~ **Đơn vị thí nghiệm (experimental unit)** là thứ được gán nghiệm thức.
+- Ask: “What was the coin tossed for?” Ten plants in one watered pot are one unit measured ten times.
+~ Hãy hỏi: “Đồng xu được tung cho cái gì?” Mười cây trong một chậu được tưới là một đơn vị đo mười lần.
 $$\operatorname{Var}(\bar y)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(\bar y_1-\bar y_2)=\frac{2\sigma^2}{n}$$
-Here $n$ counts **units**, not measurements. To halve the standard error you need four times the units.
-~ Ở đây $n$ đếm số **đơn vị**, không phải số lần đo. Muốn sai số chuẩn giảm một nửa thì cần gấp bốn số đơn vị.
+- Here $n$ counts **units**, not measurements.
+~ Ở đây $n$ đếm số **đơn vị**, không phải số lần đo.
+- To halve the standard error you need four times the units.
+~ Muốn sai số chuẩn giảm một nửa thì cần gấp bốn số đơn vị.
 >h Where $\sigma^2/n$ comes from ~ $\sigma^2/n$ đến từ đâu
 #. The mean is $\bar y=\frac1n(y_1+\dots+y_n)$.
 ~ Trung bình là $\bar y=\frac1n(y_1+\dots+y_n)$.
@@ -410,14 +652,32 @@ Here $n$ counts **units**, not measurements. To halve the standard error you nee
 #. For a difference of two means the variances **add** again, although you subtract: both means wobble, and both wobbles count. So $\frac{\sigma^2}n+\frac{\sigma^2}n=\frac{2\sigma^2}n$.
 ~ Với hiệu hai trung bình, phương sai lại **cộng**, dù bạn đang trừ: cả hai trung bình đều dao động, và cả hai dao động đều tính. Vậy $\frac{\sigma^2}n+\frac{\sigma^2}n=\frac{2\sigma^2}n$.
 >h Why repeated measurements do not count ~ Vì sao đo lặp không được tính
-Step 2 needs independence. Ten plants in one pot share the luck of that pot, so they are high together or low together. Averaging them removes the luck of the single plants, but the luck of the pot stays in full. With endlessly many plants in 2 pots, you still have only 2 independent pieces of information. Treating them as 20 units is called **pseudoreplication**: the standard error comes out too small, and noise looks like an effect.
-~ Bước 2 cần tính độc lập. Mười cây trong một chậu chung nhau vận may của chậu đó, nên chúng cùng cao hoặc cùng thấp. Lấy trung bình làm mất may rủi của từng cây, nhưng may rủi của chậu còn nguyên. Dù có vô số cây trong 2 chậu, bạn vẫn chỉ có 2 mẩu thông tin độc lập. Coi chúng như 20 đơn vị gọi là **lặp giả (pseudoreplication)**: sai số chuẩn ra quá nhỏ, và nhiễu trông như tác dụng thật.
+- Step 2 needs independence.
+~ Bước 2 cần tính độc lập.
+- Ten plants in one pot share the luck of that pot, so they are high together or low together.
+~ Mười cây trong một chậu chung nhau vận may của chậu đó, nên chúng cùng cao hoặc cùng thấp.
+- Averaging them removes the luck of the single plants, but the luck of the pot stays in full.
+~ Lấy trung bình làm mất may rủi của từng cây, nhưng may rủi của chậu còn nguyên.
+- With endlessly many plants in 2 pots, you still have only 2 independent pieces of information.
+~ Dù có vô số cây trong 2 chậu, bạn vẫn chỉ có 2 mẩu thông tin độc lập.
+- Treating them as 20 units is called **pseudoreplication**: the standard error comes out too small, and noise looks like an effect.
+~ Coi chúng như 20 đơn vị gọi là **lặp giả (pseudoreplication)**: sai số chuẩn ra quá nhỏ, và nhiễu trông như tác dụng thật.
 >h Replication has two jobs ~ Lặp lại có hai nhiệm vụ
-It lets you **estimate** $\sigma^2$, from the spread among units with the same treatment. And it **shrinks** the variance of the means. With one unit per treatment the first job is impossible, and there is no honest test.
-~ Nó cho phép **ước lượng** $\sigma^2$, từ độ phân tán giữa các đơn vị cùng nghiệm thức. Và nó làm **nhỏ** phương sai của các trung bình. Nếu mỗi nghiệm thức chỉ có một đơn vị thì nhiệm vụ đầu là bất khả thi, và không có kiểm định trung thực nào.
+- It lets you **estimate** $\sigma^2$, from the spread among units with the same treatment.
+~ Nó cho phép **ước lượng** $\sigma^2$, từ độ phân tán giữa các đơn vị cùng nghiệm thức.
+- And it **shrinks** the variance of the means.
+~ Và nó làm **nhỏ** phương sai của các trung bình.
+- With one unit per treatment the first job is impossible, and there is no honest test.
+~ Nếu mỗi nghiệm thức chỉ có một đơn vị thì nhiệm vụ đầu là bất khả thi, và không có kiểm định trung thực nào.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** Let $\sigma=4$. With $n=4$ units the variance of the mean is $16/4=4$, so the standard error is 2. With $n=16$ it is $16/16=1$, so 1. Four times the units, half the error.
-~ **Bằng số.** Cho $\sigma=4$. Với $n=4$ đơn vị, phương sai của trung bình là $16/4=4$, nên sai số chuẩn là 2. Với $n=16$ thì $16/16=1$, nên sai số chuẩn là 1. Gấp bốn số đơn vị, sai số còn một nửa.
+- **With numbers.** Let $\sigma=4$.
+~ **Bằng số.** Cho $\sigma=4$.
+- With $n=4$ units the variance of the mean is $16/4=4$, so the standard error is 2.
+~ Với $n=4$ đơn vị, phương sai của trung bình là $16/4=4$, nên sai số chuẩn là 2.
+- With $n=16$ it is $16/16=1$, so 1.
+~ Với $n=16$ thì $16/16=1$, nên sai số chuẩn là 1.
+- Four times the units, half the error.
+~ Gấp bốn số đơn vị, sai số còn một nửa.
 @fig nested {v:{r:2,n:4,sp:2,so:1.2}}
 @ok v.sp**2/Math.round(v.r)+v.so**2/Math.round(v.r)/Math.round(v.n)<=.6&&near(v.sp,2)&&near(v.so,1.2) ;; {r:8,n:4}
 >g Keep both sd values. Bring the variance of a treatment mean below 0.6.
@@ -426,14 +686,28 @@ It lets you **estimate** $\sigma^2$, from the spread among units with the same t
 ~ Thêm cây chỉ làm nhỏ số hạng thứ hai. Số hạng đầu, $4/r$, cần thêm **chậu**. Với 2 chậu thì một triệu cây vẫn để lại phương sai 2.
 
 ## stat-perm | Randomization gives you a test for free | Ngẫu nhiên hóa cho bạn sẵn một phép kiểm định
-If the treatment did nothing, each unit would have given the same $y$ under any label. So shuffle the labels again and again, and see how often the shuffled difference is as large as the real one. This is a **permutation test**.
-~ Nếu nghiệm thức không có tác dụng, mỗi đơn vị sẽ cho cùng một $y$ dù mang nhãn gì. Vậy hãy xáo nhãn nhiều lần, xem bao lâu thì chênh lệch sau khi xáo lại lớn bằng chênh lệch thật. Đó gọi là **kiểm định hoán vị (permutation test)**.
+If the treatment did nothing, each unit would have given the same $y$ under any label.
+~ Nếu nghiệm thức không có tác dụng, mỗi đơn vị sẽ cho cùng một $y$ dù mang nhãn gì.
+- So shuffle the labels again and again, and see how often the shuffled difference is as large as the real one.
+~ Vậy hãy xáo nhãn nhiều lần, xem bao lâu thì chênh lệch sau khi xáo lại lớn bằng chênh lệch thật.
+- This is a **permutation test**.
+~ Đó gọi là **kiểm định hoán vị (permutation test)**.
 $$p=\frac{\#\{\text{shuffles with a difference}\ge\text{real}\}}{\#\{\text{shuffles}\}}$$
-With 8 units, 4 per group, there are only $\binom84=70$ ways to assign them, so the smallest possible one-sided $p$ is $1/70$. That is also the famous tea-tasting experiment: 8 cups, all named correctly by luck.
-~ Với 8 đơn vị, mỗi nhóm 4, chỉ có $\binom84=70$ cách gán, nên $p$ một phía nhỏ nhất là $1/70$. Đó cũng là thí nghiệm nếm trà nổi tiếng: 8 tách, đoán đúng hết nhờ may mắn.
+- With 8 units, 4 per group, there are only $\binom84=70$ ways to assign them, so the smallest possible one-sided $p$ is $1/70$.
+~ Với 8 đơn vị, mỗi nhóm 4, chỉ có $\binom84=70$ cách gán, nên $p$ một phía nhỏ nhất là $1/70$.
+- That is also the famous tea-tasting experiment: 8 cups, all named correctly by luck.
+~ Đó cũng là thí nghiệm nếm trà nổi tiếng: 8 tách, đoán đúng hết nhờ may mắn.
 >h Why shuffling is fair ~ Vì sao xáo trộn là công bằng
-Take $H_0$ seriously: the treatment does nothing at all. Then the label “A” or “B” on a unit is only a sticker, and the unit would have given the same $y$ with the other sticker. The lottery that handed out the stickers could have ended in any other way with the same chance. So all possible assignments are equally likely, and you can work out the whole distribution of the difference. No bell curve is needed.
-~ Hãy coi $H_0$ là thật: nghiệm thức hoàn toàn không có tác dụng. Khi đó nhãn “A” hay “B” trên một đơn vị chỉ là miếng dán, và đơn vị đó vẫn cho cùng $y$ nếu dán nhãn kia. Lần bốc thăm phát nhãn có thể ra bất kỳ kết quả nào khác với cùng khả năng. Vậy mọi cách gán đều có xác suất như nhau, và bạn tính được toàn bộ phân phối của chênh lệch. Không cần đường cong chuông nào.
+- Take $H_0$ seriously: the treatment does nothing at all.
+~ Hãy coi $H_0$ là thật: nghiệm thức hoàn toàn không có tác dụng.
+- Then the label “A” or “B” on a unit is only a sticker, and the unit would have given the same $y$ with the other sticker.
+~ Khi đó nhãn “A” hay “B” trên một đơn vị chỉ là miếng dán, và đơn vị đó vẫn cho cùng $y$ nếu dán nhãn kia.
+- The lottery that handed out the stickers could have ended in any other way with the same chance.
+~ Lần bốc thăm phát nhãn có thể ra bất kỳ kết quả nào khác với cùng khả năng.
+- So all possible assignments are equally likely, and you can work out the whole distribution of the difference.
+~ Vậy mọi cách gán đều có xác suất như nhau, và bạn tính được toàn bộ phân phối của chênh lệch.
+- No bell curve is needed.
+~ Không cần đường cong chuông nào.
 >h The recipe ~ Các bước làm
 #. Compute the real difference of the two means.
 ~ Tính chênh lệch thật giữa hai trung bình.
@@ -444,10 +718,18 @@ Take $H_0$ seriously: the treatment does nothing at all. Then the label “A” 
 #. Count the share that is at least as large as the real one. For a two-sided test compare the sizes without the sign.
 ~ Đếm tỉ lệ lớn ít nhất bằng chênh lệch thật. Với kiểm định hai phía thì so độ lớn, bỏ dấu.
 >h Compared with the $t$ test ~ So với kiểm định $t$
-The $t$ test needs a normal shape, the permutation test needs only the lottery. With groups of moderate size both give almost the same p-value. This is the deeper reason why the usual tests may be trusted after a proper randomization.
-~ Kiểm định $t$ cần hình dạng chuẩn, kiểm định hoán vị chỉ cần việc bốc thăm. Với nhóm cỡ vừa, cả hai cho p-value gần như nhau. Đây là lý do sâu hơn khiến các kiểm định thông thường đáng tin sau khi ngẫu nhiên hóa đúng cách.
-**One mistake in the tea test.** Naming 3 of the 4 cups correctly can happen in $\binom43\binom41=16$ ways. So the chance of 3 or more correct by luck is $\frac{16+1}{70}=0.24$. Only a perfect result convinces.
-~ **Sai một cốc trong thử trà.** Chỉ đúng 3 trong 4 cốc có thể xảy ra theo $\binom43\binom41=16$ cách. Vậy khả năng đoán mò mà đúng từ 3 trở lên là $\frac{16+1}{70}=0.24$. Chỉ kết quả hoàn hảo mới thuyết phục.
+- The $t$ test needs a normal shape, the permutation test needs only the lottery.
+~ Kiểm định $t$ cần hình dạng chuẩn, kiểm định hoán vị chỉ cần việc bốc thăm.
+- With groups of moderate size both give almost the same p-value.
+~ Với nhóm cỡ vừa, cả hai cho p-value gần như nhau.
+- This is the deeper reason why the usual tests may be trusted after a proper randomization.
+~ Đây là lý do sâu hơn khiến các kiểm định thông thường đáng tin sau khi ngẫu nhiên hóa đúng cách.
+- **One mistake in the tea test.** Naming 3 of the 4 cups correctly can happen in $\binom43\binom41=16$ ways.
+~ **Sai một cốc trong thử trà.** Chỉ đúng 3 trong 4 cốc có thể xảy ra theo $\binom43\binom41=16$ cách.
+- So the chance of 3 or more correct by luck is $\frac{16+1}{70}=0.24$.
+~ Vậy khả năng đoán mò mà đúng từ 3 trở lên là $\frac{16+1}{70}=0.24$.
+- Only a perfect result convinces.
+~ Chỉ kết quả hoàn hảo mới thuyết phục.
 @fig perm
 @ok v.m>=1000 ;; {m:2000}
 >g Do at least 1000 shuffles and read the p-value.
@@ -456,14 +738,26 @@ The $t$ test needs a normal shape, the permutation test needs only the lottery. 
 ~ Giá trị chính xác là $2/70=0.029$: chỉ hai trong 70 cách gán đạt chênh lệch từ 3.75 trở lên. Càng xáo nhiều càng tiến gần giá trị đó.
 
 ## s2-block | A block makes a nuisance disappear | Tạo khối làm yếu tố gây nhiễu biến mất
-Four fields differ in soil. If every field gets every seed, compare seeds **inside** each field. The soil of field $i$ is added to all its values, so it cancels in every difference:
-~ Bốn thửa ruộng khác nhau về đất. Nếu thửa nào cũng trồng đủ các giống, hãy so các giống **bên trong** từng thửa. Chất đất của thửa $i$ cộng vào mọi giá trị của thửa đó, nên triệt tiêu trong mọi hiệu:
+Four fields differ in soil.
+~ Bốn thửa ruộng khác nhau về đất.
+- If every field gets every seed, compare seeds **inside** each field.
+~ Nếu thửa nào cũng trồng đủ các giống, hãy so các giống **bên trong** từng thửa.
+The soil of field $i$ is added to all its values, so it cancels in every difference:
+~ Chất đất của thửa $i$ cộng vào mọi giá trị của thửa đó, nên triệt tiêu trong mọi hiệu:
 $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\text{seed}_1$$
-Good blocks are alike inside and different from each other: a person, a day, a batch, a field.
+- Good blocks are alike inside and different from each other: a person, a day, a batch, a field.
 ~ Khối tốt thì bên trong giống nhau, giữa các khối thì khác nhau: một người, một ngày, một mẻ, một thửa ruộng.
 >h What the block removes ~ Khối loại bỏ điều gì
-Without blocks, two plots differ for two reasons: their own noise, with variance $\sigma^2$, and their fields, with variance $\sigma_{\text{field}}^2$. Both go into the residual, so the ruler is $\sigma^2+\sigma_{\text{field}}^2$. If every comparison stays inside a field, the second part is gone and the ruler is only $\sigma^2$. The seeds have not changed. You only see them more sharply.
-~ Khi không chia khối, hai ô đất khác nhau vì hai lý do: nhiễu riêng, với phương sai $\sigma^2$, và thửa ruộng, với phương sai $\sigma_{\text{field}}^2$. Cả hai đi vào phần dư, nên cây thước là $\sigma^2+\sigma_{\text{field}}^2$. Nếu mọi phép so sánh đều nằm trong một thửa, phần thứ hai biến mất và thước chỉ còn $\sigma^2$. Các giống không hề thay đổi. Bạn chỉ nhìn chúng rõ hơn.
+- Without blocks, two plots differ for two reasons: their own noise, with variance $\sigma^2$, and their fields, with variance $\sigma_{\text{field}}^2$.
+~ Khi không chia khối, hai ô đất khác nhau vì hai lý do: nhiễu riêng, với phương sai $\sigma^2$, và thửa ruộng, với phương sai $\sigma_{\text{field}}^2$.
+- Both go into the residual, so the ruler is $\sigma^2+\sigma_{\text{field}}^2$.
+~ Cả hai đi vào phần dư, nên cây thước là $\sigma^2+\sigma_{\text{field}}^2$.
+- If every comparison stays inside a field, the second part is gone and the ruler is only $\sigma^2$.
+~ Nếu mọi phép so sánh đều nằm trong một thửa, phần thứ hai biến mất và thước chỉ còn $\sigma^2$.
+- The seeds have not changed.
+~ Các giống không hề thay đổi.
+- You only see them more sharply.
+~ Bạn chỉ nhìn chúng rõ hơn.
 >h How to choose blocks ~ Chọn khối thế nào
 #. Choose them **before** the experiment, from something that surely influences $y$.
 ~ Chọn **trước** thí nghiệm, dựa vào thứ chắc chắn ảnh hưởng tới $y$.
@@ -472,8 +766,12 @@ Without blocks, two plots differ for two reasons: their own noise, with variance
 #. Inside each block, a new lottery decides which unit gets which treatment.
 ~ Bên trong mỗi khối, một lần bốc thăm mới quyết định đơn vị nào nhận nghiệm thức nào.
 >h The price ~ Cái giá phải trả
-With $b$ blocks you estimate $b-1$ extra numbers, so the residual loses $b-1$ df. If the blocks really differ, this is a bargain. If they are all alike, you have paid for nothing, but the loss is small.
-~ Với $b$ khối, bạn ước lượng thêm $b-1$ con số, nên phần dư mất $b-1$ df. Nếu các khối thật sự khác nhau thì rất hời. Nếu chúng giống hệt nhau thì bạn trả tiền vô ích, nhưng mất mát nhỏ.
+- With $b$ blocks you estimate $b-1$ extra numbers, so the residual loses $b-1$ df.
+~ Với $b$ khối, bạn ước lượng thêm $b-1$ con số, nên phần dư mất $b-1$ df.
+- If the blocks really differ, this is a bargain.
+~ Nếu các khối thật sự khác nhau thì rất hời.
+- If they are all alike, you have paid for nothing, but the loss is small.
+~ Nếu chúng giống hệt nhau thì bạn trả tiền vô ích, nhưng mất mát nhỏ.
 @fig blk
 @ok v.u>.99 ;; {u:1}
 >g Remove the block averages and compare the two $F$ values.
@@ -507,29 +805,55 @@ With $b$ blocks you estimate $b-1$ extra numbers, so the residual loses $b-1$ df
 ~ Với 3 đơn vị mỗi nhóm, không kết quả nào có thể xuống dưới 0.05. Hãy kiểm tra điều này **trước** khi chạy thí nghiệm.
 
 ## s3-model | One-way layout: compare differences between groups with noise inside | Bố trí một yếu tố: so chênh lệch giữa các nhóm với nhiễu bên trong nhóm
-You test $k$ treatments, each on its own group of units. Is the difference between the groups larger than the noise inside them? Every value is split into three parts:
-~ Bạn thử $k$ nghiệm thức, mỗi cái trên một nhóm đơn vị riêng. Chênh lệch giữa các nhóm có lớn hơn nhiễu bên trong nhóm không? Mỗi giá trị được tách làm ba phần:
+You test $k$ treatments, each on its own group of units.
+~ Bạn thử $k$ nghiệm thức, mỗi cái trên một nhóm đơn vị riêng.
+- Is the difference between the groups larger than the noise inside them?
+~ Chênh lệch giữa các nhóm có lớn hơn nhiễu bên trong nhóm không?
+Every value is split into three parts:
+~ Mỗi giá trị được tách làm ba phần:
 $$y_{ij}=\eta+\tau_i+\varepsilon_{ij},\qquad \hat\eta=\bar y_{\cdot\cdot},\quad \hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$$
-$\eta$ is the overall level, $\tau_i$ the effect of treatment $i$, with $\sum\tau_i=0$. The dots mean “averaged over this index”.
-~ $\eta$ là mức chung, $\tau_i$ là hiệu ứng của nghiệm thức $i$, với $\sum\tau_i=0$. Dấu chấm nghĩa là “đã lấy trung bình theo chỉ số đó”.
+- $\eta$ is the overall level, $\tau_i$ the effect of treatment $i$, with $\sum\tau_i=0$.
+~ $\eta$ là mức chung, $\tau_i$ là hiệu ứng của nghiệm thức $i$, với $\sum\tau_i=0$.
+- The dots mean “averaged over this index”.
+~ Dấu chấm nghĩa là “đã lấy trung bình theo chỉ số đó”.
 $$F=\frac{\sum n_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2/(k-1)}{\sum\sum(y_{ij}-\bar y_{i\cdot})^2/(N-k)}=\frac{\text{MSTr}}{\text{MSE}}$$
-Blue arrows are the $\hat\tau_i$, orange lines the residuals. Only their **ratio** matters: a difference of 2 is huge with little noise and nothing with a lot.
-~ Mũi tên xanh là các $\hat\tau_i$, vạch cam là phần dư. Chỉ **tỉ số** của chúng mới quan trọng: chênh lệch 2 là rất lớn khi ít nhiễu, và chẳng là gì khi nhiễu nhiều.
+- Blue arrows are the $\hat\tau_i$, orange lines the residuals.
+~ Mũi tên xanh là các $\hat\tau_i$, vạch cam là phần dư.
+- Only their **ratio** matters: a difference of 2 is huge with little noise and nothing with a lot.
+~ Chỉ **tỉ số** của chúng mới quan trọng: chênh lệch 2 là rất lớn khi ít nhiễu, và chẳng là gì khi nhiễu nhiều.
 >h Where the estimates come from ~ Các ước lượng đến từ đâu
 Any value can be written without changing it:
 ~ Bất kỳ giá trị nào cũng viết lại được mà không thay đổi:
 $$y_{ij}=\underbrace{\bar y_{\cdot\cdot}}_{\hat\eta}+\underbrace{(\bar y_{i\cdot}-\bar y_{\cdot\cdot})}_{\hat\tau_i}+\underbrace{(y_{ij}-\bar y_{i\cdot})}_{r_{ij}}$$
-The three parts match the three parts of the model. Move $\bar y_{\cdot\cdot}$ to the left, square, and add over all values. The cross terms are 0, because inside each group the residuals add up to 0. So
-~ Ba phần này khớp với ba phần của mô hình. Chuyển $\bar y_{\cdot\cdot}$ sang trái, bình phương, rồi cộng qua mọi giá trị. Các số hạng chéo bằng 0, vì trong mỗi nhóm phần dư cộng lại bằng 0. Vậy
+- The three parts match the three parts of the model.
+~ Ba phần này khớp với ba phần của mô hình.
+- Move $\bar y_{\cdot\cdot}$ to the left, square, and add over all values.
+~ Chuyển $\bar y_{\cdot\cdot}$ sang trái, bình phương, rồi cộng qua mọi giá trị.
+- The cross terms are 0, because inside each group the residuals add up to 0.
+~ Các số hạng chéo bằng 0, vì trong mỗi nhóm phần dư cộng lại bằng 0.
+- So
+~ Vậy
 $$\underbrace{\sum\sum(y_{ij}-\bar y_{\cdot\cdot})^2}_{\text{total}}=\underbrace{\sum n_i\hat\tau_i^2}_{\text{SSTr, between}}+\underbrace{\sum\sum r_{ij}^2}_{\text{SSE, inside}}$$
 >h Why divide by $k-1$ and $N-k$? ~ Vì sao chia cho $k-1$ và $N-k$?
-There are $k$ group means, and one number is used for the overall level, so $k-1$ are free. Inside group $i$ the $n_i$ residuals add up to 0, so $n_i-1$ are free. Added over the groups this gives $N-k$.
-~ Có $k$ trung bình nhóm, và một con số dùng cho mức chung, nên $k-1$ số còn tự do. Trong nhóm $i$, $n_i$ phần dư cộng lại bằng 0, nên $n_i-1$ số tự do. Cộng qua các nhóm được $N-k$.
+- There are $k$ group means, and one number is used for the overall level, so $k-1$ are free.
+~ Có $k$ trung bình nhóm, và một con số dùng cho mức chung, nên $k-1$ số còn tự do.
+- Inside group $i$ the $n_i$ residuals add up to 0, so $n_i-1$ are free.
+~ Trong nhóm $i$, $n_i$ phần dư cộng lại bằng 0, nên $n_i-1$ số tự do.
+- Added over the groups this gives $N-k$.
+~ Cộng qua các nhóm được $N-k$.
 >h Why the condition $\sum\tau_i=0$? ~ Vì sao cần điều kiện $\sum\tau_i=0$?
-There are $k$ means, but $k+1$ parameters: $\eta$ and $\tau_1,\dots,\tau_k$. Raise $\eta$ by 5 and lower every $\tau_i$ by 5, and nothing you can see has changed. One extra rule picks a single answer. R uses another rule, $\tau_1=0$, so its coefficients are differences from the first group. The group means, all differences and $F$ are the same under both rules.
-~ Có $k$ trung bình nhưng có $k+1$ tham số: $\eta$ và $\tau_1,\dots,\tau_k$. Tăng $\eta$ thêm 5 và giảm mọi $\tau_i$ đi 5 thì không có gì nhìn thấy được thay đổi. Thêm một quy tắc để chọn đúng một đáp án. R dùng quy tắc khác, $\tau_1=0$, nên hệ số của nó là chênh lệch so với nhóm đầu. Trung bình nhóm, mọi chênh lệch và $F$ đều như nhau theo cả hai quy tắc.
+- There are $k$ means, but $k+1$ parameters: $\eta$ and $\tau_1,\dots,\tau_k$.
+~ Có $k$ trung bình nhưng có $k+1$ tham số: $\eta$ và $\tau_1,\dots,\tau_k$.
+- Raise $\eta$ by 5 and lower every $\tau_i$ by 5, and nothing you can see has changed.
+~ Tăng $\eta$ thêm 5 và giảm mọi $\tau_i$ đi 5 thì không có gì nhìn thấy được thay đổi.
+- One extra rule picks a single answer.
+~ Thêm một quy tắc để chọn đúng một đáp án.
+- R uses another rule, $\tau_1=0$, so its coefficients are differences from the first group.
+~ R dùng quy tắc khác, $\tau_1=0$, nên hệ số của nó là chênh lệch so với nhóm đầu.
+- The group means, all differences and $F$ are the same under both rules.
+~ Trung bình nhóm, mọi chênh lệch và $F$ đều như nhau theo cả hai quy tắc.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, for the picture: A is 4, 6, 5, B is 9, 8, 10, C is 6, 8, 7.
+- **By hand**, for the picture: A is 4, 6, 5, B is 9, 8, 10, C is 6, 8, 7.
 ~ **Tính tay** cho hình: A là 4, 6, 5, B là 9, 8, 10, C là 6, 8, 7.
 #. Means: 5, 9, 7, and 7 over all. So $\hat\tau=-2,\ 2,\ 0$.
 ~ Trung bình: 5, 9, 7, và chung là 7. Vậy $\hat\tau=-2,\ 2,\ 0$.
@@ -548,9 +872,13 @@ There are $k$ means, but $k+1$ parameters: $\eta$ and $\tau_1,\dots,\tau_k$. Rai
 Look at what the two mean squares estimate:
 ~ Hãy xem hai trung bình bình phương ước lượng cái gì:
 $$E(\text{MSE})=\sigma^2,\qquad E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{k-1}$$
-If all $\tau_i=0$, both estimate the same $\sigma^2$ and $F$ is near 1. Real effects can only make the top **larger**. So the test uses only the right tail.
-~ Nếu mọi $\tau_i=0$, cả hai cùng ước lượng $\sigma^2$ và $F$ gần 1. Hiệu ứng thật chỉ có thể làm tử số **lớn hơn**. Vì vậy phép thử chỉ dùng đuôi bên phải.
-**Pulp experiment**, 4 operators, 5 sheets each: $\text{SSTr}=1.34$, $\text{SSE}=1.70$, so $F=\dfrac{1.34/3}{1.70/16}=4.20$ and $p=0.023$.
+- If all $\tau_i=0$, both estimate the same $\sigma^2$ and $F$ is near 1.
+~ Nếu mọi $\tau_i=0$, cả hai cùng ước lượng $\sigma^2$ và $F$ gần 1.
+- Real effects can only make the top **larger**.
+~ Hiệu ứng thật chỉ có thể làm tử số **lớn hơn**.
+- So the test uses only the right tail.
+~ Vì vậy phép thử chỉ dùng đuôi bên phải.
+- **Pulp experiment**, 4 operators, 5 sheets each: $\text{SSTr}=1.34$, $\text{SSE}=1.70$, so $F=\dfrac{1.34/3}{1.70/16}=4.20$ and $p=0.023$.
 ~ **Thí nghiệm bột giấy (pulp)**, 4 người vận hành, mỗi người 5 tờ: $\text{SSTr}=1.34$, $\text{SSE}=1.70$, nên $F=\dfrac{1.34/3}{1.70/16}=4.20$ và $p=0.023$.
 ```
 > anova(lm(y ~ factor(operator)))
@@ -559,8 +887,14 @@ If all $\tau_i=0$, both estimate the same $\sigma^2$ and $F$ is near 1. Real eff
 #> Residuals 16   1.70   0.106
 ```
 >h Why MSE estimates $\sigma^2$ ~ Vì sao MSE ước lượng $\sigma^2$
-Values in the same group got the same treatment. They differ only by their errors, so the variance inside **each** group estimates $\sigma^2$. The MSE is the average of these variances. It does not matter whether the treatments work: the group mean has already been taken away.
-~ Các giá trị cùng nhóm nhận cùng nghiệm thức. Chúng chỉ khác nhau do sai số, nên phương sai bên trong **mỗi** nhóm ước lượng $\sigma^2$. MSE là trung bình của các phương sai này. Nghiệm thức có tác dụng hay không cũng không ảnh hưởng: trung bình nhóm đã được trừ đi rồi.
+- Values in the same group got the same treatment.
+~ Các giá trị cùng nhóm nhận cùng nghiệm thức.
+- They differ only by their errors, so the variance inside **each** group estimates $\sigma^2$.
+~ Chúng chỉ khác nhau do sai số, nên phương sai bên trong **mỗi** nhóm ước lượng $\sigma^2$.
+- The MSE is the average of these variances.
+~ MSE là trung bình của các phương sai này.
+- It does not matter whether the treatments work: the group mean has already been taken away.
+~ Nghiệm thức có tác dụng hay không cũng không ảnh hưởng: trung bình nhóm đã được trừ đi rồi.
 >h Why MSTr estimates $\sigma^2$ plus something ~ Vì sao MSTr ước lượng $\sigma^2$ cộng thêm một phần
 #. Take equal groups of size $n$ and treatments that do nothing. The $k$ group means still differ, by luck, with variance $\sigma^2/n$.
 ~ Lấy các nhóm bằng nhau cỡ $n$ và nghiệm thức không có tác dụng. $k$ trung bình nhóm vẫn khác nhau, do may rủi, với phương sai $\sigma^2/n$.
@@ -569,8 +903,14 @@ Values in the same group got the same treatment. They differ only by their error
 #. If the treatments do work, the means are pushed further apart, and the term with $\tau_i^2$ is added.
 ~ Nếu nghiệm thức có tác dụng, các trung bình bị đẩy ra xa nhau hơn, và số hạng có $\tau_i^2$ được cộng thêm.
 >h What the result allows you to say ~ Kết quả cho phép bạn nói gì
-Rejecting $H_0:\tau_1=\dots=\tau_k=0$ means: **at least one** treatment differs. It does not say which one, that is the next lesson. Not rejecting means: these data cannot tell the treatments apart. It is no proof that they are equal, because a small experiment misses many real differences.
-~ Bác bỏ $H_0:\tau_1=\dots=\tau_k=0$ nghĩa là: **ít nhất một** nghiệm thức khác biệt. Nó không nói cái nào, đó là bài sau. Không bác bỏ nghĩa là: dữ liệu này không phân biệt được các nghiệm thức. Đó không phải bằng chứng rằng chúng bằng nhau, vì thí nghiệm nhỏ bỏ sót nhiều khác biệt có thật.
+- Rejecting $H_0:\tau_1=\dots=\tau_k=0$ means: **at least one** treatment differs.
+~ Bác bỏ $H_0:\tau_1=\dots=\tau_k=0$ nghĩa là: **ít nhất một** nghiệm thức khác biệt.
+- It does not say which one, that is the next lesson.
+~ Nó không nói cái nào, đó là bài sau.
+- Not rejecting means: these data cannot tell the treatments apart.
+~ Không bác bỏ nghĩa là: dữ liệu này không phân biệt được các nghiệm thức.
+- It is no proof that they are equal, because a small experiment misses many real differences.
+~ Đó không phải bằng chứng rằng chúng bằng nhau, vì thí nghiệm nhỏ bỏ sót nhiều khác biệt có thật.
 >trap Without `factor()` R treats operators 1 to 4 as a number and fits a straight line. The giveaway is 1 df instead of $k-1$.
 ~ Không có `factor()`, R coi người vận hành 1 đến 4 là con số và khớp một đường thẳng. Dấu hiệu nhận ra: 1 df thay vì $k-1$.
 @fig dens {o:{k:'F',max:7},v:{a:3,b:16,c:1}}
@@ -581,29 +921,63 @@ Rejecting $H_0:\tau_1=\dots=\tau_k=0$ means: **at least one** treatment differs.
 ~ Phần đuôi tô màu là $p=0.023$. Các người vận hành không có cùng trung bình. Ai khác ai là câu hỏi tiếp theo.
 
 ## s3-multi | Many comparisons need a stricter cutoff | So sánh nhiều cặp thì cần ngưỡng khắt khe hơn
-With $k=4$ groups there are $k'=\binom42=6$ pairs. Testing each at 5% gives far more than 5% chance of at least one false alarm. Two repairs:
-~ Với $k=4$ nhóm có $k'=\binom42=6$ cặp. Kiểm định mỗi cặp ở mức 5% thì xác suất có ít nhất một báo động giả lớn hơn 5% nhiều. Hai cách sửa:
+With $k=4$ groups there are $k'=\binom42=6$ pairs.
+~ Với $k=4$ nhóm có $k'=\binom42=6$ cặp.
+- Testing each at 5% gives far more than 5% chance of at least one false alarm.
+~ Kiểm định mỗi cặp ở mức 5% thì xác suất có ít nhất một báo động giả lớn hơn 5% nhiều.
+Two repairs:
+~ Hai cách sửa:
 $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}},\qquad \text{Bonferroni: }|t|>t_{N-k,\,\alpha/(2k')}$$
 $$\text{Tukey: }|t|>\tfrac1{\sqrt2}\,q_{k,\,N-k,\,\alpha}$$
-Tukey is built for all pairs and has the smaller cutoff there. Bonferroni works for any small list of planned tests.
-~ Tukey được làm riêng cho mọi cặp và khi đó có ngưỡng nhỏ hơn. Bonferroni dùng được cho bất kỳ danh sách ngắn các phép thử đã định trước.
-Pulp: the Tukey cutoff is $4.05/\sqrt2=2.86$. Only B and D differ, with $t=2.99$.
-~ Pulp: ngưỡng Tukey là $4.05/\sqrt2=2.86$. Chỉ B và D khác nhau, với $t=2.99$.
+- Tukey is built for all pairs and has the smaller cutoff there.
+~ Tukey được làm riêng cho mọi cặp và khi đó có ngưỡng nhỏ hơn.
+- Bonferroni works for any small list of planned tests.
+~ Bonferroni dùng được cho bất kỳ danh sách ngắn các phép thử đã định trước.
+- Pulp: the Tukey cutoff is $4.05/\sqrt2=2.86$.
+~ Pulp: ngưỡng Tukey là $4.05/\sqrt2=2.86$.
+- Only B and D differ, with $t=2.99$.
+~ Chỉ B và D khác nhau, với $t=2.99$.
 >h Why the danger grows ~ Vì sao nguy hiểm tăng lên
-One test at 5% gives a false alarm once in 20 times. With 6 independent tests, the chance that **none** gives a false alarm is only $0.95^6=0.735$, so the chance of at least one is 0.265. This is the **experimentwise error rate**, and it is this number that should stay at 5%.
-~ Một kiểm định ở mức 5% báo động nhầm một lần trong 20 lần. Với 6 kiểm định độc lập, khả năng **không** cái nào báo nhầm chỉ là $0.95^6=0.735$, nên khả năng có ít nhất một lần nhầm là 0.265. Đây là **tỉ lệ sai toàn thí nghiệm (experimentwise error rate)**, và chính con số này mới cần giữ ở 5%.
+- One test at 5% gives a false alarm once in 20 times.
+~ Một kiểm định ở mức 5% báo động nhầm một lần trong 20 lần.
+- With 6 independent tests, the chance that **none** gives a false alarm is only $0.95^6=0.735$, so the chance of at least one is 0.265.
+~ Với 6 kiểm định độc lập, khả năng **không** cái nào báo nhầm chỉ là $0.95^6=0.735$, nên khả năng có ít nhất một lần nhầm là 0.265.
+- This is the **experimentwise error rate**, and it is this number that should stay at 5%.
+~ Đây là **tỉ lệ sai toàn thí nghiệm (experimentwise error rate)**, và chính con số này mới cần giữ ở 5%.
 >h Why Bonferroni works ~ Vì sao Bonferroni đúng
-The chance that at least one of several things happens is never more than the sum of their chances. If each of $k'$ tests may fail with chance $\alpha/k'$, then together it is at most $k'\cdot\alpha/k'=\alpha$. This is always true, with any kind of tests. The price: it is stricter than needed when the tests overlap, as pairs do.
-~ Khả năng để ít nhất một trong nhiều chuyện xảy ra không bao giờ vượt quá tổng các xác suất. Nếu mỗi kiểm định trong $k'$ cái chỉ được sai với xác suất $\alpha/k'$ thì tất cả cộng lại nhiều nhất là $k'\cdot\alpha/k'=\alpha$. Điều này luôn đúng, với mọi loại kiểm định. Cái giá: nó khắt khe hơn cần thiết khi các kiểm định chồng lên nhau, như trường hợp các cặp.
+- The chance that at least one of several things happens is never more than the sum of their chances.
+~ Khả năng để ít nhất một trong nhiều chuyện xảy ra không bao giờ vượt quá tổng các xác suất.
+- If each of $k'$ tests may fail with chance $\alpha/k'$, then together it is at most $k'\cdot\alpha/k'=\alpha$.
+~ Nếu mỗi kiểm định trong $k'$ cái chỉ được sai với xác suất $\alpha/k'$ thì tất cả cộng lại nhiều nhất là $k'\cdot\alpha/k'=\alpha$.
+- This is always true, with any kind of tests.
+~ Điều này luôn đúng, với mọi loại kiểm định.
+- The price: it is stricter than needed when the tests overlap, as pairs do.
+~ Cái giá: nó khắt khe hơn cần thiết khi các kiểm định chồng lên nhau, như trường hợp các cặp.
 >h Why Tukey works ~ Vì sao Tukey đúng
-Tukey looks only at the **largest** difference, highest mean minus lowest mean. If even that one could be luck, then so could every smaller one. The number $q_{k,N-k,\alpha}$ is the cutoff for this largest difference, measured in units of $\hat\sigma/\sqrt n$, the standard error of **one** mean. Our $t$ is measured in units of $\hat\sigma\sqrt{2/n}$, the standard error of a **difference**. This is where the $\sqrt2$ comes from.
-~ Tukey chỉ nhìn chênh lệch **lớn nhất**, trung bình cao nhất trừ trung bình thấp nhất. Nếu cả cái đó cũng có thể do may rủi thì mọi chênh lệch nhỏ hơn cũng vậy. Số $q_{k,N-k,\alpha}$ là ngưỡng cho chênh lệch lớn nhất này, đo bằng đơn vị $\hat\sigma/\sqrt n$, sai số chuẩn của **một** trung bình. $t$ của ta đo bằng đơn vị $\hat\sigma\sqrt{2/n}$, sai số chuẩn của một **hiệu**. Số $\sqrt2$ đến từ đó.
+- Tukey looks only at the **largest** difference, highest mean minus lowest mean.
+~ Tukey chỉ nhìn chênh lệch **lớn nhất**, trung bình cao nhất trừ trung bình thấp nhất.
+- If even that one could be luck, then so could every smaller one.
+~ Nếu cả cái đó cũng có thể do may rủi thì mọi chênh lệch nhỏ hơn cũng vậy.
+- The number $q_{k,N-k,\alpha}$ is the cutoff for this largest difference, measured in units of $\hat\sigma/\sqrt n$, the standard error of **one** mean.
+~ Số $q_{k,N-k,\alpha}$ là ngưỡng cho chênh lệch lớn nhất này, đo bằng đơn vị $\hat\sigma/\sqrt n$, sai số chuẩn của **một** trung bình.
+- Our $t$ is measured in units of $\hat\sigma\sqrt{2/n}$, the standard error of a **difference**.
+~ $t$ của ta đo bằng đơn vị $\hat\sigma\sqrt{2/n}$, sai số chuẩn của một **hiệu**.
+- This is where the $\sqrt2$ comes from.
+~ Số $\sqrt2$ đến từ đó.
 >h Intervals for all pairs ~ Khoảng tin cậy cho mọi cặp
-Use the same cutoff in $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$. Then with 95% confidence **all** intervals are right at the same time. A pair differs if its interval does not contain 0. **Order of work**: first the $F$ test, then the pairs.
-~ Dùng cùng ngưỡng đó trong $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$ (cutoff là ngưỡng). Khi đó với độ tin cậy 95%, **tất cả** các khoảng cùng đúng một lúc. Một cặp khác nhau nếu khoảng của nó không chứa 0. **Thứ tự làm**: kiểm định $F$ trước, rồi mới tới các cặp.
+- Use the same cutoff in $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$.
+~ Dùng cùng ngưỡng đó trong $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$ (cutoff là ngưỡng).
+- Then with 95% confidence **all** intervals are right at the same time.
+~ Khi đó với độ tin cậy 95%, **tất cả** các khoảng cùng đúng một lúc.
+- A pair differs if its interval does not contain 0.
+~ Một cặp khác nhau nếu khoảng của nó không chứa 0.
+- **Order of work**: first the $F$ test, then the pairs.
+~ **Thứ tự làm**: kiểm định $F$ trước, rồi mới tới các cặp.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, with the groups of the last lessons: means 5, 9, 7, MSE $=1$ on 6 df, $n=3$. The bottom of $t$ is $1\cdot\sqrt{\frac13+\frac13}=0.816$.
-~ **Tính tay** với các nhóm ở bài trước: trung bình 5, 9, 7, MSE $=1$ với 6 df, $n=3$. Mẫu số của $t$ là $1\cdot\sqrt{\frac13+\frac13}=0.816$.
+- **By hand**, with the groups of the last lessons: means 5, 9, 7, MSE $=1$ on 6 df, $n=3$.
+~ **Tính tay** với các nhóm ở bài trước: trung bình 5, 9, 7, MSE $=1$ với 6 df, $n=3$.
+- The bottom of $t$ is $1\cdot\sqrt{\frac13+\frac13}=0.816$.
+~ Mẫu số của $t$ là $1\cdot\sqrt{\frac13+\frac13}=0.816$.
 #. A and B: $4/0.816=4.90$. A and C, C and B: $2/0.816=2.45$.
 ~ A và B: $4/0.816=4.90$. A và C, C và B: $2/0.816=2.45$.
 #. Tukey cutoff: $q_{3,6,0.05}/\sqrt2=4.34/1.414=3.07$. Only A and B differ.
@@ -613,14 +987,18 @@ Use the same cutoff in $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\h
 @fig curve {v:{k:4},ctl:[['k','groups $k$',2,10,1]],o:{x:[1,46],y:[0,1],xl:R`\text{number of pairs}`,yl:R`P(\text{false alarm})`,f:[x=>1-Math.pow(.95,x),()=>.05],c:[1,0],d:['','5 5'],lab:[()=>[R`\bl{\text{Bonferroni, Tukey}}`,34,.05,'',0,-14],()=>[R`\og{\text{5\% per pair}}`,27,.6,'',0,0]],dots:v=>{const m=v.k*(v.k-1)/2;return[[m,1-.95**m,2,9,1]]}},eq:v=>{const k=Math.round(v.k),m=k*(k-1)/2;return R`k'=${m}\text{ pairs}:\quad 1-0.95^{${m}}=\gd{${n(1-.95**m)}}\text{ if independent}`}}
 
 ## s3-check | Check the assumptions, and transform if the spread grows | Kiểm tra giả định, và biến đổi nếu độ phân tán tăng
-The $F$ test assumes independent errors, equal variance and roughly normal shape, in this order of importance. Look at residuals against the group means.
-~ Kiểm định $F$ giả định sai số độc lập, phương sai bằng nhau và dạng gần chuẩn, quan trọng theo đúng thứ tự đó. Hãy xem phần dư theo trung bình nhóm.
+The $F$ test assumes independent errors, equal variance and roughly normal shape, in this order of importance.
+~ Kiểm định $F$ giả định sai số độc lập, phương sai bằng nhau và dạng gần chuẩn, quan trọng theo đúng thứ tự đó.
+- Look at residuals against the group means.
+~ Hãy xem phần dư theo trung bình nhóm.
 #. sd proportional to the mean: analyze $\log y$.
 ~ Độ lệch chuẩn tỉ lệ với trung bình: phân tích $\log y$.
 #. variance proportional to the mean (counts): analyze $\sqrt y$.
 ~ Phương sai tỉ lệ với trung bình (dữ liệu đếm): phân tích $\sqrt y$.
-Why the logarithm works: if $y=\mu\cdot e$ with a random factor $e$, then $\log y=\log\mu+\log e$. The noise is now added, with the same size in every group.
-~ Vì sao log có tác dụng: nếu $y=\mu\cdot e$ với $e$ là hệ số ngẫu nhiên, thì $\log y=\log\mu+\log e$. Nhiễu giờ được cộng vào, độ lớn như nhau ở mọi nhóm.
+- Why the logarithm works: if $y=\mu\cdot e$ with a random factor $e$, then $\log y=\log\mu+\log e$.
+~ Vì sao log có tác dụng: nếu $y=\mu\cdot e$ với $e$ là hệ số ngẫu nhiên, thì $\log y=\log\mu+\log e$.
+- The noise is now added, with the same size in every group.
+~ Nhiễu giờ được cộng vào, độ lớn như nhau ở mọi nhóm.
 >h Why this order of importance? ~ Vì sao thứ tự quan trọng là như vậy?
 #. **Independence** decides whether the standard errors are right at all. If it fails, no later calculation repairs it. Only the randomization in the plan protects you.
 ~ **Độc lập** quyết định sai số chuẩn có đúng hay không. Nếu nó hỏng, không phép tính nào về sau sửa được. Chỉ việc ngẫu nhiên hóa trong kế hoạch mới bảo vệ bạn.
@@ -629,14 +1007,18 @@ Why the logarithm works: if $y=\mu\cdot e$ with a random factor $e$, then $\log 
 #. **Normal shape** matters least, because averages are nearly normal even if single values are not.
 ~ **Hình dạng chuẩn** ít quan trọng nhất, vì trung bình gần như chuẩn ngay cả khi từng giá trị không chuẩn.
 >h How to find the right transformation ~ Tìm phép biến đổi phù hợp thế nào
-A small change in $y$ becomes $f'(\mu)$ times that change in $f(y)$. So $\operatorname{sd}(f(y))\approx|f'(\mu)|\cdot\operatorname{sd}(y)$, and we want this to be the same for every $\mu$.
-~ Một thay đổi nhỏ của $y$ trở thành $f'(\mu)$ lần thay đổi đó ở $f(y)$. Vậy $\operatorname{sd}(f(y))\approx|f'(\mu)|\cdot\operatorname{sd}(y)$, và ta muốn nó như nhau với mọi $\mu$.
+- A small change in $y$ becomes $f'(\mu)$ times that change in $f(y)$.
+~ Một thay đổi nhỏ của $y$ trở thành $f'(\mu)$ lần thay đổi đó ở $f(y)$.
+- So $\operatorname{sd}(f(y))\approx|f'(\mu)|\cdot\operatorname{sd}(y)$, and we want this to be the same for every $\mu$.
+~ Vậy $\operatorname{sd}(f(y))\approx|f'(\mu)|\cdot\operatorname{sd}(y)$, và ta muốn nó như nhau với mọi $\mu$.
 #. If the sd is $c\mu$, take $f=\log$: $\frac1\mu\cdot c\mu=c$. The same for all groups.
 ~ Nếu sd là $c\mu$, lấy $f=\log$: $\frac1\mu\cdot c\mu=c$. Như nhau cho mọi nhóm.
 #. If the sd is $\sqrt\mu$, as for counts, take $f=\sqrt{\phantom y}$: $\frac1{2\sqrt\mu}\cdot\sqrt\mu=\frac12$. The same again.
 ~ Nếu sd là $\sqrt\mu$, như với số đếm, lấy $f=\sqrt{\phantom y}$: $\frac1{2\sqrt\mu}\cdot\sqrt\mu=\frac12$. Lại như nhau.
-In practice, plot $\ln s_i$ against $\ln\bar y_i$ for the groups. A slope near 1 calls for the logarithm, near 0.5 for the square root, near 0 for nothing.
-~ Trên thực tế, hãy vẽ $\ln s_i$ theo $\ln\bar y_i$ cho các nhóm. Độ dốc gần 1 thì dùng logarit, gần 0.5 thì dùng căn bậc hai, gần 0 thì không cần gì.
+- In practice, plot $\ln s_i$ against $\ln\bar y_i$ for the groups.
+~ Trên thực tế, hãy vẽ $\ln s_i$ theo $\ln\bar y_i$ cho các nhóm.
+- A slope near 1 calls for the logarithm, near 0.5 for the square root, near 0 for nothing.
+~ Độ dốc gần 1 thì dùng logarit, gần 0.5 thì dùng căn bậc hai, gần 0 thì không cần gì.
 @fig groups {o:{y:[[2.1,2.9,2.4,3.4],[6,9.4,7.2,11],[17,29,22,33]],nm:['A','B','C'],r:[0,40],max:[1,1],lg:1},v:{d:1,s:1,l:0},ctl:[['l','scale',0,1,1,['y','log y']]],eq:v=>v.l>.5?R`\text{sd of }\log y:\ 0.21,\ 0.27,\ 0.30\quad\text{similar}`:R`\text{sd of }y:\ 0.57,\ 2.23,\ 7.14\quad\og{\text{grows with the mean}}`}
 
 ## s3-prac | Practice | Luyện tập
@@ -665,10 +1047,12 @@ In practice, plot $\ln s_i$ against $\ln\bar y_i$ for the groups. A slope near 1
 ~ Khi $H_0$ đúng, $F$ quanh mức 1, đôi khi dưới 1. Không có bằng chứng về khác biệt không phải là bằng chứng của không khác biệt. Nếu $F$ nhỏ đáng ngờ, hãy hỏi có yếu tố gây nhiễu lớn (một khối) đang bị giấu trong phần dư không.
 
 ## s4-table | RCBD: the blocks take their share out of the noise | RCBD: các khối lấy phần của mình ra khỏi nhiễu
-Every block holds every treatment once. The model adds a block effect:
-~ Mỗi khối chứa đủ mọi nghiệm thức, mỗi thứ một lần. Mô hình thêm hiệu ứng khối:
+Every block holds every treatment once.
+~ Mỗi khối chứa đủ mọi nghiệm thức, mỗi thứ một lần.
+The model adds a block effect:
+~ Mô hình thêm hiệu ứng khối:
 $$y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij},\qquad r_{ij}=y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y_{\cdot\cdot}$$
-Two means both contain the grand mean, so one copy is given back.
+- Two means both contain the grand mean, so one copy is given back.
 ~ Cả hai trung bình đều chứa trung bình chung, nên phải trả lại một lần.
 | Source | df | SS | Seeds |
 | Block | $b-1$ | $k\sum\hat\alpha_i^2$ | 66.92 |
@@ -679,37 +1063,75 @@ Two means both contain the grand mean, so one copy is given back.
 ~| Nghiệm thức |  |  |  |
 ~| Phần dư |  | phần còn lại |  |
 >h What each symbol means ~ Từng ký hiệu nghĩa là gì
-$\alpha_i$ is the effect of block $i$ ($i=1,\dots,b$) and $\tau_j$ the effect of treatment $j$ ($j=1,\dots,k$). The estimates are again “own mean minus grand mean”: $\hat\alpha_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ and $\hat\tau_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$. The prediction for a cell starts at the grand mean and adds both effects. What is left is the residual.
-~ $\alpha_i$ là hiệu ứng của khối $i$ ($i=1,\dots,b$) và $\tau_j$ là hiệu ứng của nghiệm thức $j$ ($j=1,\dots,k$). Ước lượng vẫn là “trung bình riêng trừ trung bình chung”: $\hat\alpha_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ và $\hat\tau_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$. Dự đoán cho một ô bắt đầu từ trung bình chung rồi cộng cả hai hiệu ứng. Phần còn lại là phần dư.
+- $\alpha_i$ is the effect of block $i$ ($i=1,\dots,b$) and $\tau_j$ the effect of treatment $j$ ($j=1,\dots,k$).
+~ $\alpha_i$ là hiệu ứng của khối $i$ ($i=1,\dots,b$) và $\tau_j$ là hiệu ứng của nghiệm thức $j$ ($j=1,\dots,k$).
+- The estimates are again “own mean minus grand mean”: $\hat\alpha_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ and $\hat\tau_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$.
+~ Ước lượng vẫn là “trung bình riêng trừ trung bình chung”: $\hat\alpha_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$ và $\hat\tau_j=\bar y_{\cdot j}-\bar y_{\cdot\cdot}$.
+- The prediction for a cell starts at the grand mean and adds both effects.
+~ Dự đoán cho một ô bắt đầu từ trung bình chung rồi cộng cả hai hiệu ứng.
+- What is left is the residual.
+~ Phần còn lại là phần dư.
 >h Why $(b-1)(k-1)$? ~ Vì sao là $(b-1)(k-1)$?
-Write the residuals into a table with $b$ rows and $k$ columns. Every row and every column adds up to 0. So you may fill the first $b-1$ rows and $k-1$ columns freely, and the rest is forced. Subtraction gives the same: $(bk-1)-(b-1)-(k-1)=(b-1)(k-1)$.
-~ Viết các phần dư vào bảng có $b$ dòng và $k$ cột. Mỗi dòng và mỗi cột cộng lại bằng 0. Vì vậy bạn điền tự do $b-1$ dòng đầu và $k-1$ cột đầu, phần còn lại bị ép. Trừ đi cũng ra vậy: $(bk-1)-(b-1)-(k-1)=(b-1)(k-1)$.
+- Write the residuals into a table with $b$ rows and $k$ columns.
+~ Viết các phần dư vào bảng có $b$ dòng và $k$ cột.
+- Every row and every column adds up to 0.
+~ Mỗi dòng và mỗi cột cộng lại bằng 0.
+- So you may fill the first $b-1$ rows and $k-1$ columns freely, and the rest is forced.
+~ Vì vậy bạn điền tự do $b-1$ dòng đầu và $k-1$ cột đầu, phần còn lại bị ép.
+- Subtraction gives the same: $(bk-1)-(b-1)-(k-1)=(b-1)(k-1)$.
+~ Trừ đi cũng ra vậy: $(bk-1)-(b-1)-(k-1)=(b-1)(k-1)$.
 >h What the blocks change ~ Khối thay đổi điều gì
-Analyze the same seeds without blocks. The block SS then falls into the residual: $(66.92+2.83)/9=7.75$ in place of $2.83/6=0.472$. The seed effect is the same, 36.50 on 2 df, but $F$ drops from 38.7 to 2.35. The same data, and the difference between “clear” and “nothing found”.
-~ Phân tích cùng dữ liệu giống đó mà không chia khối. SS của khối khi đó rơi vào phần dư: $(66.92+2.83)/9=7.75$ thay vì $2.83/6=0.472$. Hiệu ứng của giống vẫn vậy, 36.50 với 2 df, nhưng $F$ tụt từ 38.7 xuống 2.35. Cùng dữ liệu, mà khác nhau giữa “rõ ràng” và “không thấy gì”.
+- Analyze the same seeds without blocks.
+~ Phân tích cùng dữ liệu giống đó mà không chia khối.
+- The block SS then falls into the residual: $(66.92+2.83)/9=7.75$ in place of $2.83/6=0.472$.
+~ SS của khối khi đó rơi vào phần dư: $(66.92+2.83)/9=7.75$ thay vì $2.83/6=0.472$.
+- The seed effect is the same, 36.50 on 2 df, but $F$ drops from 38.7 to 2.35.
+~ Hiệu ứng của giống vẫn vậy, 36.50 với 2 df, nhưng $F$ tụt từ 38.7 xuống 2.35.
+- The same data, and the difference between “clear” and “nothing found”.
+~ Cùng dữ liệu, mà khác nhau giữa “rõ ràng” và “không thấy gì”.
 >h What the model assumes ~ Mô hình giả định gì
-Block and treatment effects simply add: the seeds keep the same distance in every field. With one value per cell you cannot test this fully. If one seed is good only on wet fields, that shows up as large residuals. To compare pairs, use Tukey with $b$ values behind each mean and $(b-1)(k-1)$ df.
-~ Hiệu ứng khối và nghiệm thức chỉ cộng vào nhau: các giống giữ cùng khoảng cách ở mọi thửa. Với một giá trị mỗi ô thì không kiểm tra trọn vẹn điều này được. Nếu một giống chỉ tốt ở ruộng ướt, điều đó hiện ra thành phần dư lớn. Để so từng cặp, dùng Tukey với $b$ giá trị sau mỗi trung bình và $(b-1)(k-1)$ df.
+- Block and treatment effects simply add: the seeds keep the same distance in every field.
+~ Hiệu ứng khối và nghiệm thức chỉ cộng vào nhau: các giống giữ cùng khoảng cách ở mọi thửa.
+- With one value per cell you cannot test this fully.
+~ Với một giá trị mỗi ô thì không kiểm tra trọn vẹn điều này được.
+- If one seed is good only on wet fields, that shows up as large residuals.
+~ Nếu một giống chỉ tốt ở ruộng ướt, điều đó hiện ra thành phần dư lớn.
+- To compare pairs, use Tukey with $b$ values behind each mean and $(b-1)(k-1)$ df.
+~ Để so từng cặp, dùng Tukey với $b$ giá trị sau mỗi trung bình và $(b-1)(k-1)$ df.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, for the seeds: the means of S1, S2, S3 are 21.25, 25.5, 23, and 23.25 over all. So $\hat\tau=-2,\ 2.25,\ -0.25$, and with 4 fields behind each mean, SS $=4\,(4+5.0625+0.0625)=36.5$.
-~ **Tính tay** cho các giống: trung bình của S1, S2, S3 là 21.25, 25.5, 23, và chung là 23.25. Vậy $\hat\tau=-2,\ 2.25,\ -0.25$, và vì mỗi trung bình lấy từ 4 thửa, SS $=4\,(4+5.0625+0.0625)=36.5$.
-One leftover: field 1 with S2 gave 24. Its field mean is 22, so $r=24-22-25.5+23.25=-0.25$.
-~ Một phần dư: thửa 1 với S2 cho 24. Trung bình thửa đó là 22, nên $r=24-22-25.5+23.25=-0.25$.
+- **By hand**, for the seeds: the means of S1, S2, S3 are 21.25, 25.5, 23, and 23.25 over all.
+~ **Tính tay** cho các giống: trung bình của S1, S2, S3 là 21.25, 25.5, 23, và chung là 23.25.
+- So $\hat\tau=-2,\ 2.25,\ -0.25$, and with 4 fields behind each mean, SS $=4\,(4+5.0625+0.0625)=36.5$.
+~ Vậy $\hat\tau=-2,\ 2.25,\ -0.25$, và vì mỗi trung bình lấy từ 4 thửa, SS $=4\,(4+5.0625+0.0625)=36.5$.
+- One leftover: field 1 with S2 gave 24.
+~ Một phần dư: thửa 1 với S2 cho 24.
+- Its field mean is 22, so $r=24-22-25.5+23.25=-0.25$.
+~ Trung bình thửa đó là 22, nên $r=24-22-25.5+23.25=-0.25$.
 >trap The multipliers cross over: blocks get $k$, treatments get $b$. Ask how many values are behind each mean.
 ~ Các hệ số nhân bị chéo: khối nhân với $k$, nghiệm thức nhân với $b$. Hãy hỏi mỗi trung bình được tính từ bao nhiêu giá trị.
 @fig bars {o:{y:[0,115],b:v=>{const b=66.92*v.u;return[['\\text{total}',106.25,3],['\\text{seed}',36.5,0],['\\text{field}',b,2],['\\text{residual}',2.83+66.92-b,1]]}},v:{u:0},ctl:[['u','use the blocks',0,1,1,['no','yes']]],eq:v=>v.u>.5?R`F=\dfrac{36.5/2}{\og{2.83}/6}=\gd{38.65}`:R`F=\dfrac{36.5/2}{\og{69.75}/9}=\gd{2.35}`}
 
 ## s4-worth | Was blocking worth it? | Tạo khối có đáng không?
-Blocking costs $b-1$ degrees of freedom of the residual. The **relative efficiency** says how many times more replicates an unblocked design would need for the same precision:
-~ Tạo khối tốn $b-1$ bậc tự do của phần dư. **Hiệu quả tương đối (relative efficiency)** cho biết thiết kế không có khối cần gấp mấy lần số lần lặp để chính xác bằng:
+Blocking costs $b-1$ degrees of freedom of the residual.
+~ Tạo khối tốn $b-1$ bậc tự do của phần dư.
+The **relative efficiency** says how many times more replicates an unblocked design would need for the same precision:
+~ **Hiệu quả tương đối (relative efficiency)** cho biết thiết kế không có khối cần gấp mấy lần số lần lặp để chính xác bằng:
 $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
-Seeds: MSB $=22.31$ and MSE $=0.472$, so $RE=\dfrac{3(22.31)+8(0.472)}{11(0.472)}=13.6$. For the **girder** data the block $F$ is only 1.62, so blocking hardly helped there.
-~ Seeds: MSB $=22.31$ và MSE $=0.472$, nên $RE=\dfrac{3(22.31)+8(0.472)}{11(0.472)}=13.6$. Với dữ liệu **girder**, $F$ của khối chỉ là 1.62, nên ở đó tạo khối hầu như không giúp gì.
-Two treatments only? Then the RCBD is exactly the paired $t$ test, with $F=t^2$ on $b-1$ df.
-~ Chỉ có hai nghiệm thức? Khi đó RCBD chính là kiểm định $t$ bắt cặp (paired $t$ test), với $F=t^2$ và $b-1$ df.
+- Seeds: MSB $=22.31$ and MSE $=0.472$, so $RE=\dfrac{3(22.31)+8(0.472)}{11(0.472)}=13.6$.
+~ Seeds: MSB $=22.31$ và MSE $=0.472$, nên $RE=\dfrac{3(22.31)+8(0.472)}{11(0.472)}=13.6$.
+- For the **girder** data the block $F$ is only 1.62, so blocking hardly helped there.
+~ Với dữ liệu **girder**, $F$ của khối chỉ là 1.62, nên ở đó tạo khối hầu như không giúp gì.
+- Two treatments only?
+~ Chỉ có hai nghiệm thức?
+- Then the RCBD is exactly the paired $t$ test, with $F=t^2$ on $b-1$ df.
+~ Khi đó RCBD chính là kiểm định $t$ bắt cặp (paired $t$ test), với $F=t^2$ và $b-1$ df.
 >h What the formula compares ~ Công thức so sánh cái gì
-The bottom contains the error variance you **have**, the MSE. The top, divided by $bk-1$, estimates the error variance you **would have had** without blocks. It is a weighted average: the block differences count with their $b-1$ df, the ordinary noise with the other $b(k-1)$ df.
-~ Mẫu số chứa phương sai sai số bạn **đang có**, tức MSE. Tử số chia cho $bk-1$ ước lượng phương sai sai số bạn **sẽ có** nếu không chia khối. Đó là trung bình có trọng số: chênh lệch giữa các khối tính với $b-1$ df của nó, nhiễu thường tính với $b(k-1)$ df còn lại.
+- The bottom contains the error variance you **have**, the MSE.
+~ Mẫu số chứa phương sai sai số bạn **đang có**, tức MSE.
+- The top, divided by $bk-1$, estimates the error variance you **would have had** without blocks.
+~ Tử số chia cho $bk-1$ ước lượng phương sai sai số bạn **sẽ có** nếu không chia khối.
+- It is a weighted average: the block differences count with their $b-1$ df, the ordinary noise with the other $b(k-1)$ df.
+~ Đó là trung bình có trọng số: chênh lệch giữa các khối tính với $b-1$ df của nó, nhiễu thường tính với $b(k-1)$ df còn lại.
 #. $RE=1$: blocking changed nothing.
 ~ $RE=1$: chia khối không thay đổi gì.
 #. $RE=13.6$: the 4 fields do the work of about $13.6\cdot4\approx54$ unblocked plots per seed.
@@ -717,11 +1139,21 @@ The bottom contains the error variance you **have**, the MSE. The top, divided b
 #. $RE<1$: the blocks were alike, and you only lost df.
 ~ $RE<1$: các khối giống nhau, và bạn chỉ mất df.
 >h Why the paired $t$ test is the same thing ~ Vì sao kiểm định $t$ bắt cặp cũng là nó
-With two treatments, take the difference $d_i=y_{i2}-y_{i1}$ inside each block. The block effect is in both values, so it cancels, as before. Then test whether the mean of the $b$ differences is 0: $t=\bar d\,/\,(s_d/\sqrt b)$ on $b-1$ df. Its square is exactly the $F$ of the RCBD table.
-~ Với hai nghiệm thức, lấy hiệu $d_i=y_{i2}-y_{i1}$ trong mỗi khối. Hiệu ứng khối nằm trong cả hai giá trị nên triệt tiêu, như trước. Sau đó kiểm định xem trung bình của $b$ hiệu có bằng 0 không: $t=\bar d\,/\,(s_d/\sqrt b)$ với $b-1$ df. Bình phương của nó đúng bằng $F$ trong bảng RCBD.
+- With two treatments, take the difference $d_i=y_{i2}-y_{i1}$ inside each block.
+~ Với hai nghiệm thức, lấy hiệu $d_i=y_{i2}-y_{i1}$ trong mỗi khối.
+- The block effect is in both values, so it cancels, as before.
+~ Hiệu ứng khối nằm trong cả hai giá trị nên triệt tiêu, như trước.
+- Then test whether the mean of the $b$ differences is 0: $t=\bar d\,/\,(s_d/\sqrt b)$ on $b-1$ df.
+~ Sau đó kiểm định xem trung bình của $b$ hiệu có bằng 0 không: $t=\bar d\,/\,(s_d/\sqrt b)$ với $b-1$ df.
+- Its square is exactly the $F$ of the RCBD table.
+~ Bình phương của nó đúng bằng $F$ trong bảng RCBD.
 >h Read the block $F$ with care ~ Đọc $F$ của khối cho cẩn thận
-Nobody assigned plots to fields by a lottery. So the $F$ of the blocks is not a proper test of a cause. Use it only as a hint for the next experiment: is it worth blocking on this again?
-~ Không ai bốc thăm gán ô đất vào thửa ruộng cả. Vì vậy $F$ của khối không phải là kiểm định đúng nghĩa về nguyên nhân. Chỉ dùng nó như gợi ý cho thí nghiệm sau: có đáng chia khối theo thứ này nữa không?
+- Nobody assigned plots to fields by a lottery.
+~ Không ai bốc thăm gán ô đất vào thửa ruộng cả.
+- So the $F$ of the blocks is not a proper test of a cause.
+~ Vì vậy $F$ của khối không phải là kiểm định đúng nghĩa về nguyên nhân.
+- Use it only as a hint for the next experiment: is it worth blocking on this again?
+~ Chỉ dùng nó như gợi ý cho thí nghiệm sau: có đáng chia khối theo thứ này nữa không?
 >trap Do not delete the blocks because their $F$ is not significant. You randomized inside blocks, so the analysis must keep them.
 ~ Đừng bỏ khối ra chỉ vì $F$ của khối không có ý nghĩa. Bạn đã ngẫu nhiên hóa bên trong khối, nên phân tích phải giữ chúng.
 @fig curve {v:{m:4},ctl:[['m','MSB / MSE',0,50,.5]],o:{x:[0,50],y:[0,15],xl:R`\text{MSB}/\text{MSE}`,yl:'RE',f:[x=>(3*x+8)/11,()=>1],c:[0,3],d:['','5 5'],w:[2.6,1.4],dots:v=>[[v.m,(3*v.m+8)/11,2,9,1]]},eq:v=>R`RE=\dfrac{3(${n(v.m)})+8}{11}=\gd{${n((3*v.m+8)/11)}}\qquad(b=4,\ k=3)`}
@@ -755,20 +1187,38 @@ Nobody assigned plots to fields by a lottery. So the $F$ of the blocks is not a 
 ~ Hãy hỏi: tôi có thể quyết định nó bằng đồng xu không? Nhiệt độ thì có, nên nó là nghiệm thức. Mẻ thì có sẵn như vậy: là yếu tố gây nhiễu và là khối. Phần dư có $5\cdot2=10$ df.
 
 ## s5-inter | Interaction means “it depends” | Tương tác nghĩa là “còn tùy”
-Draw the four cell means. If the lines are parallel, changing $B$ has the same effect at both levels of $A$: the effects **add**. If not, the effect of $B$ **depends** on $A$. That is interaction.
-~ Vẽ bốn trung bình ô. Nếu hai đường song song, đổi $B$ có tác dụng như nhau ở cả hai mức của $A$: các hiệu ứng **cộng** với nhau. Nếu không, tác dụng của $B$ **phụ thuộc** vào $A$. Đó là tương tác (interaction).
+Draw the four cell means.
+~ Vẽ bốn trung bình ô.
+- If the lines are parallel, changing $B$ has the same effect at both levels of $A$: the effects **add**.
+~ Nếu hai đường song song, đổi $B$ có tác dụng như nhau ở cả hai mức của $A$: các hiệu ứng **cộng** với nhau.
+- If not, the effect of $B$ **depends** on $A$.
+~ Nếu không, tác dụng của $B$ **phụ thuộc** vào $A$.
+- That is interaction.
+~ Đó là tương tác (interaction).
 $$\begin{aligned}\hat\omega_{ij}&=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdots}\\&=\text{cell mean}-\text{additive guess}\end{aligned}$$
-Read the interaction **first**. If it is there, compare cells, one level at a time. A main effect alone can then mislead: two opposite effects may average to 0.
-~ Đọc tương tác **trước tiên**. Nếu có tương tác thì so từng ô, giữ cố định từng mức. Khi đó chỉ nhìn hiệu ứng chính có thể bị lừa: hai tác dụng ngược nhau có thể trung bình ra 0.
+- Read the interaction **first**.
+~ Đọc tương tác **trước tiên**.
+- If it is there, compare cells, one level at a time.
+~ Nếu có tương tác thì so từng ô, giữ cố định từng mức.
+- A main effect alone can then mislead: two opposite effects may average to 0.
+~ Khi đó chỉ nhìn hiệu ứng chính có thể bị lừa: hai tác dụng ngược nhau có thể trung bình ra 0.
 >h The model behind it ~ Mô hình đằng sau
 $$y_{ijl}=\eta+\alpha_i+\beta_j+\omega_{ij}+\varepsilon_{ijl}$$
-$\alpha_i$ is the **main effect** of level $i$ of $A$: how far its average lies from the grand mean. $\beta_j$ is the same for $B$. $\omega_{ij}$ is the **interaction**: what this one combination gives beyond the two main effects. $l=1,\dots,n$ counts the replicates inside a cell. All effects add up to 0 over each index.
-~ $\alpha_i$ là **hiệu ứng chính** của mức $i$ của $A$: trung bình của nó cách trung bình chung bao xa. $\beta_j$ cũng vậy cho $B$. $\omega_{ij}$ là **tương tác**: phần mà riêng tổ hợp này cho thêm ngoài hai hiệu ứng chính. $l=1,\dots,n$ đếm các lần lặp trong một ô. Mọi hiệu ứng cộng lại bằng 0 theo từng chỉ số.
+- $\alpha_i$ is the **main effect** of level $i$ of $A$: how far its average lies from the grand mean.
+~ $\alpha_i$ là **hiệu ứng chính** của mức $i$ của $A$: trung bình của nó cách trung bình chung bao xa.
+- $\beta_j$ is the same for $B$.
+~ $\beta_j$ cũng vậy cho $B$.
+- $\omega_{ij}$ is the **interaction**: what this one combination gives beyond the two main effects.
+~ $\omega_{ij}$ là **tương tác**: phần mà riêng tổ hợp này cho thêm ngoài hai hiệu ứng chính.
+- $l=1,\dots,n$ counts the replicates inside a cell.
+~ $l=1,\dots,n$ đếm các lần lặp trong một ô.
+- All effects add up to 0 over each index.
+~ Mọi hiệu ứng cộng lại bằng 0 theo từng chỉ số.
 >h Where the additive guess comes from ~ Dự đoán cộng tính đến từ đâu
 Start at the grand mean, add the row effect, add the column effect:
 ~ Bắt đầu từ trung bình chung, cộng hiệu ứng dòng, cộng hiệu ứng cột:
 $$\begin{aligned}&\bar y_{\cdots}+(\text{row}-\bar y_{\cdots})+(\text{column}-\bar y_{\cdots})\\&\quad=\text{row}+\text{column}-\bar y_{\cdots}\end{aligned}$$
-If this guess is right in every cell, there is no interaction, and the lines in the picture are parallel.
+- If this guess is right in every cell, there is no interaction, and the lines in the picture are parallel.
 ~ Nếu dự đoán này đúng ở mọi ô thì không có tương tác, và các đường trong hình song song.
 >h In what order do you read the results? ~ Đọc kết quả theo thứ tự nào?
 #. Test $A\times B$ first.
@@ -778,10 +1228,14 @@ If this guess is right in every cell, there is no interaction, and the lines in 
 #. It is not significant: now the main effects summarize everything. Test $A$ and $B$ and compare their means.
 ~ Không có ý nghĩa: lúc này các hiệu ứng chính tóm tắt được tất cả. Kiểm định $A$ và $B$ rồi so các trung bình của chúng.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** Yields: little water 6 without and 10 with fertilizer, much water 8 without and 16 with. Fertilizer adds 4 in the first case and 8 in the second: it depends on the water.
-~ **Tính tay.** Năng suất: ít nước là 6 khi không bón và 10 khi có bón, nhiều nước là 8 khi không bón và 16 khi có bón. Phân bón thêm 4 ở trường hợp đầu và 8 ở trường hợp sau: còn tùy vào nước.
-For the last cell: row mean 12, column mean 13, grand mean 10. The additive guess is $12+13-10=15$, the cell is 16, so $\hat\omega=1$.
-~ Với ô cuối: trung bình dòng 12, trung bình cột 13, trung bình chung 10. Dự đoán cộng tính là $12+13-10=15$, ô đó là 16, nên $\hat\omega=1$.
+- **By hand.** Yields: little water 6 without and 10 with fertilizer, much water 8 without and 16 with.
+~ **Tính tay.** Năng suất: ít nước là 6 khi không bón và 10 khi có bón, nhiều nước là 8 khi không bón và 16 khi có bón.
+- Fertilizer adds 4 in the first case and 8 in the second: it depends on the water.
+~ Phân bón thêm 4 ở trường hợp đầu và 8 ở trường hợp sau: còn tùy vào nước.
+- For the last cell: row mean 12, column mean 13, grand mean 10.
+~ Với ô cuối: trung bình dòng 12, trung bình cột 13, trung bình chung 10.
+- The additive guess is $12+13-10=15$, the cell is 16, so $\hat\omega=1$.
+~ Dự đoán cộng tính là $12+13-10=15$, ô đó là 16, nên $\hat\omega=1$.
 @fig inter
 @ok near(SCENES.inter.E(v).A,0)&&near(SCENES.inter.E(v).B,0)&&Math.abs(SCENES.inter.E(v).AB)>=2 ;; {p:[0,6],q:[1,12],r:[0,12],s:[1,6]}
 >g Drag the points: make both main effects 0 and the interaction at least 2 in size.
@@ -802,27 +1256,59 @@ For $I\times J$ cells with $n$ values each:
 ~|  |  |  |
 ~|  |  |  |
 ~| Phần dư |  |  |
-**Any number of factors.** df: multiply (levels $-1$) over the factors in the term. SS: ($N$ divided by the number of level combinations in the term) times the sum of squared effects.
-~ **Bao nhiêu yếu tố cũng vậy.** df: nhân (số mức $-1$) của các yếu tố trong số hạng. SS: ($N$ chia số tổ hợp mức trong số hạng) nhân tổng bình phương các hiệu ứng.
+- **Any number of factors.** df: multiply (levels $-1$) over the factors in the term.
+~ **Bao nhiêu yếu tố cũng vậy.** df: nhân (số mức $-1$) của các yếu tố trong số hạng.
+- SS: ($N$ divided by the number of level combinations in the term) times the sum of squared effects.
+~ SS: ($N$ chia số tổ hợp mức trong số hạng) nhân tổng bình phương các hiệu ứng.
 >trap With $n=1$ there is no residual left. You must then assume that there is no interaction and use $A\times B$ as the residual. It looks like an RCBD, but there the second factor is a block, not a treatment.
 ~ Với $n=1$ thì không còn phần dư. Khi đó phải giả định không có tương tác và dùng $A\times B$ làm phần dư. Trông giống RCBD, nhưng ở RCBD yếu tố thứ hai là khối chứ không phải nghiệm thức.
-**Bolt experiment**: interaction $F=9.09$. For the plating P&O the medium matters a lot (30.5 against 14.1), for C&W not at all (17.4 against 16.9).
-~ **Thí nghiệm bu lông (bolt)**: $F$ của tương tác là 9.09. Với lớp mạ P&O, cách đo rất quan trọng (30.5 so với 14.1), với C&W thì không (17.4 so với 16.9).
+- **Bolt experiment**: interaction $F=9.09$.
+~ **Thí nghiệm bu lông (bolt)**: $F$ của tương tác là 9.09.
+- For the plating P&O the medium matters a lot (30.5 against 14.1), for C&W not at all (17.4 against 16.9).
+~ Với lớp mạ P&O, cách đo rất quan trọng (30.5 so với 14.1), với C&W thì không (17.4 so với 16.9).
 >h Why the SS formulas look like this ~ Vì sao công thức SS có dạng này
-Every single value of the data contains one $\hat\alpha_i$. The SS of $A$ simply squares these $\hat\alpha$ and adds them over **all $N$ values**. Level $i$ of $A$ appears in $J$ cells with $n$ values each, so its square is counted $nJ$ times. The same thought gives $nI$ for $B$, and $n$ for one single cell. That is the whole rule: count how many values share the effect.
-~ Mỗi giá trị trong dữ liệu chứa một $\hat\alpha_i$. SS của $A$ chỉ là bình phương các $\hat\alpha$ này rồi cộng qua **cả $N$ giá trị**. Mức $i$ của $A$ có mặt trong $J$ ô, mỗi ô $n$ giá trị, nên bình phương của nó được đếm $nJ$ lần. Lập luận y như vậy cho $nI$ với $B$, và $n$ với từng ô. Toàn bộ quy tắc là: đếm xem bao nhiêu giá trị có chung hiệu ứng đó.
+- Every single value of the data contains one $\hat\alpha_i$.
+~ Mỗi giá trị trong dữ liệu chứa một $\hat\alpha_i$.
+- The SS of $A$ simply squares these $\hat\alpha$ and adds them over **all $N$ values**.
+~ SS của $A$ chỉ là bình phương các $\hat\alpha$ này rồi cộng qua **cả $N$ giá trị**.
+- Level $i$ of $A$ appears in $J$ cells with $n$ values each, so its square is counted $nJ$ times.
+~ Mức $i$ của $A$ có mặt trong $J$ ô, mỗi ô $n$ giá trị, nên bình phương của nó được đếm $nJ$ lần.
+- The same thought gives $nI$ for $B$, and $n$ for one single cell.
+~ Lập luận y như vậy cho $nI$ với $B$, và $n$ với từng ô.
+- That is the whole rule: count how many values share the effect.
+~ Toàn bộ quy tắc là: đếm xem bao nhiêu giá trị có chung hiệu ứng đó.
 >h Why the df multiply ~ Vì sao các df nhân với nhau
-The table of the $\hat\omega_{ij}$ has rows and columns that add up to 0. So only $(I-1)(J-1)$ of its entries are free, exactly as with the residuals of an RCBD.
-~ Bảng các $\hat\omega_{ij}$ có dòng và cột cộng lại bằng 0. Vậy chỉ $(I-1)(J-1)$ ô là tự do, y như phần dư của RCBD.
+- The table of the $\hat\omega_{ij}$ has rows and columns that add up to 0.
+~ Bảng các $\hat\omega_{ij}$ có dòng và cột cộng lại bằng 0.
+- So only $(I-1)(J-1)$ of its entries are free, exactly as with the residuals of an RCBD.
+~ Vậy chỉ $(I-1)(J-1)$ ô là tự do, y như phần dư của RCBD.
 >h The three tests ~ Ba kiểm định
-Divide each mean square by the MSE. The MSE comes from replicates in the same cell, which differ only by noise, so it always estimates $\sigma^2$. A mean square on top estimates $\sigma^2$ plus its own effect. So again a large $F$ is the evidence.
-~ Chia mỗi mean square cho MSE. MSE đến từ các lần lặp trong cùng một ô, chỉ khác nhau do nhiễu, nên nó luôn ước lượng $\sigma^2$. Mean square ở trên ước lượng $\sigma^2$ cộng hiệu ứng riêng của nó. Vì vậy, một lần nữa, $F$ lớn là bằng chứng.
+- Divide each mean square by the MSE.
+~ Chia mỗi mean square cho MSE.
+- The MSE comes from replicates in the same cell, which differ only by noise, so it always estimates $\sigma^2$.
+~ MSE đến từ các lần lặp trong cùng một ô, chỉ khác nhau do nhiễu, nên nó luôn ước lượng $\sigma^2$.
+- A mean square on top estimates $\sigma^2$ plus its own effect.
+~ Mean square ở trên ước lượng $\sigma^2$ cộng hiệu ứng riêng của nó.
+- So again a large $F$ is the evidence.
+~ Vì vậy, một lần nữa, $F$ lớn là bằng chứng.
 >h Three factors ~ Ba yếu tố
-With $A,B,C$ there are 7 terms: three main effects, three two-factor interactions, and $A\times B\times C$. The last one means: the $A\times B$ interaction itself changes with the level of $C$. For 2, 3 and 4 levels and $n=2$ there are 48 values, and the df are $1,2,3$, then $2,3,6$, then $6$, and $24$ for the residual. Together 47, as it must be.
-~ Với $A,B,C$ có 7 số hạng: ba hiệu ứng chính, ba tương tác hai yếu tố, và $A\times B\times C$. Cái cuối nghĩa là: chính tương tác $A\times B$ lại thay đổi theo mức của $C$. Với 2, 3 và 4 mức cùng $n=2$, có 48 giá trị, và các df là $1,2,3$, rồi $2,3,6$, rồi $6$, và $24$ cho phần dư. Cộng lại 47, đúng như phải có.
+- With $A,B,C$ there are 7 terms: three main effects, three two-factor interactions, and $A\times B\times C$.
+~ Với $A,B,C$ có 7 số hạng: ba hiệu ứng chính, ba tương tác hai yếu tố, và $A\times B\times C$.
+- The last one means: the $A\times B$ interaction itself changes with the level of $C$.
+~ Cái cuối nghĩa là: chính tương tác $A\times B$ lại thay đổi theo mức của $C$.
+- For 2, 3 and 4 levels and $n=2$ there are 48 values, and the df are $1,2,3$, then $2,3,6$, then $6$, and $24$ for the residual.
+~ Với 2, 3 và 4 mức cùng $n=2$, có 48 giá trị, và các df là $1,2,3$, rồi $2,3,6$, rồi $6$, và $24$ cho phần dư.
+- Together 47, as it must be.
+~ Cộng lại 47, đúng như phải có.
 >h Worked example ~ Ví dụ tính tay
-**Count once with numbers.** 3 levels of $A$, 2 levels of $B$, $n=2$: that makes 12 values and $12-1=11$ df. $A$ gets 2, $B$ gets 1, $A\times B$ gets $2\cdot1=2$, the residual $6\cdot(2-1)=6$. Sum: 11. Behind each mean of $A$ stand $nJ=4$ values, behind each mean of $B$ stand $nI=6$.
-~ **Đếm thử bằng số.** $A$ có 3 mức, $B$ có 2 mức, $n=2$: tổng cộng 12 giá trị và $12-1=11$ df. $A$ được 2, $B$ được 1, $A\times B$ được $2\cdot1=2$, phần dư $6\cdot(2-1)=6$. Cộng lại: 11. Sau mỗi trung bình của $A$ có $nJ=4$ giá trị, sau mỗi trung bình của $B$ có $nI=6$.
+- **Count once with numbers.** 3 levels of $A$, 2 levels of $B$, $n=2$: that makes 12 values and $12-1=11$ df.
+~ **Đếm thử bằng số.** $A$ có 3 mức, $B$ có 2 mức, $n=2$: tổng cộng 12 giá trị và $12-1=11$ df.
+- $A$ gets 2, $B$ gets 1, $A\times B$ gets $2\cdot1=2$, the residual $6\cdot(2-1)=6$.
+~ $A$ được 2, $B$ được 1, $A\times B$ được $2\cdot1=2$, phần dư $6\cdot(2-1)=6$.
+- Sum: 11.
+~ Cộng lại: 11.
+- Behind each mean of $A$ stand $nJ=4$ values, behind each mean of $B$ stand $nI=6$.
+~ Sau mỗi trung bình của $A$ có $nJ=4$ giá trị, sau mỗi trung bình của $B$ có $nI=6$.
 @fig inter {o:{a:'A',b:'B'},v:{p:[0,5],q:[1,8],r:[0,8],s:[1,15]},eq:v=>{const e=SCENES.inter.E(v);return R`SS_A=${n(2*e.A**2)}\qquad SS_B=${n(2*e.B**2)}\qquad SS_{AB}=\gd{${n(2*e.AB**2)}}`}}
 @ok (()=>{const e=SCENES.inter.E(v);return near(e.AB,0)&&Math.abs(e.A)>=1&&Math.abs(e.B)>=1})() ;; {p:[0,5],q:[1,8],r:[0,8],s:[1,11]}
 >g Two levels each and $n=2$ per cell. Drag the means until $SS_{AB}=0$, but keep $SS_A$ and $SS_B$ above 0.

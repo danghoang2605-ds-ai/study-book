@@ -1,20 +1,48 @@
 ## la-sheet | The column space is a flat sheet | Không gian cột là một tấm phẳng
-Three plants mean three dimensions, one axis per plant. The columns of $X$ are two arrows in that space, $\one=(1,1,1)$ and $\vx=(1,2,3)$. Their mixtures fill a flat sheet: the **column space**.
-~ Ba cây nghĩa là ba chiều, mỗi cây một trục. Các cột của $X$ là hai mũi tên trong không gian đó, $\one=(1,1,1)$ và $\vx=(1,2,3)$. Mọi hỗn hợp của chúng lấp đầy một tấm phẳng: **không gian cột (column space)**.
-It is the menu of possible outputs. $A\mathbf x=\mathbf b$ can be solved exactly when $\mathbf b$ is on the menu. Fitting a model means choosing one item from it.
-~ Đó là thực đơn các kết quả có thể có. $A\mathbf x=\mathbf b$ giải được đúng khi $\mathbf b$ có trong thực đơn. Khớp mô hình nghĩa là chọn một món trong đó.
+Three plants mean three dimensions, one axis per plant.
+~ Ba cây nghĩa là ba chiều, mỗi cây một trục.
+- The columns of $X$ are two arrows in that space, $\one=(1,1,1)$ and $\vx=(1,2,3)$.
+~ Các cột của $X$ là hai mũi tên trong không gian đó, $\one=(1,1,1)$ và $\vx=(1,2,3)$.
+- Their mixtures fill a flat sheet: the **column space**.
+~ Mọi hỗn hợp của chúng lấp đầy một tấm phẳng: **không gian cột (column space)**.
+- It is the menu of possible outputs.
+~ Đó là thực đơn các kết quả có thể có.
+- $A\mathbf x=\mathbf b$ can be solved exactly when $\mathbf b$ is on the menu.
+~ $A\mathbf x=\mathbf b$ giải được đúng khi $\mathbf b$ có trong thực đơn.
+- Fitting a model means choosing one item from it.
+~ Khớp mô hình nghĩa là chọn một món trong đó.
 >h What “column space” means ~ “Không gian cột” nghĩa là gì
-$\operatorname{Col}(A)$ is the span of the columns of $A$: everything you can get as $A\mathbf x$ when $\mathbf x$ is free. If $A$ has $m$ rows, the outputs have $m$ entries, so the column space lies in $\mathbb R^m$. Its dimension is the number of independent columns.
-~ $\operatorname{Col}(A)$ là span của các cột của $A$: mọi thứ bạn có thể tạo ra dưới dạng $A\mathbf x$ khi $\mathbf x$ tùy ý. Nếu $A$ có $m$ dòng thì đầu ra có $m$ thành phần, nên không gian cột nằm trong $\mathbb R^m$. Số chiều của nó là số cột độc lập.
+- $\operatorname{Col}(A)$ is the span of the columns of $A$: everything you can get as $A\mathbf x$ when $\mathbf x$ is free.
+~ $\operatorname{Col}(A)$ là span của các cột của $A$: mọi thứ bạn có thể tạo ra dưới dạng $A\mathbf x$ khi $\mathbf x$ tùy ý.
+- If $A$ has $m$ rows, the outputs have $m$ entries, so the column space lies in $\mathbb R^m$.
+~ Nếu $A$ có $m$ dòng thì đầu ra có $m$ thành phần, nên không gian cột nằm trong $\mathbb R^m$.
+- Its dimension is the number of independent columns.
+~ Số chiều của nó là số cột độc lập.
 >h Why one axis per plant? ~ Vì sao mỗi cây một trục?
-Usually you draw one **point** per plant, with $x$ and $y$ as axes. Here it is the other way round: the three measurements together are **one** arrow $\vy=(y_1,y_2,y_3)$. The model also gives three numbers, one prediction per plant, so it is an arrow in the same space. Comparing data and model then means comparing two arrows, and that is geometry.
-~ Bình thường bạn vẽ mỗi cây một **điểm**, với hai trục $x$ và $y$. Ở đây thì ngược lại: ba số đo gộp lại thành **một** mũi tên $\vy=(y_1,y_2,y_3)$. Mô hình cũng cho ba con số, mỗi cây một dự đoán, nên nó là mũi tên trong cùng không gian. So dữ liệu với mô hình khi đó là so hai mũi tên, và đó là hình học.
+- Usually you draw one **point** per plant, with $x$ and $y$ as axes.
+~ Bình thường bạn vẽ mỗi cây một **điểm**, với hai trục $x$ và $y$.
+- Here it is the other way round: the three measurements together are **one** arrow $\vy=(y_1,y_2,y_3)$.
+~ Ở đây thì ngược lại: ba số đo gộp lại thành **một** mũi tên $\vy=(y_1,y_2,y_3)$.
+- The model also gives three numbers, one prediction per plant, so it is an arrow in the same space.
+~ Mô hình cũng cho ba con số, mỗi cây một dự đoán, nên nó là mũi tên trong cùng không gian.
+- Comparing data and model then means comparing two arrows, and that is geometry.
+~ So dữ liệu với mô hình khi đó là so hai mũi tên, và đó là hình học.
 >h Why the sheet is flat and goes through 0 ~ Vì sao tấm này phẳng và đi qua 0
-With $\beta_0=\beta_1=0$ you get the origin. If two outputs are on the sheet, so are their sum and all multiples, because you can add and stretch the recipes. So it is a plane through $\mathbf 0$, not a curved surface. This stays true for $1,000$ plants: a line model still gives a flat 2-dimensional sheet, only inside a space with $1,000$ dimensions.
-~ Với $\beta_0=\beta_1=0$ bạn được gốc tọa độ. Nếu hai đầu ra nằm trên tấm thì tổng và mọi bội của chúng cũng vậy, vì bạn cộng và kéo giãn được công thức. Vậy nó là mặt phẳng qua $\mathbf 0$, không phải mặt cong. Điều này vẫn đúng với $1,000$ cây: mô hình đường thẳng vẫn cho một tấm phẳng 2 chiều, chỉ là nằm trong không gian $1,000$ chiều.
+- With $\beta_0=\beta_1=0$ you get the origin.
+~ Với $\beta_0=\beta_1=0$ bạn được gốc tọa độ.
+- If two outputs are on the sheet, so are their sum and all multiples, because you can add and stretch the recipes.
+~ Nếu hai đầu ra nằm trên tấm thì tổng và mọi bội của chúng cũng vậy, vì bạn cộng và kéo giãn được công thức.
+- So it is a plane through $\mathbf 0$, not a curved surface.
+~ Vậy nó là mặt phẳng qua $\mathbf 0$, không phải mặt cong.
+- This stays true for $1,000$ plants: a line model still gives a flat 2-dimensional sheet, only inside a space with $1,000$ dimensions.
+~ Điều này vẫn đúng với $1,000$ cây: mô hình đường thẳng vẫn cho một tấm phẳng 2 chiều, chỉ là nằm trong không gian $1,000$ chiều.
 >h Worked example ~ Ví dụ tính tay
-**Is a target on the sheet?** The outputs are $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, so the two steps between neighbors must be equal. $(2,4,6)$ has steps 2 and 2: on the sheet. $(1,3,2)$ has steps 2 and $-1$: not on it.
-~ **Một mục tiêu có nằm trên tấm phẳng không?** Đầu ra là $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, nên hai bước giữa các số cạnh nhau phải bằng nhau. $(2,4,6)$ có bước 2 và 2: nằm trên tấm. $(1,3,2)$ có bước 2 và $-1$: không nằm trên đó.
+- **Is a target on the sheet?** The outputs are $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, so the two steps between neighbors must be equal.
+~ **Một mục tiêu có nằm trên tấm phẳng không?** Đầu ra là $(\beta_0+\beta_1,\ \beta_0+2\beta_1,\ \beta_0+3\beta_1)$, nên hai bước giữa các số cạnh nhau phải bằng nhau.
+- $(2,4,6)$ has steps 2 and 2: on the sheet.
+~ $(2,4,6)$ có bước 2 và 2: nằm trên tấm.
+- $(1,3,2)$ has steps 2 and $-1$: not on it.
+~ $(1,3,2)$ có bước 2 và $-1$: không nằm trên đó.
 @fig sheet {v:{y:[2.5,2,1.5],tg:1},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
 @ok len(sub(v.y,fit3(v.b0,v.b1)))<.01 ;; {b0:3,b1:-.5}
 >g Hit the target $(2.5,2,1.5)$ exactly. Drag the picture to turn it.
@@ -23,16 +51,40 @@ With $\beta_0=\beta_1=0$ you get the origin. If two outputs are on the sheet, so
 ~ $3\,\one-0.5\,\vx=(2.5,2,1.5)$. Ba số giảm đều nên nằm trên một đường thẳng, và điểm đó nằm trên tấm phẳng.
 
 ## la-offsheet | Real data is off the sheet | Dữ liệu thật nằm ngoài tấm phẳng
-Take the target $(1,3,2)$. The first two entries force $\beta_1=2$ and $\beta_0=-1$, so the third should be 5. It is 2. **No recipe reaches it.**
-~ Lấy đích $(1,3,2)$. Hai số đầu buộc $\beta_1=2$, $\beta_0=-1$, nên số thứ ba phải là 5. Nhưng nó là 2. **Không công thức nào tới được.**
-Real data are almost never on the menu, because of noise. So we ask for the closest item. That question leads to projection.
-~ Dữ liệu thật hầu như không bao giờ nằm đúng trong thực đơn, vì có nhiễu. Nên ta tìm món gần nhất. Câu hỏi đó dẫn tới phép chiếu (projection).
+Take the target $(1,3,2)$.
+~ Lấy đích $(1,3,2)$.
+- The first two entries force $\beta_1=2$ and $\beta_0=-1$, so the third should be 5.
+~ Hai số đầu buộc $\beta_1=2$, $\beta_0=-1$, nên số thứ ba phải là 5.
+- It is 2.
+~ Nhưng nó là 2.
+- **No recipe reaches it.**
+~ **Không công thức nào tới được.**
+- Real data are almost never on the menu, because of noise.
+~ Dữ liệu thật hầu như không bao giờ nằm đúng trong thực đơn, vì có nhiễu.
+- So we ask for the closest item.
+~ Nên ta tìm món gần nhất.
+- That question leads to projection.
+~ Câu hỏi đó dẫn tới phép chiếu (projection).
 >h Too many equations ~ Quá nhiều phương trình
-Three plants give three equations, but the line has only two unknowns. After two equations have fixed $\beta_0$ and $\beta_1$, the third one is a test that real data almost never pass. Such a system is called **overdetermined**. With 100 plants, 98 equations would have to fit by luck.
-~ Ba cây cho ba phương trình, nhưng đường thẳng chỉ có hai ẩn. Sau khi hai phương trình đã chốt $\beta_0$ và $\beta_1$, phương trình thứ ba là một bài kiểm tra mà dữ liệu thật hầu như không bao giờ qua. Hệ như vậy gọi là **thừa phương trình (overdetermined)**. Với 100 cây, sẽ cần 98 phương trình tình cờ khớp.
+- Three plants give three equations, but the line has only two unknowns.
+~ Ba cây cho ba phương trình, nhưng đường thẳng chỉ có hai ẩn.
+- After two equations have fixed $\beta_0$ and $\beta_1$, the third one is a test that real data almost never pass.
+~ Sau khi hai phương trình đã chốt $\beta_0$ và $\beta_1$, phương trình thứ ba là một bài kiểm tra mà dữ liệu thật hầu như không bao giờ qua.
+- Such a system is called **overdetermined**.
+~ Hệ như vậy gọi là **thừa phương trình (overdetermined)**.
+- With 100 plants, 98 equations would have to fit by luck.
+~ Với 100 cây, sẽ cần 98 phương trình tình cờ khớp.
 >h What to ask instead ~ Vậy nên hỏi gì
-Do not ask for $A\mathbf x=\mathbf b$. Ask for the $\mathbf x$ that makes the gap $\|\mathbf b-A\mathbf x\|$ as short as possible. The length of the gap squared is $\sum(y_i-\hat y_i)^2$, the SSE. So “shortest gap” and “least squares” are the same request. The solution is written with a hat, $\hat{\mathbf x}$, to remind you that it does not solve the original system.
-~ Đừng đòi $A\mathbf x=\mathbf b$. Hãy tìm $\mathbf x$ làm khoảng hở $\|\mathbf b-A\mathbf x\|$ ngắn nhất. Bình phương độ dài khoảng hở là $\sum(y_i-\hat y_i)^2$, tức SSE. Vậy “khoảng hở ngắn nhất” và “bình phương tối thiểu” là cùng một yêu cầu. Nghiệm được viết có mũ, $\hat{\mathbf x}$, để nhắc rằng nó không giải được hệ ban đầu.
+- Do not ask for $A\mathbf x=\mathbf b$.
+~ Đừng đòi $A\mathbf x=\mathbf b$.
+- Ask for the $\mathbf x$ that makes the gap $\|\mathbf b-A\mathbf x\|$ as short as possible.
+~ Hãy tìm $\mathbf x$ làm khoảng hở $\|\mathbf b-A\mathbf x\|$ ngắn nhất.
+- The length of the gap squared is $\sum(y_i-\hat y_i)^2$, the SSE.
+~ Bình phương độ dài khoảng hở là $\sum(y_i-\hat y_i)^2$, tức SSE.
+- So “shortest gap” and “least squares” are the same request.
+~ Vậy “khoảng hở ngắn nhất” và “bình phương tối thiểu” là cùng một yêu cầu.
+- The solution is written with a hat, $\hat{\mathbf x}$, to remind you that it does not solve the original system.
+~ Nghiệm được viết có mũ, $\hat{\mathbf x}$, để nhắc rằng nó không giải được hệ ban đầu.
 @fig sheet {v:{y:[1,3,2],tg:1,b0:2,b1:.25},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
 @ok len(sub(v.y,fit3(v.b0,v.b1)))<1.23 ;; {b0:1,b1:.5}
 >g Make the gap as small as you can. It stops at about 1.22.
@@ -41,15 +93,27 @@ Do not ask for $A\mathbf x=\mathbf b$. Ask for the $\mathbf x$ that makes the ga
 ~ Điểm tốt nhất nằm ngay bên dưới đích. Xoay hình để nhìn dọc theo tấm phẳng: bạn sẽ thấy góc vuông.
 
 ## m5-null | The null space is what gets lost | Không gian không là phần bị mất
-$\operatorname{Nul}(A)$ holds every input that is sent to $\mathbf 0$. If it contains a nonzero vector, different inputs give the same output, and nobody can undo $A$.
-~ $\operatorname{Nul}(A)$ chứa mọi đầu vào bị đưa về $\mathbf 0$. Nếu nó có một vector khác 0 thì các đầu vào khác nhau cho cùng một đầu ra, và không ai đảo ngược được $A$.
-For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ the whole plane lands on one line, and all multiples of $(-2,1)$ land on zero.
+$\operatorname{Nul}(A)$ holds every input that is sent to $\mathbf 0$.
+~ $\operatorname{Nul}(A)$ chứa mọi đầu vào bị đưa về $\mathbf 0$.
+- If it contains a nonzero vector, different inputs give the same output, and nobody can undo $A$.
+~ Nếu nó có một vector khác 0 thì các đầu vào khác nhau cho cùng một đầu ra, và không ai đảo ngược được $A$.
+- For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ the whole plane lands on one line, and all multiples of $(-2,1)$ land on zero.
 ~ Với $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, cả mặt phẳng rơi xuống một đường thẳng, và mọi bội của $(-2,1)$ rơi về 0.
-To find it, reduce $A$. Each free variable gives one basis vector: set that variable to 1, the other free ones to 0, and solve.
-~ Muốn tìm nó, khử $A$. Mỗi ẩn tự do cho một vector cơ sở: đặt ẩn đó bằng 1, các ẩn tự do khác bằng 0, rồi giải.
+- To find it, reduce $A$.
+~ Muốn tìm nó, khử $A$.
+- Each free variable gives one basis vector: set that variable to 1, the other free ones to 0, and solve.
+~ Mỗi ẩn tự do cho một vector cơ sở: đặt ẩn đó bằng 1, các ẩn tự do khác bằng 0, rồi giải.
 >h Why a nonzero vector there is bad news ~ Vì sao có vector khác 0 ở đó là tin xấu
-Let $A\mathbf n=\mathbf 0$. Then $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$. So $\mathbf x$ and $\mathbf x+\mathbf n$ look the same after $A$. From the output you cannot tell which of them went in. That is why an invertible matrix has only $\mathbf 0$ in its null space.
-~ Cho $A\mathbf n=\mathbf 0$. Khi đó $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$. Vậy $\mathbf x$ và $\mathbf x+\mathbf n$ trông giống nhau sau khi qua $A$. Nhìn đầu ra bạn không biết cái nào đã đi vào. Vì thế ma trận khả nghịch chỉ có $\mathbf 0$ trong null space.
+- Let $A\mathbf n=\mathbf 0$.
+~ Cho $A\mathbf n=\mathbf 0$.
+- Then $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$.
+~ Khi đó $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$.
+- So $\mathbf x$ and $\mathbf x+\mathbf n$ look the same after $A$.
+~ Vậy $\mathbf x$ và $\mathbf x+\mathbf n$ trông giống nhau sau khi qua $A$.
+- From the output you cannot tell which of them went in.
+~ Nhìn đầu ra bạn không biết cái nào đã đi vào.
+- That is why an invertible matrix has only $\mathbf 0$ in its null space.
+~ Vì thế ma trận khả nghịch chỉ có $\mathbf 0$ trong null space.
 >h It connects three questions ~ Nó nối ba câu hỏi lại
 #. Are the columns independent? Yes exactly if $\operatorname{Nul}(A)=\{\mathbf 0\}$, because $A\mathbf x$ is a mixture of the columns.
 ~ Các cột có độc lập không? Có, đúng khi $\operatorname{Nul}(A)=\{\mathbf 0\}$, vì $A\mathbf x$ là một hỗn hợp của các cột.
@@ -58,11 +122,19 @@ Let $A\mathbf n=\mathbf 0$. Then $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\
 #. How large is the family of solutions? As large as the null space: one dimension per free variable.
 ~ Họ nghiệm lớn cỡ nào? Bằng null space: mỗi biến tự do một chiều.
 >h Do not mix up the two spaces ~ Đừng nhầm hai không gian
-$\operatorname{Nul}(A)$ contains **inputs**, so its vectors have as many entries as $A$ has columns. $\operatorname{Col}(A)$ contains **outputs**, with as many entries as $A$ has rows.
-~ $\operatorname{Nul}(A)$ chứa **đầu vào**, nên vector của nó có số thành phần bằng số cột của $A$. $\operatorname{Col}(A)$ chứa **đầu ra**, số thành phần bằng số dòng của $A$.
+- $\operatorname{Nul}(A)$ contains **inputs**, so its vectors have as many entries as $A$ has columns.
+~ $\operatorname{Nul}(A)$ chứa **đầu vào**, nên vector của nó có số thành phần bằng số cột của $A$.
+- $\operatorname{Col}(A)$ contains **outputs**, with as many entries as $A$ has rows.
+~ $\operatorname{Col}(A)$ chứa **đầu ra**, số thành phần bằng số dòng của $A$.
 >h Worked example ~ Ví dụ tính tay
-**By hand**, for this $A$: subtract twice row 1 from row 2 and get $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. So $x_1=-2x_2$, and $x_2$ is free. Set $x_2=1$: the basis vector is $(-2,1)$. Check: $1\cdot(-2)+2\cdot1=0$.
-~ **Tính tay** cho ma trận $A$ này: lấy dòng 2 trừ hai lần dòng 1, được $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. Vậy $x_1=-2x_2$, và $x_2$ tự do. Đặt $x_2=1$: vector cơ sở là $(-2,1)$. Kiểm tra: $1\cdot(-2)+2\cdot1=0$.
+- **By hand**, for this $A$: subtract twice row 1 from row 2 and get $\begin{bmatrix}1&2\\0&0\end{bmatrix}$.
+~ **Tính tay** cho ma trận $A$ này: lấy dòng 2 trừ hai lần dòng 1, được $\begin{bmatrix}1&2\\0&0\end{bmatrix}$.
+- So $x_1=-2x_2$, and $x_2$ is free.
+~ Vậy $x_1=-2x_2$, và $x_2$ tự do.
+- Set $x_2=1$: the basis vector is $(-2,1)$.
+~ Đặt $x_2=1$: vector cơ sở là $(-2,1)$.
+- Check: $1\cdot(-2)+2\cdot1=0$.
+~ Kiểm tra: $1\cdot(-2)+2\cdot1=0$.
 @fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
 @ok v.t>.99 ;; {t:1}
 >g Apply $A$ and watch the plane collapse.
@@ -83,21 +155,39 @@ Let $A$ be $m\times n$ with $r$ pivots.
 ~|  |  |  | các dòng khác 0 của RREF |
 ~|  |  |  | mỗi ẩn tự do cho một vector |
 ~|  |  |  | giải $A^T\mathbf y=\mathbf 0$ |
-**Rank–nullity**: $r+(n-r)=n$. Every column is either a pivot column or a free one.
-~ **Định lý hạng–số khuyết (rank–nullity)**: $r+(n-r)=n$. Mỗi cột hoặc là cột pivot hoặc là cột tự do.
-The row space is perpendicular to the null space, because $A\mathbf x=\mathbf 0$ says exactly that every row dotted with $\mathbf x$ is 0.
+- **Rank–nullity**: $r+(n-r)=n$.
+~ **Định lý hạng–số khuyết (rank–nullity)**: $r+(n-r)=n$.
+- Every column is either a pivot column or a free one.
+~ Mỗi cột hoặc là cột pivot hoặc là cột tự do.
+- The row space is perpendicular to the null space, because $A\mathbf x=\mathbf 0$ says exactly that every row dotted with $\mathbf x$ is 0.
 ~ Không gian dòng vuông góc với không gian không, vì $A\mathbf x=\mathbf 0$ nói đúng điều này: mọi dòng nhân vô hướng với $\mathbf x$ đều bằng 0.
 >h Why row rank equals column rank ~ Vì sao hạng theo dòng bằng hạng theo cột
-Both are the number of pivots. Each pivot sits in one row and in one column. The pivot columns are a basis of the column space, the pivot rows a basis of the row space, so both spaces have dimension $r$. This is surprising, because the two spaces may live in completely different surroundings, $\mathbb R^m$ and $\mathbb R^n$.
-~ Cả hai đều là số pivot. Mỗi pivot nằm trong một dòng và một cột. Các cột pivot là cơ sở của không gian cột, các dòng pivot là cơ sở của không gian dòng, nên cả hai có số chiều $r$. Điều này đáng ngạc nhiên, vì hai không gian có thể nằm ở hai nơi khác hẳn nhau, $\mathbb R^m$ và $\mathbb R^n$.
+- Both are the number of pivots.
+~ Cả hai đều là số pivot.
+- Each pivot sits in one row and in one column.
+~ Mỗi pivot nằm trong một dòng và một cột.
+- The pivot columns are a basis of the column space, the pivot rows a basis of the row space, so both spaces have dimension $r$.
+~ Các cột pivot là cơ sở của không gian cột, các dòng pivot là cơ sở của không gian dòng, nên cả hai có số chiều $r$.
+- This is surprising, because the two spaces may live in completely different surroundings, $\mathbb R^m$ and $\mathbb R^n$.
+~ Điều này đáng ngạc nhiên, vì hai không gian có thể nằm ở hai nơi khác hẳn nhau, $\mathbb R^m$ và $\mathbb R^n$.
 >h Why row operations treat them differently ~ Vì sao phép biến đổi dòng đối xử với chúng khác nhau
-New rows are mixtures of old rows, and you can go back. So the **row space** does not change, and you may read a basis from the RREF. The **null space** does not change either, because the solutions stay the same. The **column space** does change: after clearing, the lower entries are 0, and the old columns are usually not reachable any more.
-~ Dòng mới là hỗn hợp của các dòng cũ, và làm ngược lại được. Vì vậy **không gian dòng** không đổi, và bạn đọc được cơ sở từ RREF. **Null space** cũng không đổi, vì nghiệm vẫn vậy. **Không gian cột** thì đổi: sau khi xóa, các thành phần phía dưới bằng 0, và thường không còn tới được các cột cũ nữa.
+- New rows are mixtures of old rows, and you can go back.
+~ Dòng mới là hỗn hợp của các dòng cũ, và làm ngược lại được.
+- So the **row space** does not change, and you may read a basis from the RREF.
+~ Vì vậy **không gian dòng** không đổi, và bạn đọc được cơ sở từ RREF.
+- The **null space** does not change either, because the solutions stay the same.
+~ **Null space** cũng không đổi, vì nghiệm vẫn vậy.
+- The **column space** does change: after clearing, the lower entries are 0, and the old columns are usually not reachable any more.
+~ **Không gian cột** thì đổi: sau khi xóa, các thành phần phía dưới bằng 0, và thường không còn tới được các cột cũ nữa.
 >h Two pairs of right angles ~ Hai cặp vuông góc
-In the input space $\mathbb R^n$ the row space and the null space are perpendicular, and together they fill it. In the output space $\mathbb R^m$ the same holds for the column space and $\operatorname{Nul}(A^T)$. In regression the second pair is well known: fitted values and residuals.
-~ Trong không gian đầu vào $\mathbb R^n$, không gian dòng và null space vuông góc với nhau, và cùng nhau lấp đầy nó. Trong không gian đầu ra $\mathbb R^m$, điều tương tự đúng với không gian cột và $\operatorname{Nul}(A^T)$. Trong hồi quy, cặp thứ hai rất quen: giá trị khớp và phần dư.
+- In the input space $\mathbb R^n$ the row space and the null space are perpendicular, and together they fill it.
+~ Trong không gian đầu vào $\mathbb R^n$, không gian dòng và null space vuông góc với nhau, và cùng nhau lấp đầy nó.
+- In the output space $\mathbb R^m$ the same holds for the column space and $\operatorname{Nul}(A^T)$.
+~ Trong không gian đầu ra $\mathbb R^m$, điều tương tự đúng với không gian cột và $\operatorname{Nul}(A^T)$.
+- In regression the second pair is well known: fitted values and residuals.
+~ Trong hồi quy, cặp thứ hai rất quen: giá trị khớp và phần dư.
 >h Worked example ~ Ví dụ tính tay
-**One matrix, all four.** $A=\begin{bmatrix}1&2&1\\2&4&3\end{bmatrix}$ reduces to $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$, so $m=2$, $n=3$, $r=2$.
+- **One matrix, all four.** $A=\begin{bmatrix}1&2&1\\2&4&3\end{bmatrix}$ reduces to $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$, so $m=2$, $n=3$, $r=2$.
 ~ **Một ma trận, đủ bốn không gian.** $A=\begin{bmatrix}1&2&1\\2&4&3\end{bmatrix}$ khử thành $\begin{bmatrix}1&2&0\\0&0&1\end{bmatrix}$, nên $m=2$, $n=3$, $r=2$.
 #. $\operatorname{Col}(A)$: columns 1 and 3 of the original, $(1,2)$ and $(1,3)$.
 ~ $\operatorname{Col}(A)$: cột 1 và 3 của ma trận gốc, $(1,2)$ và $(1,3)$.
@@ -117,28 +207,58 @@ In the input space $\mathbb R^n$ the row space and the null space are perpendicu
 ~ Hạng 3, vì $6-3=3$. Ở phía bên kia còn lại $4-3=1$, nên $A\mathbf x=\mathbf b$ chỉ có nghiệm khi $\mathbf b$ vuông góc với một hướng đó.
 
 ## la-toomany | A column too many: same predictions, many recipes | Thừa một cột: dự đoán như nhau, nhiều công thức
-The classic failure in statistics: three brands, an intercept, **and** a 0/1 column for every brand. The brand columns add up to the column of ones, so $\one=A+B+C$. Four columns, but rank 3.
-~ Lỗi kinh điển trong thống kê: ba nhãn hiệu, một hệ số chặn, **và** một cột 0/1 cho mỗi nhãn. Các cột nhãn cộng lại đúng bằng cột số 1, tức là $\one=A+B+C$. Bốn cột nhưng hạng chỉ là 3.
-Move $t$: the recipe $\bb$ changes, the predictions do not. $X^TX$ has no inverse, and the data can never tell you which recipe is right. The repair is to drop one column (a baseline) or to add a rule such as “effects sum to 0”.
-~ Kéo $t$: công thức $\bb$ đổi, dự đoán không đổi. $X^TX$ không có nghịch đảo, và dữ liệu không bao giờ cho biết công thức nào đúng. Cách sửa: bỏ một cột (làm mốc so sánh, baseline) hoặc thêm quy tắc như “tổng các hiệu ứng bằng 0”.
+The classic failure in statistics: three brands, an intercept, **and** a 0/1 column for every brand.
+~ Lỗi kinh điển trong thống kê: ba nhãn hiệu, một hệ số chặn, **và** một cột 0/1 cho mỗi nhãn.
+- The brand columns add up to the column of ones, so $\one=A+B+C$.
+~ Các cột nhãn cộng lại đúng bằng cột số 1, tức là $\one=A+B+C$.
+- Four columns, but rank 3.
+~ Bốn cột nhưng hạng chỉ là 3.
+- Move $t$: the recipe $\bb$ changes, the predictions do not.
+~ Kéo $t$: công thức $\bb$ đổi, dự đoán không đổi.
+- $X^TX$ has no inverse, and the data can never tell you which recipe is right.
+~ $X^TX$ không có nghịch đảo, và dữ liệu không bao giờ cho biết công thức nào đúng.
+- The repair is to drop one column (a baseline) or to add a rule such as “effects sum to 0”.
+~ Cách sửa: bỏ một cột (làm mốc so sánh, baseline) hoặc thêm quy tắc như “tổng các hiệu ứng bằng 0”.
 >h Where the family of recipes comes from ~ Họ công thức này đến từ đâu
-$\one-A-B-C=\mathbf 0$ says that $(1,-1,-1,-1)$ is in the null space of $X$. Add any multiple $t$ of it to a recipe, and the predictions stay the same. This is exactly the move with $t$: the intercept rises by $t$, all brand effects fall by $t$.
-~ $\one-A-B-C=\mathbf 0$ nói rằng $(1,-1,-1,-1)$ nằm trong null space của $X$. Cộng bội $t$ bất kỳ của nó vào một công thức thì dự đoán không đổi. Đó chính là việc chỉnh $t$: hệ số chặn tăng $t$, mọi hiệu ứng hãng giảm $t$.
+- $\one-A-B-C=\mathbf 0$ says that $(1,-1,-1,-1)$ is in the null space of $X$.
+~ $\one-A-B-C=\mathbf 0$ nói rằng $(1,-1,-1,-1)$ nằm trong null space của $X$.
+- Add any multiple $t$ of it to a recipe, and the predictions stay the same.
+~ Cộng bội $t$ bất kỳ của nó vào một công thức thì dự đoán không đổi.
+- This is exactly the move with $t$: the intercept rises by $t$, all brand effects fall by $t$.
+~ Đó chính là việc chỉnh $t$: hệ số chặn tăng $t$, mọi hiệu ứng hãng giảm $t$.
 >h What can still be known ~ Vẫn còn biết được điều gì
-The single coefficients mean nothing. But some combinations are the same for every recipe:
-~ Từng hệ số riêng lẻ không có nghĩa gì. Nhưng một số tổ hợp thì như nhau với mọi công thức:
+- The single coefficients mean nothing.
+~ Từng hệ số riêng lẻ không có nghĩa gì.
+But some combinations are the same for every recipe:
+~ Nhưng một số tổ hợp thì như nhau với mọi công thức:
 #. the group means, such as intercept $+$ effect of A,
 ~ trung bình nhóm, như hệ số chặn $+$ hiệu ứng của A,
 #. the differences, such as effect of B $-$ effect of A.
 ~ các chênh lệch, như hiệu ứng B $-$ hiệu ứng A.
-These are called **estimable**. Tests and conclusions should use only them, and then it does not matter which rule your software applies.
-~ Những cái này gọi là **ước lượng được (estimable)**. Kiểm định và kết luận chỉ nên dùng chúng, và khi đó phần mềm dùng quy tắc nào cũng không quan trọng.
+- These are called **estimable**.
+~ Những cái này gọi là **ước lượng được (estimable)**.
+- Tests and conclusions should use only them, and then it does not matter which rule your software applies.
+~ Kiểm định và kết luận chỉ nên dùng chúng, và khi đó phần mềm dùng quy tắc nào cũng không quan trọng.
 >h The two usual rules ~ Hai quy tắc thường dùng
-**Baseline**: the effect of the first group is set to 0. The intercept is then the mean of that group. **Zero sum**: the effects add up to 0. With equal groups the intercept is then the grand mean. The numbers in the output look different, the predictions, the differences and $F$ are identical.
-~ **Mức gốc (baseline)**: hiệu ứng của nhóm đầu đặt bằng 0. Hệ số chặn khi đó là trung bình của nhóm ấy. **Tổng bằng 0**: các hiệu ứng cộng lại bằng 0. Với các nhóm bằng nhau, hệ số chặn khi đó là trung bình chung. Con số in ra trông khác nhau, còn dự đoán, chênh lệch và $F$ y hệt.
+- **Baseline**: the effect of the first group is set to 0.
+~ **Mức gốc (baseline)**: hiệu ứng của nhóm đầu đặt bằng 0.
+- The intercept is then the mean of that group.
+~ Hệ số chặn khi đó là trung bình của nhóm ấy.
+- **Zero sum**: the effects add up to 0.
+~ **Tổng bằng 0**: các hiệu ứng cộng lại bằng 0.
+- With equal groups the intercept is then the grand mean.
+~ Với các nhóm bằng nhau, hệ số chặn khi đó là trung bình chung.
+- The numbers in the output look different, the predictions, the differences and $F$ are identical.
+~ Con số in ra trông khác nhau, còn dự đoán, chênh lệch và $F$ y hệt.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** The recipe is (intercept, A, B, C). With $(0,5,10,6)$ the brands get $5$, $10$, $6$. With $(5,0,5,1)$ they get $5+0$, $5+5$, $5+1$: again $5$, $10$, $6$. Nothing in the data can tell the two apart.
-~ **Bằng số.** Công thức là (hệ số chặn, A, B, C). Với $(0,5,10,6)$ các hãng nhận $5$, $10$, $6$. Với $(5,0,5,1)$ chúng nhận $5+0$, $5+5$, $5+1$: vẫn là $5$, $10$, $6$. Không có gì trong dữ liệu phân biệt được hai công thức.
+- **With numbers.** The recipe is (intercept, A, B, C).
+~ **Bằng số.** Công thức là (hệ số chặn, A, B, C).
+- With $(0,5,10,6)$ the brands get $5$, $10$, $6$.
+~ Với $(0,5,10,6)$ các hãng nhận $5$, $10$, $6$.
+- With $(5,0,5,1)$ they get $5+0$, $5+5$, $5+1$: again $5$, $10$, $6$.
+~ Với $(5,0,5,1)$ chúng nhận $5+0$, $5+5$, $5+1$: vẫn là $5$, $10$, $6$.
+- Nothing in the data can tell the two apart.
+~ Không có gì trong dữ liệu phân biệt được hai công thức.
 @fig brand {ctl:[['t','$t$',0,10,.5]],eq:v=>R`\bb=(\og{${n(v.t)}},\,\og{${n(5-v.t)}},\,\og{${n(10-v.t)}},\,\og{${n(6-v.t)}})`}
 @ok near(v.t,6) ;; {t:6}
 >g Make the coefficient of brand C equal to 0.
@@ -173,18 +293,30 @@ These are called **estimable**. Tests and conclusions should use only them, and 
 ~ $F=32\cdot\one+1.8\,C$ là hỗn hợp của hai cột kia, nên hạng là 2. Tấm phẳng và điểm gần nhất trên đó vẫn như khi không có $F$. Chỉ công thức pha là không xác định, và R báo `NA`.
 
 ## la-det | The determinant is an area factor | Định thức là hệ số phóng diện tích
-A unit square becomes a parallelogram whose sides are the columns of $A$. Its area is $|\det A|$, and every other shape grows by the same factor.
-~ Hình vuông đơn vị biến thành hình bình hành có hai cạnh là hai cột của $A$. Diện tích của nó là $|\det A|$, và mọi hình khác cũng phóng to theo đúng hệ số đó.
+A unit square becomes a parallelogram whose sides are the columns of $A$.
+~ Hình vuông đơn vị biến thành hình bình hành có hai cạnh là hai cột của $A$.
+- Its area is $|\det A|$, and every other shape grows by the same factor.
+~ Diện tích của nó là $|\det A|$, và mọi hình khác cũng phóng to theo đúng hệ số đó.
 $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$$
-The sign says whether the plane was flipped over (look at the F). Zero means that the plane was squashed flat, so $A$ has no inverse.
-~ Dấu cho biết mặt phẳng có bị lật không (nhìn chữ F). Bằng 0 nghĩa là mặt phẳng bị ép dẹt, nên $A$ không có nghịch đảo.
+- The sign says whether the plane was flipped over (look at the F).
+~ Dấu cho biết mặt phẳng có bị lật không (nhìn chữ F).
+- Zero means that the plane was squashed flat, so $A$ has no inverse.
+~ Bằng 0 nghĩa là mặt phẳng bị ép dẹt, nên $A$ không có nghịch đảo.
 >h Where $ad-bc$ comes from ~ $ad-bc$ đến từ đâu
-Put the parallelogram with sides $(a,c)$ and $(b,d)$ into the rectangle of width $a+b$ and height $c+d$. The rectangle has area $(a+b)(c+d)$. Cut away what is outside: two small rectangles $bc$ and four triangles, two of area $\frac{ac}2$ and two of area $\frac{bd}2$. What remains is
-~ Đặt hình bình hành có cạnh $(a,c)$ và $(b,d)$ vào hình chữ nhật rộng $a+b$, cao $c+d$. Hình chữ nhật có diện tích $(a+b)(c+d)$. Cắt bỏ phần bên ngoài: hai hình chữ nhật nhỏ $bc$ và bốn tam giác, hai cái diện tích $\frac{ac}2$ và hai cái $\frac{bd}2$. Còn lại
+- Put the parallelogram with sides $(a,c)$ and $(b,d)$ into the rectangle of width $a+b$ and height $c+d$.
+~ Đặt hình bình hành có cạnh $(a,c)$ và $(b,d)$ vào hình chữ nhật rộng $a+b$, cao $c+d$.
+- The rectangle has area $(a+b)(c+d)$.
+~ Hình chữ nhật có diện tích $(a+b)(c+d)$.
+- Cut away what is outside: two small rectangles $bc$ and four triangles, two of area $\frac{ac}2$ and two of area $\frac{bd}2$.
+~ Cắt bỏ phần bên ngoài: hai hình chữ nhật nhỏ $bc$ và bốn tam giác, hai cái diện tích $\frac{ac}2$ và hai cái $\frac{bd}2$.
+- What remains is
+~ Còn lại
 $$(a+b)(c+d)-2bc-ac-bd=ad-bc$$
 >h Why every shape grows by the same factor ~ Vì sao mọi hình đều lớn lên cùng một hệ số
-Fill any shape with tiny squares. A linear motion turns each of them into the same small parallelogram, so each area is multiplied by the same number $|\det A|$, and therefore the sum is too.
-~ Lấp một hình bất kỳ bằng các ô vuông tí hon. Chuyển động tuyến tính biến mỗi ô thành cùng một hình bình hành nhỏ, nên mỗi diện tích được nhân với cùng số $|\det A|$, và vì thế tổng cũng vậy.
+- Fill any shape with tiny squares.
+~ Lấp một hình bất kỳ bằng các ô vuông tí hon.
+- A linear motion turns each of them into the same small parallelogram, so each area is multiplied by the same number $|\det A|$, and therefore the sum is too.
+~ Chuyển động tuyến tính biến mỗi ô thành cùng một hình bình hành nhỏ, nên mỗi diện tích được nhân với cùng số $|\det A|$, và vì thế tổng cũng vậy.
 >h What follows at once ~ Suy ra ngay
 #. $\det(AB)=\det A\cdot\det B$: two motions after each other, two factors.
 ~ $\det(AB)=\det A\cdot\det B$: hai chuyển động nối tiếp nhau, hai hệ số.
@@ -192,11 +324,13 @@ Fill any shape with tiny squares. A linear motion turns each of them into the sa
 ~ $\det(A^{-1})=1/\det A$: đi ngược lại thì khử hệ số.
 #. $\det A\ne0$ means: invertible, independent columns, exactly one solution of $A\mathbf x=\mathbf b$.
 ~ $\det A\ne0$ nghĩa là: khả nghịch, các cột độc lập, $A\mathbf x=\mathbf b$ có đúng một nghiệm.
-In space the same number is a factor for **volumes**.
+- In space the same number is a factor for **volumes**.
 ~ Trong không gian, cũng con số đó là hệ số cho **thể tích**.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: a shape with area 4 becomes one with area 20. $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: the second column is 3 times the first, so everything lands on one line.
-~ **Bằng số.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: hình có diện tích 4 sẽ thành diện tích 20. $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: cột thứ hai gấp 3 lần cột thứ nhất, nên mọi thứ rơi lên một đường thẳng.
+- **With numbers.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: a shape with area 4 becomes one with area 20.
+~ **Bằng số.** $\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5$: hình có diện tích 4 sẽ thành diện tích 20.
+- $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: the second column is 3 times the first, so everything lands on one line.
+~ $\det\begin{bmatrix}1&3\\2&6\end{bmatrix}=6-6=0$: cột thứ hai gấp 3 lần cột thứ nhất, nên mọi thứ rơi lên một đường thẳng.
 @fig warp {drag:['p','q'],eq:v=>R`\det A=${par(v.p[0])}(${n(v.q[1])})-${par(v.q[0])}(${n(v.p[1])})=\gd{${n(det(v.p,v.q))}}`}
 @ok near(det(v.p,v.q),0)&&len(v.p)>.4&&len(v.q)>.4 ;; {p:[2,1],q:[3,1.5]}
 >g Squash the plane flat: make the determinant 0.
@@ -205,22 +339,36 @@ In space the same number is a factor for **volumes**.
 ~ Một cột là bội của cột kia. Nhiều điểm rơi vào cùng một chỗ, và không gì cho biết chúng đến từ đâu.
 
 ## m6-rowops | Compute large determinants by elimination | Tính định thức lớn bằng phép khử
-For a triangular matrix the determinant is the product of the diagonal. So reduce to a triangle and keep track of what each step does:
-~ Với ma trận tam giác, định thức là tích đường chéo. Vì vậy hãy khử về dạng tam giác và ghi lại mỗi bước làm gì:
+For a triangular matrix the determinant is the product of the diagonal.
+~ Với ma trận tam giác, định thức là tích đường chéo.
+So reduce to a triangle and keep track of what each step does:
+~ Vì vậy hãy khử về dạng tam giác và ghi lại mỗi bước làm gì:
 #. Add a multiple of a row to another: no change.
 ~ Cộng bội của một dòng vào dòng khác: không đổi.
 #. Swap two rows: the sign changes.
 ~ Đổi chỗ hai dòng: đổi dấu.
 #. Multiply a row by $c$: the determinant is multiplied by $c$.
 ~ Nhân một dòng với $c$: định thức nhân với $c$.
-Why does the first one change nothing? It slides one side of the parallelogram along the other. Base and height stay the same.
-~ Vì sao bước đầu không đổi gì? Vì nó trượt một cạnh của hình bình hành dọc theo cạnh kia. Đáy và chiều cao vẫn như cũ.
+- Why does the first one change nothing?
+~ Vì sao bước đầu không đổi gì?
+- It slides one side of the parallelogram along the other.
+~ Vì nó trượt một cạnh của hình bình hành dọc theo cạnh kia.
+- Base and height stay the same.
+~ Đáy và chiều cao vẫn như cũ.
 >h Why the other two rules hold ~ Vì sao hai quy tắc kia đúng
-**Swap**: the parallelogram keeps its size, but its two sides change roles, so the plane is flipped over and the sign turns. **Multiply a row by $c$**: one side becomes $c$ times as long while the height stays, so the area is multiplied by $c$.
-~ **Đổi chỗ**: hình bình hành giữ nguyên cỡ, nhưng hai cạnh đổi vai, nên mặt phẳng bị lật và dấu đổi. **Nhân một dòng với $c$**: một cạnh dài gấp $c$ lần còn chiều cao giữ nguyên, nên diện tích nhân với $c$.
+- **Swap**: the parallelogram keeps its size, but its two sides change roles, so the plane is flipped over and the sign turns.
+~ **Đổi chỗ**: hình bình hành giữ nguyên cỡ, nhưng hai cạnh đổi vai, nên mặt phẳng bị lật và dấu đổi.
+- **Multiply a row by $c$**: one side becomes $c$ times as long while the height stays, so the area is multiplied by $c$.
+~ **Nhân một dòng với $c$**: một cạnh dài gấp $c$ lần còn chiều cao giữ nguyên, nên diện tích nhân với $c$.
 >h Why a triangle is so easy ~ Vì sao dạng tam giác lại dễ thế
-If all diagonal entries are nonzero, you can clear everything above the diagonal by adding rows, and this changes nothing. A diagonal matrix is left. It only stretches the axes, so its factor is the product of the diagonal. If a diagonal entry is 0, there are fewer than $n$ pivots, and the determinant is 0, which is again the product.
-~ Nếu mọi số trên đường chéo khác 0, bạn xóa được mọi thứ phía trên đường chéo bằng cách cộng dòng, và điều này không làm thay đổi gì. Còn lại ma trận đường chéo. Nó chỉ kéo giãn các trục, nên hệ số của nó là tích đường chéo. Nếu có số 0 trên đường chéo thì có ít hơn $n$ pivot, và định thức bằng 0, lại đúng bằng tích đó.
+- If all diagonal entries are nonzero, you can clear everything above the diagonal by adding rows, and this changes nothing.
+~ Nếu mọi số trên đường chéo khác 0, bạn xóa được mọi thứ phía trên đường chéo bằng cách cộng dòng, và điều này không làm thay đổi gì.
+- A diagonal matrix is left.
+~ Còn lại ma trận đường chéo.
+- It only stretches the axes, so its factor is the product of the diagonal.
+~ Nó chỉ kéo giãn các trục, nên hệ số của nó là tích đường chéo.
+- If a diagonal entry is 0, there are fewer than $n$ pivots, and the determinant is 0, which is again the product.
+~ Nếu có số 0 trên đường chéo thì có ít hơn $n$ pivot, và định thức bằng 0, lại đúng bằng tích đó.
 >h Three facts worth knowing ~ Ba điều đáng nhớ
 #. $\det A^T=\det A$. So every rule for rows also holds for columns.
 ~ $\det A^T=\det A$. Vì vậy mọi quy tắc cho dòng cũng đúng cho cột.
@@ -229,10 +377,10 @@ If all diagonal entries are nonzero, you can clear everything above the diagonal
 #. If you multiplied a row by $c$ on the way, divide the final product by $c$ again.
 ~ Nếu trên đường đi bạn đã nhân một dòng với $c$ thì cuối cùng chia tích cho $c$.
 >h Worked example ~ Ví dụ tính tay
-**By hand.**
+- **By hand.**
 ~ **Tính tay.**
 $$\begin{bmatrix}1&2&1\\2&5&3\\1&4&6\end{bmatrix}\to\begin{bmatrix}1&2&1\\0&1&1\\0&2&5\end{bmatrix}\to\begin{bmatrix}1&2&1\\0&1&1\\0&0&3\end{bmatrix}$$
-Only multiples of rows were added, so nothing changed: $\det=1\cdot1\cdot3=3$.
+- Only multiples of rows were added, so nothing changed: $\det=1\cdot1\cdot3=3$.
 ~ Ta chỉ cộng bội của dòng này vào dòng khác, nên không gì thay đổi: $\det=1\cdot1\cdot3=3$.
 >trap $\det(2A)$ is not $2\det A$. All $n$ rows are doubled, so it is $2^n\det A$. And $\det(A+B)$ is not $\det A+\det B$. But $\det(AB)=\det A\det B$ always holds.
 ~ $\det(2A)$ không phải $2\det A$. Cả $n$ dòng đều nhân đôi nên nó là $2^n\det A$. Còn $\det(A+B)$ không bằng $\det A+\det B$. Nhưng $\det(AB)=\det A\det B$ luôn đúng.
@@ -242,15 +390,27 @@ Only multiples of rows were added, so nothing changed: $\det=1\cdot1\cdot3=3$.
 To solve $A\mathbf x=\mathbf b$, replace column $i$ of $A$ by $\mathbf b$ and call it $A_i(\mathbf b)$:
 ~ Để giải $A\mathbf x=\mathbf b$, thay cột $i$ của $A$ bằng $\mathbf b$ và gọi là $A_i(\mathbf b)$:
 $$x_i=\frac{\det A_i(\mathbf b)}{\det A}$$
-For two columns, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$. The part $x_2\mathbf a_2$ only slides along $\mathbf a_2$ and does not change the area. So the area of $\mathbf b$ with $\mathbf a_2$ is $x_1$ times the area of $\mathbf a_1$ with $\mathbf a_2$.
-~ Với hai cột, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$. Phần $x_2\mathbf a_2$ chỉ trượt dọc $\mathbf a_2$ nên không đổi diện tích. Vì vậy diện tích của $\mathbf b$ với $\mathbf a_2$ bằng $x_1$ lần diện tích của $\mathbf a_1$ với $\mathbf a_2$.
+- For two columns, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$.
+~ Với hai cột, $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$.
+- The part $x_2\mathbf a_2$ only slides along $\mathbf a_2$ and does not change the area.
+~ Phần $x_2\mathbf a_2$ chỉ trượt dọc $\mathbf a_2$ nên không đổi diện tích.
+- So the area of $\mathbf b$ with $\mathbf a_2$ is $x_1$ times the area of $\mathbf a_1$ with $\mathbf a_2$.
+~ Vì vậy diện tích của $\mathbf b$ với $\mathbf a_2$ bằng $x_1$ lần diện tích của $\mathbf a_1$ với $\mathbf a_2$.
 >h The proof in one line ~ Chứng minh trong một dòng
-Replace the first column of the identity by $\mathbf x$ and call the result $I_1(\mathbf x)$. Then $A\,I_1(\mathbf x)=A_1(\mathbf b)$, because $A$ sends $\mathbf x$ to $\mathbf b$ and the other columns $\mathbf e_j$ to $\mathbf a_j$. Take determinants: $\det A\cdot x_1=\det A_1(\mathbf b)$. Divide, and the rule is there.
-~ Thay cột đầu của ma trận đơn vị bằng $\mathbf x$ và gọi kết quả là $I_1(\mathbf x)$. Khi đó $A\,I_1(\mathbf x)=A_1(\mathbf b)$, vì $A$ đưa $\mathbf x$ tới $\mathbf b$ và đưa các cột khác $\mathbf e_j$ tới $\mathbf a_j$. Lấy định thức: $\det A\cdot x_1=\det A_1(\mathbf b)$. Chia ra là có quy tắc.
-You can see why $\det A\ne0$ is needed: otherwise you would divide by 0, and indeed there is then no unique solution.
+- Replace the first column of the identity by $\mathbf x$ and call the result $I_1(\mathbf x)$.
+~ Thay cột đầu của ma trận đơn vị bằng $\mathbf x$ và gọi kết quả là $I_1(\mathbf x)$.
+- Then $A\,I_1(\mathbf x)=A_1(\mathbf b)$, because $A$ sends $\mathbf x$ to $\mathbf b$ and the other columns $\mathbf e_j$ to $\mathbf a_j$.
+~ Khi đó $A\,I_1(\mathbf x)=A_1(\mathbf b)$, vì $A$ đưa $\mathbf x$ tới $\mathbf b$ và đưa các cột khác $\mathbf e_j$ tới $\mathbf a_j$.
+- Take determinants: $\det A\cdot x_1=\det A_1(\mathbf b)$.
+~ Lấy định thức: $\det A\cdot x_1=\det A_1(\mathbf b)$.
+- Divide, and the rule is there.
+~ Chia ra là có quy tắc.
+- You can see why $\det A\ne0$ is needed: otherwise you would divide by 0, and indeed there is then no unique solution.
 ~ Bạn thấy vì sao cần $\det A\ne0$: nếu không sẽ phải chia cho 0, và đúng là khi đó không có nghiệm duy nhất.
-Example: $3x+y=9$, $x+2y=8$. $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ and $y=\frac{3\cdot8-9\cdot1}{5}=3$.
-~ Ví dụ: $3x+y=9$, $x+2y=8$. $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ và $y=\frac{3\cdot8-9\cdot1}{5}=3$.
+- Example: $3x+y=9$, $x+2y=8$.
+~ Ví dụ: $3x+y=9$, $x+2y=8$.
+- $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ and $y=\frac{3\cdot8-9\cdot1}{5}=3$.
+~ $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ và $y=\frac{3\cdot8-9\cdot1}{5}=3$.
 >tip Use it for $2\times2$ systems, for letters instead of numbers, or when only one unknown matters. For larger systems elimination is much faster.
 ~ Dùng nó cho hệ $2\times2$, khi hệ có chữ thay vì số, hoặc khi chỉ cần một ẩn. Hệ lớn hơn thì khử nhanh hơn nhiều.
 @fig basis {v:{b1:[3,1],b2:[1,2],x:[9,8],ar:1,view:[5,5,13,11]},drag:['x'],eq:v=>{const D=det(v.b1,v.b2),a=det(v.x,v.b2),b=det(v.b1,v.x);return R`x_1=\dfrac{${n(a)}}{${n(D)}}=\gd{${n(a/D)}}\qquad x_2=\dfrac{${n(b)}}{${n(D)}}=\gd{${n(b/D)}}`}}
@@ -279,14 +439,20 @@ Example: $3x+y=9$, $x+2y=8$. $\det A=5$, $x=\frac{9\cdot2-1\cdot8}{5}=2$ and $y=
 ~ Không khả nghịch nghĩa là định thức bằng 0, nên $k=2$ hoặc $k=-1$.
 
 ## m7-eig | Eigenvectors keep their direction | Vector riêng giữ nguyên hướng
-Most arrows turn when a matrix acts on them. A few special ones stay on their own line and are only stretched:
-~ Đa số mũi tên bị xoay khi ma trận tác dụng. Vài mũi tên đặc biệt vẫn nằm trên đường của mình và chỉ bị kéo giãn:
+Most arrows turn when a matrix acts on them.
+~ Đa số mũi tên bị xoay khi ma trận tác dụng.
+A few special ones stay on their own line and are only stretched:
+~ Vài mũi tên đặc biệt vẫn nằm trên đường của mình và chỉ bị kéo giãn:
 $$A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0$$
-$\mathbf v$ is an **eigenvector**, the stretch $\lambda$ is its **eigenvalue**. In these directions the matrix acts like a plain number, and that makes hard questions easy.
-~ $\mathbf v$ là **vector riêng (eigenvector)**, độ giãn $\lambda$ là **trị riêng (eigenvalue)**. Theo các hướng này, ma trận hành xử như một con số bình thường, nhờ vậy câu hỏi khó thành dễ.
+- $\mathbf v$ is an **eigenvector**, the stretch $\lambda$ is its **eigenvalue**.
+~ $\mathbf v$ là **vector riêng (eigenvector)**, độ giãn $\lambda$ là **trị riêng (eigenvalue)**.
+- In these directions the matrix acts like a plain number, and that makes hard questions easy.
+~ Theo các hướng này, ma trận hành xử như một con số bình thường, nhờ vậy câu hỏi khó thành dễ.
 >h How to read the equation ~ Đọc phương trình này thế nào
-On the left a matrix acts on $\mathbf v$, on the right only a number does. The equation says: for this particular arrow the whole matrix can be replaced by one number.
-~ Bên trái là ma trận tác động lên $\mathbf v$, bên phải chỉ là một con số. Phương trình nói: với riêng mũi tên này, cả ma trận có thể thay bằng một con số.
+- On the left a matrix acts on $\mathbf v$, on the right only a number does.
+~ Bên trái là ma trận tác động lên $\mathbf v$, bên phải chỉ là một con số.
+- The equation says: for this particular arrow the whole matrix can be replaced by one number.
+~ Phương trình nói: với riêng mũi tên này, cả ma trận có thể thay bằng một con số.
 | $\lambda$ | What happens to $\mathbf v$ |
 | larger than 1 | it gets longer |
 | between 0 and 1 | it gets shorter |
@@ -300,14 +466,24 @@ On the left a matrix acts on $\mathbf v$, on the right only a number does. The e
 ~|  | rơi vào $\mathbf 0$, nên $A$ không khả nghịch |
 ~| âm | quay ngược hướng |
 >h Why $\mathbf 0$ is excluded, but $\lambda=0$ is allowed ~ Vì sao loại $\mathbf 0$ nhưng cho phép $\lambda=0$
-$A\mathbf 0=\lambda\mathbf 0$ is true for every $\lambda$, so $\mathbf 0$ would tell us nothing. An eigenvalue 0, however, is real information: some arrow is wiped out.
-~ $A\mathbf 0=\lambda\mathbf 0$ đúng với mọi $\lambda$, nên $\mathbf 0$ không cho biết gì. Còn trị riêng bằng 0 thì là thông tin thật: có mũi tên bị xóa sạch.
+- $A\mathbf 0=\lambda\mathbf 0$ is true for every $\lambda$, so $\mathbf 0$ would tell us nothing.
+~ $A\mathbf 0=\lambda\mathbf 0$ đúng với mọi $\lambda$, nên $\mathbf 0$ không cho biết gì.
+- An eigenvalue 0, however, is real information: some arrow is wiped out.
+~ Còn trị riêng bằng 0 thì là thông tin thật: có mũi tên bị xóa sạch.
 >h A whole line, not one arrow ~ Cả một đường, không phải một mũi tên
-If $\mathbf v$ is an eigenvector, so is every multiple: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$. All of them together with $\mathbf 0$ form the **eigenspace** of $\lambda$. So the length of an eigenvector is your choice, only the direction counts.
-~ Nếu $\mathbf v$ là vector riêng thì mọi bội của nó cũng vậy: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$. Tất cả chúng cùng với $\mathbf 0$ tạo thành **không gian riêng (eigenspace)** của $\lambda$. Vậy độ dài của vector riêng là tùy bạn, chỉ hướng mới quan trọng.
+- If $\mathbf v$ is an eigenvector, so is every multiple: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$.
+~ Nếu $\mathbf v$ là vector riêng thì mọi bội của nó cũng vậy: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$.
+- All of them together with $\mathbf 0$ form the **eigenspace** of $\lambda$.
+~ Tất cả chúng cùng với $\mathbf 0$ tạo thành **không gian riêng (eigenspace)** của $\lambda$.
+- So the length of an eigenvector is your choice, only the direction counts.
+~ Vậy độ dài của vector riêng là tùy bạn, chỉ hướng mới quan trọng.
 >h Worked example ~ Ví dụ tính tay
-**Test two arrows** for $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ points somewhere else: no eigenvector. $A(1,-1)=(1,-1)$ is the same arrow again: an eigenvector with $\lambda=1$.
-~ **Thử hai mũi tên** với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ chỉ sang hướng khác: không phải vector riêng. $A(1,-1)=(1,-1)$ vẫn là mũi tên đó: vector riêng với $\lambda=1$.
+- **Test two arrows** for $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$.
+~ **Thử hai mũi tên** với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$.
+- $A(1,0)=(2,1)$ points somewhere else: no eigenvector.
+~ $A(1,0)=(2,1)$ chỉ sang hướng khác: không phải vector riêng.
+- $A(1,-1)=(1,-1)$ is the same arrow again: an eigenvector with $\lambda=1$.
+~ $A(1,-1)=(1,-1)$ vẫn là mũi tên đó: vector riêng với $\lambda=1$.
 @fig eig {v:{th:15}}
 @ok near(v.th,45,.6) ;; {th:45}
 >g Turn the blue arrow until $A\mathbf x$ lies on the same line and is three times as long.
@@ -316,8 +492,14 @@ If $\mathbf v$ is an eigenvector, so is every multiple: $A(c\mathbf v)=cA\mathbf
 ~ $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ đưa $(1,1)$ tới $(3,3)$, nên $\lambda=3$. Thử cả $135^\circ$: $(1,-1)$ đứng yên, $\lambda=1$.
 
 ## m7-find | Find eigenvalues where $A-\lambda I$ goes flat | Tìm trị riêng ở chỗ $A-\lambda I$ bị dẹt
-$A\mathbf v=\lambda\mathbf v$ means $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$. So $A-\lambda I$ has a null space, and its determinant is 0. This determinant, as a formula in $\lambda$, is the **characteristic polynomial**. For $2\times2$:
-~ $A\mathbf v=\lambda\mathbf v$ nghĩa là $(A-\lambda I)\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$. Vậy $A-\lambda I$ có không gian không khác 0, và định thức của nó bằng 0. Định thức này, viết theo $\lambda$, gọi là **đa thức đặc trưng (characteristic polynomial)**. Với $2\times2$:
+$A\mathbf v=\lambda\mathbf v$ means $(A-\lambda I)\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$.
+~ $A\mathbf v=\lambda\mathbf v$ nghĩa là $(A-\lambda I)\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$.
+- So $A-\lambda I$ has a null space, and its determinant is 0.
+~ Vậy $A-\lambda I$ có không gian không khác 0, và định thức của nó bằng 0.
+- This determinant, as a formula in $\lambda$, is the **characteristic polynomial**.
+~ Định thức này, viết theo $\lambda$, gọi là **đa thức đặc trưng (characteristic polynomial)**.
+For $2\times2$:
+~ Với $2\times2$:
 $$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 #. Solve for $\lambda$. Check: the sum is the trace (the diagonal sum), the product is $\det A$.
 ~ Giải tìm $\lambda$. Kiểm tra: tổng bằng vết (trace, tổng đường chéo), tích bằng $\det A$.
@@ -331,12 +513,22 @@ $$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 #. Not invertible means determinant 0. For $2\times2$: $(a-\lambda)(d-\lambda)-bc=0$. Multiply out, and you get $\lambda^2-(a+d)\lambda+(ad-bc)=0$.
 ~ Không khả nghịch nghĩa là định thức bằng 0. Với $2\times2$: $(a-\lambda)(d-\lambda)-bc=0$. Nhân ra được $\lambda^2-(a+d)\lambda+(ad-bc)=0$.
 >h Why the two checks work ~ Vì sao hai phép kiểm tra đúng
-If the solutions are $\lambda_1,\lambda_2$, the polynomial is $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Compare the coefficients: the sum is the trace, the product is the determinant. For a triangular matrix the eigenvalues simply stand on the diagonal.
-~ Nếu nghiệm là $\lambda_1,\lambda_2$ thì đa thức là $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. So hệ số: tổng là vết (trace), tích là định thức. Với ma trận tam giác, trị riêng nằm ngay trên đường chéo.
+- If the solutions are $\lambda_1,\lambda_2$, the polynomial is $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$.
+~ Nếu nghiệm là $\lambda_1,\lambda_2$ thì đa thức là $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$.
+- Compare the coefficients: the sum is the trace, the product is the determinant.
+~ So hệ số: tổng là vết (trace), tích là định thức.
+- For a triangular matrix the eigenvalues simply stand on the diagonal.
+~ Với ma trận tam giác, trị riêng nằm ngay trên đường chéo.
 >h The eigenvectors of the example ~ Vector riêng của ví dụ
-For $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$. Both rows say $x=y$, so $(1,1)$. For $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ says $y=-2x$, so $(1,-2)$. If the rows had not been multiples of each other, $\lambda$ would be wrong.
-~ Với $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$. Cả hai dòng nói $x=y$, vậy $(1,1)$. Với $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ nói $y=-2x$, vậy $(1,-2)$. Nếu hai dòng không phải bội của nhau thì $\lambda$ đã sai.
-Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 5 and 2, with $(1,1)$ and $(1,-2)$.
+- For $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$.
+~ Với $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$.
+- Both rows say $x=y$, so $(1,1)$.
+~ Cả hai dòng nói $x=y$, vậy $(1,1)$.
+- For $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ says $y=-2x$, so $(1,-2)$.
+~ Với $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ nói $y=-2x$, vậy $(1,-2)$.
+- If the rows had not been multiples of each other, $\lambda$ would be wrong.
+~ Nếu hai dòng không phải bội của nhau thì $\lambda$ đã sai.
+- Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 5 and 2, with $(1,1)$ and $(1,-2)$.
 ~ Ví dụ $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ cho 5 và 2, với $(1,1)$ và $(1,-2)$.
 >trap Do not row reduce $A$ before you find the eigenvalues. Row operations change them.
 ~ Đừng khử dòng $A$ trước khi tìm trị riêng. Phép biến đổi dòng làm đổi trị riêng.
@@ -348,31 +540,55 @@ Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 
 ~ Tại $\lambda=5$ và $\lambda=2$, ma trận $A-\lambda I$ ép dẹt mặt phẳng, và hướng bị ép chính là vector riêng.
 
 ## m7-diag | $A=PDP^{-1}$ makes powers easy | $A=PDP^{-1}$ làm lũy thừa dễ tính
-Put $n$ independent eigenvectors into the columns of $P$ and the eigenvalues into the diagonal matrix $D$, in the same order. Then
-~ Xếp $n$ vector riêng độc lập vào các cột của $P$, và các trị riêng vào ma trận chéo $D$, theo cùng thứ tự. Khi đó
+Put $n$ independent eigenvectors into the columns of $P$ and the eigenvalues into the diagonal matrix $D$, in the same order.
+~ Xếp $n$ vector riêng độc lập vào các cột của $P$, và các trị riêng vào ma trận chéo $D$, theo cùng thứ tự.
+- Then
+~ Khi đó
 $$A=PDP^{-1},\qquad A^k=PD^kP^{-1}$$
-Then $A$ is called **diagonalizable**. Read it as three motions: go to eigenvector coordinates, stretch, come back. In $A^k$ all the inner $P^{-1}P$ cancel.
-~ Khi đó $A$ gọi là **chéo hóa được (diagonalizable)**. Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại. Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
-In the long run the largest $|\lambda|$ wins. If $|\lambda|<1$, that part dies out.
-~ Về lâu dài, $|\lambda|$ lớn nhất thắng. Phần nào có $|\lambda|<1$ sẽ tắt dần.
+- Then $A$ is called **diagonalizable**.
+~ Khi đó $A$ gọi là **chéo hóa được (diagonalizable)**.
+- Read it as three motions: go to eigenvector coordinates, stretch, come back.
+~ Đọc như ba bước: đổi sang tọa độ vector riêng, kéo giãn, đổi ngược lại.
+- In $A^k$ all the inner $P^{-1}P$ cancel.
+~ Trong $A^k$, mọi $P^{-1}P$ ở giữa triệt tiêu hết.
+- In the long run the largest $|\lambda|$ wins.
+~ Về lâu dài, $|\lambda|$ lớn nhất thắng.
+- If $|\lambda|<1$, that part dies out.
+~ Phần nào có $|\lambda|<1$ sẽ tắt dần.
 >h Why $A=PDP^{-1}$ ~ Vì sao $A=PDP^{-1}$
 Multiply $A$ with $P=[\,\mathbf v_1\ \mathbf v_2\,]$ column by column, and use $A\mathbf v_i=\lambda_i\mathbf v_i$:
 ~ Nhân $A$ với $P=[\,\mathbf v_1\ \mathbf v_2\,]$ theo từng cột, và dùng $A\mathbf v_i=\lambda_i\mathbf v_i$:
 $$AP=[\,\lambda_1\mathbf v_1\ \ \lambda_2\mathbf v_2\,]=PD$$
-So $AP=PD$. Multiply by $P^{-1}$ from the right: $A=PDP^{-1}$. This last step needs $P^{-1}$, so the eigenvectors must be independent. That is the only condition.
-~ Vậy $AP=PD$. Nhân $P^{-1}$ từ bên phải: $A=PDP^{-1}$. Bước cuối cần $P^{-1}$, nên các vector riêng phải độc lập. Đó là điều kiện duy nhất.
+- So $AP=PD$.
+~ Vậy $AP=PD$.
+- Multiply by $P^{-1}$ from the right: $A=PDP^{-1}$.
+~ Nhân $P^{-1}$ từ bên phải: $A=PDP^{-1}$.
+- This last step needs $P^{-1}$, so the eigenvectors must be independent.
+~ Bước cuối cần $P^{-1}$, nên các vector riêng phải độc lập.
+- That is the only condition.
+~ Đó là điều kiện duy nhất.
 >h Why the powers are cheap ~ Vì sao lũy thừa lại rẻ
-$A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, and in the same way for every power. The power of a diagonal matrix is found entry by entry: $D^k$ has $\lambda_1^k,\lambda_2^k$ on the diagonal.
-~ $A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, và cứ thế với mọi lũy thừa. Lũy thừa của ma trận đường chéo tính từng phần tử: $D^k$ có $\lambda_1^k,\lambda_2^k$ trên đường chéo.
+- $A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, and in the same way for every power.
+~ $A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, và cứ thế với mọi lũy thừa.
+- The power of a diagonal matrix is found entry by entry: $D^k$ has $\lambda_1^k,\lambda_2^k$ on the diagonal.
+~ Lũy thừa của ma trận đường chéo tính từng phần tử: $D^k$ có $\lambda_1^k,\lambda_2^k$ trên đường chéo.
 >h The long run ~ Về lâu dài
-Write the start as $\mathbf x_0=c_1\mathbf v_1+c_2\mathbf v_2$. After $k$ steps it is
-~ Viết điểm xuất phát là $\mathbf x_0=c_1\mathbf v_1+c_2\mathbf v_2$. Sau $k$ bước nó là
+- Write the start as $\mathbf x_0=c_1\mathbf v_1+c_2\mathbf v_2$.
+~ Viết điểm xuất phát là $\mathbf x_0=c_1\mathbf v_1+c_2\mathbf v_2$.
+- After $k$ steps it is
+~ Sau $k$ bước nó là
 $$A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2$$
-Each part grows or shrinks on its own. If $|\lambda_1|>|\lambda_2|$, the first part takes over, and the arrow turns towards $\mathbf v_1$. This is the idea behind population models, Markov chains and PageRank.
-~ Mỗi phần tự lớn lên hoặc nhỏ đi. Nếu $|\lambda_1|>|\lambda_2|$, phần đầu lấn át, và mũi tên quay dần về $\mathbf v_1$. Đây là ý tưởng đằng sau mô hình dân số, chuỗi Markov và PageRank.
+- Each part grows or shrinks on its own.
+~ Mỗi phần tự lớn lên hoặc nhỏ đi.
+- If $|\lambda_1|>|\lambda_2|$, the first part takes over, and the arrow turns towards $\mathbf v_1$.
+~ Nếu $|\lambda_1|>|\lambda_2|$, phần đầu lấn át, và mũi tên quay dần về $\mathbf v_1$.
+- This is the idea behind population models, Markov chains and PageRank.
+~ Đây là ý tưởng đằng sau mô hình dân số, chuỗi Markov và PageRank.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ has $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$. What is $A^3(2,-1)$?
-~ **Tính tay.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ có $\lambda=5$ với $(1,1)$ và $\lambda=2$ với $(1,-2)$. $A^3(2,-1)$ bằng bao nhiêu?
+- **By hand.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ has $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$.
+~ **Tính tay.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ có $\lambda=5$ với $(1,1)$ và $\lambda=2$ với $(1,-2)$.
+- What is $A^3(2,-1)$?
+~ $A^3(2,-1)$ bằng bao nhiêu?
 #. Split: $(2,-1)=1\,(1,1)+1\,(1,-2)$.
 ~ Tách: $(2,-1)=1\,(1,1)+1\,(1,-2)$.
 #. Stretch each part three times: $5^3(1,1)+2^3(1,-2)$.
@@ -384,26 +600,54 @@ Each part grows or shrinks on its own. If $|\lambda_1|>|\lambda_2|$, the first p
 @fig curve {v:{k:0},ctl:[['k','$k$',0,8,1]],o:{x:[0,8.4],y:[0,1.6],xl:'k',f:[x=>Math.pow(1.05,x),x=>Math.pow(.6,x)],c:[0,1],lab:[()=>[R`\bl{1.05^k}`,7,1.41,'',0,-18],()=>[R`\og{0.6^k}`,3.2,.2,'',26,-14]],dots:v=>[[v.k,1.05**v.k,0,9],[v.k,.6**v.k,1,9]]},eq:v=>R`D^{${Math.round(v.k)}}=\begin{bmatrix}\bl{${(1.05**v.k).toFixed(3)}}&0\\0&\og{${(.6**v.k).toFixed(3)}}\end{bmatrix}`}
 
 ## m7-sym | Symmetric matrices have perpendicular eigenvectors | Ma trận đối xứng có các vector riêng vuông góc
-If $S^T=S$, all eigenvalues are real and eigenvectors for different eigenvalues are perpendicular. With unit eigenvectors in $Q$, the inverse is just the transpose:
-~ Nếu $S^T=S$ thì mọi trị riêng đều là số thực, và các vector riêng ứng với trị riêng khác nhau thì vuông góc. Xếp các vector riêng đơn vị vào $Q$ thì nghịch đảo chỉ là chuyển vị:
+If $S^T=S$, all eigenvalues are real and eigenvectors for different eigenvalues are perpendicular.
+~ Nếu $S^T=S$ thì mọi trị riêng đều là số thực, và các vector riêng ứng với trị riêng khác nhau thì vuông góc.
+With unit eigenvectors in $Q$, the inverse is just the transpose:
+~ Xếp các vector riêng đơn vị vào $Q$ thì nghịch đảo chỉ là chuyển vị:
 $$S=QDQ^T$$
-Why perpendicular? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$. If $\lambda_1\ne\lambda_2$, only $\mathbf v_1\cdot\mathbf v_2=0$ fits.
-~ Vì sao vuông góc? $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$. Nếu $\lambda_1\ne\lambda_2$ thì chỉ có $\mathbf v_1\cdot\mathbf v_2=0$ là khớp.
-Every covariance matrix is symmetric, so its best directions always form a right angle. That is PCA.
-~ Mọi ma trận hiệp phương sai (covariance) đều đối xứng, nên các hướng chính của nó luôn vuông góc. Đó là PCA.
+- Why perpendicular?
+~ Vì sao vuông góc?
+- $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$.
+~ $\lambda_1\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\mathbf v_1\cdot\mathbf v_2$.
+- If $\lambda_1\ne\lambda_2$, only $\mathbf v_1\cdot\mathbf v_2=0$ fits.
+~ Nếu $\lambda_1\ne\lambda_2$ thì chỉ có $\mathbf v_1\cdot\mathbf v_2=0$ là khớp.
+- Every covariance matrix is symmetric, so its best directions always form a right angle.
+~ Mọi ma trận hiệp phương sai (covariance) đều đối xứng, nên các hướng chính của nó luôn vuông góc.
+- That is PCA.
+~ Đó là PCA.
 >h The spectral theorem ~ Định lý phổ
-A real symmetric $n\times n$ matrix always has $n$ perpendicular eigenvectors, even if some eigenvalues are repeated. So a symmetric matrix can **always** be diagonalized. This is the best behaved family of matrices there is.
-~ Ma trận đối xứng thực $n\times n$ luôn có $n$ vector riêng vuông góc, kể cả khi có trị riêng lặp. Vì vậy ma trận đối xứng **luôn** chéo hóa được. Đây là họ ma trận dễ chịu nhất.
+- A real symmetric $n\times n$ matrix always has $n$ perpendicular eigenvectors, even if some eigenvalues are repeated.
+~ Ma trận đối xứng thực $n\times n$ luôn có $n$ vector riêng vuông góc, kể cả khi có trị riêng lặp.
+- So a symmetric matrix can **always** be diagonalized.
+~ Vì vậy ma trận đối xứng **luôn** chéo hóa được.
+- This is the best behaved family of matrices there is.
+~ Đây là họ ma trận dễ chịu nhất.
 >h Why $Q^{-1}=Q^T$ ~ Vì sao $Q^{-1}=Q^T$
-The entries of $Q^TQ$ are the dot products of the columns of $Q$. A unit column with itself gives 1, two different ones give 0. So $Q^TQ=I$, and that is what “inverse” means. You need no calculation, only a transpose. Remember to divide the eigenvectors by their length first, otherwise it is not true.
-~ Các phần tử của $Q^TQ$ là tích vô hướng giữa các cột của $Q$. Một cột đơn vị với chính nó cho 1, hai cột khác nhau cho 0. Vậy $Q^TQ=I$, và “nghịch đảo” có nghĩa đúng là vậy. Không cần tính gì, chỉ cần chuyển vị. Nhớ chia vector riêng cho độ dài trước, nếu không thì điều này không đúng.
+- The entries of $Q^TQ$ are the dot products of the columns of $Q$.
+~ Các phần tử của $Q^TQ$ là tích vô hướng giữa các cột của $Q$.
+- A unit column with itself gives 1, two different ones give 0.
+~ Một cột đơn vị với chính nó cho 1, hai cột khác nhau cho 0.
+- So $Q^TQ=I$, and that is what “inverse” means.
+~ Vậy $Q^TQ=I$, và “nghịch đảo” có nghĩa đúng là vậy.
+- You need no calculation, only a transpose.
+~ Không cần tính gì, chỉ cần chuyển vị.
+- Remember to divide the eigenvectors by their length first, otherwise it is not true.
+~ Nhớ chia vector riêng cho độ dài trước, nếu không thì điều này không đúng.
 >h As a sum of simple pieces ~ Viết thành tổng các mảnh đơn giản
 $$S=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T$$
-Each $\mathbf q_i\mathbf q_i^T$ is the projection onto one axis. So $S$ does this: split the arrow along perpendicular axes, stretch each part by its $\lambda$, put it together again. If all $\lambda_i>0$, then $\mathbf x^TS\mathbf x>0$ for every $\mathbf x\ne\mathbf 0$, and $S$ is called **positive definite**.
-~ Mỗi $\mathbf q_i\mathbf q_i^T$ là phép chiếu lên một trục. Vậy $S$ làm thế này: tách mũi tên theo các trục vuông góc, kéo giãn mỗi phần theo $\lambda$ của nó, rồi ghép lại. Nếu mọi $\lambda_i>0$ thì $\mathbf x^TS\mathbf x>0$ với mọi $\mathbf x\ne\mathbf 0$, và $S$ gọi là **xác định dương (positive definite)**.
+- Each $\mathbf q_i\mathbf q_i^T$ is the projection onto one axis.
+~ Mỗi $\mathbf q_i\mathbf q_i^T$ là phép chiếu lên một trục.
+- So $S$ does this: split the arrow along perpendicular axes, stretch each part by its $\lambda$, put it together again.
+~ Vậy $S$ làm thế này: tách mũi tên theo các trục vuông góc, kéo giãn mỗi phần theo $\lambda$ của nó, rồi ghép lại.
+- If all $\lambda_i>0$, then $\mathbf x^TS\mathbf x>0$ for every $\mathbf x\ne\mathbf 0$, and $S$ is called **positive definite**.
+~ Nếu mọi $\lambda_i>0$ thì $\mathbf x^TS\mathbf x>0$ với mọi $\mathbf x\ne\mathbf 0$, và $S$ gọi là **xác định dương (positive definite)**.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has $\lambda=3$ with $(1,1)$ and $\lambda=1$ with $(1,-1)$. Their dot product is $1-1=0$. Divide by the length $\sqrt2$ and you have $Q$:
-~ **Bằng số.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ có $\lambda=3$ với $(1,1)$ và $\lambda=1$ với $(1,-1)$. Tích vô hướng của chúng là $1-1=0$. Chia cho độ dài $\sqrt2$ là được $Q$:
+- **With numbers.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ has $\lambda=3$ with $(1,1)$ and $\lambda=1$ with $(1,-1)$.
+~ **Bằng số.** $S=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ có $\lambda=3$ với $(1,1)$ và $\lambda=1$ với $(1,-1)$.
+- Their dot product is $1-1=0$.
+~ Tích vô hướng của chúng là $1-1=0$.
+Divide by the length $\sqrt2$ and you have $Q$:
+~ Chia cho độ dài $\sqrt2$ là được $Q$:
 $$Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad D=\begin{bmatrix}3&0\\0&1\end{bmatrix}$$
 @fig eig {o:{A:[[2.5,-.866],[-.866,1.5]]},v:{th:20}}
 @ok near(v.th,150,.6)||near(v.th,60,.6) ;; {th:150}
@@ -416,10 +660,16 @@ $$Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad D=\begin{bmatrix}
 Even without eigenvectors, every matrix sends some right-angled pair to a right-angled pair:
 ~ Dù không có vector riêng, ma trận nào cũng đưa một cặp vuông góc nào đó thành một cặp vuông góc:
 $$A\mathbf v_i=\sigma_i\mathbf u_i,\qquad A=U\Sigma V^T$$
-The stretch factors $\sigma_i$ are the **singular values**. To compute them, start from the symmetric matrix $A^TA$: its eigenvectors are the $\mathbf v_i$, its eigenvalues are $\sigma_i^2$. Then $\mathbf u_i=A\mathbf v_i/\sigma_i$.
-~ Các hệ số giãn $\sigma_i$ gọi là **giá trị kỳ dị (singular values)**. Để tính, bắt đầu từ ma trận đối xứng $A^TA$: vector riêng của nó là các $\mathbf v_i$, trị riêng là $\sigma_i^2$. Rồi $\mathbf u_i=A\mathbf v_i/\sigma_i$.
-Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Keeping the largest few terms gives the best approximation of that rank: this is how images are compressed.
-~ Viết thành tổng: $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$. Giữ vài số hạng lớn nhất cho xấp xỉ tốt nhất với hạng đó: đây là cách nén ảnh.
+- The stretch factors $\sigma_i$ are the **singular values**.
+~ Các hệ số giãn $\sigma_i$ gọi là **giá trị kỳ dị (singular values)**.
+- To compute them, start from the symmetric matrix $A^TA$: its eigenvectors are the $\mathbf v_i$, its eigenvalues are $\sigma_i^2$.
+~ Để tính, bắt đầu từ ma trận đối xứng $A^TA$: vector riêng của nó là các $\mathbf v_i$, trị riêng là $\sigma_i^2$.
+- Then $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+~ Rồi $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+- Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$.
+~ Viết thành tổng: $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\cdots$.
+- Keeping the largest few terms gives the best approximation of that rank: this is how images are compressed.
+~ Giữ vài số hạng lớn nhất cho xấp xỉ tốt nhất với hạng đó: đây là cách nén ảnh.
 >h What the three matrices are ~ Ba ma trận là gì
 #. $V^T$ turns the input so that the special pair $\mathbf v_1,\mathbf v_2$ lies on the axes. $V$ has perpendicular unit columns.
 ~ $V^T$ quay đầu vào sao cho cặp đặc biệt $\mathbf v_1,\mathbf v_2$ nằm trên các trục. $V$ có các cột đơn vị vuông góc.
@@ -428,10 +678,18 @@ Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf
 #. $U$ turns the result to its final place. It has perpendicular unit columns too.
 ~ $U$ quay kết quả tới vị trí cuối. Nó cũng có các cột đơn vị vuông góc.
 >h Why $A^TA$ helps ~ Vì sao $A^TA$ giúp được
-Put $A=U\Sigma V^T$ in: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$. The middle $U^TU$ is $I$. What remains is the diagonalization of a symmetric matrix, with the $\sigma_i^2$ on the diagonal. So the eigenvectors of $A^TA$ are the $\mathbf v_i$.
-~ Thế $A=U\Sigma V^T$ vào: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$. Phần giữa $U^TU$ là $I$. Còn lại là phép chéo hóa của một ma trận đối xứng, với $\sigma_i^2$ trên đường chéo. Vậy vector riêng của $A^TA$ chính là các $\mathbf v_i$.
-Why do the outputs form a right angle? $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
-~ Vì sao các đầu ra vuông góc? $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
+- Put $A=U\Sigma V^T$ in: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$.
+~ Thế $A=U\Sigma V^T$ vào: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$.
+- The middle $U^TU$ is $I$.
+~ Phần giữa $U^TU$ là $I$.
+- What remains is the diagonalization of a symmetric matrix, with the $\sigma_i^2$ on the diagonal.
+~ Còn lại là phép chéo hóa của một ma trận đối xứng, với $\sigma_i^2$ trên đường chéo.
+- So the eigenvectors of $A^TA$ are the $\mathbf v_i$.
+~ Vậy vector riêng của $A^TA$ chính là các $\mathbf v_i$.
+- Why do the outputs form a right angle?
+~ Vì sao các đầu ra vuông góc?
+- $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
+~ $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
 >h Eigenvalues or singular values? ~ Trị riêng hay giá trị suy biến?
 | | Eigenvalues | Singular values |
 | need | a square matrix | any matrix |
@@ -476,16 +734,32 @@ Why do the outputs form a right angle? $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathb
 ~ Kiểm tra: $\sigma_1\sigma_2=\sqrt{225}=15=|\det A|$. Xấp xỉ hạng 1 giữ được $45/50=90\%$.
 
 ## la-projline | The closest point leaves a right angle | Điểm gần nhất tạo ra góc vuông
-Your data $\vy$ is not on the line of $\va$. Which point $b\,\va$ of the line is closest? That point is the **projection** of $\vy$. Least squares means: make the orange square as small as possible.
-~ Dữ liệu $\vy$ không nằm trên đường của $\va$. Điểm $b\,\va$ nào trên đường gần nhất? Điểm đó gọi là **hình chiếu (projection)** của $\vy$. Bình phương tối thiểu (least squares) nghĩa là làm ô vuông cam nhỏ nhất.
-At the best point the leftover $\vr=\vy-b\va$ is perpendicular to $\va$. Write that as a dot product and solve:
-~ Tại điểm tốt nhất, phần dư $\vr=\vy-b\va$ vuông góc với $\va$. Viết điều đó bằng tích vô hướng rồi giải:
+Your data $\vy$ is not on the line of $\va$.
+~ Dữ liệu $\vy$ không nằm trên đường của $\va$.
+- Which point $b\,\va$ of the line is closest?
+~ Điểm $b\,\va$ nào trên đường gần nhất?
+- That point is the **projection** of $\vy$.
+~ Điểm đó gọi là **hình chiếu (projection)** của $\vy$.
+- Least squares means: make the orange square as small as possible.
+~ Bình phương tối thiểu (least squares) nghĩa là làm ô vuông cam nhỏ nhất.
+- At the best point the leftover $\vr=\vy-b\va$ is perpendicular to $\va$.
+~ Tại điểm tốt nhất, phần dư $\vr=\vy-b\va$ vuông góc với $\va$.
+Write that as a dot product and solve:
+~ Viết điều đó bằng tích vô hướng rồi giải:
 $$\va\cdot(\vy-b\va)=0\ \Rightarrow\ b=\frac{\va\cdot\vy}{\va\cdot\va}$$
-Nothing can beat it: any other point $\mathbf q$ on the line makes a right triangle, and $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ is larger.
+- Nothing can beat it: any other point $\mathbf q$ on the line makes a right triangle, and $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ is larger.
 ~ Không điểm nào tốt hơn: mọi điểm $\mathbf q$ khác trên đường tạo thành tam giác vuông, và $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$ luôn lớn hơn.
 >h Where the condition comes from ~ Điều kiện này đến từ đâu
-“Perpendicular to $\va$” means that the dot product with $\va$ is 0. Multiply out: $\va\cdot\vy-b\,(\va\cdot\va)=0$. Now $b$ is an ordinary number, so solve for it. You could also take the function $\|\vy-b\va\|^2$ and set its derivative to 0. The result is the same, but the right angle shows **why**.
-~ “Vuông góc với $\va$” nghĩa là tích vô hướng với $\va$ bằng 0. Nhân ra: $\va\cdot\vy-b\,(\va\cdot\va)=0$. Giờ $b$ là một số bình thường, cứ giải ra. Bạn cũng có thể lấy hàm $\|\vy-b\va\|^2$ rồi cho đạo hàm bằng 0. Kết quả như nhau, nhưng góc vuông cho thấy **vì sao**.
+- “Perpendicular to $\va$” means that the dot product with $\va$ is 0.
+~ “Vuông góc với $\va$” nghĩa là tích vô hướng với $\va$ bằng 0.
+- Multiply out: $\va\cdot\vy-b\,(\va\cdot\va)=0$.
+~ Nhân ra: $\va\cdot\vy-b\,(\va\cdot\va)=0$.
+- Now $b$ is an ordinary number, so solve for it.
+~ Giờ $b$ là một số bình thường, cứ giải ra.
+- You could also take the function $\|\vy-b\va\|^2$ and set its derivative to 0.
+~ Bạn cũng có thể lấy hàm $\|\vy-b\va\|^2$ rồi cho đạo hàm bằng 0.
+- The result is the same, but the right angle shows **why**.
+~ Kết quả như nhau, nhưng góc vuông cho thấy **vì sao**.
 >h Weight, point, leftover: three different things ~ Trọng số, điểm, phần dư: ba thứ khác nhau
 #. $b$ is a **number**: how many copies of $\va$.
 ~ $b$ là một **con số**: bao nhiêu lần $\va$.
@@ -493,14 +767,24 @@ Nothing can beat it: any other point $\mathbf q$ on the line makes a right trian
 ~ $b\,\va$ là một **vector**: điểm gần nhất, viết là $\hat{\vy}$.
 #. $\vr=\vy-\hat{\vy}$ is a vector as well: what the line cannot explain. Its length is the distance from $\vy$ to the line.
 ~ $\vr=\vy-\hat{\vy}$ cũng là vector: phần mà đường thẳng không giải thích được. Độ dài của nó là khoảng cách từ $\vy$ tới đường.
-The length of $\va$ does not matter for the closest point. With $2\va$ in place of $\va$ the weight halves, and $b\,\va$ stays where it is.
-~ Độ dài của $\va$ không ảnh hưởng tới điểm gần nhất. Dùng $2\va$ thay cho $\va$ thì trọng số còn một nửa, và $b\,\va$ vẫn ở chỗ cũ.
+- The length of $\va$ does not matter for the closest point.
+~ Độ dài của $\va$ không ảnh hưởng tới điểm gần nhất.
+- With $2\va$ in place of $\va$ the weight halves, and $b\,\va$ stays where it is.
+~ Dùng $2\va$ thay cho $\va$ thì trọng số còn một nửa, và $b\,\va$ vẫn ở chỗ cũ.
 >h You already know a case of this ~ Bạn đã biết một trường hợp rồi
-Take $\va=\one$. Then $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$. The mean is the projection of the data onto the line of constant vectors.
-~ Lấy $\va=\one$. Khi đó $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$. Trung bình chính là hình chiếu của dữ liệu lên đường các vector hằng.
+- Take $\va=\one$.
+~ Lấy $\va=\one$.
+- Then $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$.
+~ Khi đó $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$.
+- The mean is the projection of the data onto the line of constant vectors.
+~ Trung bình chính là hình chiếu của dữ liệu lên đường các vector hằng.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. The closest point is $(4,2)$, the leftover is $(-1,2)$. Check: $(2,1)\cdot(-1,2)=0$.
-~ **Tính tay.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. Điểm gần nhất là $(4,2)$, phần dư là $(-1,2)$. Kiểm tra: $(2,1)\cdot(-1,2)=0$.
+- **By hand.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$.
+~ **Tính tay.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$.
+- The closest point is $(4,2)$, the leftover is $(-1,2)$.
+~ Điểm gần nhất là $(4,2)$, phần dư là $(-1,2)$.
+- Check: $(2,1)\cdot(-1,2)=0$.
+~ Kiểm tra: $(2,1)\cdot(-1,2)=0$.
 @fig proj {ctl:[['b','$b$',-.5,2,.05]],eq:v=>{const r=sub(v.y,mul(v.b,v.a));return R`\|\vr\|^2=\og{${n(dot(r,r))}}\qquad\va\cdot\vr=${n(dot(v.a,r))}`}}
 @ok near(v.b,1,.02) ;; {b:1}
 >g Shrink the orange square as far as it goes. Watch the second number.
@@ -509,10 +793,16 @@ Take $\va=\one$. Then $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\
 ~ Tại $b=1$, diện tích là 5 và đúng lúc đó $\va\cdot\vr=0$.
 
 ## la-projsheet | Least squares drops a perpendicular onto the sheet | Bình phương tối thiểu là hạ đường vuông góc xuống tấm phẳng
-Now two columns, $\one$ and $\vx$, and three plants with $\vy=(1,3,2)$. The small chart shows the usual regression picture. The big one shows the same three leftovers as **one** arrow $\vr$.
-~ Giờ có hai cột, $\one$ và $\vx$, và ba cây với $\vy=(1,3,2)$. Hình nhỏ là hình hồi quy quen thuộc. Hình lớn cho thấy cùng ba phần dư đó gộp thành **một** mũi tên $\vr$.
-The leftover must be perpendicular to the whole sheet, so to **both** columns. That is one line of matrix algebra, the **normal equations**:
-~ Phần dư phải vuông góc với cả tấm phẳng, tức là với **cả hai** cột. Viết bằng ma trận chỉ một dòng, gọi là **phương trình chuẩn (normal equations)**:
+Now two columns, $\one$ and $\vx$, and three plants with $\vy=(1,3,2)$.
+~ Giờ có hai cột, $\one$ và $\vx$, và ba cây với $\vy=(1,3,2)$.
+- The small chart shows the usual regression picture.
+~ Hình nhỏ là hình hồi quy quen thuộc.
+- The big one shows the same three leftovers as **one** arrow $\vr$.
+~ Hình lớn cho thấy cùng ba phần dư đó gộp thành **một** mũi tên $\vr$.
+- The leftover must be perpendicular to the whole sheet, so to **both** columns.
+~ Phần dư phải vuông góc với cả tấm phẳng, tức là với **cả hai** cột.
+That is one line of matrix algebra, the **normal equations**:
+~ Viết bằng ma trận chỉ một dòng, gọi là **phương trình chuẩn (normal equations)**:
 $$\begin{aligned}X^T(\vy-X\bh)&=\mathbf 0\\X^TX\,\bh&=X^T\vy\\\bh&=(X^TX)^{-1}X^T\vy\end{aligned}$$
 >h From “perpendicular” to the formula ~ Từ “vuông góc” tới công thức
 #. The leftover is $\vr=\vy-X\bh$. Perpendicular to both columns means $\one\cdot\vr=0$ and $\vx\cdot\vr=0$.
@@ -524,14 +814,22 @@ $$\begin{aligned}X^T(\vy-X\bh)&=\mathbf 0\\X^TX\,\bh&=X^T\vy\\\bh&=(X^TX)^{-1}X^
 #. If the columns of $X$ are independent, $X^TX$ has an inverse, and you can solve for $\bh$.
 ~ Nếu các cột của $X$ độc lập thì $X^TX$ có nghịch đảo, và giải ra được $\bh$.
 >h Why two columns are enough ~ Vì sao kiểm tra hai cột là đủ
-Every arrow in the sheet is a mixture $c_1\one+c_2\vx$. If $\vr$ is perpendicular to both columns, then $\vr\cdot(c_1\one+c_2\vx)=0+0$. So it is perpendicular to the whole sheet.
-~ Mọi mũi tên trên tấm là hỗn hợp $c_1\one+c_2\vx$. Nếu $\vr$ vuông góc với cả hai cột thì $\vr\cdot(c_1\one+c_2\vx)=0+0$. Vậy nó vuông góc với cả tấm.
+- Every arrow in the sheet is a mixture $c_1\one+c_2\vx$.
+~ Mọi mũi tên trên tấm là hỗn hợp $c_1\one+c_2\vx$.
+- If $\vr$ is perpendicular to both columns, then $\vr\cdot(c_1\one+c_2\vx)=0+0$.
+~ Nếu $\vr$ vuông góc với cả hai cột thì $\vr\cdot(c_1\one+c_2\vx)=0+0$.
+- So it is perpendicular to the whole sheet.
+~ Vậy nó vuông góc với cả tấm.
 >h Why this point is the best one ~ Vì sao điểm này là tốt nhất
-For any other point $X\mathbf c$ of the sheet, the way from $\vy$ goes first down to $X\bh$ and then along the sheet. These two pieces are perpendicular, so Pythagoras gives
-~ Với điểm $X\mathbf c$ khác trên tấm, đường đi từ $\vy$ gồm đoạn thẳng xuống $X\bh$ rồi đoạn dọc theo tấm. Hai đoạn này vuông góc, nên Pythagoras cho
+- For any other point $X\mathbf c$ of the sheet, the way from $\vy$ goes first down to $X\bh$ and then along the sheet.
+~ Với điểm $X\mathbf c$ khác trên tấm, đường đi từ $\vy$ gồm đoạn thẳng xuống $X\bh$ rồi đoạn dọc theo tấm.
+- These two pieces are perpendicular, so Pythagoras gives
+~ Hai đoạn này vuông góc, nên Pythagoras cho
 $$\|\vy-X\mathbf c\|^2=\|\vy-X\bh\|^2+\|X\bh-X\mathbf c\|^2$$
-The last term is never negative. So nothing on the sheet is closer than $X\bh$.
-~ Số hạng cuối không bao giờ âm. Vậy không điểm nào trên tấm gần hơn $X\bh$.
+- The last term is never negative.
+~ Số hạng cuối không bao giờ âm.
+- So nothing on the sheet is closer than $X\bh$.
+~ Vậy không điểm nào trên tấm gần hơn $X\bh$.
 >h Worked example ~ Ví dụ tính tay
 **By hand**, for $\vx=(1,2,3)$ and $\vy=(1,3,2)$:
 ~ **Tính tay** cho $\vx=(1,2,3)$ và $\vy=(1,3,2)$:
@@ -552,23 +850,41 @@ The last term is never negative. So nothing on the sheet is closer than $X\bh$.
 For $x=(1,2,3,4,5)$ and $y=(3,4,8,9,11)$ the normal equations are
 ~ Với $x=(1,2,3,4,5)$ và $y=(3,4,8,9,11)$, phương trình chuẩn là
 $$\bl{5b_0+15b_1=35}\qquad\gd{15b_0+55b_1=126}$$
-They cross at $(0.7,\,2.1)$, so $\hat y=0.7+2.1x$. But the lines are almost parallel, so the crossing is delicate. Now subtract $m$ from every $x$ before fitting.
-~ Chúng cắt nhau ở $(0.7,\,2.1)$, nên $\hat y=0.7+2.1x$. Nhưng hai đường gần song song nên giao điểm rất nhạy. Giờ hãy trừ $m$ khỏi mọi $x$ trước khi khớp.
+- They cross at $(0.7,\,2.1)$, so $\hat y=0.7+2.1x$.
+~ Chúng cắt nhau ở $(0.7,\,2.1)$, nên $\hat y=0.7+2.1x$.
+- But the lines are almost parallel, so the crossing is delicate.
+~ Nhưng hai đường gần song song nên giao điểm rất nhạy.
+- Now subtract $m$ from every $x$ before fitting.
+~ Giờ hãy trừ $m$ khỏi mọi $x$ trước khi khớp.
 >h The general form ~ Dạng tổng quát
-For a line, the normal equations $X^TX\bb=X^T\vy$ written out are
+- For a line, the normal equations $X^TX\bb=X^T\vy$ written out are
 ~ Với đường thẳng, hệ phương trình chuẩn $X^TX\bb=X^T\vy$ viết ra là
 $$N\,b_0+\Big(\sum x\Big)b_1=\sum y,\qquad \Big(\sum x\Big)b_0+\Big(\sum x^2\Big)b_1=\sum xy$$
-The first says “the residuals add up to 0”, the second “the residuals are perpendicular to $x$”. All you need from the data are five sums: $N,\sum x,\sum y,\sum x^2,\sum xy$.
-~ Phương trình đầu nói “phần dư cộng lại bằng 0”, phương trình hai nói “phần dư vuông góc với $x$”. Từ dữ liệu bạn chỉ cần năm con số: $N,\sum x,\sum y,\sum x^2,\sum xy$.
+- The first says “the residuals add up to 0”, the second “the residuals are perpendicular to $x$”.
+~ Phương trình đầu nói “phần dư cộng lại bằng 0”, phương trình hai nói “phần dư vuông góc với $x$”.
+- All you need from the data are five sums: $N,\sum x,\sum y,\sum x^2,\sum xy$.
+~ Từ dữ liệu bạn chỉ cần năm con số: $N,\sum x,\sum y,\sum x^2,\sum xy$.
 >h Why centering helps ~ Vì sao trừ trung bình lại có lợi
-Replace $x$ by $x-\bar x$. Then $\sum x=0$, and both terms off the diagonal disappear. Each equation has only one unknown:
-~ Thay $x$ bằng $x-\bar x$. Khi đó $\sum x=0$, và cả hai số hạng ngoài đường chéo biến mất. Mỗi phương trình chỉ còn một ẩn:
+- Replace $x$ by $x-\bar x$.
+~ Thay $x$ bằng $x-\bar x$.
+- Then $\sum x=0$, and both terms off the diagonal disappear.
+~ Khi đó $\sum x=0$, và cả hai số hạng ngoài đường chéo biến mất.
+Each equation has only one unknown:
+~ Mỗi phương trình chỉ còn một ẩn:
 $$N\,b_0=\sum y,\qquad S_{xx}\,b_1=S_{xy}$$
-So the intercept is simply $\bar y$ and the slope $S_{xy}/S_{xx}$, the formula you know. The slope is the same as before, because shifting $x$ does not tilt the line. In the picture the two lines become perpendicular: a small error in one unknown no longer disturbs the other.
-~ Vậy hệ số chặn đơn giản là $\bar y$ và độ dốc là $S_{xy}/S_{xx}$, công thức bạn đã biết. Độ dốc vẫn như cũ, vì dời $x$ không làm nghiêng đường. Trong hình, hai đường thẳng trở nên vuông góc: sai lệch nhỏ ở ẩn này không còn làm phiền ẩn kia.
+- So the intercept is simply $\bar y$ and the slope $S_{xy}/S_{xx}$, the formula you know.
+~ Vậy hệ số chặn đơn giản là $\bar y$ và độ dốc là $S_{xy}/S_{xx}$, công thức bạn đã biết.
+- The slope is the same as before, because shifting $x$ does not tilt the line.
+~ Độ dốc vẫn như cũ, vì dời $x$ không làm nghiêng đường.
+- In the picture the two lines become perpendicular: a small error in one unknown no longer disturbs the other.
+~ Trong hình, hai đường thẳng trở nên vuông góc: sai lệch nhỏ ở ẩn này không còn làm phiền ẩn kia.
 >h Worked example ~ Ví dụ tính tay
-**Where do the numbers come from?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$. **Solve:** second minus 3 times the first gives $10b_1=21$, so $b_1=2.1$. Then $5b_0=35-31.5=3.5$, so $b_0=0.7$.
-~ **Các con số từ đâu ra?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$. **Giải:** phương trình hai trừ 3 lần phương trình đầu cho $10b_1=21$, nên $b_1=2.1$. Khi đó $5b_0=35-31.5=3.5$, nên $b_0=0.7$.
+- **Where do the numbers come from?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$.
+~ **Các con số từ đâu ra?** $N=5$, $\sum x=15$, $\sum y=35$, $\sum x^2=55$, $\sum xy=3+8+24+36+55=126$.
+- **Solve:** second minus 3 times the first gives $10b_1=21$, so $b_1=2.1$.
+~ **Giải:** phương trình hai trừ 3 lần phương trình đầu cho $10b_1=21$, nên $b_1=2.1$.
+- Then $5b_0=35-31.5=3.5$, so $b_0=0.7$.
+~ Khi đó $5b_0=35-31.5=3.5$, nên $b_0=0.7$.
 @fig cross {v:{s:0,m:[5,15,35],k:[15,55,126],view:[3.4,2.1,10,6.2]},ctl:[['s','$m$',0,5,.25]],eq:v=>{const s=v.s;v.m=[5,15-5*s,35];v.k=[15-5*s,55-30*s+5*s*s,126-35*s];return R`X^TX=${mat([[5,15-5*s],[15-5*s,55-30*s+5*s*s]])}\quad\mathbf b=${tv([.7+2.1*s,2.1])}`}}
 @ok near(v.s,3) ;; {s:3}
 >g Make the two lines perpendicular.
@@ -577,25 +893,45 @@ So the intercept is simply $\bar y$ and the slope $S_{xy}/S_{xx}$, the formula y
 ~ $m=3$ là trung bình của $x$. Ma trận thành ma trận chéo, và mỗi đường cho ngay một đáp số: $b_0=7$, $b_1=2.1$. Độ dốc không hề đổi. Đó là lý do người ta center dữ liệu.
 
 ## m8-gs | Gram–Schmidt straightens a basis | Gram–Schmidt nắn một cơ sở cho vuông góc
-With perpendicular basis vectors every weight is one simple division, and projections just add up. To get such a basis, subtract from each new vector its shadow on the earlier ones:
-~ Với các vector cơ sở vuông góc, mỗi hệ số chỉ là một phép chia, và các hình chiếu chỉ việc cộng lại. Để có cơ sở như vậy, lấy mỗi vector mới trừ đi bóng của nó trên các vector trước:
+With perpendicular basis vectors every weight is one simple division, and projections just add up.
+~ Với các vector cơ sở vuông góc, mỗi hệ số chỉ là một phép chia, và các hình chiếu chỉ việc cộng lại.
+To get such a basis, subtract from each new vector its shadow on the earlier ones:
+~ Để có cơ sở như vậy, lấy mỗi vector mới trừ đi bóng của nó trên các vector trước:
 $$\mathbf w_1=\mathbf a_1,\qquad \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1$$
-What remains is the part of $\mathbf a_2$ that $\mathbf a_1$ cannot explain. Divide by the lengths to get $Q$. Then $A=QR$, and least squares becomes the easy triangle $R\hat{\mathbf x}=Q^T\mathbf b$.
-~ Phần còn lại là phần của $\mathbf a_2$ mà $\mathbf a_1$ không giải thích được. Chia cho độ dài để được $Q$. Khi đó $A=QR$, và bình phương tối thiểu thành hệ tam giác dễ $R\hat{\mathbf x}=Q^T\mathbf b$.
+- What remains is the part of $\mathbf a_2$ that $\mathbf a_1$ cannot explain.
+~ Phần còn lại là phần của $\mathbf a_2$ mà $\mathbf a_1$ không giải thích được.
+- Divide by the lengths to get $Q$.
+~ Chia cho độ dài để được $Q$.
+- Then $A=QR$, and least squares becomes the easy triangle $R\hat{\mathbf x}=Q^T\mathbf b$.
+~ Khi đó $A=QR$, và bình phương tối thiểu thành hệ tam giác dễ $R\hat{\mathbf x}=Q^T\mathbf b$.
 >h With three vectors ~ Với ba vector
 Subtract the shadow on **each** of the earlier new vectors:
 ~ Trừ đi hình chiếu lên **từng** vector mới đã có trước đó:
 $$\mathbf w_3=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1-\frac{\mathbf a_3\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}\mathbf w_2$$
-Use the $\mathbf w$, not the $\mathbf a$. The formula with separate shadows is only right for perpendicular directions.
-~ Dùng các $\mathbf w$, không dùng các $\mathbf a$. Công thức với các hình chiếu riêng chỉ đúng cho các hướng vuông góc.
+- Use the $\mathbf w$, not the $\mathbf a$.
+~ Dùng các $\mathbf w$, không dùng các $\mathbf a$.
+- The formula with separate shadows is only right for perpendicular directions.
+~ Công thức với các hình chiếu riêng chỉ đúng cho các hướng vuông góc.
 >h Why the span does not change ~ Vì sao span không đổi
-$\mathbf w_2$ is $\mathbf a_2$ minus a multiple of $\mathbf a_1$, so it lies in the old span. And $\mathbf a_2$ is $\mathbf w_2$ plus that multiple, so you can go back. At every step the new vectors reach exactly the same points as the old ones. Only the directions are tidier.
-~ $\mathbf w_2$ là $\mathbf a_2$ trừ một bội của $\mathbf a_1$, nên nằm trong span cũ. Và $\mathbf a_2$ là $\mathbf w_2$ cộng bội đó, nên bạn quay lại được. Ở mỗi bước, các vector mới tới được đúng những điểm như các vector cũ. Chỉ có hướng là gọn gàng hơn.
-If some $\mathbf w_j$ comes out as $\mathbf 0$, then $\mathbf a_j$ was a mixture of the earlier ones. Leave it out: the list was dependent.
-~ Nếu có $\mathbf w_j$ ra $\mathbf 0$ thì $\mathbf a_j$ vốn là hỗn hợp của các vector trước. Bỏ nó đi: danh sách đã phụ thuộc.
+- $\mathbf w_2$ is $\mathbf a_2$ minus a multiple of $\mathbf a_1$, so it lies in the old span.
+~ $\mathbf w_2$ là $\mathbf a_2$ trừ một bội của $\mathbf a_1$, nên nằm trong span cũ.
+- And $\mathbf a_2$ is $\mathbf w_2$ plus that multiple, so you can go back.
+~ Và $\mathbf a_2$ là $\mathbf w_2$ cộng bội đó, nên bạn quay lại được.
+- At every step the new vectors reach exactly the same points as the old ones.
+~ Ở mỗi bước, các vector mới tới được đúng những điểm như các vector cũ.
+- Only the directions are tidier.
+~ Chỉ có hướng là gọn gàng hơn.
+- If some $\mathbf w_j$ comes out as $\mathbf 0$, then $\mathbf a_j$ was a mixture of the earlier ones.
+~ Nếu có $\mathbf w_j$ ra $\mathbf 0$ thì $\mathbf a_j$ vốn là hỗn hợp của các vector trước.
+- Leave it out: the list was dependent.
+~ Bỏ nó đi: danh sách đã phụ thuộc.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. The weight is $\frac{3+1}{1+1}=2$, so $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Check: $(1,1)\cdot(1,-1)=0$.
-~ **Tính tay.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. Trọng số là $\frac{3+1}{1+1}=2$, nên $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Kiểm tra: $(1,1)\cdot(1,-1)=0$.
+- **By hand.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$.
+~ **Tính tay.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$.
+- The weight is $\frac{3+1}{1+1}=2$, so $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$.
+~ Trọng số là $\frac{3+1}{1+1}=2$, nên $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$.
+- Check: $(1,1)\cdot(1,-1)=0$.
+~ Kiểm tra: $(1,1)\cdot(1,-1)=0$.
 >trap The formula “add the projections” works **only** for a perpendicular basis. For any other basis use the normal equations.
 ~ Công thức “cộng các hình chiếu” **chỉ** đúng với cơ sở vuông góc. Với cơ sở khác, dùng phương trình chuẩn.
 @fig proj {v:{lock:1,b:1,sq:0},drag:['a','y'],eq:v=>{const b=dot(v.a,v.y)/(dot(v.a,v.a)||1),r=sub(v.y,mul(b,v.a));return R`\mathbf w_2=\vy-${n(b)}\,\va=\og{${tv(r)}}\qquad\mathbf w_2\cdot\va=${n(dot(r,v.a))}`}}
@@ -627,23 +963,47 @@ If some $\mathbf w_j$ comes out as $\mathbf 0$, then $\mathbf a_j$ was a mixture
 ~ $\mathbf b$ đã nằm trong $\mathbb R^2$ nên hình chiếu phải là chính nó. $(1,0)\cdot(1,1)=1\ne0$, nên bóng thứ nhất lại nằm trong bóng thứ hai. Nắn cơ sở bằng Gram–Schmidt trước: $(1,0),(0,1)$ cho $(2,0)+(0,3)$.
 
 ## m9-coords | Coordinates are walking instructions | Tọa độ là chỉ dẫn đường đi
-The same point has different coordinates in different bases. $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ means: walk $c_1$ steps along $\mathbf b_1$, then $c_2$ steps along $\mathbf b_2$.
-~ Cùng một điểm có tọa độ khác nhau trong các cơ sở khác nhau. $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ nghĩa là: đi $c_1$ bước theo $\mathbf b_1$, rồi $c_2$ bước theo $\mathbf b_2$.
-Put the basis vectors into the columns of $P_{\mathcal B}$. Then
-~ Xếp các vector cơ sở vào cột của $P_{\mathcal B}$. Khi đó
+The same point has different coordinates in different bases.
+~ Cùng một điểm có tọa độ khác nhau trong các cơ sở khác nhau.
+- $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ means: walk $c_1$ steps along $\mathbf b_1$, then $c_2$ steps along $\mathbf b_2$.
+~ $\{\mathbf x\}_{\mathcal B}=(c_1,c_2)$ nghĩa là: đi $c_1$ bước theo $\mathbf b_1$, rồi $c_2$ bước theo $\mathbf b_2$.
+- Put the basis vectors into the columns of $P_{\mathcal B}$.
+~ Xếp các vector cơ sở vào cột của $P_{\mathcal B}$.
+- Then
+~ Khi đó
 $$\mathbf x=P_{\mathcal B}\{\mathbf x\}_{\mathcal B},\qquad \{\mathbf x\}_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x$$
 >h Point and address are two things ~ Điểm và địa chỉ là hai thứ khác nhau
-The point $\mathbf x$ does not move. Only its description changes, like a house whose address you give from the station or from the church. The numbers $(4,3)$ are the address in the standard basis, $(1,2)$ is the address of the same point in $\mathcal B$.
-~ Điểm $\mathbf x$ không hề dời đi. Chỉ cách mô tả nó thay đổi, như một ngôi nhà được chỉ đường từ nhà ga hay từ nhà thờ. Hai số $(4,3)$ là địa chỉ trong cơ sở chuẩn, $(1,2)$ là địa chỉ của cùng điểm đó trong $\mathcal B$.
+- The point $\mathbf x$ does not move.
+~ Điểm $\mathbf x$ không hề dời đi.
+- Only its description changes, like a house whose address you give from the station or from the church.
+~ Chỉ cách mô tả nó thay đổi, như một ngôi nhà được chỉ đường từ nhà ga hay từ nhà thờ.
+- The numbers $(4,3)$ are the address in the standard basis, $(1,2)$ is the address of the same point in $\mathcal B$.
+~ Hai số $(4,3)$ là địa chỉ trong cơ sở chuẩn, $(1,2)$ là địa chỉ của cùng điểm đó trong $\mathcal B$.
 >h Why $P_{\mathcal B}$ has the basis in its columns ~ Vì sao $P_{\mathcal B}$ có cơ sở nằm ở các cột
-“Walk $c_1$ steps of $\mathbf b_1$ and $c_2$ steps of $\mathbf b_2$” is $c_1\mathbf b_1+c_2\mathbf b_2$. A matrix times a vector mixes the columns, so this is $P_{\mathcal B}$ times $(c_1,c_2)$. Going the other way means solving that system. The columns are independent, so $P_{\mathcal B}^{-1}$ exists, and every point has exactly one address.
-~ “Đi $c_1$ bước theo $\mathbf b_1$ và $c_2$ bước theo $\mathbf b_2$” là $c_1\mathbf b_1+c_2\mathbf b_2$. Ma trận nhân vector là trộn các cột, nên đó là $P_{\mathcal B}$ nhân $(c_1,c_2)$. Đi chiều ngược lại nghĩa là giải hệ đó. Các cột độc lập nên $P_{\mathcal B}^{-1}$ tồn tại, và mỗi điểm có đúng một địa chỉ.
+- “Walk $c_1$ steps of $\mathbf b_1$ and $c_2$ steps of $\mathbf b_2$” is $c_1\mathbf b_1+c_2\mathbf b_2$.
+~ “Đi $c_1$ bước theo $\mathbf b_1$ và $c_2$ bước theo $\mathbf b_2$” là $c_1\mathbf b_1+c_2\mathbf b_2$.
+- A matrix times a vector mixes the columns, so this is $P_{\mathcal B}$ times $(c_1,c_2)$.
+~ Ma trận nhân vector là trộn các cột, nên đó là $P_{\mathcal B}$ nhân $(c_1,c_2)$.
+- Going the other way means solving that system.
+~ Đi chiều ngược lại nghĩa là giải hệ đó.
+- The columns are independent, so $P_{\mathcal B}^{-1}$ exists, and every point has exactly one address.
+~ Các cột độc lập nên $P_{\mathcal B}^{-1}$ tồn tại, và mỗi điểm có đúng một địa chỉ.
 >h Why bother? ~ Làm vậy để làm gì?
-In a well chosen basis a hard problem becomes simple. In a basis of eigenvectors a matrix only stretches. In a perpendicular basis the coordinates need no system at all.
-~ Trong một cơ sở chọn khéo, bài khó trở nên đơn giản. Trong cơ sở gồm các vector riêng, ma trận chỉ kéo giãn. Trong cơ sở vuông góc, tìm tọa độ không cần giải hệ.
+- In a well chosen basis a hard problem becomes simple.
+~ Trong một cơ sở chọn khéo, bài khó trở nên đơn giản.
+- In a basis of eigenvectors a matrix only stretches.
+~ Trong cơ sở gồm các vector riêng, ma trận chỉ kéo giãn.
+- In a perpendicular basis the coordinates need no system at all.
+~ Trong cơ sở vuông góc, tìm tọa độ không cần giải hệ.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. To find the coordinates of $(4,3)$, solve $2c_1+c_2=4$ and $c_1+c_2=3$. Subtract: $c_1=1$, so $c_2=2$. Walk it: $(2,1)+2\,(1,1)=(4,3)$.
-~ **Tính tay.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. Muốn tìm tọa độ của $(4,3)$, giải $2c_1+c_2=4$ và $c_1+c_2=3$. Trừ đi: $c_1=1$, nên $c_2=2$. Đi thử: $(2,1)+2\,(1,1)=(4,3)$.
+- **By hand.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$.
+~ **Tính tay.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$.
+- To find the coordinates of $(4,3)$, solve $2c_1+c_2=4$ and $c_1+c_2=3$.
+~ Muốn tìm tọa độ của $(4,3)$, giải $2c_1+c_2=4$ và $c_1+c_2=3$.
+- Subtract: $c_1=1$, so $c_2=2$.
+~ Trừ đi: $c_1=1$, nên $c_2=2$.
+- Walk it: $(2,1)+2\,(1,1)=(4,3)$.
+~ Đi thử: $(2,1)+2\,(1,1)=(4,3)$.
 >trap $P_{\mathcal B}$ goes **from** $\mathcal B$ **to** standard, although it is built from standard numbers. Test with $(1,0)$: the output is $\mathbf b_1$, a standard vector.
 ~ $P_{\mathcal B}$ đi **từ** $\mathcal B$ **sang** tọa độ chuẩn, dù nó được viết bằng số chuẩn. Thử với $(1,0)$: kết quả là $\mathbf b_1$, một vector chuẩn.
 @fig basis {v:{b1:[2,1],b2:[1,1],x:[4,3]},drag:['x']}
@@ -654,27 +1014,43 @@ In a well chosen basis a hard problem becomes simple. In a basis of eigenvectors
 ~ $2(2,1)+1(1,1)=(5,3)$. Dùng $P_{\mathcal B}^{-1}$ để đi ngược lại: $\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$.
 
 ## m9-similar | The same motion looks simple in a good basis | Cùng một phép biến hình, chọn cơ sở tốt thì nhìn rất đơn giản
-A motion with matrix $A$ has the matrix $B=P^{-1}AP$ in the basis $P$. Read from right to left: to standard, move, back to $\mathcal B$.
-~ Phép biến hình có ma trận $A$ sẽ có ma trận $B=P^{-1}AP$ trong cơ sở $P$. Đọc từ phải sang trái: đổi sang chuẩn, biến hình, đổi về $\mathcal B$.
+A motion with matrix $A$ has the matrix $B=P^{-1}AP$ in the basis $P$.
+~ Phép biến hình có ma trận $A$ sẽ có ma trận $B=P^{-1}AP$ trong cơ sở $P$.
+- Read from right to left: to standard, move, back to $\mathcal B$.
+~ Đọc từ phải sang trái: đổi sang chuẩn, biến hình, đổi về $\mathcal B$.
 >h Why the formula has three parts ~ Vì sao công thức có ba phần
-You want a matrix $B$ that takes $\mathcal B$-coordinates and returns $\mathcal B$-coordinates. But you only know the motion in standard coordinates. So:
-~ Bạn muốn ma trận $B$ nhận tọa độ $\mathcal B$ và trả về tọa độ $\mathcal B$. Nhưng bạn chỉ biết chuyển động trong tọa độ chuẩn. Vì vậy:
+- You want a matrix $B$ that takes $\mathcal B$-coordinates and returns $\mathcal B$-coordinates.
+~ Bạn muốn ma trận $B$ nhận tọa độ $\mathcal B$ và trả về tọa độ $\mathcal B$.
+- But you only know the motion in standard coordinates.
+~ Nhưng bạn chỉ biết chuyển động trong tọa độ chuẩn.
+So:
+~ Vì vậy:
 #. $P$ translates the $\mathcal B$-address into the standard address.
 ~ $P$ dịch địa chỉ $\mathcal B$ sang địa chỉ chuẩn.
 #. $A$ performs the motion there.
 ~ $A$ thực hiện chuyển động ở đó.
 #. $P^{-1}$ translates the result back into $\mathcal B$.
 ~ $P^{-1}$ dịch kết quả trở lại $\mathcal B$.
-Diagonalization is the special case where $\mathcal B$ consists of eigenvectors. Then $B=D$.
-~ Chéo hóa là trường hợp đặc biệt khi $\mathcal B$ gồm các vector riêng. Khi đó $B=D$.
+- Diagonalization is the special case where $\mathcal B$ consists of eigenvectors.
+~ Chéo hóa là trường hợp đặc biệt khi $\mathcal B$ gồm các vector riêng.
+- Then $B=D$.
+~ Khi đó $B=D$.
 >h Why similar matrices share so much ~ Vì sao ma trận đồng dạng có nhiều điểm chung
-$\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$. The characteristic polynomial is a determinant of this kind too, so the eigenvalues agree. The **eigenvectors** do not: they are the same arrows, but with different addresses.
-~ $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$. Đa thức đặc trưng cũng là một định thức kiểu này, nên trị riêng trùng nhau. Còn **vector riêng** thì không: chúng là cùng các mũi tên, nhưng địa chỉ khác nhau.
-**Example: reflect across the line $y=2x$.** Choose $\mathbf b_1=(1,2)$ on the line and $\mathbf b_2=(-2,1)$ across it. The first stays, the second flips, so $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ and
-~ **Ví dụ: phản xạ qua đường $y=2x$.** Chọn $\mathbf b_1=(1,2)$ nằm trên đường và $\mathbf b_2=(-2,1)$ vuông góc với nó. Cái đầu đứng yên, cái sau bị lật, nên $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ và
+- $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$.
+~ $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$.
+- The characteristic polynomial is a determinant of this kind too, so the eigenvalues agree.
+~ Đa thức đặc trưng cũng là một định thức kiểu này, nên trị riêng trùng nhau.
+- The **eigenvectors** do not: they are the same arrows, but with different addresses.
+~ Còn **vector riêng** thì không: chúng là cùng các mũi tên, nhưng địa chỉ khác nhau.
+- **Example: reflect across the line $y=2x$.** Choose $\mathbf b_1=(1,2)$ on the line and $\mathbf b_2=(-2,1)$ across it.
+~ **Ví dụ: phản xạ qua đường $y=2x$.** Chọn $\mathbf b_1=(1,2)$ nằm trên đường và $\mathbf b_2=(-2,1)$ vuông góc với nó.
+- The first stays, the second flips, so $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ and
+~ Cái đầu đứng yên, cái sau bị lật, nên $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ và
 $$A=PBP^{-1}=\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$$
-$A$ and $B$ are **similar**. They share determinant, trace, rank and eigenvalues, because they describe the same motion.
-~ $A$ và $B$ **đồng dạng (similar)**. Chúng có chung định thức, vết, hạng và trị riêng, vì cùng mô tả một phép biến hình.
+- $A$ and $B$ are **similar**.
+~ $A$ và $B$ **đồng dạng (similar)**.
+- They share determinant, trace, rank and eigenvalues, because they describe the same motion.
+~ Chúng có chung định thức, vết, hạng và trị riêng, vì cùng mô tả một phép biến hình.
 @fig warp {v:{p:[-.6,.8],q:[.8,.6],t:0,view:[.4,1,6.6,4.6]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A=\begin{bmatrix}-0.6&0.8\\0.8&0.6\end{bmatrix}\qquad\det A=-1\text{: a flip}`}
 
 ## m9-prac | Practice | Luyện tập
@@ -704,12 +1080,18 @@ $A$ and $B$ are **similar**. They share determinant, trace, rank and eigenvalues
 ~ Kiểm tra: $P^2=P$, vì chiếu hai lần không đổi gì thêm, và vết bằng $1$, đúng số chiều của đường thẳng.
 
 ## m10-flow | In a network, flow in equals flow out | Trong mạng lưới, dòng vào bằng dòng ra
-Write one equation for every junction. Free variables are **loops**: extra flow that runs in a circle without anybody noticing outside.
-~ Viết một phương trình cho mỗi nút. Ẩn tự do là các **vòng lặp**: dòng chảy thêm chạy vòng tròn mà bên ngoài không nhận ra.
-Here 100 cars enter at $A$ and leave at $D$. With $x_1=t$ on the road $A\to B$, everything else follows.
-~ Ở đây 100 xe vào ở $A$ và ra ở $D$. Đặt $x_1=t$ trên đường $A\to B$ thì mọi đường khác suy ra theo.
-The mathematics allows any $t$. The real world adds limits: one-way streets need $x_i\ge0$, and that gives $20\le t\le100$ here.
-~ Toán học cho phép $t$ bất kỳ. Thực tế thêm giới hạn: đường một chiều cần $x_i\ge0$, nên ở đây $20\le t\le100$.
+Write one equation for every junction.
+~ Viết một phương trình cho mỗi nút.
+- Free variables are **loops**: extra flow that runs in a circle without anybody noticing outside.
+~ Ẩn tự do là các **vòng lặp**: dòng chảy thêm chạy vòng tròn mà bên ngoài không nhận ra.
+- Here 100 cars enter at $A$ and leave at $D$.
+~ Ở đây 100 xe vào ở $A$ và ra ở $D$.
+- With $x_1=t$ on the road $A\to B$, everything else follows.
+~ Đặt $x_1=t$ trên đường $A\to B$ thì mọi đường khác suy ra theo.
+- The mathematics allows any $t$.
+~ Toán học cho phép $t$ bất kỳ.
+- The real world adds limits: one-way streets need $x_i\ge0$, and that gives $20\le t\le100$ here.
+~ Thực tế thêm giới hạn: đường một chiều cần $x_i\ge0$, nên ở đây $20\le t\le100$.
 >h How to set up the system ~ Lập hệ thế nào
 #. Draw an arrow for every road and give each unknown flow a name. If you guess the direction wrong, the number simply comes out negative.
 ~ Vẽ mũi tên cho mỗi con đường và đặt tên cho mỗi lưu lượng chưa biết. Nếu đoán sai chiều, con số chỉ đơn giản ra âm.
@@ -720,35 +1102,73 @@ The mathematics allows any $t$. The real world adds limits: one-way streets need
 #. Add the limits of the real world, such as $x_i\ge0$.
 ~ Thêm các giới hạn của đời thật, như $x_i\ge0$.
 >h Why one equation is always too many ~ Vì sao luôn thừa một phương trình
-Add up the equations of all junctions. Every inner road leaves one junction and enters another, so it cancels, and only “total in $=$ total out” is left. So the last equation follows from the others, and one zero row appears in the reduction.
-~ Cộng phương trình của mọi nút lại. Mỗi con đường bên trong rời một nút và vào một nút khác nên triệt tiêu, chỉ còn “tổng vào $=$ tổng ra”. Vậy phương trình cuối suy ra được từ các phương trình kia, và khi khử sẽ xuất hiện một dòng 0.
+- Add up the equations of all junctions.
+~ Cộng phương trình của mọi nút lại.
+- Every inner road leaves one junction and enters another, so it cancels, and only “total in $=$ total out” is left.
+~ Mỗi con đường bên trong rời một nút và vào một nút khác nên triệt tiêu, chỉ còn “tổng vào $=$ tổng ra”.
+- So the last equation follows from the others, and one zero row appears in the reduction.
+~ Vậy phương trình cuối suy ra được từ các phương trình kia, và khi khử sẽ xuất hiện một dòng 0.
 >h Worked example ~ Ví dụ tính tay
-**Junction by junction**, with $t=60$. At $A$: 100 come in, 60 go to $B$, so 40 go to $C$. At $B$: 60 come in, 20 go to $C$, so 40 go to $D$. At $C$: $40+20=60$ go to $D$. At $D$: $40+60=100$ leave. It fits.
-~ **Từng nút một**, với $t=60$. Tại $A$: 100 xe vào, 60 xe sang $B$, nên 40 xe sang $C$. Tại $B$: 60 xe vào, 20 xe sang $C$, nên 40 xe sang $D$. Tại $C$: $40+20=60$ xe sang $D$. Tại $D$: $40+60=100$ xe ra. Khớp.
+- **Junction by junction**, with $t=60$.
+~ **Từng nút một**, với $t=60$.
+- At $A$: 100 come in, 60 go to $B$, so 40 go to $C$.
+~ Tại $A$: 100 xe vào, 60 xe sang $B$, nên 40 xe sang $C$.
+- At $B$: 60 come in, 20 go to $C$, so 40 go to $D$.
+~ Tại $B$: 60 xe vào, 20 xe sang $C$, nên 40 xe sang $D$.
+- At $C$: $40+20=60$ go to $D$.
+~ Tại $C$: $40+20=60$ xe sang $D$.
+- At $D$: $40+60=100$ leave.
+~ Tại $D$: $40+60=100$ xe ra.
+- It fits.
+~ Khớp.
 @fig graph {o:{mode:'none',dir:1,n:{A:[-3.8,0],B:[0,2],C:[0,-2],D:[3.8,0]},e:[['A','B'],['A','C'],['B','D'],['C','D'],['B','C']],el:(e,v)=>{const t=v.t;return{AB:n(t),AC:n(100-t),BC:'20',BD:n(t-20),CD:n(120-t)}[e[0]+e[1]]},q:v=>v.t<20?R`\og{B\to D\text{ would be negative}}`:R`\text{into }B:${n(v.t)}\qquad\text{out of }B:20+${n(v.t-20)}`,ctl:[['t','$t$',0,100,5]]},v:{t:60}}
 
 ## m10-markov | A Markov chain settles at an eigenvector | Xích Markov ổn định ở một vector riêng
-Column $j$ of $P$ says where the people of state $j$ go next, so every column adds up to 1. One step is one matrix product: $\mathbf x_{k+1}=P\mathbf x_k$.
-~ Cột $j$ của $P$ cho biết người ở trạng thái $j$ đi đâu tiếp, nên mỗi cột cộng lại bằng 1. Mỗi bước là một phép nhân ma trận: $\mathbf x_{k+1}=P\mathbf x_k$.
-The **steady state** does not move: $P\mathbf q=\mathbf q$. It is the eigenvector for $\lambda=1$, scaled so that its entries add up to 1. All other parts have $|\lambda|<1$ and die out.
-~ **Trạng thái dừng (steady state)** không thay đổi: $P\mathbf q=\mathbf q$. Đó là vector riêng ứng với $\lambda=1$, chia tỉ lệ để tổng bằng 1. Các phần khác có $|\lambda|<1$ nên tắt dần.
+Column $j$ of $P$ says where the people of state $j$ go next, so every column adds up to 1.
+~ Cột $j$ của $P$ cho biết người ở trạng thái $j$ đi đâu tiếp, nên mỗi cột cộng lại bằng 1.
+- One step is one matrix product: $\mathbf x_{k+1}=P\mathbf x_k$.
+~ Mỗi bước là một phép nhân ma trận: $\mathbf x_{k+1}=P\mathbf x_k$.
+- The **steady state** does not move: $P\mathbf q=\mathbf q$.
+~ **Trạng thái dừng (steady state)** không thay đổi: $P\mathbf q=\mathbf q$.
+- It is the eigenvector for $\lambda=1$, scaled so that its entries add up to 1.
+~ Đó là vector riêng ứng với $\lambda=1$, chia tỉ lệ để tổng bằng 1.
+- All other parts have $|\lambda|<1$ and die out.
+~ Các phần khác có $|\lambda|<1$ nên tắt dần.
 $$\begin{bmatrix}0.9&0.5\\0.1&0.5\end{bmatrix}\mathbf q=\mathbf q\ \Rightarrow\ \mathbf q=\left(\tfrac56,\tfrac16\right)$$
-PageRank is the same idea: a page is important if important pages link to it.
+- PageRank is the same idea: a page is important if important pages link to it.
 ~ PageRank là đúng ý tưởng này: một trang quan trọng nếu các trang quan trọng trỏ link tới nó.
 >h What makes a matrix a Markov matrix ~ Điều gì làm một ma trận thành ma trận Markov
-All entries are at least 0, and every column adds up to 1: everybody goes somewhere, nobody is lost. The state $\mathbf x_k$ is a **probability vector**, the shares in each state after $k$ steps. The next step depends only on where you are now, not on how you got there. This is the **Markov property**.
-~ Mọi phần tử ít nhất bằng 0, và mỗi cột cộng lại bằng 1: ai cũng đi tới đâu đó, không ai biến mất. Trạng thái $\mathbf x_k$ là **vector xác suất**, tức tỉ lệ ở mỗi trạng thái sau $k$ bước. Bước tiếp theo chỉ phụ thuộc bạn đang ở đâu, không phụ thuộc bạn đã tới đó bằng cách nào. Đây là **tính chất Markov**.
+- All entries are at least 0, and every column adds up to 1: everybody goes somewhere, nobody is lost.
+~ Mọi phần tử ít nhất bằng 0, và mỗi cột cộng lại bằng 1: ai cũng đi tới đâu đó, không ai biến mất.
+- The state $\mathbf x_k$ is a **probability vector**, the shares in each state after $k$ steps.
+~ Trạng thái $\mathbf x_k$ là **vector xác suất**, tức tỉ lệ ở mỗi trạng thái sau $k$ bước.
+- The next step depends only on where you are now, not on how you got there.
+~ Bước tiếp theo chỉ phụ thuộc bạn đang ở đâu, không phụ thuộc bạn đã tới đó bằng cách nào.
+- This is the **Markov property**.
+~ Đây là **tính chất Markov**.
 >h Why $\lambda=1$ is always there ~ Vì sao luôn có $\lambda=1$
-The columns of $P-I$ add up to $1-1=0$. So its rows are dependent, the determinant is 0, and 1 is an eigenvalue. If some power of $P$ has only positive entries, this steady state is unique, and the chain runs into it from **every** start.
-~ Các cột của $P-I$ cộng lại bằng $1-1=0$. Vậy các dòng của nó phụ thuộc, định thức bằng 0, và 1 là trị riêng. Nếu một lũy thừa nào đó của $P$ có mọi phần tử dương thì trạng thái dừng này là duy nhất, và chuỗi tiến về đó từ **mọi** điểm xuất phát.
+- The columns of $P-I$ add up to $1-1=0$.
+~ Các cột của $P-I$ cộng lại bằng $1-1=0$.
+- So its rows are dependent, the determinant is 0, and 1 is an eigenvalue.
+~ Vậy các dòng của nó phụ thuộc, định thức bằng 0, và 1 là trị riêng.
+- If some power of $P$ has only positive entries, this steady state is unique, and the chain runs into it from **every** start.
+~ Nếu một lũy thừa nào đó của $P$ có mọi phần tử dương thì trạng thái dừng này là duy nhất, và chuỗi tiến về đó từ **mọi** điểm xuất phát.
 >h How to find it ~ Tìm nó thế nào
 #. Solve $(P-I)\mathbf q=\mathbf 0$. Here $-0.1q_1+0.5q_2=0$, so $q_1=5q_2$.
 ~ Giải $(P-I)\mathbf q=\mathbf 0$. Ở đây $-0.1q_1+0.5q_2=0$, nên $q_1=5q_2$.
 #. Choose the multiple whose entries add up to 1: $\left(\frac56,\frac16\right)$.
 ~ Chọn bội có tổng các thành phần bằng 1: $\left(\frac56,\frac16\right)$.
 >h Worked example ~ Ví dụ tính tay
-**The first steps by hand.** Start with everybody in B: $(0,\,1)$. After one step: $(0.5,\,0.5)$. After two: $0.9\cdot0.5+0.5\cdot0.5=0.7$, so $(0.7,\,0.3)$. After three: $(0.78,\,0.22)$. It creeps towards $(0.833,\,0.167)$.
-~ **Vài bước đầu tính tay.** Lúc đầu mọi người ở B: $(0,\,1)$. Sau một bước: $(0.5,\,0.5)$. Sau hai bước: $0.9\cdot0.5+0.5\cdot0.5=0.7$, nên $(0.7,\,0.3)$. Sau ba bước: $(0.78,\,0.22)$. Nó tiến dần tới $(0.833,\,0.167)$.
+- **The first steps by hand.** Start with everybody in B: $(0,\,1)$.
+~ **Vài bước đầu tính tay.** Lúc đầu mọi người ở B: $(0,\,1)$.
+- After one step: $(0.5,\,0.5)$.
+~ Sau một bước: $(0.5,\,0.5)$.
+- After two: $0.9\cdot0.5+0.5\cdot0.5=0.7$, so $(0.7,\,0.3)$.
+~ Sau hai bước: $0.9\cdot0.5+0.5\cdot0.5=0.7$, nên $(0.7,\,0.3)$.
+- After three: $(0.78,\,0.22)$.
+~ Sau ba bước: $(0.78,\,0.22)$.
+- It creeps towards $(0.833,\,0.167)$.
+~ Nó tiến dần tới $(0.833,\,0.167)$.
 @fig mk
 @ok v.k>9 ;; {k:12}
 >g Run the chain until it stops changing. Everybody starts in state B.
@@ -757,23 +1177,49 @@ The columns of $P-I$ add up to $1-1=0$. So its rows are dependent, the determina
 ~ Khoảng cách tới trạng thái dừng co lại $\lambda_2=0.4$ lần sau mỗi bước, vì hai trị riêng là 1 và $0.9+0.5-1=0.4$.
 
 ## m10-lp | In a linear program the best point is a corner | Trong quy hoạch tuyến tính, điểm tốt nhất là một đỉnh
-Maximize the profit $3x+4y$ with $x+y\le6$, $x+3y\le12$, $x,y\ge0$. The limits cut out a polygon. Lines of equal profit are parallel, so push one outward until it leaves the region. The last contact is a corner.
-~ Tối đa lợi nhuận $3x+4y$ với $x+y\le6$, $x+3y\le12$, $x,y\ge0$. Các giới hạn cắt ra một đa giác. Các đường cùng lợi nhuận song song với nhau, nên đẩy đường ra ngoài tới khi nó rời khỏi miền. Chỗ chạm cuối cùng là một đỉnh.
+Maximize the profit $3x+4y$ with $x+y\le6$, $x+3y\le12$, $x,y\ge0$.
+~ Tối đa lợi nhuận $3x+4y$ với $x+y\le6$, $x+3y\le12$, $x,y\ge0$.
+- The limits cut out a polygon.
+~ Các giới hạn cắt ra một đa giác.
+- Lines of equal profit are parallel, so push one outward until it leaves the region.
+~ Các đường cùng lợi nhuận song song với nhau, nên đẩy đường ra ngoài tới khi nó rời khỏi miền.
+- The last contact is a corner.
+~ Chỗ chạm cuối cùng là một đỉnh.
 #. Draw the region. Each corner is a $2\times2$ system.
 ~ Vẽ miền. Mỗi đỉnh là một hệ $2\times2$.
 #. Test every corner in the goal and compare.
 ~ Thay từng đỉnh vào hàm mục tiêu rồi so sánh.
 >h The words ~ Các từ dùng trong bài
-The function to maximize, $3x+4y$, is the **objective**. The limits are the **constraints**. All points that satisfy every constraint form the **feasible region**. Because the constraints are linear, its borders are straight lines and it has no dents: with two points it also contains the segment between them (**convex**).
-~ Hàm cần cực đại, $3x+4y$, là **hàm mục tiêu (objective)**. Các giới hạn là **ràng buộc (constraints)**. Mọi điểm thỏa tất cả ràng buộc tạo thành **miền khả thi (feasible region)**. Vì ràng buộc là tuyến tính, biên của nó là các đường thẳng và nó không có chỗ lõm: chứa hai điểm thì chứa cả đoạn nối chúng (**lồi**).
+- The function to maximize, $3x+4y$, is the **objective**.
+~ Hàm cần cực đại, $3x+4y$, là **hàm mục tiêu (objective)**.
+- The limits are the **constraints**.
+~ Các giới hạn là **ràng buộc (constraints)**.
+- All points that satisfy every constraint form the **feasible region**.
+~ Mọi điểm thỏa tất cả ràng buộc tạo thành **miền khả thi (feasible region)**.
+- Because the constraints are linear, its borders are straight lines and it has no dents: with two points it also contains the segment between them (**convex**).
+~ Vì ràng buộc là tuyến tính, biên của nó là các đường thẳng và nó không có chỗ lõm: chứa hai điểm thì chứa cả đoạn nối chúng (**lồi**).
 >h Why a corner wins ~ Vì sao góc luôn thắng
-Stand at any point that is not a corner. Then you can walk a little in some direction **and** in the opposite direction without leaving the region. The profit is linear, so in one of the two directions it rises, or it stays the same. So you never lose by walking on until you hit a corner.
-~ Đứng ở một điểm không phải góc. Khi đó bạn đi được một chút theo một hướng **và** cả hướng ngược lại mà không ra khỏi miền. Lợi nhuận là tuyến tính, nên theo một trong hai hướng nó tăng, hoặc giữ nguyên. Vậy cứ đi tiếp tới khi chạm một góc thì không bao giờ thiệt.
-If the profit lines are parallel to an edge, the whole edge is optimal, corners included. If the region goes on forever, there may be no maximum. If it is empty, the constraints contradict each other.
-~ Nếu đường đồng lợi nhuận song song với một cạnh thì cả cạnh đó tối ưu, gồm cả hai góc. Nếu miền kéo dài vô tận thì có thể không có cực đại. Nếu miền rỗng thì các ràng buộc mâu thuẫn nhau.
+- Stand at any point that is not a corner.
+~ Đứng ở một điểm không phải góc.
+- Then you can walk a little in some direction **and** in the opposite direction without leaving the region.
+~ Khi đó bạn đi được một chút theo một hướng **và** cả hướng ngược lại mà không ra khỏi miền.
+- The profit is linear, so in one of the two directions it rises, or it stays the same.
+~ Lợi nhuận là tuyến tính, nên theo một trong hai hướng nó tăng, hoặc giữ nguyên.
+- So you never lose by walking on until you hit a corner.
+~ Vậy cứ đi tiếp tới khi chạm một góc thì không bao giờ thiệt.
+- If the profit lines are parallel to an edge, the whole edge is optimal, corners included.
+~ Nếu đường đồng lợi nhuận song song với một cạnh thì cả cạnh đó tối ưu, gồm cả hai góc.
+- If the region goes on forever, there may be no maximum.
+~ Nếu miền kéo dài vô tận thì có thể không có cực đại.
+- If it is empty, the constraints contradict each other.
+~ Nếu miền rỗng thì các ràng buộc mâu thuẫn nhau.
 >h Worked example ~ Ví dụ tính tay
-**Test the corners.** $(0,0)$ gives 0, $(6,0)$ gives 18, $(0,4)$ gives 16. The last corner is where both limits meet: $x+y=6$ and $x+3y=12$, subtract, $2y=6$, so $(3,3)$ with $9+12=21$. That is the best.
-~ **Thử các góc.** $(0,0)$ cho 0, $(6,0)$ cho 18, $(0,4)$ cho 16. Góc cuối là chỗ hai giới hạn gặp nhau: $x+y=6$ và $x+3y=12$, trừ đi, $2y=6$, nên $(3,3)$ với $9+12=21$. Đó là góc tốt nhất.
+- **Test the corners.** $(0,0)$ gives 0, $(6,0)$ gives 18, $(0,4)$ gives 16.
+~ **Thử các góc.** $(0,0)$ cho 0, $(6,0)$ cho 18, $(0,4)$ cho 16.
+- The last corner is where both limits meet: $x+y=6$ and $x+3y=12$, subtract, $2y=6$, so $(3,3)$ with $9+12=21$.
+~ Góc cuối là chỗ hai giới hạn gặp nhau: $x+y=6$ và $x+3y=12$, trừ đi, $2y=6$, nên $(3,3)$ với $9+12=21$.
+- That is the best.
+~ Đó là góc tốt nhất.
 @fig lp
 @ok near(v.z,21) ;; {z:21}
 >g Push the gold line as far out as possible while it still touches the region.
@@ -782,19 +1228,41 @@ If the profit lines are parallel to an edge, the whole edge is optimal, corners 
 ~ Tại $(3,3)$: $3\cdot3+4\cdot3=21$. Đỉnh này là giao của $x+y=6$ và $x+3y=12$. Cả hai giới hạn đều dùng hết.
 
 ## m10-homog | A third coordinate turns a shift into a matrix | Thêm tọa độ thứ ba để biến phép tịnh tiến thành ma trận
-A $2\times2$ matrix can never move the origin. Computer graphics adds a 1 to every point, $(x,y)\to(x,y,1)$, and shifts become products:
-~ Ma trận $2\times2$ không bao giờ dời được gốc tọa độ. Đồ họa máy tính thêm số 1 vào mỗi điểm, $(x,y)\to(x,y,1)$, và phép tịnh tiến thành phép nhân:
+A $2\times2$ matrix can never move the origin.
+~ Ma trận $2\times2$ không bao giờ dời được gốc tọa độ.
+Computer graphics adds a 1 to every point, $(x,y)\to(x,y,1)$, and shifts become products:
+~ Đồ họa máy tính thêm số 1 vào mỗi điểm, $(x,y)\to(x,y,1)$, và phép tịnh tiến thành phép nhân:
 $$\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix}$$
-To rotate about a point $\mathbf p$ instead of the origin: shift $\mathbf p$ to the origin, rotate, shift back. As a product it is $T\,R\,T^{-1}$, read from right to left.
-~ Muốn quay quanh điểm $\mathbf p$ thay vì gốc: dời $\mathbf p$ về gốc, quay, rồi dời trả lại. Viết thành tích là $T\,R\,T^{-1}$, đọc từ phải sang trái.
+- To rotate about a point $\mathbf p$ instead of the origin: shift $\mathbf p$ to the origin, rotate, shift back.
+~ Muốn quay quanh điểm $\mathbf p$ thay vì gốc: dời $\mathbf p$ về gốc, quay, rồi dời trả lại.
+- As a product it is $T\,R\,T^{-1}$, read from right to left.
+~ Viết thành tích là $T\,R\,T^{-1}$, đọc từ phải sang trái.
 >h Why the extra 1 works ~ Vì sao thêm số 1 lại được
-In the first row the 1 of the point meets the $a$ of the matrix, so $a$ is added to $x$. In three dimensions this is a shear, a truly linear motion. It moves the plane “height 1” sideways, and we look only at that plane. So there is no contradiction with “a matrix keeps the origin”: the origin $(0,0,0)$ stays, but our point $(0,0)$ is written $(0,0,1)$, and that one moves.
-~ Ở dòng đầu, số 1 của điểm gặp $a$ của ma trận, nên $a$ được cộng vào $x$. Trong ba chiều, đây là phép trượt, một chuyển động tuyến tính thật sự. Nó đẩy ngang mặt phẳng “độ cao 1”, và ta chỉ nhìn mặt phẳng đó. Vậy không mâu thuẫn với “ma trận giữ gốc tọa độ”: gốc $(0,0,0)$ đứng yên, nhưng điểm $(0,0)$ của ta được viết là $(0,0,1)$, và điểm này thì dời.
-Any $2\times2$ matrix fits into the upper left corner. So turning, stretching and shifting all have the same form, and a long chain of motions becomes **one** $3\times3$ matrix. A graphics card computes it once and applies it to millions of points.
-~ Ma trận $2\times2$ nào cũng đặt vừa vào góc trên bên trái. Vì vậy quay, kéo giãn và tịnh tiến đều có cùng một dạng, và một chuỗi dài chuyển động thành **một** ma trận $3\times3$. Card đồ họa tính nó một lần rồi áp dụng cho hàng triệu điểm.
+- In the first row the 1 of the point meets the $a$ of the matrix, so $a$ is added to $x$.
+~ Ở dòng đầu, số 1 của điểm gặp $a$ của ma trận, nên $a$ được cộng vào $x$.
+- In three dimensions this is a shear, a truly linear motion.
+~ Trong ba chiều, đây là phép trượt, một chuyển động tuyến tính thật sự.
+- It moves the plane “height 1” sideways, and we look only at that plane.
+~ Nó đẩy ngang mặt phẳng “độ cao 1”, và ta chỉ nhìn mặt phẳng đó.
+- So there is no contradiction with “a matrix keeps the origin”: the origin $(0,0,0)$ stays, but our point $(0,0)$ is written $(0,0,1)$, and that one moves.
+~ Vậy không mâu thuẫn với “ma trận giữ gốc tọa độ”: gốc $(0,0,0)$ đứng yên, nhưng điểm $(0,0)$ của ta được viết là $(0,0,1)$, và điểm này thì dời.
+- Any $2\times2$ matrix fits into the upper left corner.
+~ Ma trận $2\times2$ nào cũng đặt vừa vào góc trên bên trái.
+- So turning, stretching and shifting all have the same form, and a long chain of motions becomes **one** $3\times3$ matrix.
+~ Vì vậy quay, kéo giãn và tịnh tiến đều có cùng một dạng, và một chuỗi dài chuyển động thành **một** ma trận $3\times3$.
+- A graphics card computes it once and applies it to millions of points.
+~ Card đồ họa tính nó một lần rồi áp dụng cho hàng triệu điểm.
 >h Worked example ~ Ví dụ tính tay
-**With numbers.** Shift by $a=3$, $b=1$. The point $(2,5)$ becomes $(2,5,1)$. First row: $1\cdot2+0\cdot5+3\cdot1=5$. Second row: $0\cdot2+1\cdot5+1\cdot1=6$. The point is now $(5,6)$.
-~ **Bằng số.** Tịnh tiến theo $a=3$, $b=1$. Điểm $(2,5)$ thành $(2,5,1)$. Dòng đầu: $1\cdot2+0\cdot5+3\cdot1=5$. Dòng hai: $0\cdot2+1\cdot5+1\cdot1=6$. Điểm mới là $(5,6)$.
+- **With numbers.** Shift by $a=3$, $b=1$.
+~ **Bằng số.** Tịnh tiến theo $a=3$, $b=1$.
+- The point $(2,5)$ becomes $(2,5,1)$.
+~ Điểm $(2,5)$ thành $(2,5,1)$.
+- First row: $1\cdot2+0\cdot5+3\cdot1=5$.
+~ Dòng đầu: $1\cdot2+0\cdot5+3\cdot1=5$.
+- Second row: $0\cdot2+1\cdot5+1\cdot1=6$.
+~ Dòng hai: $0\cdot2+1\cdot5+1\cdot1=6$.
+- The point is now $(5,6)$.
+~ Điểm mới là $(5,6)$.
 @fig homog
 @ok v.t>2.97 ;; {t:3}
 >g Turn the F about the gold point. Move through the three stages.

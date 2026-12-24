@@ -61,10 +61,19 @@ for fn in sorted(glob.glob('content/*.txt')):
             a=two(L[3:]);cur['b'].append(['h',*a]);last=None
             if not a[1]: err(where,'heading without VI',L)
             continue
+        if L.startswith('>v '):
+            a=two(L[3:]);cur['b'].append(['v',*a]);last=None
+            if not a[1]: err(where,'fold without VI',L)
+            continue
+        if L.startswith('>f '):
+            cur['b'].append(['f',[two(x) for x in re.split(r'\s\|\s',L[3:])]]);last=None;continue
+        if L.startswith('>q '):
+            a=re.split(r'\s\|\s',L[3:]);cur['b'].append(['q',two(a[0]),[[y for z in x.split(' :: ') for y in two(z)] for x in a[1:]]]);last=None;continue
         k='p';t=L
         if L.startswith('>tip '):k,t='tip',L[5:]
         elif L.startswith('>trap '):k,t='trap',L[6:]
         elif L.startswith('#. '):k,t='li',L[3:]
+        elif L.startswith('- ') and not pr:k,t='u',L[2:]
         elif re.match(r'^\$\$.*\$\$$',L):k,t='m',L[2:-2]
         if pr:
             if L.startswith('= '):
@@ -85,7 +94,12 @@ for fn in sorted(glob.glob('content/*.txt')):
 for id,s in SEC.items():
     def chk(bs,w):
         for b in bs:
-            if b[0] in('p','li','tip','trap') and not b[2] and re.search(r'[A-Za-z]{3}',re.sub(r'\$[^$]*\$|`[^`]*`','',b[1])): err(id,w,'no VI:',b[1][:60])
+            if b[0] in('p','li','u','tip','trap') and not b[2] and re.search(r'[A-Za-z]{3}',re.sub(r'\$[^$]*\$|`[^`]*`','',b[1])): err(id,w,'no VI:',b[1][:60])
+            if b[0] in('f','q'):
+                for en,vi in (b[1] if b[0]=='f' else [b[1]]+[y for x in b[2] for y in(x[:2],x[2:])]):
+                    if not vi and re.search(r'[a-z]{3}',re.sub(r'\$[^$]*\$|`[^`]*`','',en)): err(id,w,'no VI in diagram:',en[:60])
+                    if en.count('$')%2 or vi.count('$')%2: err(id,w,'odd $:',en[:70])
+                continue
             if b[0] not in('code','tab'):
                 for x in b[1:]:
                     if b[0]!='m' and re.sub(r'`[^`]*`','',x).count('$')%2: err(id,w,'odd $:',x[:70])

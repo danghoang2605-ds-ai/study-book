@@ -13,11 +13,17 @@
 ~| chọn $r$ từ $n$ | không lặp | được lặp |
 ~| có kể thứ tự: **hoán vị, chỉnh hợp** |  |  |
 ~| không kể thứ tự: **tổ hợp** |  |  |
-Why divide by $r!$? Every team of $r$ people appears $r!$ times among the ordered lists.
-~ Vì sao chia cho $r!$? Mỗi đội $r$ người xuất hiện $r!$ lần trong các danh sách có thứ tự.
+- Why divide by $r!$?
+~ Vì sao chia cho $r!$?
+- Every team of $r$ people appears $r!$ times among the ordered lists.
+~ Mỗi đội $r$ người xuất hiện $r!$ lần trong các danh sách có thứ tự.
 >h The two basic rules ~ Hai quy tắc cơ bản
-**Product rule**: if a task has two steps, with $m$ ways for the first and $n$ ways for the second **whatever you did first**, there are $m\cdot n$ ways. Think of a table with $m$ rows and $n$ columns. **Sum rule**: if you do either this or that, and nothing belongs to both, add: $m+n$.
-~ **Quy tắc nhân**: nếu công việc có hai bước, bước đầu có $m$ cách và bước hai có $n$ cách **bất kể bạn đã làm gì ở bước đầu**, thì có $m\cdot n$ cách. Hãy nghĩ tới bảng $m$ dòng và $n$ cột. **Quy tắc cộng**: nếu làm cái này hoặc cái kia, và không gì thuộc cả hai, thì cộng: $m+n$.
+- **Product rule**: if a task has two steps, with $m$ ways for the first and $n$ ways for the second **whatever you did first**, there are $m\cdot n$ ways.
+~ **Quy tắc nhân**: nếu công việc có hai bước, bước đầu có $m$ cách và bước hai có $n$ cách **bất kể bạn đã làm gì ở bước đầu**, thì có $m\cdot n$ cách.
+- Think of a table with $m$ rows and $n$ columns.
+~ Hãy nghĩ tới bảng $m$ dòng và $n$ cột.
+- **Sum rule**: if you do either this or that, and nothing belongs to both, add: $m+n$.
+~ **Quy tắc cộng**: nếu làm cái này hoặc cái kia, và không gì thuộc cả hai, thì cộng: $m+n$.
 >h Where the four formulas come from ~ Bốn công thức đến từ đâu
 #. **Order, repetition**: $n$ choices, $r$ times: $n\cdot n\cdots n=n^r$.
 ~ **Có thứ tự, được lặp**: $n$ lựa chọn, $r$ lần: $n\cdot n\cdots n=n^r$.
@@ -27,13 +33,19 @@ Why divide by $r!$? Every team of $r$ people appears $r!$ times among the ordere
 ~ **Không thứ tự, không lặp**: mỗi nhóm bị đếm một lần cho mỗi thứ tự trong $r!$ thứ tự. Chia cho $r!$.
 #. **No order, repetition**: this is the next but one lesson, stars and bars.
 ~ **Không thứ tự, được lặp**: đó là bài sau nữa, stars and bars.
-$0!=1$ by definition: there is exactly one way to arrange nothing. With this the formulas also work for $r=0$ and $r=n$.
-~ $0!=1$ theo định nghĩa: có đúng một cách sắp xếp không gì cả. Nhờ vậy các công thức đúng cả khi $r=0$ và $r=n$.
+- $0!=1$ by definition: there is exactly one way to arrange nothing.
+~ $0!=1$ theo định nghĩa: có đúng một cách sắp xếp không gì cả.
+- With this the formulas also work for $r=0$ and $r=n$.
+~ Nhờ vậy các công thức đúng cả khi $r=0$ và $r=n$.
 >h Test your answer on a tiny case ~ Thử đáp án với trường hợp nhỏ
-Take $n=3$, $r=2$ and list everything. Teams of 2 from A, B, C: AB, AC, BC, so 3, and $\binom32=3$. If your formula fails here, it is the wrong formula.
-~ Lấy $n=3$, $r=2$ và liệt kê hết. Nhóm 2 người từ A, B, C: AB, AC, BC, tức 3, và $\binom32=3$. Nếu công thức của bạn sai ở đây thì đó là công thức sai.
+- Take $n=3$, $r=2$ and list everything.
+~ Lấy $n=3$, $r=2$ và liệt kê hết.
+- Teams of 2 from A, B, C: AB, AC, BC, so 3, and $\binom32=3$.
+~ Nhóm 2 người từ A, B, C: AB, AC, BC, tức 3, và $\binom32=3$.
+- If your formula fails here, it is the wrong formula.
+~ Nếu công thức của bạn sai ở đây thì đó là công thức sai.
 >h Worked example ~ Ví dụ tính tay
-**All four cells with $n=10$, $r=2$.**
+- **All four cells with $n=10$, $r=2$.**
 ~ **Cả bốn ô với $n=10$, $r=2$.**
 | Question | Count |
 | president and secretary from 10 people | $10\cdot9=90$ |
@@ -48,23 +60,45 @@ Take $n=3$, $r=2$ and list everything. Teams of 2 from A, B, C: AB, AC, BC, so 3
 @fig tables {o:{t:v=>{const L=['ABC','ACB','BAC','BCA','CAB','CBA'],T=['ABD','ADB','BAD','BDA','DAB','DBA'],U=['ACD','ADC','CAD','CDA','DAC','DCA'],W=['BCD','BDC','CBD','CDB','DBC','DCB'];return[{title:'choose 3 of A, B, C, D in order',head:['{A,B,C}','{A,B,D}','{A,C,D}','{B,C,D}'],rows:L.map((_,i)=>[L[i],T[i],U[i],W[i]]),w:[9,9,9,9],hl:(i,j)=>v.g>.5?(i===0?'g':null):j===Math.round(v.c)?'b':null,dim:i=>v.g>.5&&i>0}]}},v:{g:0,c:0},ctl:[['g','ignore the order',0,1,1,['no','yes']]],eq:v=>v.g>.5?R`\binom43=\dfrac{24}{3!}=\gd{4}\text{ teams}`:R`P(4,3)=4\cdot3\cdot2=\gd{24}\text{ ordered lists}`}
 
 ## d6-stars | Identical things into boxes: stars and bars | Chia đồ giống nhau vào hộp: sao và vạch
-Seven identical cookies for three children. Write the cookies as stars and put two bars between the children. Every pattern of 7 stars and 2 bars is one way to share, and the other way round.
-~ Bảy cái bánh giống nhau cho ba đứa trẻ. Vẽ bánh thành ngôi sao và đặt hai vạch ngăn giữa các bé. Mỗi dãy gồm 7 sao và 2 vạch là một cách chia, và ngược lại.
+Seven identical cookies for three children.
+~ Bảy cái bánh giống nhau cho ba đứa trẻ.
+- Write the cookies as stars and put two bars between the children.
+~ Vẽ bánh thành ngôi sao và đặt hai vạch ngăn giữa các bé.
+- Every pattern of 7 stars and 2 bars is one way to share, and the other way round.
+~ Mỗi dãy gồm 7 sao và 2 vạch là một cách chia, và ngược lại.
 $$x_1+x_2+\dots+x_n=r,\ x_i\ge0:\qquad\binom{r+n-1}{n-1}\text{ solutions}$$
-**If everybody must get at least one**, hand out one each first, then share the rest: $r\to r-n$.
+- **If everybody must get at least one**, hand out one each first, then share the rest: $r\to r-n$.
 ~ **Nếu ai cũng phải có ít nhất một**, phát trước mỗi người một cái, rồi chia phần còn lại: $r\to r-n$.
 >h Why the patterns count exactly the right thing ~ Vì sao các mẫu đếm đúng thứ cần đếm
-From a pattern you can read the sharing, and from a sharing you can draw the pattern. No two sharings give the same pattern. So this is a bijection, and counting patterns is the same as counting sharings. A pattern has $r+n-1$ places, and it is fixed as soon as you know where the $n-1$ bars stand.
-~ Từ một mẫu bạn đọc ra được cách chia, và từ một cách chia bạn vẽ được mẫu. Không hai cách chia nào cho cùng một mẫu. Vậy đây là song ánh, và đếm mẫu cũng là đếm cách chia. Một mẫu có $r+n-1$ chỗ, và nó được xác định ngay khi biết $n-1$ vạch đứng ở đâu.
+- From a pattern you can read the sharing, and from a sharing you can draw the pattern.
+~ Từ một mẫu bạn đọc ra được cách chia, và từ một cách chia bạn vẽ được mẫu.
+- No two sharings give the same pattern.
+~ Không hai cách chia nào cho cùng một mẫu.
+- So this is a bijection, and counting patterns is the same as counting sharings.
+~ Vậy đây là song ánh, và đếm mẫu cũng là đếm cách chia.
+- A pattern has $r+n-1$ places, and it is fixed as soon as you know where the $n-1$ bars stand.
+~ Một mẫu có $r+n-1$ chỗ, và nó được xác định ngay khi biết $n-1$ vạch đứng ở đâu.
 >h Why it fits “repetition, no order” ~ Vì sao nó khớp với “được lặp, không thứ tự”
-Choosing 2 scoops from 10 flavors means: how many scoops of each flavor? That is $x_1+\dots+x_{10}=2$ with $x_i\ge0$. So the boxes are the things you choose **from**, the stars are your choices: $\binom{2+9}{9}=\binom{11}2=55$.
-~ Chọn 2 viên kem từ 10 vị nghĩa là: mỗi vị mấy viên? Đó là $x_1+\dots+x_{10}=2$ với $x_i\ge0$. Vậy các hộp là những thứ để chọn **từ đó**, các ngôi sao là lựa chọn của bạn: $\binom{2+9}{9}=\binom{11}2=55$.
+- Choosing 2 scoops from 10 flavors means: how many scoops of each flavor?
+~ Chọn 2 viên kem từ 10 vị nghĩa là: mỗi vị mấy viên?
+- That is $x_1+\dots+x_{10}=2$ with $x_i\ge0$.
+~ Đó là $x_1+\dots+x_{10}=2$ với $x_i\ge0$.
+- So the boxes are the things you choose **from**, the stars are your choices: $\binom{2+9}{9}=\binom{11}2=55$.
+~ Vậy các hộp là những thứ để chọn **từ đó**, các ngôi sao là lựa chọn của bạn: $\binom{2+9}{9}=\binom{11}2=55$.
 >h Other conditions ~ Các điều kiện khác
-$x_1\ge3$: give box 1 three things first and share $r-3$. $x_1\le3$: count everything and subtract the bad cases $x_1\ge4$. An inequality $x_1+\dots+x_n\le r$: add one more box for the rest.
-~ $x_1\ge3$: cho hộp 1 ba thứ trước rồi chia $r-3$. $x_1\le3$: đếm tất cả rồi trừ các trường hợp xấu $x_1\ge4$. Bất đẳng thức $x_1+\dots+x_n\le r$: thêm một hộp nữa cho phần thừa.
+- $x_1\ge3$: give box 1 three things first and share $r-3$.
+~ $x_1\ge3$: cho hộp 1 ba thứ trước rồi chia $r-3$.
+- $x_1\le3$: count everything and subtract the bad cases $x_1\ge4$.
+~ $x_1\le3$: đếm tất cả rồi trừ các trường hợp xấu $x_1\ge4$.
+- An inequality $x_1+\dots+x_n\le r$: add one more box for the rest.
+~ Bất đẳng thức $x_1+\dots+x_n\le r$: thêm một hộp nữa cho phần thừa.
 >h Worked example ~ Ví dụ tính tay
-**Read one pattern.** $\star\star\,|\,\star\star\star\star\,|\,\star$ means 2, 4 and 1 cookies. There are 9 places, and you choose 2 of them for the bars: $\binom92=36$ ways. If every child must get one, only 4 cookies are left to share: $\binom62=15$.
-~ **Đọc một mẫu.** $\star\star\,|\,\star\star\star\star\,|\,\star$ nghĩa là 2, 4 và 1 cái bánh. Có 9 chỗ, và bạn chọn 2 chỗ đặt vạch: $\binom92=36$ cách. Nếu mỗi bé phải có ít nhất một cái thì chỉ còn 4 cái để chia: $\binom62=15$.
+- **Read one pattern.** $\star\star\,|\,\star\star\star\star\,|\,\star$ means 2, 4 and 1 cookies.
+~ **Đọc một mẫu.** $\star\star\,|\,\star\star\star\star\,|\,\star$ nghĩa là 2, 4 và 1 cái bánh.
+- There are 9 places, and you choose 2 of them for the bars: $\binom92=36$ ways.
+~ Có 9 chỗ, và bạn chọn 2 chỗ đặt vạch: $\binom92=36$ cách.
+- If every child must get one, only 4 cookies are left to share: $\binom62=15$.
+~ Nếu mỗi bé phải có ít nhất một cái thì chỉ còn 4 cái để chia: $\binom62=15$.
 >trap Only for **identical** things. Seven different gifts for three children: $3^7$, because each gift chooses a child.
 ~ Chỉ dùng khi đồ **giống hệt nhau**. Bảy món quà khác nhau cho ba bé: $3^7$, vì mỗi món quà chọn một bé.
 @fig stars
@@ -75,19 +109,35 @@ $x_1\ge3$: give box 1 three things first and share $r-3$. $x_1\le3$: count every
 ~ Hai vạch sát nhau nghĩa là phần rỗng. Bạn chọn 2 chỗ đặt vạch trong 9 chỗ: $\binom92=36$ cách.
 
 ## d6-binom | Pascal's triangle holds every binomial coefficient | Tam giác Pascal chứa mọi hệ số nhị thức
-$\binom nk$ is the number of ways to choose $k$ people from $n$. Each such number is the sum of two smaller ones:
-~ $\binom nk$ là số cách chọn $k$ người từ $n$ người. Mỗi số như vậy là tổng của hai số nhỏ hơn:
+$\binom nk$ is the number of ways to choose $k$ people from $n$.
+~ $\binom nk$ là số cách chọn $k$ người từ $n$ người.
+Each such number is the sum of two smaller ones:
+~ Mỗi số như vậy là tổng của hai số nhỏ hơn:
 $$\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$$
-Look at one fixed person. Teams **with** that person: choose the other $k-1$. Teams **without**: choose all $k$ from the rest.
-~ Nhìn vào một người cố định. Đội **có** người đó: chọn thêm $k-1$ người. Đội **không có**: chọn đủ $k$ người từ số còn lại.
+- Look at one fixed person.
+~ Nhìn vào một người cố định.
+- Teams **with** that person: choose the other $k-1$.
+~ Đội **có** người đó: chọn thêm $k-1$ người.
+- Teams **without**: choose all $k$ from the rest.
+~ Đội **không có**: chọn đủ $k$ người từ số còn lại.
 $$(x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k$$
-Why the same numbers? In $(x+y)(x+y)\cdots$ you choose from which $k$ brackets the $y$ comes. For $(2x-3)^5$ the term with $x^3$ is $\binom52(2x)^3(-3)^2=720x^3$.
-~ Vì sao cùng những con số đó? Trong $(x+y)(x+y)\cdots$ bạn chọn $k$ dấu ngoặc nào cho ra $y$. Với $(2x-3)^5$, số hạng chứa $x^3$ là $\binom52(2x)^3(-3)^2=720x^3$.
-With $x=y=1$: the row sum is $2^n$, the number of subsets.
+- Why the same numbers?
+~ Vì sao cùng những con số đó?
+- In $(x+y)(x+y)\cdots$ you choose from which $k$ brackets the $y$ comes.
+~ Trong $(x+y)(x+y)\cdots$ bạn chọn $k$ dấu ngoặc nào cho ra $y$.
+- For $(2x-3)^5$ the term with $x^3$ is $\binom52(2x)^3(-3)^2=720x^3$.
+~ Với $(2x-3)^5$, số hạng chứa $x^3$ là $\binom52(2x)^3(-3)^2=720x^3$.
+- With $x=y=1$: the row sum is $2^n$, the number of subsets.
 ~ Với $x=y=1$: tổng mỗi hàng là $2^n$, đúng bằng số tập con.
 >h The binomial theorem, slowly ~ Định lý nhị thức, đi chậm
-Multiply out $(x+y)(x+y)(x+y)$. From each bracket you take either the $x$ or the $y$, so there are $2^3=8$ products. The product $x^2y$ appears once for each way to choose the **one** bracket that gives the $y$: $\binom31=3$ times. So
-~ Nhân tung $(x+y)(x+y)(x+y)$. Từ mỗi ngoặc bạn lấy $x$ hoặc $y$, nên có $2^3=8$ tích. Tích $x^2y$ xuất hiện một lần cho mỗi cách chọn **một** ngoặc cho $y$: $\binom31=3$ lần. Vậy
+- Multiply out $(x+y)(x+y)(x+y)$.
+~ Nhân tung $(x+y)(x+y)(x+y)$.
+- From each bracket you take either the $x$ or the $y$, so there are $2^3=8$ products.
+~ Từ mỗi ngoặc bạn lấy $x$ hoặc $y$, nên có $2^3=8$ tích.
+- The product $x^2y$ appears once for each way to choose the **one** bracket that gives the $y$: $\binom31=3$ times.
+~ Tích $x^2y$ xuất hiện một lần cho mỗi cách chọn **một** ngoặc cho $y$: $\binom31=3$ lần.
+- So
+~ Vậy
 $$(x+y)^3=x^3+3x^2y+3xy^2+y^3$$
 >h How to find one single term ~ Tìm riêng một số hạng thế nào
 #. Name the parts: in $(2x-3)^5$, the first part is $2x$, the second is $-3$, with its sign.
@@ -96,7 +146,7 @@ $$(x+y)^3=x^3+3x^2y+3xy^2+y^3$$
 ~ $k$ nào? Bạn muốn $x^3$, nên phần đầu được lấy 3 lần và phần sau $k=2$ lần.
 #. Put everything in: $\binom52(2x)^3(-3)^2=10\cdot8x^3\cdot9=720x^3$. The 2 is raised to the third power too.
 ~ Thay hết vào: $\binom52(2x)^3(-3)^2=10\cdot8x^3\cdot9=720x^3$. Số 2 cũng được lũy thừa ba.
-**Symmetry**: $\binom nk=\binom n{n-k}$, because choosing who comes is the same as choosing who stays.
+- **Symmetry**: $\binom nk=\binom n{n-k}$, because choosing who comes is the same as choosing who stays.
 ~ **Đối xứng**: $\binom nk=\binom n{n-k}$, vì chọn ai đi cũng là chọn ai ở lại.
 @fig pas
 @ok v.ci===6&&v.cj===3 ;; {ci:6,cj:3}
@@ -106,17 +156,35 @@ $$(x+y)^3=x^3+3x^2y+3xy^2+y^3$$
 ~ $\binom63=\binom52+\binom53=10+10=20$. Hàng này đối xứng, vì chọn 2 người đi cũng là chọn 3 người ở lại.
 
 ## d6-pigeon | Pigeonhole: too many things for the boxes | Nguyên lý chuồng bồ câu: quá nhiều đồ so với số hộp
-Put $N$ objects into $k$ boxes. Then some box holds at least $\lceil N/k\rceil$ of them.
-~ Bỏ $N$ vật vào $k$ hộp. Khi đó có hộp chứa ít nhất $\lceil N/k\rceil$ vật.
-The whole art is to name the boxes. **Among 5 integers two have a difference divisible by 4**: the boxes are the remainders $0,1,2,3$. Two of the five share a remainder.
-~ Cái khó là đặt tên cho các hộp. **Trong 5 số nguyên luôn có hai số có hiệu chia hết cho 4**: hộp là các số dư $0,1,2,3$. Hai trong năm số có cùng số dư.
-“How many are needed to be sure?” Take the worst luck and add one: to get 3 cards of one suit you need $4\cdot2+1=9$ cards.
+Put $N$ objects into $k$ boxes.
+~ Bỏ $N$ vật vào $k$ hộp.
+- Then some box holds at least $\lceil N/k\rceil$ of them.
+~ Khi đó có hộp chứa ít nhất $\lceil N/k\rceil$ vật.
+- The whole art is to name the boxes.
+~ Cái khó là đặt tên cho các hộp.
+- **Among 5 integers two have a difference divisible by 4**: the boxes are the remainders $0,1,2,3$.
+~ **Trong 5 số nguyên luôn có hai số có hiệu chia hết cho 4**: hộp là các số dư $0,1,2,3$.
+- Two of the five share a remainder.
+~ Hai trong năm số có cùng số dư.
+- “How many are needed to be sure?” Take the worst luck and add one: to get 3 cards of one suit you need $4\cdot2+1=9$ cards.
 ~ “Cần bao nhiêu để chắc chắn?” Lấy trường hợp xui nhất rồi cộng một: muốn có 3 lá cùng chất cần $4\cdot2+1=9$ lá.
 >h Why it is true ~ Vì sao đúng
-Suppose every box held fewer than $\lceil N/k\rceil$ objects, so at most $\lceil N/k\rceil-1$. This is smaller than $N/k$. Then all $k$ boxes together would hold fewer than $k\cdot\frac Nk=N$ objects. But there are $N$. Contradiction.
-~ Giả sử mỗi hộp chứa ít hơn $\lceil N/k\rceil$ vật, tức nhiều nhất $\lceil N/k\rceil-1$. Số này nhỏ hơn $N/k$. Khi đó cả $k$ hộp cộng lại chứa ít hơn $k\cdot\frac Nk=N$ vật. Nhưng có $N$ vật. Mâu thuẫn.
-It says only that such a box **exists**. It does not say which one, and it says nothing about the other boxes. Some may be empty.
-~ Nó chỉ nói rằng hộp như vậy **tồn tại**. Nó không nói hộp nào, cũng không nói gì về các hộp khác. Có hộp có thể trống.
+- Suppose every box held fewer than $\lceil N/k\rceil$ objects, so at most $\lceil N/k\rceil-1$.
+~ Giả sử mỗi hộp chứa ít hơn $\lceil N/k\rceil$ vật, tức nhiều nhất $\lceil N/k\rceil-1$.
+- This is smaller than $N/k$.
+~ Số này nhỏ hơn $N/k$.
+- Then all $k$ boxes together would hold fewer than $k\cdot\frac Nk=N$ objects.
+~ Khi đó cả $k$ hộp cộng lại chứa ít hơn $k\cdot\frac Nk=N$ vật.
+- But there are $N$.
+~ Nhưng có $N$ vật.
+- Contradiction.
+~ Mâu thuẫn.
+- It says only that such a box **exists**.
+~ Nó chỉ nói rằng hộp như vậy **tồn tại**.
+- It does not say which one, and it says nothing about the other boxes.
+~ Nó không nói hộp nào, cũng không nói gì về các hộp khác.
+- Some may be empty.
+~ Có hộp có thể trống.
 >h How to set up a proof ~ Lập một chứng minh thế nào
 #. What are the **pigeons**? The things you have many of.
 ~ **Bồ câu** là gì? Những thứ bạn có nhiều.
@@ -124,8 +192,12 @@ It says only that such a box **exists**. It does not say which one, and it says 
 ~ **Chuồng** là gì? Chọn sao cho “hai con cùng chuồng” đúng là điều cần chứng minh.
 #. Check that there are more pigeons than holes and that every pigeon has a hole.
 ~ Kiểm tra số bồ câu nhiều hơn số chuồng và con nào cũng có chuồng.
-**Example**: among 13 people two have their birthday in the same month. Pigeons: people. Holes: 12 months.
-~ **Ví dụ**: trong 13 người có hai người sinh cùng tháng. Bồ câu: người. Chuồng: 12 tháng.
+- **Example**: among 13 people two have their birthday in the same month.
+~ **Ví dụ**: trong 13 người có hai người sinh cùng tháng.
+- Pigeons: people.
+~ Bồ câu: người.
+- Holes: 12 months.
+~ Chuồng: 12 tháng.
 @fig bars {o:{y:[0,5],b:v=>{const m=Math.round(v.n);return['\\spadesuit','\\heartsuit','\\diamondsuit','\\clubsuit'].map((s,i)=>{const c=Math.floor(m/4)+(i<m%4?1:0);return[s,c,c>=3?2:0]})}},v:{n:6},ctl:[['n','cards',1,16,1]],eq:v=>R`\text{worst luck: the fullest suit has }\lceil ${Math.round(v.n)}/4\rceil=\gd{${Math.ceil(Math.round(v.n)/4)}}`}
 @ok Math.round(v.n)===9 ;; {n:9}
 >g Find the smallest number of cards that forces 3 of one suit.
@@ -154,38 +226,78 @@ It says only that such a box **exists**. It does not say which one, and it says 
 ~ 10 chữ cái gồm 3 S, 3 T, 2 I: $\frac{10!}{3!\,3!\,2!}=50\,400$. Cố định một S ở đầu: $\frac{9!}{2!\,3!\,2!}=15\,120$. Bằng đúng $\frac3{10}$ của tất cả, hợp lý.
 
 ## d7-cond | “Given” shrinks the world | “Biết rằng” làm thế giới thu nhỏ lại
-How likely is $E$ if you already know that $F$ happened? Look only at the cases inside $F$:
-~ $E$ có xác suất bao nhiêu khi bạn đã biết $F$ xảy ra? Chỉ nhìn vào các trường hợp nằm trong $F$:
+How likely is $E$ if you already know that $F$ happened?
+~ $E$ có xác suất bao nhiêu khi bạn đã biết $F$ xảy ra?
+Look only at the cases inside $F$:
+~ Chỉ nhìn vào các trường hợp nằm trong $F$:
 $$P(E\mid F)=\frac{P(E\cap F)}{P(F)}$$
-This is the **conditional probability** of $E$ given $F$. Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
-~ Đây là **xác suất có điều kiện (conditional probability)** của $E$ khi biết $F$. Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
-**Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
+- This is the **conditional probability** of $E$ given $F$.
+~ Đây là **xác suất có điều kiện (conditional probability)** của $E$ khi biết $F$.
+- Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
+~ Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
+- **Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
 ~ **Độc lập (independent)** nghĩa là biết $F$ chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
 >h Why divide by $P(F)$? ~ Vì sao chia cho $P(F)$?
-Imagine 100 equally likely cases. $F$ happens in 40 of them, and in 10 of these $E$ happens too. If you know $F$, only the 40 cases are still possible, and 10 of them are good: $\frac{10}{40}$. Divide top and bottom by 100, and you have $\frac{P(E\cap F)}{P(F)}$. The division makes the probabilities inside $F$ add up to 1 again.
-~ Hình dung 100 trường hợp có khả năng như nhau. $F$ xảy ra trong 40 trường hợp, và trong 10 trường hợp đó $E$ cũng xảy ra. Nếu biết $F$, chỉ còn 40 trường hợp có thể, và 10 là tốt: $\frac{10}{40}$. Chia tử và mẫu cho 100 thì được $\frac{P(E\cap F)}{P(F)}$. Phép chia làm cho các xác suất bên trong $F$ lại cộng thành 1.
+- Imagine 100 equally likely cases.
+~ Hình dung 100 trường hợp có khả năng như nhau.
+- $F$ happens in 40 of them, and in 10 of these $E$ happens too.
+~ $F$ xảy ra trong 40 trường hợp, và trong 10 trường hợp đó $E$ cũng xảy ra.
+- If you know $F$, only the 40 cases are still possible, and 10 of them are good: $\frac{10}{40}$.
+~ Nếu biết $F$, chỉ còn 40 trường hợp có thể, và 10 là tốt: $\frac{10}{40}$.
+- Divide top and bottom by 100, and you have $\frac{P(E\cap F)}{P(F)}$.
+~ Chia tử và mẫu cho 100 thì được $\frac{P(E\cap F)}{P(F)}$.
+- The division makes the probabilities inside $F$ add up to 1 again.
+~ Phép chia làm cho các xác suất bên trong $F$ lại cộng thành 1.
 >h Turn it around: the product rule ~ Lật lại: quy tắc nhân
 Multiply by $P(F)$:
 ~ Nhân với $P(F)$:
 $$P(E\cap F)=P(F)\cdot P(E\mid F)$$
-So the chance that both happen is: first $F$, then $E$ in the new situation. Two aces in a row from a deck: $\frac4{52}\cdot\frac3{51}$, because after the first ace only 3 of 51 cards are aces. These are the numbers along the branches of a tree.
-~ Vậy khả năng cả hai xảy ra là: trước hết $F$, rồi $E$ trong tình huống mới. Rút liền hai con át: $\frac4{52}\cdot\frac3{51}$, vì sau con át đầu chỉ còn 3 trong 51 lá là át. Đây là các con số dọc theo nhánh của cây xác suất.
+- So the chance that both happen is: first $F$, then $E$ in the new situation.
+~ Vậy khả năng cả hai xảy ra là: trước hết $F$, rồi $E$ trong tình huống mới.
+- Two aces in a row from a deck: $\frac4{52}\cdot\frac3{51}$, because after the first ace only 3 of 51 cards are aces.
+~ Rút liền hai con át: $\frac4{52}\cdot\frac3{51}$, vì sau con át đầu chỉ còn 3 trong 51 lá là át.
+- These are the numbers along the branches of a tree.
+~ Đây là các con số dọc theo nhánh của cây xác suất.
 >h Independence, checked ~ Kiểm tra tính độc lập
-If $P(E\mid F)=P(E)$, the formula above becomes $P(E\cap F)=P(E)P(F)$. This last form is the official definition, because it also works when $P(F)=0$ and treats $E$ and $F$ alike. Do not decide by feeling, compute both sides. For two dice, “the first is 6” and “the sum is 7” **are** independent: $\frac16\cdot\frac16=\frac1{36}$, and exactly one pair, $(6,1)$, does both.
-~ Nếu $P(E\mid F)=P(E)$, công thức trên thành $P(E\cap F)=P(E)P(F)$. Dạng cuối này là định nghĩa chính thức, vì nó dùng được cả khi $P(F)=0$ và đối xử $E$, $F$ như nhau. Đừng đoán bằng cảm giác, hãy tính cả hai vế. Với hai xúc xắc, “con đầu ra 6” và “tổng bằng 7” **là** độc lập: $\frac16\cdot\frac16=\frac1{36}$, và đúng một cặp, $(6,1)$, thỏa cả hai.
+- If $P(E\mid F)=P(E)$, the formula above becomes $P(E\cap F)=P(E)P(F)$.
+~ Nếu $P(E\mid F)=P(E)$, công thức trên thành $P(E\cap F)=P(E)P(F)$.
+- This last form is the official definition, because it also works when $P(F)=0$ and treats $E$ and $F$ alike.
+~ Dạng cuối này là định nghĩa chính thức, vì nó dùng được cả khi $P(F)=0$ và đối xử $E$, $F$ như nhau.
+- Do not decide by feeling, compute both sides.
+~ Đừng đoán bằng cảm giác, hãy tính cả hai vế.
+- For two dice, “the first is 6” and “the sum is 7” **are** independent: $\frac16\cdot\frac16=\frac1{36}$, and exactly one pair, $(6,1)$, does both.
+~ Với hai xúc xắc, “con đầu ra 6” và “tổng bằng 7” **là** độc lập: $\frac16\cdot\frac16=\frac1{36}$, và đúng một cặp, $(6,1)$, thỏa cả hai.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** Two dice. How likely is a sum of at least 10? Without any hint: 6 of 36 pairs, so $\frac16$. Now you see that the first die shows 5. Only 6 pairs are left, and two of them work, $(5,5)$ and $(5,6)$: $\frac26=\frac13$.
-~ **Tính tay.** Hai con xúc xắc. Tổng ít nhất 10 có xác suất bao nhiêu? Khi chưa biết gì: 6 trong 36 cặp, tức $\frac16$. Giờ bạn thấy con đầu ra 5. Chỉ còn 6 cặp, và hai cặp dùng được, $(5,5)$ và $(5,6)$: $\frac26=\frac13$.
+- **By hand.** Two dice.
+~ **Tính tay.** Hai con xúc xắc.
+- How likely is a sum of at least 10?
+~ Tổng ít nhất 10 có xác suất bao nhiêu?
+- Without any hint: 6 of 36 pairs, so $\frac16$.
+~ Khi chưa biết gì: 6 trong 36 cặp, tức $\frac16$.
+- Now you see that the first die shows 5.
+~ Giờ bạn thấy con đầu ra 5.
+- Only 6 pairs are left, and two of them work, $(5,5)$ and $(5,6)$: $\frac26=\frac13$.
+~ Chỉ còn 6 cặp, và hai cặp dùng được, $(5,5)$ và $(5,6)$: $\frac26=\frac13$.
 >trap Disjoint is not independent. If $E$ and $F$ cannot happen together, then knowing $F$ tells you a lot: $E$ did not happen.
 ~ Xung khắc (disjoint) không phải là độc lập. Nếu $E$ và $F$ không thể cùng xảy ra thì biết $F$ cho bạn thông tin rất lớn: $E$ không xảy ra.
 @fig tables {o:{t:v=>[{title:'two dice',head:['','1','2','3','4','5','6'],rows:[1,2,3,4,5,6].map(i=>[i,...[1,2,3,4,5,6].map(j=>i+j)]),w:Array(7).fill(4.4),hl:(i,j)=>{if(!j)return null;const s=i+1+j,E=s===8,F=v.f>.5?(i+1===5):v.f>-1;return E&&F?'g':E?'x':F&&v.f>.5?'b':null},dim:(i,j)=>v.f>.5&&j>0&&i!==4}]},v:{f:0},ctl:[['f','given: first die is 5',0,1,1,['no','yes']]],eq:v=>v.f>.5?R`P(\text{sum }8\mid\text{first}=5)=\gd{\tfrac16}`:R`P(\text{sum }8)=\gd{\tfrac5{36}}`}
 
 ## d7-bayes | Bayes: turn the question around | Bayes: lật ngược câu hỏi
-A test tells you $P(+\mid\text{ill})$. You want to know $P(\text{ill}\mid+)$. These are different questions. Among all positives, which share is really ill?
-~ Xét nghiệm cho biết $P(+\mid\text{bệnh})$. Bạn muốn biết $P(\text{bệnh}\mid+)$. Đó là hai câu hỏi khác nhau. Trong mọi người dương tính, bao nhiêu phần thật sự bệnh?
+A test tells you $P(+\mid\text{ill})$.
+~ Xét nghiệm cho biết $P(+\mid\text{bệnh})$.
+- You want to know $P(\text{ill}\mid+)$.
+~ Bạn muốn biết $P(\text{bệnh}\mid+)$.
+- These are different questions.
+~ Đó là hai câu hỏi khác nhau.
+- Among all positives, which share is really ill?
+~ Trong mọi người dương tính, bao nhiêu phần thật sự bệnh?
 $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)}$$
-$P(F)$, what you know before the test, is called the **prior** or base rate. In the picture, compare the blue area with blue plus orange. If the illness is rare, the few false alarms of the many healthy people win.
-~ $P(F)$, điều bạn biết trước khi xét nghiệm, gọi là **xác suất ban đầu (prior, base rate)**. Trong hình, so phần xanh với xanh cộng cam. Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
+- $P(F)$, what you know before the test, is called the **prior** or base rate.
+~ $P(F)$, điều bạn biết trước khi xét nghiệm, gọi là **xác suất ban đầu (prior, base rate)**.
+- In the picture, compare the blue area with blue plus orange.
+~ Trong hình, so phần xanh với xanh cộng cam.
+- If the illness is rare, the few false alarms of the many healthy people win.
+~ Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
 >h Build the formula yourself ~ Tự dựng công thức
 #. By definition $P(F\mid E)=\dfrac{P(E\cap F)}{P(E)}$.
 ~ Theo định nghĩa $P(F\mid E)=\dfrac{P(E\cap F)}{P(E)}$.
@@ -193,7 +305,7 @@ $P(F)$, what you know before the test, is called the **prior** or base rate. In 
 ~ Tử số, theo quy tắc nhân: $P(E\cap F)=P(E\mid F)\,P(F)$. Chiều này bạn biết.
 #. The bottom: $E$ can happen together with $F$ or without it. Add the two ways: $P(E)=P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)$. This is the **law of total probability**.
 ~ Mẫu số: $E$ có thể xảy ra cùng $F$ hoặc không cùng $F$. Cộng hai cách: $P(E)=P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)$. Đây là **công thức xác suất toàn phần (law of total probability)**.
-So there is nothing to memorize: Bayes is “the way through $F$, divided by all ways to $E$”.
+- So there is nothing to memorize: Bayes is “the way through $F$, divided by all ways to $E$”.
 ~ Vậy không có gì phải học thuộc: Bayes là “đường đi qua $F$, chia cho mọi đường dẫn tới $E$”.
 >h The words you will meet ~ Các từ bạn sẽ gặp
 | Word | For the test |
@@ -207,11 +319,17 @@ So there is nothing to memorize: Bayes is “the way through $F$, divided by all
 ~| tỉ lệ dương tính giả |  |
 ~| hậu nghiệm (posterior) | $P(\text{ill}\mid+)$, sau xét nghiệm |
 >h Why the base rate matters so much ~ Vì sao tỉ lệ nền quan trọng thế
-The healthy group is usually much larger. A small percentage of a large group can be more people than a large percentage of a small group. A second, independent test starts from the new prior (the posterior of the first), and this is why repeating a test helps.
-~ Nhóm khỏe mạnh thường lớn hơn nhiều. Phần trăm nhỏ của một nhóm lớn có thể đông hơn phần trăm lớn của một nhóm nhỏ. Xét nghiệm thứ hai, độc lập, bắt đầu từ tiên nghiệm mới (hậu nghiệm của lần đầu), và vì thế xét nghiệm lại có ích.
+- The healthy group is usually much larger.
+~ Nhóm khỏe mạnh thường lớn hơn nhiều.
+- A small percentage of a large group can be more people than a large percentage of a small group.
+~ Phần trăm nhỏ của một nhóm lớn có thể đông hơn phần trăm lớn của một nhóm nhỏ.
+- A second, independent test starts from the new prior (the posterior of the first), and this is why repeating a test helps.
+~ Xét nghiệm thứ hai, độc lập, bắt đầu từ tiên nghiệm mới (hậu nghiệm của lần đầu), và vì thế xét nghiệm lại có ích.
 >h Worked example ~ Ví dụ tính tay
-**Count people instead of percentages.** Take 1000 people, 10% ill. The test finds 90% of the ill and wrongly alarms 10% of the healthy.
-~ **Đếm người thay vì phần trăm.** Lấy 1000 người, 10% bị bệnh. Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10% người khỏe.
+- **Count people instead of percentages.** Take 1000 people, 10% ill.
+~ **Đếm người thay vì phần trăm.** Lấy 1000 người, 10% bị bệnh.
+- The test finds 90% of the ill and wrongly alarms 10% of the healthy.
+~ Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10% người khỏe.
 #. 100 are ill, and 90 of them test positive.
 ~ 100 người bệnh, 90 người trong đó dương tính.
 #. 900 are healthy, and 90 of them test positive as well.
@@ -226,34 +344,62 @@ The healthy group is usually much larger. A small percentage of a large group ca
 ~ Chỉ khoảng 9%. Trong 1000 người có khoảng 10 người bệnh dương tính, nhưng 99 người khỏe cũng dương tính. Hãy giảm tỉ lệ báo nhầm để thấy điều gì thật sự giúp ích.
 
 ## d7-expect | Expected values always add | Kỳ vọng luôn cộng được
-The **expected value** is the average result if you repeat the game very often. Multiply every result by its probability and add up.
-~ **Giá trị kỳ vọng (expected value)** là kết quả trung bình nếu chơi lại rất nhiều lần. Nhân mỗi kết quả với xác suất của nó rồi cộng lại.
+The **expected value** is the average result if you repeat the game very often.
+~ **Giá trị kỳ vọng (expected value)** là kết quả trung bình nếu chơi lại rất nhiều lần.
+- Multiply every result by its probability and add up.
+~ Nhân mỗi kết quả với xác suất của nó rồi cộng lại.
 $$E(X)=\sum_r r\,P(X=r),\qquad E(X+Y)=E(X)+E(Y)$$
-The second rule holds **even when $X$ and $Y$ depend on each other**. So split a count into 0/1 variables (**indicators**): $E(X_i)=P(X_i=1)$, then add.
-~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**. Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
-**Hats.** $n$ people get their hats back at random. Each has chance $\frac1n$ to get the right one. Expected number of right hats: $n\cdot\frac1n=1$, for every $n$.
-~ **Mũ.** $n$ người nhận lại mũ ngẫu nhiên. Mỗi người có xác suất $\frac1n$ nhận đúng mũ. Số mũ đúng trung bình: $n\cdot\frac1n=1$, với mọi $n$.
-**Binomial**: $n$ independent tries with success $p$. The bar picture balances at $np$.
-~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$. Hình cột cân bằng ở $np$.
+- The second rule holds **even when $X$ and $Y$ depend on each other**.
+~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**.
+- So split a count into 0/1 variables (**indicators**): $E(X_i)=P(X_i=1)$, then add.
+~ Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
+- **Hats.** $n$ people get their hats back at random.
+~ **Mũ.** $n$ người nhận lại mũ ngẫu nhiên.
+- Each has chance $\frac1n$ to get the right one.
+~ Mỗi người có xác suất $\frac1n$ nhận đúng mũ.
+- Expected number of right hats: $n\cdot\frac1n=1$, for every $n$.
+~ Số mũ đúng trung bình: $n\cdot\frac1n=1$, với mọi $n$.
+- **Binomial**: $n$ independent tries with success $p$.
+~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$.
+- The bar picture balances at $np$.
+~ Hình cột cân bằng ở $np$.
 $$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np$$
 >h What a random variable is ~ Biến ngẫu nhiên là gì
-$X$ gives a **number** to every outcome, for example “number of sixes” or “dollars won”. $X=r$ is short for “all outcomes to which $X$ gives $r$”. The list of all values with their probabilities is the **distribution** of $X$.
-~ $X$ gán một **con số** cho mỗi kết quả, ví dụ “số mặt 6” hay “số đô thắng được”. $X=r$ là cách viết gọn của “mọi kết quả mà $X$ gán cho giá trị $r$”. Danh sách mọi giá trị kèm xác suất là **phân phối** của $X$.
+- $X$ gives a **number** to every outcome, for example “number of sixes” or “dollars won”.
+~ $X$ gán một **con số** cho mỗi kết quả, ví dụ “số mặt 6” hay “số đô thắng được”.
+- $X=r$ is short for “all outcomes to which $X$ gives $r$”.
+~ $X=r$ là cách viết gọn của “mọi kết quả mà $X$ gán cho giá trị $r$”.
+- The list of all values with their probabilities is the **distribution** of $X$.
+~ Danh sách mọi giá trị kèm xác suất là **phân phối** của $X$.
 >h Why expected values add ~ Vì sao kỳ vọng cộng được
 Go through all outcomes $s$ and weigh each by its probability $p(s)$:
 ~ Đi qua mọi kết quả $s$ và nhân mỗi cái với xác suất $p(s)$:
 $$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY(s)p(s)\\&=E(X)+E(Y)\end{aligned}$$
-Nowhere did we multiply probabilities, so independence is not needed. For products it is: $E(XY)=E(X)E(Y)$ holds only if $X$ and $Y$ are independent.
-~ Không chỗ nào ta nhân các xác suất với nhau, nên không cần độc lập. Với tích thì cần: $E(XY)=E(X)E(Y)$ chỉ đúng nếu $X$ và $Y$ độc lập.
+- Nowhere did we multiply probabilities, so independence is not needed.
+~ Không chỗ nào ta nhân các xác suất với nhau, nên không cần độc lập.
+- For products it is: $E(XY)=E(X)E(Y)$ holds only if $X$ and $Y$ are independent.
+~ Với tích thì cần: $E(XY)=E(X)E(Y)$ chỉ đúng nếu $X$ và $Y$ độc lập.
 >h Why an indicator has $E=P$ ~ Vì sao biến chỉ báo có $E=P$
-It is 1 with probability $p$ and 0 otherwise, so $E=1\cdot p+0\cdot(1-p)=p$. This turns counting into adding: the number of successes is the sum of its indicators.
-~ Nó bằng 1 với xác suất $p$ và bằng 0 nếu không, nên $E=1\cdot p+0\cdot(1-p)=p$. Điều này biến việc đếm thành phép cộng: số lần thành công là tổng các biến chỉ báo.
+- It is 1 with probability $p$ and 0 otherwise, so $E=1\cdot p+0\cdot(1-p)=p$.
+~ Nó bằng 1 với xác suất $p$ và bằng 0 nếu không, nên $E=1\cdot p+0\cdot(1-p)=p$.
+- This turns counting into adding: the number of successes is the sum of its indicators.
+~ Điều này biến việc đếm thành phép cộng: số lần thành công là tổng các biến chỉ báo.
 >h Where the binomial formula comes from ~ Công thức nhị thức đến từ đâu
-One fixed pattern with $k$ successes, such as S S F S F, has probability $p^k(1-p)^{n-k}$, by independence. There are $\binom nk$ such patterns, one for each choice of places. Check before you use it: a fixed number of tries, the same $p$ each time, independent.
-~ Một mẫu cố định có $k$ lần thành công, như S S F S F, có xác suất $p^k(1-p)^{n-k}$, nhờ tính độc lập. Có $\binom nk$ mẫu như vậy, mỗi cách chọn vị trí một mẫu. Kiểm tra trước khi dùng: số lần thử cố định, $p$ như nhau mỗi lần, độc lập.
+- One fixed pattern with $k$ successes, such as S S F S F, has probability $p^k(1-p)^{n-k}$, by independence.
+~ Một mẫu cố định có $k$ lần thành công, như S S F S F, có xác suất $p^k(1-p)^{n-k}$, nhờ tính độc lập.
+- There are $\binom nk$ such patterns, one for each choice of places.
+~ Có $\binom nk$ mẫu như vậy, mỗi cách chọn vị trí một mẫu.
+- Check before you use it: a fixed number of tries, the same $p$ each time, independent.
+~ Kiểm tra trước khi dùng: số lần thử cố định, $p$ như nhau mỗi lần, độc lập.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** Roll 4 dice and count the sixes. Expected: $4\cdot\frac16=0.67$. Exactly one six: choose which die it is, $\binom41=4$ ways, each with chance $\frac16\cdot\left(\frac56\right)^3$. Together $0.386$.
-~ **Tính tay.** Tung 4 xúc xắc và đếm số mặt 6. Kỳ vọng: $4\cdot\frac16=0.67$. Đúng một mặt 6: chọn xem đó là con nào, $\binom41=4$ cách, mỗi cách có xác suất $\frac16\cdot\left(\frac56\right)^3$. Tổng cộng $0.386$.
+- **By hand.** Roll 4 dice and count the sixes.
+~ **Tính tay.** Tung 4 xúc xắc và đếm số mặt 6.
+- Expected: $4\cdot\frac16=0.67$.
+~ Kỳ vọng: $4\cdot\frac16=0.67$.
+- Exactly one six: choose which die it is, $\binom41=4$ ways, each with chance $\frac16\cdot\left(\frac56\right)^3$.
+~ Đúng một mặt 6: chọn xem đó là con nào, $\binom41=4$ cách, mỗi cách có xác suất $\frac16\cdot\left(\frac56\right)^3$.
+- Together $0.386$.
+~ Tổng cộng $0.386$.
 @fig binom {v:{n:10,p:.5,k:5}}
 @ok Math.round(v.n)===30&&near(v.p,.2)&&Math.round(v.k)===6 ;; {n:30,p:.2,k:6}
 >g For $n=30$, $p=0.2$, mark the expected value. How likely is exactly that number?
@@ -280,11 +426,15 @@ One fixed pattern with $k$ successes, such as S S F S F, has probability $p^k(1-
 ~ $E\cap F=\{HHT,HTH\}$, nên bằng $\frac28$. $P(E)P(F)=\frac12\cdot\frac38=\frac3{16}$. Không bằng nhau nên phụ thuộc: có hai lần ngửa làm lần đầu dễ là ngửa hơn.
 
 ## d8-rec | A recurrence: ask what the last step can be | Hệ thức truy hồi: hỏi bước cuối cùng có thể là gì
-Climb $n$ stairs with steps of 1 or 2. The **last** step was a 1, coming from stair $n-1$, or a 2, coming from $n-2$:
-~ Leo $n$ bậc, mỗi bước 1 hoặc 2 bậc. Bước **cuối** là 1, đi từ bậc $n-1$, hoặc là 2, đi từ bậc $n-2$:
+Climb $n$ stairs with steps of 1 or 2.
+~ Leo $n$ bậc, mỗi bước 1 hoặc 2 bậc.
+The **last** step was a 1, coming from stair $n-1$, or a 2, coming from $n-2$:
+~ Bước **cuối** là 1, đi từ bậc $n-1$, hoặc là 2, đi từ bậc $n-2$:
 $$a_n=a_{n-1}+a_{n-2},\qquad a_1=1,\ a_2=2$$
-**Solve** $a_n=c_1a_{n-1}+c_2a_{n-2}$: try $a_n=r^n$. This gives $r^2-c_1r-c_2=0$.
-~ **Giải** $a_n=c_1a_{n-1}+c_2a_{n-2}$: thử $a_n=r^n$. Được $r^2-c_1r-c_2=0$.
+- **Solve** $a_n=c_1a_{n-1}+c_2a_{n-2}$: try $a_n=r^n$.
+~ **Giải** $a_n=c_1a_{n-1}+c_2a_{n-2}$: thử $a_n=r^n$.
+- This gives $r^2-c_1r-c_2=0$.
+~ Được $r^2-c_1r-c_2=0$.
 | Roots | Solution |
 | $r_1\ne r_2$ | $\alpha r_1^n+\beta r_2^n$ |
 | double root $r_0$ | $(\alpha+\beta n)\,r_0^n$ |
@@ -292,15 +442,39 @@ $$a_n=a_{n-1}+a_{n-2},\qquad a_1=1,\ a_2=2$$
 ~|  |  |
 ~| nghiệm kép $r_0$ |  |
 >h Why the last step? ~ Vì sao xét bước cuối?
-Sort all ways to climb $n$ stairs by their last step. If it was a 1, what came before is **any** way to climb $n-1$ stairs, so $a_{n-1}$ ways. If it was a 2, any way for $n-2$. No way belongs to both groups, and none is forgotten. So you add. Every recurrence for counting is found like this.
-~ Xếp mọi cách leo $n$ bậc theo bước cuối. Nếu bước cuối là 1, phần trước đó là **bất kỳ** cách nào leo $n-1$ bậc, tức $a_{n-1}$ cách. Nếu là 2, bất kỳ cách nào cho $n-2$. Không cách nào thuộc cả hai nhóm, và không cách nào bị quên. Vậy bạn cộng. Mọi hệ thức truy hồi để đếm đều tìm ra như thế.
+- Sort all ways to climb $n$ stairs by their last step.
+~ Xếp mọi cách leo $n$ bậc theo bước cuối.
+- If it was a 1, what came before is **any** way to climb $n-1$ stairs, so $a_{n-1}$ ways.
+~ Nếu bước cuối là 1, phần trước đó là **bất kỳ** cách nào leo $n-1$ bậc, tức $a_{n-1}$ cách.
+- If it was a 2, any way for $n-2$.
+~ Nếu là 2, bất kỳ cách nào cho $n-2$.
+- No way belongs to both groups, and none is forgotten.
+~ Không cách nào thuộc cả hai nhóm, và không cách nào bị quên.
+- So you add.
+~ Vậy bạn cộng.
+- Every recurrence for counting is found like this.
+~ Mọi hệ thức truy hồi để đếm đều tìm ra như thế.
 >h Why try $r^n$? ~ Vì sao thử $r^n$?
-Put $a_n=r^n$ into the rule: $r^n=c_1r^{n-1}+c_2r^{n-2}$. Divide by $r^{n-2}$, and $r^2=c_1r+c_2$ is left. So $r^n$ works exactly if $r$ solves this quadratic, the **characteristic equation**.
-~ Thế $a_n=r^n$ vào quy tắc: $r^n=c_1r^{n-1}+c_2r^{n-2}$. Chia cho $r^{n-2}$, còn lại $r^2=c_1r+c_2$. Vậy $r^n$ dùng được đúng khi $r$ là nghiệm của phương trình bậc hai này, gọi là **phương trình đặc trưng**.
-If two sequences obey the rule, so does any mixture $\alpha r_1^n+\beta r_2^n$, because the rule only adds and multiplies by numbers. The two starting values give two equations for $\alpha$ and $\beta$. After that every further value is forced, so this is **the** solution.
-~ Nếu hai dãy thỏa quy tắc thì mọi hỗn hợp $\alpha r_1^n+\beta r_2^n$ cũng vậy, vì quy tắc chỉ cộng và nhân với số. Hai giá trị đầu cho hai phương trình để tìm $\alpha$ và $\beta$. Sau đó mọi giá trị tiếp theo đều bị ép, nên đây là **nghiệm** duy nhất.
-**Example.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$. Roots $2$ and $-1$. From $\alpha+\beta=2$ and $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$. Check: $a_2=7+4=11=12-1$.
-~ **Ví dụ.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$. Nghiệm $2$ và $-1$. Từ $\alpha+\beta=2$ và $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$. Kiểm tra: $a_2=7+4=11=12-1$.
+- Put $a_n=r^n$ into the rule: $r^n=c_1r^{n-1}+c_2r^{n-2}$.
+~ Thế $a_n=r^n$ vào quy tắc: $r^n=c_1r^{n-1}+c_2r^{n-2}$.
+- Divide by $r^{n-2}$, and $r^2=c_1r+c_2$ is left.
+~ Chia cho $r^{n-2}$, còn lại $r^2=c_1r+c_2$.
+- So $r^n$ works exactly if $r$ solves this quadratic, the **characteristic equation**.
+~ Vậy $r^n$ dùng được đúng khi $r$ là nghiệm của phương trình bậc hai này, gọi là **phương trình đặc trưng**.
+- If two sequences obey the rule, so does any mixture $\alpha r_1^n+\beta r_2^n$, because the rule only adds and multiplies by numbers.
+~ Nếu hai dãy thỏa quy tắc thì mọi hỗn hợp $\alpha r_1^n+\beta r_2^n$ cũng vậy, vì quy tắc chỉ cộng và nhân với số.
+- The two starting values give two equations for $\alpha$ and $\beta$.
+~ Hai giá trị đầu cho hai phương trình để tìm $\alpha$ và $\beta$.
+- After that every further value is forced, so this is **the** solution.
+~ Sau đó mọi giá trị tiếp theo đều bị ép, nên đây là **nghiệm** duy nhất.
+- **Example.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$.
+~ **Ví dụ.** $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$.
+- Roots $2$ and $-1$.
+~ Nghiệm $2$ và $-1$.
+- From $\alpha+\beta=2$ and $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$.
+~ Từ $\alpha+\beta=2$ và $2\alpha-\beta=7$: $a_n=3\cdot2^n-(-1)^n$.
+- Check: $a_2=7+4=11=12-1$.
+~ Kiểm tra: $a_2=7+4=11=12-1$.
 >trap With an extra term, such as $a_n=3a_{n-1}+2$, first add a special solution (here $-1$), and use the initial values **last**.
 ~ Nếu có số hạng thêm, như $a_n=3a_{n-1}+2$, hãy cộng nghiệm riêng trước (ở đây là $-1$), và dùng điều kiện đầu **sau cùng**.
 @fig bars {o:{y:[0,24],b:v=>{const a=[1,1];for(let i=2;i<8;i++)a.push(a[i-1]+a[i-2]);return a.slice(1).map((x,i)=>[String(i+1),x,i+1===Math.round(v.n)?2:i+1===Math.round(v.n)-1||i+1===Math.round(v.n)-2?0:3])}},v:{n:4},ctl:[['n','stairs',3,7,1]],eq:v=>{const a=[1,1];for(let i=2;i<9;i++)a.push(a[i-1]+a[i-2]);const m=Math.round(v.n);return R`a_{${m}}=\bl{${a[m-1]}}+\bl{${a[m-2]}}=\gd{${a[m]}}`}}
@@ -309,7 +483,7 @@ If two sequences obey the rule, so does any mixture $\alpha r_1^n+\beta r_2^n$, 
 Divide and conquer: $a$ calls on inputs of size $n/b$, plus $cn^d$ own work.
 ~ Chia để trị: $a$ lời gọi với đầu vào cỡ $n/b$, cộng $cn^d$ việc của chính nó.
 $$f(n)=a\,f(n/b)+c\,n^d$$
-From one level of the tree to the next, the total work changes by the factor $a/b^d$.
+- From one level of the tree to the next, the total work changes by the factor $a/b^d$.
 ~ Từ tầng này sang tầng kế của cây, tổng công việc thay đổi theo hệ số $a/b^d$.
 #. $a<b^d$: the work shrinks, the top level wins: $O(n^d)$.
 ~ $a<b^d$: công việc giảm dần, tầng trên cùng quyết định: $O(n^d)$.
@@ -318,18 +492,30 @@ From one level of the tree to the next, the total work changes by the factor $a/
 #. $a>b^d$: the bottom level wins: $O(n^{\log_ba})$.
 ~ $a>b^d$: tầng dưới cùng quyết định: $O(n^{\log_ba})$.
 >h Where the factor $a/b^d$ comes from ~ Hệ số $a/b^d$ đến từ đâu
-Draw the calls as a tree. On level $i$ there are $a^i$ calls, each with input size $n/b^i$. Each does $c(n/b^i)^d$ own work. Multiply:
-~ Vẽ các lời gọi thành một cây. Ở tầng $i$ có $a^i$ lời gọi, mỗi cái có đầu vào cỡ $n/b^i$. Mỗi cái làm $c(n/b^i)^d$ việc riêng. Nhân lại:
+- Draw the calls as a tree.
+~ Vẽ các lời gọi thành một cây.
+- On level $i$ there are $a^i$ calls, each with input size $n/b^i$.
+~ Ở tầng $i$ có $a^i$ lời gọi, mỗi cái có đầu vào cỡ $n/b^i$.
+- Each does $c(n/b^i)^d$ own work.
+~ Mỗi cái làm $c(n/b^i)^d$ việc riêng.
+Multiply:
+~ Nhân lại:
 $$\text{work on level }i=a^i\cdot c\left(\frac n{b^i}\right)^d=c\,n^d\left(\frac a{b^d}\right)^i$$
-So the levels form a geometric series, and it is decided by its ratio: below 1 the first term dominates, above 1 the last one, and at exactly 1 all terms are equal.
+- So the levels form a geometric series, and it is decided by its ratio: below 1 the first term dominates, above 1 the last one, and at exactly 1 all terms are equal.
 ~ Vậy các tầng tạo thành một chuỗi nhân, và tỉ số của nó quyết định: dưới 1 thì số hạng đầu chiếm ưu thế, trên 1 thì số hạng cuối, còn đúng bằng 1 thì mọi số hạng bằng nhau.
 >h Where the strange exponent comes from ~ Số mũ lạ đó đến từ đâu
-The tree has $\log_bn$ levels, since $n$ is divided by $b$ until 1 is left. The bottom level has $a^{\log_bn}$ calls. And $a^{\log_bn}=n^{\log_ba}$, as you see by taking $\log_b$ of both sides. So case 3 simply counts the leaves.
-~ Cây có $\log_bn$ tầng, vì $n$ được chia cho $b$ tới khi còn 1. Tầng dưới cùng có $a^{\log_bn}$ lời gọi. Và $a^{\log_bn}=n^{\log_ba}$, lấy $\log_b$ hai vế là thấy. Vậy trường hợp 3 đơn giản là đếm số lá.
-**Where to find $a$, $b$, $d$**: $a$ is the number of recursive calls that really run, $b$ says how much smaller the input is, and $n^d$ is the work outside the calls, such as merging.
+- The tree has $\log_bn$ levels, since $n$ is divided by $b$ until 1 is left.
+~ Cây có $\log_bn$ tầng, vì $n$ được chia cho $b$ tới khi còn 1.
+- The bottom level has $a^{\log_bn}$ calls.
+~ Tầng dưới cùng có $a^{\log_bn}$ lời gọi.
+- And $a^{\log_bn}=n^{\log_ba}$, as you see by taking $\log_b$ of both sides.
+~ Và $a^{\log_bn}=n^{\log_ba}$, lấy $\log_b$ hai vế là thấy.
+- So case 3 simply counts the leaves.
+~ Vậy trường hợp 3 đơn giản là đếm số lá.
+- **Where to find $a$, $b$, $d$**: $a$ is the number of recursive calls that really run, $b$ says how much smaller the input is, and $n^d$ is the work outside the calls, such as merging.
 ~ **Tìm $a$, $b$, $d$ ở đâu**: $a$ là số lời gọi đệ quy thật sự chạy, $b$ cho biết đầu vào nhỏ đi bao nhiêu lần, và $n^d$ là phần việc ngoài các lời gọi, như bước trộn.
 >h Worked example ~ Ví dụ tính tay
-**Three examples.**
+- **Three examples.**
 ~ **Ba ví dụ.**
 | Method | $a,\,b,\,d$ | Compare | Result |
 | merge sort | $2,\,2,\,1$ | $2=2^1$ | $O(n\log n)$ |
@@ -347,13 +533,19 @@ The tree has $\log_bn$ levels, since $n$ is divided by $b$ until 1 is left. The 
 ~ Đó là merge sort: 2 nửa và trộn tuyến tính, $O(n\log n)$. Tìm kiếm nhị phân có $a=1,b=2,d=0$: các tầng cũng bằng nhau, $O(\log n)$.
 
 ## d8-ie | Inclusion–exclusion repairs double counting | Bao hàm–loại trừ sửa lỗi đếm trùng
-How many elements lie in at least one of the sets? If you simply add the sizes, the overlaps are counted more than once. So subtract and add in turn:
-~ Có bao nhiêu phần tử nằm trong ít nhất một tập? Nếu chỉ cộng kích thước thì phần chồng nhau bị đếm nhiều lần. Vì vậy trừ rồi cộng luân phiên:
+How many elements lie in at least one of the sets?
+~ Có bao nhiêu phần tử nằm trong ít nhất một tập?
+- If you simply add the sizes, the overlaps are counted more than once.
+~ Nếu chỉ cộng kích thước thì phần chồng nhau bị đếm nhiều lần.
+So subtract and add in turn:
+~ Vì vậy trừ rồi cộng luân phiên:
 $$\begin{aligned}|A\cup B\cup C|&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\cap C|\\&\quad+|A\cap B\cap C|\end{aligned}$$
-Follow one element of the middle: counted 3 times, removed 3 times, so it must be added once again.
+- Follow one element of the middle: counted 3 times, removed 3 times, so it must be added once again.
 ~ Theo dõi một phần tử ở giữa: được đếm 3 lần, bị trừ 3 lần, nên phải cộng lại một lần.
-**Derangements**: $n$ letters, no letter in its own envelope. All minus “at least one right”:
-~ **Hoán vị không điểm cố định (derangement)**: $n$ lá thư, không lá nào đúng phong bì. Lấy tất cả trừ “ít nhất một lá đúng”:
+- **Derangements**: $n$ letters, no letter in its own envelope.
+~ **Hoán vị không điểm cố định (derangement)**: $n$ lá thư, không lá nào đúng phong bì.
+All minus “at least one right”:
+~ Lấy tất cả trừ “ít nhất một lá đúng”:
 $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{e}$$
 >h Follow every kind of element ~ Theo dõi từng loại phần tử
 | The element lies in | singles | pairs | triple | total |
@@ -364,14 +556,32 @@ $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{
 ~| đúng 1 tập |  |  |  |  |
 ~| đúng 2 tập |  |  |  |  |
 ~| cả 3 tập |  |  |  |  |
-Everybody is counted exactly once. For more sets the signs go on alternating: plus for odd numbers of sets, minus for even numbers.
-~ Mỗi phần tử được đếm đúng một lần. Với nhiều tập hơn, dấu tiếp tục luân phiên: cộng khi số tập lẻ, trừ khi số tập chẵn.
+- Everybody is counted exactly once.
+~ Mỗi phần tử được đếm đúng một lần.
+- For more sets the signs go on alternating: plus for odd numbers of sets, minus for even numbers.
+~ Với nhiều tập hơn, dấu tiếp tục luân phiên: cộng khi số tập lẻ, trừ khi số tập chẵn.
 >h How the formula for derangements arises ~ Công thức hoán vị không điểm cố định ra đời thế nào
-Let $A_i$ be “letter $i$ is in its own envelope”. One letter fixed: $(n-1)!$ ways, and there are $\binom n1$ choices, so together $\binom n1(n-1)!=\frac{n!}{1!}$. Two letters fixed: $\binom n2(n-2)!=\frac{n!}{2!}$, and so on. Put this into the formula with alternating signs and subtract from $n!$. For $n=3,4,5$ you get 2, 9, 44.
-~ Gọi $A_i$ là “thư $i$ vào đúng phong bì của nó”. Cố định một thư: $(n-1)!$ cách, và có $\binom n1$ lựa chọn, tổng cộng $\binom n1(n-1)!=\frac{n!}{1!}$. Cố định hai thư: $\binom n2(n-2)!=\frac{n!}{2!}$, cứ thế. Thế vào công thức với dấu luân phiên rồi trừ khỏi $n!$. Với $n=3,4,5$ được 2, 9, 44.
+- Let $A_i$ be “letter $i$ is in its own envelope”.
+~ Gọi $A_i$ là “thư $i$ vào đúng phong bì của nó”.
+- One letter fixed: $(n-1)!$ ways, and there are $\binom n1$ choices, so together $\binom n1(n-1)!=\frac{n!}{1!}$.
+~ Cố định một thư: $(n-1)!$ cách, và có $\binom n1$ lựa chọn, tổng cộng $\binom n1(n-1)!=\frac{n!}{1!}$.
+- Two letters fixed: $\binom n2(n-2)!=\frac{n!}{2!}$, and so on.
+~ Cố định hai thư: $\binom n2(n-2)!=\frac{n!}{2!}$, cứ thế.
+- Put this into the formula with alternating signs and subtract from $n!$.
+~ Thế vào công thức với dấu luân phiên rồi trừ khỏi $n!$.
+- For $n=3,4,5$ you get 2, 9, 44.
+~ Với $n=3,4,5$ được 2, 9, 44.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** How many numbers from 1 to 100 are divisible by 2, 3 or 5? Singles: $50+33+20=103$. Pairs (by 6, 10, 15): $16+10+6=32$. All three (by 30): 3. So $103-32+3=74$.
-~ **Tính tay.** Có bao nhiêu số từ 1 đến 100 chia hết cho 2, 3 hoặc 5? Từng số: $50+33+20=103$. Từng cặp (cho 6, 10, 15): $16+10+6=32$. Cả ba (cho 30): 3. Vậy $103-32+3=74$.
+- **By hand.** How many numbers from 1 to 100 are divisible by 2, 3 or 5?
+~ **Tính tay.** Có bao nhiêu số từ 1 đến 100 chia hết cho 2, 3 hoặc 5?
+- Singles: $50+33+20=103$.
+~ Từng số: $50+33+20=103$.
+- Pairs (by 6, 10, 15): $16+10+6=32$.
+~ Từng cặp (cho 6, 10, 15): $16+10+6=32$.
+- All three (by 30): 3.
+~ Cả ba (cho 30): 3.
+- So $103-32+3=74$.
+~ Vậy $103-32+3=74$.
 @fig venn {o:{k:3,e:[['|A|+|B|+|C|',(a,b,c)=>a||b||c],['\\text{pairs are counted twice}',(a,b,c)=>a+b+c>=2],['\\text{the middle was counted 3 times, removed 3 times}',(a,b,c)=>a&&b&&c]]},eq:v=>[R`\bl{|A|+|B|+|C|}\text{ counts the overlaps too often}`,R`-|A\cap B|-|A\cap C|-|B\cap C|`,R`+\gd{|A\cap B\cap C|}\text{ goes back in}`][Math.round(v.e)]}
 
 ## d8-prac | Practice | Luyện tập
@@ -396,8 +606,10 @@ Let $A_i$ be “letter $i$ is in its own envelope”. One letter fixed: $(n-1)!$
 ~ Tất cả trừ những hàm bỏ sót: $3^5-\binom312^5+\binom321^5=243-96+3=150$.
 
 ## d9-props | A relation is a set of arrows | Quan hệ là một tập các mũi tên
-$aRb$ means: there is an arrow from $a$ to $b$. In the matrix, row $a$ and column $b$ hold a 1.
-~ $aRb$ nghĩa là có mũi tên từ $a$ tới $b$. Trong ma trận, dòng $a$ cột $b$ là 1.
+$aRb$ means: there is an arrow from $a$ to $b$.
+~ $aRb$ nghĩa là có mũi tên từ $a$ tới $b$.
+- In the matrix, row $a$ and column $b$ hold a 1.
+~ Trong ma trận, dòng $a$ cột $b$ là 1.
 | Property | In arrows | In the matrix |
 | reflexive | a loop at every point | diagonal all 1 |
 | symmetric | every arrow has its return | mirror symmetric |
@@ -409,8 +621,12 @@ $aRb$ means: there is an arrow from $a$ to $b$. In the matrix, row $a$ and colum
 ~| phản đối xứng | không có chiều về | không có cặp 1 đối xứng nhau |
 ~| bắc cầu | đi được hai bước thì có đường tắt |  |
 >h The exact definition ~ Định nghĩa chính xác
-A relation on a set $A$ is a **subset of $A\times A$**: simply the list of all pairs that are related. $(a,b)\in R$ is written $aRb$. With $n$ elements there are $n^2$ possible pairs, each in or out, so there are $2^{n^2}$ relations.
-~ Quan hệ trên tập $A$ là một **tập con của $A\times A$**: đơn giản là danh sách mọi cặp có quan hệ. $(a,b)\in R$ viết là $aRb$. Với $n$ phần tử có $n^2$ cặp có thể, mỗi cặp có hoặc không, nên có $2^{n^2}$ quan hệ.
+- A relation on a set $A$ is a **subset of $A\times A$**: simply the list of all pairs that are related.
+~ Quan hệ trên tập $A$ là một **tập con của $A\times A$**: đơn giản là danh sách mọi cặp có quan hệ.
+- $(a,b)\in R$ is written $aRb$.
+~ $(a,b)\in R$ viết là $aRb$.
+- With $n$ elements there are $n^2$ possible pairs, each in or out, so there are $2^{n^2}$ relations.
+~ Với $n$ phần tử có $n^2$ cặp có thể, mỗi cặp có hoặc không, nên có $2^{n^2}$ quan hệ.
 >h The four properties in logic ~ Bốn tính chất viết bằng logic
 | Property | For all $a,b,c$ in $A$ |
 | reflexive | $aRa$ |
@@ -422,13 +638,37 @@ A relation on a set $A$ is a **subset of $A\times A$**: simply the list of all p
 ~| đối xứng |  |
 ~| phản đối xứng |  |
 ~| bắc cầu |  |
-Three of them are “if … then”. So they can be true because the “if” never happens. The empty relation is symmetric, antisymmetric and transitive. Only reflexivity demands that certain pairs exist.
-~ Ba tính chất trong đó là “nếu … thì”. Vì vậy chúng có thể đúng chỉ vì vế “nếu” không bao giờ xảy ra. Quan hệ rỗng là đối xứng, phản đối xứng và bắc cầu. Chỉ tính phản xạ đòi một số cặp phải có mặt.
-**To disprove** a property, one bad example is enough. **To prove** it, start with “let $aRb$ …” and use the rule that defines $R$.
-~ **Để bác bỏ** một tính chất, một ví dụ hỏng là đủ. **Để chứng minh**, bắt đầu bằng “cho $aRb$ …” và dùng quy tắc định nghĩa $R$.
+- Three of them are “if … then”.
+~ Ba tính chất trong đó là “nếu … thì”.
+- So they can be true because the “if” never happens.
+~ Vì vậy chúng có thể đúng chỉ vì vế “nếu” không bao giờ xảy ra.
+- The empty relation is symmetric, antisymmetric and transitive.
+~ Quan hệ rỗng là đối xứng, phản đối xứng và bắc cầu.
+- Only reflexivity demands that certain pairs exist.
+~ Chỉ tính phản xạ đòi một số cặp phải có mặt.
+- **To disprove** a property, one bad example is enough.
+~ **Để bác bỏ** một tính chất, một ví dụ hỏng là đủ.
+- **To prove** it, start with “let $aRb$ …” and use the rule that defines $R$.
+~ **Để chứng minh**, bắt đầu bằng “cho $aRb$ …” và dùng quy tắc định nghĩa $R$.
 >h Worked example ~ Ví dụ tính tay
-**Test one relation.** On $\{1,2,3\}$ take $R=\{(1,1),(2,2),(1,2)\}$. Reflexive? No, $(3,3)$ is missing. Symmetric? No, $(2,1)$ is missing. Antisymmetric? Yes, no arrow has its return. Transitive? Yes, every two-step path stays in $R$.
-~ **Kiểm tra một quan hệ.** Trên $\{1,2,3\}$ lấy $R=\{(1,1),(2,2),(1,2)\}$. Phản xạ? Không, thiếu $(3,3)$. Đối xứng? Không, thiếu $(2,1)$. Phản đối xứng? Có, không mũi tên nào có chiều ngược lại. Bắc cầu? Có, mọi đường hai bước đều nằm trong $R$.
+- **Test one relation.** On $\{1,2,3\}$ take $R=\{(1,1),(2,2),(1,2)\}$.
+~ **Kiểm tra một quan hệ.** Trên $\{1,2,3\}$ lấy $R=\{(1,1),(2,2),(1,2)\}$.
+- Reflexive?
+~ Phản xạ?
+- No, $(3,3)$ is missing.
+~ Không, thiếu $(3,3)$.
+- Symmetric?
+~ Đối xứng?
+- No, $(2,1)$ is missing.
+~ Không, thiếu $(2,1)$.
+- Antisymmetric?
+~ Phản đối xứng?
+- Yes, no arrow has its return.
+~ Có, không mũi tên nào có chiều ngược lại.
+- Transitive?
+~ Bắc cầu?
+- Yes, every two-step path stays in $R$.
+~ Có, mọi đường hai bước đều nằm trong $R$.
 >trap Antisymmetric is not “not symmetric”. The relation $=$ is both.
 ~ Phản đối xứng không phải là “không đối xứng”. Quan hệ $=$ có cả hai tính chất.
 @fig rel {v:{m:[1,1,0,0,0,1,0,0,0,0,1,0,0,0,0,0]}}
@@ -441,40 +681,72 @@ Three of them are “if … then”. So they can be true because the “if” ne
 ## d9-equiv | Equivalence relations sort things into groups | Quan hệ tương đương chia đồ vật thành nhóm
 **Reflexive + symmetric + transitive.** It says “is the same as, in one respect”: same remainder, same length, same birthday.
 ~ **Phản xạ + đối xứng + bắc cầu.** Nó nói “giống nhau ở một điểm”: cùng số dư, cùng độ dài, cùng ngày sinh.
-The **equivalence class** $[a]$ is everything related to $a$. Two classes are equal or have nothing in common, so together they cut the set into pieces, a **partition**.
-~ **Lớp tương đương (equivalence class)** $[a]$ gồm mọi thứ có quan hệ với $a$. Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
-Congruence mod 3 cuts $\mathbb Z$ into $[0],[1],[2]$. Drawn as a matrix sorted by class, the 1s form square blocks, so the number of pairs is the sum of the squared block sizes.
-~ Đồng dư mod 3 cắt $\mathbb Z$ thành $[0],[1],[2]$. Vẽ thành ma trận đã sắp theo lớp, các số 1 tạo thành những khối vuông, nên số cặp bằng tổng bình phương kích thước các khối.
+- The **equivalence class** $[a]$ is everything related to $a$.
+~ **Lớp tương đương (equivalence class)** $[a]$ gồm mọi thứ có quan hệ với $a$.
+- Two classes are equal or have nothing in common, so together they cut the set into pieces, a **partition**.
+~ Hai lớp hoặc bằng nhau hoặc không có gì chung, nên chúng cắt tập hợp thành các mảnh, gọi là **phân hoạch (partition)**.
+- Congruence mod 3 cuts $\mathbb Z$ into $[0],[1],[2]$.
+~ Đồng dư mod 3 cắt $\mathbb Z$ thành $[0],[1],[2]$.
+- Drawn as a matrix sorted by class, the 1s form square blocks, so the number of pairs is the sum of the squared block sizes.
+~ Vẽ thành ma trận đã sắp theo lớp, các số 1 tạo thành những khối vuông, nên số cặp bằng tổng bình phương kích thước các khối.
 >h Why two classes never overlap partly ~ Vì sao hai lớp không bao giờ chồng một phần
-Suppose $[a]$ and $[b]$ share an element $c$. Then $a\sim c$ and $b\sim c$. By symmetry $c\sim b$, and by transitivity $a\sim b$. Now everything related to $b$ is related to $a$ as well, again by transitivity, and the other way round. So $[a]=[b]$. Either they are the same class, or they have nothing in common.
-~ Giả sử $[a]$ và $[b]$ có chung phần tử $c$. Khi đó $a\sim c$ và $b\sim c$. Nhờ đối xứng $c\sim b$, và nhờ bắc cầu $a\sim b$. Giờ mọi thứ có quan hệ với $b$ cũng có quan hệ với $a$, lại nhờ bắc cầu, và ngược lại. Vậy $[a]=[b]$. Hoặc chúng là cùng một lớp, hoặc không có gì chung.
-Reflexivity makes sure that every element lies in some class, namely its own. That is why you need all three properties.
-~ Tính phản xạ bảo đảm mỗi phần tử nằm trong một lớp nào đó, chính là lớp của nó. Vì vậy cần cả ba tính chất.
+- Suppose $[a]$ and $[b]$ share an element $c$.
+~ Giả sử $[a]$ và $[b]$ có chung phần tử $c$.
+- Then $a\sim c$ and $b\sim c$.
+~ Khi đó $a\sim c$ và $b\sim c$.
+- By symmetry $c\sim b$, and by transitivity $a\sim b$.
+~ Nhờ đối xứng $c\sim b$, và nhờ bắc cầu $a\sim b$.
+- Now everything related to $b$ is related to $a$ as well, again by transitivity, and the other way round.
+~ Giờ mọi thứ có quan hệ với $b$ cũng có quan hệ với $a$, lại nhờ bắc cầu, và ngược lại.
+- So $[a]=[b]$.
+~ Vậy $[a]=[b]$.
+- Either they are the same class, or they have nothing in common.
+~ Hoặc chúng là cùng một lớp, hoặc không có gì chung.
+- Reflexivity makes sure that every element lies in some class, namely its own.
+~ Tính phản xạ bảo đảm mỗi phần tử nằm trong một lớp nào đó, chính là lớp của nó.
+- That is why you need all three properties.
+~ Vì vậy cần cả ba tính chất.
 >h The other direction ~ Chiều ngược lại
-Any way of cutting a set into pieces gives an equivalence relation: “lies in the same piece”. So equivalence relations and partitions are the same thing in two languages.
-~ Mọi cách cắt một tập thành các mảnh đều cho một quan hệ tương đương: “nằm cùng mảnh”. Vậy quan hệ tương đương và phân hoạch là cùng một thứ nói bằng hai ngôn ngữ.
+- Any way of cutting a set into pieces gives an equivalence relation: “lies in the same piece”.
+~ Mọi cách cắt một tập thành các mảnh đều cho một quan hệ tương đương: “nằm cùng mảnh”.
+- So equivalence relations and partitions are the same thing in two languages.
+~ Vậy quan hệ tương đương và phân hoạch là cùng một thứ nói bằng hai ngôn ngữ.
 >h A model proof ~ Một chứng minh mẫu
-**Congruence mod $m$ is an equivalence relation.** Reflexive: $a-a=0$ is a multiple of $m$. Symmetric: if $a-b=km$, then $b-a=(-k)m$. Transitive: if $a-b=km$ and $b-c=lm$, add them: $a-c=(k+l)m$.
-~ **Đồng dư mod $m$ là quan hệ tương đương.** Phản xạ: $a-a=0$ là bội của $m$. Đối xứng: nếu $a-b=km$ thì $b-a=(-k)m$. Bắc cầu: nếu $a-b=km$ và $b-c=lm$, cộng lại: $a-c=(k+l)m$.
+- **Congruence mod $m$ is an equivalence relation.** Reflexive: $a-a=0$ is a multiple of $m$.
+~ **Đồng dư mod $m$ là quan hệ tương đương.** Phản xạ: $a-a=0$ là bội của $m$.
+- Symmetric: if $a-b=km$, then $b-a=(-k)m$.
+~ Đối xứng: nếu $a-b=km$ thì $b-a=(-k)m$.
+- Transitive: if $a-b=km$ and $b-c=lm$, add them: $a-c=(k+l)m$.
+~ Bắc cầu: nếu $a-b=km$ và $b-c=lm$, cộng lại: $a-c=(k+l)m$.
 >h Worked example ~ Ví dụ tính tay
-**By hand.** Sort $0,1,\dots,8$ by the remainder mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$. Each number is related to the 3 members of its own class, so the relation has $9+9+9=27$ pairs.
-~ **Tính tay.** Xếp $0,1,\dots,8$ theo số dư mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$. Mỗi số có quan hệ với 3 phần tử của lớp mình, nên quan hệ có $9+9+9=27$ cặp.
+- **By hand.** Sort $0,1,\dots,8$ by the remainder mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$.
+~ **Tính tay.** Xếp $0,1,\dots,8$ theo số dư mod 3: $[0]=\{0,3,6\}$, $[1]=\{1,4,7\}$, $[2]=\{2,5,8\}$.
+- Each number is related to the 3 members of its own class, so the relation has $9+9+9=27$ pairs.
+~ Mỗi số có quan hệ với 3 phần tử của lớp mình, nên quan hệ có $9+9+9=27$ cặp.
 @fig tables {o:{t:v=>{const m=Math.round(v.m),S=[0,1,2,3,4,5,6,7,8].sort((a,b)=>a%m-b%m||a-b);return[{title:'0 to 8, sorted by remainder',head:['',...S],rows:S.map(a=>[a,...S.map(b=>a%m===b%m?1:'')]),w:Array(10).fill(3.6),hl:(i,j)=>j&&S[i]%m===S[j-1]%m?['b','o','g','x'][S[i]%m%4]:null}]}},v:{m:3},ctl:[['m','mod',2,4,1]],eq:v=>{const m=Math.round(v.m),c=[...Array(m)].map((_,r)=>[0,1,2,3,4,5,6,7,8].filter(x=>x%m===r).length);return R`\text{pairs}=${c.map(x=>x+'^2').join('+')}=\gd{${c.reduce((s,x)=>s+x*x,0)}}`}}
 
 ## d9-order | Partial orders are drawn from bottom to top | Thứ tự bộ phận vẽ từ dưới lên trên
-**Reflexive + antisymmetric + transitive**: “divides”, “is a subset of”, “must come before”. Some pairs may be impossible to compare: neither $2\mid3$ nor $3\mid2$.
-~ **Phản xạ + phản đối xứng + bắc cầu**: “chia hết”, “là tập con của”, “phải làm trước”. Có thể có những cặp không so sánh được: $2\nmid3$ và $3\nmid2$.
-A **Hasse diagram** shows only what is needed: no loops, no shortcuts, larger elements higher.
+**Reflexive + antisymmetric + transitive**: “divides”, “is a subset of”, “must come before”.
+~ **Phản xạ + phản đối xứng + bắc cầu**: “chia hết”, “là tập con của”, “phải làm trước”.
+- Some pairs may be impossible to compare: neither $2\mid3$ nor $3\mid2$.
+~ Có thể có những cặp không so sánh được: $2\nmid3$ và $3\nmid2$.
+- A **Hasse diagram** shows only what is needed: no loops, no shortcuts, larger elements higher.
 ~ **Sơ đồ Hasse** chỉ vẽ phần cần thiết: không vòng lặp, không đường tắt, phần tử lớn hơn nằm cao hơn.
 #. **Maximal**: nothing above it. There can be several.
 ~ **Tối đại (maximal)**: không có gì ở trên nó. Có thể có nhiều cái.
 #. **Greatest**: above everything. At most one.
 ~ **Lớn nhất (greatest)**: đứng trên mọi phần tử. Nhiều nhất là một.
-For “divides”, the least upper bound is the lcm and the greatest lower bound the gcd.
+- For “divides”, the least upper bound is the lcm and the greatest lower bound the gcd.
 ~ Với quan hệ “chia hết”, chặn trên nhỏ nhất là bội chung nhỏ nhất (lcm), chặn dưới lớn nhất là ước chung lớn nhất (gcd).
 >h Why these three properties mean “order” ~ Vì sao ba tính chất này nghĩa là “thứ tự”
-**Antisymmetric**: two different things cannot each be below the other, so there are no circles. **Transitive**: if $a$ is below $b$ and $b$ below $c$, then $a$ is below $c$. **Reflexive** is only an agreement, like $\le$ in place of $<$. If in addition **every** two elements can be compared, as with numbers, the order is called **total**.
-~ **Phản đối xứng**: hai thứ khác nhau không thể cái này dưới cái kia và ngược lại, nên không có vòng tròn. **Bắc cầu**: nếu $a$ dưới $b$ và $b$ dưới $c$ thì $a$ dưới $c$. **Phản xạ** chỉ là quy ước, như dùng $\le$ thay cho $<$. Nếu thêm điều **mọi** cặp phần tử đều so sánh được, như với các số, thì gọi là thứ tự **toàn phần (total)**.
+- **Antisymmetric**: two different things cannot each be below the other, so there are no circles.
+~ **Phản đối xứng**: hai thứ khác nhau không thể cái này dưới cái kia và ngược lại, nên không có vòng tròn.
+- **Transitive**: if $a$ is below $b$ and $b$ below $c$, then $a$ is below $c$.
+~ **Bắc cầu**: nếu $a$ dưới $b$ và $b$ dưới $c$ thì $a$ dưới $c$.
+- **Reflexive** is only an agreement, like $\le$ in place of $<$.
+~ **Phản xạ** chỉ là quy ước, như dùng $\le$ thay cho $<$.
+- If in addition **every** two elements can be compared, as with numbers, the order is called **total**.
+~ Nếu thêm điều **mọi** cặp phần tử đều so sánh được, như với các số, thì gọi là thứ tự **toàn phần (total)**.
 >h How to draw a Hasse diagram ~ Vẽ biểu đồ Hasse thế nào
 #. Draw all arrows of the relation, pointing upwards.
 ~ Vẽ mọi mũi tên của quan hệ, hướng lên trên.
@@ -485,13 +757,23 @@ For “divides”, the least upper bound is the lcm and the greatest lower bound
 #. Leave out the arrowheads, since up always means larger.
 ~ Bỏ đầu mũi tên, vì đi lên luôn nghĩa là lớn hơn.
 >h Maximal is not greatest ~ Cực đại không phải lớn nhất
-“Nothing above me” is less than “I am above everybody”. A greatest element is maximal, but a maximal one may simply be impossible to compare with others. A finite order always has at least one maximal element: start anywhere and climb until you cannot go further.
-~ “Không ai trên tôi” yếu hơn “tôi ở trên tất cả”. Phần tử lớn nhất thì cực đại, nhưng phần tử cực đại có thể chỉ là không so sánh được với những cái khác. Một thứ tự hữu hạn luôn có ít nhất một phần tử cực đại: bắt đầu ở đâu cũng được rồi leo lên tới khi hết đường.
-**Topological sorting** turns a partial order into a list you can work through, such as courses: again and again take a minimal element, write it down, remove it.
+- “Nothing above me” is less than “I am above everybody”.
+~ “Không ai trên tôi” yếu hơn “tôi ở trên tất cả”.
+- A greatest element is maximal, but a maximal one may simply be impossible to compare with others.
+~ Phần tử lớn nhất thì cực đại, nhưng phần tử cực đại có thể chỉ là không so sánh được với những cái khác.
+- A finite order always has at least one maximal element: start anywhere and climb until you cannot go further.
+~ Một thứ tự hữu hạn luôn có ít nhất một phần tử cực đại: bắt đầu ở đâu cũng được rồi leo lên tới khi hết đường.
+- **Topological sorting** turns a partial order into a list you can work through, such as courses: again and again take a minimal element, write it down, remove it.
 ~ **Sắp xếp tô-pô (topological sorting)** biến thứ tự bộ phận thành một danh sách làm lần lượt được, như thứ tự học các môn: lặp đi lặp lại, lấy một phần tử cực tiểu, ghi ra, rồi bỏ đi.
 >h Worked example ~ Ví dụ tính tay
-**Example.** “Divides” on $\{1,2,3,4,6\}$. Nothing in the set is above 4 or above 6, so both are maximal. Neither is above the other, so there is no greatest element. But 1 divides everything: it is the least element.
-~ **Ví dụ.** “Chia hết” trên $\{1,2,3,4,6\}$. Không gì trong tập nằm trên 4 hay trên 6, nên cả hai là cực đại. Không số nào nằm trên số kia, nên không có phần tử lớn nhất. Nhưng 1 chia hết mọi số: nó là phần tử nhỏ nhất.
+- **Example.** “Divides” on $\{1,2,3,4,6\}$.
+~ **Ví dụ.** “Chia hết” trên $\{1,2,3,4,6\}$.
+- Nothing in the set is above 4 or above 6, so both are maximal.
+~ Không gì trong tập nằm trên 4 hay trên 6, nên cả hai là cực đại.
+- Neither is above the other, so there is no greatest element.
+~ Không số nào nằm trên số kia, nên không có phần tử lớn nhất.
+- But 1 divides everything: it is the least element.
+~ Nhưng 1 chia hết mọi số: nó là phần tử nhỏ nhất.
 @fig graph {o:{mode:'pick',n:{1:[0,-2.7],2:[-2.6,-1],3:[0,-1],5:[2.6,-1],4:[-3.6,.8],6:[-1,.8],10:[1.8,.8],12:[-2,2.6]},e:[['1','2'],['1','3'],['1','5'],['2','4'],['2','6'],['3','6'],['2','10'],['5','10'],['4','12'],['6','12']],fill:(k,v,i)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)];return +k===s?2:+k%s===0?1:s%+k===0?3:0},q:(v,o)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)],u=K.filter(k=>+k%s===0&&+k!==s),d=K.filter(k=>s%+k===0&&+k!==s);return R`\text{above }${s}:\ \bl{${u.join(',')||R`\text{none}`}}\qquad\text{below: }${d.join(',')||R`\text{none}`}`}},v:{i:1}}
 @ok Math.round(v.i)===6 ;; {i:6}
 >g Tap a second maximal element. (12 is one.)
@@ -520,42 +802,100 @@ For “divides”, the least upper bound is the lcm and the greatest lower bound
 ~ Trong lớp cỡ $s$, mọi phần tử đều quan hệ với nhau: $s^2$ cặp. $25+9+4=38$.
 
 ## d10-deg | Count the ends of the lines | Đếm các đầu mút của cạnh
-A graph: points (vertices) joined by lines (edges). The **degree** is the number of line ends at a point.
-~ Đồ thị: các điểm (đỉnh) nối bằng các đường (cạnh). **Bậc (degree)** là số đầu cạnh tại một đỉnh.
+A graph: points (vertices) joined by lines (edges).
+~ Đồ thị: các điểm (đỉnh) nối bằng các đường (cạnh).
+- The **degree** is the number of line ends at a point.
+~ **Bậc (degree)** là số đầu cạnh tại một đỉnh.
 $$\sum_v\deg(v)=2|E|$$
-So the number of vertices with odd degree is always even. Edges of the usual graphs: $K_n$ has $\binom n2$, the cycle $C_n$ has $n$, $K_{m,n}$ has $mn$.
-~ Vì vậy số đỉnh bậc lẻ luôn chẵn. Số cạnh của các đồ thị quen thuộc: $K_n$ có $\binom n2$, chu trình $C_n$ có $n$, $K_{m,n}$ có $mn$.
-**Same graph?** To prove that two graphs are isomorphic, give a matching of the vertices that keeps every edge. To disprove it, one difference is enough, such as the list of degrees.
-~ **Có phải cùng một đồ thị?** Để chứng minh hai đồ thị đẳng cấu, đưa ra cách ghép đỉnh giữ nguyên mọi cạnh. Để bác bỏ, chỉ cần một điểm khác, ví dụ danh sách bậc.
+- So the number of vertices with odd degree is always even.
+~ Vì vậy số đỉnh bậc lẻ luôn chẵn.
+- Edges of the usual graphs: $K_n$ has $\binom n2$, the cycle $C_n$ has $n$, $K_{m,n}$ has $mn$.
+~ Số cạnh của các đồ thị quen thuộc: $K_n$ có $\binom n2$, chu trình $C_n$ có $n$, $K_{m,n}$ có $mn$.
+- **Same graph?** To prove that two graphs are isomorphic, give a matching of the vertices that keeps every edge.
+~ **Có phải cùng một đồ thị?** Để chứng minh hai đồ thị đẳng cấu, đưa ra cách ghép đỉnh giữ nguyên mọi cạnh.
+- To disprove it, one difference is enough, such as the list of degrees.
+~ Để bác bỏ, chỉ cần một điểm khác, ví dụ danh sách bậc.
 >h Why the sum is $2|E|$ ~ Vì sao tổng là $2|E|$
-Every edge has two ends, and each end is counted once in the degree of its vertex. So adding all degrees counts every edge exactly twice. Now sort the vertices: the even degrees add up to an even number, the total is even, so the odd degrees must add up to an even number too. That is possible only with an even number of them.
-~ Mỗi cạnh có hai đầu, và mỗi đầu được đếm một lần trong bậc của đỉnh. Vậy cộng mọi bậc là đếm mỗi cạnh đúng hai lần. Giờ tách các đỉnh ra: các bậc chẵn cộng lại ra số chẵn, tổng là chẵn, nên các bậc lẻ cũng phải cộng lại ra số chẵn. Điều đó chỉ xảy ra khi số lượng của chúng chẵn.
+- Every edge has two ends, and each end is counted once in the degree of its vertex.
+~ Mỗi cạnh có hai đầu, và mỗi đầu được đếm một lần trong bậc của đỉnh.
+- So adding all degrees counts every edge exactly twice.
+~ Vậy cộng mọi bậc là đếm mỗi cạnh đúng hai lần.
+- Now sort the vertices: the even degrees add up to an even number, the total is even, so the odd degrees must add up to an even number too.
+~ Giờ tách các đỉnh ra: các bậc chẵn cộng lại ra số chẵn, tổng là chẵn, nên các bậc lẻ cũng phải cộng lại ra số chẵn.
+- That is possible only with an even number of them.
+~ Điều đó chỉ xảy ra khi số lượng của chúng chẵn.
 >h The words ~ Các từ dùng trong bài
-A **simple** graph has no loops and no double edges. Two vertices are **adjacent** if an edge joins them. A graph is **connected** if you can get from every vertex to every other. It is **bipartite** if its vertices split into two groups with edges only between the groups. That is the case exactly when there is no cycle of odd length. A **tree** is connected without any cycle, and a tree with $n$ vertices has $n-1$ edges.
-~ Đồ thị **đơn (simple)** không có khuyên và không có cạnh kép. Hai đỉnh **kề nhau** nếu có cạnh nối. Đồ thị **liên thông** nếu từ mỗi đỉnh đi tới được mọi đỉnh khác. Nó là **hai phía (bipartite)** nếu các đỉnh chia thành hai nhóm mà cạnh chỉ nối giữa hai nhóm. Điều đó xảy ra đúng khi không có chu trình độ dài lẻ. **Cây** là đồ thị liên thông không có chu trình, và cây có $n$ đỉnh thì có $n-1$ cạnh.
+- A **simple** graph has no loops and no double edges.
+~ Đồ thị **đơn (simple)** không có khuyên và không có cạnh kép.
+- Two vertices are **adjacent** if an edge joins them.
+~ Hai đỉnh **kề nhau** nếu có cạnh nối.
+- A graph is **connected** if you can get from every vertex to every other.
+~ Đồ thị **liên thông** nếu từ mỗi đỉnh đi tới được mọi đỉnh khác.
+- It is **bipartite** if its vertices split into two groups with edges only between the groups.
+~ Nó là **hai phía (bipartite)** nếu các đỉnh chia thành hai nhóm mà cạnh chỉ nối giữa hai nhóm.
+- That is the case exactly when there is no cycle of odd length.
+~ Điều đó xảy ra đúng khi không có chu trình độ dài lẻ.
+- A **tree** is connected without any cycle, and a tree with $n$ vertices has $n-1$ edges.
+~ **Cây** là đồ thị liên thông không có chu trình, và cây có $n$ đỉnh thì có $n-1$ cạnh.
 >h Worked example ~ Ví dụ tính tay
-**Use it at once.** Can 5 people each shake hands with exactly 3 others? The degrees would add up to $5\cdot3=15$. But the sum is twice the number of edges, so it must be even. Impossible. With 6 people it is $18=2\cdot9$: 9 handshakes.
-~ **Dùng ngay.** 5 người có thể mỗi người bắt tay đúng 3 người khác không? Tổng bậc sẽ là $5\cdot3=15$. Nhưng tổng đó bằng hai lần số cạnh, nên phải chẵn. Không thể. Với 6 người thì $18=2\cdot9$: 9 lần bắt tay.
+- **Use it at once.** Can 5 people each shake hands with exactly 3 others?
+~ **Dùng ngay.** 5 người có thể mỗi người bắt tay đúng 3 người khác không?
+- The degrees would add up to $5\cdot3=15$.
+~ Tổng bậc sẽ là $5\cdot3=15$.
+- But the sum is twice the number of edges, so it must be even.
+~ Nhưng tổng đó bằng hai lần số cạnh, nên phải chẵn.
+- Impossible.
+~ Không thể.
+- With 6 people it is $18=2\cdot9$: 9 handshakes.
+~ Với 6 người thì $18=2\cdot9$: 9 lần bắt tay.
 @fig graph {o:{mode:'pick',showdeg:1,n:{A:[-3,1.6],B:[0,2.6],C:[3,1.6],D:[2,-1.8],E:[-2,-1.8]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['B','E'],['B','D']],fill:(k,v,i)=>i===Math.round(v.i)?2:0,hot:(e,v)=>e.includes('ABCDE'[Math.round(v.i)]),q:(v,o)=>{const k='ABCDE'[Math.round(v.i)];return R`\deg(${k})=\gd{${SCENES.graph.deg(o,k)}}\qquad\textstyle\sum\deg=2+4+2+3+3=14=2\cdot7`}},v:{i:1}}
 
 ## d10-euler | Every edge once: look only at the degrees | Đi qua mỗi cạnh một lần: chỉ cần nhìn bậc
-An **Euler circuit** uses every edge exactly once and returns to the start. Each visit to a vertex uses two edges: one in, one out. So in a connected graph:
-~ **Chu trình Euler** đi qua mỗi cạnh đúng một lần và quay về chỗ đầu. Mỗi lần ghé một đỉnh dùng hai cạnh: một vào, một ra. Vậy trong đồ thị liên thông:
+An **Euler circuit** uses every edge exactly once and returns to the start.
+~ **Chu trình Euler** đi qua mỗi cạnh đúng một lần và quay về chỗ đầu.
+- Each visit to a vertex uses two edges: one in, one out.
+~ Mỗi lần ghé một đỉnh dùng hai cạnh: một vào, một ra.
+So in a connected graph:
+~ Vậy trong đồ thị liên thông:
 #. circuit exists $\iff$ all degrees are even,
 ~ có chu trình $\iff$ mọi bậc đều chẵn,
 #. a path (not closed) exists $\iff$ exactly two degrees are odd. Start at one of them.
 ~ có đường đi (không khép kín) $\iff$ đúng hai đỉnh bậc lẻ. Bắt đầu ở một trong hai.
-A **Hamilton** circuit visits every **vertex** once. For this no simple test is known.
-~ Chu trình **Hamilton** đi qua mỗi **đỉnh** một lần. Bài này không có phép thử đơn giản nào.
+- A **Hamilton** circuit visits every **vertex** once.
+~ Chu trình **Hamilton** đi qua mỗi **đỉnh** một lần.
+- For this no simple test is known.
+~ Bài này không có phép thử đơn giản nào.
 >h Why even degrees are necessary ~ Vì sao cần bậc chẵn
-Walk along the circuit. Each time you pass a vertex, you use one edge to arrive and another to leave. The start is no exception: the first edge and the last one belong together. So the edges at every vertex come in pairs, and the degree is even.
-~ Đi dọc theo chu trình. Mỗi lần qua một đỉnh, bạn dùng một cạnh để đến và một cạnh khác để đi. Điểm xuất phát cũng không ngoại lệ: cạnh đầu và cạnh cuối ghép thành cặp. Vậy các cạnh tại mỗi đỉnh đi theo cặp, và bậc là chẵn.
+- Walk along the circuit.
+~ Đi dọc theo chu trình.
+- Each time you pass a vertex, you use one edge to arrive and another to leave.
+~ Mỗi lần qua một đỉnh, bạn dùng một cạnh để đến và một cạnh khác để đi.
+- The start is no exception: the first edge and the last one belong together.
+~ Điểm xuất phát cũng không ngoại lệ: cạnh đầu và cạnh cuối ghép thành cặp.
+- So the edges at every vertex come in pairs, and the degree is even.
+~ Vậy các cạnh tại mỗi đỉnh đi theo cặp, và bậc là chẵn.
 >h Why they are enough ~ Vì sao thế là đủ
-Start anywhere and just walk, never using an edge twice. You can get stuck only at the start, because at every other vertex an even degree guarantees a way out. This gives a closed round trip. If edges are left over, one of them touches the trip, since the graph is connected. Begin a second round trip there and insert it. Repeat until no edge is left.
-~ Bắt đầu ở đâu cũng được rồi cứ đi, không dùng cạnh nào hai lần. Bạn chỉ có thể kẹt ở điểm xuất phát, vì ở mọi đỉnh khác bậc chẵn bảo đảm có lối ra. Ta được một chuyến đi vòng khép kín. Nếu còn cạnh thừa, một cạnh trong số đó chạm vào chuyến đi, vì đồ thị liên thông. Bắt đầu một chuyến vòng thứ hai từ đó và chèn vào. Lặp lại tới khi hết cạnh.
+- Start anywhere and just walk, never using an edge twice.
+~ Bắt đầu ở đâu cũng được rồi cứ đi, không dùng cạnh nào hai lần.
+- You can get stuck only at the start, because at every other vertex an even degree guarantees a way out.
+~ Bạn chỉ có thể kẹt ở điểm xuất phát, vì ở mọi đỉnh khác bậc chẵn bảo đảm có lối ra.
+- This gives a closed round trip.
+~ Ta được một chuyến đi vòng khép kín.
+- If edges are left over, one of them touches the trip, since the graph is connected.
+~ Nếu còn cạnh thừa, một cạnh trong số đó chạm vào chuyến đi, vì đồ thị liên thông.
+- Begin a second round trip there and insert it.
+~ Bắt đầu một chuyến vòng thứ hai từ đó và chèn vào.
+- Repeat until no edge is left.
+~ Lặp lại tới khi hết cạnh.
 >h Two odd vertices ~ Hai đỉnh bậc lẻ
-Join them by an extra edge. Now all degrees are even, so there is a circuit. Remove the extra edge again, and the circuit opens into a path from one odd vertex to the other. **Example**: in $K_4$ all four vertices have degree 3, so there is neither a circuit nor a path.
-~ Nối chúng bằng một cạnh phụ. Giờ mọi bậc đều chẵn nên có chu trình. Bỏ cạnh phụ đi, chu trình mở ra thành một đường từ đỉnh lẻ này tới đỉnh lẻ kia. **Ví dụ**: trong $K_4$ cả bốn đỉnh có bậc 3, nên không có chu trình lẫn đường đi như vậy.
+- Join them by an extra edge.
+~ Nối chúng bằng một cạnh phụ.
+- Now all degrees are even, so there is a circuit.
+~ Giờ mọi bậc đều chẵn nên có chu trình.
+- Remove the extra edge again, and the circuit opens into a path from one odd vertex to the other.
+~ Bỏ cạnh phụ đi, chu trình mở ra thành một đường từ đỉnh lẻ này tới đỉnh lẻ kia.
+- **Example**: in $K_4$ all four vertices have degree 3, so there is neither a circuit nor a path.
+~ **Ví dụ**: trong $K_4$ cả bốn đỉnh có bậc 3, nên không có chu trình lẫn đường đi như vậy.
 @fig graph {o:{mode:'euler',n:{A:[-2,-2.4],B:[2,-2.4],C:[2,.6],D:[-2,.6],E:[0,2.8]},e:[['A','B'],['B','C'],['C','D'],['D','A'],['A','C'],['B','D'],['D','E'],['E','C']],showdeg:1}}
 @ok SCENES.graph.used(v.path.map(Math.round)).size===8 ;; {path:[0,1,2,3,4,2,0,3,1]}
 >g Draw the house in one line: tap the vertices one after another, each edge only once.
@@ -564,10 +904,16 @@ Join them by an extra edge. Now all degrees are even, so there is a circuit. Rem
 ~ Chỉ $A$ và $B$ có bậc lẻ là 3, nên phải bắt đầu ở một đỉnh và kết thúc ở đỉnh kia.
 
 ## d10-dij | Dijkstra: finish the nearest vertex first | Dijkstra: chốt đỉnh gần nhất trước
-Every vertex carries the best distance known so far. Repeat: take the unfinished vertex with the **smallest** label, declare it final, and improve its neighbors.
-~ Mỗi đỉnh mang khoảng cách tốt nhất biết được tới giờ. Lặp lại: lấy đỉnh chưa chốt có nhãn **nhỏ nhất**, chốt nó, rồi cải thiện các đỉnh kề.
-Why is the smallest label final? Every other route would first pass a vertex that is already farther away. This needs weights that are not negative.
-~ Vì sao nhãn nhỏ nhất là cuối cùng? Mọi đường khác đều phải đi qua một đỉnh vốn đã xa hơn. Điều này cần trọng số không âm.
+Every vertex carries the best distance known so far.
+~ Mỗi đỉnh mang khoảng cách tốt nhất biết được tới giờ.
+- Repeat: take the unfinished vertex with the **smallest** label, declare it final, and improve its neighbors.
+~ Lặp lại: lấy đỉnh chưa chốt có nhãn **nhỏ nhất**, chốt nó, rồi cải thiện các đỉnh kề.
+- Why is the smallest label final?
+~ Vì sao nhãn nhỏ nhất là cuối cùng?
+- Every other route would first pass a vertex that is already farther away.
+~ Mọi đường khác đều phải đi qua một đỉnh vốn đã xa hơn.
+- This needs weights that are not negative.
+~ Điều này cần trọng số không âm.
 >h The steps in detail ~ Các bước chi tiết
 #. Give the start the label 0 and every other vertex the label $\infty$.
 ~ Gán nhãn 0 cho đỉnh xuất phát và nhãn $\infty$ cho mọi đỉnh khác.
@@ -578,24 +924,58 @@ Why is the smallest label final? Every other route would first pass a vertex tha
 #. Repeat until the target is final. Follow the notes “came from” backwards, and you have the route.
 ~ Lặp lại tới khi đích được chốt. Lần ngược theo các ghi chú “đến từ” là ra đường đi.
 >h Why it is right, more exactly ~ Vì sao đúng, nói chính xác hơn
-Let $u$ have the smallest label $L$ of all vertices that are not final. Any other route to $u$ must at some point leave the final region, at a vertex with a label of at least $L$. From there on, the weights only add something that is not negative. So this route is at least $L$ long. With a negative edge the last sentence would be wrong, and so would the algorithm.
-~ Cho $u$ có nhãn nhỏ nhất $L$ trong các đỉnh chưa chốt. Mọi đường khác tới $u$ phải có lúc rời vùng đã chốt, tại một đỉnh có nhãn ít nhất $L$. Từ đó trở đi, trọng số chỉ cộng thêm số không âm. Vậy đường này dài ít nhất $L$. Nếu có cạnh âm, câu cuối sẽ sai, và thuật toán cũng vậy.
+- Let $u$ have the smallest label $L$ of all vertices that are not final.
+~ Cho $u$ có nhãn nhỏ nhất $L$ trong các đỉnh chưa chốt.
+- Any other route to $u$ must at some point leave the final region, at a vertex with a label of at least $L$.
+~ Mọi đường khác tới $u$ phải có lúc rời vùng đã chốt, tại một đỉnh có nhãn ít nhất $L$.
+- From there on, the weights only add something that is not negative.
+~ Từ đó trở đi, trọng số chỉ cộng thêm số không âm.
+- So this route is at least $L$ long.
+~ Vậy đường này dài ít nhất $L$.
+- With a negative edge the last sentence would be wrong, and so would the algorithm.
+~ Nếu có cạnh âm, câu cuối sẽ sai, và thuật toán cũng vậy.
 @fig graph {o:{mode:'dij',n:{A:[-3.8,0],B:[-1.2,2],C:[-1.2,-2],D:[1.6,2],E:[1.6,-2],F:[4,0]},e:[['A','B',4],['A','C',2],['C','B',1],['B','D',5],['C','D',8],['C','E',10],['D','E',2],['D','F',6],['E','F',3]],st:[{d:{A:0},f:[],t:'start at A with distance 0'},{d:{A:0,B:4,C:2},f:['A'],t:'finish A: B gets 4, C gets 2'},{d:{A:0,B:3,C:2,D:10,E:12},f:['A','C'],e:['AC'],t:'finish C: B improves from 4 to 3'},{d:{A:0,B:3,C:2,D:8,E:12},f:['A','C','B'],e:['AC','CB'],t:'finish B: D improves from 10 to 8'},{d:{A:0,B:3,C:2,D:8,E:10,F:14},f:['A','C','B','D'],e:['AC','CB','BD'],t:'finish D: E improves to 10, F gets 14'},{d:{A:0,B:3,C:2,D:8,E:10,F:13},f:['A','C','B','D','E'],e:['AC','CB','BD','DE'],t:'finish E: F improves to 13'},{d:{A:0,B:3,C:2,D:8,E:10,F:13},f:['A','C','B','D','E','F'],e:['AC','CB','BD','DE','EF'],t:'shortest path A C B D E F, length 13'}]}}
 
 ## d10-color | Coloring, and why some graphs cannot be drawn flat | Tô màu, và vì sao có đồ thị không vẽ phẳng được
-Give neighbors different colors with as few colors as possible: the **chromatic number** $\chi$. Exams in the same time slot, radio stations on the same frequency.
-~ Tô các đỉnh kề khác màu với ít màu nhất có thể: **sắc số (chromatic number)** $\chi$. Ví dụ xếp ca thi, chia tần số đài phát thanh.
-To prove $\chi=k$ you need two things: a coloring with $k$ colors, **and** a reason why $k-1$ is not enough, such as a triangle or an odd cycle.
+Give neighbors different colors with as few colors as possible: the **chromatic number** $\chi$.
+~ Tô các đỉnh kề khác màu với ít màu nhất có thể: **sắc số (chromatic number)** $\chi$.
+- Exams in the same time slot, radio stations on the same frequency.
+~ Ví dụ xếp ca thi, chia tần số đài phát thanh.
+- To prove $\chi=k$ you need two things: a coloring with $k$ colors, **and** a reason why $k-1$ is not enough, such as a triangle or an odd cycle.
 ~ Muốn chứng minh $\chi=k$ cần hai điều: một cách tô bằng $k$ màu, **và** lý do vì sao $k-1$ màu không đủ, như có tam giác hoặc chu trình lẻ.
-**Planar** graphs can be drawn without crossings. Then $v-e+r=2$ (Euler), with $r$ regions, the outside included. It follows that $e\le3v-6$ for $v\ge3$. $K_5$ has $10>9$ edges, so it is not planar.
-~ Đồ thị **phẳng (planar)** vẽ được mà không cắt nhau. Khi đó $v-e+r=2$ (Euler), với $r$ miền, kể cả miền ngoài. Suy ra $e\le3v-6$ khi $v\ge3$. $K_5$ có $10>9$ cạnh nên không phẳng.
+- **Planar** graphs can be drawn without crossings.
+~ Đồ thị **phẳng (planar)** vẽ được mà không cắt nhau.
+- Then $v-e+r=2$ (Euler), with $r$ regions, the outside included.
+~ Khi đó $v-e+r=2$ (Euler), với $r$ miền, kể cả miền ngoài.
+- It follows that $e\le3v-6$ for $v\ge3$.
+~ Suy ra $e\le3v-6$ khi $v\ge3$.
+- $K_5$ has $10>9$ edges, so it is not planar.
+~ $K_5$ có $10>9$ cạnh nên không phẳng.
 >h How to find upper and lower bounds ~ Tìm chặn trên và chặn dưới thế nào
-**From above**: color the vertices one after another, each time with the first color that no neighbor has (greedy). A vertex with $d$ neighbors blocks at most $d$ colors, so $\chi\le\Delta+1$, where $\Delta$ is the largest degree. **From below**: a triangle needs 3 colors, $K_n$ needs $n$, an odd cycle needs 3. $\chi\le2$ means exactly that the graph is bipartite.
-~ **Từ trên**: tô lần lượt từng đỉnh, mỗi lần dùng màu đầu tiên mà không đỉnh kề nào có (tham lam). Đỉnh có $d$ đỉnh kề chặn nhiều nhất $d$ màu, nên $\chi\le\Delta+1$, với $\Delta$ là bậc lớn nhất. **Từ dưới**: tam giác cần 3 màu, $K_n$ cần $n$, chu trình lẻ cần 3. $\chi\le2$ nghĩa đúng là đồ thị hai phía.
+- **From above**: color the vertices one after another, each time with the first color that no neighbor has (greedy).
+~ **Từ trên**: tô lần lượt từng đỉnh, mỗi lần dùng màu đầu tiên mà không đỉnh kề nào có (tham lam).
+- A vertex with $d$ neighbors blocks at most $d$ colors, so $\chi\le\Delta+1$, where $\Delta$ is the largest degree.
+~ Đỉnh có $d$ đỉnh kề chặn nhiều nhất $d$ màu, nên $\chi\le\Delta+1$, với $\Delta$ là bậc lớn nhất.
+- **From below**: a triangle needs 3 colors, $K_n$ needs $n$, an odd cycle needs 3.
+~ **Từ dưới**: tam giác cần 3 màu, $K_n$ cần $n$, chu trình lẻ cần 3.
+- $\chi\le2$ means exactly that the graph is bipartite.
+~ $\chi\le2$ nghĩa đúng là đồ thị hai phía.
 >h Where $e\le3v-6$ comes from ~ $e\le3v-6$ đến từ đâu
-Every region has at least 3 edges on its border, and every edge borders at most 2 regions. So $3r\le2e$, that is $r\le\frac23e$. Put it into Euler's formula: $2=v-e+r\le v-e+\frac23e=v-\frac13e$. Solve for $e$: $e\le3v-6$. The test works in one direction only. If a graph violates it, the graph is not planar. If it satisfies it, you still know nothing.
-~ Mỗi miền có ít nhất 3 cạnh ở biên, và mỗi cạnh nằm ở biên của nhiều nhất 2 miền. Vậy $3r\le2e$, tức $r\le\frac23e$. Thế vào công thức Euler: $2=v-e+r\le v-e+\frac23e=v-\frac13e$. Giải ra $e$: $e\le3v-6$. Phép thử này chỉ có một chiều. Đồ thị vi phạm thì không phẳng. Đồ thị thỏa thì bạn vẫn chưa biết gì.
-For planar graphs four colors are always enough (the four color theorem).
+- Every region has at least 3 edges on its border, and every edge borders at most 2 regions.
+~ Mỗi miền có ít nhất 3 cạnh ở biên, và mỗi cạnh nằm ở biên của nhiều nhất 2 miền.
+- So $3r\le2e$, that is $r\le\frac23e$.
+~ Vậy $3r\le2e$, tức $r\le\frac23e$.
+- Put it into Euler's formula: $2=v-e+r\le v-e+\frac23e=v-\frac13e$.
+~ Thế vào công thức Euler: $2=v-e+r\le v-e+\frac23e=v-\frac13e$.
+- Solve for $e$: $e\le3v-6$.
+~ Giải ra $e$: $e\le3v-6$.
+- The test works in one direction only.
+~ Phép thử này chỉ có một chiều.
+- If a graph violates it, the graph is not planar.
+~ Đồ thị vi phạm thì không phẳng.
+- If it satisfies it, you still know nothing.
+~ Đồ thị thỏa thì bạn vẫn chưa biết gì.
+- For planar graphs four colors are always enough (the four color theorem).
 ~ Với đồ thị phẳng, bốn màu luôn đủ (định lý bốn màu).
 @fig graph {o:{mode:'color',n:{A:[0,2.7],B:[2.9,.7],C:[1.8,-2.5],D:[-1.8,-2.5],E:[-2.9,.7],F:[0,0]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['F','A'],['F','B'],['F','C'],['F','D'],['F','E']]}}
 @ok SCENES.graph.done(v,o)===4 ;; {c:[1,2,1,2,3,4]}
