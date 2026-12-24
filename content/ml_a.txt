@@ -300,9 +300,9 @@ These directions, the **principal components**, are the **eigenvectors** of the 
 ~ Các cột mới là **scores** $Z\mathbf v_1, Z\mathbf v_2,\dots$ Giữ lại vài cột đầu.
 Two standardized columns with correlation $r$: $\lambda=1\pm r$, in the directions $(1,1)$ and $(1,-1)$.
 ~ Hai cột đã chuẩn hóa với tương quan $r$: $\lambda=1\pm r$, theo hướng $(1,1)$ và $(1,-1)$.
->h Why eigenvectors give the largest spread ~ Vì sao vectơ riêng cho độ phân tán lớn nhất
+>h Why eigenvectors give the largest spread ~ Vì sao vector riêng cho độ phân tán lớn nhất
 Project the centered data onto a unit arrow $\mathbf v$. The variance of these projections is $\mathbf v^T\Sigma\mathbf v$. Write $\mathbf v$ in the perpendicular eigenvectors of $\Sigma$, $\mathbf v=c_1\mathbf v_1+c_2\mathbf v_2$ with $c_1^2+c_2^2=1$. Then
-~ Chiếu dữ liệu đã trừ trung bình lên một mũi tên đơn vị $\mathbf v$. Phương sai của các hình chiếu này là $\mathbf v^T\Sigma\mathbf v$. Viết $\mathbf v$ theo các vectơ riêng vuông góc của $\Sigma$, $\mathbf v=c_1\mathbf v_1+c_2\mathbf v_2$ với $c_1^2+c_2^2=1$. Khi đó
+~ Chiếu dữ liệu đã trừ trung bình lên một mũi tên đơn vị $\mathbf v$. Phương sai của các hình chiếu này là $\mathbf v^T\Sigma\mathbf v$. Viết $\mathbf v$ theo các vector riêng vuông góc của $\Sigma$, $\mathbf v=c_1\mathbf v_1+c_2\mathbf v_2$ với $c_1^2+c_2^2=1$. Khi đó
 $$\mathbf v^T\Sigma\mathbf v=\lambda_1c_1^2+\lambda_2c_2^2$$
 That is a weighted average of the $\lambda$, so it can never be larger than $\lambda_1$. It reaches $\lambda_1$ for $\mathbf v=\mathbf v_1$.
 ~ Đó là trung bình có trọng số của các $\lambda$, nên không bao giờ lớn hơn $\lambda_1$. Nó đạt $\lambda_1$ khi $\mathbf v=\mathbf v_1$.

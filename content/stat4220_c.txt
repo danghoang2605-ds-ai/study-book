@@ -135,18 +135,8 @@ In a design of resolution IV every main effect is clear. In resolution V every m
 ~ $I=BCDEQ$, resolution V. Từ này có 5 chữ nên 2 chữ luôn đi cặp với 3 chữ.
 
 ## s10-var | More pots or more plants? Split the variance | Thêm chậu hay thêm cây? Tách phương sai ra
-Set the mean squares equal to what they estimate, and solve for the two **variance components**:
-~ Cho các trung bình bình phương bằng thứ mà chúng ước lượng, rồi giải ra hai **thành phần phương sai (variance components)**:
-$$\hat\sigma_\eta^2=\text{MS}_{\text{obs}},\qquad \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n$$
-**Example.** 4 plants per pot, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. The pots differ more than the plants inside them. If the result is negative, report 0.
-~ **Ví dụ.** 4 cây mỗi chậu, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu. Nếu ra số âm thì báo cáo 0.
-**Why divide by $n$?** The pot row estimates $\sigma_\eta^2+n\sigma_\epsilon^2$ and the plant row $\sigma_\eta^2$. Subtract, and only $n\sigma_\epsilon^2$ is left. Divide by $n$, and you have the pots alone. A negative result can happen by luck when the pots hardly differ. A variance cannot be negative, so the best answer is then 0.
-~ **Vì sao chia cho $n$?** Dòng chậu ước lượng $\sigma_\eta^2+n\sigma_\epsilon^2$ còn dòng cây ước lượng $\sigma_\eta^2$. Trừ đi thì chỉ còn $n\sigma_\epsilon^2$. Chia cho $n$ là được riêng phần chậu. Kết quả âm có thể xảy ra do may rủi khi các chậu gần như không khác nhau. Phương sai không thể âm, nên khi đó đáp án tốt nhất là 0.
-**Plan the next study.** The variance of a treatment mean has two parts:
-~ **Lên kế hoạch cho lần sau.** Phương sai của trung bình một nghiệm thức có hai phần:
-$$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
-More pots ($r$) shrink both parts. More plants per pot ($n$) shrink only the second one.
-~ Thêm chậu ($r$) làm nhỏ cả hai phần. Thêm cây mỗi chậu ($n$) chỉ làm nhỏ phần thứ hai.
+The last lesson compared pots and plants. Now we ask how large each kind of luck is, because that tells you what to buy next time: more pots or more plants.
+~ Bài trước đã so chậu và cây. Giờ ta hỏi mỗi loại may rủi lớn cỡ nào, vì điều đó cho biết lần sau nên mua thêm gì: thêm chậu hay thêm cây.
 >h Two kinds of luck ~ Hai loại may rủi
 #. $\sigma_\epsilon^2$ measures how much whole **pots** differ, although they got the same treatment: soil, light, watering. All plants in a pot share it.
 ~ $\sigma_\epsilon^2$ đo các **chậu** khác nhau bao nhiêu dù cùng nghiệm thức: đất, ánh sáng, tưới nước. Mọi cây trong chậu cùng chịu.
@@ -163,7 +153,19 @@ The table of the last lesson gives two mean squares. Neither of them is a varian
 **Why the second row contains both.** The mean of a pot varies by $\sigma_\epsilon^2+\frac{\sigma_\eta^2}n$: the luck of the pot, plus what is left of the plants after averaging $n$ of them. The mean square counts each pot mean $n$ times, once for every plant. So multiply by $n$: $n\sigma_\epsilon^2+\sigma_\eta^2$.
 ~ **Vì sao dòng thứ hai chứa cả hai.** Trung bình của một chậu dao động $\sigma_\epsilon^2+\frac{\sigma_\eta^2}n$: may rủi của chậu, cộng phần còn lại của các cây sau khi lấy trung bình $n$ cây. Trung bình bình phương tính mỗi trung bình chậu $n$ lần, mỗi cây một lần. Vậy nhân với $n$: $n\sigma_\epsilon^2+\sigma_\eta^2$.
 >h Solve for the two components ~ Giải ra hai thành phần
+Set the mean squares equal to what they estimate, and solve for the two **variance components**:
+~ Cho các trung bình bình phương bằng thứ mà chúng ước lượng, rồi giải ra hai **thành phần phương sai (variance components)**:
+$$\hat\sigma_\eta^2=\text{MS}_{\text{obs}},\qquad \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n$$
+**Example.** 4 plants per pot, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. The pots differ more than the plants inside them. If the result is negative, report 0.
+~ **Ví dụ.** 4 cây mỗi chậu, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu. Nếu ra số âm thì báo cáo 0.
+**Why divide by $n$?** The pot row estimates $\sigma_\eta^2+n\sigma_\epsilon^2$ and the plant row $\sigma_\eta^2$. Subtract, and only $n\sigma_\epsilon^2$ is left. Divide by $n$, and you have the pots alone. A negative result can happen by luck when the pots hardly differ. A variance cannot be negative, so the best answer is then 0.
+~ **Vì sao chia cho $n$?** Dòng chậu ước lượng $\sigma_\eta^2+n\sigma_\epsilon^2$ còn dòng cây ước lượng $\sigma_\eta^2$. Trừ đi thì chỉ còn $n\sigma_\epsilon^2$. Chia cho $n$ là được riêng phần chậu. Kết quả âm có thể xảy ra do may rủi khi các chậu gần như không khác nhau. Phương sai không thể âm, nên khi đó đáp án tốt nhất là 0.
 >h Use them to plan ~ Dùng chúng để lên kế hoạch
+The variance of a treatment mean has two parts:
+~ Phương sai của trung bình một nghiệm thức có hai phần:
+$$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
+More pots ($r$) shrink both parts. More plants per pot ($n$) shrink only the second one.
+~ Thêm chậu ($r$) làm nhỏ cả hai phần. Thêm cây mỗi chậu ($n$) chỉ làm nhỏ phần thứ hai.
 **With numbers**, 24 plants per treatment, $\sigma_\epsilon^2=4$ and $\sigma_\eta^2=2$. In 2 pots of 12 plants: $\frac42+\frac2{24}=2.08$. In 6 pots of 4 plants: $\frac46+\frac2{24}=0.75$. The same number of plants to measure, and the variance is almost three times smaller.
 ~ **Với số cụ thể**, 24 cây mỗi nghiệm thức, $\sigma_\epsilon^2=4$ và $\sigma_\eta^2=2$. Trong 2 chậu, mỗi chậu 12 cây: $\frac42+\frac2{24}=2.08$. Trong 6 chậu, mỗi chậu 4 cây: $\frac46+\frac2{24}=0.75$. Số cây phải đo như nhau mà phương sai nhỏ đi gần ba lần.
 >h How alike are plants in one pot? ~ Các cây cùng chậu giống nhau cỡ nào?

@@ -47,7 +47,7 @@ For $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ the whole plane lands on one line, 
 ~ Với $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$, cả mặt phẳng rơi xuống một đường thẳng, và mọi bội của $(-2,1)$ rơi về 0.
 To find it, reduce $A$. Each free variable gives one basis vector: set that variable to 1, the other free ones to 0, and solve.
 ~ Muốn tìm nó, khử $A$. Mỗi ẩn tự do cho một vector cơ sở: đặt ẩn đó bằng 1, các ẩn tự do khác bằng 0, rồi giải.
->h Why a nonzero vector there is bad news ~ Vì sao có vectơ khác 0 ở đó là tin xấu
+>h Why a nonzero vector there is bad news ~ Vì sao có vector khác 0 ở đó là tin xấu
 Let $A\mathbf n=\mathbf 0$. Then $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$. So $\mathbf x$ and $\mathbf x+\mathbf n$ look the same after $A$. From the output you cannot tell which of them went in. That is why an invertible matrix has only $\mathbf 0$ in its null space.
 ~ Cho $A\mathbf n=\mathbf 0$. Khi đó $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\mathbf x$. Vậy $\mathbf x$ và $\mathbf x+\mathbf n$ trông giống nhau sau khi qua $A$. Nhìn đầu ra bạn không biết cái nào đã đi vào. Vì thế ma trận khả nghịch chỉ có $\mathbf 0$ trong null space.
 >h It connects three questions ~ Nó nối ba câu hỏi lại
@@ -59,10 +59,10 @@ Let $A\mathbf n=\mathbf 0$. Then $A(\mathbf x+\mathbf n)=A\mathbf x+\mathbf 0=A\
 ~ Họ nghiệm lớn cỡ nào? Bằng null space: mỗi biến tự do một chiều.
 >h Do not mix up the two spaces ~ Đừng nhầm hai không gian
 $\operatorname{Nul}(A)$ contains **inputs**, so its vectors have as many entries as $A$ has columns. $\operatorname{Col}(A)$ contains **outputs**, with as many entries as $A$ has rows.
-~ $\operatorname{Nul}(A)$ chứa **đầu vào**, nên vectơ của nó có số thành phần bằng số cột của $A$. $\operatorname{Col}(A)$ chứa **đầu ra**, số thành phần bằng số dòng của $A$.
+~ $\operatorname{Nul}(A)$ chứa **đầu vào**, nên vector của nó có số thành phần bằng số cột của $A$. $\operatorname{Col}(A)$ chứa **đầu ra**, số thành phần bằng số dòng của $A$.
 >h Worked example ~ Ví dụ tính tay
 **By hand**, for this $A$: subtract twice row 1 from row 2 and get $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. So $x_1=-2x_2$, and $x_2$ is free. Set $x_2=1$: the basis vector is $(-2,1)$. Check: $1\cdot(-2)+2\cdot1=0$.
-~ **Tính tay** cho ma trận $A$ này: lấy dòng 2 trừ hai lần dòng 1, được $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. Vậy $x_1=-2x_2$, và $x_2$ tự do. Đặt $x_2=1$: vectơ cơ sở là $(-2,1)$. Kiểm tra: $1\cdot(-2)+2\cdot1=0$.
+~ **Tính tay** cho ma trận $A$ này: lấy dòng 2 trừ hai lần dòng 1, được $\begin{bmatrix}1&2\\0&0\end{bmatrix}$. Vậy $x_1=-2x_2$, và $x_2$ tự do. Đặt $x_2=1$: vector cơ sở là $(-2,1)$. Kiểm tra: $1\cdot(-2)+2\cdot1=0$.
 @fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
 @ok v.t>.99 ;; {t:1}
 >g Apply $A$ and watch the plane collapse.
@@ -304,10 +304,10 @@ $A\mathbf 0=\lambda\mathbf 0$ is true for every $\lambda$, so $\mathbf 0$ would 
 ~ $A\mathbf 0=\lambda\mathbf 0$ đúng với mọi $\lambda$, nên $\mathbf 0$ không cho biết gì. Còn trị riêng bằng 0 thì là thông tin thật: có mũi tên bị xóa sạch.
 >h A whole line, not one arrow ~ Cả một đường, không phải một mũi tên
 If $\mathbf v$ is an eigenvector, so is every multiple: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$. All of them together with $\mathbf 0$ form the **eigenspace** of $\lambda$. So the length of an eigenvector is your choice, only the direction counts.
-~ Nếu $\mathbf v$ là vectơ riêng thì mọi bội của nó cũng vậy: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$. Tất cả chúng cùng với $\mathbf 0$ tạo thành **không gian riêng (eigenspace)** của $\lambda$. Vậy độ dài của vectơ riêng là tùy bạn, chỉ hướng mới quan trọng.
+~ Nếu $\mathbf v$ là vector riêng thì mọi bội của nó cũng vậy: $A(c\mathbf v)=cA\mathbf v=\lambda(c\mathbf v)$. Tất cả chúng cùng với $\mathbf 0$ tạo thành **không gian riêng (eigenspace)** của $\lambda$. Vậy độ dài của vector riêng là tùy bạn, chỉ hướng mới quan trọng.
 >h Worked example ~ Ví dụ tính tay
 **Test two arrows** for $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ points somewhere else: no eigenvector. $A(1,-1)=(1,-1)$ is the same arrow again: an eigenvector with $\lambda=1$.
-~ **Thử hai mũi tên** với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ chỉ sang hướng khác: không phải vectơ riêng. $A(1,-1)=(1,-1)$ vẫn là mũi tên đó: vectơ riêng với $\lambda=1$.
+~ **Thử hai mũi tên** với $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. $A(1,0)=(2,1)$ chỉ sang hướng khác: không phải vector riêng. $A(1,-1)=(1,-1)$ vẫn là mũi tên đó: vector riêng với $\lambda=1$.
 @fig eig {v:{th:15}}
 @ok near(v.th,45,.6) ;; {th:45}
 >g Turn the blue arrow until $A\mathbf x$ lies on the same line and is three times as long.
@@ -333,7 +333,7 @@ $$\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 >h Why the two checks work ~ Vì sao hai phép kiểm tra đúng
 If the solutions are $\lambda_1,\lambda_2$, the polynomial is $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Compare the coefficients: the sum is the trace, the product is the determinant. For a triangular matrix the eigenvalues simply stand on the diagonal.
 ~ Nếu nghiệm là $\lambda_1,\lambda_2$ thì đa thức là $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. So hệ số: tổng là vết (trace), tích là định thức. Với ma trận tam giác, trị riêng nằm ngay trên đường chéo.
->h The eigenvectors of the example ~ Vectơ riêng của ví dụ
+>h The eigenvectors of the example ~ Vector riêng của ví dụ
 For $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$. Both rows say $x=y$, so $(1,1)$. For $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ says $y=-2x$, so $(1,-2)$. If the rows had not been multiples of each other, $\lambda$ would be wrong.
 ~ Với $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$. Cả hai dòng nói $x=y$, vậy $(1,1)$. Với $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ nói $y=-2x$, vậy $(1,-2)$. Nếu hai dòng không phải bội của nhau thì $\lambda$ đã sai.
 Example $\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $\lambda^2-7\lambda+10=0$ gives 5 and 2, with $(1,1)$ and $(1,-2)$.
@@ -360,7 +360,7 @@ Multiply $A$ with $P=[\,\mathbf v_1\ \mathbf v_2\,]$ column by column, and use $
 ~ Nhân $A$ với $P=[\,\mathbf v_1\ \mathbf v_2\,]$ theo từng cột, và dùng $A\mathbf v_i=\lambda_i\mathbf v_i$:
 $$AP=[\,\lambda_1\mathbf v_1\ \ \lambda_2\mathbf v_2\,]=PD$$
 So $AP=PD$. Multiply by $P^{-1}$ from the right: $A=PDP^{-1}$. This last step needs $P^{-1}$, so the eigenvectors must be independent. That is the only condition.
-~ Vậy $AP=PD$. Nhân $P^{-1}$ từ bên phải: $A=PDP^{-1}$. Bước cuối cần $P^{-1}$, nên các vectơ riêng phải độc lập. Đó là điều kiện duy nhất.
+~ Vậy $AP=PD$. Nhân $P^{-1}$ từ bên phải: $A=PDP^{-1}$. Bước cuối cần $P^{-1}$, nên các vector riêng phải độc lập. Đó là điều kiện duy nhất.
 >h Why the powers are cheap ~ Vì sao lũy thừa lại rẻ
 $A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, and in the same way for every power. The power of a diagonal matrix is found entry by entry: $D^k$ has $\lambda_1^k,\lambda_2^k$ on the diagonal.
 ~ $A^2=PDP^{-1}\,PDP^{-1}=PD\,(P^{-1}P)\,DP^{-1}=PD^2P^{-1}$, và cứ thế với mọi lũy thừa. Lũy thừa của ma trận đường chéo tính từng phần tử: $D^k$ có $\lambda_1^k,\lambda_2^k$ trên đường chéo.
@@ -393,10 +393,10 @@ Every covariance matrix is symmetric, so its best directions always form a right
 ~ Mọi ma trận hiệp phương sai (covariance) đều đối xứng, nên các hướng chính của nó luôn vuông góc. Đó là PCA.
 >h The spectral theorem ~ Định lý phổ
 A real symmetric $n\times n$ matrix always has $n$ perpendicular eigenvectors, even if some eigenvalues are repeated. So a symmetric matrix can **always** be diagonalized. This is the best behaved family of matrices there is.
-~ Ma trận đối xứng thực $n\times n$ luôn có $n$ vectơ riêng vuông góc, kể cả khi có trị riêng lặp. Vì vậy ma trận đối xứng **luôn** chéo hóa được. Đây là họ ma trận dễ chịu nhất.
+~ Ma trận đối xứng thực $n\times n$ luôn có $n$ vector riêng vuông góc, kể cả khi có trị riêng lặp. Vì vậy ma trận đối xứng **luôn** chéo hóa được. Đây là họ ma trận dễ chịu nhất.
 >h Why $Q^{-1}=Q^T$ ~ Vì sao $Q^{-1}=Q^T$
 The entries of $Q^TQ$ are the dot products of the columns of $Q$. A unit column with itself gives 1, two different ones give 0. So $Q^TQ=I$, and that is what “inverse” means. You need no calculation, only a transpose. Remember to divide the eigenvectors by their length first, otherwise it is not true.
-~ Các phần tử của $Q^TQ$ là tích vô hướng giữa các cột của $Q$. Một cột đơn vị với chính nó cho 1, hai cột khác nhau cho 0. Vậy $Q^TQ=I$, và “nghịch đảo” có nghĩa đúng là vậy. Không cần tính gì, chỉ cần chuyển vị. Nhớ chia vectơ riêng cho độ dài trước, nếu không thì điều này không đúng.
+~ Các phần tử của $Q^TQ$ là tích vô hướng giữa các cột của $Q$. Một cột đơn vị với chính nó cho 1, hai cột khác nhau cho 0. Vậy $Q^TQ=I$, và “nghịch đảo” có nghĩa đúng là vậy. Không cần tính gì, chỉ cần chuyển vị. Nhớ chia vector riêng cho độ dài trước, nếu không thì điều này không đúng.
 >h As a sum of simple pieces ~ Viết thành tổng các mảnh đơn giản
 $$S=\lambda_1\mathbf q_1\mathbf q_1^T+\lambda_2\mathbf q_2\mathbf q_2^T$$
 Each $\mathbf q_i\mathbf q_i^T$ is the projection onto one axis. So $S$ does this: split the arrow along perpendicular axes, stretch each part by its $\lambda$, put it together again. If all $\lambda_i>0$, then $\mathbf x^TS\mathbf x>0$ for every $\mathbf x\ne\mathbf 0$, and $S$ is called **positive definite**.
@@ -429,7 +429,7 @@ Written as a sum, $A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf
 ~ $U$ quay kết quả tới vị trí cuối. Nó cũng có các cột đơn vị vuông góc.
 >h Why $A^TA$ helps ~ Vì sao $A^TA$ giúp được
 Put $A=U\Sigma V^T$ in: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$. The middle $U^TU$ is $I$. What remains is the diagonalization of a symmetric matrix, with the $\sigma_i^2$ on the diagonal. So the eigenvectors of $A^TA$ are the $\mathbf v_i$.
-~ Thế $A=U\Sigma V^T$ vào: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$. Phần giữa $U^TU$ là $I$. Còn lại là phép chéo hóa của một ma trận đối xứng, với $\sigma_i^2$ trên đường chéo. Vậy vectơ riêng của $A^TA$ chính là các $\mathbf v_i$.
+~ Thế $A=U\Sigma V^T$ vào: $A^TA=V\Sigma^TU^TU\Sigma V^T=V(\Sigma^T\Sigma)V^T$. Phần giữa $U^TU$ là $I$. Còn lại là phép chéo hóa của một ma trận đối xứng, với $\sigma_i^2$ trên đường chéo. Vậy vector riêng của $A^TA$ chính là các $\mathbf v_i$.
 Why do the outputs form a right angle? $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
 ~ Vì sao các đầu ra vuông góc? $(A\mathbf v_1)\cdot(A\mathbf v_2)=\mathbf v_1^TA^TA\mathbf v_2=\sigma_2^2\,\mathbf v_1\cdot\mathbf v_2=0$.
 >h Eigenvalues or singular values? ~ Trị riêng hay giá trị suy biến?
@@ -490,14 +490,14 @@ Nothing can beat it: any other point $\mathbf q$ on the line makes a right trian
 #. $b$ is a **number**: how many copies of $\va$.
 ~ $b$ là một **con số**: bao nhiêu lần $\va$.
 #. $b\,\va$ is a **vector**: the closest point, written $\hat{\vy}$.
-~ $b\,\va$ là một **vectơ**: điểm gần nhất, viết là $\hat{\vy}$.
+~ $b\,\va$ là một **vector**: điểm gần nhất, viết là $\hat{\vy}$.
 #. $\vr=\vy-\hat{\vy}$ is a vector as well: what the line cannot explain. Its length is the distance from $\vy$ to the line.
-~ $\vr=\vy-\hat{\vy}$ cũng là vectơ: phần mà đường thẳng không giải thích được. Độ dài của nó là khoảng cách từ $\vy$ tới đường.
+~ $\vr=\vy-\hat{\vy}$ cũng là vector: phần mà đường thẳng không giải thích được. Độ dài của nó là khoảng cách từ $\vy$ tới đường.
 The length of $\va$ does not matter for the closest point. With $2\va$ in place of $\va$ the weight halves, and $b\,\va$ stays where it is.
 ~ Độ dài của $\va$ không ảnh hưởng tới điểm gần nhất. Dùng $2\va$ thay cho $\va$ thì trọng số còn một nửa, và $b\,\va$ vẫn ở chỗ cũ.
 >h You already know a case of this ~ Bạn đã biết một trường hợp rồi
 Take $\va=\one$. Then $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$. The mean is the projection of the data onto the line of constant vectors.
-~ Lấy $\va=\one$. Khi đó $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$. Trung bình chính là hình chiếu của dữ liệu lên đường các vectơ hằng.
+~ Lấy $\va=\one$. Khi đó $b=\dfrac{\one\cdot\vy}{\one\cdot\one}=\dfrac{\sum y_i}N=\bar y$. Trung bình chính là hình chiếu của dữ liệu lên đường các vector hằng.
 >h Worked example ~ Ví dụ tính tay
 **By hand.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. The closest point is $(4,2)$, the leftover is $(-1,2)$. Check: $(2,1)\cdot(-1,2)=0$.
 ~ **Tính tay.** $\va=(2,1)$, $\vy=(3,4)$: $b=\dfrac{2\cdot3+1\cdot4}{2^2+1^2}=\dfrac{10}5=2$. Điểm gần nhất là $(4,2)$, phần dư là $(-1,2)$. Kiểm tra: $(2,1)\cdot(-1,2)=0$.
@@ -582,17 +582,17 @@ With perpendicular basis vectors every weight is one simple division, and projec
 $$\mathbf w_1=\mathbf a_1,\qquad \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1$$
 What remains is the part of $\mathbf a_2$ that $\mathbf a_1$ cannot explain. Divide by the lengths to get $Q$. Then $A=QR$, and least squares becomes the easy triangle $R\hat{\mathbf x}=Q^T\mathbf b$.
 ~ Phần còn lại là phần của $\mathbf a_2$ mà $\mathbf a_1$ không giải thích được. Chia cho độ dài để được $Q$. Khi đó $A=QR$, và bình phương tối thiểu thành hệ tam giác dễ $R\hat{\mathbf x}=Q^T\mathbf b$.
->h With three vectors ~ Với ba vectơ
+>h With three vectors ~ Với ba vector
 Subtract the shadow on **each** of the earlier new vectors:
-~ Trừ đi hình chiếu lên **từng** vectơ mới đã có trước đó:
+~ Trừ đi hình chiếu lên **từng** vector mới đã có trước đó:
 $$\mathbf w_3=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1-\frac{\mathbf a_3\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}\mathbf w_2$$
 Use the $\mathbf w$, not the $\mathbf a$. The formula with separate shadows is only right for perpendicular directions.
 ~ Dùng các $\mathbf w$, không dùng các $\mathbf a$. Công thức với các hình chiếu riêng chỉ đúng cho các hướng vuông góc.
 >h Why the span does not change ~ Vì sao span không đổi
 $\mathbf w_2$ is $\mathbf a_2$ minus a multiple of $\mathbf a_1$, so it lies in the old span. And $\mathbf a_2$ is $\mathbf w_2$ plus that multiple, so you can go back. At every step the new vectors reach exactly the same points as the old ones. Only the directions are tidier.
-~ $\mathbf w_2$ là $\mathbf a_2$ trừ một bội của $\mathbf a_1$, nên nằm trong span cũ. Và $\mathbf a_2$ là $\mathbf w_2$ cộng bội đó, nên bạn quay lại được. Ở mỗi bước, các vectơ mới tới được đúng những điểm như các vectơ cũ. Chỉ có hướng là gọn gàng hơn.
+~ $\mathbf w_2$ là $\mathbf a_2$ trừ một bội của $\mathbf a_1$, nên nằm trong span cũ. Và $\mathbf a_2$ là $\mathbf w_2$ cộng bội đó, nên bạn quay lại được. Ở mỗi bước, các vector mới tới được đúng những điểm như các vector cũ. Chỉ có hướng là gọn gàng hơn.
 If some $\mathbf w_j$ comes out as $\mathbf 0$, then $\mathbf a_j$ was a mixture of the earlier ones. Leave it out: the list was dependent.
-~ Nếu có $\mathbf w_j$ ra $\mathbf 0$ thì $\mathbf a_j$ vốn là hỗn hợp của các vectơ trước. Bỏ nó đi: danh sách đã phụ thuộc.
+~ Nếu có $\mathbf w_j$ ra $\mathbf 0$ thì $\mathbf a_j$ vốn là hỗn hợp của các vector trước. Bỏ nó đi: danh sách đã phụ thuộc.
 >h Worked example ~ Ví dụ tính tay
 **By hand.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. The weight is $\frac{3+1}{1+1}=2$, so $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Check: $(1,1)\cdot(1,-1)=0$.
 ~ **Tính tay.** $\mathbf a_1=(1,1)$, $\mathbf a_2=(3,1)$. Trọng số là $\frac{3+1}{1+1}=2$, nên $\mathbf w_2=(3,1)-2\,(1,1)=(1,-1)$. Kiểm tra: $(1,1)\cdot(1,-1)=0$.
@@ -637,10 +637,10 @@ The point $\mathbf x$ does not move. Only its description changes, like a house 
 ~ Điểm $\mathbf x$ không hề dời đi. Chỉ cách mô tả nó thay đổi, như một ngôi nhà được chỉ đường từ nhà ga hay từ nhà thờ. Hai số $(4,3)$ là địa chỉ trong cơ sở chuẩn, $(1,2)$ là địa chỉ của cùng điểm đó trong $\mathcal B$.
 >h Why $P_{\mathcal B}$ has the basis in its columns ~ Vì sao $P_{\mathcal B}$ có cơ sở nằm ở các cột
 “Walk $c_1$ steps of $\mathbf b_1$ and $c_2$ steps of $\mathbf b_2$” is $c_1\mathbf b_1+c_2\mathbf b_2$. A matrix times a vector mixes the columns, so this is $P_{\mathcal B}$ times $(c_1,c_2)$. Going the other way means solving that system. The columns are independent, so $P_{\mathcal B}^{-1}$ exists, and every point has exactly one address.
-~ “Đi $c_1$ bước theo $\mathbf b_1$ và $c_2$ bước theo $\mathbf b_2$” là $c_1\mathbf b_1+c_2\mathbf b_2$. Ma trận nhân vectơ là trộn các cột, nên đó là $P_{\mathcal B}$ nhân $(c_1,c_2)$. Đi chiều ngược lại nghĩa là giải hệ đó. Các cột độc lập nên $P_{\mathcal B}^{-1}$ tồn tại, và mỗi điểm có đúng một địa chỉ.
+~ “Đi $c_1$ bước theo $\mathbf b_1$ và $c_2$ bước theo $\mathbf b_2$” là $c_1\mathbf b_1+c_2\mathbf b_2$. Ma trận nhân vector là trộn các cột, nên đó là $P_{\mathcal B}$ nhân $(c_1,c_2)$. Đi chiều ngược lại nghĩa là giải hệ đó. Các cột độc lập nên $P_{\mathcal B}^{-1}$ tồn tại, và mỗi điểm có đúng một địa chỉ.
 >h Why bother? ~ Làm vậy để làm gì?
 In a well chosen basis a hard problem becomes simple. In a basis of eigenvectors a matrix only stretches. In a perpendicular basis the coordinates need no system at all.
-~ Trong một cơ sở chọn khéo, bài khó trở nên đơn giản. Trong cơ sở gồm các vectơ riêng, ma trận chỉ kéo giãn. Trong cơ sở vuông góc, tìm tọa độ không cần giải hệ.
+~ Trong một cơ sở chọn khéo, bài khó trở nên đơn giản. Trong cơ sở gồm các vector riêng, ma trận chỉ kéo giãn. Trong cơ sở vuông góc, tìm tọa độ không cần giải hệ.
 >h Worked example ~ Ví dụ tính tay
 **By hand.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. To find the coordinates of $(4,3)$, solve $2c_1+c_2=4$ and $c_1+c_2=3$. Subtract: $c_1=1$, so $c_2=2$. Walk it: $(2,1)+2\,(1,1)=(4,3)$.
 ~ **Tính tay.** $\mathbf b_1=(2,1)$, $\mathbf b_2=(1,1)$. Muốn tìm tọa độ của $(4,3)$, giải $2c_1+c_2=4$ và $c_1+c_2=3$. Trừ đi: $c_1=1$, nên $c_2=2$. Đi thử: $(2,1)+2\,(1,1)=(4,3)$.
@@ -666,10 +666,10 @@ You want a matrix $B$ that takes $\mathcal B$-coordinates and returns $\mathcal 
 #. $P^{-1}$ translates the result back into $\mathcal B$.
 ~ $P^{-1}$ dịch kết quả trở lại $\mathcal B$.
 Diagonalization is the special case where $\mathcal B$ consists of eigenvectors. Then $B=D$.
-~ Chéo hóa là trường hợp đặc biệt khi $\mathcal B$ gồm các vectơ riêng. Khi đó $B=D$.
+~ Chéo hóa là trường hợp đặc biệt khi $\mathcal B$ gồm các vector riêng. Khi đó $B=D$.
 >h Why similar matrices share so much ~ Vì sao ma trận đồng dạng có nhiều điểm chung
 $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$. The characteristic polynomial is a determinant of this kind too, so the eigenvalues agree. The **eigenvectors** do not: they are the same arrows, but with different addresses.
-~ $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$. Đa thức đặc trưng cũng là một định thức kiểu này, nên trị riêng trùng nhau. Còn **vectơ riêng** thì không: chúng là cùng các mũi tên, nhưng địa chỉ khác nhau.
+~ $\det(P^{-1}AP)=\frac1{\det P}\cdot\det A\cdot\det P=\det A$. Đa thức đặc trưng cũng là một định thức kiểu này, nên trị riêng trùng nhau. Còn **vector riêng** thì không: chúng là cùng các mũi tên, nhưng địa chỉ khác nhau.
 **Example: reflect across the line $y=2x$.** Choose $\mathbf b_1=(1,2)$ on the line and $\mathbf b_2=(-2,1)$ across it. The first stays, the second flips, so $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ and
 ~ **Ví dụ: phản xạ qua đường $y=2x$.** Chọn $\mathbf b_1=(1,2)$ nằm trên đường và $\mathbf b_2=(-2,1)$ vuông góc với nó. Cái đầu đứng yên, cái sau bị lật, nên $B=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ và
 $$A=PBP^{-1}=\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$$
@@ -737,7 +737,7 @@ PageRank is the same idea: a page is important if important pages link to it.
 ~ PageRank là đúng ý tưởng này: một trang quan trọng nếu các trang quan trọng trỏ link tới nó.
 >h What makes a matrix a Markov matrix ~ Điều gì làm một ma trận thành ma trận Markov
 All entries are at least 0, and every column adds up to 1: everybody goes somewhere, nobody is lost. The state $\mathbf x_k$ is a **probability vector**, the shares in each state after $k$ steps. The next step depends only on where you are now, not on how you got there. This is the **Markov property**.
-~ Mọi phần tử ít nhất bằng 0, và mỗi cột cộng lại bằng 1: ai cũng đi tới đâu đó, không ai biến mất. Trạng thái $\mathbf x_k$ là **vectơ xác suất**, tức tỉ lệ ở mỗi trạng thái sau $k$ bước. Bước tiếp theo chỉ phụ thuộc bạn đang ở đâu, không phụ thuộc bạn đã tới đó bằng cách nào. Đây là **tính chất Markov**.
+~ Mọi phần tử ít nhất bằng 0, và mỗi cột cộng lại bằng 1: ai cũng đi tới đâu đó, không ai biến mất. Trạng thái $\mathbf x_k$ là **vector xác suất**, tức tỉ lệ ở mỗi trạng thái sau $k$ bước. Bước tiếp theo chỉ phụ thuộc bạn đang ở đâu, không phụ thuộc bạn đã tới đó bằng cách nào. Đây là **tính chất Markov**.
 >h Why $\lambda=1$ is always there ~ Vì sao luôn có $\lambda=1$
 The columns of $P-I$ add up to $1-1=0$. So its rows are dependent, the determinant is 0, and 1 is an eigenvalue. If some power of $P$ has only positive entries, this steady state is unique, and the chain runs into it from **every** start.
 ~ Các cột của $P-I$ cộng lại bằng $1-1=0$. Vậy các dòng của nó phụ thuộc, định thức bằng 0, và 1 là trị riêng. Nếu một lũy thừa nào đó của $P$ có mọi phần tử dương thì trạng thái dừng này là duy nhất, và chuỗi tiến về đó từ **mọi** điểm xuất phát.

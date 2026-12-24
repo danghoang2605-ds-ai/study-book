@@ -92,7 +92,7 @@ The first part solves $A\mathbf x=\mathbf b$. The second part solves $A\mathbf x
 #. Give the free variables names such as $t$ and $s$, and sort the result: numbers without a letter, everything with $t$, everything with $s$.
 ~ Đặt tên cho biến tự do như $t$, $s$, rồi sắp xếp kết quả: phần số không có chữ, phần có $t$, phần có $s$.
 This is the **parametric vector form**. One free variable gives a line, two give a plane.
-~ Đây là **dạng vectơ tham số (parametric vector form)**. Một biến tự do cho một đường thẳng, hai biến cho một mặt phẳng.
+~ Đây là **dạng vector tham số (parametric vector form)**. Một biến tự do cho một đường thẳng, hai biến cho một mặt phẳng.
 >h Why “one point plus all solutions of $A\mathbf x=\mathbf 0$” ~ Vì sao là “một điểm cộng mọi nghiệm của $A\mathbf x=\mathbf 0$”
 Let $\mathbf p$ be one solution, so $A\mathbf p=\mathbf b$. If $A\mathbf h=\mathbf 0$, then $A(\mathbf p+\mathbf h)=\mathbf b+\mathbf 0=\mathbf b$, so $\mathbf p+\mathbf h$ is a solution as well. And there are no others: for any solution $\mathbf q$ the difference satisfies $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$.
 ~ Gọi $\mathbf p$ là một nghiệm, tức $A\mathbf p=\mathbf b$. Nếu $A\mathbf h=\mathbf 0$ thì $A(\mathbf p+\mathbf h)=\mathbf b+\mathbf 0=\mathbf b$, nên $\mathbf p+\mathbf h$ cũng là nghiệm. Và không còn nghiệm nào khác: với nghiệm $\mathbf q$ bất kỳ, hiệu của chúng thỏa $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$.
@@ -230,19 +230,19 @@ Two arrows in different directions reach the whole plane. They are **independent
 ~ Hai mũi tên khác hướng tới được cả mặt phẳng. Chúng **độc lập (independent)**, **hạng (rank)** bằng 2. Nếu mũi này là bội của mũi kia thì trộn kiểu gì cũng nằm trên một đường: **phụ thuộc (dependent)**, rank 1.
 The exact definition: independent means that $c_1\va+c_2\vb=\mathbf 0$ happens **only** for $c_1=c_2=0$. No arrow can be built from the others.
 ~ Định nghĩa chính xác: độc lập nghĩa là $c_1\va+c_2\vb=\mathbf 0$ **chỉ** xảy ra khi $c_1=c_2=0$. Không mũi tên nào ghép được từ những mũi còn lại.
->h The definition for any number of vectors ~ Định nghĩa cho số vectơ bất kỳ
+>h The definition for any number of vectors ~ Định nghĩa cho số vector bất kỳ
 $\mathbf v_1,\dots,\mathbf v_p$ are **independent** if $c_1\mathbf v_1+\dots+c_p\mathbf v_p=\mathbf 0$ forces all amounts to be 0. They are **dependent** if some other choice of amounts also gives $\mathbf 0$.
 ~ $\mathbf v_1,\dots,\mathbf v_p$ **độc lập** nếu $c_1\mathbf v_1+\dots+c_p\mathbf v_p=\mathbf 0$ buộc mọi hệ số phải bằng 0. Chúng **phụ thuộc** nếu có một bộ hệ số khác cũng cho $\mathbf 0$.
 >h Why this means “one is wasted” ~ Vì sao điều này nghĩa là “thừa một cái”
 Suppose $2\mathbf v_1+3\mathbf v_2-\mathbf v_3=\mathbf 0$. Solve for one of them: $\mathbf v_3=2\mathbf v_1+3\mathbf v_2$. Every mixture with $\mathbf v_3$ can now be made without it, so removing $\mathbf v_3$ does not shrink the span. In general, vectors are dependent exactly when at least one of them is a combination of the others.
-~ Giả sử $2\mathbf v_1+3\mathbf v_2-\mathbf v_3=\mathbf 0$. Rút một cái ra: $\mathbf v_3=2\mathbf v_1+3\mathbf v_2$. Mọi hỗn hợp có $\mathbf v_3$ giờ pha được mà không cần nó, nên bỏ $\mathbf v_3$ không làm span nhỏ đi. Nói chung, các vectơ phụ thuộc đúng khi có ít nhất một cái là tổ hợp của những cái còn lại.
+~ Giả sử $2\mathbf v_1+3\mathbf v_2-\mathbf v_3=\mathbf 0$. Rút một cái ra: $\mathbf v_3=2\mathbf v_1+3\mathbf v_2$. Mọi hỗn hợp có $\mathbf v_3$ giờ pha được mà không cần nó, nên bỏ $\mathbf v_3$ không làm span nhỏ đi. Nói chung, các vector phụ thuộc đúng khi có ít nhất một cái là tổ hợp của những cái còn lại.
 >h Quick checks ~ Kiểm tra nhanh
 #. A list that contains $\mathbf 0$ is always dependent: give $\mathbf 0$ the amount 1 and all others 0.
 ~ Danh sách chứa $\mathbf 0$ luôn phụ thuộc: cho $\mathbf 0$ hệ số 1 và mọi cái khác hệ số 0.
 #. **Two** vectors are dependent exactly when one is a multiple of the other.
-~ **Hai** vectơ phụ thuộc đúng khi cái này là bội của cái kia.
+~ **Hai** vector phụ thuộc đúng khi cái này là bội của cái kia.
 #. More vectors than entries are always dependent, for example three vectors in the plane: there are more columns than rows, so some column has no pivot.
-~ Nhiều vectơ hơn số thành phần thì luôn phụ thuộc, ví dụ ba vectơ trong mặt phẳng: số cột nhiều hơn số dòng, nên có cột không có pivot.
+~ Nhiều vector hơn số thành phần thì luôn phụ thuộc, ví dụ ba vector trong mặt phẳng: số cột nhiều hơn số dòng, nên có cột không có pivot.
 >h Worked example ~ Ví dụ tính tay
 **With numbers.** $(1,2)$ and $(3,6)$: the second is 3 times the first, so $3\va-\vb=\mathbf 0$ and they are dependent. For $(1,2)$ and $(3,5)$, the first entries need $c_1=-3c_2$. The second entries then give $-6c_2+5c_2=0$, so $c_2=0$ and $c_1=0$: independent.
 ~ **Bằng số.** $(1,2)$ và $(3,6)$: mũi thứ hai gấp 3 lần mũi thứ nhất, nên $3\va-\vb=\mathbf 0$ và chúng phụ thuộc. Với $(1,2)$ và $(3,5)$, số thứ nhất đòi $c_1=-3c_2$. Khi đó số thứ hai cho $-6c_2+5c_2=0$, nên $c_2=0$ và $c_1=0$: độc lập.
@@ -264,7 +264,7 @@ In the example the third column has no pivot. Its reduced entries $(1,1)$ are th
 ~ Trong ví dụ, cột thứ ba không có pivot. Các số rút gọn $(1,1)$ của nó là công thức pha: $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
 >h Why rows decide about spanning ~ Vì sao dòng quyết định việc sinh ra cả không gian
 The vectors span $\mathbb R^m$ if $A\mathbf x=\mathbf b$ has a solution for **every** $\mathbf b$. That can fail only through a row $[0\cdots0\,|\,c]$. If every row of the reduced $A$ has a pivot, there is no zero row on the left, so this never happens. If some row is zero, you can choose a $\mathbf b$ that puts a nonzero number there, and it fails.
-~ Các vectơ sinh ra $\mathbb R^m$ nếu $A\mathbf x=\mathbf b$ có nghiệm với **mọi** $\mathbf b$. Điều này chỉ hỏng khi có dòng $[0\cdots0\,|\,c]$. Nếu mỗi dòng của $A$ sau khi khử đều có pivot thì bên trái không có dòng 0, nên không bao giờ hỏng. Nếu có dòng 0, bạn chọn được một $\mathbf b$ khiến chỗ đó khác 0, và nó hỏng.
+~ Các vector sinh ra $\mathbb R^m$ nếu $A\mathbf x=\mathbf b$ có nghiệm với **mọi** $\mathbf b$. Điều này chỉ hỏng khi có dòng $[0\cdots0\,|\,c]$. Nếu mỗi dòng của $A$ sau khi khử đều có pivot thì bên trái không có dòng 0, nên không bao giờ hỏng. Nếu có dòng 0, bạn chọn được một $\mathbf b$ khiến chỗ đó khác 0, và nó hỏng.
 >h Why columns decide about independence ~ Vì sao cột quyết định tính độc lập
 Independent means that $A\mathbf x=\mathbf 0$ has only the solution $\mathbf 0$. That is the case exactly when there is no free variable, so when every column has a pivot.
 ~ Độc lập nghĩa là $A\mathbf x=\mathbf 0$ chỉ có nghiệm $\mathbf 0$. Điều đó xảy ra đúng khi không có biến tự do, tức là khi mọi cột đều có pivot.
@@ -272,7 +272,7 @@ Independent means that $A\mathbf x=\mathbf 0$ has only the solution $\mathbf 0$.
 Row operations change the columns, but not the **relations** between them, because the solutions of $A\mathbf x=\mathbf 0$ stay the same. In the RREF the pivot columns are $\mathbf e_1,\mathbf e_2,\dots$, so a column $(1,1)$ is visibly $1\,\mathbf e_1+1\,\mathbf e_2$. The original columns then obey the same recipe.
 ~ Phép biến đổi dòng làm các cột thay đổi, nhưng không làm thay đổi **quan hệ** giữa chúng, vì nghiệm của $A\mathbf x=\mathbf 0$ vẫn vậy. Trong RREF các cột pivot là $\mathbf e_1,\mathbf e_2,\dots$, nên cột $(1,1)$ nhìn là thấy bằng $1\,\mathbf e_1+1\,\mathbf e_2$. Các cột ban đầu khi đó tuân theo cùng công thức.
 With $n$ vectors in $\mathbb R^n$ both answers agree: $n$ pivots fill all rows **and** all columns. So for a square matrix you need to check only one of the two.
-~ Với $n$ vectơ trong $\mathbb R^n$, hai câu trả lời trùng nhau: $n$ pivot lấp kín mọi dòng **và** mọi cột. Vậy với ma trận vuông chỉ cần kiểm tra một trong hai.
+~ Với $n$ vector trong $\mathbb R^n$, hai câu trả lời trùng nhau: $n$ pivot lấp kín mọi dòng **và** mọi cột. Vậy với ma trận vuông chỉ cần kiểm tra một trong hai.
 >trap “No two of them are parallel” does not prove independence for three vectors. $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ all point in different directions and are still dependent.
 ~ “Không có hai vector nào song song” chưa đủ để ba vector độc lập. $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ khác hướng nhau mà vẫn phụ thuộc.
 @fig elim {o:{aug:0,s:[[[[1,0,1],[1,1,2],[0,1,1]],R`\mathbf v_1,\mathbf v_2,\mathbf v_3\text{ in the columns}`,[[0,0]]],[[[1,0,1],[0,1,1],[0,1,1]],R`R_2\to R_2-R_1`,[[0,0],[1,1]]],[[[1,0,1],[0,1,1],[0,0,0]],R`R_3\to R_3-R_2:\quad\gd{\text{2 pivots, column 3 is a mix}}`,[[0,0],[1,1]]]]}}
@@ -289,7 +289,7 @@ If a list does not span the space, some points cannot be reached: too few. If it
 ~ Nếu danh sách không sinh ra không gian, có điểm không tới được: quá ít. Nếu nó phụ thuộc, có điểm tới được bằng nhiều cách: quá nhiều. Cơ sở là đúng điểm giữa: một danh sách độc lập lớn nhất, và đồng thời là một danh sách sinh nhỏ nhất.
 >h Why every basis has the same size ~ Vì sao mọi cơ sở có cùng số phần tử
 Suppose one basis has 2 vectors and somebody claims to have another with 3. Each of the 3 can be written with 2 coordinates in the first basis. But three vectors with 2 entries are always dependent, so the 3 are not a basis. This works for any two numbers. That is why **dimension** is a property of the space, not of the basis you happened to choose.
-~ Giả sử một cơ sở có 2 vectơ và ai đó nói có cơ sở khác gồm 3 vectơ. Mỗi vectơ trong 3 cái đó viết được bằng 2 tọa độ theo cơ sở đầu. Nhưng ba vectơ có 2 thành phần thì luôn phụ thuộc, nên 3 cái đó không phải cơ sở. Lập luận này đúng với hai số bất kỳ. Vì thế **số chiều (dimension)** là tính chất của không gian, không phải của cơ sở bạn tình cờ chọn.
+~ Giả sử một cơ sở có 2 vector và ai đó nói có cơ sở khác gồm 3 vector. Mỗi vector trong 3 cái đó viết được bằng 2 tọa độ theo cơ sở đầu. Nhưng ba vector có 2 thành phần thì luôn phụ thuộc, nên 3 cái đó không phải cơ sở. Lập luận này đúng với hai số bất kỳ. Vì thế **số chiều (dimension)** là tính chất của không gian, không phải của cơ sở bạn tình cờ chọn.
 >h The standard basis ~ Cơ sở chuẩn
 In $\mathbb R^2$ it is $\mathbf e_1=(1,0)$ and $\mathbf e_2=(0,1)$. There the coordinates are simply the entries: $(4,5)=4\mathbf e_1+5\mathbf e_2$. For any other basis you must solve a system to find the coordinates.
 ~ Trong $\mathbb R^2$ đó là $\mathbf e_1=(1,0)$ và $\mathbf e_2=(0,1)$. Ở đó tọa độ chính là các thành phần: $(4,5)=4\mathbf e_1+5\mathbf e_2$. Với cơ sở khác, bạn phải giải một hệ để tìm tọa độ.
@@ -316,16 +316,16 @@ In statistics $W$ is what the model can say, and the residuals live in $W^\perp$
 ~ Trong thống kê, $W$ là những gì mô hình nói được, còn phần dư (residuals) sống trong $W^\perp$.
 >h Why testing a basis is enough ~ Vì sao kiểm tra một cơ sở là đủ
 Let $\mathbf x$ be perpendicular to $\mathbf w_1$ and $\mathbf w_2$. Any other vector of $W$ is $c_1\mathbf w_1+c_2\mathbf w_2$, and
-~ Cho $\mathbf x$ vuông góc với $\mathbf w_1$ và $\mathbf w_2$. Mọi vectơ khác của $W$ là $c_1\mathbf w_1+c_2\mathbf w_2$, và
+~ Cho $\mathbf x$ vuông góc với $\mathbf w_1$ và $\mathbf w_2$. Mọi vector khác của $W$ là $c_1\mathbf w_1+c_2\mathbf w_2$, và
 $$\mathbf x\cdot(c_1\mathbf w_1+c_2\mathbf w_2)=c_1\cdot0+c_2\cdot0=0$$
 So two dot products take care of infinitely many vectors.
-~ Vậy hai tích vô hướng lo được cho vô số vectơ.
+~ Vậy hai tích vô hướng lo được cho vô số vector.
 >h Why the dimensions add up to $n$ ~ Vì sao số chiều cộng lại bằng $n$
 Put a basis of $W$ into the rows of a matrix $B$. Then $\mathbf x\in W^\perp$ means $B\mathbf x=\mathbf 0$. $B$ has $\dim W$ independent rows, so $\dim W$ pivots. The other $n-\dim W$ variables are free, and each gives one direction of $W^\perp$.
 ~ Đặt một cơ sở của $W$ vào các dòng của ma trận $B$. Khi đó $\mathbf x\in W^\perp$ nghĩa là $B\mathbf x=\mathbf 0$. $B$ có $\dim W$ dòng độc lập, nên có $\dim W$ pivot. $n-\dim W$ biến còn lại tự do, và mỗi biến cho một hướng của $W^\perp$.
 >h What it is good for ~ Dùng để làm gì
 Every vector splits in exactly one way into a part in $W$ and a part in $W^\perp$. In regression these are the fitted values and the residuals. The degrees of freedom are the two dimensions: $N=(p+1)+(N-p-1)$.
-~ Mỗi vectơ tách theo đúng một cách thành phần nằm trong $W$ và phần nằm trong $W^\perp$. Trong hồi quy, đó là giá trị khớp và phần dư. Bậc tự do chính là hai số chiều: $N=(p+1)+(N-p-1)$.
+~ Mỗi vector tách theo đúng một cách thành phần nằm trong $W$ và phần nằm trong $W^\perp$. Trong hồi quy, đó là giá trị khớp và phần dư. Bậc tự do chính là hai số chiều: $N=(p+1)+(N-p-1)$.
 @fig sheet {v:{cols:0,dat:1,b0:1,b1:.5,y:[1,3,2]},eq:v=>R`\vr=(-0.5,\,1,\,-0.5)\qquad\vr\perp\one=(1,1,1)\qquad\vr\perp\vx=(1,2,3)`}
 
 ## m2-prac | Practice | Luyện tập
@@ -369,10 +369,10 @@ Multiplying by a number, a **scalar**, stretches the arrow: $2\va$ is twice as l
 ~ Nhân với một con số, gọi là **vô hướng (scalar)**, sẽ kéo giãn mũi tên: $2\va$ dài gấp đôi, $\frac12\va$ dài một nửa, và $-\va$ chỉ ngược hướng. Mọi bội của $\va$ nằm trên một đường qua gốc. Cộng và kéo giãn là hai phép toán duy nhất của cả môn này. Mọi thứ khác xây từ chúng.
 >h Where the length formula comes from ~ Công thức độ dài đến từ đâu
 The arrow $(a_1,a_2)$ is the long side of a right triangle with legs $a_1$ and $a_2$. Pythagoras gives $\sqrt{a_1^2+a_2^2}$. With three entries you use Pythagoras twice, and so on. To get a **unit vector** divide by the length: the direction stays, the length becomes 1.
-~ Mũi tên $(a_1,a_2)$ là cạnh huyền của tam giác vuông có hai cạnh góc vuông $a_1$ và $a_2$. Pythagoras cho $\sqrt{a_1^2+a_2^2}$. Có ba thành phần thì dùng Pythagoras hai lần, cứ thế tiếp tục. Muốn có **vectơ đơn vị** thì chia cho độ dài: hướng giữ nguyên, độ dài thành 1.
+~ Mũi tên $(a_1,a_2)$ là cạnh huyền của tam giác vuông có hai cạnh góc vuông $a_1$ và $a_2$. Pythagoras cho $\sqrt{a_1^2+a_2^2}$. Có ba thành phần thì dùng Pythagoras hai lần, cứ thế tiếp tục. Muốn có **vector đơn vị** thì chia cho độ dài: hướng giữ nguyên, độ dài thành 1.
 >h Worked example ~ Ví dụ tính tay
 **By hand.** $\va=(3,1)$, $\vb=(1,2)$. Sum: $(4,3)$, with length $\sqrt{16+9}=5$. Difference: $(2,-1)$, with length $\sqrt5\approx2.24$, the distance between the two tips. The unit vector of $(4,3)$ is $(0.8,\,0.6)$.
-~ **Tính tay.** $\va=(3,1)$, $\vb=(1,2)$. Tổng: $(4,3)$, độ dài $\sqrt{16+9}=5$. Hiệu: $(2,-1)$, độ dài $\sqrt5\approx2.24$, là khoảng cách giữa hai đầu mũi tên. Vectơ đơn vị của $(4,3)$ là $(0.8,\,0.6)$.
+~ **Tính tay.** $\va=(3,1)$, $\vb=(1,2)$. Tổng: $(4,3)$, độ dài $\sqrt{16+9}=5$. Hiệu: $(2,-1)$, độ dài $\sqrt5\approx2.24$, là khoảng cách giữa hai đầu mũi tên. Vector đơn vị của $(4,3)$ là $(0.8,\,0.6)$.
 @fig plane {v:{sum:1},drag:['a','b'],eq:v=>R`\va+\vb=\gd{${tv(add(v.a,v.b))}}\qquad\|\va-\vb\|=${n(len(sub(v.a,v.b)))}`}
 @ok len(add(v.a,v.b))<.01&&len(v.a)>.4 ;; {a:[3,1],b:[-3,-1]}
 >g Make the sum $(0,0)$ with neither arrow at zero.
@@ -445,7 +445,7 @@ Rows are for computing. Columns are for thinking: $A\mathbf x=\mathbf b$ has a s
 ~ Dòng để tính. Cột để suy nghĩ: $A\mathbf x=\mathbf b$ có nghiệm đúng khi $\mathbf b$ là một hỗn hợp các cột của $A$.
 >h Which sizes fit together ~ Kích thước nào khớp nhau
 An $m\times n$ matrix has $m$ rows and $n$ columns. It needs a vector with $n$ entries, one amount for each column, and it returns a vector with $m$ entries, one result for each row.
-~ Ma trận $m\times n$ có $m$ dòng và $n$ cột. Nó cần một vectơ $n$ thành phần, mỗi cột một lượng, và trả về vectơ $m$ thành phần, mỗi dòng một kết quả.
+~ Ma trận $m\times n$ có $m$ dòng và $n$ cột. Nó cần một vector $n$ thành phần, mỗi cột một lượng, và trả về vector $m$ thành phần, mỗi dòng một kết quả.
 >h Why both readings agree ~ Vì sao hai cách đọc cho cùng kết quả
 Look at one entry of the result, say the second. By rows it is $1\cdot\beta_0+2\cdot\beta_1$. By columns, take the second entry of $\beta_0(1,1,1)$ and of $\beta_1(1,2,3)$ and add: again $\beta_0+2\beta_1$. You do the same multiplications, only in another order.
 ~ Nhìn một thành phần của kết quả, ví dụ thành phần thứ hai. Theo dòng là $1\cdot\beta_0+2\cdot\beta_1$. Theo cột, lấy thành phần thứ hai của $\beta_0(1,1,1)$ và của $\beta_1(1,2,3)$ rồi cộng: lại là $\beta_0+2\beta_1$. Bạn làm cùng các phép nhân, chỉ khác thứ tự.
@@ -455,7 +455,7 @@ These all have the same solutions, and you may switch between them whenever it h
 #. the system of equations,
 ~ hệ phương trình,
 #. the vector equation $x_1\mathbf a_1+\dots+x_n\mathbf a_n=\mathbf b$,
-~ phương trình vectơ $x_1\mathbf a_1+\dots+x_n\mathbf a_n=\mathbf b$,
+~ phương trình vector $x_1\mathbf a_1+\dots+x_n\mathbf a_n=\mathbf b$,
 #. the matrix equation $A\mathbf x=\mathbf b$,
 ~ phương trình ma trận $A\mathbf x=\mathbf b$,
 #. the augmented matrix $[\,A\,|\,\mathbf b\,]$.
@@ -537,7 +537,7 @@ Each entry of $A\mathbf b_1$ is a row of $A$ dotted with $\mathbf b_1$. That is 
 ~ Mỗi thành phần của $A\mathbf b_1$ là một dòng của $A$ nhân vô hướng với $\mathbf b_1$. Đó chính là quy tắc dòng nhân cột.
 >h Why the inner sizes must match ~ Vì sao kích thước bên trong phải khớp
 $B$ produces vectors with $n$ entries, and $A$ must be able to accept them. In $(m\times n)(n\times q)$ the two inner numbers meet and disappear, the outer ones remain.
-~ $B$ tạo ra vectơ $n$ thành phần, và $A$ phải nhận được chúng. Trong $(m\times n)(n\times q)$, hai số bên trong gặp nhau rồi biến mất, hai số bên ngoài còn lại.
+~ $B$ tạo ra vector $n$ thành phần, và $A$ phải nhận được chúng. Trong $(m\times n)(n\times q)$, hai số bên trong gặp nhau rồi biến mất, hai số bên ngoài còn lại.
 >h What stays true and what does not ~ Điều gì còn đúng và điều gì không
 True: $A(BC)=(AB)C$, and $A(B+C)=AB+AC$. **Not** true in general:
 ~ Đúng: $A(BC)=(AB)C$, và $A(B+C)=AB+AC$. Nói chung **không** đúng:
@@ -598,7 +598,7 @@ Swap the diagonal, change the sign of the other two, divide by the determinant. 
 ~ Đổi chỗ đường chéo, đổi dấu hai số còn lại, chia cho định thức. Nếu mặt phẳng đã bị ép dẹt ($ad-bc=0$) thì không quay lại được: không có nghịch đảo. Ma trận như vậy gọi là **suy biến (singular)**.
 >h The identity matrix ~ Ma trận đơn vị
 $I$ has ones on the diagonal and zeros elsewhere. It leaves every vector alone, $I\mathbf x=\mathbf x$, so it plays the role of the number 1. The inverse plays the role of $\frac1a$, with one difference: some nonzero matrices have none. Never write $\frac BA$ for matrices, because $A^{-1}B$ and $BA^{-1}$ are different things.
-~ $I$ có số 1 trên đường chéo và số 0 ở chỗ khác. Nó để yên mọi vectơ, $I\mathbf x=\mathbf x$, nên đóng vai số 1. Nghịch đảo đóng vai $\frac1a$, chỉ khác một điều: có ma trận khác 0 mà không có nghịch đảo. Đừng bao giờ viết $\frac BA$ với ma trận, vì $A^{-1}B$ và $BA^{-1}$ là hai thứ khác nhau.
+~ $I$ có số 1 trên đường chéo và số 0 ở chỗ khác. Nó để yên mọi vector, $I\mathbf x=\mathbf x$, nên đóng vai số 1. Nghịch đảo đóng vai $\frac1a$, chỉ khác một điều: có ma trận khác 0 mà không có nghịch đảo. Đừng bao giờ viết $\frac BA$ với ma trận, vì $A^{-1}B$ và $BA^{-1}$ là hai thứ khác nhau.
 >h Check the $2\times2$ formula yourself ~ Tự kiểm tra công thức $2\times2$
 $$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=\begin{bmatrix}ad-bc&0\\0&ad-bc\end{bmatrix}$$
 That is $ad-bc$ times $I$. Divide by $ad-bc$ and you have $I$. If $ad-bc=0$ you cannot divide, and indeed no inverse exists: two different points land on the same spot, and nobody can say where to go back to.
