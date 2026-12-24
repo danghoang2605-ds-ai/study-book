@@ -674,42 +674,37 @@ $$P(E)=\frac{|E|}{|S|},\qquad P(\overline E)=1-P(E),\qquad P(E\cup F)=P(E)+P(F)-
 ~ 7, với 6 trong 36 cặp. Đó là tổng duy nhất mà xúc xắc đầu ra số nào cũng còn đạt được.
 
 ## d7-var | Variance: how far from the expected value? | Phương sai: cách giá trị kỳ vọng bao xa?
-Two games: win 1 dollar for sure, or win 100 dollars with chance 1%.
-~ Hai trò chơi: chắc chắn thắng 1 đô, hoặc thắng 100 đô với xác suất 1%.
-- Both have expected value 1.
-~ Cả hai có kỳ vọng 1.
-- The **variance** tells them apart.
-~ **Phương sai** phân biệt chúng.
-It is the expected squared distance to the mean:
-~ Nó là kỳ vọng của bình phương khoảng cách tới trung bình:
+Win 1 dollar for sure, or 100 dollars with chance 1%. Same expected value, very different games. The **variance** measures the difference.
+~ Chắc chắn được 1 đô, hoặc 1% được 100 đô. Kỳ vọng như nhau mà hai trò khác hẳn. **Phương sai** đo sự khác đó.
 $$V(X)=E\big[(X-E(X))^2\big]=E(X^2)-E(X)^2,\qquad \sigma=\sqrt{V(X)}$$
-- **One die.** $E(X)=3.5$ and $E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6$, so $V(X)=\frac{91}6-3.5^2=\frac{35}{12}\approx2.92$.
-~ **Một xúc xắc.** $E(X)=3.5$ và $E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6$, nên $V(X)=\frac{91}6-3.5^2=\frac{35}{12}\approx2.92$.
-- **One yes–no try** has $E=p$ and $V=p(1-p)$, because $X^2=X$.
-~ **Một lần thử có–không** có $E=p$ và $V=p(1-p)$, vì $X^2=X$.
-- For $n$ **independent** tries the variances add: $V=np(1-p)$.
-~ Với $n$ lần thử **độc lập**, phương sai cộng lại: $V=np(1-p)$.
->h Why the second form is the same ~ Vì sao dạng thứ hai là cùng một thứ
-Write $\mu=E(X)$, a fixed number, and expand the square:
-~ Viết $\mu=E(X)$, một số cố định, rồi khai triển bình phương:
+>h Rules ~ Quy tắc
+| Rule | Why |
+| $V(X+c)=V(X)$ | shifting doesn't change distances |
+| $V(cX)=c^2V(X)$ | distances get squared |
+| $V(X+Y)=V(X)+V(Y)$ | only if independent |
+~| Quy tắc | Vì sao |
+~|  | dời đi thì khoảng cách không đổi |
+~|  | khoảng cách bị bình phương |
+~|  | chỉ khi độc lập |
+>h Two you'll meet all the time ~ Hai cái gặp suốt
+- One yes–no try: $V=p(1-p)$, because $X^2=X$.
+~ Một lần thử có–không: $V=p(1-p)$, vì $X^2=X$.
+- $n$ independent tries: $V=np(1-p)$.
+~ $n$ lần thử độc lập: $V=np(1-p)$.
+>h Worked example: one die ~ Ví dụ tính tay: một xúc xắc
+#. $E(X)=3.5$
+~ $E(X)=3.5$
+#. $E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6$. Square the values, keep the probabilities.
+~ $E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6$. Bình phương giá trị, giữ nguyên xác suất.
+#. $V(X)=\frac{91}6-3.5^2=2.92$
+~ $V(X)=\frac{91}6-3.5^2=2.92$
+>h Chebyshev ~ Chebyshev
+- For any random variable, $P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$. At most a quarter of the time you're 2 or more sds away.
+~ Với mọi biến ngẫu nhiên, $P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$. Nhiều nhất một phần tư số lần bạn lệch từ 2 sd trở lên.
+>v Why are the two forms the same? ~ Vì sao hai dạng giống nhau?
 $$\begin{aligned}E(X^2-2\mu X+\mu^2)&=E(X^2)-2\mu\,E(X)+\mu^2\\&=E(X^2)-\mu^2\end{aligned}$$
-- This form is usually faster to compute.
-~ Dạng này thường tính nhanh hơn.
-- Remember that $E(X^2)$ means: square the values, keep the probabilities.
-~ Nhớ rằng $E(X^2)$ nghĩa là: bình phương các giá trị, giữ nguyên xác suất.
->h Shifting and stretching ~ Dời và kéo giãn
-- $V(X+c)=V(X)$: if everything moves by $c$, the mean moves along and the distances stay.
-~ $V(X+c)=V(X)$: nếu mọi thứ dời đi $c$, trung bình dời theo và các khoảng cách giữ nguyên.
-- $V(cX)=c^2V(X)$: distances are multiplied by $c$, squared distances by $c^2$.
-~ $V(cX)=c^2V(X)$: khoảng cách nhân với $c$, bình phương khoảng cách nhân với $c^2$.
-- The standard deviation has the same unit as $X$, so $\sigma(cX)=|c|\,\sigma(X)$.
-~ Độ lệch chuẩn có cùng đơn vị với $X$, nên $\sigma(cX)=|c|\,\sigma(X)$.
-- **Chebyshev** works for every random variable: $P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$.
-~ **Chebyshev** đúng cho mọi biến ngẫu nhiên: $P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$.
-- At most a quarter of the time you are 2 or more sds away.
-~ Nhiều nhất một phần tư số lần bạn cách trung bình từ 2 sd trở lên.
->trap $V(2X)=4V(X)$, not $2V(X)$. And $V(X+Y)=V(X)+V(Y)$ needs independence.
-~ $V(2X)=4V(X)$, không phải $2V(X)$. Và $V(X+Y)=V(X)+V(Y)$ cần độc lập.
+>trap $V(2X)=4V(X)$, not $2V(X)$.
+~ $V(2X)=4V(X)$, không phải $2V(X)$.
 @fig curve {v:{p:.1},ctl:[['p','$p$',0,1,.05]],o:{x:[0,1],y:[0,.3],xl:'p',yl:'V',f:[x=>x*(1-x)],c:[0],dots:v=>[[v.p,v.p*(1-v.p),2,10,1]]},eq:v=>R`V=p(1-p)=${n(v.p)}\cdot${n(1-v.p)}=\gd{${(v.p*(1-v.p)).toFixed(4)}}`}
 @ok near(v.p,.5) ;; {p:.5}
 >g For which $p$ is one yes–no try hardest to predict?

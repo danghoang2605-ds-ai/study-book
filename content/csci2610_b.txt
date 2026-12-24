@@ -226,116 +226,59 @@ Put $N$ objects into $k$ boxes.
 ~ 10 chữ cái gồm 3 S, 3 T, 2 I: $\frac{10!}{3!\,3!\,2!}=50\,400$. Cố định một S ở đầu: $\frac{9!}{2!\,3!\,2!}=15\,120$. Bằng đúng $\frac3{10}$ của tất cả, hợp lý.
 
 ## d7-cond | “Given” shrinks the world | “Biết rằng” làm thế giới thu nhỏ lại
-How likely is $E$ if you already know that $F$ happened?
-~ $E$ có xác suất bao nhiêu khi bạn đã biết $F$ xảy ra?
-Look only at the cases inside $F$:
-~ Chỉ nhìn vào các trường hợp nằm trong $F$:
+This is **conditional probability**. You learn that $F$ happened. Throw away every case outside $F$ and ask again how often $E$ happens.
+~ Đây là **xác suất có điều kiện**. Bạn biết $F$ đã xảy ra. Bỏ hết các trường hợp ngoài $F$ rồi hỏi lại $E$ xảy ra bao nhiêu phần.
 $$P(E\mid F)=\frac{P(E\cap F)}{P(F)}$$
-- This is the **conditional probability** of $E$ given $F$.
-~ Đây là **xác suất có điều kiện (conditional probability)** của $E$ khi biết $F$.
-- Once you know that $F$ happened, forget everything outside $F$ and ask which share of $F$ is also in $E$.
-~ Khi đã biết $F$ xảy ra, hãy quên mọi thứ ngoài $F$ và hỏi phần nào của $F$ cũng thuộc $E$.
-- **Independent** means that knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
-~ **Độc lập (independent)** nghĩa là biết $F$ chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
->h Why divide by $P(F)$? ~ Vì sao chia cho $P(F)$?
-- Imagine 100 equally likely cases.
-~ Hình dung 100 trường hợp có khả năng như nhau.
-- $F$ happens in 40 of them, and in 10 of these $E$ happens too.
-~ $F$ xảy ra trong 40 trường hợp, và trong 10 trường hợp đó $E$ cũng xảy ra.
-- If you know $F$, only the 40 cases are still possible, and 10 of them are good: $\frac{10}{40}$.
-~ Nếu biết $F$, chỉ còn 40 trường hợp có thể, và 10 là tốt: $\frac{10}{40}$.
-- Divide top and bottom by 100, and you have $\frac{P(E\cap F)}{P(F)}$.
-~ Chia tử và mẫu cho 100 thì được $\frac{P(E\cap F)}{P(F)}$.
-- The division makes the probabilities inside $F$ add up to 1 again.
-~ Phép chia làm cho các xác suất bên trong $F$ lại cộng thành 1.
->h Turn it around: the product rule ~ Lật lại: quy tắc nhân
-Multiply by $P(F)$:
-~ Nhân với $P(F)$:
+>h Worked example: two dice, sum at least 10 ~ Ví dụ tính tay: hai xúc xắc, tổng ít nhất 10
+- No hint: 6 of 36 pairs, so $\frac16$.
+~ Chưa biết gì: 6 trong 36 cặp, tức $\frac16$.
+- The first die shows 5: only 6 pairs left, $(5,5)$ and $(5,6)$ work, so $\frac26=\frac13$.
+~ Con đầu ra 5: chỉ còn 6 cặp, $(5,5)$ và $(5,6)$ được, tức $\frac26=\frac13$.
+>h Both things happen: multiply ~ Cả hai cùng xảy ra: nhân
 $$P(E\cap F)=P(F)\cdot P(E\mid F)$$
-- So the chance that both happen is: first $F$, then $E$ in the new situation.
-~ Vậy khả năng cả hai xảy ra là: trước hết $F$, rồi $E$ trong tình huống mới.
-- Two aces in a row from a deck: $\frac4{52}\cdot\frac3{51}$, because after the first ace only 3 of 51 cards are aces.
-~ Rút liền hai con át: $\frac4{52}\cdot\frac3{51}$, vì sau con át đầu chỉ còn 3 trong 51 lá là át.
-- These are the numbers along the branches of a tree.
-~ Đây là các con số dọc theo nhánh của cây xác suất.
->h Independence, checked ~ Kiểm tra tính độc lập
-- If $P(E\mid F)=P(E)$, the formula above becomes $P(E\cap F)=P(E)P(F)$.
-~ Nếu $P(E\mid F)=P(E)$, công thức trên thành $P(E\cap F)=P(E)P(F)$.
-- This last form is the official definition, because it also works when $P(F)=0$ and treats $E$ and $F$ alike.
-~ Dạng cuối này là định nghĩa chính thức, vì nó dùng được cả khi $P(F)=0$ và đối xử $E$, $F$ như nhau.
-- Do not decide by feeling, compute both sides.
-~ Đừng đoán bằng cảm giác, hãy tính cả hai vế.
-- For two dice, “the first is 6” and “the sum is 7” **are** independent: $\frac16\cdot\frac16=\frac1{36}$, and exactly one pair, $(6,1)$, does both.
-~ Với hai xúc xắc, “con đầu ra 6” và “tổng bằng 7” **là** độc lập: $\frac16\cdot\frac16=\frac1{36}$, và đúng một cặp, $(6,1)$, thỏa cả hai.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** Two dice.
-~ **Tính tay.** Hai con xúc xắc.
-- How likely is a sum of at least 10?
-~ Tổng ít nhất 10 có xác suất bao nhiêu?
-- Without any hint: 6 of 36 pairs, so $\frac16$.
-~ Khi chưa biết gì: 6 trong 36 cặp, tức $\frac16$.
-- Now you see that the first die shows 5.
-~ Giờ bạn thấy con đầu ra 5.
-- Only 6 pairs are left, and two of them work, $(5,5)$ and $(5,6)$: $\frac26=\frac13$.
-~ Chỉ còn 6 cặp, và hai cặp dùng được, $(5,5)$ và $(5,6)$: $\frac26=\frac13$.
->trap Disjoint is not independent. If $E$ and $F$ cannot happen together, then knowing $F$ tells you a lot: $E$ did not happen.
-~ Xung khắc (disjoint) không phải là độc lập. Nếu $E$ và $F$ không thể cùng xảy ra thì biết $F$ cho bạn thông tin rất lớn: $E$ không xảy ra.
+- Two aces in a row: $\frac4{52}\cdot\frac3{51}$.
+~ Rút hai con át liên tiếp: $\frac4{52}\cdot\frac3{51}$.
+>h Independent? ~ Có độc lập không?
+- **Independent** means knowing $F$ changes nothing: $P(E\cap F)=P(E)P(F)$.
+~ **Độc lập** nghĩa là biết $F$ cũng chẳng thay đổi gì: $P(E\cap F)=P(E)P(F)$.
+- Compute both sides, don't guess. “First die is 6” and “sum is 7” are independent: $\frac16\cdot\frac16=\frac1{36}$, and one pair does both.
+~ Tính cả hai vế, đừng đoán. “Con đầu ra 6” và “tổng bằng 7” là độc lập: $\frac16\cdot\frac16=\frac1{36}$, và đúng một cặp thỏa cả hai.
+>trap Disjoint isn't independent. If they can't happen together, knowing $F$ tells you a lot: $E$ didn't happen.
+~ Xung khắc không phải là độc lập. Nếu hai chuyện không thể cùng xảy ra thì biết $F$ là biết luôn $E$ không xảy ra.
 @fig tables {o:{t:v=>[{title:'two dice',head:['','1','2','3','4','5','6'],rows:[1,2,3,4,5,6].map(i=>[i,...[1,2,3,4,5,6].map(j=>i+j)]),w:Array(7).fill(4.4),hl:(i,j)=>{if(!j)return null;const s=i+1+j,E=s===8,F=v.f>.5?(i+1===5):v.f>-1;return E&&F?'g':E?'x':F&&v.f>.5?'b':null},dim:(i,j)=>v.f>.5&&j>0&&i!==4}]},v:{f:0},ctl:[['f','given: first die is 5',0,1,1,['no','yes']]],eq:v=>v.f>.5?R`P(\text{sum }8\mid\text{first}=5)=\gd{\tfrac16}`:R`P(\text{sum }8)=\gd{\tfrac5{36}}`}
 
 ## d7-bayes | Bayes: turn the question around | Bayes: lật ngược câu hỏi
-A test tells you $P(+\mid\text{ill})$.
-~ Xét nghiệm cho biết $P(+\mid\text{bệnh})$.
-- You want to know $P(\text{ill}\mid+)$.
-~ Bạn muốn biết $P(\text{bệnh}\mid+)$.
-- These are different questions.
-~ Đó là hai câu hỏi khác nhau.
-- Among all positives, which share is really ill?
-~ Trong mọi người dương tính, bao nhiêu phần thật sự bệnh?
+A test tells you how often ill people test positive. You want to know how often positive people are ill. Bayes turns one into the other.
+~ Xét nghiệm cho biết người bệnh dương tính bao nhiêu phần. Còn bạn muốn biết người dương tính thì bao nhiêu phần có bệnh. Bayes đổi cái này sang cái kia.
 $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)}$$
-- $P(F)$, what you know before the test, is called the **prior** or base rate.
-~ $P(F)$, điều bạn biết trước khi xét nghiệm, gọi là **xác suất ban đầu (prior, base rate)**.
-- In the picture, compare the blue area with blue plus orange.
-~ Trong hình, so phần xanh với xanh cộng cam.
-- If the illness is rare, the few false alarms of the many healthy people win.
-~ Nếu bệnh hiếm, một ít báo nhầm của số đông người khỏe sẽ áp đảo.
->h Build the formula yourself ~ Tự dựng công thức
-#. By definition $P(F\mid E)=\dfrac{P(E\cap F)}{P(E)}$.
-~ Theo định nghĩa $P(F\mid E)=\dfrac{P(E\cap F)}{P(E)}$.
-#. The top, by the product rule: $P(E\cap F)=P(E\mid F)\,P(F)$. This direction you know.
-~ Tử số, theo quy tắc nhân: $P(E\cap F)=P(E\mid F)\,P(F)$. Chiều này bạn biết.
-#. The bottom: $E$ can happen together with $F$ or without it. Add the two ways: $P(E)=P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)$. This is the **law of total probability**.
-~ Mẫu số: $E$ có thể xảy ra cùng $F$ hoặc không cùng $F$. Cộng hai cách: $P(E)=P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)$. Đây là **công thức xác suất toàn phần (law of total probability)**.
-- So there is nothing to memorize: Bayes is “the way through $F$, divided by all ways to $E$”.
-~ Vậy không có gì phải học thuộc: Bayes là “đường đi qua $F$, chia cho mọi đường dẫn tới $E$”.
->h The words you will meet ~ Các từ bạn sẽ gặp
+- In words: the way through $F$, divided by all ways to get $E$.
+~ Nói đơn giản: đường đi qua $F$, chia cho mọi đường dẫn tới $E$.
 | Word | For the test |
-| prior | $P(\text{ill})$, before the test |
-| sensitivity | $P(+\mid\text{ill})$ |
-| false positive rate | $P(+\mid\text{healthy})$ |
-| posterior | $P(\text{ill}\mid+)$, after the test |
-~| Từ | Trong ví dụ xét nghiệm |
-~| tiên nghiệm (prior) | $P(\text{ill})$, trước xét nghiệm |
-~| độ nhạy (sensitivity) |  |
-~| tỉ lệ dương tính giả |  |
-~| hậu nghiệm (posterior) | $P(\text{ill}\mid+)$, sau xét nghiệm |
->h Why the base rate matters so much ~ Vì sao tỉ lệ nền quan trọng thế
-- The healthy group is usually much larger.
-~ Nhóm khỏe mạnh thường lớn hơn nhiều.
-- A small percentage of a large group can be more people than a large percentage of a small group.
-~ Phần trăm nhỏ của một nhóm lớn có thể đông hơn phần trăm lớn của một nhóm nhỏ.
-- A second, independent test starts from the new prior (the posterior of the first), and this is why repeating a test helps.
-~ Xét nghiệm thứ hai, độc lập, bắt đầu từ tiên nghiệm mới (hậu nghiệm của lần đầu), và vì thế xét nghiệm lại có ích.
->h Worked example ~ Ví dụ tính tay
-- **Count people instead of percentages.** Take 1000 people, 10% ill.
-~ **Đếm người thay vì phần trăm.** Lấy 1000 người, 10% bị bệnh.
-- The test finds 90% of the ill and wrongly alarms 10% of the healthy.
-~ Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10% người khỏe.
-#. 100 are ill, and 90 of them test positive.
-~ 100 người bệnh, 90 người trong đó dương tính.
-#. 900 are healthy, and 90 of them test positive as well.
-~ 900 người khỏe, 90 người trong đó cũng dương tính.
-#. So 180 are positive, and only 90 of them are ill: 50%.
-~ Vậy có 180 người dương tính, chỉ 90 người thật sự bệnh: 50%.
+| **prior** | $P(\text{ill})$, before testing |
+| **sensitivity** | $P(+\mid\text{ill})$ |
+| **false positive rate** | $P(+\mid\text{healthy})$ |
+| **posterior** | $P(\text{ill}\mid+)$, after testing |
+~| Từ | Trong xét nghiệm |
+~|  | $P(\text{bệnh})$, trước khi xét nghiệm |
+~|  |  |
+~|  |  |
+~|  | $P(\text{bệnh}\mid+)$, sau khi xét nghiệm |
+>h Worked example: count people ~ Ví dụ tính tay: đếm người
+1000 people, 10% ill. The test catches 90% of the ill and wrongly flags 10% of the healthy.
+~ 1000 người, 10% bệnh. Xét nghiệm bắt được 90% người bệnh và báo nhầm 10% người khỏe.
+| | People | Positive |
+| ill | 100 | 90 |
+| healthy | 900 | 90 |
+~| | Số người | Dương tính |
+~| bệnh |  |  |
+~| khỏe |  |  |
+- 180 positives, 90 of them ill. That's only 50%.
+~ 180 người dương tính, 90 người bệnh thật. Chỉ có 50%.
+>h Why so low? ~ Sao thấp vậy?
+- There are far more healthy people, so even a small error rate adds up.
+~ Người khỏe đông hơn nhiều, nên tỉ lệ sai nhỏ cũng thành con số lớn.
+- A second, independent test starts from 50% instead of 10%. That's why repeating helps.
+~ Xét nghiệm lần hai, độc lập, bắt đầu từ 50% chứ không phải 10%. Vì thế làm lại mới có ích.
 @fig bayes
 @ok near(v.p,.01)&&v.s>=.985 ;; {p:.01,s:.99,f:.1}
 >g Make the illness rare (1%) and the test excellent (99%). How sure is a positive result?
@@ -344,62 +287,32 @@ $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline
 ~ Chỉ khoảng 9%. Trong 1000 người có khoảng 10 người bệnh dương tính, nhưng 99 người khỏe cũng dương tính. Hãy giảm tỉ lệ báo nhầm để thấy điều gì thật sự giúp ích.
 
 ## d7-expect | Expected values always add | Kỳ vọng luôn cộng được
-The **expected value** is the average result if you repeat the game very often.
-~ **Giá trị kỳ vọng (expected value)** là kết quả trung bình nếu chơi lại rất nhiều lần.
-- Multiply every result by its probability and add up.
-~ Nhân mỗi kết quả với xác suất của nó rồi cộng lại.
+The **expected value** is the average you'd get after playing the game very many times.
+~ **Giá trị kỳ vọng** là trung bình bạn nhận được nếu chơi rất nhiều lần.
 $$E(X)=\sum_r r\,P(X=r),\qquad E(X+Y)=E(X)+E(Y)$$
-- The second rule holds **even when $X$ and $Y$ depend on each other**.
-~ Quy tắc thứ hai đúng **kể cả khi $X$ và $Y$ phụ thuộc nhau**.
-- So split a count into 0/1 variables (**indicators**): $E(X_i)=P(X_i=1)$, then add.
-~ Vì vậy hãy tách một phép đếm thành các biến 0/1 (**biến chỉ thị, indicator**): $E(X_i)=P(X_i=1)$, rồi cộng lại.
-- **Hats.** $n$ people get their hats back at random.
-~ **Mũ.** $n$ người nhận lại mũ ngẫu nhiên.
-- Each has chance $\frac1n$ to get the right one.
-~ Mỗi người có xác suất $\frac1n$ nhận đúng mũ.
-- Expected number of right hats: $n\cdot\frac1n=1$, for every $n$.
-~ Số mũ đúng trung bình: $n\cdot\frac1n=1$, với mọi $n$.
-- **Binomial**: $n$ independent tries with success $p$.
-~ **Nhị thức (binomial)**: $n$ lần thử độc lập, xác suất thành công $p$.
-- The bar picture balances at $np$.
-~ Hình cột cân bằng ở $np$.
+- The second rule holds even if $X$ and $Y$ depend on each other. That's what makes it so handy.
+~ Quy tắc thứ hai đúng cả khi $X$ và $Y$ phụ thuộc nhau. Vì vậy nó rất tiện.
+>h The indicator trick ~ Mẹo biến chỉ báo
+>f split the count into 0/1 variables ~ tách số đếm thành các biến 0/1 | $E(X_i)=P(X_i=1)$ ~ $E(X_i)=P(X_i=1)$ | add them up ~ cộng lại
+- $n$ people get their hats back at random. How many get their own? Each has chance $\frac1n$, so $n\cdot\frac1n=1$, for any $n$.
+~ $n$ người nhận lại mũ ngẫu nhiên. Mấy người đúng mũ mình? Mỗi người xác suất $\frac1n$, nên $n\cdot\frac1n=1$, với mọi $n$.
+>h Binomial: $n$ tries, success $p$ ~ Nhị thức: $n$ lần thử, thành công $p$
 $$P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np$$
->h What a random variable is ~ Biến ngẫu nhiên là gì
-- $X$ gives a **number** to every outcome, for example “number of sixes” or “dollars won”.
-~ $X$ gán một **con số** cho mỗi kết quả, ví dụ “số mặt 6” hay “số đô thắng được”.
-- $X=r$ is short for “all outcomes to which $X$ gives $r$”.
-~ $X=r$ là cách viết gọn của “mọi kết quả mà $X$ gán cho giá trị $r$”.
-- The list of all values with their probabilities is the **distribution** of $X$.
-~ Danh sách mọi giá trị kèm xác suất là **phân phối** của $X$.
->h Why expected values add ~ Vì sao kỳ vọng cộng được
-Go through all outcomes $s$ and weigh each by its probability $p(s)$:
-~ Đi qua mọi kết quả $s$ và nhân mỗi cái với xác suất $p(s)$:
+- $p^k(1-p)^{n-k}$ is one pattern like S S F S F, and $\binom nk$ counts the patterns.
+~ $p^k(1-p)^{n-k}$ là một mẫu như S S F S F, còn $\binom nk$ đếm số mẫu.
+- Check first: fixed number of tries, same $p$, independent.
+~ Kiểm tra trước: số lần thử cố định, $p$ như nhau, độc lập.
+>h Worked example: sixes in 4 rolls ~ Ví dụ tính tay: số mặt 6 trong 4 lần tung
+- Expected: $4\cdot\frac16=0.67$
+~ Kỳ vọng: $4\cdot\frac16=0.67$
+- Exactly one: $\binom41\cdot\frac16\cdot\left(\frac56\right)^3=0.386$
+~ Đúng một: $\binom41\cdot\frac16\cdot\left(\frac56\right)^3=0.386$
+>v Why do they always add? ~ Vì sao lúc nào cũng cộng được?
 $$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY(s)p(s)\\&=E(X)+E(Y)\end{aligned}$$
-- Nowhere did we multiply probabilities, so independence is not needed.
-~ Không chỗ nào ta nhân các xác suất với nhau, nên không cần độc lập.
-- For products it is: $E(XY)=E(X)E(Y)$ holds only if $X$ and $Y$ are independent.
-~ Với tích thì cần: $E(XY)=E(X)E(Y)$ chỉ đúng nếu $X$ và $Y$ độc lập.
->h Why an indicator has $E=P$ ~ Vì sao biến chỉ báo có $E=P$
-- It is 1 with probability $p$ and 0 otherwise, so $E=1\cdot p+0\cdot(1-p)=p$.
-~ Nó bằng 1 với xác suất $p$ và bằng 0 nếu không, nên $E=1\cdot p+0\cdot(1-p)=p$.
-- This turns counting into adding: the number of successes is the sum of its indicators.
-~ Điều này biến việc đếm thành phép cộng: số lần thành công là tổng các biến chỉ báo.
->h Where the binomial formula comes from ~ Công thức nhị thức đến từ đâu
-- One fixed pattern with $k$ successes, such as S S F S F, has probability $p^k(1-p)^{n-k}$, by independence.
-~ Một mẫu cố định có $k$ lần thành công, như S S F S F, có xác suất $p^k(1-p)^{n-k}$, nhờ tính độc lập.
-- There are $\binom nk$ such patterns, one for each choice of places.
-~ Có $\binom nk$ mẫu như vậy, mỗi cách chọn vị trí một mẫu.
-- Check before you use it: a fixed number of tries, the same $p$ each time, independent.
-~ Kiểm tra trước khi dùng: số lần thử cố định, $p$ như nhau mỗi lần, độc lập.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** Roll 4 dice and count the sixes.
-~ **Tính tay.** Tung 4 xúc xắc và đếm số mặt 6.
-- Expected: $4\cdot\frac16=0.67$.
-~ Kỳ vọng: $4\cdot\frac16=0.67$.
-- Exactly one six: choose which die it is, $\binom41=4$ ways, each with chance $\frac16\cdot\left(\frac56\right)^3$.
-~ Đúng một mặt 6: chọn xem đó là con nào, $\binom41=4$ cách, mỗi cách có xác suất $\frac16\cdot\left(\frac56\right)^3$.
-- Together $0.386$.
-~ Tổng cộng $0.386$.
+- No probabilities get multiplied, so independence never comes up.
+~ Không chỗ nào phải nhân xác suất, nên chẳng cần độc lập.
+>trap Products are different: $E(XY)=E(X)E(Y)$ needs independence.
+~ Tích thì khác: $E(XY)=E(X)E(Y)$ cần độc lập.
 @fig binom {v:{n:10,p:.5,k:5}}
 @ok Math.round(v.n)===30&&near(v.p,.2)&&Math.round(v.k)===6 ;; {n:30,p:.2,k:6}
 >g For $n=30$, $p=0.2$, mark the expected value. How likely is exactly that number?

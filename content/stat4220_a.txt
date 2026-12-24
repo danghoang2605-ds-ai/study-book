@@ -51,56 +51,24 @@ $$y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2)\te
 @fig wob {v:{n:6,s:2,w:1},eq:v=>R`\text{gold: the truth }y=2+x\qquad\bl{\text{blue: 60 experiments}}`}
 
 ## reg-ls | Least squares picks the line with the smallest total square | Bình phương tối thiểu chọn đường có tổng ô vuông nhỏ nhất
-For any line, each point leaves a residual $y_i-\hat y_i$.
-~ Với một đường bất kỳ, mỗi điểm để lại một phần dư (residual) $y_i-\hat y_i$.
-- Draw a square on it.
-~ Vẽ một ô vuông trên đó.
-- The best line makes the total area, the **SSE**, as small as possible.
-~ Đường tốt nhất làm tổng diện tích, gọi là **SSE**, nhỏ nhất.
+Each point misses the line by a residual $y_i-\hat y_i$. Draw a square on every miss: the best line has the smallest total area, the **SSE**.
+~ Mỗi điểm lệch khỏi đường một đoạn gọi là phần dư $y_i-\hat y_i$. Vẽ một hình vuông trên mỗi đoạn lệch: đường tốt nhất có tổng diện tích nhỏ nhất, gọi là **SSE**.
 $$\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
-- The **slope** $\hat\beta_1$ is the change in $\hat y$ per unit of $x$.
-~ **Độ dốc (slope)** $\hat\beta_1$ là mức thay đổi của $\hat y$ khi $x$ tăng một đơn vị.
-- The **intercept** $\hat\beta_0$ is the height at $x=0$.
-~ **Hệ số chặn (intercept)** $\hat\beta_0$ là độ cao tại $x=0$.
-- Two facts to remember: the line always passes through $(\bar x,\bar y)$, and the residuals add up to 0.
-~ Hai điều cần nhớ: đường luôn đi qua $(\bar x,\bar y)$, và tổng các phần dư bằng 0.
-- In CSCI 3360 the SSE is written RSS and the total SST is written TSS.
-~ Ở CSCI 3360, SSE viết là RSS và SST viết là TSS.
->h Why squares and not plain distances? ~ Vì sao bình phương mà không lấy khoảng cách thường?
-- If you simply add the residuals, $+3$ and $-3$ cancel, and a terrible line can have the sum 0.
-~ Nếu chỉ cộng các phần dư, $+3$ và $-3$ triệt tiêu nhau, và một đường rất tệ vẫn có thể có tổng bằng 0.
-- Squares never cancel.
-~ Bình phương thì không bao giờ triệt tiêu.
-- They also punish one big miss harder than many small ones: one miss of 4 costs 16, four misses of 1 cost only 4 together.
-~ Nó còn phạt một lần lệch lớn nặng hơn nhiều lần lệch nhỏ: lệch 4 một lần tốn 16, lệch 1 bốn lần cộng lại chỉ tốn 4.
->h Where the two formulas come from ~ Hai công thức đến từ đâu
-- The SSE depends on two numbers you may choose, $b_0$ and $b_1$.
-~ SSE phụ thuộc hai con số bạn được chọn, $b_0$ và $b_1$.
-- At its lowest point, moving either of them a little changes nothing, so both slopes (partial derivatives) are 0.
-~ Tại điểm thấp nhất, nhích một trong hai số một chút không làm thay đổi gì, nên cả hai độ dốc (đạo hàm riêng) bằng 0.
-This gives two equations:
-~ Ta được hai phương trình:
-$$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
-#. The first one says that the residuals add up to 0. Divide it by $N$: $\bar y=b_0+b_1\bar x$. So the line goes through $(\bar x,\bar y)$, and $b_0=\bar y-b_1\bar x$.
-~ Phương trình đầu nói các phần dư cộng lại bằng 0. Chia cho $N$: $\bar y=b_0+b_1\bar x$. Vậy đường đi qua $(\bar x,\bar y)$, và $b_0=\bar y-b_1\bar x$.
-#. Put this $b_0$ into the second one: $\sum x_i\big[(y_i-\bar y)-b_1(x_i-\bar x)\big]=0$.
-~ Thế $b_0$ này vào phương trình hai: $\sum x_i\big[(y_i-\bar y)-b_1(x_i-\bar x)\big]=0$.
-#. Solve for $b_1$. You may write $x_i-\bar x$ in place of $x_i$, because the distances from a mean add up to 0. What remains is $b_1=S_{xy}/S_{xx}$.
-~ Giải ra $b_1$. Bạn được viết $x_i-\bar x$ thay cho $x_i$, vì các khoảng cách tới trung bình cộng lại bằng 0. Còn lại $b_1=S_{xy}/S_{xx}$.
->h How to read $S_{xy}$ ~ Đọc $S_{xy}$ thế nào
-- Every point casts a vote.
-~ Mỗi điểm bỏ một lá phiếu.
-- If $x$ and $y$ are both above average, or both below, the product is positive and speaks for a rising line.
-~ Nếu $x$ và $y$ cùng trên trung bình, hoặc cùng dưới, tích sẽ dương và ủng hộ một đường đi lên.
-- Points far from $\bar x$ vote loudest.
-~ Điểm càng xa $\bar x$ thì phiếu càng nặng.
-- Dividing by $S_{xx}$ turns the vote into “change in $y$ per unit of $x$”.
-~ Chia cho $S_{xx}$ biến phiếu bầu thành “$y$ đổi bao nhiêu khi $x$ tăng một đơn vị”.
-- The hat on $\hat\beta_1$ means: computed from data, an estimate of the unknown $\beta_1$.
-~ Dấu mũ trên $\hat\beta_1$ nghĩa là: tính từ dữ liệu, là ước lượng của $\beta_1$ chưa biết.
->h Worked example ~ Ví dụ tính tay
-**By hand**, for the five points of the picture, with $\bar x=3$ and $\bar y=7$:
-~ **Tính tay** cho năm điểm trong hình, với $\bar x=3$ và $\bar y=7$:
+| | Read it as |
+| slope $\hat\beta_1$ | change in $\hat y$ for one more $x$ |
+| intercept $\hat\beta_0$ | height at $x=0$ |
+| $S_{xy}$ | do $x$ and $y$ move together? |
+| $S_{xx}$ | how spread out is $x$? |
+~| | Đọc là |
+~| độ dốc $\hat\beta_1$ | $\hat y$ đổi bao nhiêu khi $x$ tăng 1 |
+~| hệ số chặn $\hat\beta_0$ | độ cao tại $x=0$ |
+~|  | $x$ và $y$ có đi cùng nhau không? |
+~|  | $x$ trải rộng cỡ nào? |
+- The line always goes through $(\bar x,\bar y)$, and the residuals add up to 0.
+~ Đường luôn đi qua $(\bar x,\bar y)$, và tổng phần dư bằng 0.
+>h Worked example: the five points in the picture ~ Ví dụ tính tay: năm điểm trong hình
+$\bar x=3$ and $\bar y=7$.
+~ $\bar x=3$ và $\bar y=7$.
 | $x-\bar x$ | $y-\bar y$ | product | $(x-\bar x)^2$ |
 | $-2$ | $3-7=-4$ | 8 | 4 |
 | $-1$ | $4-7=-3$ | 3 | 1 |
@@ -117,6 +85,21 @@ $$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
 ~|  | tổng |  |  |
 - So $\hat\beta_1=21/10=2.1$ and $\hat\beta_0=7-2.1\cdot3=0.7$.
 ~ Vậy $\hat\beta_1=21/10=2.1$ và $\hat\beta_0=7-2.1\cdot3=0.7$.
+>h Why squares? ~ Vì sao lại bình phương?
+- Plain residuals cancel: $+3$ and $-3$ make 0, even for a terrible line.
+~ Cộng thẳng thì phần dư triệt tiêu: $+3$ và $-3$ ra 0, dù đường tệ đến đâu.
+- One big miss hurts more than several small ones: a miss of 4 costs 16, four misses of 1 cost 4.
+~ Một lần lệch to đau hơn nhiều lần lệch nhỏ: lệch 4 tốn 16, bốn lần lệch 1 chỉ tốn 4.
+>v Where do the two formulas come from? ~ Hai công thức đó ở đâu ra?
+At the lowest SSE both slopes (partial derivatives) are 0:
+~ Tại SSE nhỏ nhất, cả hai độ dốc (đạo hàm riêng) bằng 0:
+$$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
+#. Divide the first by $N$: $\bar y=b_0+b_1\bar x$. That gives $b_0$.
+~ Chia phương trình đầu cho $N$: $\bar y=b_0+b_1\bar x$. Ra được $b_0$.
+#. Put it into the second and solve for $b_1$. What remains is $S_{xy}/S_{xx}$.
+~ Thay vào phương trình sau rồi giải $b_1$. Còn lại đúng $S_{xy}/S_{xx}$.
+>tip CSCI 3360 calls the SSE **RSS** and the total SST **TSS**. Same thing.
+~ CSCI 3360 gọi SSE là **RSS** và SST là **TSS**. Vẫn là một.
 @fig reg {o:{mean:1}}
 @ok near(v.b0,.7,.11)&&near(v.b1,2.1,.06) ;; {b0:.7,b1:2.1}
 >g Find the line with the smallest SSE. It can go down to 1.9.
@@ -125,57 +108,37 @@ $$\sum(y_i-b_0-b_1x_i)=0,\qquad \sum x_i\,(y_i-b_0-b_1x_i)=0$$
 ~ $S_{xy}=21$ và $S_{xx}=10$ cho $\hat\beta_1=2.1$, rồi $\hat\beta_0=7-2.1\cdot3=0.7$. Điểm vàng là tâm dữ liệu, và đường tốt nhất đi qua nó.
 
 ## st-df | Degrees of freedom: how many numbers are still free | Bậc tự do: còn bao nhiêu con số được tự do
-Take 4 values and their mean.
-~ Lấy 4 giá trị và trung bình của chúng.
-- The 4 distances from the mean always add up to 0.
-~ Tổng 4 khoảng cách tới trung bình luôn bằng 0.
-- So you can choose three of them freely, and the fourth is **forced**.
-~ Vì vậy bạn chỉ chọn tự do được ba cái, cái thứ tư **bị ép**.
-- We say: 4 values, but only **3 degrees of freedom** (df).
-~ Ta nói: 4 giá trị nhưng chỉ có **3 bậc tự do (df)**.
-- **One rule for the whole course:** every number that you estimate from the data costs one df.
-~ **Một quy tắc cho cả môn:** mỗi con số bạn ước lượng từ dữ liệu tốn một df.
-| Leftovers after estimating | df |
+Take 4 numbers with a known mean. Three of them can be anything, the fourth is forced. So only **3 degrees of freedom** (df) are left.
+~ Lấy 4 số đã biết trung bình. Ba số chọn sao cũng được, số thứ tư bị ép. Nên chỉ còn **3 bậc tự do (df)**.
+- Every number you estimate from the data costs one df. That's the whole rule.
+~ Cứ ước lượng một con số từ dữ liệu là mất một df. Quy tắc chỉ có vậy.
+| You estimated | df left |
 | one mean | $N-1$ |
-| a line: intercept and slope | $N-2$ |
-| $p$ predictors and an intercept | $N-p-1$ |
+| a line (2 numbers) | $N-2$ |
+| $p$ slopes and an intercept | $N-p-1$ |
 | $k$ group means | $N-k$ |
-~| Phần dư sau khi ước lượng | bậc tự do |
+~| Bạn đã ước lượng | Còn lại |
 ~| một trung bình |  |
-~| một đường thẳng: hệ số chặn và độ dốc |  |
-~| $p$ biến dự đoán và hệ số chặn |  |
+~| một đường thẳng (2 số) |  |
+~| $p$ độ dốc và hệ số chặn |  |
 ~| $k$ trung bình nhóm |  |
-- Why divide by the df and not by $N$?
-~ Vì sao chia cho df mà không chia cho $N$?
-- The mean and the line were chosen to lie close to **these** data, so the leftovers are a little too small.
-~ Trung bình và đường thẳng được chọn để nằm gần **chính** dữ liệu này, nên phần dư hơi nhỏ quá.
-- Dividing by a smaller number repairs that.
-~ Chia cho số nhỏ hơn sẽ bù lại.
->h Why exactly one is lost ~ Vì sao mất đúng một
-- Let $\mu$ be the true mean.
-~ Gọi $\mu$ là trung bình thật.
-Measure the spread around $\mu$ and split it at $\bar y$:
-~ Đo độ phân tán quanh $\mu$ rồi tách tại $\bar y$:
+>h Why you should care ~ Để làm gì?
+- Divide by df and $\hat\sigma^2$ is right on average. Divide by $N$ and it comes out too small.
+~ Chia cho df thì $\hat\sigma^2$ đúng về trung bình. Chia cho $N$ thì bị nhỏ.
+- Few df means a shaky $\hat\sigma$, so tests ask for more evidence:
+~ Ít df thì $\hat\sigma$ lung lay, nên kiểm định đòi bằng chứng mạnh hơn:
+| df | 3 | 10 | endless |
+| 5% cutoff for $t$ | 3.18 | 2.23 | 1.96 |
+~| df |  |  | vô hạn |
+~| ngưỡng 5% của $t$ |  |  |  |
+>v Why exactly one is lost ~ Vì sao mất đúng một
+Split the spread around the true mean $\mu$ at $\bar y$:
+~ Tách độ phân tán quanh trung bình thật $\mu$ tại $\bar y$:
 $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
-#. On average the left side is $N\sigma^2$: $N$ values, each with variance $\sigma^2$.
-~ Về trung bình, vế trái là $N\sigma^2$: $N$ giá trị, mỗi giá trị có phương sai $\sigma^2$.
-#. The last term is on average $N\cdot\sigma^2/N=\sigma^2$, because the variance of a mean is $\sigma^2/N$.
-~ Số hạng cuối trung bình là $N\cdot\sigma^2/N=\sigma^2$, vì phương sai của một trung bình là $\sigma^2/N$.
-#. So the middle term is on average $(N-1)\sigma^2$. Divide it by $N-1$ and you hit $\sigma^2$ exactly.
-~ Vậy số hạng giữa trung bình là $(N-1)\sigma^2$. Chia cho $N-1$ là trúng đúng $\sigma^2$.
-- Every further estimated number eats one more $\sigma^2$ in the same way.
-~ Mỗi con số ước lượng thêm lại ăn mất một $\sigma^2$ nữa theo cùng cách đó.
-- That is the rule in the table.
-~ Đó chính là quy tắc trong bảng.
->h What the df do later ~ Về sau df dùng làm gì
-- They tell you how far you can trust $\hat\sigma$.
-~ Chúng cho biết $\hat\sigma$ đáng tin tới đâu.
-- With few df, $\hat\sigma$ itself is shaky, so tests need larger cutoffs.
-~ Khi ít df, bản thân $\hat\sigma$ cũng chông chênh, nên kiểm định cần ngưỡng lớn hơn.
-- For a two-sided 5% test the cutoff of $t$ is 3.18 with 3 df, 2.23 with 10 df, and 1.96 with endless data.
-~ Với kiểm định hai phía 5%, ngưỡng của $t$ là 3.18 khi có 3 df, 2.23 khi có 10 df, và 1.96 khi dữ liệu vô hạn.
-- This is why a design should leave enough df for the residual.
-~ Vì vậy một thiết kế nên chừa đủ df cho phần dư.
+- On average the left side is $N\sigma^2$ and the last term is $\sigma^2$.
+~ Trung bình thì vế trái là $N\sigma^2$, số hạng cuối là $\sigma^2$.
+- So the middle one is $(N-1)\sigma^2$.
+~ Vậy số hạng ở giữa là $(N-1)\sigma^2$.
 @fig dfree
 @ok near(v.a+v.b+v.c,5) ;; {a:4,b:-2,c:3}
 >g Choose the first three so that the last one must be $-5$.
@@ -184,51 +147,41 @@ $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
 ~ Ba số bất kỳ có tổng bằng 5 đều được. Bạn có ba lựa chọn tự do, sau đó không còn gì để quyết định. “3 df” nghĩa là vậy.
 
 ## reg-se | The slope wobbles, and you can control how much | Độ dốc dao động, và bạn điều khiển được mức dao động
-Repeat the experiment 60 times and you get 60 lines.
-~ Lặp lại thí nghiệm 60 lần sẽ được 60 đường.
-- The spread of their slopes is the **standard error**.
-~ Độ phân tán của các độ dốc gọi là **sai số chuẩn (standard error)**.
-It depends on only two things:
-~ Nó chỉ phụ thuộc hai thứ:
-$$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad \operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}},\qquad \hat\sigma^2=\frac{\text{SSE}}{N-p-1}$$
-- You cannot choose $\sigma$, but you choose the $x$ values.
-~ Bạn không chọn được $\sigma$, nhưng chọn được các giá trị $x$.
-- Points far from $\bar x$ hold the line steady.
-~ Các điểm nằm xa $\bar x$ giữ cho đường đứng vững.
-- This is the first design decision of the course.
-~ Đây là quyết định thiết kế đầu tiên của môn học.
->h Three spreads that look alike ~ Ba độ phân tán dễ nhầm
-#. $\sigma$ is the spread of **single measurements** around the true line. It is a fact of nature.
-~ $\sigma$ là độ phân tán của **từng lần đo** quanh đường thật. Đó là chuyện của tự nhiên.
-#. $\hat\sigma=\sqrt{\text{MSE}}$ is your **estimate** of $\sigma$ from the residuals.
-~ $\hat\sigma=\sqrt{\text{MSE}}$ là **ước lượng** của bạn cho $\sigma$ từ các phần dư.
-#. $\operatorname{se}(\hat\beta_1)$ is the spread of the **slope** from one experiment to the next. It gets smaller with more data, $\sigma$ does not.
-~ $\operatorname{se}(\hat\beta_1)$ là độ phân tán của **độ dốc** từ thí nghiệm này sang thí nghiệm khác. Nó nhỏ đi khi có thêm dữ liệu, còn $\sigma$ thì không.
->h Where $\sigma^2/S_{xx}$ comes from ~ $\sigma^2/S_{xx}$ đến từ đâu
-#. The slope is a weighted sum of the $y$ values: $\hat\beta_1=\sum c_iy_i$ with $c_i=(x_i-\bar x)/S_{xx}$.
-~ Độ dốc là một tổng có trọng số của các $y$: $\hat\beta_1=\sum c_iy_i$ với $c_i=(x_i-\bar x)/S_{xx}$.
-#. The $y_i$ are independent with variance $\sigma^2$. Then variances add, and each weight is squared: $\operatorname{Var}(\hat\beta_1)=\sigma^2\sum c_i^2$.
-~ Các $y_i$ độc lập và có phương sai $\sigma^2$. Khi đó phương sai cộng lại, mỗi trọng số được bình phương: $\operatorname{Var}(\hat\beta_1)=\sigma^2\sum c_i^2$.
-#. $\sum c_i^2=\sum(x_i-\bar x)^2/S_{xx}^2=S_{xx}/S_{xx}^2=1/S_{xx}$. Done.
-~ $\sum c_i^2=\sum(x_i-\bar x)^2/S_{xx}^2=S_{xx}/S_{xx}^2=1/S_{xx}$. Xong.
->h Three ways to a steadier slope ~ Ba cách để độ dốc vững hơn
-- **Spread the $x$ values**: twice as far from $\bar x$ makes $S_{xx}$ four times as large and the standard error half as large.
-~ **Trải rộng các giá trị $x$**: xa $\bar x$ gấp đôi thì $S_{xx}$ lớn gấp bốn và sai số chuẩn còn một nửa.
-- **Take more points**: every one adds to $S_{xx}$.
-~ **Lấy thêm điểm**: mỗi điểm đều làm $S_{xx}$ tăng.
-- **Lower $\sigma$**: better tools, or blocks (Unit 2).
-~ **Giảm $\sigma$**: dụng cụ tốt hơn, hoặc chia khối (Unit 2).
-- Do not put all points at the two ends, though.
-~ Nhưng đừng dồn hết điểm về hai đầu.
-- That is best for the slope, but you could never see a curve, so keep a few in the middle.
-~ Như thế tốt nhất cho độ dốc, nhưng bạn sẽ không bao giờ thấy được đường cong, nên hãy giữ vài điểm ở giữa.
->h Worked example ~ Ví dụ tính tay
-- **By hand**, same five points: SSE $=1.9$ on $5-2=3$ df, so $\hat\sigma^2=1.9/3=0.633$.
-~ **Tính tay**, vẫn năm điểm đó: SSE $=1.9$ với $5-2=3$ df, nên $\hat\sigma^2=1.9/3=0.633$.
-- With $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$.
-~ Với $S_{xx}=10$: $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$.
-- So the slope 2.1 is typically off by about 0.25.
+Repeat the experiment 60 times and you get 60 lines. The spread of their slopes is the **standard error**.
+~ Làm lại thí nghiệm 60 lần sẽ ra 60 đường. Độ phân tán của các độ dốc đó là **sai số chuẩn (standard error)**.
+$$\operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}},\qquad \hat\sigma^2=\frac{\text{SSE}}{N-p-1}$$
+>h Three spreads, easy to mix up ~ Ba độ phân tán hay bị lẫn
+| Symbol | Spread of | More data? |
+| $\sigma$ | single points around the true line | doesn't change |
+| $\hat\sigma$ | your guess of $\sigma$ from the residuals | gets more accurate |
+| $\operatorname{se}(\hat\beta_1)$ | the slope, from one experiment to the next | shrinks |
+~| Ký hiệu | Độ phân tán của | Thêm dữ liệu thì? |
+~|  | từng điểm quanh đường thật | không đổi |
+~|  | ước lượng $\sigma$ từ phần dư | chính xác hơn |
+~|  | độ dốc, từ thí nghiệm này sang thí nghiệm khác | nhỏ đi |
+>h How to steady the slope ~ Làm sao cho độ dốc đỡ lung lay
+- **Spread out $x$.** Twice as wide makes the se half as large.
+~ **Trải $x$ rộng ra.** Rộng gấp đôi thì se còn một nửa.
+- **Take more points.**
+~ **Lấy thêm điểm.**
+- **Cut the noise** with better tools, or with blocks (Unit 2).
+~ **Giảm nhiễu** bằng dụng cụ tốt hơn, hoặc bằng block (Unit 2).
+- Keep a few points in the middle, or you'll never notice a curve.
+~ Vẫn giữ vài điểm ở giữa, không thì chẳng bao giờ thấy được đường cong.
+>h Worked example: the five points ~ Ví dụ tính tay: năm điểm
+#. $\hat\sigma^2=\frac{1.9}{3}=0.633$
+~ $\hat\sigma^2=\frac{1.9}{3}=0.633$
+#. $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$
+~ $\operatorname{se}(\hat\beta_1)=\sqrt{0.633/10}=0.252$
+#. So the slope 2.1 is typically off by about 0.25.
 ~ Vậy độ dốc 2.1 thường lệch khoảng 0.25.
+>v Where does $\sigma^2/S_{xx}$ come from? ~ $\sigma^2/S_{xx}$ ở đâu ra?
+#. The slope is a weighted sum: $\hat\beta_1=\sum c_iy_i$ with $c_i=(x_i-\bar x)/S_{xx}$.
+~ Độ dốc là tổng có trọng số: $\hat\beta_1=\sum c_iy_i$ với $c_i=(x_i-\bar x)/S_{xx}$.
+#. Independent $y_i$: variances add, with squared weights, so $\sigma^2\sum c_i^2$.
+~ Các $y_i$ độc lập nên phương sai cộng lại, trọng số bình phương: $\sigma^2\sum c_i^2$.
+#. $\sum c_i^2=S_{xx}/S_{xx}^2=1/S_{xx}$.
+~ $\sum c_i^2=S_{xx}/S_{xx}^2=1/S_{xx}$.
 @fig wob
 @ok v.s/Math.sqrt(ss(SCENES.wob.sim(Math.round(v.n),r2(v.s),r2(v.w)).x))<.2&&near(v.s,2) ;; {n:20,w:1.5,s:2}
 >g Keep $\sigma=2$ and bring the standard error below 0.2.
@@ -237,61 +190,38 @@ $$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{S_{xx}},\qquad \operatorname{s
 ~ Thêm điểm và trải $x$ rộng hơn đều làm $S_{xx}$ tăng. Trải rộng gấp đôi có tác dụng bằng gấp bốn số điểm.
 
 ## reg-t | Is the slope real? Count standard errors | Độ dốc có thật không? Đếm số sai số chuẩn
-The $t$ value says how many standard errors the estimate lies from 0:
-~ Giá trị $t$ cho biết ước lượng cách 0 bao nhiêu sai số chuẩn:
+Is the slope real, or just luck? Count how many standard errors it is away from 0.
+~ Độ dốc là thật hay chỉ do may rủi? Đếm xem nó cách 0 bao nhiêu sai số chuẩn.
 $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ df},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j)$$
-- The dull claim “the true slope is 0” is called the **null hypothesis**, $H_0$.
-~ Khẳng định nhàm chán “độ dốc thật bằng 0” gọi là **giả thuyết không (null hypothesis)**, $H_0$.
-- If $H_0$ were true, how often would luck alone give a $t$ at least this large?
-~ Nếu $H_0$ đúng, may rủi thuần túy tạo ra $t$ lớn cỡ này thường xuyên đến đâu?
-- That share is the **p-value**.
-~ Tỉ lệ đó là **p-value**.
-- A small $p$ means: luck is a poor explanation, so we reject $H_0$.
-~ $p$ nhỏ nghĩa là: may rủi không giải thích nổi, nên ta bác bỏ $H_0$.
-- A 95% interval that contains 0 means $p>0.05$.
-~ Khoảng tin cậy 95% chứa số 0 nghĩa là $p>0.05$.
-- Our plants: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ on 3 df, $p=0.0036$.
-~ Với năm cây: $\hat\sigma^2=1.9/3=0.633$, $\operatorname{se}=0.252$, $t=8.34$ với 3 bậc tự do (df), $p=0.0036$.
->h The logic of a test, step by step ~ Logic của kiểm định, từng bước
-#. State $H_0:\beta_j=0$, “this predictor does nothing”, and $H_A:\beta_j\neq0$. Fix $\alpha$ now, usually 0.05.
-~ Nêu $H_0:\beta_j=0$, “biến này không có tác dụng”, và $H_A:\beta_j\neq0$. Chốt $\alpha$ ngay lúc này, thường là 0.05.
-#. Measure how far the estimate lies from 0, with the standard error as the ruler. That is $t$.
-~ Đo xem ước lượng cách 0 bao xa, dùng sai số chuẩn làm thước. Đó là $t$.
-#. If $H_0$ is true, $t$ follows a known curve, the $t$ distribution with $N-p-1$ df. The area beyond your $t$, on both sides, is the p-value.
-~ Nếu $H_0$ đúng, $t$ theo một đường cong đã biết, phân phối $t$ với $N-p-1$ df. Diện tích nằm ngoài $t$ của bạn, ở cả hai phía, là p-value.
-#. $p\le\alpha$: reject $H_0$. $p>\alpha$: you have not shown an effect. You have **not** shown that there is none.
-~ $p\le\alpha$: bác bỏ $H_0$. $p>\alpha$: bạn chưa chứng tỏ được tác dụng. Bạn **không** chứng tỏ được là không có tác dụng.
->h Why $t$ and not the normal curve? ~ Vì sao dùng $t$ mà không dùng đường chuẩn?
-- We divide by $\hat\sigma$, not by the true $\sigma$.
-~ Ta chia cho $\hat\sigma$, không phải $\sigma$ thật.
-- Sometimes $\hat\sigma$ comes out too small by luck, and then the ratio is too large.
-~ Có lúc $\hat\sigma$ tình cờ quá nhỏ, và khi đó tỉ số quá lớn.
-- So large values are more common than under the normal curve: the $t$ curve has fatter tails.
-~ Vì vậy giá trị lớn hay gặp hơn so với đường chuẩn: đường $t$ có đuôi dày hơn.
-- With many df the two curves are the same.
-~ Khi nhiều df, hai đường trùng nhau.
->h The interval says more than the test ~ Khoảng tin cậy nói nhiều hơn kiểm định
-- The 95% interval collects every slope that a 5% test would not reject.
-~ Khoảng 95% gom mọi độ dốc mà kiểm định 5% không bác bỏ.
-- So “0 lies outside” and “$p<0.05$” are the same statement.
-~ Vì vậy “0 nằm ngoài” và “$p<0.05$” là cùng một câu.
-- For our plants it is $2.1\pm3.18\cdot0.252$, from 1.30 to 2.90: not only “there is an effect” but also how large it may be.
-~ Với các cây của ta là $2.1\pm3.18\cdot0.252$, từ 1.30 tới 2.90: không chỉ “có tác dụng” mà còn cho biết tác dụng có thể lớn cỡ nào.
-- “95%” describes the method: in 95 of 100 experiments an interval made this way catches the true slope.
-~ “95%” mô tả phương pháp: trong 100 thí nghiệm, khoảng 95 lần khoảng làm theo cách này bắt được độ dốc thật.
+>h The test ~ Các bước kiểm định
+>f $H_0$: slope is 0 ~ $H_0$: độ dốc bằng 0 | compute $t$ ~ tính $t$ | p-value: how often would luck do this? ~ p-value: may rủi làm được vậy bao nhiêu lần? | $p\le0.05$: reject $H_0$ ~ $p\le0.05$: bác bỏ $H_0$
+- $H_0$, the **null hypothesis**, is the boring claim that nothing is going on.
+~ $H_0$, **giả thuyết không (null hypothesis)**, là câu nói nhàm chán rằng chẳng có gì xảy ra.
+- A large $p$ means you haven't shown an effect. It doesn't show there is none.
+~ $p$ lớn nghĩa là bạn chưa chứng tỏ được có tác dụng. Nó không chứng tỏ là không có.
+>h Worked example: the five points ~ Ví dụ tính tay: năm điểm
+#. $t=\frac{2.1}{0.252}=8.34$ on 3 df, $p=0.0036$
+~ $t=\frac{2.1}{0.252}=8.34$ với 3 df, $p=0.0036$
+#. 95% interval: $2.1\pm3.18\cdot0.252$, from 1.30 to 2.90
+~ Khoảng 95%: $2.1\pm3.18\cdot0.252$, từ 1.30 tới 2.90
+#. 0 is outside, which says the same as $p<0.05$. The interval also shows how large the effect may be.
+~ 0 nằm ngoài, cũng chính là $p<0.05$. Khoảng này còn cho biết tác dụng có thể lớn cỡ nào.
 >h Two ways to be wrong ~ Hai kiểu sai
-- **Type I error**: you reject a true $H_0$, a false alarm.
-~ **Sai lầm loại I**: bạn bác bỏ một $H_0$ đúng, tức báo động nhầm.
-- Its chance is $\alpha$.
-~ Xác suất của nó là $\alpha$.
-- **Type II error**: you miss a real effect.
-~ **Sai lầm loại II**: bạn bỏ sót một tác dụng có thật.
-- The chance of finding a real effect is called **power**.
-~ Xác suất tìm ra tác dụng có thật gọi là **power (lực kiểm định)**.
-- It grows with more units, less noise and a larger effect.
-~ Nó tăng khi có nhiều đơn vị hơn, ít nhiễu hơn và tác dụng lớn hơn.
->trap A p-value is not the probability that “no effect” is true. It is computed assuming that there is no effect.
-~ p-value không phải xác suất để “không có hiệu ứng” là đúng. Nó được tính với giả định rằng không có hiệu ứng.
+| | $H_0$ is true | the effect is real |
+| you reject | **Type I**, false alarm, chance $\alpha$ | right (**power**) |
+| you don't | right | **Type II**, you missed it |
+~| | $H_0$ đúng | có tác dụng thật |
+~| bạn bác bỏ | **Loại I**, báo động giả, xác suất $\alpha$ | đúng (**power**) |
+~| không bác bỏ | đúng | **Loại II**, bỏ sót |
+- More units, less noise or a bigger effect give more power.
+~ Nhiều đơn vị hơn, ít nhiễu hơn hoặc tác dụng lớn hơn thì power cao hơn.
+>v Why $t$ and not the normal curve? ~ Vì sao dùng $t$ mà không phải đường chuẩn?
+- We divide by $\hat\sigma$, which is sometimes too small by luck. Then the ratio gets too large.
+~ Ta chia cho $\hat\sigma$, đôi khi nó tình cờ bị nhỏ. Lúc đó tỉ số bị lớn quá mức.
+- So large values are more common, and the $t$ curve has fatter tails. With many df the two agree.
+~ Vì vậy giá trị lớn hay gặp hơn, đường $t$ có đuôi dày hơn. Nhiều df thì hai đường trùng nhau.
+>trap $p$ isn't the probability that there is no effect. It's computed as if there were none.
+~ $p$ không phải xác suất “không có tác dụng”. Nó được tính với giả sử là không có tác dụng.
 @fig dens {o:{k:'t',max:5,two:1},v:{b:3,c:2}}
 @ok near(v.b,3,.4)&&v.c>=3.17&&v.c<3.32 ;; {b:3,c:3.2}
 >g With 3 degrees of freedom, how large must $t$ be to reach $p<0.05$?
@@ -300,14 +230,8 @@ $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ d
 ~ Khoảng 3.18. Với 40 df thì chỉ cần 2.02. Ít quan sát thì đuôi phân phối dày, nên cần bằng chứng mạnh hơn.
 
 ## reg-anova | The ANOVA table splits the variation in two | Bảng ANOVA tách biến động làm hai phần
-Total variation = explained + left over.
-~ Tổng biến động = phần giải thích được + phần còn lại.
-- Each part is a **sum of squares** (SS).
-~ Mỗi phần là một **tổng bình phương (sum of squares, SS)**.
-- Divided by its degrees of freedom it becomes a **mean square** (MS).
-~ Chia cho bậc tự do của nó thì được **bình phương trung bình (mean square, MS)**.
-- The split is Pythagoras in the data space, because the fit and the residual are perpendicular.
-~ Cách tách này chính là Pythagoras trong không gian dữ liệu, vì phần khớp và phần dư vuông góc với nhau.
+Total variation splits into the part the line explains and the part it leaves over.
+~ Tổng biến động tách thành phần đường thẳng giải thích được và phần còn lại.
 $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)^2}_{\text{SSR}}+\underbrace{\sum(y_i-\hat y_i)^2}_{\text{SSE}}$$
 | Source | df | SS | MS | F |
 | Regression | $p$ | SSR | SSR$/p$ | MSR$/$MSE |
@@ -317,110 +241,60 @@ $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)
 ~| Hồi quy |  |  |  |  |
 ~| Phần dư |  |  |  |  |
 ~| Tổng |  |  |  |  |
-- $R^2=\text{SSR}/\text{SST}$ is the explained share.
-~ $R^2=\text{SSR}/\text{SST}$ là tỉ lệ được giải thích.
-- The $F$ test asks whether **any** predictor helps.
-~ Kiểm định $F$ hỏi liệu có **biến nào** giúp ích không.
-- With one predictor $F=t^2$.
-~ Khi chỉ có một biến, $F=t^2$.
->h Why the split has no leftover term ~ Vì sao phép tách không dư ra gì
-- Start with one point: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$.
-~ Bắt đầu với một điểm: $y_i-\bar y=(\hat y_i-\bar y)+(y_i-\hat y_i)$.
-- Now square and add over all points.
-~ Giờ bình phương rồi cộng qua mọi điểm.
-- A cross term appears, $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, and it is 0.
-~ Sẽ xuất hiện số hạng chéo $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$, và nó bằng 0.
-- The reason: $\hat y_i-\bar y$ is built only from the constant and $x$, and the residuals are perpendicular to both.
-~ Lý do: $\hat y_i-\bar y$ chỉ được tạo từ hằng số và $x$, mà phần dư vuông góc với cả hai.
-- That is what the two equations of least squares said.
-~ Đó chính là điều hai phương trình của bình phương tối thiểu đã nói.
-- The degrees of freedom split in the same way: $N-1=p+(N-p-1)$.
-~ Bậc tự do cũng tách y như vậy: $N-1=p+(N-p-1)$.
->h Why compare mean squares? ~ Vì sao so sánh các mean square?
-- A sum of squares grows just by adding more terms, so SSR and SSE cannot be compared directly.
-~ Tổng bình phương lớn lên chỉ vì có thêm số hạng, nên không so trực tiếp SSR với SSE được.
-- Per degree of freedom they can.
-~ Tính trên mỗi bậc tự do thì so được.
-- The hypothesis is $H_0:\beta_1=\dots=\beta_p=0$.
-~ Giả thuyết là $H_0:\beta_1=\dots=\beta_p=0$.
-#. If $H_0$ is true, MSR and MSE are two estimates of the same $\sigma^2$. Their ratio $F$ lies near 1.
-~ Nếu $H_0$ đúng, MSR và MSE là hai ước lượng của cùng $\sigma^2$. Tỉ số $F$ của chúng nằm gần 1.
-#. If some slope is not 0, MSR also contains that effect and becomes larger. MSE does not change.
-~ Nếu có độ dốc khác 0, MSR chứa thêm tác dụng đó và lớn lên. MSE không đổi.
-#. So only a **large** $F$ speaks against $H_0$. Read the p-value from the $F$ curve with $p$ and $N-p-1$ df.
-~ Vì vậy chỉ $F$ **lớn** mới chống lại $H_0$. Đọc p-value từ đường cong $F$ với $p$ và $N-p-1$ df.
->h $F$ and $R^2$ answer different questions ~ $F$ và $R^2$ trả lời hai câu hỏi khác nhau
-- $F$ asks: is there anything at all?
-~ $F$ hỏi: có gì ở đó không?
-- $R^2$ asks: how much of the variation is it?
-~ $R^2$ hỏi: nó chiếm bao nhiêu biến động?
-- With thousands of rows a tiny effect gives a small p-value although $R^2$ is only 0.02.
-~ Với hàng nghìn dòng dữ liệu, một tác dụng tí xíu vẫn cho p-value nhỏ dù $R^2$ chỉ là 0.02.
-- And a significant $F$ does not say **which** predictor helps.
-~ Và $F$ có ý nghĩa không nói **biến nào** có ích.
-- For that you look at the single $t$ tests.
-~ Muốn biết thì xem từng kiểm định $t$.
->h Worked example ~ Ví dụ tính tay
-- **By hand**, the five points again.
-~ **Tính tay**, lại năm điểm đó.
-- SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ and SSE $=1.9$, so SSR $=44.1$.
-~ SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$ và SSE $=1.9$, nên SSR $=44.1$.
-- Then $R^2=44.1/46=0.959$ and $F=\dfrac{44.1/1}{1.9/3}=69.6$.
-~ Khi đó $R^2=44.1/46=0.959$ và $F=\dfrac{44.1/1}{1.9/3}=69.6$.
->trap $R^2$ never falls when you add a predictor, even a useless one. Do not choose a model by $R^2$ alone.
-~ $R^2$ không bao giờ giảm khi thêm biến, kể cả biến vô dụng. Đừng chọn mô hình chỉ bằng $R^2$.
+- SS is a **sum of squares**. Divide it by its df and you get a **mean square**, MS.
+~ SS là **tổng bình phương**. Chia cho df của nó thì ra **trung bình bình phương**, MS.
+- $R^2=\text{SSR}/\text{SST}$: how much is explained.
+~ $R^2=\text{SSR}/\text{SST}$: giải thích được bao nhiêu.
+- $F$: is anything explained at all? With one predictor, $F=t^2$.
+~ $F$: có giải thích được gì không? Với một biến thì $F=t^2$.
+>h Reading $F$ ~ Đọc $F$
+>q Does any predictor matter? ~ Có biến nào có tác dụng không? | no ~ không :: MSR and MSE both estimate $\sigma^2$, so $F\approx1$ ~ MSR và MSE cùng ước lượng $\sigma^2$, nên $F\approx1$ | yes ~ có :: MSR grows, MSE doesn't, so $F$ is large ~ MSR tăng, MSE thì không, nên $F$ lớn
+- $F$ won't tell you which predictor. For that, look at the $t$ tests.
+~ $F$ không nói là biến nào. Muốn biết thì xem các kiểm định $t$.
+- With thousands of rows $F$ can be significant while $R^2$ is only 0.02.
+~ Có hàng nghìn dòng thì $F$ có thể có ý nghĩa dù $R^2$ chỉ 0.02.
+>h Worked example: the five points ~ Ví dụ tính tay: năm điểm
+#. SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$, SSE $=1.9$
+~ SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$, SSE $=1.9$
+#. SSR $=46-1.9=44.1$, so $R^2=0.959$
+~ SSR $=46-1.9=44.1$, nên $R^2=0.959$
+#. $F=\dfrac{44.1/1}{1.9/3}=69.6$
+~ $F=\dfrac{44.1/1}{1.9/3}=69.6$
+>v Why is there no mixed term? ~ Vì sao không có số hạng chéo?
+- Squaring $(\hat y_i-\bar y)+(y_i-\hat y_i)$ and summing also gives $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$.
+~ Bình phương $(\hat y_i-\bar y)+(y_i-\hat y_i)$ rồi cộng lại còn sinh ra $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$.
+- That's a dot product of the fit and the residuals. They're perpendicular, so it's 0.
+~ Đó là dot product giữa phần fit và phần dư. Chúng vuông góc nên bằng 0.
+>trap $R^2$ never goes down when you add a predictor, not even a useless one. Don't pick a model by $R^2$ alone.
+~ Thêm biến thì $R^2$ không bao giờ giảm, kể cả biến vô dụng. Đừng chọn mô hình chỉ dựa vào $R^2$.
 @fig bars {o:{y:[0,56],b:v=>{const s=1.9*v.s*v.s;return[['\\text{SST}',44.1+s,3],['\\text{SSR}',44.1,0],['\\text{SSE}',s,1]]}},v:{s:1},ctl:[['s','noise',0,2,.05]],eq:v=>{const s=1.9*v.s*v.s;return R`R^2=\bl{${(44.1/(44.1+s)).toFixed(3)}}\qquad F=\dfrac{44.1/1}{${n(s)}/3}=\gd{${s<.05?R`\infty`:n(44.1/(s/3))}}`}}
 
 ## reg-resid | Residual plots tell you what the model missed | Đồ thị phần dư cho biết mô hình bỏ sót gì
-If the model is right, the residuals are pure noise: an even band around 0.
-~ Nếu mô hình đúng, phần dư chỉ là nhiễu: một dải đều quanh số 0.
-- Every visible pattern is a message.
-~ Mọi hình dạng nhìn thấy được đều là một lời nhắn.
-#. **Curve**: the shape is wrong. Add $x^2$ or transform $x$.
-~ **Đường cong**: dạng mô hình sai. Thêm $x^2$ hoặc biến đổi $x$.
-#. **Funnel**: the variance grows with the mean. Transform $y$: $\log y$ if the sd grows like the mean, $\sqrt y$ if the variance does.
-~ **Hình phễu**: phương sai tăng theo trung bình. Biến đổi $y$: $\log y$ nếu độ lệch chuẩn tăng theo trung bình, $\sqrt y$ nếu phương sai tăng theo trung bình.
-#. **Drift over run order**: the errors are not independent. Something changed while you were working.
-~ **Trôi theo thứ tự chạy**: các sai số không độc lập. Có gì đó đã thay đổi trong lúc bạn làm.
-- Plot residuals against $\hat y$, not against $y$.
-~ Vẽ phần dư theo $\hat y$, đừng vẽ theo $y$.
-- Residuals are always correlated with $y$, even in a perfect model.
-~ Phần dư luôn tương quan với $y$, kể cả khi mô hình hoàn hảo.
->h Each plot checks one promise ~ Mỗi hình kiểm tra một lời hứa
-- The errors are hidden, so we look at their stand-ins, the residuals.
-~ Sai số bị giấu đi, nên ta nhìn vào thứ đứng thay nó là phần dư.
-- Each promise of the model has its own plot.
-~ Mỗi lời hứa của mô hình có một hình riêng.
-| Plot | Promise | Broken if you see |
-| residuals against $\hat y$ | right shape, equal variance | a curve, a funnel |
-| residuals against each $x$ | enough terms for this $x$ | a curve |
-| residuals in run order | independence | a drift, long runs of one sign |
-| normal Q–Q plot | normal shape | ends that bend away from the line |
-~| Hình | Lời hứa | Bị vi phạm nếu thấy |
-~| phần dư theo $\hat y$ | đúng dạng, phương sai đều | đường cong, hình phễu |
-~| phần dư theo từng $x$ | đủ số hạng cho $x$ này | đường cong |
-~| phần dư theo thứ tự chạy | độc lập | trôi dần, nhiều giá trị liền cùng dấu |
-~| đồ thị Q–Q chuẩn | hình dạng chuẩn | hai đầu lệch khỏi đường thẳng |
->h Why never against $y$? ~ Vì sao không bao giờ vẽ theo $y$?
-- Because $r=y-\hat y$ contains $y$ itself.
-~ Vì $r=y-\hat y$ chứa chính $y$.
-- A large $y$ is often large because its error was positive, so its residual is positive too.
-~ Một $y$ lớn thường lớn do sai số của nó dương, nên phần dư cũng dương.
-- The correlation of $r$ and $y$ is $\sqrt{1-R^2}$, a rising trend in every plot, even when the model is perfect.
-~ Tương quan giữa $r$ và $y$ là $\sqrt{1-R^2}$, hình nào cũng có xu hướng đi lên, kể cả khi mô hình hoàn hảo.
-- The fitted values are perpendicular to the residuals, so against $\hat y$ any trend is real news.
-~ Giá trị khớp thì vuông góc với phần dư, nên khi vẽ theo $\hat y$, mọi xu hướng đều là tin thật.
->h A single point far away ~ Một điểm nằm rất xa
-- First look for a typing error or something unusual on that day.
-~ Trước hết tìm lỗi gõ số hoặc điều bất thường hôm đó.
-- If you find a reason, correct or remove the value and say so.
-~ Nếu tìm được lý do, sửa hoặc bỏ giá trị đó và nói rõ.
-- If not, fit the model with and without it.
-~ Nếu không, khớp mô hình cả khi có và khi không có nó.
-- If the conclusion stays the same, all is well.
-~ Kết luận vẫn vậy thì ổn.
-- If it changes, report both.
-~ Kết luận thay đổi thì báo cáo cả hai.
+If the model is right, the residuals look like noise: an even band around 0. Any pattern is something the model missed.
+~ Nếu mô hình đúng, phần dư trông như nhiễu: một dải đều quanh 0. Thấy hình thù gì là mô hình đã bỏ sót điều đó.
+| You see | Problem | Try |
+| a curve | wrong shape | add $x^2$, or transform $x$ |
+| a funnel | variance grows with the mean | $\log y$, or $\sqrt y$ for counts |
+| a drift over time | errors aren't independent | find out what changed that day |
+| Q–Q ends bend away | not normal | look for outliers, transform |
+~| Bạn thấy | Vấn đề | Thử |
+~| đường cong | sai hình dạng | thêm $x^2$, hoặc biến đổi $x$ |
+~| hình phễu | phương sai tăng theo trung bình | $\log y$, hoặc $\sqrt y$ với số đếm |
+~| trôi dần theo thời gian | sai số không độc lập | xem hôm đó có gì thay đổi |
+~| hai đầu Q–Q bị cong | không chuẩn | tìm outlier, biến đổi |
+>h Which plots to draw ~ Vẽ những hình nào
+- residuals against $\hat y$
+~ phần dư theo $\hat y$
+- residuals against each $x$
+~ phần dư theo từng $x$
+- residuals in run order
+~ phần dư theo thứ tự chạy
+- a normal Q–Q plot
+~ normal Q–Q plot
+>h One point far away ~ Một điểm nằm xa tít
+>f typo? fix it ~ gõ nhầm? sửa lại | no reason found? fit with and without ~ không rõ lý do? fit cả khi có và không có nó | conclusion changes? report both ~ kết luận đổi? báo cáo cả hai
+>trap Don't plot residuals against $y$. They always rise with $y$, even in a perfect model, because $y-\hat y$ contains $y$.
+~ Đừng vẽ phần dư theo $y$. Lúc nào nó cũng tăng theo $y$, kể cả mô hình hoàn hảo, vì $y-\hat y$ chứa sẵn $y$.
 @fig resid
 @ok near(v.k,2,.02) ;; {k:2}
 >g Which pattern calls for $\log y$? Show it.
@@ -429,56 +303,29 @@ If the model is right, the residuals are pure noise: an even band around 0.
 ~ Hình phễu. Sau khi lấy log, độ phân tán tỉ lệ với trung bình trở thành độ phân tán không đổi.
 
 ## reg-mult | With several predictors, a slope means “others fixed” | Có nhiều biến, độ dốc nghĩa là “giữ các biến khác cố định”
-$\hat\beta_j$ is the change in $\hat y$ for one more unit of $x_j$ **while the other predictors stay the same**.
-~ $\hat\beta_j$ là mức thay đổi của $\hat y$ khi $x_j$ tăng một đơn vị **trong khi các biến khác giữ nguyên**.
-- So the same variable can have very different slopes in different models.
-~ Vì vậy cùng một biến có thể có độ dốc rất khác nhau ở các mô hình khác nhau.
-- Two groups, each with slope $+1$, can produce a **negative** slope if you ignore the group (Simpson’s paradox).
-~ Hai nhóm, nhóm nào cũng có độ dốc $+1$, vẫn có thể cho độ dốc **âm** nếu bạn bỏ qua nhóm (nghịch lý Simpson).
-- The colored lines are the model $y=\beta_0+\beta_1x+\beta_2D$ with a 0/1 variable $D$.
-~ Các đường màu là mô hình $y=\beta_0+\beta_1x+\beta_2D$ với biến 0/1 $D$.
->h Why a slope changes with the model ~ Vì sao độ dốc đổi theo mô hình
-- Suppose the truth is $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, but you leave out $x_2$.
-~ Giả sử sự thật là $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$, nhưng bạn bỏ quên $x_2$.
-If $x_2$ rises by $\delta$ whenever $x_1$ rises by 1, then $x_1$ gets the credit for both:
-~ Nếu $x_2$ tăng $\delta$ mỗi khi $x_1$ tăng 1, thì $x_1$ được ghi công cho cả hai:
+$\hat\beta_j$ is the change in $\hat y$ for one more $x_j$ **while the other predictors stay fixed**.
+~ $\hat\beta_j$ là mức thay đổi của $\hat y$ khi $x_j$ tăng 1 **trong khi các biến khác giữ nguyên**.
+- Leave out the group in the figure and the slope turns negative, though it's $+1$ inside each group. That's **Simpson's paradox**.
+~ Bỏ biến nhóm trong hình thì độ dốc thành âm, dù bên trong mỗi nhóm nó là $+1$. Đó là **nghịch lý Simpson**.
+>h What a left-out predictor does ~ Bỏ sót một biến thì sao
 $$\text{slope without }x_2=\beta_1+\beta_2\,\delta$$
-- With $\beta_1=1$, $\beta_2=-4$ and $\delta=0.5$ this is $1-2=-1$.
-~ Với $\beta_1=1$, $\beta_2=-4$ và $\delta=0.5$ thì được $1-2=-1$.
-- The sign has flipped, although $x_1$ really helps.
-~ Dấu đã đảo, dù $x_1$ thật sự có ích.
-- The extra part is 0 only if $x_2$ has no effect or if $\delta=0$, that is, if the two predictors are not related.
-~ Phần thêm chỉ bằng 0 nếu $x_2$ không có tác dụng hoặc $\delta=0$, tức là hai biến không liên quan nhau.
-- A good **design** makes $\delta=0$ on purpose, and this is why we design experiments.
-~ Một **thiết kế** tốt cố ý làm cho $\delta=0$, và đó là lý do ta thiết kế thí nghiệm.
->h Groups enter as 0/1 variables ~ Nhóm đi vào mô hình bằng biến 0/1
-- In $y=\beta_0+\beta_1x+\beta_2D$ let $D=0$ for group A and $D=1$ for group B.
-~ Trong $y=\beta_0+\beta_1x+\beta_2D$, đặt $D=0$ cho nhóm A và $D=1$ cho nhóm B.
-- Then
-~ Khi đó
+- $\delta$: how much $x_2$ rises when $x_1$ rises by 1.
+~ $\delta$: khi $x_1$ tăng 1 thì $x_2$ tăng bao nhiêu.
+- With $\beta_1=1$, $\beta_2=-4$, $\delta=0.5$ you'd see $1-2=-1$. Wrong sign!
+~ Với $\beta_1=1$, $\beta_2=-4$, $\delta=0.5$ bạn sẽ thấy $1-2=-1$. Sai cả dấu!
+- A good design makes $\delta=0$. That's why we run experiments.
+~ Thiết kế tốt làm cho $\delta=0$. Đó là lý do ta làm thí nghiệm.
+>h Groups as 0/1 columns ~ Nhóm thành cột 0/1
 $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
-- Two parallel lines, and $\beta_2$ is the vertical distance between them.
-~ Hai đường song song, và $\beta_2$ là khoảng cách thẳng đứng giữa chúng.
-- With $k$ groups you need $k-1$ such variables, because the last group is recognized by all of them being 0.
-~ Với $k$ nhóm cần $k-1$ biến như vậy, vì nhóm cuối được nhận ra khi tất cả đều bằng 0.
-- The one-way layout of Unit 3 is exactly this, without an $x$.
-~ Bố trí một yếu tố ở Unit 3 chính là cái này, chỉ là không có $x$.
->h Why nearly equal predictors hurt ~ Vì sao hai biến gần giống nhau gây hại
-- If $x_1$ and $x_2$ always move together, the data never show one changing while the other rests.
-~ Nếu $x_1$ và $x_2$ luôn đi cùng nhau, dữ liệu không bao giờ cho thấy biến này đổi khi biến kia đứng yên.
-- So the sum of the two effects is known well, but not who did it.
-~ Vì vậy tổng của hai tác dụng thì biết rõ, nhưng không biết ai làm.
-- The estimates then swing wildly, while the predictions stay fine.
-~ Khi đó ước lượng dao động rất mạnh, dù dự đoán vẫn ổn.
->h Worked example ~ Ví dụ tính tay
-- **With numbers.** $\hat y=10+2x_1+3x_2$.
-~ **Bằng số.** $\hat y=10+2x_1+3x_2$.
-- From $(4,1)$ to $(5,1)$ only $x_1$ changes, and $\hat y$ goes from 21 to 23: that is the slope 2.
-~ Từ $(4,1)$ tới $(5,1)$ chỉ có $x_1$ đổi, và $\hat y$ đi từ 21 lên 23: đó chính là độ dốc 2.
-- From $(4,1)$ to $(5,2)$ both change, and $\hat y$ rises by $2+3=5$.
-~ Từ $(4,1)$ tới $(5,2)$ cả hai cùng đổi, và $\hat y$ tăng $2+3=5$.
->tip If two predictors carry almost the same information (**multicollinearity**), their standard errors explode. The variance inflation factor $1/(1-R_j^2)$ above 5 to 10 is a warning.
-~ Nếu hai biến gần như mang cùng thông tin (**đa cộng tuyến, multicollinearity**), sai số chuẩn của chúng phình to. Hệ số VIF $1/(1-R_j^2)$ trên 5 đến 10 là dấu hiệu cảnh báo.
+- Two parallel lines, $\beta_2$ apart. $k$ groups need $k-1$ such columns.
+~ Hai đường song song, cách nhau $\beta_2$. $k$ nhóm cần $k-1$ cột như vậy.
+>h Worked example: $\hat y=10+2x_1+3x_2$ ~ Ví dụ tính tay: $\hat y=10+2x_1+3x_2$
+- $(4,1)\to(5,1)$: 21 becomes 23. That's the slope 2.
+~ $(4,1)\to(5,1)$: 21 thành 23. Đó là độ dốc 2.
+- $(4,1)\to(5,2)$: both move, so it rises by $2+3=5$.
+~ $(4,1)\to(5,2)$: cả hai cùng đổi nên tăng $2+3=5$.
+>trap Two predictors that always move together (**multicollinearity**) can't be told apart. Their standard errors explode, while predictions stay fine. Watch for $\text{VIF}=1/(1-R_j^2)$ above 5 to 10.
+~ Hai biến luôn đi cùng nhau (**đa cộng tuyến, multicollinearity**) thì không tách được ảnh hưởng. Sai số chuẩn phình to, còn dự đoán vẫn ổn. Để ý $\text{VIF}=1/(1-R_j^2)$ trên 5 tới 10.
 @fig curve {v:{g:6},ctl:[['g','group shift',-8,8,.5]],o:{x:[0,10],y:[-6,18],xl:'x',yl:'y',f:[(x,v)=>x<=5?3+x-v.g*0:NaN,(x,v)=>x>=4?3+x-v.g:NaN,(x,v)=>{const P=SCENES.curve.sp(v),[a,b]=line1(P.map(q=>[q[0],q[1]]));return a+b*x}],c:[0,1,2],d:['','','6 6'],dots:v=>SCENES.curve.sp(v)},eq:v=>{const[a,b]=line1(SCENES.curve.sp(v).map(q=>[q[0],q[1]]));return R`\text{group ignored: slope }\gd{${n(b)}}\qquad\text{inside each group: slope }1`}}
 
 ## s1-prac | Practice | Luyện tập
@@ -686,50 +533,36 @@ $$\operatorname{Var}(\bar y)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(\bar y
 ~ Thêm cây chỉ làm nhỏ số hạng thứ hai. Số hạng đầu, $4/r$, cần thêm **chậu**. Với 2 chậu thì một triệu cây vẫn để lại phương sai 2.
 
 ## stat-perm | Randomization gives you a test for free | Ngẫu nhiên hóa cho bạn sẵn một phép kiểm định
-If the treatment did nothing, each unit would have given the same $y$ under any label.
-~ Nếu nghiệm thức không có tác dụng, mỗi đơn vị sẽ cho cùng một $y$ dù mang nhãn gì.
-- So shuffle the labels again and again, and see how often the shuffled difference is as large as the real one.
-~ Vậy hãy xáo nhãn nhiều lần, xem bao lâu thì chênh lệch sau khi xáo lại lớn bằng chênh lệch thật.
-- This is a **permutation test**.
-~ Đó gọi là **kiểm định hoán vị (permutation test)**.
+If the treatment does nothing, a unit gives the same $y$ whichever label it got. So shuffle the labels many times and see how special the real result is.
+~ Nếu nghiệm thức chẳng có tác dụng gì thì một đơn vị cho cùng $y$ dù mang nhãn nào. Vậy cứ xáo nhãn thật nhiều lần rồi xem kết quả thật đặc biệt cỡ nào.
 $$p=\frac{\#\{\text{shuffles with a difference}\ge\text{real}\}}{\#\{\text{shuffles}\}}$$
-- With 8 units, 4 per group, there are only $\binom84=70$ ways to assign them, so the smallest possible one-sided $p$ is $1/70$.
-~ Với 8 đơn vị, mỗi nhóm 4, chỉ có $\binom84=70$ cách gán, nên $p$ một phía nhỏ nhất là $1/70$.
-- That is also the famous tea-tasting experiment: 8 cups, all named correctly by luck.
-~ Đó cũng là thí nghiệm nếm trà nổi tiếng: 8 tách, đoán đúng hết nhờ may mắn.
->h Why shuffling is fair ~ Vì sao xáo trộn là công bằng
-- Take $H_0$ seriously: the treatment does nothing at all.
-~ Hãy coi $H_0$ là thật: nghiệm thức hoàn toàn không có tác dụng.
-- Then the label “A” or “B” on a unit is only a sticker, and the unit would have given the same $y$ with the other sticker.
-~ Khi đó nhãn “A” hay “B” trên một đơn vị chỉ là miếng dán, và đơn vị đó vẫn cho cùng $y$ nếu dán nhãn kia.
-- The lottery that handed out the stickers could have ended in any other way with the same chance.
-~ Lần bốc thăm phát nhãn có thể ra bất kỳ kết quả nào khác với cùng khả năng.
-- So all possible assignments are equally likely, and you can work out the whole distribution of the difference.
-~ Vậy mọi cách gán đều có xác suất như nhau, và bạn tính được toàn bộ phân phối của chênh lệch.
-- No bell curve is needed.
-~ Không cần đường cong chuông nào.
->h The recipe ~ Các bước làm
+>h Doing it ~ Cách làm
 #. Compute the real difference of the two means.
 ~ Tính chênh lệch thật giữa hai trung bình.
-#. Shuffle the labels, keep the $y$ values where they are, and compute the difference again.
-~ Xáo các nhãn, giữ nguyên các giá trị $y$, rồi tính lại chênh lệch.
-#. Repeat this for all assignments, or for several thousand random ones.
-~ Lặp lại cho mọi cách gán, hoặc cho vài nghìn cách ngẫu nhiên.
-#. Count the share that is at least as large as the real one. For a two-sided test compare the sizes without the sign.
-~ Đếm tỉ lệ lớn ít nhất bằng chênh lệch thật. Với kiểm định hai phía thì so độ lớn, bỏ dấu.
+#. Shuffle the labels, leave every $y$ where it is, compute the difference again.
+~ Xáo nhãn, giữ nguyên mọi $y$, tính lại chênh lệch.
+#. Repeat a few thousand times.
+~ Lặp lại vài nghìn lần.
+#. Count how often a shuffle did at least as well as the real one. Two-sided? Ignore the sign.
+~ Đếm xem bao nhiêu lần xáo cho kết quả ít nhất bằng kết quả thật. Hai phía thì bỏ qua dấu.
+>h Worked example: the tea lady ~ Ví dụ tính tay: bà uống trà
+8 cups, 4 with milk first. She has to name those 4.
+~ 8 cốc, 4 cốc rót sữa trước. Bà ấy phải chỉ ra 4 cốc đó.
+- Possible choices: $\binom84=70$.
+~ Số cách chọn: $\binom84=70$.
+- All 4 right by luck: $\frac1{70}=0.014$.
+~ Đúng cả 4 nhờ may: $\frac1{70}=0.014$.
+- At least 3 right by luck: $\frac{16+1}{70}=0.24$. One slip and it proves nothing.
+~ Đúng ít nhất 3 nhờ may: $\frac{16+1}{70}=0.24$. Sai một cốc là hết thuyết phục.
 >h Compared with the $t$ test ~ So với kiểm định $t$
-- The $t$ test needs a normal shape, the permutation test needs only the lottery.
-~ Kiểm định $t$ cần hình dạng chuẩn, kiểm định hoán vị chỉ cần việc bốc thăm.
-- With groups of moderate size both give almost the same p-value.
-~ Với nhóm cỡ vừa, cả hai cho p-value gần như nhau.
-- This is the deeper reason why the usual tests may be trusted after a proper randomization.
-~ Đây là lý do sâu hơn khiến các kiểm định thông thường đáng tin sau khi ngẫu nhiên hóa đúng cách.
-- **One mistake in the tea test.** Naming 3 of the 4 cups correctly can happen in $\binom43\binom41=16$ ways.
-~ **Sai một cốc trong thử trà.** Chỉ đúng 3 trong 4 cốc có thể xảy ra theo $\binom43\binom41=16$ cách.
-- So the chance of 3 or more correct by luck is $\frac{16+1}{70}=0.24$.
-~ Vậy khả năng đoán mò mà đúng từ 3 trở lên là $\frac{16+1}{70}=0.24$.
-- Only a perfect result convinces.
-~ Chỉ kết quả hoàn hảo mới thuyết phục.
+| | Permutation | $t$ test |
+| Needs | random assignment | a roughly normal shape |
+| Curve | built from your own data | looked up |
+~| | Hoán vị | Kiểm định $t$ |
+~| Cần | phân nhãn ngẫu nhiên | hình dạng gần chuẩn |
+~| Đường cong | dựng từ chính dữ liệu của bạn | tra sẵn |
+- This is a **permutation test**. With medium-sized groups the two p-values nearly agree.
+~ Đây là **kiểm định hoán vị (permutation test)**. Khi nhóm cỡ vừa, hai p-value gần như bằng nhau.
 @fig perm
 @ok v.m>=1000 ;; {m:2000}
 >g Do at least 1000 shuffles and read the p-value.

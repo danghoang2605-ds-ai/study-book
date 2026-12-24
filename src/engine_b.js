@@ -41,7 +41,7 @@ const blocks=bs=>{let h='',ol=0,ul=0,no=0;/* a formula inside a list does not re
  else if(k==='q')h+=`<div class="dq"><p>${T(inl(a[0]),a[1]&&inl(a[1]))}</p><div class="dqb" style="--n:${v.length}">${v.map(x=>`<div><b>${U_(x[0],x[1])}</b><p>${T(inl(x[2]),x[3]&&inl(x[3]))}</p></div>`).join('')}</div></div>`;
  else if(k==='v')h+='';
  else if(k==='h')h+=`<h4 class="sh">${T(inl(a),v&&inl(v))}</h4>`;else if(k==='tip'||k==='trap')h+=`<p class="note ${k}"><b>${k==='tip'?U('Remember','Ghi nhớ'):U('Common mistake','Lỗi hay gặp')}</b>${T(inl(a),v&&inl(v))}</p>`;
- else if(k==='code')h+=code(a);else if(k==='tab')h+=`<div class="tb"><table>${a.map((r,i)=>`<tr>${r.map((c,j)=>{const w=v?.[i]?.[j],z=T(inl(c),w&&inl(w));return i?`<td>${z}</td>`:c?`<th scope="col">${/^\s*\$[^$]+\$\s*$/.test(c)?`<span class="sr">${plain(c)}</span>`:''}${z}</th>`:'<td></td>'}).join('')}</tr>`).join('')}</table></div>`}
+ else if(k==='code')h+=code(a);else if(k==='tab')h+=`<div class="tb"><table>${a.map((r,i)=>`<tr>${r.map((c,j)=>{const w=v?.[i]?.[j]?.replace(/\s*\[\[ang \d+\]\]/g,''),z=T(inl(c),w&&inl(w));return i?`<td>${z}</td>`:c?`<th scope="col">${/^\s*\$[^$]+\$\s*$/.test(c)?`<span class="sr">${plain(c)}</span>`:''}${z}</th>`:'<td></td>'}).join('')}</tr>`).join('')}</table></div>`}
  return h+(ol?'</ol>':'')+(ul?'</ul>':'')};
 /* a lesson is one spread: the idea and its figure first, then blocks that fill both columns */
 const lay=r=>{fit(r);spread(r)};

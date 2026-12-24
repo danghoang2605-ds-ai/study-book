@@ -1,106 +1,73 @@
 ## py-names | A name is a label tied to a value | Tên biến là một cái nhãn buộc vào giá trị
-`x = 5` ties the label `x` to the value 5.
-~ `x = 5` buộc nhãn `x` vào giá trị 5.
-- Such a label is called a **variable**.
-~ Nhãn như vậy gọi là **biến (variable)**.
-- The right side is always worked out **first**, so `x = x + 1` means: take the old value, add 1, tie the label to the result.
-~ Vế phải luôn được tính **trước**, nên `x = x + 1` nghĩa là: lấy giá trị cũ, cộng 1, rồi buộc nhãn vào kết quả.
-- `b = a` ties a **second label to the same list**.
-~ `b = a` buộc **thêm một nhãn vào cùng một danh sách**.
-- It is not a copy.
-~ Nó không phải bản sao.
-- If the list changes, both names see it.
-~ Nếu danh sách đổi, cả hai tên đều thấy.
-| Type | Example | Can it change? |
+`x = 5` doesn't put 5 into a box called x. It sticks the label `x` onto the value 5.
+~ `x = 5` không phải là bỏ số 5 vào cái hộp tên x. Nó dán nhãn `x` lên giá trị 5.
+- Python works out the right side first. So `x = x + 1` reads: take the old x, add 1, move the label.
+~ Python tính vế phải trước. Nên `x = x + 1` đọc là: lấy x cũ, cộng 1, rồi dời nhãn sang kết quả.
+- The label is called a **variable**. `=` moves it, `==` compares two values.
+~ Nhãn đó gọi là **biến (variable)**. `=` để dời nhãn, `==` để so hai giá trị.
+>h Can the value itself change? ~ Bản thân giá trị có đổi được không?
+| Type | Example | Changes in place? |
 | `int`, `float` | `5`, `2.5` | no |
 | `str` | `"Mon"` | no |
-| `list`, `dict` | `[1, 2]`, `{"Mon": 12}` | yes |
-~| Kiểu | Ví dụ | Có sửa được không? |
+| `list`, `dict` | `[1, 2]`, `{"Mon": 12}` | **yes** |
+~| Kiểu | Ví dụ | Sửa tại chỗ được không? |
 ~|  |  | không |
 ~|  |  | không |
-~|  |  | có |
->h What Python does with one line ~ Python làm gì với một dòng
-- Read `x = x + 1` in three steps.
-~ Đọc `x = x + 1` theo ba bước.
-- Python looks up the value of `x`, computes the right side, and makes a **new** value 6.
-~ Python tra giá trị của `x`, tính vế phải, và tạo một giá trị **mới** là 6.
-- Then the name `x` is moved to it.
-~ Rồi tên `x` được chuyển sang giá trị đó.
-- The old 5 is not changed, it is simply no longer used.
-~ Số 5 cũ không bị sửa, chỉ là không ai dùng nữa.
-- So `=` is not the equals sign of mathematics.
-~ Vậy `=` không phải dấu bằng trong toán.
-- It is an arrow from right to left: “let this name stand for that value”.
-~ Nó là mũi tên từ phải sang trái: “cho tên này đại diện cho giá trị kia”.
-- To compare two values, write `==`.
-~ Muốn so hai giá trị thì viết `==`.
->h Mutable and immutable ~ Thay đổi được và không thay đổi được
-- A list is **mutable**: `b.append(20)` changes the list itself, so every name tied to it sees the change.
-~ List là **mutable (thay đổi được)**: `b.append(20)` sửa chính list đó, nên mọi tên gắn với nó đều thấy thay đổi.
-- A number or a string is **immutable**: every “change” builds a new value and moves only the one name you wrote.
-~ Số hay chuỗi là **immutable (không thay đổi được)**: mỗi lần “sửa” là tạo giá trị mới và chỉ dời đúng cái tên bạn viết.
-- That is the whole reason why lists surprise people and numbers do not.
-~ Đó là toàn bộ lý do vì sao list hay làm người ta bất ngờ còn số thì không.
-- Compare the two lines `b.append(20)` and `a = a + [1]`.
-~ So hai dòng `b.append(20)` và `a = a + [1]`.
-- The first changes the shared list.
-~ Dòng đầu sửa list dùng chung.
-- The second builds a new list and moves only `a`.
-~ Dòng sau tạo list mới và chỉ dời tên `a`.
->h Types matter ~ Kiểu dữ liệu có ý nghĩa
-- The **type** decides what an operation means: `2 + 3` is 5, `"2" + "3"` is `"23"`.
-~ **Kiểu (type)** quyết định phép toán nghĩa là gì: `2 + 3` là 5, còn `"2" + "3"` là `"23"`.
-- Data read from a file often arrive as text, so check with `type(x)` and convert with `int()` or `float()`.
-~ Dữ liệu đọc từ file thường ở dạng chữ, nên hãy kiểm tra bằng `type(x)` và chuyển đổi bằng `int()` hoặc `float()`.
->trap Need an independent list? Write `b = a.copy()`. For numbers and strings this problem does not exist, because they cannot change.
-~ Cần một danh sách độc lập? Viết `b = a.copy()`. Với số và chuỗi thì không có vấn đề này, vì chúng không thể bị thay đổi.
+~|  |  | **được** |
+>h Two labels on one list ~ Hai nhãn trên cùng một list
+- After `b = a` there is still only one list. `b.append(20)` shows up in `a` too.
+~ Sau `b = a` vẫn chỉ có một list. `b.append(20)` thì `a` cũng thấy.
+- `a = a + [1]` builds a new list, and only `a` moves to it.
+~ `a = a + [1]` tạo ra list mới, và chỉ có `a` chuyển sang đó.
+- Want a separate one? `b = a.copy()`.
+~ Muốn có bản riêng thì `b = a.copy()`.
+>trap `"2" + "3"` is `"23"`, not 5. Numbers from a file often arrive as text, so check with `type(x)` and convert with `int()` or `float()`.
+~ `"2" + "3"` ra `"23"` chứ không phải 5. Số đọc từ file hay bị thành chữ, nên kiểm tra bằng `type(x)` rồi đổi bằng `int()` hoặc `float()`.
 @fig trace {o:{code:['a = [12, 15, 9]','b = a','c = a.copy()','b.append(20)','a = a + [1]'],st:[[0,{a:'[12, 15, 9]'}],[1,{a:'[12, 15, 9]',b:'same list as a'},'two labels, one list'],[2,{a:'[12, 15, 9]',b:'same list as a',c:'[12, 15, 9]'},'c is a new list'],[3,{a:'[12, 15, 9, 20]',b:'same list as a',c:'[12, 15, 9]'},'a has changed too'],[4,{a:'[12, 15, 9, 20, 1]',b:'[12, 15, 9, 20]',c:'[12, 15, 9]'},'a is now tied to a new list, b keeps the old one']]}}
 
 ## py-control | Start, update, use: the loop behind most formulas | Khởi tạo, cập nhật, dùng: vòng lặp đứng sau hầu hết công thức
-A sum, a mean, a count, a maximum, even gradient descent: all have the same three parts.
-~ Tổng, trung bình, đếm, giá trị lớn nhất, kể cả gradient descent: đều có cùng ba phần.
-#. **Start** before the loop: `total = 0`.
-~ **Khởi tạo** trước vòng lặp: `total = 0`.
-#. **Update** inside: `total += c`. An `if` decides which rows count.
-~ **Cập nhật** bên trong: `total += c`. `if` quyết định dòng nào được tính.
-#. **Use** after the loop: `total / n`.
-~ **Dùng** sau vòng lặp: `total / n`.
-- `range(1, 5)` gives 1, 2, 3, 4: the end is never included.
-~ `range(1, 5)` cho 1, 2, 3, 4: điểm cuối không bao giờ được tính.
-- The same is true for slices like `x[1:3]`.
-~ Lát cắt như `x[1:3]` cũng vậy.
-- Indices start at 0, and `x[-1]` is the last value.
-~ Chỉ số bắt đầu từ 0, và `x[-1]` là giá trị cuối.
->h How a for loop runs ~ Vòng for chạy thế nào
-- `for c in cups:` takes the first value, gives it the name `c`, runs the indented lines, comes back, takes the next value, and so on until the list is empty.
-~ `for c in cups:` lấy giá trị đầu, đặt tên cho nó là `c`, chạy các dòng thụt vào, quay lại, lấy giá trị tiếp theo, cứ thế tới khi hết list.
-- After the loop, `c` still holds the last value.
-~ Sau vòng lặp, `c` vẫn giữ giá trị cuối cùng.
-- `while condition:` checks the condition before every round.
-~ `while condition:` kiểm tra điều kiện trước mỗi vòng.
-- Use it if you do not know the number of rounds beforehand, for example “until the change is below 0.001”.
-~ Dùng khi chưa biết trước số vòng, ví dụ “tới khi thay đổi nhỏ hơn 0.001”.
-- Make sure that something inside can make the condition false, otherwise the loop never ends.
-~ Hãy chắc rằng có gì đó bên trong làm điều kiện thành sai, nếu không vòng lặp không bao giờ dừng.
->h Branches ~ Rẽ nhánh
-- `if`, `elif`, `else` are tested from top to bottom, and only the **first** true branch runs.
-~ `if`, `elif`, `else` được thử từ trên xuống, và chỉ nhánh đúng **đầu tiên** được chạy.
-- So put the most special case first.
-~ Vì vậy đặt trường hợp đặc biệt nhất lên đầu.
-- `continue` jumps to the next round, `break` leaves the loop at once.
-~ `continue` nhảy sang vòng tiếp theo, `break` thoát vòng lặp ngay.
->h Which starting value? ~ Giá trị khởi đầu là gì?
-- For a sum start at 0, for a product at 1, for a maximum at the **first value** of the data (not at 0, all values could be negative), for a list at `[]`.
-~ Với tổng thì bắt đầu từ 0, với tích từ 1, với giá trị lớn nhất từ **giá trị đầu tiên** của dữ liệu (không phải 0, vì mọi giá trị có thể âm), với list từ `[]`.
-- The right start is the correct answer for “no data seen yet”.
-~ Khởi đầu đúng là đáp án đúng cho “chưa thấy dữ liệu nào”.
->trap Setting `total = 0` **inside** the loop forgets everything in every round. Indentation decides what is inside.
-~ Đặt `total = 0` **bên trong** vòng lặp thì mỗi vòng lại quên hết. Thụt lề quyết định cái gì nằm bên trong.
+Sums, counts, maxima, even gradient descent: they're all the same three-part loop.
+~ Tính tổng, đếm, tìm max, kể cả gradient descent: tất cả đều là cùng một kiểu vòng lặp ba phần.
+>f **Start** `total = 0` ~ **Khởi tạo** `total = 0` | **Update** `total += c` ~ **Cập nhật** `total += c` | **Use** `total / n` ~ **Dùng** `total / n`
+>h What to start with ~ Khởi tạo bằng gì
+| You want | Start with |
+| a sum or a count | `0` |
+| a product | `1` |
+| a list | `[]` |
+| a maximum | the first value (0 fails if everything is negative) |
+~| Bạn cần | Bắt đầu với |
+~| tổng hoặc số đếm |  |
+~| tích |  |
+~| một list |  |
+~| giá trị lớn nhất | giá trị đầu tiên (dùng 0 sẽ sai nếu mọi số đều âm) |
+>h Which loop? ~ Dùng vòng nào?
+- `for`: you know what to go through.
+~ `for`: biết trước sẽ đi qua những gì.
+- `while`: you only know when to stop, like “until the change is below 0.001”. Something inside has to make the condition false, or it never ends.
+~ `while`: chỉ biết khi nào thì dừng, kiểu “tới khi thay đổi dưới 0.001”. Bên trong phải có gì đó làm điều kiện thành sai, không thì lặp mãi.
+- `continue` skips to the next round, `break` leaves the loop.
+~ `continue` nhảy sang vòng kế, `break` thoát hẳn.
+>h Off by one ~ Lệch một
+- `range(1, 5)` is 1, 2, 3, 4. The end is left out, and slices like `x[1:3]` do the same.
+~ `range(1, 5)` là 1, 2, 3, 4. Số cuối không được tính, lát cắt như `x[1:3]` cũng vậy.
+- Counting starts at 0, and `x[-1]` is the last one.
+~ Đếm từ 0, còn `x[-1]` là phần tử cuối.
+- With `if / elif / else` only the first true branch runs, so put the special case on top.
+~ Với `if / elif / else` chỉ nhánh đúng đầu tiên chạy, nên đặt trường hợp đặc biệt lên trên.
+>trap `total = 0` inside the loop wipes the sum every round. Look at the indentation.
+~ Đặt `total = 0` trong vòng lặp thì vòng nào cũng xóa sạch tổng. Nhìn kỹ thụt đầu dòng.
 @fig trace {o:{code:['cups = [12, 15, 9, 20]','total, n = 0, 0','for c in cups:','    if c < 10:','        continue','    total += c','    n += 1','print(total / n)'],st:[[1,{c:'',total:0,n:0},'start'],[2,{c:12,total:0,n:0}],[5,{c:12,total:12,n:0},'update'],[6,{c:12,total:12,n:1}],[2,{c:15,total:12,n:1}],[6,{c:15,total:27,n:2},'both updates done'],[2,{c:9,total:27,n:2}],[4,{c:9,total:27,n:2},'9 is below 10: skip this round'],[2,{c:20,total:27,n:2}],[6,{c:20,total:47,n:3},'both updates done'],[7,{c:20,total:47,n:3},'use: 47 / 3 = 15.67']]}}
 
 ## py-func | A function returns a value. Printing is not returning | Hàm trả về giá trị. In ra không phải là trả về
-A function is a small machine with a name: values go in, one result comes out.
-~ Hàm là một cỗ máy nhỏ có tên: giá trị đi vào, một kết quả đi ra.
+Values go in, one result comes out. `return` is how the result comes out.
+~ Giá trị đi vào, một kết quả đi ra. `return` là cửa ra của kết quả.
+| | `return` | `print` |
+| Who gets it | your code | the person at the screen |
+| Can you calculate with it? | yes, `mean(a) - mean(b)` | no, you'd be using `None` |
+~| | `return` | `print` |
+~| Ai nhận | code của bạn | người ngồi trước màn hình |
+~| Tính tiếp được không? | được, `mean(a) - mean(b)` | không, vì thực ra là `None` |
+>h A function you'd be happy to reuse ~ Một hàm đáng để dùng lại
 ```
 def mean(values):
     """Return the mean of a non-empty list."""
@@ -108,59 +75,44 @@ def mean(values):
         raise ValueError("empty list")
     return sum(values) / len(values)
 ```
-- `return` hands the value back, so you can go on calculating: `mean(a) - mean(b)`.
-~ `return` trả giá trị lại để tính tiếp: `mean(a) - mean(b)`.
-- `print` only shows it to a human.
-~ `print` chỉ cho người xem.
-- A function without `return` gives back `None`.
-~ Hàm không có `return` trả về `None`.
->h What happens in a call ~ Điều gì xảy ra khi gọi hàm
-#. The names in the brackets of `def` are **parameters**. The values you put in when calling are **arguments**. At the call each parameter becomes a label for its argument.
-~ Các tên trong ngoặc của `def` là **tham số (parameter)**. Các giá trị bạn đưa vào khi gọi là **đối số (argument)**. Lúc gọi, mỗi tham số trở thành nhãn cho đối số của nó.
-#. The body runs. At the first `return` the function ends, and lines after it are skipped.
-~ Thân hàm chạy. Gặp `return` đầu tiên thì hàm kết thúc, các dòng sau bị bỏ qua.
-#. The call itself is **replaced** by the returned value. So `mean(a) - mean(b)` becomes a difference of two numbers.
-~ Bản thân lời gọi được **thay** bằng giá trị trả về. Vậy `mean(a) - mean(b)` trở thành hiệu của hai con số.
-- A parameter can have a default: `def f(x, digits=2)`.
-~ Tham số có thể có giá trị mặc định: `def f(x, digits=2)`.
-- Then `f(3)` and `f(3, digits=4)` both work.
-~ Khi đó cả `f(3)` và `f(3, digits=4)` đều dùng được.
->h Scope ~ Phạm vi của tên
-- Names created inside a function live only inside (**local scope**).
-~ Tên tạo bên trong hàm chỉ sống bên trong đó (**phạm vi cục bộ**).
-- Everything the function needs should come in through its parameters.
-~ Mọi thứ hàm cần nên đi vào qua tham số.
-- **A good function** does one thing, says so in one line, and has a small test: `assert mean([1, 2, 6]) == 3`.
-~ **Một hàm tốt** làm một việc, nói rõ việc đó trong một dòng, và có một phép thử nhỏ: `assert mean([1, 2, 6]) == 3`.
+- It does one job, and one line says which.
+~ Nó làm một việc, và có một dòng nói rõ việc gì.
+- It comes with a small test: `assert mean([1, 2, 6]) == 3`.
+~ Có kèm một test nhỏ: `assert mean([1, 2, 6]) == 3`.
+>h During a call ~ Khi hàm được gọi
+#. Each parameter becomes a label for what you passed in.
+~ Mỗi tham số thành nhãn cho thứ bạn truyền vào.
+#. The body runs until the first `return`. Anything after it is skipped.
+~ Thân hàm chạy tới `return` đầu tiên. Phần sau bị bỏ qua.
+#. The call is replaced by the returned value.
+~ Lời gọi được thay bằng giá trị trả về.
+- Names made inside stay inside, they're local variables. Pass in what the function needs.
+~ Tên tạo ra bên trong thì chỉ sống bên trong. Hàm cần gì thì truyền vào.
+- Defaults save typing: with `def f(x, digits=2)`, `f(3)` just works.
+~ Giá trị mặc định đỡ phải gõ: với `def f(x, digits=2)` thì `f(3)` là chạy.
 @fig trace {o:{code:['def double_print(x):','    print(2 * x)','','def double_return(x):','    return 2 * x','','a = double_print(5)','b = double_return(5)','b + 1','a + 1'],st:[[6,{},'call the first function'],[1,{x:5,screen:'10'},'it shows 10 on the screen'],[6,{screen:'10',a:'None'},'but nothing was returned'],[7,{screen:'10',a:'None'},'call the second one'],[4,{x:5,screen:'10',a:'None'}],[7,{screen:'10',a:'None',b:10},'the value 10 came back'],[8,{screen:'10',a:'None',b:10},'11, as expected'],[9,{screen:'10',a:'None',b:10},'TypeError: None + 1 is impossible']]}}
 
 ## np-axis | axis names the direction that disappears | axis là chiều sẽ biến mất
-A NumPy array has a **shape**: `(rows, columns)`.
-~ Mảng NumPy có **shape**: `(số dòng, số cột)`.
-- `A.mean(axis=0)` squeezes the rows together and leaves **one result per column**.
-~ `A.mean(axis=0)` ép các dòng lại và để lại **một kết quả cho mỗi cột**.
-- `axis=1` leaves one result per row.
-~ `axis=1` để lại một kết quả cho mỗi dòng.
->h How to remember the axis ~ Nhớ axis thế nào
-- In the shape `(2, 3)` axis 0 is the first number and axis 1 the second.
-~ Trong shape `(2, 3)`, axis 0 là số đầu và axis 1 là số thứ hai.
-- A summary along an axis **removes** that number from the shape.
-~ Tóm tắt dọc theo một axis sẽ **xóa** con số đó khỏi shape.
-- `(2, 3)` without axis 0 is `(3,)`: three results, one per column.
-~ `(2, 3)` bỏ axis 0 là `(3,)`: ba kết quả, mỗi cột một.
-- Without axis 1 it is `(2,)`: two results, one per row.
-~ Bỏ axis 1 là `(2,)`: hai kết quả, mỗi dòng một.
-- So do not think “axis 0 means rows”.
-~ Vậy đừng nghĩ “axis 0 là dòng”.
-- Think “axis 0 disappears”.
-~ Hãy nghĩ “axis 0 biến mất”.
-- The same rule works in pandas, and for arrays with more than two axes.
-~ Quy tắc này cũng đúng trong pandas, và với mảng nhiều hơn hai axis.
->h How broadcasting decides ~ Broadcasting quyết định thế nào
-- **Broadcasting**: shapes are compared from the right.
-~ **Broadcasting**: các shape được so từ bên phải.
-- Two sizes fit if they are equal or one of them is 1, and then the 1 is stretched.
-~ Hai kích thước khớp nếu bằng nhau hoặc một cái là 1, khi đó số 1 được kéo giãn ra.
+`axis` names the direction that disappears.
+~ `axis` là chiều sẽ biến mất.
+| With shape `(2, 3)` | Gone | Left | Result |
+| `A.mean(axis=0)` | the 2 rows | `(3,)` | one mean per column |
+| `A.mean(axis=1)` | the 3 columns | `(2,)` | one mean per row |
+~| Với shape `(2, 3)` | Mất | Còn | Kết quả |
+~|  | 2 dòng |  | mỗi cột một trung bình |
+~|  | 3 cột |  | mỗi dòng một trung bình |
+- pandas follows the same rule.
+~ pandas cũng theo đúng quy tắc này.
+>h Worked example ~ Ví dụ tính tay
+For the rows 12, 15, 9 and 30, 26, 22:
+~ Với hai dòng 12, 15, 9 và 30, 26, 22:
+- `axis=0` gives `[21, 20.5, 15.5]`
+~ `axis=0` cho `[21, 20.5, 15.5]`
+- `axis=1` gives `[12, 26]`
+~ `axis=1` cho `[12, 26]`
+>h Subtracting a mean (broadcasting) ~ Trừ trung bình (broadcasting)
+Shapes are compared from the right. Two sizes fit if they're equal or if one of them is 1.
+~ Shape được so từ bên phải. Hai kích thước khớp nếu bằng nhau hoặc một trong hai là 1.
 ```
 A = np.array([[12, 15, 9],
               [30, 26, 22]])
@@ -171,19 +123,15 @@ A - A.mean(axis=1, keepdims=True)
 A - A.mean(axis=1)
 #> (2, 3) - (2,)   error
 ```
-- **With these numbers**: `A.mean(axis=0)` is `[21, 20.5, 15.5]`, three columns, three results.
-~ **Với các số này**: `A.mean(axis=0)` là `[21, 20.5, 15.5]`, ba cột, ba kết quả.
-- `A.mean(axis=1)` is `[12, 26]`, two rows, two results.
-~ `A.mean(axis=1)` là `[12, 26]`, hai dòng, hai kết quả.
+- `keepdims=True` keeps the squeezed axis as a 1, so rows line up again.
+~ `keepdims=True` giữ chiều đã ép lại thành số 1, nhờ vậy các dòng khớp nhau.
 >trap `np.std` divides by $n$, pandas `.std()` by $n-1$. For the sample sd in NumPy write `ddof=1`.
 ~ `np.std` chia cho $n$, còn `.std()` của pandas chia cho $n-1$. Muốn độ lệch chuẩn mẫu trong NumPy thì viết `ddof=1`.
 @fig tables {o:{t:v=>{const A=[[12,15,9],[30,26,22]],x=v.x>.5;return x?[{title:'A, shape (2, 3)',head:['','Mon','Tue','Wed','mean'],rows:[['Broad',...A[0],'12.0'],['Campus',...A[1],'26.0']],hl:(i,j)=>j===4?'g':j?(i?'o':'b'):null}]:[{title:'A, shape (2, 3)',head:['','Mon','Tue','Wed'],rows:[['Broad',...A[0]],['Campus',...A[1]],['mean','21.0','20.5','15.5']],hl:(i,j)=>!j?null:i===2?'g':['b','o','x'][j-1]}]}},v:{x:0},ctl:[['x','axis',0,1,1,['0','1']]],eq:v=>v.x>.5?R`\texttt{axis=1}:\ (2,3)\to\gd{(2,)}`:R`\texttt{axis=0}:\ (2,3)\to\gd{(3,)}`}
 
 ## np-mask | A mask is a column of True and False | Mặt nạ là một cột True và False
-`x > 13` asks the question for every value at once.
-~ `x > 13` hỏi mọi giá trị cùng lúc.
-- Put the answer into the brackets and only the True places stay.
-~ Đặt câu trả lời vào trong ngoặc vuông thì chỉ còn lại những chỗ True.
+`x > 13` asks every value the same question. Put the answers in the brackets and only the True ones stay.
+~ `x > 13` hỏi mọi giá trị cùng một câu. Bỏ các câu trả lời vào ngoặc vuông thì chỉ còn những chỗ True.
 ```
 x = np.array([12, 15, 9, 20, 14])
 x[x > 13]
@@ -193,37 +141,24 @@ x[x > 13]
 x[(x > 10) & (x < 15)]
 #> [12 14]
 ```
-- A sum of True counts them, because True is 1.
-~ Tổng của True là đếm số True, vì True bằng 1.
-- The mean is the **share**.
-~ Trung bình là **tỉ lệ**.
->h What happens in two steps ~ Điều gì xảy ra trong hai bước
-#. `x > 13` compares every element and returns an array of the same length: `[False, True, False, True, True]`. This is the **mask**.
-~ `x > 13` so từng phần tử và trả về một mảng cùng độ dài: `[False, True, False, True, True]`. Đó là **mask**.
-#. `x[mask]` goes through both arrays together and keeps an element where the mask says True. The result is a new, usually shorter array.
-~ `x[mask]` đi qua hai mảng cùng lúc và giữ phần tử ở chỗ mask là True. Kết quả là một mảng mới, thường ngắn hơn.
-- A mask made from one column can select from another column of the same length: `score[hours > 3]` gives the scores of those who studied more than 3 hours.
-~ Mask tạo từ một cột có thể chọn từ một cột khác cùng độ dài: `score[hours > 3]` cho điểm của những người học hơn 3 giờ.
->h Why `and` fails ~ Vì sao `and` hỏng
-- `and` wants one single True or False on each side.
-~ `and` cần đúng một True hoặc False ở mỗi bên.
-- An array has many, and Python cannot decide which one counts, so it raises an error.
-~ Một mảng có nhiều giá trị, Python không biết lấy cái nào nên báo lỗi.
-- `&` works element by element.
-~ `&` làm việc theo từng phần tử.
-- The parentheses are needed because `&` binds more tightly than `>`: without them Python would first compute `10 & x`.
-~ Cần dấu ngoặc vì `&` ưu tiên hơn `>`: không có ngoặc thì Python sẽ tính `10 & x` trước.
-- **Assigning works too**: `x[x < 0] = 0` replaces all negative values.
-~ **Gán cũng được**: `x[x < 0] = 0` thay mọi giá trị âm.
-- For “one value if true, another if false” use `np.where(x > 13, "high", "low")`.
-~ Muốn “đúng thì giá trị này, sai thì giá trị kia” hãy dùng `np.where(x > 13, "high", "low")`.
->trap Use `&`, `|`, `~` with parentheses around each condition. `and` and `or` fail on arrays.
-~ Dùng `&`, `|`, `~` và đặt ngoặc quanh từng điều kiện. `and` và `or` báo lỗi với mảng.
+- True counts as 1, so `.sum()` counts and `.mean()` gives the share.
+~ True tính là 1, nên `.sum()` là đếm, `.mean()` là tỉ lệ.
+>h Handy uses ~ Mấy cách dùng tiện
+| Goal | Code |
+| filter by another column | `score[hours > 3]` |
+| replace values | `x[x < 0] = 0` |
+| one of two values | `np.where(x > 13, "high", "low")` |
+~| Mục đích | Code |
+~| lọc theo cột khác |  |
+~| thay giá trị |  |
+~| chọn một trong hai |  |
+>trap `and` and `or` crash on arrays. Use `&`, `|`, `~`, with parentheses around each condition: `(x > 10) & (x < 15)`.
+~ `and` và `or` gặp mảng là lỗi. Dùng `&`, `|`, `~`, mỗi điều kiện một cặp ngoặc: `(x > 10) & (x < 15)`.
 @fig tables {o:{t:v=>{const x=[12,15,9,20,14],d=['Mon','Tue','Wed','Thu','Fri'],c=Math.round(v.c);return[{title:'data',head:['day','cups','cups > '+c],rows:x.map((z,i)=>[d[i],z,z>c?'True':'False']),hl:(i,j)=>j===2&&x[i]>c?'g':null,dim:(i)=>x[i]<=c},{title:'result',head:['day','cups'],rows:x.map((z,i)=>[d[i],z]).filter(r=>r[1]>c),arrow:1}].filter(t=>t.rows.length)}},v:{c:13},ctl:[['c','cups >',8,19,1]],eq:v=>{const k=[12,15,9,20,14].filter(z=>z>Math.round(v.c)).length;return R`\text{sum}=\gd{${k}}\qquad\text{mean}=\gd{${k/5}}`}}
 
 ## pd-loc | loc uses labels, iloc uses positions | loc dùng nhãn, iloc dùng vị trí
-A DataFrame is a table whose columns have names and whose rows have labels (the **index**).
-~ DataFrame là bảng có tên cột và có nhãn dòng (gọi là **index**).
+`loc` finds rows and columns by name, `iloc` by position.
+~ `loc` tìm dòng và cột theo tên, `iloc` theo vị trí.
 | You want | Write |
 | one column | `df["cups"]` |
 | rows by condition, columns by name | `df.loc[df["cups"] > 12, ["day", "cups"]]` |
@@ -234,84 +169,58 @@ A DataFrame is a table whose columns have names and whose rows have labels (the 
 ~| dòng theo điều kiện, cột theo tên |  |
 ~| hai dòng đầu |  |
 ~| sửa vài ô |  |
-- **A slice with `loc` includes its end** (labels have no “one before”).
-~ **Lát cắt bằng `loc` lấy cả điểm cuối** (nhãn không có khái niệm “trước đó một”).
-- A slice with `iloc` does not, like everywhere in Python.
-~ Lát cắt bằng `iloc` thì không, giống mọi chỗ khác trong Python.
-- When two tables meet in a calculation, pandas matches the **labels**, not the positions.
-~ Khi hai bảng gặp nhau trong phép tính, pandas khớp theo **nhãn**, không theo vị trí.
-- Labels without a partner become `NaN`.
-~ Nhãn không có bạn sẽ thành `NaN`.
->h Rows first, then columns ~ Dòng trước, cột sau
-- Both `loc` and `iloc` read `[rows, columns]`.
-~ Cả `loc` và `iloc` đọc theo `[dòng, cột]`.
-- A single `:` means “all”.
-~ Một dấu `:` nghĩa là “tất cả”.
-- So `df.loc[:, "cups"]` is one complete column, and `df.loc[3]` is the row with the **label** 3.
-~ Vậy `df.loc[:, "cups"]` là trọn một cột, và `df.loc[3]` là dòng có **nhãn** 3.
-- After sorting or filtering, the row with label 3 may stand anywhere, while `df.iloc[3]` is always the fourth row from the top.
-~ Sau khi sắp xếp hoặc lọc, dòng mang nhãn 3 có thể nằm ở bất kỳ đâu, còn `df.iloc[3]` luôn là dòng thứ tư từ trên xuống.
->h Series and DataFrame ~ Series và DataFrame
-- One column, `df["cups"]`, is a **Series**: values plus index.
-~ Một cột, `df["cups"]`, là một **Series**: giá trị kèm index.
-- Two brackets, `df[["cups"]]`, give a **DataFrame** with one column.
-~ Hai dấu ngoặc, `df[["cups"]]`, cho **DataFrame** có một cột.
-- Models want a table for $X$, so there you need two brackets.
-~ Mô hình cần $X$ là một bảng, nên ở đó phải dùng hai dấu ngoặc.
->h Why labels are matched ~ Vì sao pandas khớp theo nhãn
-- If two tables are sorted differently, adding them by position would mix up the days.
-~ Nếu hai bảng sắp xếp khác nhau, cộng theo vị trí sẽ lẫn lộn các ngày.
-- Matching labels protects you from this.
-~ Khớp theo nhãn bảo vệ bạn khỏi điều đó.
-- The price: after filtering, labels may be missing on one side, and you get `NaN`.
-~ Cái giá: sau khi lọc, một bên có thể thiếu nhãn và bạn nhận `NaN`.
-- If you really mean positions, call `reset_index(drop=True)` first.
-~ Nếu thật sự muốn theo vị trí, hãy gọi `reset_index(drop=True)` trước.
+- Rows come first, then columns. A single `:` means all of them.
+~ Dòng trước, cột sau. Một dấu `:` nghĩa là lấy hết.
+>h Where they differ ~ Khác nhau ở đâu
+| | `loc` | `iloc` |
+| `[3]` after sorting | the row labeled 3, wherever it is | the 4th row from the top |
+| `[0:2]` | includes 2 | stops before 2 |
+~| | `loc` | `iloc` |
+~| `[3]` sau khi sắp xếp | dòng có nhãn 3, dù đang ở đâu | dòng thứ 4 từ trên xuống |
+~| `[0:2]` | lấy cả 2 | dừng trước 2 |
+>h One bracket or two? ~ Một hay hai cặp ngoặc?
+- `df["cups"]` is a Series, one column.
+~ `df["cups"]` là Series, một cột.
+- `df[["cups"]]` is a table with one column. Models want this for $X$.
+~ `df[["cups"]]` là bảng có một cột. Mô hình cần dạng này cho $X$.
+>h NaN out of nowhere? ~ Tự dưng có NaN?
+- pandas lines up two columns by label, and a label without a partner becomes `NaN`.
+~ pandas ghép hai cột theo nhãn, nhãn nào không có cặp sẽ thành `NaN`.
+- If you mean “by position”, call `reset_index(drop=True)` first.
+~ Nếu ý bạn là theo vị trí, gọi `reset_index(drop=True)` trước.
 >trap Assign with **one** `loc`. `df[mask]["cups"] = 9` changes a temporary copy, and `df` stays as it was.
 ~ Gán giá trị bằng **một** lần `loc`. `df[mask]["cups"] = 9` chỉ sửa bản sao tạm, còn `df` vẫn như cũ.
 @fig tables {o:{t:v=>{const d=['Mon','Tue','Wed','Thu','Fri'],x=[12,15,9,20,14],k=Math.round(v.k),on=k===0?i=>i>=1&&i<=3:i=>i>=1&&i<3;return[{title:k?'df.iloc[1:3]':'df.loc[1:3]',head:['index','day','cups'],rows:d.map((z,i)=>[i,z,x[i]]),hl:(i,j)=>on(i)&&(j||1)?'b':null,dim:i=>!on(i)}]}},v:{k:0},ctl:[['k','method',0,1,1,['loc','iloc']]],eq:v=>v.k>.5?R`\text{positions 1 and 2: }\gd{2\text{ rows}}`:R`\text{labels 1, 2 and 3: }\gd{3\text{ rows}}`}
 
 ## pd-group | groupby: split, apply, combine | groupby: tách, tính, gộp
-“Mean cups **per** weather.” Split the rows into groups, compute one number for each group, combine the results into a new table.
-~ “Trung bình số ly **theo** thời tiết.” Tách các dòng thành nhóm, tính một con số cho mỗi nhóm, gộp kết quả thành bảng mới.
-| Method | Gives back | For |
-| `.agg("mean")` | one row per **group** | a summary |
-| `.transform("mean")` | one value per **row** | a new column, such as the distance to the group mean |
-~| Phương thức | Trả về | Dùng để |
-~|  | một dòng cho mỗi **nhóm** | tóm tắt |
-~|  | một giá trị cho mỗi **dòng** | tạo cột mới, ví dụ khoảng cách tới trung bình nhóm |
+“Mean cups per weather” is three steps in one line of code.
+~ “Số cốc trung bình theo thời tiết” là ba bước gói trong một dòng code.
+>f **split** into groups ~ **tách** thành nhóm | **apply** a function to each ~ **tính** trên từng nhóm | **combine** the answers ~ **gộp** các kết quả
 ```
 g = df.groupby("rain")["cups"]
 g.agg(["size", "mean"])
 df["diff"] = df["cups"] - g.transform("mean")
 ```
->h The three steps, one by one ~ Ba bước, từng bước một
-#. **Split**: `groupby("rain")` makes one small table for each value of `rain`. Nothing is computed yet.
-~ **Split (tách)**: `groupby("rain")` tạo một bảng nhỏ cho mỗi giá trị của `rain`. Chưa tính gì cả.
-#. **Apply**: the function you name runs on every small table alone.
-~ **Apply (áp dụng)**: hàm bạn nêu tên chạy riêng trên từng bảng nhỏ.
-#. **Combine**: the results are put together, and the group names become the index. `reset_index()` turns them back into a normal column.
-~ **Combine (gộp)**: các kết quả được ghép lại, và tên nhóm trở thành index. `reset_index()` biến chúng lại thành một cột bình thường.
->h Which method when? ~ Khi nào dùng cách nào?
-- If the result should have as many rows as there are groups, use `agg`.
-~ Nếu kết quả nên có số dòng bằng số nhóm, dùng `agg`.
-- If you want to go on calculating row by row, for example “this day minus the mean of its group”, you need a value for every row: `transform`.
-~ Nếu muốn tính tiếp theo từng dòng, ví dụ “ngày này trừ trung bình nhóm của nó”, bạn cần một giá trị cho mỗi dòng: `transform`.
-- A third one, `filter`, keeps or drops whole groups, such as “only stands with at least 5 days”.
-~ Cách thứ ba, `filter`, giữ hoặc bỏ cả nhóm, như “chỉ các quầy có ít nhất 5 ngày”.
-- With two keys, `groupby(["stand", "rain"])` makes one group for every combination that occurs.
-~ Với hai khóa, `groupby(["stand", "rain"])` tạo một nhóm cho mỗi tổ hợp có xuất hiện.
-- Rows with a missing key are silently left out (`dropna=False` keeps them).
-~ Dòng thiếu khóa bị bỏ im lặng (`dropna=False` để giữ lại).
->tip Always look at the group size too. The mean of 2 days is not worth much.
-~ Luôn xem cả số dòng của nhóm. Trung bình của 2 ngày không đáng tin lắm.
+>h Which method? ~ Dùng method nào?
+| Method | You get | Use it for |
+| `.agg("mean")` | one row per group | a summary table |
+| `.transform("mean")` | one value per original row | “this day minus its group's mean” |
+| `.filter(...)` | whole groups kept or dropped | “only stands with 5 or more days” |
+~| Method | Bạn được | Dùng khi |
+~|  | mỗi nhóm một dòng | cần bảng tóm tắt |
+~|  | mỗi dòng gốc một giá trị | “ngày này trừ trung bình nhóm của nó” |
+~|  | giữ hoặc bỏ cả nhóm | “chỉ lấy quầy có từ 5 ngày” |
+- Two keys, `groupby(["stand", "rain"])`, make one group per combination.
+~ Hai khóa, `groupby(["stand", "rain"])`, tạo một nhóm cho mỗi tổ hợp.
+- Rows with a missing key drop out silently. `dropna=False` keeps them.
+~ Dòng thiếu khóa bị bỏ mà không báo gì. `dropna=False` sẽ giữ lại.
+>trap Check the group sizes. A mean of 2 days isn't worth much.
+~ Nhớ xem cỡ nhóm. Trung bình của 2 ngày thì chẳng nói được gì mấy.
 @fig tables {o:{t:v=>{const d=['Mon','Tue','Wed','Thu','Fri'],x=[12,15,9,20,14],r=['no','no','yes','no','yes'],k=Math.round(v.k),I=k?[0,1,3,2,4]:[0,1,2,3,4],m={no:'15.67',yes:'11.50'},hl=(i,j)=>k&&r[I[i]]==='no'?'b':k?'o':null;if(k<2)return[{title:k?'split':'data',head:['day','rain','cups'],rows:I.map(i=>[d[i],r[i],x[i]]),hl}];if(k===2)return[{title:'split',head:['day','rain','cups'],rows:I.map(i=>[d[i],r[i],x[i]]),hl},{title:'agg: one row per group',head:['rain','size','mean'],rows:[['no',3,m.no],['yes',2,m.yes]],hl:(i,j)=>i?'o':'b',arrow:1,mid:1}];return[{title:'transform: one value per row',head:['day','rain','cups','mean'],rows:[0,1,2,3,4].map(i=>[d[i],r[i],x[i],m[r[i]]]),hl:(i,j)=>j===3?(r[i]==='no'?'b':'o'):null}]}},v:{k:0},ctl:[['k','step',0,3,1,['data','split','agg','transform']]]}
 
 ## pd-merge | A join is safe only if you know the keys | Phép ghép chỉ an toàn khi bạn hiểu khóa
-A join puts two tables side by side where the **key** agrees.
-~ Phép ghép (join) đặt hai bảng cạnh nhau ở chỗ **khóa (key)** trùng nhau.
-- The type says what happens to rows without a partner.
-~ Loại join quyết định số phận của các dòng không có bạn.
+A join puts two tables side by side where the key agrees. `how` decides what happens to rows without a partner.
+~ Join ghép hai bảng cạnh nhau ở chỗ khóa trùng nhau. `how` quyết định các dòng không có cặp sẽ ra sao.
 | `how=` | Keeps |
 | `inner` | only keys found in both |
 | `left` | all rows of the left table, `NaN` where nothing fits |
@@ -320,131 +229,89 @@ A join puts two tables side by side where the **key** agrees.
 ~|  | chỉ các khóa có ở cả hai bảng |
 ~|  | mọi dòng của bảng trái, chỗ không khớp là `NaN` |
 ~|  | tất cả |
-- **Repeated keys multiply rows.** Dev has two visits, so his score now appears twice, and a mean score would count him twice.
-~ **Khóa lặp lại sẽ nhân số dòng.** Dev có hai lượt ghé, nên điểm của Dev xuất hiện hai lần, và điểm trung bình sẽ đếm Dev hai lần.
->h How the rows are matched ~ Các dòng được ghép thế nào
-- For every row of the left table, pandas looks for **all** rows of the right table with the same key and builds one new row for each hit.
-~ Với mỗi dòng của bảng trái, pandas tìm **mọi** dòng của bảng phải có cùng khóa và tạo một dòng mới cho mỗi lần khớp.
-- One hit: one row.
-~ Khớp một: một dòng.
-- Three hits: three rows.
-~ Khớp ba: ba dòng.
-- No hit: with `inner` the row disappears, with `left` it stays and the missing part becomes `NaN`.
-~ Không khớp: với `inner` dòng biến mất, với `left` dòng ở lại và phần thiếu thành `NaN`.
->h Three relations between tables ~ Ba kiểu quan hệ giữa hai bảng
-| Relation | Example | Rows after a left join |
-| one to one | student and ID card | the same number |
-| many to one | orders and their customer | the same number |
-| many to many | orders and visits of a customer | may explode |
-~| Quan hệ | Ví dụ | Số dòng sau left join |
-~| một – một | sinh viên và thẻ | như cũ |
-~| nhiều – một | đơn hàng và khách hàng của nó | như cũ |
-~| nhiều – nhiều | đơn hàng và lượt ghé của khách | có thể tăng vọt |
-- The last case is almost never what you want: 3 orders and 4 visits give 12 rows.
-~ Trường hợp cuối hầu như không bao giờ là điều bạn muốn: 3 đơn và 4 lượt ghé cho 12 dòng.
-- Summarize one table first, so that every key appears once.
-~ Hãy tóm tắt một bảng trước, để mỗi khóa chỉ xuất hiện một lần.
-- **Before every join** check the key: same type (`"17"` is not `17`), same spelling, no spaces.
-~ **Trước mỗi lần ghép**, kiểm tra khóa: cùng kiểu (`"17"` không phải `17`), cùng cách viết, không có dấu cách thừa.
-- `merge(..., indicator=True)` adds a column that tells where each row came from.
-~ `merge(..., indicator=True)` thêm một cột cho biết mỗi dòng đến từ đâu.
+>h Will the table grow? ~ Bảng có phình ra không?
+| Keys | Example | Rows after a left join |
+| one to one | student, ID card | same |
+| many to one | orders, their customer | same |
+| **many to many** | orders and visits | 3 orders × 4 visits = 12 |
+~| Khóa | Ví dụ | Số dòng sau left join |
+~| một-một | sinh viên, thẻ sinh viên | như cũ |
+~| nhiều-một | đơn hàng, khách của nó | như cũ |
+~| **nhiều-nhiều** | đơn hàng và lượt ghé | 3 đơn × 4 lượt = 12 |
+- Many to many is rarely what you want. Summarize one table first, so each key appears once.
+~ Nhiều-nhiều hiếm khi là điều bạn muốn. Tóm tắt một bảng trước để mỗi khóa chỉ xuất hiện một lần.
+>h Before you join ~ Trước khi ghép
+- Same type? `"17"` isn't `17`.
+~ Cùng kiểu chưa? `"17"` không phải `17`.
+- Same spelling, no stray spaces?
+~ Viết giống nhau chưa, có thừa dấu cách không?
+- `indicator=True` adds a column that says where each row came from.
+~ `indicator=True` thêm một cột cho biết dòng đó đến từ đâu.
 >trap There is no error message. Compare the number of rows before and after, or write `validate="many_to_one"`.
 ~ Không có thông báo lỗi nào. Hãy so số dòng trước và sau, hoặc viết `validate="many_to_one"`.
 @fig tables {o:{t:v=>{const L=[['Ana',52],['Ben',60],['Chi',61],['Dev',70]],Q=[['Ana',2],['Dev',3],['Dev',1],['Gus',4]],k=Math.round(v.k),J=[];L.forEach(l=>{const q=Q.filter(z=>z[0]===l[0]);q.length?q.forEach(z=>J.push([...l,z[1]])):k&&J.push([...l,'NaN'])});if(k===2)J.push(['Gus','NaN',4]);return[{title:'students',head:['name','score'],rows:L,hl:i=>L[i][0]==='Dev'?'g':null},{title:'visits',head:['name','min'],rows:Q,hl:i=>Q[i][0]==='Dev'?'g':null},{title:['inner','left','outer'][k],head:['name','score','min'],rows:J,hl:(i,j)=>J[i][j]==='NaN'?'o':J[i][0]==='Dev'?'g':null}]}},v:{k:0},ctl:[['k','join',0,2,1,['inner','left','outer']]],eq:v=>[R`\gd{3}\text{ rows: Ben and Chi are gone, Dev counts twice}`,R`\gd{5}\text{ rows from 4 students}`,R`\gd{6}\text{ rows}`][Math.round(v.k)]}
 
 ## pd-reshape | Long tables for computing, wide tables for reading | Bảng dài để tính, bảng rộng để đọc
-**Long**: every row is one observation.
-~ **Dài (long)**: mỗi dòng là một quan sát.
-- `groupby`, plots and models want this.
-~ `groupby`, biểu đồ và mô hình cần dạng này.
-- **Wide**: one row per stand, one column per day, good for people.
-~ **Rộng (wide)**: mỗi quầy một dòng, mỗi ngày một cột, dễ cho người đọc.
+Same numbers, two shapes: long for the computer, wide for people.
+~ Cùng những con số, hai hình dạng: bảng dài cho máy, bảng rộng cho người.
+| | Long | Wide |
+| One row is | one observation | one stand, all its days |
+| “day” is | a column | spread over the column names |
+| Good for | `groupby`, plots, models | reading |
+~| | Dài | Rộng |
+~| Một dòng là | một quan sát | một quầy, mọi ngày |
+~| “day” là | một cột | nằm rải trong tên các cột |
+~| Hợp để | `groupby`, vẽ hình, mô hình | đọc |
+>h Going back and forth ~ Chuyển qua lại
 ```
 wide = long.pivot_table(index="stand",
     columns="day", values="cups")
 long = wide.reset_index().melt(
     id_vars="stand", value_name="cups")
 ```
-- `pivot_table` averages if several rows fall into the same cell.
-~ `pivot_table` lấy trung bình nếu nhiều dòng rơi vào cùng một ô.
-- `pivot` refuses and gives an error, which is sometimes exactly what you want.
-~ `pivot` thì từ chối và báo lỗi, đôi khi đó đúng là điều bạn cần.
->h What “tidy” means ~ “Tidy” nghĩa là gì
-- Every **variable** is a column, every **observation** is a row, every cell holds one value.
-~ Mỗi **biến** là một cột, mỗi **quan sát** là một dòng, mỗi ô chứa một giá trị.
-- In a wide table the days Mon, Tue, Wed are column names.
-~ Trong bảng rộng, các ngày Mon, Tue, Wed là tên cột.
-- But “day” is a variable, so its values should stand **in** a column.
-~ Nhưng “ngày” là một biến, nên các giá trị của nó phải nằm **trong** một cột.
-- That is why you cannot write `groupby("day")` on the wide table: there is no column with this name.
-~ Vì thế không viết được `groupby("day")` trên bảng rộng: không có cột nào tên như vậy.
->h Reading the two commands ~ Đọc hai lệnh này
-- **`pivot_table`** asks three questions: what becomes the rows (`index`), what becomes the columns (`columns`), what fills the cells (`values`).
-~ **`pivot_table`** hỏi ba câu: cái gì thành dòng (`index`), cái gì thành cột (`columns`), cái gì điền vào ô (`values`).
-- **`melt`** goes back.
-~ **`melt`** đi ngược lại.
-- `id_vars` are the columns that stay.
-~ `id_vars` là các cột giữ nguyên.
-- The names of all other columns are stacked into one column, and their values into a second one next to it.
-~ Tên của mọi cột khác được xếp chồng thành một cột, còn giá trị của chúng thành cột thứ hai bên cạnh.
-- A table with 3 stands and 4 days becomes 12 rows.
-~ Bảng có 3 quầy và 4 ngày trở thành 12 dòng.
-- Combinations that never occurred appear as `NaN` in the wide table.
-~ Tổ hợp chưa từng xảy ra hiện thành `NaN` trong bảng rộng.
-- This is useful: it shows you which day is missing for which stand.
-~ Điều này có ích: nó cho thấy quầy nào thiếu ngày nào.
+- `pivot_table`: `index` becomes the rows, `columns` the columns, `values` fills the cells.
+~ `pivot_table`: `index` thành dòng, `columns` thành cột, `values` lấp vào ô.
+- `melt`: `id_vars` stay, all other columns are stacked. 3 stands and 4 days give 12 rows.
+~ `melt`: `id_vars` giữ nguyên, các cột còn lại xếp chồng lên nhau. 3 quầy và 4 ngày ra 12 dòng.
+>h Good to know ~ Nên biết
+- Two rows for the same cell? `pivot_table` averages them, `pivot` raises an error.
+~ Hai dòng cùng một ô? `pivot_table` lấy trung bình, `pivot` thì báo lỗi.
+- A `NaN` in the wide table shows which day is missing for which stand.
+~ `NaN` trong bảng rộng cho thấy quầy nào thiếu ngày nào.
 @fig tables {o:{t:v=>{const L=[['Broad','Mon',12],['Broad','Tue',15],['Broad','Wed',9],['Campus','Mon',30],['Campus','Tue',26],['Campus','Wed',22]],q=Math.round(v.q),D=['Mon','Tue','Wed'];return[{title:'long',head:['stand','day','cups'],rows:L,hl:i=>i===q?'g':null},{title:'wide',head:['stand',...D],rows:['Broad','Campus'].map(s=>[s,...D.map(d=>L.find(z=>z[0]===s&&z[1]===d)[2])]),hl:(i,j)=>i*3+j-1===q&&j?'g':null,mid:1}]}},v:{q:4},ctl:[['q','row',0,5,1]],eq:v=>R`\text{one long row}=\text{one wide cell}`}
 
 ## st-center | One wild value moves the mean, not the median | Một giá trị lạ kéo trung bình, không kéo trung vị
-Two questions about a list of numbers: where is its middle, and how far do the values spread around it?
-~ Hai câu hỏi về một danh sách số: giữa của nó ở đâu, và các giá trị phân tán quanh đó bao xa?
-$$\bar x=\frac1n\sum x_i,\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$$
-- The **mean** is the balance point, so a far value pulls hard.
-~ **Trung bình (mean)** là điểm cân bằng, nên giá trị ở xa kéo rất mạnh.
-- The **median** is the middle of the sorted list.
-~ **Trung vị (median)** là giá trị giữa của danh sách đã sắp xếp.
-- It asks only for the order, so it hardly moves: it is **robust**.
-~ Nó chỉ cần thứ tự nên hầu như không dịch: nó **bền vững (robust)**.
-- The **quartiles** $Q_1$ and $Q_3$ cut off the lowest and the highest quarter.
-~ **Tứ phân vị (quartiles)** $Q_1$ và $Q_3$ cắt ra một phần tư thấp nhất và cao nhất.
-- Their distance, the IQR $=Q_3-Q_1$, is robust too.
-~ Khoảng cách giữa chúng, IQR $=Q_3-Q_1$, cũng robust.
-- The sd is not.
-~ Độ lệch chuẩn thì không.
-- **The fence rule.** Look closely at values outside $Q_1-1.5\,\text{IQR}$ and $Q_3+1.5\,\text{IQR}$.
-~ **Quy tắc hàng rào.** Hãy xem kỹ các giá trị nằm ngoài $Q_1-1.5\,\text{IQR}$ và $Q_3+1.5\,\text{IQR}$.
->h Why the mean is a balance point ~ Vì sao trung bình là điểm cân bằng
-- The distances to the mean add up to 0: $\sum(x_i-\bar x)=\sum x_i-n\bar x=0$.
-~ Các khoảng cách tới trung bình cộng lại bằng 0: $\sum(x_i-\bar x)=\sum x_i-n\bar x=0$.
-- So everything on the left weighs as much as everything on the right.
-~ Vậy mọi thứ bên trái nặng bằng mọi thứ bên phải.
-- One value far out needs many near ones on the other side to balance it, and the mean has to move towards it.
-~ Một giá trị ở rất xa cần nhiều giá trị gần ở phía bên kia để cân lại, và trung bình phải dời về phía nó.
->h Why square, and why $n-1$? ~ Vì sao bình phương, và vì sao $n-1$?
-- Without squares the distances cancel.
-~ Không bình phương thì các khoảng cách triệt tiêu.
-- The square makes them positive and gives large distances more weight.
-~ Bình phương làm chúng dương và cho khoảng cách lớn nặng ký hơn.
-- The root at the end, $s=\sqrt{s^2}$, brings back the original unit.
-~ Lấy căn ở cuối, $s=\sqrt{s^2}$, đưa về đơn vị ban đầu.
-- We divide by $n-1$ because the values lie closer to their **own** mean than to the true one, so the sum comes out a little too small.
-~ Ta chia cho $n-1$ vì các giá trị nằm gần trung bình **của chính chúng** hơn là gần trung bình thật, nên tổng ra hơi nhỏ.
->h Which one should you report? ~ Nên báo cáo số nào?
-- For a symmetric shape without wild values: mean and sd.
-~ Hình dạng đối xứng, không có giá trị lạ: trung bình và sd.
-- For skewed data such as incomes or waiting times: median and IQR.
-~ Dữ liệu lệch như thu nhập hay thời gian chờ: trung vị và IQR.
-- If mean and median differ a lot, that is already a message about the shape.
-~ Nếu trung bình và trung vị khác nhau nhiều, bản thân điều đó đã nói lên hình dạng.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** 9, 12, 14, 15, 20: mean 14, median 14.
-~ **Tính tay.** 9, 12, 14, 15, 20: trung bình 14, trung vị 14.
-- The distances are $-5,-2,0,1,6$, their squares add up to 66, so $s^2=66/4=16.5$ and $s=4.06$.
-~ Các khoảng cách là $-5,-2,0,1,6$, tổng bình phương là 66, nên $s^2=66/4=16.5$ và $s=4.06$.
-- Now change 20 to 70: the mean jumps to 24, the median is still 14.
-~ Giờ đổi 20 thành 70: trung bình nhảy lên 24, trung vị vẫn là 14.
->trap An outlier is a question, not an error. A typing mistake: repair it. A real rare day: keep it, and report the result with and without it.
-~ Giá trị ngoại lai (outlier) là một câu hỏi, không phải một lỗi. Gõ nhầm: sửa. Một ngày hiếm có thật: giữ lại, và báo cáo kết quả cả khi có và khi không có nó.
+Where is the middle of these numbers, and how far do they spread?
+~ Các con số này nằm quanh đâu, và trải rộng cỡ nào?
+| | Middle | Spread |
+| **pulled by outliers** | mean $\bar x$ | sd $s$ |
+| **robust** | median | IQR $=Q_3-Q_1$, from quartile to quartile |
+~| | Giữa | Độ rộng |
+~| **bị outlier kéo** | trung bình $\bar x$ | sd $s$ |
+~| **bền (robust)** | trung vị |  |
+- The mean is a balance point, so one far value drags it along. The median only cares about the order.
+~ Trung bình là điểm thăng bằng nên một giá trị ở xa là kéo nó đi. Trung vị chỉ quan tâm thứ tự.
+>h Which one to report ~ Báo cáo cái nào
+- Roughly symmetric: mean and sd.
+~ Khá đối xứng: trung bình và sd.
+- Skewed, like incomes or waiting times: median and IQR.
+~ Lệch, như thu nhập hay thời gian chờ: trung vị và IQR.
+- Outlier check: anything beyond $Q_1-1.5\,\text{IQR}$ or $Q_3+1.5\,\text{IQR}$.
+~ Tìm outlier: những gì nằm ngoài $Q_1-1.5\,\text{IQR}$ hoặc $Q_3+1.5\,\text{IQR}$.
+>h Worked example: 9, 12, 14, 15, 20 ~ Ví dụ tính tay: 9, 12, 14, 15, 20
+#. Mean 14, median 14.
+~ Trung bình 14, trung vị 14.
+#. Distances to the mean: $-5,-2,0,1,6$. Squares add up to 66.
+~ Khoảng cách tới trung bình: $-5,-2,0,1,6$. Tổng bình phương là 66.
+#. $s^2=\frac{66}{4}=16.5$, so $s=4.06$.
+~ $s^2=\frac{66}{4}=16.5$, nên $s=4.06$.
+#. Change 20 to 70: the mean jumps to 24, the median stays 14.
+~ Đổi 20 thành 70: trung bình nhảy lên 24, trung vị vẫn là 14.
+>v Why divide by $n-1$? ~ Vì sao chia cho $n-1$?
+- Values sit closer to their own mean than to the true one, so the sum of squares comes out a bit small. Dividing by $n-1$ corrects it.
+~ Các giá trị nằm gần trung bình của chính chúng hơn là trung bình thật, nên tổng bình phương hơi nhỏ. Chia cho $n-1$ là để bù lại.
+>trap Don't delete an outlier just because it looks odd. Fix it if it's a typo. If it really happened, keep it and show the result with and without it.
+~ Đừng xóa outlier chỉ vì trông nó lạ. Gõ nhầm thì sửa. Chuyện có thật thì giữ lại, rồi trình bày kết quả cả khi có và khi không có nó.
 @fig box
 @ok SCENES.box.S(v,o).x>16 ;; {out:46}
 >g Drag the last value until the mean is above every other value. Watch the median.
@@ -453,61 +320,38 @@ $$\bar x=\frac1n\sum x_i,\qquad s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$$
 ~ Trung bình đã rời khỏi đám đông, trung vị không nhúc nhích. z-score dùng trung bình và độ lệch chuẩn, nên một giá trị rất lớn có thể tự che mình (**masking**).
 
 ## st-corr | Correlation is the angle between two columns | Tương quan là góc giữa hai cột
-Do two columns rise and fall together?
-~ Hai cột có cùng tăng cùng giảm không?
-One number between $-1$ and $1$ tells you:
-~ Một con số giữa $-1$ và $1$ cho bạn biết:
+Do two columns rise and fall together? The correlation $r$ answers with one number between $-1$ and $1$.
+~ Hai cột có cùng tăng cùng giảm không? Tương quan $r$ trả lời bằng một con số từ $-1$ tới $1$.
 $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
-- Center both columns.
-~ Trừ trung bình của cả hai cột.
-- Each column is then an arrow with $n$ entries, and $r$ is the cosine of the angle between them.
-~ Khi đó mỗi cột là một mũi tên có $n$ thành phần, và $r$ là cosin của góc giữa chúng.
-- Same direction: $r=1$.
-~ Cùng hướng: $r=1$.
-- Right angle: $r=0$.
-~ Vuông góc: $r=0$.
-- Covariance has the sign but awkward units.
-~ Hiệp phương sai (covariance) cho dấu nhưng đơn vị khó hiểu.
-- Dividing by both sds removes the units, so $-1\le r\le1$.
-~ Chia cho hai độ lệch chuẩn thì mất đơn vị, nên $-1\le r\le1$.
-- Three warnings: $r$ sees only **straight** lines (a perfect U can have $r=0$), one outlier can create it, and it says nothing about **cause**.
-~ Ba lưu ý: $r$ chỉ thấy quan hệ **thẳng** (hình chữ U hoàn hảo vẫn có thể có $r=0$), một outlier cũng có thể tạo ra nó, và nó không nói gì về **nguyên nhân**.
->h From products to $r$ ~ Từ các tích tới $r$
-#. For each row multiply the two distances from the mean, $(x_i-\bar x)(y_i-\bar y)$. The product is positive if both are above or both below average.
-~ Với mỗi dòng, nhân hai khoảng cách tới trung bình, $(x_i-\bar x)(y_i-\bar y)$. Tích dương nếu cả hai cùng trên hoặc cùng dưới trung bình.
-#. Add them and divide by $n-1$. This is the **covariance**.
-~ Cộng lại rồi chia cho $n-1$. Đó là **hiệp phương sai (covariance)**.
-#. Divide by $s_x$ and $s_y$. The factors $n-1$ cancel, and what remains is “dot product divided by both lengths”, that is $\cos\theta$. A cosine always lies between $-1$ and $1$.
-~ Chia cho $s_x$ và $s_y$. Các hệ số $n-1$ triệt tiêu, còn lại “tích vô hướng chia cho hai độ dài”, tức $\cos\theta$. Cosin luôn nằm giữa $-1$ và $1$.
->h What $r$ does and does not tell ~ $r$ cho biết và không cho biết điều gì
-- $r$ does not change if you switch from Celsius to Fahrenheit, or swap $x$ and $y$.
-~ $r$ không đổi nếu bạn chuyển từ độ C sang độ F, hay đổi chỗ $x$ và $y$.
-- It is **not** the slope: a flat line with little scatter can have $r=0.99$.
-~ Nó **không** phải độ dốc: một đường gần nằm ngang mà ít phân tán vẫn có $r=0.99$.
-- In a simple regression $r^2=R^2$, the explained share.
-~ Trong hồi quy đơn, $r^2=R^2$, phần giải thích được.
-- So $r=0.5$ explains only a quarter of the variation.
-~ Vậy $r=0.5$ chỉ giải thích một phần tư biến động.
->h Why it is not a cause ~ Vì sao nó không phải nguyên nhân
-- Three stories give the same $r$: $x$ causes $y$, $y$ causes $x$, or something else moves both.
-~ Ba câu chuyện cho cùng một $r$: $x$ gây ra $y$, $y$ gây ra $x$, hoặc thứ khác đẩy cả hai.
-- Ice cream and sunburn go together because of the sun.
-~ Kem và cháy nắng đi cùng nhau vì mặt trời.
-- Only an experiment with random assignment separates these stories.
-~ Chỉ thí nghiệm có gán ngẫu nhiên mới tách được các câu chuyện này.
-- **Always plot first**, because very different clouds can have the same $r$.
-~ **Luôn vẽ hình trước**, vì các đám mây điểm rất khác nhau có thể có cùng $r$.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** $x=(1,2,3)$ and $y=(2,4,3)$.
-~ **Tính tay.** $x=(1,2,3)$ và $y=(2,4,3)$.
-- Centered: $(-1,0,1)$ and $(-1,1,0)$.
-~ Sau khi trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$.
-- Dot product: $1+0+0=1$.
-~ Tích vô hướng: $1+0+0=1$.
-- Both lengths are $\sqrt2$.
-~ Cả hai độ dài là $\sqrt2$.
-- So $r=\dfrac1{\sqrt2\cdot\sqrt2}=0.5$, an angle of 60°.
-~ Vậy $r=\dfrac1{\sqrt2\cdot\sqrt2}=0.5$, góc 60°.
+| $r$ | The cloud | The two arrows |
+| near 1 | rising line | same direction [[ang 15]] |
+| near 0 | no linear pattern | right angle [[ang 90]] |
+| near $-1$ | falling line | opposite [[ang 165]] |
+~| $r$ | Đám mây điểm | Hai mũi tên |
+~| gần 1 | đường đi lên | cùng hướng [[ang 15]] |
+~| gần 0 | không có dạng thẳng | vuông góc [[ang 90]] |
+~| gần $-1$ | đường đi xuống | ngược nhau [[ang 165]] |
+>h Worked example: $x=(1,2,3)$, $y=(2,4,3)$ ~ Ví dụ tính tay: $x=(1,2,3)$, $y=(2,4,3)$
+#. Subtract the means: $(-1,0,1)$ and $(-1,1,0)$.
+~ Trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$.
+#. Dot product: 1. Both lengths: $\sqrt2$.
+~ Dot product: 1. Hai độ dài đều là $\sqrt2$.
+#. $r=\frac{1}{\sqrt2\sqrt2}=0.5$, an angle of 60°.
+~ $r=\frac{1}{\sqrt2\sqrt2}=0.5$, tức góc 60°.
+>h What $r$ won't tell you ~ Những điều $r$ không nói
+- **Curves.** A perfect U can have $r=0$, so plot first.
+~ **Đường cong.** Hình chữ U hoàn hảo vẫn có thể có $r=0$, nên vẽ ra trước đã.
+- **The slope.** A nearly flat line can have $r=0.99$.
+~ **Độ dốc.** Đường gần như nằm ngang vẫn có thể có $r=0.99$.
+- **The cause.** Ice cream and sunburn go together because of the sun.
+~ **Nguyên nhân.** Kem và cháy nắng đi cùng nhau là do trời nắng.
+- $r=0.5$ sounds like a lot, but $r^2$ is only 25% of the variation.
+~ $r=0.5$ nghe có vẻ nhiều, nhưng $r^2$ chỉ là 25% biến động.
+>v How do you get from covariance to a cosine? ~ Từ covariance ra cosine thế nào?
+#. Center both columns. Their dot product divided by $n-1$ is the covariance.
+~ Trừ trung bình ở cả hai cột. Dot product của chúng chia $n-1$ là covariance.
+#. Divide by $s_x$ and $s_y$. The $n-1$ cancels and you're left with dot product over both lengths.
+~ Chia cho $s_x$ và $s_y$. $n-1$ triệt tiêu, còn lại dot product chia cho hai độ dài.
 @fig corr
 @ok near(v.r,0,.03) ;; {r:0}
 >g Move $r$ until the two arrows form a right angle. What does the cloud look like now?
@@ -517,59 +361,40 @@ $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
 @see la-dot
 
 ## st-clt | Averages wobble less, and they become bell-shaped | Trung bình dao động ít hơn và có hình chuông
-Take a sample of size $n$, write down its mean, repeat.
-~ Lấy mẫu cỡ $n$, ghi lại trung bình, lặp lại.
-The means have their own spread, the **standard error**:
-~ Các trung bình có độ phân tán riêng, gọi là **sai số chuẩn (standard error)**:
+Take a sample, write down its mean, do it again. The means wobble far less than single values, and they form a bell.
+~ Lấy một mẫu, ghi trung bình, rồi làm lại. Các trung bình dao động ít hơn hẳn từng giá trị, và chúng tạo thành hình chuông.
 $$\text{SE}=\frac{s}{\sqrt n},\qquad \bar x\pm t^*\,\text{SE}$$
-- **Central limit theorem**: even if single values are very skewed, the means look like a bell when $n$ is large enough.
-~ **Định lý giới hạn trung tâm**: dù từng giá trị rất lệch, các trung bình vẫn có hình chuông khi $n$ đủ lớn.
-- The sd describes the **people**, the SE describes your **estimate**.
-~ Độ lệch chuẩn mô tả **từng cá thể**, SE mô tả **ước lượng** của bạn.
-- More data shrinks only the SE, and to halve it you need 4 times as much.
-~ Thêm dữ liệu chỉ làm nhỏ SE, và muốn giảm một nửa thì cần gấp 4 lần.
->h Why means are calmer ~ Vì sao trung bình bình ổn hơn
-- In a sample of 25 a few values are too high and a few too low.
-~ Trong mẫu 25 người, vài giá trị quá cao, vài giá trị quá thấp.
-- In the average they cancel in part.
-~ Khi lấy trung bình chúng triệt tiêu một phần.
-- The variance of the sum of $n$ independent values is $n\sigma^2$.
-~ Phương sai của tổng $n$ giá trị độc lập là $n\sigma^2$.
-- The mean divides the sum by $n$, so its variance is divided by $n^2$: $\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$.
-~ Trung bình chia tổng cho $n$, nên phương sai chia cho $n^2$: $\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n$.
-- Take the root, and there is the $\sqrt n$.
-~ Lấy căn, và $\sqrt n$ xuất hiện.
->h Why a bell? ~ Vì sao là hình chuông?
-- Think of dice.
-~ Hãy nghĩ tới xúc xắc.
-- One die: all results equally likely, a flat shape.
-~ Một con: mọi kết quả như nhau, hình phẳng.
-- Two dice: 7 has six ways, 2 only one, so there is a peak.
-~ Hai con: 7 có sáu cách, 2 chỉ một cách, nên có đỉnh.
-- With many dice there are countless ways to get a middle sum and hardly any to get an extreme one.
-~ Với nhiều con, có vô số cách ra tổng ở giữa và hầu như không cách nào ra tổng cực đoan.
-- This happens with **any** starting shape, as long as the variance is finite.
-~ Điều này xảy ra với **bất kỳ** hình dạng ban đầu nào, miễn phương sai hữu hạn.
-- How large $n$ must be depends on the skewness: often 30 is enough, for very skewed data you need more.
-~ $n$ cần lớn cỡ nào tùy độ lệch: thường 30 là đủ, dữ liệu rất lệch thì cần nhiều hơn.
->h Why $t^*$ and not 2? ~ Vì sao $t^*$ mà không phải 2?
-- We use $s$ in place of the unknown $\sigma$, and $s$ itself wobbles.
-~ Ta dùng $s$ thay cho $\sigma$ chưa biết, và bản thân $s$ cũng dao động.
-- The $t$ curve with $n-1$ df allows for this.
-~ Đường $t$ với $n-1$ df tính tới điều này.
-- For large $n$ it gives 1.96.
-~ Với $n$ lớn, nó cho 1.96.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** 25 students, mean 60, $s=10$.
-~ **Tính tay.** 25 sinh viên, trung bình 60, $s=10$.
-- SE $=10/\sqrt{25}=2$.
-~ SE $=10/\sqrt{25}=2$.
-- With $t^*=2.06$ (24 df) the interval is $60\pm4.1$, so from 55.9 to 64.1.
-~ Với $t^*=2.06$ (24 df), khoảng là $60\pm4.1$, tức từ 55.9 tới 64.1.
-- With 100 students the SE would be 1.
-~ Với 100 sinh viên thì SE là 1.
->trap “95% confident” is about the method: in 95 of 100 repetitions such an interval catches the truth. It does not say that 95% of the data lie inside.
-~ “Tin cậy 95%” nói về phương pháp: lặp lại 100 lần thì khoảng 95 lần khoảng này chứa giá trị thật. Nó không nói 95% dữ liệu nằm bên trong.
+| | sd $s$ | SE |
+| Describes | single people | your estimate of the mean |
+| With more data | stays about the same | shrinks, half for 4 times the data |
+~| | sd $s$ | SE |
+~| Mô tả | từng người | ước lượng trung bình của bạn |
+~| Thêm dữ liệu | gần như giữ nguyên | nhỏ đi, gấp 4 dữ liệu thì còn một nửa |
+>h Why a bell? ~ Vì sao ra hình chuông?
+- One die: flat, every face is equally likely.
+~ Một xúc xắc: phẳng, mặt nào cũng như nhau.
+- Two dice: 7 has six ways, 2 has one. A peak appears.
+~ Hai xúc xắc: tổng 7 có sáu cách, tổng 2 chỉ có một. Bắt đầu có đỉnh.
+- Many dice: middle sums have countless ways, extreme ones hardly any.
+~ Nhiều xúc xắc: tổng ở giữa có vô số cách, tổng cực đoan gần như không có.
+- That is the **central limit theorem**. It works for almost any starting shape, and $n=30$ is often enough unless the data are very skewed.
+~ Đó là **định lý giới hạn trung tâm (central limit theorem)**. Hình dạng ban đầu gần như thế nào cũng được, và $n=30$ thường là đủ trừ khi dữ liệu rất lệch.
+>h Worked example: 25 students, mean 60, $s=10$ ~ Ví dụ tính tay: 25 sinh viên, trung bình 60, $s=10$
+#. $\text{SE}=\frac{10}{\sqrt{25}}=2$.
+~ $\text{SE}=\frac{10}{\sqrt{25}}=2$.
+#. $t^*=2.06$ with 24 df, so the interval is $60\pm4.1$.
+~ $t^*=2.06$ với 24 df, nên khoảng là $60\pm4.1$.
+#. With 100 students the SE drops to 1.
+~ Có 100 sinh viên thì SE còn 1.
+- We use $t^*$ because $s$ is itself a guess of $\sigma$. For large $n$ it becomes 1.96.
+~ Dùng $t^*$ vì bản thân $s$ cũng chỉ là ước lượng của $\sigma$. $n$ lớn thì nó thành 1.96.
+>v Where does $\sqrt n$ come from? ~ $\sqrt n$ ở đâu ra?
+- A sum of $n$ independent values has variance $n\sigma^2$.
+~ Tổng của $n$ giá trị độc lập có phương sai $n\sigma^2$.
+- Dividing by $n$ divides the variance by $n^2$, which leaves $\frac{\sigma^2}n$. Take the root.
+~ Chia cho $n$ thì phương sai chia cho $n^2$, còn $\frac{\sigma^2}n$. Lấy căn là xong.
+>trap “95% confident” doesn't mean 95% of the students are in there. It means 95 of 100 such intervals catch the true mean.
+~ “Tin cậy 95%” không có nghĩa là 95% sinh viên nằm trong đó. Nó nghĩa là 100 khoảng kiểu này thì 95 khoảng bắt trúng trung bình thật.
 @fig clt
 @ok Math.round(v.n)>=25 ;; {n:25}
 >g Bring the standard error down to 2.
@@ -633,55 +458,43 @@ df["cups"] = df["cups"].fillna(med)
 ~ Cả hai đều giảm. Các điểm được điền nằm trên một đường ngang và giả vờ rằng ở đó không có biến động.
 
 ## cl-leak | Leakage: the test data whisper the answer | Rò rỉ: dữ liệu kiểm tra mách trước đáp án
-A test score is honest only if **nothing** was learned from the test rows.
-~ Điểm test chỉ trung thực nếu **không có gì** được học từ các dòng test.
-- **Data leakage**: something from the test rows gets into the training.
-~ **Rò rỉ dữ liệu (data leakage)**: có gì đó từ các dòng test lọt vào lúc train.
-- It is not only the model. A mean, a scale or a choice of columns can leak too.
-~ Không chỉ mô hình. Một trung bình, một thang đo hay việc chọn cột cũng có thể rò rỉ.
->h The honest order ~ Thứ tự trung thực
-#. Split first.
-~ Chia dữ liệu trước.
-#. `fit` on the training rows only.
-~ Chỉ `fit` trên các dòng train.
-#. `transform` both parts with the numbers of the training part.
-~ `transform` cả hai phần bằng các con số của phần train.
-- **Example.** Training mean 50, sd 10. A test value of 80 becomes $z=\frac{80-50}{10}=3$. The test mean is never used.
-~ **Ví dụ.** Trung bình train là 50, sd là 10. Giá trị test 80 thành $z=\frac{80-50}{10}=3$. Không bao giờ dùng trung bình của test.
+A test score only means something if the model learned **nothing** from the test rows. When something slips through, that's **data leakage**.
+~ Điểm test chỉ có ý nghĩa nếu mô hình **không học được gì** từ các dòng test. Có gì lọt qua thì gọi là **rò rỉ dữ liệu (data leakage)**.
+>f split first ~ chia trước | `fit` on training rows ~ `fit` trên dòng train | `transform` both parts ~ `transform` cả hai phần
+- It's not just the model. The mean you fill with, the scale and the choice of columns can leak too.
+~ Không chỉ mô hình. Trung bình dùng để điền, thang đo, cả việc chọn cột cũng rò rỉ được.
 >h `fit` or `transform`? ~ `fit` hay `transform`?
-| Command | What it does | Training rows | Test rows |
-| `fit` | **learns** numbers (mean, sd) | yes | **never** |
-| `transform` | **uses** these numbers | yes | yes |
-| `fit_transform` | both at once | yes | **never** |
-~| Lệnh | Nó làm gì | Dòng train | Dòng test |
-~|  | **học** các con số (trung bình, sd) | có | **không bao giờ** |
-~|  | **dùng** các con số đó | có | có |
-~|  | cả hai cùng lúc | có | **không bao giờ** |
->h Why does a tiny leak matter? ~ Vì sao rò rỉ một chút lại quan trọng?
-- The test set plays the role of the **future**.
-~ Tập test đóng vai **tương lai**.
-- You do not know the mean of future rows, so your model may not know it now.
-~ Bạn không biết trung bình của các dòng tương lai, nên giờ mô hình cũng không được biết.
-- With a leak the test score is **too good**, and the real result disappoints.
-~ Khi có rò rỉ, điểm test **quá đẹp**, còn kết quả thật thì thất vọng.
->h A pipeline does it for you ~ Pipeline làm việc này thay bạn
-- It fits every step again on the training folds, also inside cross validation.
-~ Nó fit lại mọi bước trên các fold train, kể cả bên trong cross validation.
+| | Does | Training rows | Test rows |
+| `fit` | **learns** a mean, an sd | yes | never |
+| `transform` | **uses** them | yes | yes |
+| `fit_transform` | both | yes | never |
+~| | Làm gì | Dòng train | Dòng test |
+~|  | **học** trung bình, sd | được | không bao giờ |
+~|  | **dùng** chúng | được | được |
+~|  | cả hai | được | không bao giờ |
+>h Worked example ~ Ví dụ tính tay
+Training rows have mean 50 and sd 10. A test row says 80.
+~ Dòng train có trung bình 50, sd 10. Một dòng test ghi 80.
+- $z=\frac{80-50}{10}=3$. The test mean never enters.
+~ $z=\frac{80-50}{10}=3$. Trung bình của test không hề xuất hiện.
+>h Let a pipeline handle it ~ Để pipeline lo
+It refits every step on the training folds, even inside cross validation.
+~ Nó fit lại từng bước trên các fold train, kể cả bên trong cross validation.
 ```
 pipe = make_pipeline(
     SimpleImputer(strategy="median"),
     StandardScaler(), Ridge())
 cross_val_score(pipe, X_train, y_train, cv=5)
 ```
->h Other leaks to look for ~ Các kiểu rò rỉ khác
-- **Too late**: a column that is known only after the event.
-~ **Quá muộn**: một cột chỉ biết được sau khi sự việc xảy ra.
-- **Same person** in training and test.
-~ **Cùng một người** nằm cả trong train và test.
-- **Shuffled time**: training on the future, testing on the past.
-~ **Xáo trộn thời gian**: train trên tương lai, test trên quá khứ.
->tip A result that is too good is usually a leak. Ask for every column: would I know it on the day of the prediction?
-~ Kết quả tốt quá mức thường là do rò rỉ. Với mỗi cột hãy hỏi: vào ngày dự đoán, tôi có biết nó không?
+>h Sneakier leaks ~ Những kiểu rò rỉ khó thấy hơn
+- a column you only know after the event
+~ một cột chỉ biết sau khi chuyện đã xảy ra
+- the same person in train and test
+~ cùng một người có cả trong train và test
+- shuffled dates, so the model learns from the future
+~ xáo trộn ngày, thế là mô hình học từ tương lai
+>tip Results too good to be true? Ask of every column: would I know this on the day I predict?
+~ Kết quả đẹp khó tin? Hỏi từng cột: đến ngày dự đoán mình có biết cái này không?
 @fig tables {o:{t:v=>{const x=[12,15,9,20,40,44],w=v.w>.5,tr=x.slice(0,4),z=w?x:tr,m=mean(z),s=Math.sqrt(ss(z)/(z.length-1));return[{title:w?'scaled with ALL rows':'scaled with the training rows',head:['row','part','cups','z'],rows:x.map((a,i)=>[i+1,i<4?'train':'test',a,((a-m)/s).toFixed(2)]),hl:(i,j)=>j===3?(w?'o':'g'):i<4&&j===1?'b':null}]}},v:{w:1},ctl:[['w','mean and sd from',0,1,1,['training rows','all rows']]],eq:v=>v.w>.5?R`\og{\text{the test rows look normal: they helped to set the scale}}`:R`\gd{\text{now you see that the test days are unusual}}`}
 @ok v.w<.5 ;; {w:0}
 >g Choose the honest way to standardize.
@@ -690,10 +503,8 @@ cross_val_score(pipe, X_train, y_train, cv=5)
 ~ Chỉ dùng số của phần train, các ngày test có $z$ trên 5. Đó là điều bất ngờ bạn cần thấy trước khi dùng thật.
 
 ## viz-choose | The types of the variables choose the chart | Kiểu biến quyết định loại biểu đồ
-Do not start with a chart type.
-~ Đừng bắt đầu từ loại biểu đồ.
-- Start with the question.
-~ Hãy bắt đầu từ câu hỏi.
+Start with your question. The chart follows from it.
+~ Bắt đầu từ câu hỏi. Biết hỏi gì là biết vẽ gì.
 | Question | Chart |
 | one number: what shape? | histogram |
 | one category: how many? | sorted bars |
@@ -708,33 +519,30 @@ Do not start with a chart type.
 ~| hai biến số cùng nhau | biểu đồ phân tán |
 ~| một số theo thời gian | đường |
 ~| cả một bảng số | bản đồ nhiệt |
-- **Bars must start at 0**, because we read their length.
-~ **Biểu đồ cột phải bắt đầu từ 0**, vì ta đọc độ dài của cột.
-- Lines and points need not.
-~ Đường và điểm thì không bắt buộc.
-- Write the message as the title: “Rain costs 4 cups a day”, not “Cups by weather”.
-~ Viết thông điệp làm tiêu đề: “Mưa làm mất 4 ly mỗi ngày”, không phải “Số ly theo thời tiết”.
->h Why some charts read better ~ Vì sao có biểu đồ dễ đọc hơn
-- The eye compares **positions on a common line** best, then lengths, then angles, and areas and colors worst.
-~ Mắt so sánh **vị trí trên cùng một trục** tốt nhất, rồi tới độ dài, rồi tới góc, còn diện tích và màu thì kém nhất.
-- That is why a dot plot or bars beat a pie: 23% and 26% are easy to tell apart as lengths and hard as angles.
-~ Vì vậy dot plot hay cột thắng biểu đồ tròn: 23% và 26% dễ phân biệt bằng độ dài nhưng khó bằng góc.
-- Use color for groups, not for exact amounts.
-~ Dùng màu cho nhóm, đừng dùng cho số lượng chính xác.
->h Which kind of variable is it? ~ Biến này thuộc loại nào?
-#. **Numerical**: you can compute with it. Continuous (height) or counted (number of cups).
-~ **Số**: tính toán được với nó. Liên tục (chiều cao) hoặc đếm được (số cốc).
-#. **Categorical**: names of groups, with an order (small, medium, large) or without (color). A zip code looks like a number, but it is a name.
-~ **Phân loại**: tên các nhóm, có thứ tự (nhỏ, vừa, lớn) hoặc không (màu). Mã zip trông như số nhưng là một cái tên.
->h How to read a box plot ~ Đọc box plot thế nào
-- The box goes from $Q_1$ to $Q_3$, so it holds the middle half.
-~ Hộp đi từ $Q_1$ tới $Q_3$, nên chứa một nửa ở giữa.
-- The line inside is the median.
-~ Vạch bên trong là trung vị.
-- The whiskers reach to the last values inside the fences, points beyond them are drawn alone.
-~ Râu kéo tới giá trị cuối cùng còn nằm trong hàng rào, các điểm vượt ra ngoài được vẽ riêng.
-- It hides the number of values and any double peak, so for small groups show the points themselves.
-~ Nó che mất số lượng giá trị và mọi đỉnh kép, nên với nhóm nhỏ hãy vẽ chính các điểm.
+>h Making it honest and easy ~ Vẽ cho trung thực và dễ đọc
+- Bars start at 0, because we read their length. Lines and points don't have to.
+~ Cột phải bắt đầu từ 0 vì ta đọc độ dài của nó. Đường và điểm thì không cần.
+- Put the finding in the title: “Rain costs 4 cups a day”.
+~ Viết điều phát hiện được lên tiêu đề: “Mưa làm mất 4 cốc mỗi ngày”.
+- Skip pie charts. 23% and 26% are easy to tell apart as bars, hard as slices.
+~ Bỏ biểu đồ tròn đi. 23% và 26% nhìn cột là thấy khác, nhìn miếng bánh thì khó.
+- Color is for groups. It's bad at showing exact amounts.
+~ Màu dùng để phân nhóm. Nó thể hiện con số chính xác rất dở.
+>h Reading a box plot ~ Đọc box plot
+| Part | Shows |
+| box | $Q_1$ to $Q_3$, the middle half |
+| line inside | median |
+| whiskers | last values inside the fences |
+| single points | beyond the fences |
+~| Phần | Cho biết |
+~| hộp | từ $Q_1$ tới $Q_3$, một nửa ở giữa |
+~| vạch bên trong | trung vị |
+~| râu | các giá trị cuối còn trong rào |
+~| điểm lẻ | nằm ngoài rào |
+- It hides how many values there are, and any second peak. For small groups, draw the points.
+~ Nó giấu mất số lượng giá trị và đỉnh thứ hai nếu có. Nhóm nhỏ thì vẽ luôn các điểm.
+>trap A zip code looks like a number, but it's a name. Averages of names make no sense.
+~ Mã bưu điện trông như số nhưng thật ra là tên. Lấy trung bình của tên thì vô nghĩa.
 @fig bars {o:{y:v=>[Math.round(v.z),17],b:v=>[['\\text{dry}',15.67,0,'15.7'],['\\text{rain}',11.5,1,'11.5']]},v:{z:11},ctl:[['z','axis starts at',0,11,1]],eq:v=>{const z=Math.round(v.z);return R`\text{true ratio }1.36\qquad\text{the bars show }\gd{${n((15.67-z)/(11.5-z))}}`}}
 @ok v.z<.5 ;; {z:0}
 >g Make the chart honest.
@@ -743,45 +551,31 @@ Do not start with a chart type.
 ~ Bắt đầu từ 11 thì cột ngày khô trông cao gấp 9 lần. Thực ra hai số chỉ chênh 36%.
 
 ## viz-hist | A histogram depends on its bins | Histogram phụ thuộc vào số cột
-A histogram cuts the axis into bins and counts.
-~ Histogram cắt trục thành các khoảng (bin) rồi đếm.
-- Too few bins hide the shape, too many show only noise.
-~ Quá ít bin thì giấu mất hình dạng, quá nhiều thì chỉ thấy nhiễu.
-- Try several before you say anything about the shape.
-~ Hãy thử vài số trước khi kết luận về hình dạng.
-- **Two hills** often mean two groups mixed together: weekdays and weekends.
-~ **Hai ngọn đồi** thường là hai nhóm trộn lẫn: ngày thường và cuối tuần.
-- **A long tail to the right** (incomes, prices, waiting times) pulls the mean above the median.
-~ **Đuôi dài bên phải** (thu nhập, giá, thời gian chờ) kéo trung bình cao hơn trung vị.
-- A logarithm often makes it symmetric.
-~ Lấy logarit thường làm nó đối xứng.
->h How it is made ~ Nó được làm thế nào
-#. Cut the axis into intervals of equal width, the **bins**.
-~ Cắt trục thành các khoảng rộng bằng nhau, gọi là **bin**.
-#. Count how many values fall into each bin.
-~ Đếm xem bao nhiêu giá trị rơi vào mỗi bin.
-#. Draw a bar over each bin with this height. The bars touch, because the axis is a number line. In a bar chart of categories they do not.
-~ Vẽ cột trên mỗi bin với chiều cao đó. Các cột chạm nhau vì trục là trục số. Với biểu đồ cột của các nhóm thì không.
-- With `density=True` the **areas** add up to 1.
-~ Với `density=True`, **diện tích** cộng lại bằng 1.
-- Then two groups of different size can be compared.
-~ Khi đó so được hai nhóm có cỡ khác nhau.
->h What to look for ~ Cần nhìn gì
-- Center: where is the bulk?
-~ Tâm: phần lớn nằm ở đâu?
-- Spread: how wide?
-~ Độ rộng: rộng cỡ nào?
-- Shape: symmetric or with a tail, one hill or two?
-~ Hình dạng: đối xứng hay có đuôi, một ngọn hay hai ngọn?
-- Oddities: gaps, single values far away, a suspicious tower at 0 or at 999 that is really a code for “missing”.
-~ Điều lạ: khoảng trống, giá trị lẻ loi ở xa, một cột cao đáng ngờ ở 0 hay 999 mà thật ra là mã cho “thiếu”.
-- Very wide bins can melt two hills into one, very narrow ones turn luck into hills.
-~ Bin quá rộng có thể làm hai ngọn tan thành một, bin quá hẹp biến may rủi thành các ngọn.
-- A shape you can believe survives a change of the bin width.
-~ Hình dạng đáng tin là hình dạng vẫn còn khi bạn đổi độ rộng bin.
+Cut the axis into bins, count, draw a bar for each. The number of bins changes what you see.
+~ Cắt trục thành các khoảng (bin), đếm, mỗi khoảng vẽ một cột. Số khoảng khác nhau thì hình nhìn cũng khác.
+| Bins | Effect |
+| too few | two hills melt into one |
+| too many | luck looks like hills |
+~| Số khoảng | Hậu quả |
+~| quá ít | hai ngọn đồi nhập làm một |
+~| quá nhiều | may rủi trông như đồi |
+- Trust a shape only if it survives a change of bin width.
+~ Chỉ tin một hình dạng nếu đổi độ rộng khoảng mà nó vẫn còn.
+>h What are you seeing? ~ Bạn đang thấy gì?
+| You see | Probably |
+| two hills | two groups mixed, like weekdays and weekends |
+| long tail to the right | incomes, prices, waiting times. The mean sits above the median, and a log often helps |
+| a tower at 0 or 999 | a code for “missing” |
+~| Bạn thấy | Có lẽ là |
+~| hai ngọn đồi | hai nhóm trộn lẫn, như ngày thường và cuối tuần |
+~| đuôi dài bên phải | thu nhập, giá cả, thời gian chờ. Trung bình cao hơn trung vị, lấy log thường đỡ |
+~| một cột cao ở 0 hoặc 999 | mã ghi cho “bị thiếu” |
+- Comparing groups of different size? Use `density=True`, then each area adds up to 1.
+~ So các nhóm khác cỡ? Dùng `density=True` để diện tích mỗi nhóm bằng 1.
 @fig hist {o:{x:[0,100],k:'two'},v:{b:4}}
 @ok v.b>=9&&v.b<=20 ;; {b:12}
 >g Find a number of bins that shows both groups clearly.
 ~ Tìm số bin cho thấy rõ cả hai nhóm.
 >w With 3 or 4 bins the two groups melt together. A box plot would hide them completely.
 ~ Với 3 hay 4 bin, hai nhóm nhòe vào nhau. Box plot thì giấu chúng hoàn toàn.
+
