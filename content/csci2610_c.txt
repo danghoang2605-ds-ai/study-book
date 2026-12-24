@@ -73,13 +73,13 @@ Any truth table can be written with $\neg,\land,\lor$ alone. That's why a comput
 ~ Dòng đúng TF, FT: $(p\land\neg q)\lor(\neg p\land q)$
 #. False rows TT, FF: $(\neg p\lor\neg q)\land(p\lor q)$
 ~ Dòng sai TT, FF: $(\neg p\lor\neg q)\land(p\lor q)$
-- In CNF the signs turn around. Row TT gives $\neg p\lor\neg q$, because only that row makes it false.
-~ Trong CNF dấu bị đảo. Dòng TT cho $\neg p\lor\neg q$, vì chỉ dòng đó làm nó sai.
 >h Words from circuits ~ Từ dùng trong mạch điện
 - 1 is true, 0 is false. **Boolean algebra** writes $xy$ for and, $x+y$ for or, $\overline x$ for not.
 ~ 1 là đúng, 0 là sai. **Đại số Boole** viết $xy$ cho and, $x+y$ cho or, $\overline x$ cho not.
 - $\{\neg,\land,\lor\}$ is **functionally complete**. NAND (“not both”) alone is too.
 ~ $\{\neg,\land,\lor\}$ là **đầy đủ (functionally complete)**. Riêng NAND (“không phải cả hai”) cũng vậy.
+>trap For the CNF, flip the signs. Row TT gives $\neg p\lor\neg q$, because that block is false in row TT and nowhere else.
+~ Viết CNF thì nhớ đảo dấu. Dòng TT cho $\neg p\lor\neg q$, vì khối này chỉ sai đúng ở dòng TT.
 @fig circ
 @ok SCENES.circ.val(v,o,'f')===1&&Math.round(v.s[0])===0 ;; {s:[0,0,1]}
 >g Switch the lamp on while $p$ stays off.
@@ -122,8 +122,8 @@ An argument is **valid** if the conclusion is true in every row where all premis
 >h With quantifiers ~ Khi có lượng từ
 - From $\forall x\,P(x)$ you may use $P(c)$ for any $c$.
 ~ Từ $\forall x\,P(x)$ được dùng $P(c)$ với $c$ bất kỳ.
-- From $\exists x\,P(x)$ you may name **one** object, with a **new** letter.
-~ Từ $\exists x\,P(x)$ được đặt tên cho **một** vật, bằng chữ cái **mới**.
+>trap From $\exists x\,P(x)$ you may name **one** object, with a **new** letter. The $c$ for $P$ and the $c$ for $Q$ may be different objects.
+~ Từ $\exists x\,P(x)$ bạn được đặt tên cho **một** đối tượng, bằng một chữ **mới**. Cái $c$ của $P$ và cái $c$ của $Q$ có thể là hai thứ khác nhau.
 @fig truth {o:{v:['p','q'],c:[['p\\to q',(p,q)=>!p||q],['\\text{premise }q',(p,q)=>q,2.3],['\\text{conclusion }p',(p,q)=>p,2.7]]},eq:v=>['\\text{premises true, conclusion true: no objection}','\\text{the premise }q\\text{ is false: this row does not count}','\\og{\\text{premises true, conclusion false: the argument is invalid}}','\\text{the premise }q\\text{ is false: this row does not count}'][Math.round(v.r)]}
 @ok v.r===2 ;; {r:2}
 >g “$p\to q$ and $q$, so $p$.” Tap the row that destroys this argument.
@@ -180,6 +180,10 @@ Go through the elements one by one: in or out? With $n$ elements that's $2\cdot2
 - The set of all subsets is the **power set** $\mathcal P(S)$.
 ~ Tập của mọi tập con gọi là **tập lũy thừa (power set)** $\mathcal P(S)$.
 $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
+>h Worked example: $S=\{1,\{2\}\}$ ~ Ví dụ: $S=\{1,\{2\}\}$
+- Two elements: the number 1, and the **set** $\{2\}$. So there are $2^2=4$ subsets:
+~ Hai phần tử: số 1, và **tập** $\{2\}$. Vậy có $2^2=4$ tập con:
+$$\varnothing,\quad\{1\},\quad\{\{2\}\},\quad\{1,\{2\}\}$$
 >h Subsets are bit strings ~ Tập con là chuỗi bit
 | $a\,b\,c$ | Subset of $\{a,b,c\}$ |
 | 000 | $\varnothing$ |
@@ -197,8 +201,8 @@ $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
 - $\varnothing$ has 0 elements, $\{\varnothing\}$ has 1. An empty box, and a box with an empty box in it.
 ~ $\varnothing$ có 0 phần tử, $\{\varnothing\}$ có 1. Một cái hộp rỗng, và một cái hộp chứa hộp rỗng.
 >h Cartesian product $A\times B$ ~ Tích Descartes $A\times B$
-- All pairs $(a,b)$, like the cells of a table: $|A\times B|=|A|\cdot|B|$.
-~ Mọi cặp $(a,b)$, như các ô của bảng: $|A\times B|=|A|\cdot|B|$.
+- All pairs $(a,b)$, like the cells of a table: $|A\times B|=|A|\cdot|B|$. Two shirts and three pairs of pants make 6 outfits.
+~ Mọi cặp $(a,b)$, như các ô của một bảng: $|A\times B|=|A|\cdot|B|$. Hai áo và ba quần cho 6 bộ đồ.
 - In a pair the order counts: $(a,b)\ne(b,a)$.
 ~ Trong cặp thì thứ tự có tính: $(a,b)\ne(b,a)$.
 >trap The elements of $\mathcal P(S)$ are **sets**. Write $\{a\}\in\mathcal P(S)$, not $a\in\mathcal P(S)$.
@@ -238,6 +242,8 @@ $$(f\circ g)(x)=f(g(x))$$
 ~|  |  |
 - The **identity** $\text{id}(x)=x$ changes nothing: $f\circ\text{id}=f$, and $f\circ f^{-1}=\text{id}$.
 ~ **Hàm đồng nhất (identity)** $\text{id}(x)=x$ không đổi gì: $f\circ\text{id}=f$, và $f\circ f^{-1}=\text{id}$.
+>trap $f^{-1}(x)$ isn't $\frac1{f(x)}$. For $f(x)=3x-2$ the inverse sends 4 back to 2, while $\frac1{f(4)}=\frac1{10}$.
+~ $f^{-1}(x)$ không phải $\frac1{f(x)}$. Với $f(x)=3x-2$, hàm ngược đưa 4 về 2, còn $\frac1{f(4)}=\frac1{10}$.
 @fig comp
 @ok v.i===2 ;; {i:2}
 >g Which element of $A$ ends at $x$, but not through $b$? Follow it.
@@ -401,6 +407,8 @@ $$a\oplus k\oplus k=a$$
 ~ $k\oplus k=0$ ở mọi cột, và $a\oplus0=a$.
 - So one key locks and unlocks a message.
 ~ Nên một chìa khóa vừa khóa vừa mở được tin nhắn.
+>trap In Python `2 ^ 3` is XOR and gives 1. A power is `2 ** 3`.
+~ Trong Python `2 ^ 3` là XOR và ra 1. Lũy thừa là `2 ** 3`.
 >h Same thing with sets ~ Với tập hợp cũng vậy
 - AND is $\cap$, OR is $\cup$, XOR is “in one but not both”.
 ~ AND là $\cap$, OR là $\cup$, XOR là “thuộc đúng một trong hai”.
@@ -436,6 +444,8 @@ $$360=2^3\cdot3^2\cdot5$$
 >v Why are there infinitely many primes? ~ Vì sao có vô hạn số nguyên tố?
 - Suppose $p_1,\dots,p_k$ were all. $p_1p_2\cdots p_k+1$ leaves remainder 1 for each of them, so it has a new prime factor.
 ~ Giả sử $p_1,\dots,p_k$ là tất cả. $p_1p_2\cdots p_k+1$ chia cho số nào cũng dư 1, nên nó có thừa số nguyên tố mới.
+>trap 1 isn't prime. Otherwise $6=2\cdot3=1\cdot2\cdot3$ would have many factorizations, and “exactly one way” would fail.
+~ 1 không phải số nguyên tố. Nếu phải thì $6=2\cdot3=1\cdot2\cdot3$ có nhiều cách phân tích, và “đúng một cách” không còn đúng.
 @fig sieve
 @ok v.i===4 ;; {i:4}
 >g Cross out multiples until only primes are left.
@@ -493,6 +503,8 @@ $$x\equiv\bar a\,b\pmod m$$
 >v Why only one solution mod 35? ~ Vì sao chỉ có một nghiệm mod 35?
 - Two solutions differ by a multiple of 5 and of 7, so by a multiple of 35. In the table every number from 0 to 34 has its own cell.
 ~ Hai nghiệm cách nhau một bội của 5 và của 7, tức bội của 35. Trong bảng, mỗi số từ 0 tới 34 có một ô riêng.
+>trap Check first that the moduli share no factor. $x\equiv1\pmod4$ and $x\equiv2\pmod6$ would be odd and even at once.
+~ Xem trước các modulo có chung ước không. $x\equiv1\pmod4$ và $x\equiv2\pmod6$ thì $x$ vừa lẻ vừa chẵn, không thể có.
 @fig tables {o:{t:v=>{const m=Math.round(v.n),r=[0,1,2,3,4].map(a=>[a,...[0,1,2,3,4,5,6].map(b=>{for(let x=0;x<=m;x++)if(x%5===a&&x%7===b)return x;return''})]);return[{title:'rows: x mod 5, columns: x mod 7',head:['','0','1','2','3','4','5','6'],rows:r,w:Array(8).fill(4.6),hl:(i,j)=>!j?null:i===m%5&&j-1===m%7?'g':r[i][j]!==''?'b':null}]}},v:{n:6},ctl:[['n','$x$',0,34,1]],eq:v=>{const m=Math.round(v.n);return R`${m}\equiv\gd{${m%5}}\pmod5\qquad${m}\equiv\gd{${m%7}}\pmod7`}}
 @ok Math.round(v.n)===17 ;; {n:17}
 >g Find the number with remainder 2 mod 5 and remainder 3 mod 7.

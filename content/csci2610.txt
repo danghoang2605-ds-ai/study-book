@@ -23,6 +23,8 @@ $$p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p$$
 ~| **phản đảo (contrapositive)** $\neg q\to\neg p$ | không có ô, vậy không mưa | có |
 ~| **đảo (converse)** $q\to p$ | có ô, vậy trời mưa | không |
 ~| **phản (inverse)** $\neg p\to\neg q$ | không mưa, vậy không có ô | không |
+- “Ends in 0, so divisible by 5” is true. Turn it around and it's false: 15.
+~ “Tận cùng là 0 thì chia hết cho 5” là đúng. Đảo ngược lại thì sai: số 15.
 >h The other signs ~ Các ký hiệu khác
 - A **proposition** is a sentence that's true or false: “7 is prime”. “Come here!” isn't one.
 ~ **Mệnh đề (proposition)** là câu đúng hoặc sai: “7 là số nguyên tố”. “Lại đây!” thì không phải.
@@ -76,11 +78,13 @@ $\forall$ means “for all”, $\exists$ means “there is”. These **quantifie
 ~| Câu | Ký hiệu |
 ~| sinh viên nào học cũng đậu |  |
 ~| có sinh viên học và đậu |  |
->h Swap the partners and it breaks ~ Đổi cặp là hỏng
-- $\forall x\,(S\land P)$ claims that everybody studies.
-~ $\forall x\,(S\land P)$ khẳng định ai cũng học.
-- $\exists x\,(S\to P)$ is already true because of one lazy person.
-~ $\exists x\,(S\to P)$ đúng ngay chỉ vì có một người lười.
+>h Worked example: “Every student has a friend who speaks French” ~ Ví dụ: “Sinh viên nào cũng có một người bạn nói tiếng Pháp”
+#. every student: $\forall x\,(S(x)\to\ \dots\ )$
+~ sinh viên nào cũng: $\forall x\,(S(x)\to\ \dots\ )$
+#. has a friend who: $\exists y\,(B(x,y)\land\ \dots\ )$
+~ có một người bạn mà: $\exists y\,(B(x,y)\land\ \dots\ )$
+#. together: $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$
+~ ghép lại: $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$
 >h Order matters ~ Thứ tự quan trọng
 | For integers | Read it as | |
 | $\forall x\,\exists y\,(x+y=0)$ | see $x$, then pick $y$ | true |
@@ -106,6 +110,8 @@ $\forall$ means “for all”, $\exists$ means “there is”. These **quantifie
 ~| $q$ trừ khi $p$ |  |
 ~| $p$ là điều kiện đủ của $q$ |  |
 ~| $p$ là điều kiện cần của $q$ |  |
+>trap Swap the partners and it breaks. $\forall x\,(S\land P)$ claims that everybody studies. $\exists x\,(S\to P)$ is true because of one lazy person.
+~ Đổi chỗ hai dấu là hỏng. $\forall x\,(S\land P)$ nói rằng ai cũng học bài. $\exists x\,(S\to P)$ thì chỉ cần một người lười là đúng.
 @fig quant
 @ok (()=>{const q=SCENES.quant.is(v,o);return q.r.every(Boolean)&&!q.c.some(Boolean)})() ;; {m:[1,0,0,0,1,0,0,0,1]}
 >g Change the cells until the first statement is true and the second is false.
@@ -275,6 +281,8 @@ $$\sum(a_k+b_k)=\sum a_k+\sum b_k,\qquad \sum c\,a_k=c\sum a_k$$
 >v Why $\frac{n(n+1)}2$? ~ Vì sao là $\frac{n(n+1)}2$?
 - Write $1+2+\dots+n$ and below it $n+\dots+2+1$. Each of the $n$ columns adds up to $n+1$, so twice the sum is $n(n+1)$.
 ~ Viết $1+2+\dots+n$ và bên dưới là $n+\dots+2+1$. Mỗi cột trong $n$ cột cộng lại bằng $n+1$, nên hai lần tổng là $n(n+1)$.
+>trap The third formula starts at $k=0$. For $2+4+8$ take away the first term: $(2^4-1)-1=14$.
+~ Công thức thứ ba bắt đầu từ $k=0$. Với $2+4+8$ thì bỏ đi số hạng đầu: $(2^4-1)-1=14$.
 @fig bars {o:{y:v=>[0,v.n+1.8],b:v=>[...Array(Math.round(v.n))].map((_,i)=>v.t>.5?[String(i+1),i+1,0,'',[v.n-i,2]]:[String(i+1),i+1,0])},v:{n:6,t:0},ctl:[['n','$n$',2,12,1],['t','add a second copy',0,1,1,['no','yes']]],eq:v=>{const m=Math.round(v.n);return v.t>.5?R`2S=${m}\cdot${m+1}\quad\Rightarrow\quad S=\gd{${m*(m+1)/2}}`:R`S=1+2+\dots+${m}`}}
 
 ## d2-count | Two infinite sets can have the same size | Hai tập vô hạn có thể cùng kích thước
@@ -290,6 +298,13 @@ Two infinite sets have the same size if there's a bijection between them.
 ~| số nguyên | có |  |
 ~| phân số | có | đi chéo trong bảng các $\frac pq$ |
 ~| số thực | **không** | mẹo đường chéo của Cantor |
+>h Worked example: as many even numbers as numbers ~ Ví dụ: số chẵn nhiều bằng số tự nhiên
+| $n$ | 1 | 2 | 3 | 4 | … |
+| $2n$ | 2 | 4 | 6 | 8 | … |
+~| $n$ | | | | | |
+~|  | | | | | |
+- $f(n)=2n$ hits every even number exactly once. That's a bijection, so both sets have the same size.
+~ $f(n)=2n$ trúng mỗi số chẵn đúng một lần. Đó là song ánh, nên hai tập có cùng kích thước.
 >h Cantor's trick ~ Mẹo của Cantor
 #. Somebody hands you a “complete” list of real numbers.
 ~ Ai đó đưa bạn danh sách số thực “đầy đủ”.
@@ -306,6 +321,8 @@ Two infinite sets have the same size if there's a bijection between them.
 ~ Gộp hai tập đếm được vẫn đếm được: lấy luân phiên.
 - The order of the list can be strange, as long as every element has a position.
 ~ Thứ tự trong danh sách kỳ cục cũng được, miễn phần tử nào cũng có vị trí.
+>trap With infinite sets, a part can be as large as the whole. That never happens with finite ones.
+~ Với tập vô hạn, một phần có thể lớn bằng cả tập. Tập hữu hạn thì không bao giờ có chuyện đó.
 @fig tables {o:{t:v=>[{title:'the list',head:['','d1','d2','d3','d4','d5'],rows:[['x1',5,1,4,0,9],['x2',3,3,3,3,3],['x3',7,1,8,2,8],['x4',0,0,0,0,0],['x5',2,7,1,8,2]],hl:(i,j)=>j===i+1&&i<v.k?'g':null}]},v:{k:0},ctl:[['k','digits built',0,5,1]],eq:v=>{const d=[5,3,8,0,2],k=Math.round(v.k);return R`\text{new number: }0.\gd{${d.slice(0,k).map(x=>x===4?5:4).join('')||R`\,?`}}\dots`}}
 
 ## d2-prac | Practice | Luyện tập
@@ -360,6 +377,8 @@ $$|f(x)|\le C\,|g(x)|\quad\text{for all }x>k$$
 ~ $x$ là $O(x^2)$ thì đúng nhưng phí, như “tôi có nhiều nhất một triệu đô”. Biết chính xác thì dùng $\Theta$.
 - A polynomial of degree $d$ is $\Theta(x^d)$.
 ~ Đa thức bậc $d$ là $\Theta(x^d)$.
+>trap “It takes at least $O(n^2)$ steps” says nothing, because $O$ is only an upper limit. Say $\Omega(n^2)$.
+~ “Nó cần ít nhất $O(n^2)$ bước” chẳng nói lên gì, vì $O$ chỉ là giới hạn trên. Hãy nói $\Omega(n^2)$.
 @fig curve {v:{C:3,k:1},ctl:[['C','$C$',1,8,.5],['k','$k$',0,10,.5]],o:{x:[0,12],y:[0,400],xl:'x',f:[x=>x*x+10*x+20,(x,v)=>v.C*x*x],c:[1,0],lab:[()=>[R`\og{f=x^2+10x+20}`,9.8,120,'',0,0],v=>[R`\bl{C\,g(x)}`,Math.min(11,Math.sqrt(330/v.C)),330,'',-34,0]],under:(p,F,v)=>p.ln([F.X(v.k),F.t],[F.X(v.k),F.m],GD,2.6,'6 5')},eq:v=>{const c=v.C-1,r=c>0?(10+Math.sqrt(100+80*c))/(2*c):Infinity;return v.k>=r-.001?R`\gd{\text{works: }f(x)\le ${n(v.C)}x^2\text{ for all }x>${n(v.k)}}`:R`\og{\text{not yet: }f\text{ is above for some }x>${n(v.k)}}`}}
 @ok v.C>1&&v.k>=(10+Math.sqrt(100+80*(v.C-1)))/(2*(v.C-1))-.001 ;; {C:4,k:5}
 >g Find witnesses $C$ and $k$ for $x^2+10x+20=O(x^2)$.
@@ -381,11 +400,17 @@ $$1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n!$$
 ~| vòng lặp trong vòng lặp | nhân |
 ~| chia đôi tới khi còn 1 | $\log_2n$ vòng |
 ~| tổng nhiều số hạng | cái lớn nhất thắng |
->h Worked example: $n=1000$ ~ Ví dụ: $n=1000$
-- A double loop, then a single one: $1\,000\,000+1000$ steps. The single loop hardly counts: $\Theta(n^2)$.
-~ Vòng lặp kép rồi một vòng đơn: $1\,000\,000+1000$ bước. Vòng đơn gần như không đáng gì: $\Theta(n^2)$.
-- Sorting with $n\log_2n$ takes only about $10\,000$.
-~ Sắp xếp với $n\log_2n$ chỉ khoảng $10\,000$.
+>h Worked example: read the code ~ Ví dụ: đọc code
+```
+for i in range(n):    # n times
+    j = 1
+    while j < n:      # log n times
+        j = 2 * j
+```
+- Inside each other, so multiply: $\Theta(n\log n)$.
+~ Vòng này nằm trong vòng kia nên nhân: $\Theta(n\log n)$.
+- A second loop after it adds only $n$ steps. The largest wins, so nothing changes.
+~ Thêm một vòng nữa phía sau chỉ cộng $n$ bước. Số lớn nhất thắng, nên không đổi gì.
 >h Methods to know ~ Các thuật toán cần biết
 | Method | Worst case |
 | linear search | $\Theta(n)$ |
@@ -415,6 +440,8 @@ $$1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n!$$
 ~ `for i in range(n): for j in range(i):` chạy $0+1+\dots+(n-1)=\frac{n(n-1)}2$ lần. Vẫn là $\Theta(n^2)$.
 - After $j$ halvings $n/2^j$ is left. It's 1 when $j=\log_2n$. The base doesn't matter in $\Theta$.
 ~ Sau $j$ lần chia đôi còn $n/2^j$. Nó bằng 1 khi $j=\log_2n$. Trong $\Theta$ cơ số nào cũng được.
+>trap A loop inside a loop isn't always $n^2$. Ask how often the inner one really runs.
+~ Vòng lặp lồng nhau không phải lúc nào cũng là $n^2$. Hãy hỏi vòng trong thật sự chạy mấy lần.
 @fig curve {v:{n:4},ctl:[['n','$n$',1,20,1]],o:{x:[1,20],y:[0,100],xl:'n',f:[x=>x*Math.log2(x),x=>x*x,x=>2**x,x=>x],c:[0,2,1,3],lab:[()=>[R`\bl{n\log_2n}`,17,69,'',-30,-12],()=>[R`\gd{n^2}`,9,81,'',22,0],()=>[R`\og{2^n}`,6.4,84,'',-20,0],()=>['n',18,18,'',0,14]],dots:v=>[[v.n,v.n*Math.log2(v.n),0],[v.n,v.n*v.n,2],[v.n,2**v.n,1],[v.n,v.n,3]]},eq:v=>{const m=Math.round(v.n);return R`n=${m}:\quad n\log_2n=${Math.round(m*Math.log2(m))}\quad n^2=\gd{${m*m}}\quad 2^n=\og{${2**m}}`}}
 
 ## d3-binary | Binary search throws away half each time | Tìm kiếm nhị phân bỏ đi một nửa mỗi lần
@@ -423,6 +450,17 @@ Look at the middle of a **sorted** list and throw away the half that can't conta
 >q Middle element? ~ Phần tử giữa? | too small ~ nhỏ quá :: drop the left half ~ bỏ nửa trái | equal ~ bằng :: found ~ tìm thấy | too large ~ lớn quá :: drop the right half ~ bỏ nửa phải
 - After $j$ looks at most $n/2^j$ elements are left, so $\log_2n$ looks are enough. A million elements: 20 looks.
 ~ Sau $j$ lần nhìn còn nhiều nhất $n/2^j$ phần tử, nên $\log_2n$ lần là đủ. Một triệu phần tử: 20 lần.
+>h Worked example: find 25 ~ Ví dụ tính tay: tìm số 25
+In the list 3, 8, 12, 17, 25, 31, 40, places 1 to 7:
+~ Trong dãy 3, 8, 12, 17, 25, 31, 40, vị trí 1 tới 7:
+| `low` | `high` | middle | there | so |
+| 1 | 7 | 4 | 17 | go right |
+| 5 | 7 | 6 | 31 | go left |
+| 5 | 5 | 5 | 25 | found |
+~|  |  | giữa | ở đó | nên |
+~|  |  |  |  | sang phải |
+~|  |  |  |  | sang trái |
+~|  |  |  |  | tìm thấy |
 >h Why it never loses the number ~ Vì sao không bao giờ bỏ sót
 - One sentence stays true the whole time: “if it's in the list, it's between `low` and `high`.” That's a **loop invariant**.
 ~ Có một câu luôn đúng suốt quá trình: “nếu nó có trong danh sách thì nó nằm giữa `low` và `high`.” Đó là **bất biến vòng lặp (loop invariant)**.
@@ -499,6 +537,8 @@ On a clock with $m$ hours only the remainder counts. $a\equiv b\pmod m$ (“$a$ 
 >v Why every hour? ~ Vì sao ghé được mọi giờ?
 - If two jumps $ia$ and $ja$ met, $m$ would divide $(i-j)a$, so also $i-j$. But $i-j$ is smaller than $m$. So all $m$ jumps land apart.
 ~ Nếu hai bước $ia$ và $ja$ trùng nhau thì $m$ chia hết $(i-j)a$, tức chia hết $i-j$. Mà $i-j$ nhỏ hơn $m$. Vậy $m$ bước rơi vào $m$ giờ khác nhau.
+>trap Python gives `-11 % 3 = 1`, like in math. C and Java give $-2$. Add $m$ once to repair it.
+~ Python cho `-11 % 3 = 1`, giống trong toán. C và Java cho $-2$. Cộng thêm $m$ một lần là sửa được.
 @fig clock {v:{m:7,a:3,k:2}}
 @ok Math.round(v.a)===3&&Math.round(v.m)===7&&mod(3*Math.round(v.k),7)===1 ;; {a:3,m:7,k:5}
 >g Keep $a=3$, $m=7$. After how many jumps do you land on 1?
@@ -539,6 +579,8 @@ $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 >v Why is it so fast? ~ Vì sao nhanh vậy?
 - After two steps the number is at most half as large. Hundreds of digits need at most a few thousand steps.
 ~ Sau hai bước, số còn nhiều nhất một nửa. Số hàng trăm chữ số cũng chỉ cần vài nghìn bước là cùng.
+>trap Going backwards, never multiply out $2\cdot16$. Keep 16 and 37 as they are and only count how many of each you have.
+~ Khi đi ngược, đừng nhân $2\cdot16$ ra. Cứ để nguyên 16 và 37, chỉ đếm xem có mấy lần mỗi số.
 @fig trace {o:{code:['def gcd(a, b):','    while b != 0:','        a, b = b, a % b','    return a'],st:[[0,{a:252,b:198}],[2,{a:198,b:54},'252 = 1 times 198 + 54'],[2,{a:54,b:36},'198 = 3 times 54 + 36'],[2,{a:36,b:18},'54 = 1 times 36 + 18'],[2,{a:18,b:0},'36 = 2 times 18 + 0'],[3,{a:18,b:0},'the last nonzero remainder: gcd = 18']]}}
 
 ## d4-fermat | Huge powers collapse mod a prime | Lũy thừa khổng lồ thu nhỏ lại theo mod số nguyên tố
@@ -678,6 +720,8 @@ $$2^{k+1}=2\cdot2^k>2k^2\ge k^2+5k>k^2+2k+1$$
 ~ $2k^2\ge k^2+5k$, vì $k\ge5$. Mọi dấu cùng một chiều.
 - For $n=4$ it's false ($16=16$), so the basis is $n=5$: $32>25$.
 ~ Với $n=4$ thì sai ($16=16$), nên cơ sở là $n=5$: $32>25$.
+>trap Don't start with the claim for $k+1$ and work until $1=1$. Start at one side and arrive at the other.
+~ Đừng bắt đầu bằng chính điều cần chứng minh cho $k+1$ rồi biến đổi tới $1=1$. Hãy xuất phát từ một vế và đi tới vế kia.
 
 ## d5-strong | Strong induction looks further back | Quy nạp mạnh nhìn lại xa hơn
 Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\dots,P(k)$. They have all fallen already.
@@ -699,8 +743,6 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 ~ Đó là bốn trường hợp cơ sở, vì bước quy nạp lùi 4.
 #. For $k+1\ge16$, the amount $k+1-4\ge12$ can be made. Add one 4.
 ~ Với $k+1\ge16$, số tiền $k+1-4\ge12$ đã ghép được. Thêm một tem 4.
-- Forget 15, and 19, 23, 27, … stay unproved.
-~ Quên 15 là 19, 23, 27, … không được chứng minh.
 >h Classic: every $n\ge2$ is a product of primes ~ Kinh điển: mọi $n\ge2$ là tích các số nguyên tố
 >q Is $n$ prime? ~ $n$ có nguyên tố không? | yes ~ có :: done ~ xong | no, $n=ab$ ~ không, $n=ab$ :: $a,b<n$ are products of primes by the IH, so $n$ is too ~ $a,b<n$ là tích số nguyên tố theo IH, nên $n$ cũng vậy
 >h Where else you'll use it ~ Còn dùng ở đâu
@@ -708,6 +750,8 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 ~ **Định nghĩa đệ quy** như $f_n=f_{n-1}+f_{n-2}$ với $f_0=0$, $f_1=1$.
 - Loops: an **invariant** is true before and after each round.
 ~ Vòng lặp: **bất biến (invariant)** đúng trước và sau mỗi vòng.
+>trap Too few base cases. Forget 15 here, and 19, 23, 27, … stay unproved.
+~ Thiếu trường hợp cơ sở. Ở đây mà quên 15 thì 19, 23, 27, … chưa được chứng minh.
 @fig bars {o:{y:[0,6],b:v=>{const m=Math.round(v.n),r=[];for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)r.push([(m-5*b)/4,b]);const q=r[0]||[0,0];return[['4\\text{ cents}',q[0],0],['5\\text{ cents}',q[1],2]]}},v:{n:12},ctl:[['n','amount',4,27,1]],eq:v=>{const m=Math.round(v.n);for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)return R`${m}=${(m-5*b)/4}\cdot4+${b}\cdot5`;return R`\og{${m}\text{ is impossible}}`}}
 @ok Math.round(v.n)===11 ;; {n:11}
 >g Find the largest amount that can't be made.

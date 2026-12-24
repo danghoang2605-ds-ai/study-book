@@ -348,7 +348,7 @@ $$\det(A-\lambda I)=\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 #. $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ says $y=-2x$, so $(1,-2)$.
 ~ $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ nói $y=-2x$, nên $(1,-2)$.
 >h Worked example: $3\times3$ ~ Ví dụ tính tay: $3\times3$
-$$\det\begin{bmatrix}3-\lambda&0&0\\0&4-\lambda&1\\0&2&3-\lambda\end{bmatrix}=(3-\lambda)(\lambda^2-7\lambda+10)$$
+$$\begin{aligned}&\det\begin{bmatrix}3-\lambda&0&0\\0&4-\lambda&1\\0&2&3-\lambda\end{bmatrix}\\&\quad=(3-\lambda)(\lambda^2-7\lambda+10)\end{aligned}$$
 - Expand along the row with zeros and **don't multiply out**. You can read off $\lambda=3,\,5,\,2$.
 ~ Khai triển theo dòng nhiều số 0 và **đừng nhân bung ra**. Đọc ngay được $\lambda=3,\,5,\,2$.
 >h Catch your own mistakes ~ Tự bắt lỗi

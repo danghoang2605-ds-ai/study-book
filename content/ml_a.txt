@@ -81,8 +81,17 @@ Too stiff, and the model misses the pattern. Too flexible, and it learns the noi
 ~ Sai số train (chấm đặc) chỉ có giảm khi tăng bậc.
 - Test error (open orange circles) goes down, then up again. That's where **overfitting** starts.
 ~ Sai số test (vòng cam rỗng) giảm rồi tăng lại. **Overfitting** bắt đầu từ đó.
+>h Worked example: the picture in numbers ~ Ví dụ: hình bên bằng con số
+| Degree | Training error | Test error | |
+| 1 | 2.08 | 1.98 | too stiff |
+| 4 | 0.78 | **0.61** | best |
+| 10 | **0.23** | 2.45 | learned the noise |
+~| Bậc | Sai số train | Sai số test | |
+~|  |  |  | quá cứng |
+~|  |  |  | tốt nhất |
+~|  |  |  | học cả nhiễu |
+>h Why? Imagine 100 training sets, one curve each ~ Vì sao? Hãy tưởng tượng 100 bộ train, mỗi bộ một đường cong
 $$E(\text{test error})=\text{bias}^2+\text{variance}+\sigma^2$$
->h Imagine 100 training sets, one curve each ~ Hình dung 100 bộ train, mỗi bộ một đường
 | Part | Asks | Too stiff | Too flexible |
 | **bias** | how far off is the average curve? | high | low |
 | **variance** | how much do the curves differ? | low | high |
@@ -246,8 +255,15 @@ One split is a lottery: maybe all the hard rows ended up in the test part. So le
 >f cut into 5 folds ~ cắt thành 5 fold | train on 4, test on 1 ~ train trên 4, test trên 1 | rotate ~ xoay vòng | average the 5 errors ~ lấy trung bình 5 sai số
 - The average estimates the error on new rows. The spread shows how much luck is in it.
 ~ Trung bình ước lượng sai số trên dòng mới. Độ phân tán cho biết trong đó có bao nhiêu may rủi.
-- Two models closer than that spread? Take the simpler one.
-~ Hai mô hình chênh nhau ít hơn độ phân tán đó? Lấy cái đơn giản hơn.
+>h Worked example: which model? ~ Ví dụ tính tay: chọn mô hình nào?
+| Model | Errors in the 5 folds | Mean |
+| degree 6 | 2.9, 3.4, 2.5, 3.1, 3.6 | 3.10 |
+| degree 2 | 3.0, 3.3, 2.7, 3.2, 3.5 | 3.14 |
+~| Mô hình | Sai số ở 5 fold | Trung bình |
+~| bậc 6 |  |  |
+~| bậc 2 |  |  |
+- The gap is 0.04, but folds differ by about 0.4. That's luck, so take the simpler degree 2.
+~ Chênh nhau 0.04, mà các fold lệch nhau cỡ 0.4. Đó là may rủi, nên lấy bậc 2 cho đơn giản.
 >h Where it fits in ~ Dùng lúc nào
 #. Lock away a test set.
 ~ Cất riêng một tập test.
@@ -297,6 +313,8 @@ $$W=\sum_{\text{points}}\lVert\mathbf x-\text{own center}\rVert^2$$
 ~ Nó hợp với nhóm tròn, cỡ gần nhau. Nhóm dài hoặc cong sẽ bị cắt vụn.
 - You always get $k$ groups, even when the data have none.
 ~ Lúc nào cũng ra $k$ nhóm, kể cả khi dữ liệu chẳng có nhóm nào.
+>trap The numbers 0, 1, 2 are only names. Run it again and group 0 may be called 2.
+~ Các số 0, 1, 2 chỉ là tên nhóm. Chạy lại thì nhóm 0 có thể thành nhóm 2.
 @fig km {v:{i:0,k:3}}
 @ok v.i>=5&&Math.round(v.k)===3 ;; {i:10,k:3}
 >g Step until nothing moves any more.
@@ -335,6 +353,8 @@ $$s=\frac{b-a}{\max(a,b)}$$
 ~ Chạy lại trên một nửa số dòng. Nhóm thật sẽ xuất hiện lại.
 - Try to describe each group in words. If you can't, that $k$ helps no one.
 ~ Thử mô tả mỗi nhóm bằng lời. Không tả được thì $k$ đó chẳng giúp ai.
+>trap The silhouette needs at least 2 groups. It can never tell you that there's only one.
+~ Silhouette cần ít nhất 2 nhóm. Nó không bao giờ nói được là dữ liệu chỉ có một nhóm.
 @fig bars {o:{y:[0,115],yl:'W',b:v=>[1,2,3,4].map(k=>[String(k),SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k===Math.round(v.k)?2:0])},v:{k:1},ctl:[['k','$k$',1,4,1]],eq:v=>{const W=k=>SCENES.km.W(SCENES.km.run(k)[11],SCENES.km.o),k=Math.round(v.k);return k>1?R`\text{from }${k-1}\text{ to }${k}:\ W\text{ falls by }\gd{${n(W(k-1)-W(k))}}`:R`W=\gd{${n(W(1))}}`}}
 @ok Math.round(v.k)===3 ;; {k:3}
 >g Where is the elbow?

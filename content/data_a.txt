@@ -14,13 +14,17 @@
 ~|  |  | không |
 ~|  |  | không |
 ~|  |  | **được** |
->h Two labels on one list ~ Hai nhãn trên cùng một list
-- After `b = a` there is still only one list. `b.append(20)` shows up in `a` too.
-~ Sau `b = a` vẫn chỉ có một list. `b.append(20)` thì `a` cũng thấy.
-- `a = a + [1]` builds a new list, and only `a` moves to it.
-~ `a = a + [1]` tạo ra list mới, và chỉ có `a` chuyển sang đó.
-- Want a separate one? `b = a.copy()`.
-~ Muốn có bản riêng thì `b = a.copy()`.
+>h Worked example: two labels on one list ~ Ví dụ: hai nhãn trên một danh sách
+```
+a = [12, 15]
+b = a            # same list, second label
+b.append(20)     # changes that one list
+a = a + [1]      # new list, only a moves
+print(a, b)
+#> [12, 15, 20, 1] [12, 15, 20]
+```
+- Want a separate one from the start? `b = a.copy()`.
+~ Muốn tách riêng ngay từ đầu? `b = a.copy()`.
 >trap `"2" + "3"` is `"23"`, not 5. Numbers from a file often arrive as text, so check with `type(x)` and convert with `int()` or `float()`.
 ~ `"2" + "3"` ra `"23"` chứ không phải 5. Số đọc từ file hay bị thành chữ, nên kiểm tra bằng `type(x)` rồi đổi bằng `int()` hoặc `float()`.
 @fig trace {o:{code:['a = [12, 15, 9]','b = a','c = a.copy()','b.append(20)','a = a + [1]'],st:[[0,{a:'[12, 15, 9]'}],[1,{a:'[12, 15, 9]',b:'same list as a'},'two labels, one list'],[2,{a:'[12, 15, 9]',b:'same list as a',c:'[12, 15, 9]'},'c is a new list'],[3,{a:'[12, 15, 9, 20]',b:'same list as a',c:'[12, 15, 9]'},'a has changed too'],[4,{a:'[12, 15, 9, 20, 1]',b:'[12, 15, 9, 20]',c:'[12, 15, 9]'},'a is now tied to a new list, b keeps the old one']]}}
@@ -40,6 +44,17 @@ Sums, counts, maxima, even gradient descent: they're all the same three-part loo
 ~| tích |  |
 ~| một list |  |
 ~| giá trị lớn nhất | giá trị đầu tiên (dùng 0 sẽ sai nếu mọi số đều âm) |
+>h Worked example: the warmest day in winter ~ Ví dụ: ngày ấm nhất mùa đông
+```
+temps = [-5, -2, -9]
+best = temps[0]
+for t in temps:
+    if t > best:
+        best = t
+best    #> -2
+```
+- Start with `best = 0` and you'd get 0, a day that never happened.
+~ Nếu bắt đầu bằng `best = 0` thì ra 0, một ngày không hề có.
 >h Which loop? ~ Dùng vòng nào?
 - `for`: you know what to go through.
 ~ `for`: biết trước sẽ đi qua những gì.
@@ -67,10 +82,10 @@ Values go in, one result comes out. `return` is how the result comes out.
 ~| | `return` | `print` |
 ~| Ai nhận | code của bạn | người ngồi trước màn hình |
 ~| Tính tiếp được không? | được, `mean(a) - mean(b)` | không, vì thực ra là `None` |
->h A function you'd be happy to reuse ~ Một hàm đáng để dùng lại
+>h Worked example: a function you'd be happy to reuse ~ Ví dụ: một hàm đáng để dùng lại
 ```
 def mean(values):
-    """Return the mean of a non-empty list."""
+    """Mean of a non-empty list."""
     if len(values) == 0:
         raise ValueError("empty list")
     return sum(values) / len(values)
@@ -90,6 +105,8 @@ def mean(values):
 ~ Tên tạo ra bên trong thì chỉ sống bên trong. Hàm cần gì thì truyền vào.
 - Defaults save typing: with `def f(x, digits=2)`, `f(3)` just works.
 ~ Giá trị mặc định đỡ phải gõ: với `def f(x, digits=2)` thì `f(3)` là chạy.
+>trap Never use a list as a default. With `def add(x, seen=[])` every call shares the **same** list, so old values come back.
+~ Đừng bao giờ lấy danh sách làm giá trị mặc định. Với `def add(x, seen=[])`, mọi lần gọi dùng chung **một** danh sách, nên giá trị cũ cứ quay lại.
 @fig trace {o:{code:['def double_print(x):','    print(2 * x)','','def double_return(x):','    return 2 * x','','a = double_print(5)','b = double_return(5)','b + 1','a + 1'],st:[[6,{},'call the first function'],[1,{x:5,screen:'10'},'it shows 10 on the screen'],[6,{screen:'10',a:'None'},'but nothing was returned'],[7,{screen:'10',a:'None'},'call the second one'],[4,{x:5,screen:'10',a:'None'}],[7,{screen:'10',a:'None',b:10},'the value 10 came back'],[8,{screen:'10',a:'None',b:10},'11, as expected'],[9,{screen:'10',a:'None',b:10},'TypeError: None + 1 is impossible']]}}
 
 ## np-axis | axis names the direction that disappears | axis là chiều sẽ biến mất
@@ -171,13 +188,18 @@ x[(x > 10) & (x < 15)]
 ~| sửa vài ô |  |
 - Rows come first, then columns. A single `:` means all of them.
 ~ Dòng trước, cột sau. Một dấu `:` nghĩa là lấy hết.
->h Where they differ ~ Khác nhau ở đâu
-| | `loc` | `iloc` |
-| `[3]` after sorting | the row labeled 3, wherever it is | the 4th row from the top |
-| `[0:2]` | includes 2 | stops before 2 |
-~| | `loc` | `iloc` |
-~| `[3]` sau khi sắp xếp | dòng có nhãn 3, dù đang ở đâu | dòng thứ 4 từ trên xuống |
-~| `[0:2]` | lấy cả 2 | dừng trước 2 |
+>h Worked example: after sorting ~ Ví dụ: sau khi sắp xếp
+```
+s = df.sort_values("cups")
+#>    day  cups
+#> 2  Wed     9
+#> 0  Mon    12
+#> 1  Tue    15
+s.loc[0, "day"]     #> 'Mon', the label 0
+s.iloc[0]["day"]    #> 'Wed', the top row
+```
+- `df.loc[0:2]` includes 2, `df.iloc[0:2]` stops before it.
+~ `df.loc[0:2]` lấy cả 2, `df.iloc[0:2]` dừng trước 2.
 >h One bracket or two? ~ Một hay hai cặp ngoặc?
 - `df["cups"]` is a Series, one column.
 ~ `df["cups"]` là Series, một cột.
@@ -196,11 +218,19 @@ x[(x > 10) & (x < 15)]
 “Mean cups per weather” is three steps in one line of code.
 ~ “Số cốc trung bình theo thời tiết” là ba bước gói trong một dòng code.
 >f **split** into groups ~ **tách** thành nhóm | **apply** a function to each ~ **tính** trên từng nhóm | **combine** the answers ~ **gộp** các kết quả
+>h Worked example: the five days in the picture ~ Ví dụ: năm ngày trong hình
 ```
 g = df.groupby("rain")["cups"]
 g.agg(["size", "mean"])
-df["diff"] = df["cups"] - g.transform("mean")
+#> rain  size   mean
+#> no       3  15.67
+#> yes      2  11.50
+m = g.transform("mean")
+df["diff"] = df["cups"] - m
+#> -3.67  -0.67  -2.50  4.33  2.50
 ```
+- Friday sold 14 cups, below the overall best, yet 2.5 **more** than a usual rainy day.
+~ Thứ sáu bán 14 ly, chưa phải nhiều nhất, nhưng vẫn **hơn** một ngày mưa bình thường 2.5 ly.
 >h Which method? ~ Dùng method nào?
 | Method | You get | Use it for |
 | `.agg("mean")` | one row per group | a summary table |
@@ -278,6 +308,8 @@ long = wide.reset_index().melt(
 ~ Hai dòng cùng một ô? `pivot_table` lấy trung bình, `pivot` thì báo lỗi.
 - A `NaN` in the wide table shows which day is missing for which stand.
 ~ `NaN` trong bảng rộng cho thấy quầy nào thiếu ngày nào.
+>trap After `pivot_table` the row names sit in the index. Call `reset_index()` before you merge or plot.
+~ Sau `pivot_table`, tên dòng nằm trong index. Gọi `reset_index()` trước khi merge hoặc vẽ.
 @fig tables {o:{t:v=>{const L=[['Broad','Mon',12],['Broad','Tue',15],['Broad','Wed',9],['Campus','Mon',30],['Campus','Tue',26],['Campus','Wed',22]],q=Math.round(v.q),D=['Mon','Tue','Wed'];return[{title:'long',head:['stand','day','cups'],rows:L,hl:i=>i===q?'g':null},{title:'wide',head:['stand',...D],rows:['Broad','Campus'].map(s=>[s,...D.map(d=>L.find(z=>z[0]===s&&z[1]===d)[2])]),hl:(i,j)=>i*3+j-1===q&&j?'g':null,mid:1}]}},v:{q:4},ctl:[['q','row',0,5,1]],eq:v=>R`\text{one long row}=\text{one wide cell}`}
 
 ## st-center | One wild value moves the mean, not the median | Một giá trị lạ kéo trung bình, không kéo trung vị
@@ -352,6 +384,8 @@ $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
 ~ Trừ trung bình ở cả hai cột. Dot product của chúng chia $n-1$ là covariance.
 #. Divide by $s_x$ and $s_y$. The $n-1$ cancels and you're left with dot product over both lengths.
 ~ Chia cho $s_x$ và $s_y$. $n-1$ triệt tiêu, còn lại dot product chia cho hai độ dài.
+>trap Four completely different clouds can all have $r=0.82$ (Anscombe's quartet). Never report $r$ without a plot.
+~ Bốn đám mây hoàn toàn khác nhau có thể cùng có $r=0.82$ (bộ tứ Anscombe). Đừng bao giờ báo cáo $r$ mà không kèm hình.
 @fig corr
 @ok near(v.r,0,.03) ;; {r:0}
 >g Move $r$ until the two arrows form a right angle. What does the cloud look like now?
@@ -448,8 +482,8 @@ df["cups"] = df["cups"].fillna(med)
 >v Why does the variance shrink? ~ Vì sao phương sai co lại?
 - In $s^2=\frac{\sum(x_i-\bar x)^2}{n-1}$, a value filled with $\bar x$ adds 0 to the top.
 ~ Trong $s^2=\frac{\sum(x_i-\bar x)^2}{n-1}$, giá trị điền bằng $\bar x$ cộng thêm 0 vào tử.
-- The bottom still grows by 1, so the fraction gets smaller.
-~ Mẫu thì vẫn tăng thêm 1, nên phân số nhỏ đi.
+- 2, 4, 6 have $s=2$. Fill a gap with the mean 4 and $s=\sqrt{8/3}=1.63$.
+~ 2, 4, 6 có $s=2$. Điền một ô trống bằng trung bình 4 thì $s=\sqrt{8/3}=1.63$.
 @fig curve {o:{x:[0,10],y:[0,10],xl:'x',yl:'y',f:[],c:[],dots:v=>{const e=[.5,-.8,.9,-.3,-.9,.7,.2,-.6,1,-.4,.6,-.7,.3,-.2],R=[];e.forEach((z,i)=>{const x=.8+i*.62,y=1.6+.72*x+z,m=[2,5,8,11,12].includes(i);R.push([x,m?y+(5.05-y)*v.f:y,m?1:0,m?9:6])});return R}},v:{f:0},ctl:[['f','fill in',0,1,1,['true value','mean']]],eq:v=>{const e=[.5,-.8,.9,-.3,-.9,.7,.2,-.6,1,-.4,.6,-.7,.3,-.2],X=[],Y=[];e.forEach((z,i)=>{const x=.8+i*.62,y=1.6+.72*x+z,m=[2,5,8,11,12].includes(i);X.push(x);Y.push(m&&v.f>.5?5.05:y)});const a=mean(X),b=mean(Y),c=X.reduce((s,x,i)=>s+(x-a)*(Y[i]-b),0);return R`s_y=\gd{${n(Math.sqrt(ss(Y)/13))}}\qquad r=\gd{${n(c/Math.sqrt(ss(X)*ss(Y)))}}`}}
 @ok v.f>.5 ;; {f:1}
 >g Replace the five orange values by the mean. What happens to $s$ and $r$?
@@ -505,20 +539,20 @@ cross_val_score(pipe, X_train, y_train, cv=5)
 ## viz-choose | The types of the variables choose the chart | Kiểu biến quyết định loại biểu đồ
 Start with your question. The chart follows from it.
 ~ Bắt đầu từ câu hỏi. Biết hỏi gì là biết vẽ gì.
-| Question | Chart |
-| one number: what shape? | histogram |
-| one category: how many? | sorted bars |
-| a number in several groups | box plot, or the points themselves |
-| two numbers together | scatter plot |
-| a number over time | line |
-| a whole table of numbers | heat map |
-~| Câu hỏi | Biểu đồ |
-~| một biến số: hình dạng ra sao? |  |
-~| một biến phân loại: mỗi loại bao nhiêu? | cột đã sắp xếp |
-~| một biến số trong nhiều nhóm | box plot, hoặc vẽ thẳng các điểm |
-~| hai biến số cùng nhau | biểu đồ phân tán |
-~| một số theo thời gian | đường |
-~| cả một bảng số | bản đồ nhiệt |
+| Question | Chart | Example |
+| one number: what shape? | histogram | waiting times |
+| one category: how many? | sorted bars | orders per drink |
+| a number in several groups | box plot, or the points | cups on dry and rainy days |
+| two numbers together | scatter plot | temperature and cups |
+| a number over time | line | cups per day |
+| a whole table of numbers | heat map | correlations |
+~| Câu hỏi | Biểu đồ | Ví dụ |
+~| một con số: hình dạng ra sao? | histogram | thời gian chờ |
+~| một nhóm phân loại: bao nhiêu? | cột đã sắp xếp | số đơn mỗi món |
+~| một con số theo vài nhóm | box plot, hoặc vẽ từng điểm | số ly ngày khô và ngày mưa |
+~| hai con số với nhau | scatter plot | nhiệt độ và số ly |
+~| một con số theo thời gian | đường | số ly mỗi ngày |
+~| cả một bảng số | heat map | các hệ số tương quan |
 >h Making it honest and easy ~ Vẽ cho trung thực và dễ đọc
 - Bars start at 0, because we read their length. Lines and points don't have to.
 ~ Cột phải bắt đầu từ 0 vì ta đọc độ dài của nó. Đường và điểm thì không cần.
@@ -561,6 +595,13 @@ Cut the axis into bins, count, draw a bar for each. The number of bins changes w
 ~| quá nhiều | may rủi trông như đồi |
 - Trust a shape only if it survives a change of bin width.
 ~ Chỉ tin một hình dạng nếu đổi độ rộng khoảng mà nó vẫn còn.
+>h Worked example: 1, 2, 2, 3, 7, 8, 8, 9 ~ Ví dụ tính tay: 1, 2, 2, 3, 7, 8, 8, 9
+| Bins from 0 to 10 | Counts | You'd say |
+| 2 | 4, 4 | flat |
+| 4 | 3, 1, 1, 3 | two hills |
+~| Số khoảng từ 0 tới 10 | Đếm được | Bạn sẽ nói |
+~|  |  | bằng phẳng |
+~|  |  | hai ngọn đồi |
 >h What are you seeing? ~ Bạn đang thấy gì?
 | You see | Probably |
 | two hills | two groups mixed, like weekdays and weekends |
@@ -572,6 +613,8 @@ Cut the axis into bins, count, draw a bar for each. The number of bins changes w
 ~| một cột cao ở 0 hoặc 999 | mã ghi cho “bị thiếu” |
 - Comparing groups of different size? Use `density=True`, then each area adds up to 1.
 ~ So các nhóm khác cỡ? Dùng `density=True` để diện tích mỗi nhóm bằng 1.
+>trap A histogram isn't a bar chart. Its axis is a number line, so the bars touch and can't be sorted.
+~ Histogram không phải biểu đồ cột. Trục của nó là trục số, nên các cột sát nhau và không được sắp xếp lại.
 @fig hist {o:{x:[0,100],k:'two'},v:{b:4}}
 @ok v.b>=9&&v.b<=20 ;; {b:12}
 >g Find a number of bins that shows both groups clearly.

@@ -15,12 +15,24 @@ A crash prints a traceback. Read it from the bottom: the last line says what, th
 ~| `KeyError` | khóa hay tên cột này không tồn tại |
 ~| `IndexError` | vị trí vượt quá cuối danh sách |
 ~| `AttributeError` | đối tượng không có phương thức này, thường vì nó là `None` |
->h Finding the cause ~ Tìm nguyên nhân
+>h Worked example: read this crash ~ Ví dụ: đọc lỗi này
+```
+Traceback (most recent call last):
+  File "shop.py", line 9, in <module>
+    print(mean(cups))
+  File "shop.py", line 3, in mean
+    return sum(v) / len(v)
+TypeError: unsupported operand type(s)
+  for +: 'int' and 'str'
+```
+#. Last line: a number plus a text.
+~ Dòng cuối: cộng một số với một chuỗi.
+#. Line 3: it happened inside `sum(v)`.
+~ Dòng 3: chuyện xảy ra trong `sum(v)`.
+#. So print `v`: `[12, "15"]`. The mistake was made earlier, where the file was read.
+~ Vậy in `v` ra: `[12, "15"]`. Lỗi nằm ở trước đó, chỗ đọc file.
+>h In general ~ Nói chung
 >f read the last line ~ đọc dòng cuối | print the value and its `type` ~ in giá trị và `type` | shrink to a tiny example ~ thu nhỏ thành ví dụ bé | change one thing, run again ~ đổi một chỗ, chạy lại
-- Python stops where a bad value first breaks something. The mistake itself is often further up.
-~ Python dừng ở chỗ giá trị sai lần đầu gây hỏng. Còn lỗi thật thường nằm phía trên.
-- `df.mean()` fails on a text column? Go back to where the file was read.
-~ `df.mean()` hỏng vì cột là chữ? Quay lại chỗ đọc file.
 >h Three kinds of errors ~ Ba kiểu lỗi
 | Kind | What you see |
 | syntax | nothing runs, usually a missing bracket or colon, maybe on the line before |
@@ -135,6 +147,8 @@ df = pd.json_normalize(r.json()["results"])
 ```
 - Save results under a new name and leave the raw file alone.
 ~ Lưu kết quả sang tên khác, đừng đụng vào file gốc.
+>trap Save with `df.to_csv("clean.csv", index=False)`. Otherwise a column called `Unnamed: 0` is waiting for you next time.
+~ Lưu file thì viết `df.to_csv("clean.csv", index=False)`. Không thì lần sau mở ra sẽ có thêm cột `Unnamed: 0`.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),raw={title:'sales.csv',head:['the file'],rows:[['zip;cups;price'],['04010;12;3,50'],['30601;15;4,25']]},T=[{title:'what you get',head:['zip;cups;price'],rows:[['04010;12;3,50'],['30601;15;4,25']],hl:()=>'o'},{title:'what you get',head:['zip','cups','price'],rows:[[4010,12,'"3,50"'],[30601,15,'"4,25"']],hl:(i,j)=>j===2||j===0&&!i?'o':null},{title:'what you get',head:['zip','cups','price'],rows:[[4010,12,3.5],[30601,15,4.25]],hl:(i,j)=>j===0&&!i?'o':null},{title:'what you get',head:['zip','cups','price'],rows:[['"04010"',12,3.5],['"30601"',15,4.25]],hl:(i,j)=>'b'}];return[raw,T[k]]}},v:{k:0},ctl:[['k','options',0,3,1,['none','sep','+ decimal','+ dtype']]],eq:v=>[R`\og{\text{one column: the separator is wrong}}`,R`\og{\text{price is text, and 04010 has lost its zero}}`,R`\text{price is a number now, the zip is still wrong}`,R`\gd{\text{three columns, three correct types}}`][Math.round(v.k)]}
 @ok Math.round(v.k)===3 ;; {k:3}
 >g Add options until every column is right.
@@ -416,7 +430,7 @@ An object keeps its data and the functions that use it in one place. You already
 ~|  | giá trị lưu trong object |
 ~|  | hàm thuộc về nó |
 ~|  | “chính object này” |
->h A tiny model of our own ~ Tự viết một mô hình bé
+>h Worked example: a tiny model of our own ~ Ví dụ: tự viết một mô hình tí hon
 ```
 class MeanModel:
     def __init__(self):
@@ -683,10 +697,19 @@ A small photo has 40,000 pixels, so a single dense neuron would need 40,000 weig
 >f **convolution**: multiply cell by cell, add up ~ **tích chập**: nhân từng ô rồi cộng | **feature map**: large where the pattern is ~ **feature map**: lớn ở nơi có mẫu | **pooling**: keep the largest of each $2\times2$ ~ **pooling**: giữ số lớn nhất mỗi ô $2\times2$ | dense layer decides ~ lớp dense quyết định
 >h What a filter sees ~ Filter nhìn thấy gì
 $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$
-- It computes “right column minus left column”. Flat areas give 0, a dark-to-bright border gives a large number. So it finds vertical edges.
-~ Nó tính “cột phải trừ cột trái”. Vùng phẳng ra 0, ranh giới tối sang sáng ra số lớn. Vậy là nó tìm cạnh dọc.
+>h Worked example: three windows ~ Ví dụ tính tay: ba cửa sổ
+| Each row of the window | Answer | It sees |
+| 0, 0, 1 | $3\cdot1=3$ | dark to bright |
+| 1, 1, 1 | $3\cdot0=0$ | nothing |
+| 1, 0, 0 | $3\cdot(-1)=-3$ | bright to dark |
+~| Mỗi dòng của cửa sổ | Kết quả | Nó thấy |
+~|  |  | từ tối sang sáng |
+~|  |  | không có gì |
+~|  |  | từ sáng sang tối |
+- It computes “right column minus left column”, so it finds vertical edges.
+~ Nó tính “cột phải trừ cột trái”, nên nó tìm được cạnh dọc.
 - You don't design filters, the network learns them. Early layers find edges, later ones eyes or wheels.
-~ Bạn không phải tự nghĩ filter, mạng tự học. Lớp đầu tìm cạnh, lớp sau tìm mắt hay bánh xe.
+~ Bạn không phải thiết kế filter, mạng tự học. Lớp đầu tìm cạnh, lớp sau tìm mắt hay bánh xe.
 >h Why it suits pictures ~ Vì sao hợp với ảnh
 - Nearby pixels belong together, so a small window is enough.
 ~ Các điểm ảnh gần nhau thì liên quan nhau, nên cửa sổ nhỏ là đủ.
@@ -697,6 +720,8 @@ $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$
 ~ Map: $n-f+1$. Filter $3\times3$ trên ảnh $7\times7$ ra $5\times5$.
 - Weights: 9 plus a bias, whatever the size of the photo.
 ~ Trọng số: 9 cộng một bias, ảnh to cỡ nào cũng vậy.
+>trap A color photo has 3 layers, so a $3\times3$ filter has ${3\cdot3\cdot3=27}$ weights plus a bias.
+~ Ảnh màu có 3 lớp, nên filter $3\times3$ có ${3\cdot3\cdot3=27}$ trọng số cộng một bias.
 @fig conv
 @ok SCENES.conv.out(o,0)[Math.floor(Math.round(v.t)/5)][Math.round(v.t)%5]===3&&Math.round(v.f)===0 ;; {t:10,f:0}
 >g Keep the filter for left edges. Move the window to a place where it answers 3.

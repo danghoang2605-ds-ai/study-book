@@ -16,7 +16,7 @@ Four ways to hold several values. Pick by what you'll do with them.
 ~ Để tìm Ana, list phải dò từng phần tử. `dict` hay `set` nhảy thẳng tới, kể cả khi có 10 triệu mục.
 - Dict keys have to be unique, and they can't be lists.
 ~ Khóa của dict phải khác nhau, và không được là list.
->h Filter and change in one line ~ Lọc và đổi trong một dòng
+>h Worked example: who passed, in one line? ~ Ví dụ: ai đậu, viết trong một dòng?
 Read a comprehension from the middle: for every pair, if the score is at least 60, keep the name.
 ~ Đọc comprehension từ giữa ra: với mỗi cặp, nếu điểm từ 60 trở lên thì giữ tên.
 ```
@@ -114,11 +114,14 @@ The linear algebra of this course is one short line each in NumPy.
 ~| hạng |  | có cột nào thừa không? |
 ~| bình phương tối thiểu |  | cách trộn gần nhất |
 ~| vector riêng |  | các hướng không bị xoay ($S$ đối xứng) |
+>h Worked example: a line through five students ~ Ví dụ: đường thẳng qua năm sinh viên
 ```
 X = np.column_stack([np.ones(5), hours])
 np.linalg.solve(X.T @ X, X.T @ score)
 #> [46. 6.]
 ```
+- Read it as $\hat y=46+6x$, the same line `LinearRegression` finds.
+~ Đọc là $\hat y=46+6x$, đúng đường mà `LinearRegression` tìm ra.
 >h Shapes ~ Kích thước mảng
 - `X @ b`: `(n, p)` times `(p,)` gives `(n,)`, one prediction per row.
 ~ `X @ b`: `(n, p)` nhân `(p,)` ra `(n,)`, mỗi dòng một dự đoán.
@@ -244,6 +247,8 @@ A NumPy slice is a window onto the same memory. Change what you see through it a
 >h No loops needed ~ Khỏi cần vòng lặp
 - `a * 2 + 1` works on the whole array at once, often 50 times faster than a `for` loop.
 ~ `a * 2 + 1` tính cả mảng một lượt, thường nhanh gấp 50 lần vòng `for`.
+>trap `b = a[a > 13]; b[0] = 0` changes only the copy. To change `a` itself, assign in one step: `a[a > 13] = 0`.
+~ `b = a[a > 13]; b[0] = 0` chỉ sửa bản sao. Muốn sửa chính `a` thì gán trong một bước: `a[a > 13] = 0`.
 @fig trace {o:{code:['a = np.array([12, 15, 9, 20])','w = a[1:3]','w[0] = 99','c = a[a > 10]','c[0] = 0','d = a[1:3].copy()'],st:[[0,{a:'[12 15  9 20]'}],[1,{a:'[12 15  9 20]',w:'[15  9]'},'w is a window onto a'],[2,{a:'[12 99  9 20]',w:'[99  9]'},'a has changed'],[3,{a:'[12 99  9 20]',w:'[99  9]',c:'[12 99 20]'},'a mask makes a copy'],[4,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]'},'a stays as it is'],[5,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]',d:'[99  9]'},'copy() when you want to be safe']]}}
 
 ## c4-prac | Practice | Luyện tập
@@ -475,8 +480,6 @@ $$E(Y-\hat Y)^2=\underbrace{(f-\hat f)^2}_{\text{reducible}}+\underbrace{\operat
 ~| | Giống nhau ở mọi dòng? |
 ~|  | không: $+5$, $-8$, $+1$, … |
 ~| phương sai $\sigma^2$ của nó | thường giả sử là có |
-- Like a die: every roll differs, the die doesn't.
-~ Như xúc xắc: lần tung nào cũng khác, con xúc xắc thì không.
 - If the spread itself grows with $x$, say for expensive houses, that's **heteroscedasticity**.
 ~ Nếu chính độ phân tán tăng theo $x$, ví dụ với nhà đắt tiền, thì gọi là **heteroscedasticity**.
 >h Worked example ~ Ví dụ tính tay
@@ -500,6 +503,8 @@ Truth $f=50$, model $\hat f=48$, noise variance 9.
 ~ $(Y-\hat f)^2=\big((f-\hat f)+\varepsilon\big)^2=(f-\hat f)^2+2(f-\hat f)\varepsilon+\varepsilon^2$
 #. Average it. $\varepsilon$ averages to 0, so the middle disappears, and $\varepsilon^2$ averages to $\operatorname{Var}(\varepsilon)$.
 ~ Lấy trung bình. $\varepsilon$ trung bình bằng 0 nên phần giữa mất, còn $\varepsilon^2$ trung bình ra $\operatorname{Var}(\varepsilon)$.
+>trap Noise variance 9, but the training error is 3? That isn't talent. The model has memorized noise.
+~ Phương sai của nhiễu là 9 mà sai số train chỉ có 3? Không phải mô hình giỏi đâu. Nó đã học thuộc cả nhiễu.
 @fig curve {v:{s:1,h:2},ctl:[['h','our $\\hat f$ is off by',0,3,.1],['s','noise $\\sigma$',0,2,.1]],o:{x:[0,10],y:[-1,12],xl:'x',yl:'y',f:[x=>5+3*Math.sin(x*.75),(x,v)=>5+3*Math.sin(x*.75)+v.h],c:[2,0],d:['5 5',''],dots:v=>{const e=[.4,-1.2,.9,1.5,-.6,-1.4,.2,1.1,-.9,.7,-1.6,1.3,-.2,.8,-1,.3];return e.map((z,i)=>{const x=.4+i*.61;return[x,5+3*Math.sin(x*.75)+z*v.s,3,6]})}},eq:v=>R`E(\text{error}^2)=\bl{${n(v.h*v.h)}}+\og{${n(v.s*v.s)}}=\gd{${n(v.h*v.h+v.s*v.s)}}`}
 @ok v.h<.05&&v.s>=.9 ;; {h:0,s:1.5}
 >g Make the model perfect, but keep some noise. How small can the error get?
@@ -541,8 +546,6 @@ To predict a new point, find the $K$ training points most like it and ask them.
 ~|  | thấp | **cao** |
 ~|  | **cao** | thấp |
 ~| Nguy cơ |  |  |
-- So a larger $K$ makes a simpler model, the opposite of a polynomial degree.
-~ Vậy $K$ càng lớn mô hình càng đơn giản, ngược với bậc đa thức.
 - Pick $K$ by cross validation. With two classes, odd numbers avoid ties.
 ~ Chọn $K$ bằng cross validation. Hai lớp thì lấy số lẻ để khỏi hòa.
 >h Why “lazy”? ~ Sao gọi là “lười”?
@@ -555,6 +558,8 @@ To predict a new point, find the $K$ training points most like it and ask them.
 ~ Nếu “đậu” có 70% thì nó vẫn sai 30%. Mức sàn đó là **sai số Bayes**.
 - KNN estimates those probabilities from the neighbors.
 ~ KNN ước lượng các xác suất đó từ hàng xóm.
+>trap $K$ runs the other way from a polynomial degree. $K=1$ is the most flexible model, a large $K$ the simplest.
+~ $K$ ngược chiều với bậc đa thức. $K=1$ là mô hình linh hoạt nhất, $K$ lớn là đơn giản nhất.
 @fig knn
 @ok (()=>{const f=k=>{const a=SCENES.knn.near(o,v.q,k);return a.filter(z=>z[2]).length*2>a.length};return Math.round(v.k)===5&&f(1)!==f(5)})() ;; (()=>{const o=SCENES.knn.o,f=(q,k)=>{const a=SCENES.knn.near(o,q,k);return a.filter(z=>z[2]).length*2>a.length};for(let x=2;x<8;x+=.2)for(let y=1;y<6;y+=.2){const q=[r2(x),r2(y)];if(f(q,1)!==f(q,5))return{q,k:5}}})()
 >g Set $K=5$ and drag the point to a place where $K=1$ would answer differently.
@@ -595,6 +600,18 @@ $$\hat y=b_0+b_1x+b_2D+b_3\,xD$$
 ~| $b_3$ (**tương tác, interaction**) | đổi độ dốc của nhóm $D=1$ |
 >h Read it group by group ~ Đọc theo từng nhóm
 $$D=0:\ \hat y=b_0+b_1x,\qquad D=1:\ \hat y=(b_0+b_2)+(b_1+b_3)x$$
+>h Worked example: $\hat y=40+8x+12D-3xD$ ~ Ví dụ tính tay: $\hat y=40+8x+12D-3xD$
+| Hours $x$ | No review: $40+8x$ | Review: $52+5x$ |
+| 2 | 56 | **62** |
+| 4 | 72 | 72 |
+| 6 | **88** | 82 |
+~| Số giờ $x$ | Không ôn: $40+8x$ | Có ôn: $52+5x$ |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+- The review helps people who studied little. That's the $-3$.
+~ Buổi ôn giúp người học ít. Đó chính là số $-3$.
+>h What the pieces do ~ Từng phần làm gì
 - Testing $b_3=0$ asks whether an extra hour helps both groups equally.
 ~ Kiểm định $b_3=0$ là hỏi: học thêm một giờ có giúp hai nhóm như nhau không?
 - Without $b_3$ the lines are forced to be parallel.
@@ -649,6 +666,14 @@ Multiplying many small numbers gives almost 0, so take logs, flip the sign and a
 $$-\frac1n\sum\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$$
 - Each row pays $-\ln$ of the probability you gave to what really happened.
 ~ Mỗi dòng trả $-\ln$ của xác suất bạn đã gán cho điều thật sự xảy ra.
+| You said “yes” with | It was | You pay |
+| 0.9 | yes | 0.11 |
+| 0.5 | yes or no | 0.69 |
+| 0.9 | no | **2.30** |
+~| Bạn nói “có” với | Thực tế | Bạn trả |
+~|  | có | |
+~|  | có hay không | |
+~|  | không | |
 - Logistic regression has no formula for the best weights, but its gradient is simple: $\frac1nX^T(\mathbf p-\mathbf y)$.
 ~ Hồi quy logistic không có công thức cho trọng số tốt nhất, nhưng gradient thì đơn giản: $\frac1nX^T(\mathbf p-\mathbf y)$.
 >h More than two classes: softmax ~ Nhiều hơn hai lớp: softmax
@@ -660,6 +685,8 @@ $$p_k=\frac{e^{z_k}}{\sum_je^{z_j}}$$
 ~ $\ln L=7\ln p+3\ln(1-p)$ đạt đỉnh tại cùng $p$.
 #. Slope 0: $\frac7p=\frac3{1-p}$, so $p=0.7$.
 ~ Độ dốc bằng 0: $\frac7p=\frac3{1-p}$, nên $p=0.7$.
+>trap $L(p)$ isn't the probability that $p$ is right. The likelihoods of all $p$ don't add up to 1.
+~ $L(p)$ không phải xác suất để $p$ đúng. Cộng likelihood của mọi $p$ không ra 1.
 @fig curve {v:{p:.4},ctl:[['p','$p$',.02,.98,.01]],o:{x:[0,1],y:[0,1.15],xl:'p',yl:'L',noy:1,f:[p=>p**7*(1-p)**3/(.7**7*.3**3)],c:[0],dots:v=>[[v.p,v.p**7*(1-v.p)**3/(.7**7*.3**3),2,10,1]]},eq:v=>R`L=${v.p.toFixed(2)}^7\cdot${(1-v.p).toFixed(2)}^3=\gd{${(v.p**7*(1-v.p)**3).toFixed(5)}}\qquad\text{log loss }${(-(.7*Math.log(v.p)+.3*Math.log(1-v.p))).toFixed(3)}`}
 @ok near(v.p,.7) ;; {p:.7}
 >g Find the maximum likelihood estimate.
@@ -737,6 +764,8 @@ $$G=2p(1-p)$$
 ~ Cây đầy đủ thì thuộc lòng dữ liệu train. Hãy giới hạn độ sâu, hoặc tính phí mỗi lá: $\text{error}+\alpha\cdot\text{số lá}$.
 - Predicting a number? The leaf answers with its mean, and cuts minimize squared error.
 ~ Dự đoán con số? Lá trả lời bằng trung bình, và lát cắt làm nhỏ sai số bình phương.
+>trap A tree is greedy. It takes the best cut now and never goes back, so it can miss a cut that only pays off one level later.
+~ Cây là thuật toán tham lam. Nó lấy nhát cắt tốt nhất lúc này và không quay lại, nên có thể bỏ lỡ nhát cắt chỉ có lợi ở tầng sau.
 @fig split
 @ok SCENES.split.ev(v,o).a<=[...Array(86)].reduce((m,_,i)=>Math.min(m,SCENES.split.ev({s:.5+i*.1},o).a),9)+1e-9 ;; {s:[...Array(86)].map((_,i)=>r2(.5+i*.1)).reduce((b,s)=>SCENES.split.ev({s},SCENES.split.o).a<SCENES.split.ev({s:b},SCENES.split.o).a-1e-9?s:b,.5)}
 >g Find the cut with the largest gain.
@@ -777,8 +806,13 @@ $$\text{edge}=0.01^{1/d}$$
 ~|  |  |  |
 ~|  |  |  |
 ~|  |  |  |
-- In 10 dimensions the “neighborhood” covers 63% of every axis. That's the **curse of dimensionality**.
-~ Trong 10 chiều, “hàng xóm” đã chiếm 63% mỗi trục. Đó là **lời nguyền số chiều (curse of dimensionality)**.
+>h Worked example: $d=10$ ~ Ví dụ tính tay: $d=10$
+#. edge: $0.01^{1/10}=0.63$
+~ cạnh: $0.01^{1/10}=0.63$
+#. A point stays away from the borders in one direction with chance $0.98$, in all ten with $0.98^{10}=0.82$. So 18% are at a border.
+~ Một điểm tránh được biên ở một chiều với xác suất $0.98$, ở cả mười chiều là $0.98^{10}=0.82$. Vậy 18% nằm sát biên.
+- That's the **curse of dimensionality**: the “neighborhood” covers 63% of every axis.
+~ Đó là **curse of dimensionality**: “vùng lân cận” phủ 63% mỗi trục.
 >h What goes wrong ~ Hỏng ở chỗ nào
 - All distances become nearly equal, so “nearest” stops meaning much.
 ~ Mọi khoảng cách gần như bằng nhau, nên “gần nhất” chẳng còn mấy ý nghĩa.
@@ -793,6 +827,8 @@ $$\text{edge}=0.01^{1/d}$$
 ~ PCA, để dồn nhiều cột thành vài cột
 - a model with a fixed shape, such as a line
 ~ mô hình có hình dạng định sẵn, như đường thẳng
+>trap More columns can make KNN worse, even if each one holds a little information.
+~ Thêm cột có thể làm KNN tệ hơn, kể cả khi cột nào cũng có chút thông tin.
 @fig curve {v:{d:2},ctl:[['d','dimensions $d$',1,20,1]],o:{x:[1,20],y:[0,1],xl:'d',yl:'\\text{edge}',f:[d=>.01**(1/d)],c:[0],dots:v=>[[v.d,.01**(1/v.d),2,10,1]]},eq:v=>R`0.01^{1/${Math.round(v.d)}}=\gd{${(.01**(1/Math.round(v.d))).toFixed(2)}}`}
 @ok Math.round(v.d)===7 ;; {d:7}
 >g From which $d$ on must the box cover more than half of every axis?
@@ -832,6 +868,8 @@ $$\operatorname{Var}(\text{mean})=\rho\sigma^2+\frac{1-\rho}{B}\sigma^2$$
 >v Why 37%? ~ Vì sao 37%?
 - One draw misses a given row with chance $1-\frac1n$. All $n$ draws miss it with $(1-\frac1n)^n\approx e^{-1}=0.37$.
 ~ Một lần rút bỏ sót một dòng với xác suất $1-\frac1n$. Cả $n$ lần đều sót là $(1-\frac1n)^n\approx e^{-1}=0.37$.
+>trap A random forest draws new features at every **split**, not once per tree.
+~ Random forest bốc lại các cột ở mỗi **nhát cắt**, không phải một lần cho cả cây.
 @fig curve {v:{r:.6,b:5},ctl:[['r','correlation $\\rho$',0,1,.05],['b','trees $B$',1,60,1]],o:{x:[1,60],y:[0,1.05],xl:'B',yl:'\\operatorname{Var}',f:[(b,v)=>v.r+(1-v.r)/b,(b,v)=>v.r],c:[0,1],d:['','5 5'],q:240,dots:v=>[[v.b,v.r+(1-v.r)/v.b,2,10,1]]},eq:v=>R`\og{${n(v.r)}}+\dfrac{${n(1-v.r)}}{${Math.round(v.b)}}=\gd{${(v.r+(1-v.r)/Math.round(v.b)).toFixed(3)}}`}
 @ok v.r+(1-v.r)/Math.round(v.b)<=.25&&v.r>=.2 ;; {r:.2,b:40}
 >g With $\rho\ge0.2$, bring the variance down to a quarter.

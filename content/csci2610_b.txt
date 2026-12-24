@@ -103,6 +103,8 @@ $$(x+y)^3=x^3+3x^2y+3xy^2+y^3$$
 ~ Cả dòng cộng lại bằng $2^n$, số tập con (cho $x=y=1$).
 - $\binom nk=\binom n{n-k}$: choosing who comes is choosing who stays.
 ~ $\binom nk=\binom n{n-k}$: chọn ai đi cũng là chọn ai ở lại.
+>trap The power hits the number too: $(2x)^3=8x^3$, not $2x^3$. And keep the sign of the second part.
+~ Lũy thừa áp vào cả con số: $(2x)^3=8x^3$, không phải $2x^3$. Và nhớ giữ dấu của phần thứ hai.
 @fig pas
 @ok v.ci===6&&v.cj===3 ;; {ci:6,cj:3}
 >g Find $\binom63$ and the two numbers it is made of.
@@ -134,6 +136,8 @@ You want 3 cards of one suit.
 >v Why is it true? ~ Vì sao đúng?
 - If every box held at most $\lceil N/k\rceil-1$, which is less than $N/k$, all boxes together would hold fewer than $N$. But there are $N$.
 ~ Nếu hộp nào cũng chứa nhiều nhất $\lceil N/k\rceil-1$, tức ít hơn $N/k$, thì tất cả cộng lại ít hơn $N$. Mà có tới $N$ vật.
+>trap To **force** 3 of one suit you need $4\cdot2+1=9$ cards, not $4\cdot3=12$.
+~ Để **chắc chắn** có 3 lá cùng chất cần $4\cdot2+1=9$ lá, không phải $4\cdot3=12$.
 @fig bars {o:{y:[0,5],b:v=>{const m=Math.round(v.n);return['\\spadesuit','\\heartsuit','\\diamondsuit','\\clubsuit'].map((s,i)=>{const c=Math.floor(m/4)+(i<m%4?1:0);return[s,c,c>=3?2:0]})}},v:{n:6},ctl:[['n','cards',1,16,1]],eq:v=>R`\text{worst luck: the fullest suit has }\lceil ${Math.round(v.n)}/4\rceil=\gd{${Math.ceil(Math.round(v.n)/4)}}`}
 @ok Math.round(v.n)===9 ;; {n:9}
 >g Find the smallest number of cards that forces 3 of one suit.
@@ -215,6 +219,8 @@ $$P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline
 ~ Người khỏe đông hơn nhiều, nên tỉ lệ sai nhỏ cũng thành con số lớn.
 - A second, independent test starts from 50% instead of 10%. That's why repeating helps.
 ~ Xét nghiệm lần hai, độc lập, bắt đầu từ 50% chứ không phải 10%. Vì thế làm lại mới có ích.
+>trap Don't swap the two sides of the bar. Here $P(+\mid\text{ill})=90\%$, but $P(\text{ill}\mid+)=50\%$.
+~ Đừng đổi hai bên của dấu gạch. Ở đây $P(+\mid\text{bệnh})=90\%$, nhưng $P(\text{bệnh}\mid+)=50\%$.
 @fig bayes
 @ok near(v.p,.01)&&v.s>=.985 ;; {p:.01,s:.99,f:.1}
 >g Make the illness rare (1%) and the test excellent (99%). How sure is a positive result?
@@ -322,15 +328,17 @@ $$f(n)=a\,f(n/b)+c\,n^d$$
 ~|  | tầng dưới cùng |  |
 - $a$: calls that really run. $b$: how many times smaller the input gets. $n^d$: the work outside the calls, like merging.
 ~ $a$: số lời gọi thật sự chạy. $b$: đầu vào nhỏ đi mấy lần. $n^d$: việc ngoài lời gọi, như trộn (merge).
->h Worked example: three methods ~ Ví dụ: ba thuật toán
+>h Worked example: four methods ~ Ví dụ: bốn phương pháp
 | Method | $a,\,b,\,d$ | Compare | Result |
 | merge sort | $2,\,2,\,1$ | $2=2^1$ | $O(n\log n)$ |
 | binary search | $1,\,2,\,0$ | $1=2^0$ | $O(\log n)$ |
-| four half-size calls, linear work | $4,\,2,\,1$ | $4>2^1$ | $O(n^2)$ |
-~| Phương pháp |  | So sánh | Kết quả |
-~| sắp xếp trộn |  |  |  |
-~| tìm nhị phân |  |  |  |
-~| bốn lời gọi cỡ một nửa, việc tuyến tính |  |  |  |
+| three half-size calls, linear work | $3,\,2,\,1$ | $3>2^1$ | $O(n^{\log_23})$, about $n^{1.58}$ |
+| one half-size call, linear work | $1,\,2,\,1$ | $1<2^1$ | $O(n)$ |
+~| Phương pháp | $a,\,b,\,d$ | So sánh | Kết quả |
+~| merge sort |  |  |  |
+~| binary search |  |  |  |
+~| ba lần gọi cỡ một nửa, việc tuyến tính |  |  | $O(n^{\log_23})$, khoảng $n^{1.58}$ |
+~| một lần gọi cỡ một nửa, việc tuyến tính |  |  |  |
 >v Why compare $a$ with $b^d$? ~ Vì sao lại so $a$ với $b^d$?
 - Level $i$ of the tree has $a^i$ calls of size $n/b^i$, so its work is $c\,n^d\left(\frac a{b^d}\right)^i$. From level to level the work changes by the factor $\frac a{b^d}$.
 ~ Tầng $i$ của cây có $a^i$ lời gọi cỡ $n/b^i$, nên việc là $c\,n^d\left(\frac a{b^d}\right)^i$. Qua mỗi tầng, việc đổi theo thừa số $\frac a{b^d}$.
@@ -339,6 +347,8 @@ $$f(n)=a\,f(n/b)+c\,n^d$$
 >v Where does $n^{\log_ba}$ come from? ~ $n^{\log_ba}$ ở đâu ra?
 - It counts the leaves: $\log_bn$ levels, so $a^{\log_bn}=n^{\log_ba}$ calls at the bottom.
 ~ Nó đếm số lá: có $\log_bn$ tầng, nên dưới cùng có $a^{\log_bn}=n^{\log_ba}$ lời gọi.
+>trap Binary search cuts the list into two halves, but $a=1$: only one of them gets searched.
+~ Binary search chia dãy thành hai nửa, nhưng $a=1$: chỉ tìm tiếp trong một nửa.
 @fig rtree {v:{a:1,b:2,d:1}}
 @ok Math.round(v.a)===Math.round(v.b)**Math.round(v.d)&&Math.round(v.d)===1 ;; {a:2,b:2,d:1}
 >g With linear work ($d=1$), make every level cost the same.
@@ -381,6 +391,8 @@ $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{
 >v Where does it come from? ~ Nó ở đâu ra?
 - All minus “at least one right”. One letter fixed: $\binom n1(n-1)!=\frac{n!}{1!}$. Two fixed: $\binom n2(n-2)!=\frac{n!}{2!}$. Then alternate the signs.
 ~ Tất cả trừ “ít nhất một lá đúng”. Cố định một lá: $\binom n1(n-1)!=\frac{n!}{1!}$. Hai lá: $\binom n2(n-2)!=\frac{n!}{2!}$. Rồi xen kẽ dấu.
+>trap “Divisible by 4 or 6”: the overlap is divisible by the lcm, 12, not by $4\cdot6=24$.
+~ “Chia hết cho 4 hoặc 6”: phần chung là chia hết cho lcm, tức 12, không phải $4\cdot6=24$.
 @fig venn {o:{k:3,e:[['|A|+|B|+|C|',(a,b,c)=>a||b||c],['\\text{pairs are counted twice}',(a,b,c)=>a+b+c>=2],['\\text{the middle was counted 3 times, removed 3 times}',(a,b,c)=>a&&b&&c]]},eq:v=>[R`\bl{|A|+|B|+|C|}\text{ counts the overlaps too often}`,R`-|A\cap B|-|A\cap C|-|B\cap C|`,R`+\gd{|A\cap B\cap C|}\text{ goes back in}`][Math.round(v.e)]}
 
 ## d8-prac | Practice | Luyện tập
@@ -480,6 +492,8 @@ A **relation** on $A$ is a list of pairs. Draw each pair $(a,b)$, written $aRb$,
 >v Why can't classes overlap partly? ~ Vì sao các lớp không thể trùng một phần?
 - Say $c$ is in $[a]$ and $[b]$. Then $a\sim c$ and $c\sim b$, so $a\sim b$, and everything related to $b$ is related to $a$. The classes are equal.
 ~ Giả sử $c$ thuộc $[a]$ và $[b]$. Khi đó $a\sim c$ và $c\sim b$, nên $a\sim b$, và cái gì có quan hệ với $b$ cũng có với $a$. Hai lớp bằng nhau.
+>trap “At most 1 apart” only looks like one. 1 and 2 are related, 2 and 3 too, but 1 and 3 aren't: not transitive.
+~ “Cách nhau nhiều nhất 1” chỉ trông giống thôi. 1 với 2 có quan hệ, 2 với 3 cũng có, nhưng 1 với 3 thì không: không bắc cầu.
 @fig tables {o:{t:v=>{const m=Math.round(v.m),S=[0,1,2,3,4,5,6,7,8].sort((a,b)=>a%m-b%m||a-b);return[{title:'0 to 8, sorted by remainder',head:['',...S],rows:S.map(a=>[a,...S.map(b=>a%m===b%m?1:'')]),w:Array(10).fill(3.6),hl:(i,j)=>j&&S[i]%m===S[j-1]%m?['b','o','g','x'][S[i]%m%4]:null}]}},v:{m:3},ctl:[['m','mod',2,4,1]],eq:v=>{const m=Math.round(v.m),c=[...Array(m)].map((_,r)=>[0,1,2,3,4,5,6,7,8].filter(x=>x%m===r).length);return R`\text{pairs}=${c.map(x=>x+'^2').join('+')}=\gd{${c.reduce((s,x)=>s+x*x,0)}}`}}
 
 ## d9-order | Partial orders are drawn from bottom to top | Thứ tự bộ phận vẽ từ dưới lên trên
@@ -508,6 +522,8 @@ A **relation** on $A$ is a list of pairs. Draw each pair $(a,b)$, written $aRb$,
 >h Topological sorting ~ Sắp xếp topo
 - Turn the order into a to-do list, like courses with prerequisites: take a minimal element, write it down, remove it, repeat.
 ~ Biến thứ tự thành danh sách việc cần làm, như môn học có môn tiên quyết: lấy một phần tử cực tiểu, ghi ra, bỏ nó đi, lặp lại.
+>trap Maximal isn't about size. In “divides” on $\{2,3,4\}$ the 3 is maximal although 4 is larger, because 3 doesn't divide 4.
+~ Tối đại (maximal) không phải là số lớn nhất. Với “chia hết” trên $\{2,3,4\}$, số 3 là tối đại dù 4 lớn hơn, vì 3 không chia hết 4.
 @fig graph {o:{mode:'pick',n:{1:[0,-2.7],2:[-2.6,-1],3:[0,-1],5:[2.6,-1],4:[-3.6,.8],6:[-1,.8],10:[1.8,.8],12:[-2,2.6]},e:[['1','2'],['1','3'],['1','5'],['2','4'],['2','6'],['3','6'],['2','10'],['5','10'],['4','12'],['6','12']],fill:(k,v,i)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)];return +k===s?2:+k%s===0?1:s%+k===0?3:0},q:(v,o)=>{const K=['1','2','3','4','5','6','10','12'],s=+K[Math.round(v.i)],u=K.filter(k=>+k%s===0&&+k!==s),d=K.filter(k=>s%+k===0&&+k!==s);return R`\text{above }${s}:\ \bl{${u.join(',')||R`\text{none}`}}\qquad\text{below: }${d.join(',')||R`\text{none}`}`}},v:{i:1}}
 @ok Math.round(v.i)===6 ;; {i:6}
 >g Tap a second maximal element. (12 is one.)
@@ -571,6 +587,8 @@ Can everybody shake hands with exactly 3 others?
 ~ **Đẳng cấu (isomorphic)**: ghép các đỉnh sao cho cạnh nào cũng giữ được.
 - To disprove it, find one difference, like the list of degrees.
 ~ Muốn bác bỏ thì tìm một điểm khác, như danh sách bậc.
+>trap An even sum isn't enough. 3, 3, 1, 1 add up to 8, but no simple graph has these degrees.
+~ Tổng chẵn chưa đủ. 3, 3, 1, 1 cộng lại bằng 8, nhưng không có đồ thị đơn nào có các bậc này.
 @fig graph {o:{mode:'pick',showdeg:1,n:{A:[-3,1.6],B:[0,2.6],C:[3,1.6],D:[2,-1.8],E:[-2,-1.8]},e:[['A','B'],['B','C'],['C','D'],['D','E'],['E','A'],['B','E'],['B','D']],fill:(k,v,i)=>i===Math.round(v.i)?2:0,hot:(e,v)=>e.includes('ABCDE'[Math.round(v.i)]),q:(v,o)=>{const k='ABCDE'[Math.round(v.i)];return R`\deg(${k})=\gd{${SCENES.graph.deg(o,k)}}\qquad\textstyle\sum\deg=2+4+2+3+3=14=2\cdot7`}},v:{i:1}}
 
 ## d10-euler | Every edge once: look only at the degrees | Đi qua mỗi cạnh một lần: chỉ cần nhìn bậc
@@ -594,6 +612,8 @@ An **Euler circuit** uses every edge exactly once and comes back. You only need 
 ~ Cứ đi, không dùng lại cạnh. Chỉ có thể kẹt ở điểm xuất phát. Còn cạnh thừa? Có một cạnh chạm vào đường đã đi, nên đi thêm một vòng từ đó rồi chèn vào.
 - Two odd vertices: join them by an extra edge, find the circuit, take the edge out again.
 ~ Hai đỉnh lẻ: nối chúng bằng một cạnh phụ, tìm chu trình, rồi bỏ cạnh đó đi.
+>trap Look whether it's connected first. Two separate triangles have only even degrees and still no Euler circuit.
+~ Xem đồ thị có liên thông không đã. Hai tam giác rời nhau có toàn bậc chẵn mà vẫn không có chu trình Euler.
 @fig graph {o:{mode:'euler',n:{A:[-2,-2.4],B:[2,-2.4],C:[2,.6],D:[-2,.6],E:[0,2.8]},e:[['A','B'],['B','C'],['C','D'],['D','A'],['A','C'],['B','D'],['D','E'],['E','C']],showdeg:1},v:{view:[0,.25,10,7.6]}}
 @ok SCENES.graph.used(v.path.map(Math.round)).size===8 ;; {path:[0,1,2,3,4,2,0,3,1]}
 >g Draw the house in one line: tap the vertices one after another, each edge only once.
@@ -607,6 +627,21 @@ Shortest route: always finish the nearest unfinished vertex first. Every vertex 
 >f start gets 0, others $\infty$ ~ điểm đầu ghi 0, còn lại $\infty$ | smallest label $u$ becomes final ~ chốt đỉnh $u$ có nhãn nhỏ nhất | improve its neighbors ~ cập nhật các đỉnh kề | repeat ~ lặp lại
 - Improve neighbor $v$: is $\text{label}(u)+w(u,v)$ smaller than the label of $v$? Then write it down with “came from $u$”.
 ~ Cập nhật đỉnh kề $v$: $\text{nhãn}(u)+w(u,v)$ có nhỏ hơn nhãn của $v$ không? Có thì ghi lại, kèm “đến từ $u$”.
+>h Worked example: the graph in the picture ~ Ví dụ tính tay: đồ thị trong hình
+| Final | B | C | D | E | F |
+| A, 0 | 4 | 2 | $\infty$ | $\infty$ | $\infty$ |
+| C, 2 | **3** | | 10 | 12 | $\infty$ |
+| B, 3 | | | **8** | 12 | $\infty$ |
+| D, 8 | | | | **10** | 14 |
+| E, 10 | | | | | **13** |
+~| Đã chốt | | | | | |
+~|  | | | | | |
+~|  | | | | | |
+~|  | | | | | |
+~|  | | | | | |
+~|  | | | | | |
+- Bold: a shorter way was found. Backwards from F: E, D, B, C, A. Length $2+1+5+2+3=13$ ✓
+~ In đậm: tìm được đường ngắn hơn. Đi ngược từ F: E, D, B, C, A. Độ dài $2+1+5+2+3=13$ ✓
 - At the end, follow “came from” backwards to get the route.
 ~ Cuối cùng, lần ngược “đến từ” là ra đường đi.
 >h Why the smallest label is final ~ Vì sao nhãn nhỏ nhất là chốt luôn
