@@ -1,8 +1,6 @@
 ## d1-laws | Logic has laws, so you can calculate with it | Logic có các luật, nên có thể tính toán với nó
-A truth table with 5 letters has 32 rows.
-~ Bảng chân trị với 5 chữ có 32 dòng.
-- With laws you change a statement step by step, like in algebra.
-~ Nhờ các luật, ta biến đổi mệnh đề từng bước như trong đại số.
+A truth table with 5 letters has 32 rows. With laws you change a statement step by step instead, like in algebra.
+~ Bảng chân trị 5 chữ cái có 32 dòng. Dùng luật thì bạn biến đổi mệnh đề từng bước, giống đại số.
 | Law | Form |
 | identity | $p\land T\equiv p$, $\ p\lor F\equiv p$ |
 | domination | $p\lor T\equiv T$, $\ p\land F\equiv F$ |
@@ -17,27 +15,25 @@ A truth table with 5 letters has 32 rows.
 ~| phủ định | $p\lor\neg p\equiv T$, $\ p\land\neg p\equiv F$ |
 ~| phân phối | $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$ |
 ~| hấp thụ | $p\lor(p\land q)\equiv p$ |
->h Why you may replace parts ~ Vì sao được thay từng phần
-- If two statements have the same truth table, then in any larger statement one can be replaced by the other, and no row changes.
-~ Nếu hai mệnh đề có cùng bảng chân trị thì trong bất kỳ mệnh đề lớn hơn nào cũng thay cái này bằng cái kia được, và không dòng nào đổi.
-- So a chain of equivalences works like a chain of equations: every line is worth the same as the one before.
-~ Vì vậy một chuỗi tương đương hoạt động như chuỗi đẳng thức: mỗi dòng có giá trị bằng dòng trước.
-- Besides the laws in the table you may use the **commutative** laws ($p\lor q\equiv q\lor p$), the **associative** laws (brackets do not matter inside a pure “and” or a pure “or”), double negation $\neg\neg p\equiv p$, and De Morgan.
-~ Ngoài các luật trong bảng, bạn được dùng luật **giao hoán** ($p\lor q\equiv q\lor p$), luật **kết hợp** (dấu ngoặc không quan trọng khi toàn “và” hoặc toàn “hoặc”), phủ định hai lần $\neg\neg p\equiv p$, và De Morgan.
-- **Compare with numbers.** “And” behaves like $\cdot$, “or” like $+$, true like 1, false like 0: $p\cdot1=p$, $p+0=p$.
-~ **So với các số.** “Và” giống $\cdot$, “hoặc” giống $+$, đúng giống 1, sai giống 0: $p\cdot1=p$, $p+0=p$.
-- But there is a second distributive law, $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$, which has no counterpart for numbers.
-~ Nhưng có thêm luật phân phối thứ hai, $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$, mà với số thì không có.
-- **Example.** Simplify $\neg(p\to q)\lor q$.
-~ **Ví dụ.** Rút gọn $\neg(p\to q)\lor q$.
-First remove the arrow, because laws work with $\neg,\land,\lor$ only:
-~ Trước hết bỏ dấu mũi tên, vì các luật chỉ làm việc với $\neg,\land,\lor$:
+- Also allowed: swap ($p\lor q\equiv q\lor p$), regroup inside a pure “and” or pure “or”, $\neg\neg p\equiv p$, De Morgan.
+~ Cũng được dùng: đổi chỗ ($p\lor q\equiv q\lor p$), nhóm lại khi toàn “and” hoặc toàn “or”, $\neg\neg p\equiv p$, De Morgan.
+>h Worked example: simplify $\neg(p\to q)\lor q$ ~ Ví dụ: rút gọn $\neg(p\to q)\lor q$
+Get rid of the arrow first. The laws only know $\neg,\land,\lor$.
+~ Bỏ mũi tên trước. Các luật chỉ biết $\neg,\land,\lor$.
 $$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De Morgan}\\&\equiv(p\lor q)\land(\neg q\lor q)&&\text{distributive}\\&\equiv(p\lor q)\land T&&\text{negation}\\&\equiv p\lor q&&\text{identity}\end{aligned}$$
-- A statement that is always true is a **tautology**, always false a **contradiction**.
-~ Mệnh đề luôn đúng là **hằng đúng (tautology)**, luôn sai là **mâu thuẫn (contradiction)**.
-- If at least one row is true it is **satisfiable**.
-~ Có ít nhất một dòng đúng thì gọi là **thỏa được (satisfiable)**.
->trap Name the law in every line. In a proof “obvious” does not count as a reason.
+>h Three names ~ Ba cái tên
+| Name | True in |
+| **tautology** | every row |
+| **contradiction** | no row |
+| **satisfiable** | at least one row |
+~| Tên | Đúng ở |
+~| **tautology** (hằng đúng) | mọi dòng |
+~| **contradiction** (mâu thuẫn) | không dòng nào |
+~| **satisfiable** (thỏa được) | ít nhất một dòng |
+>h Memory aid ~ Mẹo nhớ
+- “And” acts like $\cdot$, “or” like $+$, true like 1, false like 0. Only the second distributive law, $p\lor(q\land r)$, has no twin among numbers.
+~ “And” giống $\cdot$, “or” giống $+$, đúng là 1, sai là 0. Chỉ luật phân phối thứ hai, $p\lor(q\land r)$, là không có bên số.
+>trap Name the law in every line. “Obvious” isn't a reason in a proof.
 ~ Ghi tên luật ở mỗi dòng. Trong chứng minh, “hiển nhiên” không phải là lý do.
 @fig truth {o:{v:['p','q'],c:[['p\\land q',(p,q)=>p&&q],['p\\lor(p\\land q)',(p,q)=>p||p&&q,2.6],['p\\lor q',(p,q)=>p||q],['p\\land(p\\lor q)',(p,q)=>p&&(p||q),2.6]]},eq:v=>['p\\lor(p\\land q)\\text{ and }p\\land(p\\lor q)\\text{ are both }\\bl{\\mathrm T}\\text{, like }p','p\\text{ is }\\mathrm T\\text{, so both are }\\bl{\\mathrm T}\\text{: }q\\text{ does not matter}','p\\text{ is }\\mathrm F\\text{, so both are }\\og{\\mathrm F}\\text{, although }q\\text{ is }\\mathrm T','p\\text{ is }\\mathrm F\\text{, so both are }\\og{\\mathrm F}'][Math.round(v.r)]}
 @ok v.r===2 ;; {r:2}
@@ -47,36 +43,30 @@ $$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De M
 ~ Cả hai cột chép lại $p$ ở mọi dòng. Đó là luật hấp thụ: $q$ bị nuốt mất.
 
 ## d1-forms | From a truth table to a circuit | Từ bảng chân trị tới mạch điện
-Every truth table can be written with $\neg,\land,\lor$ only.
-~ Bảng chân trị nào cũng viết được chỉ bằng $\neg,\land,\lor$.
-- That is why a computer needs only a few kinds of gates.
-~ Vì thế máy tính chỉ cần vài loại cổng.
-#. **DNF** (disjunctive normal form, an “or” of “ands”): take every row that is **true**, write an “and” that is true only there, join them with “or”.
-~ **DNF** (dạng tuyển chuẩn, “hoặc” của các “và”): lấy mọi dòng **đúng**, viết một “và” chỉ đúng tại đó, rồi nối bằng “hoặc”.
-#. **CNF** (conjunctive normal form, an “and” of “ors”): take every row that is **false**, write an “or” that is false only there, join them with “and”.
-~ **CNF** (dạng hội chuẩn, “và” của các “hoặc”): lấy mọi dòng **sai**, viết một “hoặc” chỉ sai tại đó, rồi nối bằng “và”.
-**Example: exclusive or** $p\oplus q$ is true in the rows TF and FT, false in TT and FF:
-~ **Ví dụ: hoặc loại trừ** $p\oplus q$ đúng ở dòng TF và FT, sai ở TT và FF:
-$$\text{DNF: }(p\land\neg q)\lor(\neg p\land q)\qquad\text{CNF: }(\neg p\lor\neg q)\land(p\lor q)$$
-- In CNF the signs are turned around: the row $p=T,q=T$ gives $\neg p\lor\neg q$, because exactly this row makes it false.
-~ Trong CNF các dấu bị lật: dòng $p=T,q=T$ cho $\neg p\lor\neg q$, vì chỉ đúng dòng này làm nó sai.
->h Why these recipes work ~ Vì sao các công thức này đúng
-- For the DNF, each “and” block is a detector for one single row: $p\land\neg q$ is true in the row TF and nowhere else.
-~ Với DNF, mỗi khối “và” là một máy dò cho đúng một dòng: $p\land\neg q$ đúng ở dòng TF và không ở đâu khác.
-- Joined with “or”, the whole statement is true exactly in the rows you listed.
-~ Nối bằng “hoặc”, cả mệnh đề đúng ở chính những dòng bạn đã liệt kê.
-- For the CNF, each “or” block **forbids** one single row.
-~ Với CNF, mỗi khối “hoặc” **cấm** đúng một dòng.
-- Joined with “and”, all false rows are forbidden, and the others remain.
-~ Nối bằng “và”, mọi dòng sai đều bị cấm, các dòng khác còn lại.
-- Because every truth table can be handled this way, the set $\{\neg,\land,\lor\}$ is called **functionally complete**.
-~ Vì bảng chân trị nào cũng làm được theo cách này, tập $\{\neg,\land,\lor\}$ gọi là **đầy đủ (functionally complete)**.
-- Even one single gate is enough: NAND, “not both”, can build all three.
-~ Thậm chí chỉ một loại cổng là đủ: NAND, “không phải cả hai”, dựng được cả ba.
-- In circuits 1 is true and 0 is false.
-~ Trong mạch, 1 là đúng và 0 là sai.
-- Engineers write $xy$ for “and”, $x+y$ for “or” and $\overline x$ for “not” (**Boolean algebra**).
-~ Kỹ sư viết $xy$ cho “và”, $x+y$ cho “hoặc”, $\overline x$ cho “không” (**đại số Boole**).
+Any truth table can be written with $\neg,\land,\lor$ alone. That's why a computer gets by with a few kinds of gates.
+~ Bảng chân trị nào cũng viết được chỉ bằng $\neg,\land,\lor$. Vì vậy máy tính chỉ cần vài loại cổng.
+| | **DNF** | **CNF** |
+| shape | “or” of “ands” | “and” of “ors” |
+| look at | the **true** rows | the **false** rows |
+| each block | is true in one row only | forbids one row |
+| join with | or | and |
+~| | **DNF** | **CNF** |
+~| hình dạng | “or” của các “and” | “and” của các “or” |
+~| nhìn vào | các dòng **đúng** | các dòng **sai** |
+~| mỗi khối | chỉ đúng ở một dòng | cấm một dòng |
+~| nối bằng | or | and |
+>h Worked example: $p\oplus q$ ~ Ví dụ: $p\oplus q$
+#. True rows TF, FT: $(p\land\neg q)\lor(\neg p\land q)$
+~ Dòng đúng TF, FT: $(p\land\neg q)\lor(\neg p\land q)$
+#. False rows TT, FF: $(\neg p\lor\neg q)\land(p\lor q)$
+~ Dòng sai TT, FF: $(\neg p\lor\neg q)\land(p\lor q)$
+- In CNF the signs turn around. Row TT gives $\neg p\lor\neg q$, because only that row makes it false.
+~ Trong CNF dấu bị đảo. Dòng TT cho $\neg p\lor\neg q$, vì chỉ dòng đó làm nó sai.
+>h Words from circuits ~ Từ dùng trong mạch điện
+- 1 is true, 0 is false. **Boolean algebra** writes $xy$ for and, $x+y$ for or, $\overline x$ for not.
+~ 1 là đúng, 0 là sai. **Đại số Boole** viết $xy$ cho and, $x+y$ cho or, $\overline x$ cho not.
+- $\{\neg,\land,\lor\}$ is **functionally complete**. NAND (“not both”) alone is too.
+~ $\{\neg,\land,\lor\}$ là **đầy đủ (functionally complete)**. Riêng NAND (“không phải cả hai”) cũng vậy.
 @fig circ
 @ok SCENES.circ.val(v,o,'f')===1&&Math.round(v.s[0])===0 ;; {s:[0,0,1]}
 >g Switch the lamp on while $p$ stays off.
@@ -85,10 +75,8 @@ $$\text{DNF: }(p\land\neg q)\lor(\neg p\land q)\qquad\text{CNF: }(\neg p\lor\neg
 ~ Với $p=0$ chỉ nhánh dưới truyền được tín hiệu, nên $r$ phải bằng 1. Mạch này là một công tắc: $p$ chọn cho $q$ hay $r$ đi qua.
 
 ## d1-infer | A valid argument can never go from true to false | Lập luận hợp lệ không bao giờ đi từ đúng sang sai
-An argument is **valid** if the conclusion is true in **every** row in which all premises are true.
-~ Một lập luận **hợp lệ (valid)** nếu kết luận đúng ở **mọi** dòng mà tất cả tiền đề đều đúng.
-Four steps do most of the work:
-~ Bốn bước sau làm phần lớn công việc:
+An argument is **valid** if the conclusion is true in every row where all premises are true.
+~ Một lập luận **hợp lệ (valid)** nếu kết luận đúng ở mọi dòng mà tất cả tiền đề đều đúng.
 | Rule | You know | You get |
 | modus ponens | $p$, $\ p\to q$ | $q$ |
 | modus tollens | $\neg q$, $\ p\to q$ | $\neg p$ |
@@ -99,38 +87,30 @@ Four steps do most of the work:
 ~| modus tollens | $\neg q$, $\ p\to q$ | $\neg p$ |
 ~| bắc cầu | $p\to q$, $\ q\to r$ | $p\to r$ |
 ~| loại trừ | $p\lor q$, $\ \neg p$ | $q$ |
-- Two steps look similar and are **wrong** (fallacies).
-~ Có hai bước trông giống nhưng **sai** (ngụy biện).
-- From $q$ and $p\to q$ you may not conclude $p$: the street is wet, but maybe somebody washed a car.
-~ Từ $q$ và $p\to q$ không được kết luận $p$: đường ướt, nhưng có thể ai đó vừa rửa xe.
-- From $\neg p$ and $p\to q$ you may not conclude $\neg q$.
-~ Từ $\neg p$ và $p\to q$ không được kết luận $\neg q$.
->h Valid does not mean true ~ Hợp lệ không có nghĩa là đúng
-- “All cats can fly. Tom is a cat. So Tom can fly.” This argument is valid: **if** the premises were true, the conclusion would have to be.
-~ “Mọi con mèo đều biết bay. Tom là mèo. Vậy Tom biết bay.” Lập luận này hợp lệ: **nếu** các tiền đề đúng thì kết luận buộc phải đúng.
-- The premises are false, but that is another matter.
-~ Tiền đề thì sai, nhưng đó là chuyện khác.
-- Logic checks only the way from the premises to the conclusion.
-~ Logic chỉ kiểm tra đường đi từ tiền đề tới kết luận.
->h A proof in lines ~ Một chứng minh theo từng dòng
-- Given: $p\to q$, $\ \neg q\lor r$, $\ p$.
-~ Cho: $p\to q$, $\ \neg q\lor r$, $\ p$.
-- Show: $r$.
-~ Chứng minh: $r$.
-#. $p$ and $p\to q$ give $q$ (modus ponens).
-~ $p$ và $p\to q$ cho $q$ (modus ponens).
-#. $q$ is the same as $\neg\neg q$ (double negation).
-~ $q$ cũng là $\neg\neg q$ (phủ định hai lần).
-#. $\neg q\lor r$ and $\neg\neg q$ give $r$ (disjunctive syllogism).
-~ $\neg q\lor r$ và $\neg\neg q$ cho $r$ (disjunctive syllogism).
-- Each line is a premise or follows from earlier lines by one named rule.
-~ Mỗi dòng là một tiền đề hoặc suy ra từ các dòng trước bằng một quy tắc có tên.
-- That is what a formal proof is.
-~ Chứng minh hình thức chính là như vậy.
-- **With quantifiers**: from $\forall x\,P(x)$ you may use $P(c)$ for any $c$.
-~ **Với lượng từ**: từ $\forall x\,P(x)$ được dùng $P(c)$ cho bất kỳ $c$.
-- From $\exists x\,P(x)$ you may name **one** such object, with a **new** letter.
-~ Từ $\exists x\,P(x)$ được đặt tên cho **một** đối tượng như thế, bằng một chữ cái **mới**.
+>h Two traps that look the same ~ Hai cái bẫy trông y hệt
+| You know | Wrong step | Why |
+| $q$, $\ p\to q$ | so $p$ | wet street, but maybe somebody washed a car |
+| $\neg p$, $\ p\to q$ | so $\neg q$ | no rain, but the street can still be wet |
+~| Đã biết | Bước sai | Vì sao |
+~|  | suy ra $p$ | đường ướt, nhưng có khi ai rửa xe |
+~|  | suy ra $\neg q$ | không mưa, nhưng đường vẫn có thể ướt |
+>h Worked example: from $p\to q$, $\ \neg q\lor r$, $\ p$ show $r$ ~ Ví dụ: từ $p\to q$, $\ \neg q\lor r$, $\ p$ suy ra $r$
+#. $p$ and $p\to q$ give $q$ (modus ponens)
+~ $p$ và $p\to q$ cho $q$ (modus ponens)
+#. $q$ is $\neg\neg q$ (double negation)
+~ $q$ chính là $\neg\neg q$ (phủ định kép)
+#. $\neg q\lor r$ and $\neg\neg q$ give $r$ (disjunctive syllogism)
+~ $\neg q\lor r$ và $\neg\neg q$ cho $r$ (disjunctive syllogism)
+- One named rule per line. That's all a formal proof is.
+~ Mỗi dòng một luật có tên. Chứng minh hình thức chỉ có vậy.
+>h Valid isn't the same as true ~ Hợp lệ khác với đúng
+- “All cats fly. Tom is a cat. So Tom flies.” Valid, since **if** the premises were true, so would be the end.
+~ “Mèo nào cũng bay. Tom là mèo. Vậy Tom bay.” Hợp lệ, vì **nếu** tiền đề đúng thì kết luận cũng đúng.
+>h With quantifiers ~ Khi có lượng từ
+- From $\forall x\,P(x)$ you may use $P(c)$ for any $c$.
+~ Từ $\forall x\,P(x)$ được dùng $P(c)$ với $c$ bất kỳ.
+- From $\exists x\,P(x)$ you may name **one** object, with a **new** letter.
+~ Từ $\exists x\,P(x)$ được đặt tên cho **một** vật, bằng chữ cái **mới**.
 @fig truth {o:{v:['p','q'],c:[['p\\to q',(p,q)=>!p||q],['\\text{premise }q',(p,q)=>q,2.3],['\\text{conclusion }p',(p,q)=>p,2.7]]},eq:v=>['\\text{premises true, conclusion true: no objection}','\\text{the premise }q\\text{ is false: this row does not count}','\\og{\\text{premises true, conclusion false: the argument is invalid}}','\\text{the premise }q\\text{ is false: this row does not count}'][Math.round(v.r)]}
 @ok v.r===2 ;; {r:2}
 >g “$p\to q$ and $q$, so $p$.” Tap the row that destroys this argument.
@@ -139,77 +119,77 @@ Four steps do most of the work:
 ~ $p$ sai, $q$ đúng. Cả hai tiền đề đều đúng mà kết luận sai. Chỉ cần một dòng như vậy.
 
 ## d1-more | Cases, examples, and how to find the hole in a proof | Chia trường hợp, ví dụ, và cách tìm lỗ hổng trong chứng minh
-Not every claim needs the same work.
-~ Không phải khẳng định nào cũng cần công sức như nhau.
-- First ask what kind of claim it is.
-~ Trước hết hỏi xem nó thuộc loại nào.
-| The claim says | What is enough |
+Ask first what kind of claim it is. Some need a full proof, some just one example.
+~ Trước hết hỏi đây là loại khẳng định gì. Có loại cần chứng minh trọn vẹn, có loại chỉ cần một ví dụ.
+| The claim | Enough is |
 | “for all $n$ …” is **false** | one counterexample |
-| “there is an $x$ with …” | show one (constructive), or prove that one must exist |
-| “exactly one $x$” | existence, then: if $x$ and $y$ both work, $x=y$ |
-| the reason depends on $n$ | cases that cover **everything**, such as even and odd |
+| “there is an $x$ …” | show one, or prove one must exist |
+| “exactly one $x$” | there is one, and two of them would be equal |
+| the reason depends on $n$ | cases that cover **everything** |
 ~| Khẳng định | Chỉ cần |
 ~| “với mọi $n$ …” là **sai** | một phản ví dụ |
-~| “có một $x$ sao cho …” | chỉ ra một cái (xây dựng), hoặc chứng minh phải có một cái |
-~| “đúng một $x$” | tồn tại, rồi: nếu $x$ và $y$ đều thỏa thì $x=y$ |
-~| lý do phụ thuộc vào $n$ | chia trường hợp phủ **hết**, ví dụ chẵn và lẻ |
->h Two ways to show that something exists ~ Hai cách chứng tỏ một thứ tồn tại
-- **Constructive**: show it.
-~ **Xây dựng (constructive)**: chỉ ra nó.
-- “There is an even prime”: 2.
-~ “Có một số nguyên tố chẵn”: 2.
-- **Nonconstructive**: prove that it must exist without saying which one it is.
-~ **Không xây dựng (nonconstructive)**: chứng minh nó phải tồn tại mà không nói là cái nào.
-- The pigeonhole principle works like this: two people share a birthday month, but you do not know who.
-~ Nguyên lý chuồng bồ câu là như thế: có hai người sinh cùng tháng, nhưng bạn không biết là ai.
-- **Cases.** “$n^2+n$ is even.” If $n$ is even, $n^2+n=n(n+1)$ has an even factor.
-~ **Chia trường hợp.** “$n^2+n$ là số chẵn.” Nếu $n$ chẵn thì $n^2+n=n(n+1)$ có một thừa số chẵn.
-- If $n$ is odd, then $n+1$ is even.
-~ Nếu $n$ lẻ thì $n+1$ chẵn.
-- Nothing else is possible, so the proof is complete.
-~ Không còn khả năng nào khác nên chứng minh xong.
-- **Find the hole.** “Let $a=b$. Then $a^2=ab$, so $a^2-b^2=ab-b^2$, so $(a-b)(a+b)=b(a-b)$, so $a+b=b$, so $2=1$.” Every line is fine except one: dividing by $a-b$ means dividing by 0.
-~ **Tìm lỗ hổng.** “Cho $a=b$. Khi đó $a^2=ab$, nên $a^2-b^2=ab-b^2$, nên $(a-b)(a+b)=b(a-b)$, nên $a+b=b$, nên $2=1$.” Dòng nào cũng ổn trừ một dòng: chia cho $a-b$ tức là chia cho 0.
-- Check a proof with four questions: Is something divided that can be 0?
-~ Kiểm tra một chứng minh bằng bốn câu hỏi: Có chia cho thứ có thể bằng 0 không?
-- Is the claim itself used (circular)?
-~ Có dùng chính điều cần chứng minh (vòng tròn) không?
-- Is the converse used?
-~ Có dùng mệnh đề đảo không?
-- Are all cases covered?
-~ Đã đủ mọi trường hợp chưa?
->tip Before you prove a “for all”, try $0$, $1$, a negative number and a fraction. If one of them fails, you are finished: the claim is false.
-~ Trước khi chứng minh “với mọi”, hãy thử $0$, $1$, một số âm và một phân số. Nếu có số không thỏa thì xong: khẳng định sai.
+~| “tồn tại $x$ …” | đưa ra một cái, hoặc chứng minh phải có |
+~| “đúng một $x$” | có một cái, và nếu có hai thì chúng bằng nhau |
+~| lý do phụ thuộc $n$ | chia trường hợp, phủ **hết** |
+>h Worked example: $n^2+n$ is even ~ Ví dụ: $n^2+n$ là số chẵn
+#. $n^2+n=n(n+1)$
+~ $n^2+n=n(n+1)$
+#. $n$ even: the first factor is even
+~ $n$ chẵn: thừa số đầu chẵn
+#. $n$ odd: then $n+1$ is even. No other case.
+~ $n$ lẻ: khi đó $n+1$ chẵn. Hết trường hợp.
+>h Two ways to exist ~ Hai kiểu tồn tại
+- **Constructive**: here it is. An even prime? 2.
+~ **Kiến thiết (constructive)**: nó đây. Số nguyên tố chẵn? Là 2.
+- **Nonconstructive**: among 13 people two share a birth month. You don't know which two.
+~ **Không kiến thiết (nonconstructive)**: trong 13 người có hai người cùng tháng sinh. Bạn không biết là hai ai.
+>h Find the hole ~ Tìm lỗ hổng
+Let $a=b$.
+~ Cho $a=b$.
+$$\begin{aligned}a^2-b^2&=ab-b^2\\(a-b)(a+b)&=b(a-b)\\a+b&=b\\2&=1\end{aligned}$$
+- The third line divides by $a-b=0$.
+~ Dòng thứ ba chia cho $a-b=0$.
+>h Four checks for any proof ~ Bốn điều cần soát
+- Dividing by something that can be 0?
+~ Có chia cho thứ có thể bằng 0 không?
+- Using the claim to prove the claim?
+~ Có lấy chính điều cần chứng minh ra dùng không?
+- Using the converse?
+~ Có dùng nhầm mệnh đề đảo không?
+- A case missing?
+~ Có sót trường hợp không?
+>tip Before proving a “for all”, try 0, 1, a negative number and a fraction. One failure and you're done: it's false.
+~ Trước khi chứng minh “với mọi”, thử 0, 1, số âm và phân số. Sai một cái là xong: khẳng định sai.
 
 ## d2-power | Every subset is a row of yes and no | Mỗi tập con là một dãy có và không
-Go through the elements one by one and decide: in or out?
-~ Đi qua từng phần tử và quyết định: lấy hay không?
-- With $n$ elements there are $2\cdot2\cdots2=2^n$ ways, so the **power set** $\mathcal P(S)$, the set of all subsets, has $2^n$ elements.
-~ Với $n$ phần tử có $2\cdot2\cdots2=2^n$ cách, nên **tập lũy thừa (power set)** $\mathcal P(S)$, tức tập mọi tập con, có $2^n$ phần tử.
+Go through the elements one by one: in or out? With $n$ elements that's $2\cdot2\cdots2=2^n$ subsets.
+~ Đi qua từng phần tử: lấy hay không lấy? Với $n$ phần tử có $2\cdot2\cdots2=2^n$ tập con.
+- The set of all subsets is the **power set** $\mathcal P(S)$.
+~ Tập của mọi tập con gọi là **tập lũy thừa (power set)** $\mathcal P(S)$.
 $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
-- The empty set $\varnothing$ is a subset of every set.
-~ Tập rỗng $\varnothing$ là tập con của mọi tập.
-- It has no elements, but $\{\varnothing\}$ has one element: it is a box that contains an empty box.
-~ Nó không có phần tử nào, nhưng $\{\varnothing\}$ có một phần tử: một cái hộp chứa một hộp rỗng.
 >h Subsets are bit strings ~ Tập con là chuỗi bit
-- Write 1 for “in” and 0 for “out”.
-~ Viết 1 cho “có” và 0 cho “không”.
-- For $S=\{a,b,c\}$ the string $101$ is the subset $\{a,c\}$, $000$ is $\varnothing$ and $111$ is $S$.
-~ Với $S=\{a,b,c\}$, chuỗi $101$ là tập con $\{a,c\}$, $000$ là $\varnothing$ và $111$ là $S$.
-- Every subset has exactly one string and every string exactly one subset.
-~ Mỗi tập con có đúng một chuỗi và mỗi chuỗi có đúng một tập con.
-- So $|\mathcal P(S)|=2^n$ is proved by a bijection.
-~ Vậy $|\mathcal P(S)|=2^n$ được chứng minh bằng một song ánh.
-- Why is $\varnothing\subseteq S$ always true?
-~ Vì sao $\varnothing\subseteq S$ luôn đúng?
-- “Every element of $\varnothing$ is in $S$” is a promise about nobody, so it cannot be broken.
-~ “Mọi phần tử của $\varnothing$ thuộc $S$” là lời hứa về không ai cả, nên không thể thất hứa.
-- **Cartesian product.** $A\times B$ holds all pairs $(a,b)$ with $a$ from $A$ and $b$ from $B$, like the cells of a table.
-~ **Tích Descartes.** $A\times B$ gồm mọi cặp $(a,b)$ với $a$ từ $A$ và $b$ từ $B$, như các ô của một bảng.
-- So $|A\times B|=|A|\cdot|B|$, and $(a,b)\ne(b,a)$ in general.
-~ Vì vậy $|A\times B|=|A|\cdot|B|$, và nói chung $(a,b)\ne(b,a)$.
->trap $a\in\mathcal P(S)$ is wrong if $a$ is an element of $S$. The elements of $\mathcal P(S)$ are **sets**: $\{a\}\in\mathcal P(S)$.
-~ $a\in\mathcal P(S)$ là sai nếu $a$ là phần tử của $S$. Phần tử của $\mathcal P(S)$ là các **tập**: $\{a\}\in\mathcal P(S)$.
+| $a\,b\,c$ | Subset of $\{a,b,c\}$ |
+| 000 | $\varnothing$ |
+| 101 | $\{a,c\}$ |
+| 111 | $\{a,b,c\}$ |
+~| $a\,b\,c$ | Tập con của $\{a,b,c\}$ |
+~|  |  |
+~|  |  |
+~|  |  |
+- One string per subset, one subset per string. That's a bijection.
+~ Mỗi tập con một chuỗi, mỗi chuỗi một tập con. Đó là song ánh.
+>h The empty set ~ Tập rỗng
+- $\varnothing$ is a subset of every set.
+~ $\varnothing$ là tập con của mọi tập.
+- $\varnothing$ has 0 elements, $\{\varnothing\}$ has 1. An empty box, and a box with an empty box in it.
+~ $\varnothing$ có 0 phần tử, $\{\varnothing\}$ có 1. Một cái hộp rỗng, và một cái hộp chứa hộp rỗng.
+>h Cartesian product $A\times B$ ~ Tích Descartes $A\times B$
+- All pairs $(a,b)$, like the cells of a table: $|A\times B|=|A|\cdot|B|$.
+~ Mọi cặp $(a,b)$, như các ô của bảng: $|A\times B|=|A|\cdot|B|$.
+- In a pair the order counts: $(a,b)\ne(b,a)$.
+~ Trong cặp thì thứ tự có tính: $(a,b)\ne(b,a)$.
+>trap The elements of $\mathcal P(S)$ are **sets**. Write $\{a\}\in\mathcal P(S)$, not $a\in\mathcal P(S)$.
+~ Phần tử của $\mathcal P(S)$ là **tập hợp**. Viết $\{a\}\in\mathcal P(S)$, đừng viết $a\in\mathcal P(S)$.
 @fig bits {o:{lab:['a','b','c','d'],hex:0},v:{b:[1,0,1,0]},eq:v=>{const s=['a','b','c','d'].filter((_,i)=>Math.round(v.b[i]));return R`${s.length?R`\{${s.join(',')}\}`:R`\varnothing`}\qquad\text{subset }${SCENES.bits.num(v.b)+1}\text{ of }\gd{2^4=16}`}}
 @ok v.b.every(x=>Math.round(x)===0) ;; {b:[0,0,0,0]}
 >g Choose the empty set.
@@ -218,34 +198,33 @@ $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
 ~ Bốn lần “không lấy”. Đó là một trong 16 cách chọn, nên $\varnothing\subseteq S$ với mọi $S$.
 
 ## d2-comp | Compose functions from the inside out | Hợp hàm: làm từ trong ra ngoài
-The output of one function becomes the input of the next:
-~ Đầu ra của hàm này trở thành đầu vào của hàm kia:
+Feed the output of $g$ into $f$. You do $g$ **first**, even though $f$ is written first.
+~ Lấy đầu ra của $g$ bỏ vào $f$. Bạn làm $g$ **trước**, dù $f$ viết trước.
 $$(f\circ g)(x)=f(g(x))$$
-- First $g$, then $f$, although $f$ is written first.
-~ $g$ trước rồi mới tới $f$, dù $f$ được viết trước.
-- It works only if the outputs of $g$ are allowed inputs of $f$.
-~ Chỉ làm được nếu đầu ra của $g$ là đầu vào hợp lệ của $f$.
-- **Order matters.** With $f(x)=x^2$ and $g(x)=x+1$: $(f\circ g)(x)=(x+1)^2$, but $(g\circ f)(x)=x^2+1$.
-~ **Thứ tự quan trọng.** Với $f(x)=x^2$ và $g(x)=x+1$: $(f\circ g)(x)=(x+1)^2$, còn $(g\circ f)(x)=x^2+1$.
-- **Inverse.** A bijection can be run backwards: $f^{-1}(f(x))=x$.
-~ **Hàm ngược.** Song ánh có thể chạy ngược: $f^{-1}(f(x))=x$.
-- To find it, write $y=f(x)$ and solve for $x$.
-~ Muốn tìm, viết $y=f(x)$ rồi giải theo $x$.
-- For $f(x)=3x-2$ you get $f^{-1}(y)=\frac{y+2}3$.
-~ Với $f(x)=3x-2$ ta được $f^{-1}(y)=\frac{y+2}3$.
-- Undo a composition in reverse order: $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$, like shoes and socks.
-~ Tháo một phép hợp theo thứ tự ngược: $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$, giống như giày và tất.
->h What a composition inherits ~ Hàm hợp thừa hưởng điều gì
-#. $f$ and $g$ both one-to-one: $f\circ g$ is one-to-one. If $f(g(a))=f(g(b))$, then $g(a)=g(b)$ because of $f$, and then $a=b$ because of $g$.
-~ $f$ và $g$ đều đơn ánh: $f\circ g$ đơn ánh. Nếu $f(g(a))=f(g(b))$ thì $g(a)=g(b)$ nhờ $f$, rồi $a=b$ nhờ $g$.
-#. Both onto: $f\circ g$ is onto. For a target $y$, first find $u$ with $f(u)=y$, then $x$ with $g(x)=u$.
-~ Cả hai toàn ánh: $f\circ g$ toàn ánh. Với mục tiêu $y$, trước hết tìm $u$ để $f(u)=y$, rồi tìm $x$ để $g(x)=u$.
-- The **identity** function $\text{id}(x)=x$ changes nothing: $f\circ\text{id}=f$.
-~ Hàm **đồng nhất** $\text{id}(x)=x$ không thay đổi gì: $f\circ\text{id}=f$.
-- And $f\circ f^{-1}=\text{id}$.
-~ Và $f\circ f^{-1}=\text{id}$.
-- Brackets do not matter: $(f\circ g)\circ h=f\circ(g\circ h)$, both mean “first $h$, then $g$, then $f$”.
-~ Dấu ngoặc không quan trọng: $(f\circ g)\circ h=f\circ(g\circ h)$, cả hai nghĩa là “trước $h$, rồi $g$, rồi $f$”.
+>f $x$ ~ $x$ | $g(x)$ ~ $g(x)$ | $f(g(x))$ ~ $f(g(x))$
+- It only works if outputs of $g$ are allowed inputs of $f$.
+~ Chỉ được khi đầu ra của $g$ là đầu vào hợp lệ của $f$.
+>h Worked example: $f(x)=x^2$, $g(x)=x+1$ ~ Ví dụ: $f(x)=x^2$, $g(x)=x+1$
+- $(f\circ g)(x)=(x+1)^2$
+~ $(f\circ g)(x)=(x+1)^2$
+- $(g\circ f)(x)=x^2+1$, something else
+~ $(g\circ f)(x)=x^2+1$, khác hẳn
+>h Running backwards ~ Chạy ngược
+- $f^{-1}(f(x))=x$. To find it, solve $y=f(x)$ for $x$.
+~ $f^{-1}(f(x))=x$. Muốn tìm thì giải $y=f(x)$ theo $x$.
+- $f(x)=3x-2$ gives $f^{-1}(y)=\frac{y+2}3$.
+~ $f(x)=3x-2$ cho $f^{-1}(y)=\frac{y+2}3$.
+- $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$. Socks then shoes on, shoes then socks off.
+~ $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$. Mang vớ rồi giày, cởi giày rồi vớ.
+>h What carries over ~ Cái gì được giữ lại
+| If $f$ and $g$ are both | then $f\circ g$ is |
+| one-to-one | one-to-one |
+| onto | onto |
+~| Nếu $f$ và $g$ đều | thì $f\circ g$ |
+~|  |  |
+~|  |  |
+- The **identity** $\text{id}(x)=x$ changes nothing: $f\circ\text{id}=f$, and $f\circ f^{-1}=\text{id}$.
+~ **Hàm đồng nhất (identity)** $\text{id}(x)=x$ không đổi gì: $f\circ\text{id}=f$, và $f\circ f^{-1}=\text{id}$.
 @fig comp
 @ok v.i===2 ;; {i:2}
 >g Which element of $A$ ends at $x$, but not through $b$? Follow it.
@@ -254,37 +233,33 @@ $$(f\circ g)(x)=f(g(x))$$
 ~ $g(3)=d$ và $f(d)=x$. Phần tử 1 cũng kết thúc ở $x$, nhưng qua $b$. Vậy $f\circ g$ không là đơn ánh, vì ngay $f$ đã không phải.
 
 ## d2-floor | Floor goes left, ceiling goes right | Floor đi sang trái, ceiling đi sang phải
-$\lfloor x\rfloor$ is the largest integer that is not above $x$.
-~ $\lfloor x\rfloor$ là số nguyên lớn nhất không vượt quá $x$.
-- $\lceil x\rceil$ is the smallest integer that is not below $x$.
-~ $\lceil x\rceil$ là số nguyên nhỏ nhất không dưới $x$.
-- For an integer both change nothing.
-~ Với số nguyên thì cả hai giữ nguyên.
+On the number line, floor steps left to the nearest integer and ceiling steps right.
+~ Trên trục số, floor bước sang trái tới số nguyên gần nhất, còn ceiling bước sang phải.
+| $x$ | $\lfloor x\rfloor$ | $\lceil x\rceil$ |
+| 2.3 | 2 | 3 |
+| 5 | 5 | 5 |
+| $-1.4$ | $-2$ | $-1$ |
+~| $x$ | $\lfloor x\rfloor$ | $\lceil x\rceil$ |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
 $$\lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lfloor x+n\rfloor=\lfloor x\rfloor+n\ \text{ for integers }n$$
-- **Where you need them.** 100 people in buses with 30 seats: $\lceil100/30\rceil=4$ buses.
-~ **Dùng khi nào.** 100 người, xe buýt 30 chỗ: $\lceil100/30\rceil=4$ xe.
-- Full groups of 30: $\lfloor100/30\rfloor=3$.
-~ Số nhóm đủ 30: $\lfloor100/30\rfloor=3$.
-- Multiples of 7 up to 100: $\lfloor100/7\rfloor=14$.
-~ Số bội của 7 tới 100: $\lfloor100/7\rfloor=14$.
->h How to prove something about floors ~ Chứng minh điều gì đó về floor thế nào
-- Write $x=n+\epsilon$ with $n=\lfloor x\rfloor$ and $0\le\epsilon<1$.
+>h Worked example: which one do you need? ~ Ví dụ: cần cái nào?
+- 100 people, buses with 30 seats: $\lceil100/30\rceil=4$ buses
+~ 100 người, xe 30 chỗ: $\lceil100/30\rceil=4$ xe
+- full groups of 30: $\lfloor100/30\rfloor=3$
+~ số nhóm đủ 30: $\lfloor100/30\rfloor=3$
+- multiples of 7 up to 100: $\lfloor100/7\rfloor=14$
+~ số bội của 7 tới 100: $\lfloor100/7\rfloor=14$
+>h Proving something about floors ~ Chứng minh về floor
+#. Write $x=n+\epsilon$ with $n=\lfloor x\rfloor$ and $0\le\epsilon<1$.
 ~ Viết $x=n+\epsilon$ với $n=\lfloor x\rfloor$ và $0\le\epsilon<1$.
-- Then the floor is gone and you can calculate.
-~ Khi đó dấu floor biến mất và bạn tính được.
-- **Example**: $\lfloor x+5\rfloor=\lfloor n+5+\epsilon\rfloor=n+5$, because $n+5$ is an integer and $\epsilon$ is smaller than 1.
-~ **Ví dụ**: $\lfloor x+5\rfloor=\lfloor n+5+\epsilon\rfloor=n+5$, vì $n+5$ là số nguyên và $\epsilon$ nhỏ hơn 1.
-- If a doubling is involved, distinguish $\epsilon<\frac12$ and $\epsilon\ge\frac12$: $\lfloor2x\rfloor=2n$ in the first case and $2n+1$ in the second.
-~ Nếu có nhân đôi, tách hai trường hợp $\epsilon<\frac12$ và $\epsilon\ge\frac12$: $\lfloor2x\rfloor=2n$ ở trường hợp đầu và $2n+1$ ở trường hợp sau.
->h Floor and ceiling as mirror images ~ Floor và ceiling là ảnh gương của nhau
-- $\lceil x\rceil=-\lfloor-x\rfloor$.
-~ $\lceil x\rceil=-\lfloor-x\rfloor$.
-- Going right from $x$ is the same as going left from $-x$.
-~ Đi sang phải từ $x$ cũng như đi sang trái từ $-x$.
-- If $x$ is not an integer, $\lceil x\rceil=\lfloor x\rfloor+1$.
-~ Nếu $x$ không nguyên, $\lceil x\rceil=\lfloor x\rfloor+1$.
->trap Floor is not “cut off the decimals”. For negative numbers it still goes left: $\lfloor-1.4\rfloor=-2$. And $\lfloor x+y\rfloor$ is not always $\lfloor x\rfloor+\lfloor y\rfloor$: take $x=y=0.5$.
-~ Floor không phải là “bỏ phần thập phân”. Với số âm nó vẫn đi sang trái: $\lfloor-1.4\rfloor=-2$. Và $\lfloor x+y\rfloor$ không phải lúc nào cũng bằng $\lfloor x\rfloor+\lfloor y\rfloor$: thử $x=y=0.5$.
+#. Now calculate: $\lfloor x+5\rfloor=\lfloor n+5+\epsilon\rfloor=n+5$.
+~ Rồi tính: $\lfloor x+5\rfloor=\lfloor n+5+\epsilon\rfloor=n+5$.
+#. For $\lfloor2x\rfloor$ split: $2n$ if $\epsilon<\frac12$, else $2n+1$.
+~ Với $\lfloor2x\rfloor$ thì chia: $2n$ nếu $\epsilon<\frac12$, ngược lại $2n+1$.
+>trap Floor isn't “cut off the decimals”: $\lfloor-1.4\rfloor=-2$. And $\lfloor x+y\rfloor$ can differ from $\lfloor x\rfloor+\lfloor y\rfloor$, try $x=y=0.5$.
+~ Floor không phải “bỏ phần thập phân”: $\lfloor-1.4\rfloor=-2$. Và $\lfloor x+y\rfloor$ có thể khác $\lfloor x\rfloor+\lfloor y\rfloor$, thử $x=y=0.5$.
 @fig flo
 @ok Math.floor(r2(v.x)+1e-9)===-3&&Math.ceil(r2(v.x)-1e-9)===-2 ;; {x:-2.6}
 >g Choose an $x$ with floor $-3$ and ceiling $-2$.
@@ -293,48 +268,42 @@ $$\lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lfloor x+n\rfloor=\lfloor x\r
 ~ Bất kỳ số nào nằm hẳn giữa $-3$ và $-2$. Floor và ceiling chênh nhau 1, trừ khi $x$ là số nguyên.
 
 ## d2-seq | Add the same number, or multiply by the same number | Cộng cùng một số, hoặc nhân cùng một số
-Two patterns appear again and again: 2, 5, 8, 11 (add 3) and 2, 6, 18, 54 (multiply by 3).
-~ Có hai kiểu dãy gặp đi gặp lại: 2, 5, 8, 11 (cộng 3) và 2, 6, 18, 54 (nhân 3).
-| | Arithmetic | Geometric |
-| rule | add $d$ every time | multiply by $r$ every time |
-| term $n$, starting at $n=0$ | $a+nd$ | $a\,r^n$ |
-| sum of the terms $0$ to $n$ | $(n+1)\cdot\dfrac{\text{first}+\text{last}}2$ | $a\,\dfrac{r^{n+1}-1}{r-1}$ |
-~| | Cấp số cộng | Cấp số nhân |
-~| quy tắc | mỗi lần cộng $d$ | mỗi lần nhân $r$ |
-~| số hạng thứ $n$, bắt đầu từ $n=0$ | $a+nd$ | $a\,r^n$ |
-~| tổng các số hạng từ $0$ tới $n$ | $(n+1)\cdot\dfrac{\text{đầu}+\text{cuối}}2$ | $a\,\dfrac{r^{n+1}-1}{r-1}$ |
-- **Why the geometric formula works.** Write $S=1+r+\dots+r^n$ and $rS=r+\dots+r^{n+1}$.
-~ **Vì sao công thức cấp số nhân đúng.** Viết $S=1+r+\dots+r^n$ và $rS=r+\dots+r^{n+1}$.
-- Subtract: almost everything cancels, $(r-1)S=r^{n+1}-1$.
-~ Trừ đi: gần như mọi thứ triệt tiêu, $(r-1)S=r^{n+1}-1$.
-- **A recurrence** gives a term from the ones before.
-~ **Hệ thức truy hồi** cho một số hạng từ các số hạng trước.
-- To guess a formula, unroll it: $a_n=a_{n-1}+3$, $a_0=2$ gives $2,\ 2+3,\ 2+3+3,\dots$, so $a_n=2+3n$.
-~ Muốn đoán công thức, hãy khai triển: $a_n=a_{n-1}+3$, $a_0=2$ cho $2,\ 2+3,\ 2+3+3,\dots$, nên $a_n=2+3n$.
-- For $a_n=2a_{n-1}$ you get $a_n=a_0\,2^n$.
-~ Với $a_n=2a_{n-1}$ ta được $a_n=a_0\,2^n$.
->h Which kind is it? ~ Dãy này thuộc loại nào?
-- Subtract neighbors: if the difference is always the same, it is arithmetic.
-~ Trừ các số cạnh nhau: nếu hiệu luôn như nhau thì là cấp số cộng.
-- Divide neighbors: if the ratio is always the same, it is geometric.
-~ Chia các số cạnh nhau: nếu tỉ số luôn như nhau thì là cấp số nhân.
-- $3,6,12,24$: differences $3,6,12$, no.
-~ $3,6,12,24$: hiệu $3,6,12$, không.
-- Ratios $2,2,2$, yes.
-~ Tỉ số $2,2,2$, đúng.
->h Why “first plus last, divided by 2” ~ Vì sao “đầu cộng cuối, chia 2”
-- In an arithmetic sequence the first and the last term have the same sum as the second and the last but one: one goes up by $d$, the other goes down by $d$.
-~ Trong cấp số cộng, số đầu và số cuối có tổng bằng số thứ hai và số kế cuối: một bên tăng $d$, một bên giảm $d$.
-- So the average of all terms is $\frac{\text{first}+\text{last}}2$, and the sum is (number of terms) $\times$ (average).
-~ Vậy trung bình của mọi số hạng là $\frac{\text{first}+\text{last}}2$, và tổng là (số số hạng) $\times$ (trung bình).
-- If $|r|<1$, then $r^{n+1}$ goes to 0, and even the infinite sum is finite: $a+ar+ar^2+\dots=\frac a{1-r}$.
-~ Nếu $|r|<1$ thì $r^{n+1}$ tiến về 0, và cả tổng vô hạn cũng hữu hạn: $a+ar+ar^2+\dots=\frac a{1-r}$.
-- For $r=1$ the formula would divide by 0.
-~ Với $r=1$ công thức sẽ chia cho 0.
-- Then all terms are equal, and the sum is $(n+1)a$.
-~ Khi đó mọi số hạng bằng nhau, và tổng là $(n+1)a$.
->trap Count the terms. From 0 to $n$ there are $n+1$ terms, not $n$.
-~ Hãy đếm số số hạng. Từ 0 tới $n$ có $n+1$ số hạng, không phải $n$.
+Two patterns keep coming back: 2, 5, 8, 11 (add 3) and 2, 6, 18, 54 (times 3).
+~ Hai kiểu dãy cứ gặp hoài: 2, 5, 8, 11 (cộng 3) và 2, 6, 18, 54 (nhân 3).
+| | **Arithmetic** | **Geometric** |
+| rule | add $d$ | multiply by $r$ |
+| term $n$ (from $n=0$) | $a+nd$ | $a\,r^n$ |
+| sum of terms 0 to $n$ | $(n+1)\cdot\dfrac{\text{first}+\text{last}}2$ | $a\,\dfrac{r^{n+1}-1}{r-1}$ |
+| test | same difference | same ratio |
+~| | **Cộng (arithmetic)** | **Nhân (geometric)** |
+~| quy tắc | cộng $d$ | nhân $r$ |
+~| số hạng $n$ (từ $n=0$) |  |  |
+~| tổng từ số hạng 0 tới $n$ | $(n+1)\cdot\dfrac{\text{đầu}+\text{cuối}}2$ |  |
+~| cách nhận ra | hiệu không đổi | tỉ số không đổi |
+>h Worked example: $3,6,12,24$ ~ Ví dụ: $3,6,12,24$
+- Differences 3, 6, 12: not arithmetic.
+~ Hiệu 3, 6, 12: không phải dãy cộng.
+- Ratios 2, 2, 2: geometric with $a=3$, $r=2$. Sum $3\cdot\frac{2^4-1}{2-1}=45$ ✓
+~ Tỉ số 2, 2, 2: dãy nhân với $a=3$, $r=2$. Tổng $3\cdot\frac{2^4-1}{2-1}=45$ ✓
+>h Recurrences ~ Công thức truy hồi
+- A **recurrence** gives a term from the ones before. Unroll it to guess the formula:
+~ **Truy hồi (recurrence)** cho một số hạng từ các số trước. Trải nó ra để đoán công thức:
+| Recurrence | Formula |
+| $a_n=a_{n-1}+3$, $a_0=2$ | $2+3n$ |
+| $a_n=2a_{n-1}$ | $a_0\,2^n$ |
+~| Truy hồi | Công thức |
+~|  |  |
+~|  |  |
+>h Infinite sums ~ Tổng vô hạn
+- If $|r|<1$: $a+ar+ar^2+\dots=\frac a{1-r}$. For $r=1$ all terms are equal, so the sum is $(n+1)a$.
+~ Nếu $|r|<1$: $a+ar+ar^2+\dots=\frac a{1-r}$. Khi $r=1$ mọi số hạng bằng nhau, nên tổng là $(n+1)a$.
+>v Why do the sum formulas work? ~ Vì sao các công thức tổng đúng?
+- Geometric: $rS-S$ cancels almost everything, $(r-1)S=r^{n+1}-1$.
+~ Dãy nhân: $rS-S$ triệt tiêu gần hết, $(r-1)S=r^{n+1}-1$.
+- Arithmetic: first + last equals second + last but one, so the average is $\frac{\text{first}+\text{last}}2$.
+~ Dãy cộng: đầu + cuối bằng thứ hai + kế cuối, nên trung bình là $\frac{\text{đầu}+\text{cuối}}2$.
+>trap From 0 to $n$ there are $n+1$ terms, not $n$.
+~ Từ 0 tới $n$ có $n+1$ số hạng, không phải $n$.
 @fig curve {v:{n:3},ctl:[['n','$n$',0,8,1]],o:{x:[0,8.4],y:[0,55],xl:'n',f:[],c:[],dots:v=>[...Array(Math.round(v.n)+1)].flatMap((_,i)=>[[i,5+4*i,0,7],[i,1.5**i*2,1,7]])},eq:v=>{const m=Math.round(v.n);return R`\bl{5+4\cdot${m}=${5+4*m}}\qquad\og{2\cdot1.5^{${m}}=${n(2*1.5**m)}}`}}
 @ok 2*1.5**Math.round(v.n)>5+4*Math.round(v.n) ;; {n:7}
 >g When does the orange sequence overtake the blue one?
@@ -343,41 +312,41 @@ Two patterns appear again and again: 2, 5, 8, 11 (add 3) and 2, 6, 18, 54 (multi
 ~ Tại $n=7$: $34.2$ so với $33$. Nhân cuối cùng luôn thắng, dù hệ số chỉ lớn hơn 1 một chút.
 
 ## d4-base | Binary, octal, hexadecimal: the same number in other clothes | Nhị phân, bát phân, thập lục phân: cùng một số, khác cách viết
-In base $b$ the places are worth $1,b,b^2,\dots$ In binary every place is worth twice the one to its right.
-~ Trong cơ số $b$ các vị trí có giá trị $1,b,b^2,\dots$ Trong nhị phân, mỗi vị trí gấp đôi vị trí bên phải nó.
+Same number, other clothes. In base $b$ the places are worth $1,b,b^2,\dots$
+~ Cùng một số, khác bộ áo. Trong hệ $b$, các vị trí có giá trị $1,b,b^2,\dots$
 $$(1011)_2=8+0+2+1=11,\qquad (2F)_{16}=2\cdot16+15=47$$
-- **From decimal to base $b$**: divide by $b$, write down the remainder, go on with the quotient.
-~ **Từ thập phân sang cơ số $b$**: chia cho $b$, ghi số dư, làm tiếp với thương.
-- The remainders are the digits **from right to left**.
-~ Các số dư là các chữ số **từ phải sang trái**.
-For 47 in base 2:
-~ Với 47 trong cơ số 2:
-$$47\xrightarrow{1}23\xrightarrow{1}11\xrightarrow{1}5\xrightarrow{1}2\xrightarrow{0}1\xrightarrow{1}0\quad\Rightarrow\quad(101111)_2$$
->h Why dividing gives the digits ~ Vì sao phép chia cho ra các chữ số
-- Write $n=(a_3a_2a_1a_0)_b=a_3b^3+a_2b^2+a_1b+a_0$.
-~ Viết $n=(a_3a_2a_1a_0)_b=a_3b^3+a_2b^2+a_1b+a_0$.
-- All terms except the last one contain $b$.
-~ Mọi số hạng trừ cái cuối đều chứa $b$.
-- So the remainder of $n$ divided by $b$ is $a_0$, and the quotient is $a_3b^2+a_2b+a_1$, the number without its last digit.
-~ Vậy số dư của $n$ chia $b$ là $a_0$, và thương là $a_3b^2+a_2b+a_1$, tức con số bỏ đi chữ số cuối.
-- Do the same with the quotient, and $a_1$ appears, and so on.
-~ Làm như vậy với thương thì $a_1$ xuất hiện, cứ thế.
-- That is why the digits come out from right to left.
-~ Vì vậy các chữ số ra từ phải sang trái.
-- With $k$ digits in base $b$ you can write the numbers from 0 to $b^k-1$.
-~ Với $k$ chữ số trong cơ số $b$, bạn viết được các số từ 0 tới $b^k-1$.
-- So 8 bits reach from 0 to 255.
-~ Vậy 8 bit đi từ 0 tới 255.
-- A number $n$ needs $\lfloor\log_bn\rfloor+1$ digits.
-~ Số $n$ cần $\lfloor\log_bn\rfloor+1$ chữ số.
-- **The shortcut between 2, 8 and 16.** $16=2^4$, so one hex digit is exactly 4 bits.
-~ **Đường tắt giữa 2, 8 và 16.** $16=2^4$ nên một chữ số hex đúng bằng 4 bit.
-- $8=2^3$, so one octal digit is 3 bits.
-~ $8=2^3$ nên một chữ số octal là 3 bit.
-- Group from the **right**: $10\,1111\to2F$.
-~ Gom nhóm từ **bên phải**: $10\,1111\to2F$.
->trap The hex digits after 9 are $A=10,B=11,C=12,D=13,E=14,F=15$. And $(10)_{16}$ is sixteen, not ten.
-~ Sau 9, các chữ số hex là $A=10,B=11,C=12,D=13,E=14,F=15$. Và $(10)_{16}$ là mười sáu, không phải mười.
+>h Worked example: 47 in base 2 ~ Ví dụ: đổi 47 sang hệ 2
+Divide by 2, write the remainder, go on with the quotient:
+~ Chia cho 2, ghi phần dư, làm tiếp với thương:
+| | 47 | 23 | 11 | 5 | 2 | 1 |
+| half | 23 | 11 | 5 | 2 | 1 | 0 |
+| remainder | 1 | 1 | 1 | 1 | 0 | 1 |
+~| |  |  |  |  |  |  |
+~| một nửa |  |  |  |  |  |  |
+~| phần dư |  |  |  |  |  |  |
+- Read the remainders from **right to left**: $(101111)_2$.
+~ Đọc phần dư từ **phải sang trái**: $(101111)_2$.
+>h Shortcut between 2, 8 and 16 ~ Đường tắt giữa 2, 8 và 16
+| One digit in | Is |
+| base 16 | 4 bits |
+| base 8 | 3 bits |
+~| Một chữ số trong | Là |
+~| hệ 16 | 4 bit |
+~| hệ 8 | 3 bit |
+- Group from the **right**: $10\,1111\to2F$
+~ Gom nhóm từ **bên phải**: $10\,1111\to2F$
+- $A=10,B=11,C=12,D=13,E=14,F=15$
+~ $A=10,B=11,C=12,D=13,E=14,F=15$
+>h How far do $k$ digits reach? ~ $k$ chữ số tới được đâu?
+- From 0 to $b^k-1$. Eight bits: 0 to 255.
+~ Từ 0 tới $b^k-1$. Tám bit: 0 tới 255.
+- $n$ needs $\lfloor\log_bn\rfloor+1$ digits.
+~ $n$ cần $\lfloor\log_bn\rfloor+1$ chữ số.
+>v Why does dividing give the digits? ~ Vì sao chia lại ra các chữ số?
+- $n=a_2b^2+a_1b+a_0$. Everything but $a_0$ contains $b$, so $a_0$ is the remainder and $a_2b+a_1$ the quotient. Repeat.
+~ $n=a_2b^2+a_1b+a_0$. Trừ $a_0$ ra cái nào cũng chứa $b$, nên $a_0$ là phần dư và $a_2b+a_1$ là thương. Cứ lặp lại.
+>trap $(10)_{16}$ is sixteen, not ten.
+~ $(10)_{16}$ là mười sáu, không phải mười.
 @fig bits
 @ok SCENES.bits.num(v.b)===77 ;; {b:[0,1,0,0,1,1,0,1]}
 >g Switch on the bits that make 77. Then read the two hex digits.
@@ -386,10 +355,8 @@ $$47\xrightarrow{1}23\xrightarrow{1}11\xrightarrow{1}5\xrightarrow{1}2\xrightarr
 ~ $77=64+8+4+1$. Bốn bit trái là $0100=4$, bốn bit phải là $1101=13=D$. Vậy $77=(4D)_{16}$.
 
 ## d4-bit | AND, OR, XOR work on every bit alone | AND, OR, XOR làm việc trên từng bit
-Put two bit strings under each other and use the logic rule in each column.
-~ Đặt hai chuỗi bit dưới nhau và dùng quy tắc logic ở từng cột.
-- Nothing is carried over.
-~ Không có nhớ.
+Write two bit strings under each other and use the logic rule in each column. Nothing is carried over.
+~ Viết hai chuỗi bit chồng lên nhau rồi dùng quy tắc logic ở từng cột. Không có nhớ.
 | Operation | Gives 1 when | Good for |
 | AND | both are 1 | keep only the bits you want (a **mask**) |
 | OR | at least one is 1 | switch bits on |
@@ -398,11 +365,7 @@ Put two bit strings under each other and use the logic rule in each column.
 ~| AND | cả hai là 1 | chỉ giữ các bit cần (một **mặt nạ**) |
 ~| OR | ít nhất một là 1 | bật bit |
 ~| XOR | chúng khác nhau | lật bit, so sánh |
-- In Python: `12 & 10` is 8, `12 | 10` is 14, `12 ^ 10` is 6.
-~ Trong Python: `12 & 10` là 8, `12 | 10` là 14, `12 ^ 10` là 6.
-- A number is odd exactly when `x & 1` is 1.
-~ Một số là lẻ đúng khi `x & 1` bằng 1.
->h One example in columns ~ Một ví dụ viết theo cột
+>h Worked example: 12 and 10 ~ Ví dụ: 12 và 10
 | | 8 | 4 | 2 | 1 | value |
 | 12 | 1 | 1 | 0 | 0 | 12 |
 | 10 | 1 | 0 | 1 | 0 | 10 |
@@ -415,18 +378,19 @@ Put two bit strings under each other and use the logic rule in each column.
 ~|  |  |  |  |  |  |
 ~|  |  |  |  |  |  |
 ~|  |  |  |  |  |  |
-- **Why XOR undoes itself**: $k\oplus k=0$ in every column, because the two bits are equal.
-~ **Vì sao XOR tự khử mình**: $k\oplus k=0$ ở mọi cột, vì hai bit bằng nhau.
-- And $a\oplus0=a$.
-~ Và $a\oplus0=a$.
-- So $(a\oplus k)\oplus k=a\oplus(k\oplus k)=a$.
-~ Vậy $(a\oplus k)\oplus k=a\oplus(k\oplus k)=a$.
-- **XOR twice changes nothing**: $a\oplus k\oplus k=a$.
-~ **XOR hai lần thì như cũ**: $a\oplus k\oplus k=a$.
-- So the same key locks and unlocks a message.
-~ Nên cùng một khóa vừa khóa vừa mở được tin nhắn.
-- Sets work the same way: AND is $\cap$, OR is $\cup$, XOR is the symmetric difference.
-~ Tập hợp cũng vậy: AND là $\cap$, OR là $\cup$, XOR là hiệu đối xứng.
+- In Python: `12 & 10`, `12 | 10`, `12 ^ 10`
+~ Trong Python: `12 & 10`, `12 | 10`, `12 ^ 10`
+- $x$ is odd exactly when `x & 1` is 1.
+~ $x$ lẻ đúng khi `x & 1` bằng 1.
+>h XOR undoes itself ~ XOR tự hoàn tác
+$$a\oplus k\oplus k=a$$
+- $k\oplus k=0$ in every column, and $a\oplus0=a$.
+~ $k\oplus k=0$ ở mọi cột, và $a\oplus0=a$.
+- So one key locks and unlocks a message.
+~ Nên một chìa khóa vừa khóa vừa mở được tin nhắn.
+>h Same thing with sets ~ Với tập hợp cũng vậy
+- AND is $\cap$, OR is $\cup$, XOR is “in one but not both”.
+~ AND là $\cap$, OR là $\cup$, XOR là “thuộc đúng một trong hai”.
 @fig bits {o:{lab:['8','4','2','1'],hex:0,two:1},v:{b:[1,1,0,0],c:[1,0,1,0],o:0}}
 @ok Math.round(v.o)===2&&SCENES.bits.num(v.b)===SCENES.bits.num(v.c) ;; {o:2,b:[1,0,1,0],c:[1,0,1,0]}
 >g Choose XOR and make the result 0 in every place.
@@ -435,38 +399,30 @@ Put two bit strings under each other and use the logic rule in each column.
 ~ XOR bằng 0 đúng khi hai dòng giống hệt nhau. Máy tính kiểm tra “hai thứ này có giống nhau không?” theo cách đó.
 
 ## d4-prime | Primes are the atoms of the integers | Số nguyên tố là nguyên tử của số nguyên
-A **prime** is an integer above 1 with only the divisors 1 and itself.
-~ **Số nguyên tố** là số nguyên lớn hơn 1 chỉ có ước là 1 và chính nó.
-Every integer above 1 is a product of primes in **exactly one way** (up to the order):
-~ Mọi số nguyên lớn hơn 1 là tích các số nguyên tố theo **đúng một cách** (không kể thứ tự):
+A **prime** has only the divisors 1 and itself. Every integer above 1 is a product of primes in **exactly one way**.
+~ **Số nguyên tố** chỉ chia hết cho 1 và chính nó. Số nguyên nào trên 1 cũng là tích các số nguyên tố theo **đúng một cách**.
 $$360=2^3\cdot3^2\cdot5$$
-- **Is $n$ prime?** Try only primes up to $\sqrt n$.
-~ **$n$ có nguyên tố không?** Chỉ cần thử các số nguyên tố tới $\sqrt n$.
-- If $n=ab$, then one of the two factors is at most $\sqrt n$.
-~ Nếu $n=ab$ thì một trong hai thừa số không quá $\sqrt n$.
-- For $n=97$: $\sqrt{97}<10$, and 2, 3, 5, 7 do not divide it.
-~ Với $n=97$: $\sqrt{97}<10$, và 2, 3, 5, 7 đều không chia hết.
-- So 97 is prime.
-~ Vậy 97 là số nguyên tố.
-- **gcd and lcm from the factorization**: take the smaller power of every prime for the gcd, the larger one for the lcm.
-~ **gcd và lcm từ phân tích**: với mỗi số nguyên tố, lấy số mũ nhỏ hơn cho gcd, số mũ lớn hơn cho lcm.
-For $360=2^3 3^2 5$ and $84=2^2\cdot3\cdot7$:
-~ Với $360=2^3 3^2 5$ và $84=2^2\cdot3\cdot7$:
-$$\gcd=2^2\cdot3=12,\qquad \operatorname{lcm}=2^3\cdot3^2\cdot5\cdot7=2520,\qquad \gcd\cdot\operatorname{lcm}=360\cdot84$$
->h Why $\sqrt n$ is far enough ~ Vì sao tới $\sqrt n$ là đủ
-- If $n=ab$ and both factors were larger than $\sqrt n$, then $ab>\sqrt n\cdot\sqrt n=n$.
-~ Nếu $n=ab$ và cả hai thừa số lớn hơn $\sqrt n$ thì $ab>\sqrt n\cdot\sqrt n=n$.
-- Impossible.
-~ Không thể.
-- So a number that is not prime has a factor of at most $\sqrt n$, and the smallest factor above 1 is always a prime.
-~ Vậy một số không nguyên tố có thừa số không quá $\sqrt n$, và thừa số nhỏ nhất lớn hơn 1 luôn là số nguyên tố.
->h Why gcd · lcm is the product ~ Vì sao gcd · lcm bằng tích
-- Look at one prime. In $360$ the 2 has the power 3, in $84$ the power 2. The gcd takes the smaller, 2, the lcm the larger, 3. Together $2+3=3+2$, the same powers as in $360\cdot84$. This holds for every prime. So if you know the gcd, for example from Euclid, you get the lcm without factoring: $\operatorname{lcm}=\frac{ab}{\gcd}$.
-~ Nhìn một số nguyên tố. Trong $360$ số 2 có lũy thừa 3, trong $84$ có lũy thừa 2. gcd lấy số nhỏ hơn, 2, lcm lấy số lớn hơn, 3. Cộng lại $2+3=3+2$, đúng các lũy thừa trong $360\cdot84$. Điều này đúng với mọi số nguyên tố. Vậy nếu biết gcd, ví dụ nhờ Euclid, bạn có lcm mà không cần phân tích: $\operatorname{lcm}=\frac{ab}{\gcd}$.
-- **There are infinitely many primes.** Suppose $p_1,\dots,p_k$ were all.
-~ **Có vô hạn số nguyên tố.** Giả sử $p_1,\dots,p_k$ là tất cả.
-- Then $p_1p_2\cdots p_k+1$ leaves remainder 1 for each of them, so it has a new prime factor.
-~ Khi đó $p_1p_2\cdots p_k+1$ dư 1 khi chia cho từng số, nên nó có một ước nguyên tố mới.
+>h Is $n$ prime? Try up to $\sqrt n$ ~ $n$ có nguyên tố không? Thử tới $\sqrt n$
+- If $n=ab$, one of the two is at most $\sqrt n$.
+~ Nếu $n=ab$ thì một trong hai không quá $\sqrt n$.
+- 97: $\sqrt{97}<10$, and 2, 3, 5, 7 don't divide it. Prime.
+~ 97: $\sqrt{97}<10$, mà 2, 3, 5, 7 đều không chia hết. Là số nguyên tố.
+>h Worked example: gcd and lcm of 360 and 84 ~ Ví dụ: gcd và lcm của 360 và 84
+| | 2 | 3 | 5 | 7 | |
+| 360 | 3 | 2 | 1 | 0 | |
+| 84 | 2 | 1 | 0 | 1 | |
+| **gcd**: smaller power | 2 | 1 | 0 | 0 | 12 |
+| **lcm**: larger power | 3 | 2 | 1 | 1 | 2520 |
+~| |  |  |  |  | |
+~|  |  |  |  |  | |
+~|  |  |  |  |  | |
+~| **gcd**: số mũ nhỏ |  |  |  |  |  |
+~| **lcm**: số mũ lớn |  |  |  |  |  |
+- Smaller plus larger is both together, so $\gcd\cdot\operatorname{lcm}=a\cdot b$. Know one, get the other.
+~ Nhỏ cộng lớn là đủ cả hai, nên $\gcd\cdot\operatorname{lcm}=a\cdot b$. Biết cái này là ra cái kia.
+>v Why are there infinitely many primes? ~ Vì sao có vô hạn số nguyên tố?
+- Suppose $p_1,\dots,p_k$ were all. $p_1p_2\cdots p_k+1$ leaves remainder 1 for each of them, so it has a new prime factor.
+~ Giả sử $p_1,\dots,p_k$ là tất cả. $p_1p_2\cdots p_k+1$ chia cho số nào cũng dư 1, nên nó có thừa số nguyên tố mới.
 @fig sieve
 @ok v.i===4 ;; {i:4}
 >g Cross out multiples until only primes are left.
@@ -475,78 +431,55 @@ $$\gcd=2^2\cdot3=12,\qquad \operatorname{lcm}=2^3\cdot3^2\cdot5\cdot7=2520,\qqua
 ~ Sau 7 có thể dừng. Số nguyên tố tiếp theo là 11, mà $11^2=121$ vượt xa 60, nên mọi hợp số đều đã bị gạch.
 
 ## d4-pow | Large powers: square, and reduce every time | Lũy thừa lớn: bình phương, và rút gọn mỗi lần
-Never compute $3^{200}$ and then divide.
-~ Đừng bao giờ tính $3^{200}$ rồi mới chia.
-- Write the exponent in binary, square again and again, and keep only remainders.
-~ Viết số mũ ở dạng nhị phân, bình phương liên tục, và chỉ giữ số dư.
-- **Example: $3^{13}\bmod7$.** $13=(1101)_2=8+4+1$.
-~ **Ví dụ: $3^{13}\bmod7$.** $13=(1101)_2=8+4+1$.
-$$3^1\equiv3,\qquad 3^2\equiv2,\qquad 3^4\equiv2^2=4,\qquad 3^8\equiv4^2=16\equiv2\pmod7$$
-$$3^{13}=3^8\cdot3^4\cdot3^1\equiv2\cdot4\cdot3=24\equiv3\pmod7$$
-- The number of squarings is about $\log_2$ of the exponent.
-~ Số lần bình phương khoảng $\log_2$ của số mũ.
-- For a 600-digit exponent, as in RSA, that is about 2000 squarings instead of more multiplications than there are atoms in the universe.
-~ Với số mũ 600 chữ số như trong RSA, cần khoảng 2000 lần bình phương, thay vì nhiều phép nhân hơn số nguyên tử trong vũ trụ.
->h Why every exponent can be built ~ Vì sao dựng được mọi số mũ
-- Every number is a sum of different powers of 2, that is its binary form.
-~ Mỗi số là tổng các lũy thừa khác nhau của 2, đó là dạng nhị phân của nó.
-- And $a^{8+4+1}=a^8\cdot a^4\cdot a^1$.
-~ Và $a^{8+4+1}=a^8\cdot a^4\cdot a^1$.
-- Each square comes from the one before: $a^8=(a^4)^2$.
-~ Mỗi bình phương lấy từ cái trước: $a^8=(a^4)^2$.
-- So you need only as many squarings as the exponent has binary digits, plus one multiplication for each 1.
-~ Vậy chỉ cần số lần bình phương bằng số chữ số nhị phân của số mũ, cộng thêm một phép nhân cho mỗi số 1.
-- Reducing at every step is allowed, because congruent numbers may replace each other in products.
-~ Được phép rút gọn ở mỗi bước, vì các số đồng dư thay được cho nhau trong tích.
-- It keeps all numbers below $m^2$, however large the exponent is.
-~ Nhờ vậy mọi con số đều nhỏ hơn $m^2$, dù số mũ lớn cỡ nào.
-- In Python: `pow(3, 13, 7)`.
-~ Trong Python: `pow(3, 13, 7)`.
->tip If the modulus is prime, use Fermat first. The exponent shrinks mod $p-1$: $13\bmod6=1$, so $3^{13}\equiv3^1=3$. Same answer, one step.
-~ Nếu modulo là số nguyên tố, dùng Fermat trước. Số mũ rút gọn mod $p-1$: $13\bmod6=1$, nên $3^{13}\equiv3^1=3$. Cùng đáp số, một bước.
+Never compute $3^{200}$ and divide afterwards. Square again and again, and keep only remainders.
+~ Đừng bao giờ tính $3^{200}$ rồi mới chia. Cứ bình phương liên tiếp và chỉ giữ phần dư.
+>h Worked example: $3^{13}\bmod7$ ~ Ví dụ: $3^{13}\bmod7$
+#. $13=8+4+1$, that's $(1101)_2$
+~ $13=8+4+1$, tức $(1101)_2$
+#. square and reduce:
+~ bình phương rồi rút gọn:
+| power | $3^1$ | $3^2$ | $3^4$ | $3^8$ |
+| mod 7 | 3 | 2 | 4 | 2 |
+~| lũy thừa |  |  |  |  |
+~|  |  |  |  |  |
+#. take the ones you need: $3^8\cdot3^4\cdot3^1\equiv2\cdot4\cdot3=24\equiv3$
+~ lấy các cái cần: $3^8\cdot3^4\cdot3^1\equiv2\cdot4\cdot3=24\equiv3$
+- In Python: `pow(3, 13, 7)`
+~ Trong Python: `pow(3, 13, 7)`
+>h Why it's fast ~ Vì sao nhanh
+- One squaring per binary digit of the exponent, plus one multiplication for each 1.
+~ Mỗi chữ số nhị phân của số mũ là một lần bình phương, cộng một phép nhân cho mỗi số 1.
+- A 600-digit exponent, as in RSA, needs about 2000 squarings.
+~ Số mũ 600 chữ số như trong RSA cần khoảng 2000 lần bình phương.
+- Reducing at every step is allowed in products, and the numbers stay below $m^2$.
+~ Trong tích thì được rút gọn ở mọi bước, và các số luôn dưới $m^2$.
+>tip Prime modulus? Use Fermat first: $13\bmod6=1$, so $3^{13}\equiv3^1=3$. One step.
+~ Modulo nguyên tố? Dùng Fermat trước: $13\bmod6=1$, nên $3^{13}\equiv3^1=3$. Một bước là xong.
 @fig trace {o:{code:['def power(b, e, m):','    r = 1','    while e > 0:','        if e % 2 == 1:','            r = r * b % m','        b = b * b % m','        e = e // 2','    return r'],st:[[1,{b:3,e:13,r:1},'power(3, 13, 7)'],[4,{b:3,e:13,r:3},'13 is odd: take the factor 3'],[6,{b:2,e:6,r:3},'square: 9 mod 7 = 2, halve the exponent'],[6,{b:4,e:3,r:3},'6 is even: only square'],[4,{b:4,e:3,r:5},'3 is odd: 3 times 4 = 12, mod 7 = 5'],[6,{b:2,e:1,r:5},'square: 16 mod 7 = 2'],[4,{b:2,e:1,r:3},'1 is odd: 5 times 2 = 10, mod 7 = 3'],[7,{b:4,e:0,r:3},'finished: the answer is 3']]}}
 
 ## d4-crt | Solve a congruence, then solve several at once | Giải một phương trình đồng dư, rồi nhiều phương trình cùng lúc
-**One congruence** $ax\equiv b\pmod m$: find the inverse $\bar a$ and multiply, $x\equiv\bar a\,b$.
-~ **Một phương trình** $ax\equiv b\pmod m$: tìm nghịch đảo $\bar a$ rồi nhân, $x\equiv\bar a\,b$.
-- This needs $\gcd(a,m)=1$.
-~ Cần $\gcd(a,m)=1$.
-- Example: $3x\equiv4\pmod7$.
-~ Ví dụ: $3x\equiv4\pmod7$.
-- Since $3\cdot5=15\equiv1$, we get $x\equiv5\cdot4=20\equiv6$.
-~ Vì $3\cdot5=15\equiv1$ nên $x\equiv5\cdot4=20\equiv6$.
-- **Several congruences.** The **Chinese remainder theorem**: if the moduli have no common factor in pairs, there is exactly one solution mod their product.
-~ **Nhiều phương trình.** **Định lý số dư Trung Hoa**: nếu các modulo đôi một nguyên tố cùng nhau thì có đúng một nghiệm theo modulo tích của chúng.
-- **Solve by substitution.** $x\equiv2\pmod5$ and $x\equiv3\pmod7$.
-~ **Giải bằng cách thế.** $x\equiv2\pmod5$ và $x\equiv3\pmod7$.
-- The first one says $x=5k+2$.
-~ Phương trình đầu nói $x=5k+2$.
-- Put it into the second: $5k+2\equiv3$, so $5k\equiv1$, so $k\equiv3\pmod7$.
-~ Thế vào phương trình sau: $5k+2\equiv3$, nên $5k\equiv1$, nên $k\equiv3\pmod7$.
-- Then $x=5\cdot3+2=17$.
-~ Vậy $x=5\cdot3+2=17$.
-- Check: $17=3\cdot5+2=2\cdot7+3$.
-~ Kiểm tra: $17=3\cdot5+2=2\cdot7+3$.
->h When $\gcd(a,m)$ is not 1 ~ Khi $\gcd(a,m)$ khác 1
-- Let $g=\gcd(a,m)$.
-~ Gọi $g=\gcd(a,m)$.
-- $ax\equiv b\pmod m$ means $ax-b=km$, so $b=ax-km$ is a multiple of $g$.
-~ $ax\equiv b\pmod m$ nghĩa là $ax-b=km$, nên $b=ax-km$ là bội của $g$.
-- If $g\nmid b$, there is no solution: $2x\equiv3\pmod4$ would make an even number equal to an odd one.
-~ Nếu $g\nmid b$ thì vô nghiệm: $2x\equiv3\pmod4$ sẽ bắt một số chẵn bằng một số lẻ.
-- If $g\mid b$, divide everything by $g$, also the modulus, and solve the smaller congruence.
-~ Nếu $g\mid b$, chia tất cả cho $g$, cả modulo, rồi giải phương trình nhỏ hơn.
->h Why the solution is unique mod $m_1m_2$ ~ Vì sao nghiệm duy nhất theo mod $m_1m_2$
-- Two solutions $x$ and $x'$ leave the same remainders.
-~ Hai nghiệm $x$ và $x'$ có cùng các số dư.
-- So $5\mid(x-x')$ and $7\mid(x-x')$.
-~ Vậy $5\mid(x-x')$ và $7\mid(x-x')$.
-- Because 5 and 7 share no factor, $35\mid(x-x')$.
-~ Vì 5 và 7 không có thừa số chung, $35\mid(x-x')$.
-- All solutions are therefore $17+35k$.
-~ Do đó mọi nghiệm là $17+35k$.
-- The table shows why it works: every number from 0 to 34 has its own cell, given by its two remainders.
-~ Bảng cho thấy vì sao đúng: mỗi số từ 0 tới 34 có một ô riêng, xác định bởi hai số dư.
+**One congruence** $ax\equiv b\pmod m$: multiply by the inverse of $a$.
+~ **Một đồng dư** $ax\equiv b\pmod m$: nhân với nghịch đảo của $a$.
+$$x\equiv\bar a\,b\pmod m$$
+- $3x\equiv4\pmod7$: $3\cdot5=15\equiv1$, so $x\equiv5\cdot4=20\equiv6$.
+~ $3x\equiv4\pmod7$: $3\cdot5=15\equiv1$, nên $x\equiv5\cdot4=20\equiv6$.
+>h Several at once ~ Nhiều cái cùng lúc
+- **Chinese remainder theorem**: if no two moduli share a factor, there's exactly one solution mod their product.
+~ **Định lý thặng dư Trung Hoa (Chinese remainder theorem)**: nếu không có hai modulo nào chung thừa số thì có đúng một nghiệm theo modulo tích của chúng.
+>h Worked example: $x\equiv2\pmod5$, $x\equiv3\pmod7$ ~ Ví dụ: $x\equiv2\pmod5$, $x\equiv3\pmod7$
+#. the first says $x=5k+2$
+~ cái đầu nói $x=5k+2$
+#. put it into the second: $5k+2\equiv3$, so $5k\equiv1$, $k\equiv3$
+~ thay vào cái sau: $5k+2\equiv3$, nên $5k\equiv1$, $k\equiv3$
+#. $x=5\cdot3+2=17$, and all solutions are $17+35k$
+~ $x=5\cdot3+2=17$, và mọi nghiệm là $17+35k$
+#. check: $17=3\cdot5+2=2\cdot7+3$ ✓
+~ kiểm tra: $17=3\cdot5+2=2\cdot7+3$ ✓
+>h What if $\gcd(a,m)=g$ isn't 1? ~ Nếu $\gcd(a,m)=g$ khác 1?
+>q Does $g$ divide $b$? ~ $g$ có chia hết $b$ không? | no ~ không :: no solution, like $2x\equiv3\pmod4$ ~ vô nghiệm, như $2x\equiv3\pmod4$ | yes ~ có :: divide everything by $g$, the modulus too ~ chia tất cả cho $g$, cả modulo
+>v Why only one solution mod 35? ~ Vì sao chỉ có một nghiệm mod 35?
+- Two solutions differ by a multiple of 5 and of 7, so by a multiple of 35. In the table every number from 0 to 34 has its own cell.
+~ Hai nghiệm cách nhau một bội của 5 và của 7, tức bội của 35. Trong bảng, mỗi số từ 0 tới 34 có một ô riêng.
 @fig tables {o:{t:v=>{const m=Math.round(v.n),r=[0,1,2,3,4].map(a=>[a,...[0,1,2,3,4,5,6].map(b=>{for(let x=0;x<=m;x++)if(x%5===a&&x%7===b)return x;return''})]);return[{title:'rows: x mod 5, columns: x mod 7',head:['','0','1','2','3','4','5','6'],rows:r,w:Array(8).fill(4.6),hl:(i,j)=>!j?null:i===m%5&&j-1===m%7?'g':r[i][j]!==''?'b':null}]}},v:{n:6},ctl:[['n','$x$',0,34,1]],eq:v=>{const m=Math.round(v.n);return R`${m}\equiv\gd{${m%5}}\pmod5\qquad${m}\equiv\gd{${m%7}}\pmod7`}}
 @ok Math.round(v.n)===17 ;; {n:17}
 >g Find the number with remainder 2 mod 5 and remainder 3 mod 7.
@@ -555,117 +488,93 @@ $$3^{13}=3^8\cdot3^4\cdot3^1\equiv2\cdot4\cdot3=24\equiv3\pmod7$$
 ~ 17. Các số đi theo đường chéo và không gặp ô cũ trước 35. Nên các nghiệm tiếp theo là $17+35=52$, $87$, v.v.
 
 ## d5-rec | Recursion: solve a smaller copy of the same problem | Đệ quy: giải một bản nhỏ hơn của chính bài toán
-A **recursive definition** has a base case and a rule that goes back to smaller cases.
-~ **Định nghĩa đệ quy** có trường hợp cơ sở và một quy tắc quay về trường hợp nhỏ hơn.
-- A recursive algorithm is the same idea as code: it calls itself with a smaller input until the base case answers directly.
-~ Thuật toán đệ quy là cùng ý đó dưới dạng code: nó gọi chính nó với đầu vào nhỏ hơn cho tới khi trường hợp cơ sở trả lời ngay.
-- **Is it correct?** Prove it by induction.
-~ **Có đúng không?** Chứng minh bằng quy nạp.
-- Base: the base case returns the right value.
-~ Cơ sở: trường hợp cơ sở trả về đúng.
-- Step: assume that the call with the smaller input is right, then show that this call is right too.
-~ Bước: giả sử lời gọi với đầu vào nhỏ hơn là đúng, rồi chỉ ra lời gọi này cũng đúng.
->h What happens during the calls ~ Điều gì xảy ra trong lúc gọi
-- Take $\text{fact}(n)=n\cdot\text{fact}(n-1)$ with $\text{fact}(0)=1$.
-~ Lấy $\text{fact}(n)=n\cdot\text{fact}(n-1)$ với $\text{fact}(0)=1$.
-- The call $\text{fact}(3)$ has to wait for $\text{fact}(2)$, that one for $\text{fact}(1)$, that one for $\text{fact}(0)$.
-~ Lời gọi $\text{fact}(3)$ phải chờ $\text{fact}(2)$, cái đó chờ $\text{fact}(1)$, cái đó chờ $\text{fact}(0)$.
-- Then the answers come back in reverse order: $1,\ 1\cdot1,\ 2\cdot1,\ 3\cdot2=6$.
-~ Rồi các đáp án trả về theo thứ tự ngược: $1,\ 1\cdot1,\ 2\cdot1,\ 3\cdot2=6$.
-- The computer keeps the waiting calls on a **stack**.
-~ Máy tính giữ các lời gọi đang chờ trong một **ngăn xếp (stack)**.
-- When you write a recursive function, do not follow all calls in your head.
-~ Khi viết hàm đệ quy, đừng lần theo mọi lời gọi trong đầu.
-- Ask only: is the base case right?
-~ Chỉ cần hỏi: trường hợp cơ sở đúng chưa?
-- Does every call get closer to it?
-~ Mỗi lời gọi có tiến gần tới nó không?
-- If the smaller call returns the right value, do I use it correctly?
-~ Nếu lời gọi nhỏ hơn trả về đúng, mình có dùng nó đúng không?
-- That is induction.
-~ Đó chính là quy nạp.
-- **Structural induction** does the same for objects built by rules.
-~ **Quy nạp cấu trúc** làm điều tương tự cho các đối tượng xây bằng quy tắc.
-- Full binary trees: one vertex is a tree, and two trees joined by a new root are a tree.
-~ Cây nhị phân đầy đủ: một đỉnh là một cây, và hai cây nối bằng một gốc mới là một cây.
-- Claim: a tree with $\ell$ leaves has $\ell-1$ inner vertices.
-~ Khẳng định: cây có $\ell$ lá thì có $\ell-1$ đỉnh trong.
-- One vertex: $\ell=1$, inner $0$.
-~ Một đỉnh: $\ell=1$, trong $0$.
-- Joining: $(\ell_1-1)+(\ell_2-1)+1=(\ell_1+\ell_2)-1$.
-~ Khi nối: $(\ell_1-1)+(\ell_2-1)+1=(\ell_1+\ell_2)-1$.
->trap Without a base case the calls never stop. Python then says `RecursionError`.
-~ Không có trường hợp cơ sở thì các lời gọi không bao giờ dừng. Python sẽ báo `RecursionError`.
+Solve a problem by solving a smaller copy of it. You need a **base case** that answers directly, and calls that get closer to it.
+~ Giải bài toán bằng cách giải một bản nhỏ hơn của chính nó. Cần một **trường hợp cơ sở** trả lời ngay, và các lời gọi tiến dần về đó.
+$$\text{fact}(0)=1,\qquad\text{fact}(n)=n\cdot\text{fact}(n-1)$$
+>h Worked example: $\text{fact}(3)$ ~ Ví dụ: $\text{fact}(3)$
+| Call | Waits for | Returns |
+| $\text{fact}(3)$ | $\text{fact}(2)$ | $3\cdot2=6$ |
+| $\text{fact}(2)$ | $\text{fact}(1)$ | $2\cdot1=2$ |
+| $\text{fact}(1)$ | $\text{fact}(0)$ | $1\cdot1=1$ |
+| $\text{fact}(0)$ | nobody | 1 |
+~| Lời gọi | Chờ | Trả về |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+~|  | không chờ ai |  |
+- Read the last column from the bottom up. Waiting calls sit on the **stack**.
+~ Đọc cột cuối từ dưới lên. Các lời gọi đang chờ nằm trên **stack**.
+>h Writing one: don't follow every call ~ Khi viết: đừng lần theo từng lời gọi
+Three questions are enough, and together they're a proof by induction:
+~ Ba câu hỏi là đủ, và gộp lại chính là chứng minh quy nạp:
+#. Is the base case right?
+~ Trường hợp cơ sở đúng chưa?
+#. Does each call get closer to it?
+~ Mỗi lời gọi có tới gần nó hơn không?
+#. If the smaller call is right, is this one right?
+~ Nếu lời gọi nhỏ hơn đúng thì lời gọi này có đúng không?
+>h Structural induction ~ Quy nạp cấu trúc
+- Same idea for objects built by rules. Full binary trees: one vertex is a tree, and two trees under a new root are a tree.
+~ Cùng ý tưởng cho vật được dựng bằng quy tắc. Cây nhị phân đầy đủ: một đỉnh là cây, hai cây dưới một gốc mới cũng là cây.
+- Claim: $\ell$ leaves mean $\ell-1$ inner vertices. One vertex: 1 leaf, 0 inner ✓
+~ Khẳng định: $\ell$ lá thì có $\ell-1$ đỉnh trong. Một đỉnh: 1 lá, 0 đỉnh trong ✓
+- Joining two: $(\ell_1-1)+(\ell_2-1)+1=(\ell_1+\ell_2)-1$ ✓
+~ Ghép hai cây: $(\ell_1-1)+(\ell_2-1)+1=(\ell_1+\ell_2)-1$ ✓
+>trap No base case means the calls never stop. Python says `RecursionError`.
+~ Không có trường hợp cơ sở thì gọi hoài không dừng. Python báo `RecursionError`.
 @fig trace {o:{code:['def fact(n):','    if n == 0:','        return 1','    return n * fact(n - 1)','','fact(3)'],st:[[5,{},'the question: 3!'],[3,{'n':3,waiting:'3*?'},'fact(3) waits for fact(2)'],[3,{'n':2,waiting:'3*2*?'},'fact(2) waits for fact(1)'],[3,{'n':1,waiting:'3*2*1*?'},'fact(1) waits for fact(0)'],[2,{'n':0,waiting:'3*2*1*?',back:1},'base case: the first real answer'],[3,{'n':1,waiting:'3*2*?',back:1},'1 times 1 = 1 goes back'],[3,{'n':2,waiting:'3*?',back:2},'2 times 1 = 2 goes back'],[3,{'n':3,waiting:'nothing',back:6},'3 times 2 = 6: finished']]}}
 
 ## d6-letters | Repeated letters: divide by the swaps nobody can see | Chữ cái lặp lại: chia cho những phép đổi chỗ không ai thấy
-How many words have the letters B, O, O, K?
-~ Có bao nhiêu từ gồm các chữ B, O, O, K?
-- If the two O were different there would be $4!=24$.
-~ Nếu hai chữ O khác nhau thì có $4!=24$.
-- But swapping them changes nothing you can see, so every word was counted $2!$ times: $24/2=12$.
-~ Nhưng đổi chỗ chúng thì không thấy gì khác, nên mỗi từ đã bị đếm $2!$ lần: $24/2=12$.
+How many words can you make from B, O, O, K? With two different O's it's $4!=24$. But nobody sees you swap the O's, so every word was counted twice: 12.
+~ B, O, O, K xếp được mấy từ? Nếu hai chữ O khác nhau thì $4!=24$. Nhưng đổi chỗ hai chữ O chẳng ai thấy, nên mỗi từ bị đếm hai lần: 12.
 $$\frac{n!}{n_1!\,n_2!\cdots n_k!}\qquad\text{with }n_i\text{ copies of letter }i$$
-- **MISSISSIPPI** has 11 letters: 4 S, 4 I, 2 P, 1 M.
-~ **MISSISSIPPI** có 11 chữ: 4 S, 4 I, 2 P, 1 M.
+>h Worked example: MISSISSIPPI ~ Ví dụ: MISSISSIPPI
+| Letter | S | I | P | M |
+| copies | 4 | 4 | 2 | 1 |
+~| Chữ |  |  |  |  |
+~| số lần |  |  |  |  |
 $$\frac{11!}{4!\,4!\,2!}=34\,650$$
-- Same idea with places: choose 4 of 11 places for S, 4 of the remaining 7 for I, 2 of 3 for P: $\binom{11}4\binom74\binom32=34\,650$.
-~ Cùng ý đó với vị trí: chọn 4 trong 11 chỗ cho S, 4 trong 7 chỗ còn lại cho I, 2 trong 3 cho P: $\binom{11}4\binom74\binom32=34\,650$.
->h Why dividing is right ~ Vì sao chia là đúng
-- Paint the two O in different colors.
-~ Tô hai chữ O hai màu khác nhau.
-- Now all 24 orders are different.
-~ Giờ cả 24 thứ tự đều khác nhau.
-- Put them in groups: two orders belong together if they look the same without color.
-~ Gom chúng thành nhóm: hai thứ tự cùng nhóm nếu trông giống nhau khi bỏ màu.
-- Every group has exactly $2!$ members, since only the two O can be swapped.
-~ Mỗi nhóm có đúng $2!$ thành viên, vì chỉ hai chữ O đổi chỗ được.
-- So there are $24/2$ groups.
-~ Vậy có $24/2$ nhóm.
-- Division works only because **all** groups have the same size.
-~ Chia được chỉ vì **mọi** nhóm có cùng cỡ.
-- With only two kinds of letters, $k$ of one and $n-k$ of the other, the formula is $\frac{n!}{k!\,(n-k)!}=\binom nk$.
-~ Khi chỉ có hai loại chữ, $k$ chữ loại này và $n-k$ chữ loại kia, công thức là $\frac{n!}{k!\,(n-k)!}=\binom nk$.
-- So a combination is a word with two letters, “chosen” and “not chosen”.
-~ Vậy một tổ hợp là một từ gồm hai chữ cái, “được chọn” và “không được chọn”.
-- **A combinatorial proof** counts one thing in two ways.
-~ **Chứng minh tổ hợp** đếm một thứ theo hai cách.
-- Bit strings of length $n$ with $k$ ones: choose the places of the ones, $\binom nk$, or the places of the zeros, $\binom n{n-k}$.
-~ Chuỗi bit độ dài $n$ có $k$ số 1: chọn chỗ cho số 1, $\binom nk$, hoặc chỗ cho số 0, $\binom n{n-k}$.
-- So the two are equal, without any algebra.
-~ Vậy hai số bằng nhau, không cần đại số.
+- Or choose places: 4 of 11 for S, 4 of 7 for I, 2 of 3 for P: $\binom{11}4\binom74\binom32=34\,650$ ✓
+~ Hoặc chọn chỗ: 4 trong 11 cho S, 4 trong 7 cho I, 2 trong 3 cho P: $\binom{11}4\binom74\binom32=34\,650$ ✓
+>h Only two kinds of letters ~ Chỉ có hai loại chữ
+- $\frac{n!}{k!\,(n-k)!}=\binom nk$. A team is a word with the letters “chosen” and “not chosen”.
+~ $\frac{n!}{k!\,(n-k)!}=\binom nk$. Một đội là một từ gồm chữ “được chọn” và “không được chọn”.
+>h Combinatorial proof ~ Chứng minh tổ hợp
+- Count one thing in two ways. Bit strings with $k$ ones: place the ones, $\binom nk$, or place the zeros, $\binom n{n-k}$. So they're equal.
+~ Đếm một thứ theo hai cách. Chuỗi bit có $k$ số 1: đặt các số 1, $\binom nk$, hoặc đặt các số 0, $\binom n{n-k}$. Vậy chúng bằng nhau.
+>trap Dividing only works if **every** result was counted equally often.
+~ Chỉ được chia khi **mọi** kết quả đều bị đếm số lần như nhau.
 @fig tables {o:{t:v=>{const L=['B1K2','B12K','BK12','1BK2','1B2K','1KB2','1K2B','12BK','12KB','KB12','K1B2','K12B'],o=v.g>.5,a=s=>o?s.replace(/[12]/g,'O'):s.replace('1','O₁').replace('2','O₂'),b=s=>o?'':s.replace('1','O₂').replace('2','O₁'),q=k=>L.slice(k,k+6).map(s=>[a(s),b(s)]);return[0,6].map(k=>({title:k?'':o?'12 words':'24 words',head:o?['word','']:['first','swapped'],rows:q(k),w:[8,8],hl:(i,j)=>j?(o?null:'o'):'b'}))}},v:{g:0},ctl:[['g','the two O look the same',0,1,1,['no','yes']]],eq:v=>v.g>.5?R`\dfrac{4!}{2!}=\gd{12}`:R`4!=24\text{: every row holds two words that look the same}`}
 
 ## d7-laplace | Equally likely: count the good ones, divide by all | Đồng khả năng: đếm kết quả tốt, chia cho tất cả
-The **sample space** $S$ is the set of all possible outcomes, an **event** $E$ is a part of it.
-~ **Không gian mẫu** $S$ là tập mọi kết quả có thể, **biến cố** $E$ là một phần của nó.
-If all outcomes are equally likely (Laplace):
-~ Nếu mọi kết quả đồng khả năng (Laplace):
-$$P(E)=\frac{|E|}{|S|},\qquad P(\overline E)=1-P(E),\qquad P(E\cup F)=P(E)+P(F)-P(E\cap F)$$
-- So probability is counting twice, with the tools of the last chapter.
-~ Vậy xác suất là đếm hai lần, bằng công cụ của chương trước.
-- **Example.** A hand of 5 cards without any ace: $\binom{48}5/\binom{52}5=0.659$.
-~ **Ví dụ.** Bộ 5 lá không có át: $\binom{48}5/\binom{52}5=0.659$.
-- So at least one ace: $1-0.659=0.341$.
-~ Vậy có ít nhất một át: $1-0.659=0.341$.
-- If the outcomes are not equally likely, give each its own probability $p(s)\ge0$ with sum 1, and add those in $E$.
-~ Nếu các kết quả không đồng khả năng, gán cho mỗi kết quả một xác suất $p(s)\ge0$ với tổng 1, rồi cộng các kết quả thuộc $E$.
->h The three basic rules ~ Ba quy tắc cơ bản
-#. $0\le P(E)\le1$, and $P(S)=1$: something always happens.
-~ $0\le P(E)\le1$, và $P(S)=1$: luôn có gì đó xảy ra.
-#. If $E$ and $F$ cannot happen together, $P(E\cup F)=P(E)+P(F)$.
-~ Nếu $E$ và $F$ không thể cùng xảy ra, $P(E\cup F)=P(E)+P(F)$.
-#. All others follow. $E$ and $\overline E$ do not overlap and make up everything, so $P(E)+P(\overline E)=1$. If two events do overlap, the overlap was added twice, so subtract it once.
-~ Mọi quy tắc khác suy ra từ đó. $E$ và $\overline E$ không chồng nhau và gộp lại thành tất cả, nên $P(E)+P(\overline E)=1$. Nếu hai biến cố chồng nhau, phần chồng bị cộng hai lần, nên trừ đi một lần.
->h Count top and bottom in the same way ~ Đếm tử và mẫu theo cùng một cách
-- In the example both numbers count hands **without** order.
-~ Trong ví dụ, cả hai số đều đếm các bộ bài **không** kể thứ tự.
-- You could also count with order: $\frac{48\cdot47\cdot46\cdot45\cdot44}{52\cdot51\cdot50\cdot49\cdot48}$ gives the same 0.659.
-~ Bạn cũng có thể đếm có thứ tự: $\frac{48\cdot47\cdot46\cdot45\cdot44}{52\cdot51\cdot50\cdot49\cdot48}$ cho cùng 0.659.
-- Mixing the two, order on top and none below, is one of the most frequent mistakes.
-~ Trộn hai cách, trên có thứ tự còn dưới không, là một trong những lỗi hay gặp nhất.
->trap Choose outcomes that are really equally likely. The **sums** 2 to 12 of two dice are not: 7 comes from 6 pairs, 2 from only one.
-~ Hãy chọn các kết quả thật sự đồng khả năng. **Tổng** từ 2 tới 12 của hai xúc xắc thì không: 7 đến từ 6 cặp, 2 chỉ từ một.
+If all outcomes are equally likely, a probability is just two counts: the good ones over all of them.
+~ Nếu mọi kết quả có khả năng như nhau thì xác suất chỉ là hai lần đếm: số kết quả tốt trên tất cả.
+$$P(E)=\frac{|E|}{|S|}$$
+- The **sample space** $S$ holds all outcomes, an **event** $E$ is a part of it.
+~ **Không gian mẫu** $S$ chứa mọi kết quả, **biến cố** $E$ là một phần của nó.
+| Rule | |
+| opposite | $P(\overline E)=1-P(E)$ |
+| or | $P(E\cup F)=P(E)+P(F)-P(E\cap F)$ |
+| always | $0\le P(E)\le1$, $\ P(S)=1$ |
+~| Quy tắc | |
+~| ngược lại |  |
+~| hoặc |  |
+~| luôn đúng |  |
+- The overlap was added twice, so take it away once.
+~ Phần trùng bị cộng hai lần nên trừ đi một.
+>h Worked example: 5 cards, at least one ace ~ Ví dụ: 5 lá bài, có ít nhất một con át
+#. no ace: $\binom{48}5/\binom{52}5=0.659$
+~ không có át: $\binom{48}5/\binom{52}5=0.659$
+#. at least one: $1-0.659=0.341$
+~ ít nhất một: $1-0.659=0.341$
+>h Same style on top and bottom ~ Trên dưới đếm cùng một kiểu
+- Count both without order, as here, or both with order. Both give 0.659. Mixing them is a classic mistake.
+~ Cả hai đều không kể thứ tự như ở đây, hoặc cả hai đều kể. Kiểu nào cũng ra 0.659. Trộn lẫn là lỗi kinh điển.
+>h Not equally likely? ~ Không đều nhau thì sao?
+- Give each outcome its own $p(s)\ge0$ with sum 1, and add up those in $E$.
+~ Gán cho mỗi kết quả một $p(s)\ge0$ với tổng bằng 1, rồi cộng các cái trong $E$.
+>trap The **sums** 2 to 12 of two dice aren't equally likely. 7 comes from 6 pairs, 2 from only one.
+~ Các **tổng** 2 tới 12 của hai xúc xắc không đều nhau. 7 có 6 cặp, 2 chỉ có một.
 @fig tables {o:{t:v=>[{title:'36 equally likely pairs, with their sums',head:['','1','2','3','4','5','6'],rows:[1,2,3,4,5,6].map(i=>[i,...[1,2,3,4,5,6].map(j=>i+j)]),w:Array(7).fill(4.4),hl:(i,j)=>!j?null:i+1+j===Math.round(v.s)?'g':null}]},v:{s:4},ctl:[['s','sum',2,12,1]],eq:v=>{const s=Math.round(v.s),k=6-Math.abs(s-7);return R`P(\text{sum}=${s})=\gd{\tfrac{${k}}{36}}=${(k/36).toFixed(3)}`}}
 @ok Math.round(v.s)===7 ;; {s:7}
 >g Which sum is the most likely?
@@ -713,47 +622,37 @@ $$\begin{aligned}E(X^2-2\mu X+\mu^2)&=E(X^2)-2\mu\,E(X)+\mu^2\\&=E(X^2)-\mu^2\en
 ~ Tại $p=0.5$, với $V=0.25$. Tại $p=0$ hoặc $1$ bạn biết trước kết quả nên phương sai bằng 0.
 
 ## d9-closure | Closure: add only what is missing | Bao đóng: chỉ thêm những gì còn thiếu
-A relation lacks a property.
-~ Một quan hệ thiếu một tính chất.
-- Add as **few** pairs as possible until it has it: that is the **closure**.
-~ Thêm **ít** cặp nhất có thể cho tới khi có: đó là **bao đóng (closure)**.
-#. **Reflexive**: add all loops $(a,a)$.
-~ **Phản xạ**: thêm mọi khuyên $(a,a)$.
-#. **Symmetric**: add the return of every arrow.
-~ **Đối xứng**: thêm chiều ngược lại của mỗi mũi tên.
-#. **Transitive**: whenever you can **walk** from $a$ to $b$ along arrows, add the direct arrow. The new arrows may create new walks, so repeat until nothing changes.
-~ **Bắc cầu**: hễ **đi** được từ $a$ tới $b$ theo mũi tên thì thêm mũi tên trực tiếp. Mũi tên mới có thể tạo đường đi mới, nên lặp lại tới khi không đổi.
-- The transitive closure answers “can I get there at all?”: flights with stopovers, or courses that are needed for other courses.
-~ Bao đóng bắc cầu trả lời “có tới được không?”: chuyến bay có quá cảnh, hay môn học là điều kiện của môn khác.
-- **With matrices.** The relation has the 0–1 matrix $M$.
-~ **Bằng ma trận.** Quan hệ có ma trận 0–1 là $M$.
-- A 1 in the Boolean product $M\odot M$ means: there is a walk of two steps.
-~ Số 1 trong tích Boole $M\odot M$ nghĩa là có đường đi hai bước.
-- So the closure is $M\lor M^2\lor\dots\lor M^n$.
-~ Vậy bao đóng là $M\lor M^2\lor\dots\lor M^n$.
->h Why it is called the smallest ~ Vì sao gọi là nhỏ nhất
-- The closure contains $R$, it has the property, and it is contained in **every** other relation that contains $R$ and has the property.
-~ Bao đóng chứa $R$, có tính chất đó, và nằm trong **mọi** quan hệ khác chứa $R$ và có tính chất đó.
-- For the transitive closure the reason is simple: each arrow you add is forced.
-~ Với bao đóng bắc cầu, lý do rất đơn giản: mỗi mũi tên bạn thêm đều bị bắt buộc.
-- If $aRb$ and $bRc$ are there, no transitive relation can do without $aRc$.
-~ Nếu đã có $aRb$ và $bRc$ thì không quan hệ bắc cầu nào thiếu $aRc$ được.
->h Why $n$ powers are enough ~ Vì sao $n$ lũy thừa là đủ
-- A walk with more than $n$ steps among $n$ points visits some point twice.
-~ Một đường đi hơn $n$ bước giữa $n$ điểm sẽ ghé một điểm nào đó hai lần.
-- Cut out the round trip between the two visits, and you get a shorter walk with the same ends.
-~ Cắt bỏ vòng đi giữa hai lần ghé, bạn được đường ngắn hơn với cùng hai đầu.
-- Repeat until at most $n$ steps are left.
-~ Lặp lại tới khi còn nhiều nhất $n$ bước.
-- So longer walks bring nothing new.
-~ Vậy đường dài hơn không mang lại gì mới.
-- There is no “antisymmetric closure”: adding pairs can never repair two arrows that point against each other.
-~ Không có “bao đóng phản đối xứng”: thêm cặp không bao giờ sửa được hai mũi tên ngược chiều nhau.
->trap One round is not always enough. $1\to2\to3\to4$ needs $(1,3)$ and $(2,4)$ first, then $(1,4)$.
-~ Một vòng không phải lúc nào cũng đủ. $1\to2\to3\to4$ cần $(1,3)$ và $(2,4)$ trước, rồi $(1,4)$.
+A relation lacks a property? Add as **few** pairs as possible until it has it. That's the **closure**.
+~ Quan hệ thiếu một tính chất? Thêm **ít nhất** số cặp cho tới khi có. Đó là **bao đóng (closure)**.
+| Closure | Add |
+| reflexive | every loop $(a,a)$ |
+| symmetric | the return of every arrow |
+| transitive | a direct arrow wherever you can **walk** |
+~| Bao đóng | Thêm |
+~| phản xạ | mọi khuyên $(a,a)$ |
+~| đối xứng | chiều về của mỗi mũi tên |
+~| bắc cầu | mũi tên thẳng tới mọi chỗ **đi tới được** |
+- The transitive one answers “can I get there at all?”: flights with stopovers, prerequisites of prerequisites.
+~ Bao đóng bắc cầu trả lời “có tới đó được không?”: chuyến bay có quá cảnh, môn tiên quyết của môn tiên quyết.
+>h Worked example: $1\to2\to3\to4$ ~ Ví dụ: $1\to2\to3\to4$
+#. round one adds $(1,3)$ and $(2,4)$
+~ vòng một thêm $(1,3)$ và $(2,4)$
+#. round two adds $(1,4)$
+~ vòng hai thêm $(1,4)$
+#. nothing new: done
+~ không có gì mới: xong
+>h With matrices ~ Bằng ma trận
+- A 1 in the Boolean product $M\odot M$ is a walk of two steps. Closure: $M\lor M^2\lor\dots\lor M^n$.
+~ Số 1 trong tích Boole $M\odot M$ là đường đi hai bước. Bao đóng: $M\lor M^2\lor\dots\lor M^n$.
+>v Why are $n$ powers enough? ~ Vì sao $n$ lũy thừa là đủ?
+- A walk longer than $n$ steps among $n$ points visits some point twice. Cut out the round trip and it still has the same ends.
+~ Đường đi dài hơn $n$ bước giữa $n$ điểm phải ghé một điểm hai lần. Cắt đoạn vòng đó đi thì hai đầu vẫn vậy.
+>trap There's no “antisymmetric closure”. Adding pairs can't repair two arrows that point against each other.
+~ Không có “bao đóng phản đối xứng”. Thêm cặp không sửa được hai mũi tên ngược chiều nhau.
 @fig rel {v:{m:[0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0]}}
 @ok v.m.map(Math.round).join('')==='0111001100010000' ;; {m:[0,1,1,1,0,0,1,1,0,0,0,1,0,0,0,0]}
 >g Start with $1\to2\to3\to4$ and add the pairs of the transitive closure, and nothing else.
 ~ Bắt đầu với $1\to2\to3\to4$ và thêm các cặp của bao đóng bắc cầu, không thêm gì khác.
 >w Three pairs are new: $(1,3)$, $(2,4)$, $(1,4)$. The result is the relation “less than” on 1, 2, 3, 4.
 ~ Có ba cặp mới: $(1,3)$, $(2,4)$, $(1,4)$. Kết quả là quan hệ “nhỏ hơn” trên 1, 2, 3, 4.
+
