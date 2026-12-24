@@ -17,8 +17,15 @@ A **subspace** is a set you can't leave by adding or stretching.
 ~| nghiệm của $A\mathbf x=\mathbf b$, $\mathbf b\ne\mathbf 0$ | không, thiếu $\mathbf 0$ |
 ~| góc phần tư thứ nhất | không, $-(1,1)$ nằm ngoài |
 ~| hai trục gộp lại | không, $(1,0)+(0,1)$ không thuộc trục nào |
->tip To prove that a set is a subspace, write it as a span or as a null space. Done.
-~ Muốn chứng minh là không gian con thì viết nó thành span hoặc không gian không. Xong.
+>h Worked example: all $(a+2b,\ a-b,\ b)$ ~ Ví dụ tính tay: mọi vector $(a+2b,\ a-b,\ b)$
+#. Split by letters: $a\,(1,1,0)+b\,(2,-1,1)$
+~ Tách theo từng chữ: $a\,(1,1,0)+b\,(2,-1,1)$
+#. That's a span, so it's a subspace.
+~ Đó là một span, nên là không gian con.
+#. The two vectors aren't multiples of each other: dimension 2, a plane.
+~ Hai vector không phải bội của nhau: 2 chiều, là một mặt phẳng.
+>tip To prove it, write the set as a span or a null space. To disprove it, one bad example is enough: a sum or multiple that lands outside.
+~ Muốn chứng minh thì viết tập đó thành span hoặc null space. Muốn bác bỏ thì một ví dụ hỏng là đủ: một tổng hay một bội rơi ra ngoài.
 @fig subsp
 @ok Math.round(v.k)===1&&!near(v.a[1]+v.b[1],(v.a[0]+v.b[0])/2+1) ;; {k:1,a:[2,2],b:[-1,.5]}
 >g Choose the line **beside** 0 and look where the sum lands.
@@ -70,6 +77,13 @@ Ask where $(1,0)$ and $(0,1)$ land, write the answers as columns, and you have t
 ~| trượt (shear) | $(1,0)$ | $(1,1)$ |
 ~| chiếu xuống trục $x$ | $(1,0)$ | $(0,0)$ |
 ~| quay trái 90° | $(0,1)$ | $(-1,0)$ |
+>h Worked example: $T(x,y)=(x+2y,\ 3x)$ ~ Ví dụ tính tay: $T(x,y)=(x+2y,\ 3x)$
+#. $T(1,0)=(1,3)$ and $T(0,1)=(2,0)$
+~ $T(1,0)=(1,3)$ và $T(0,1)=(2,0)$
+#. As columns: $\begin{bmatrix}1&2\\3&0\end{bmatrix}$
+~ Xếp thành cột: $\begin{bmatrix}1&2\\3&0\end{bmatrix}$
+#. Test with $(1,1)$: both ways give $(3,3)$ ✓
+~ Thử với $(1,1)$: cách nào cũng ra $(3,3)$ ✓
 >h One-to-one? Onto? ~ One-to-one? Onto?
 | Pivot in every | Means | Never for |
 | column: **one-to-one** | no two inputs share an output | $2\times3$, something gets lost |
@@ -103,6 +117,17 @@ For a square matrix these are all the same statement. Check the easiest one and 
 ~| 0 không là trị riêng | $\operatorname{Nul}(A)=\{\mathbf 0\}$ | $A^T$ cũng khả nghịch |
 - This is the **invertible matrix theorem**.
 ~ Đây là **định lý ma trận khả nghịch**.
+>h Worked example: invertible or not? ~ Ví dụ: có nghịch đảo không?
+| Matrix | | The quick reason |
+| $\begin{bmatrix}1&2\\2&4\end{bmatrix}$ | no | column 2 is twice column 1 |
+| triangle with diagonal 2, 5, 1 | yes | determinant 10 |
+| $3\times3$ with 2 pivots | no | rank 2, one short |
+| $3\times3$ with $A\mathbf x=\mathbf 0$ for some $\mathbf x\ne\mathbf 0$ | no | that $\mathbf x$ gets lost |
+~| Ma trận | | Lý do nhanh |
+~|  | không | cột 2 gấp đôi cột 1 |
+~| tam giác, đường chéo 2, 5, 1 | có | định thức 10 |
+~| $3\times3$ có 2 pivot | không | hạng 2, thiếu một |
+~| $3\times3$ mà $A\mathbf x=\mathbf 0$ với $\mathbf x\ne\mathbf 0$ nào đó | không | $\mathbf x$ đó bị mất |
 >h Not square? Ask two questions ~ Không vuông? Hỏi hai câu
 | Rank $r$ of an $m\times n$ matrix | Then a solution |
 | $r=m$, pivot in every row | **exists** for every $\mathbf b$ |
@@ -130,6 +155,16 @@ $$\det A=a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13},\qquad \begin{bmatrix}+&-&+\\-&+
 ~ $M_{ij}$ là **minor**. Kèm dấu thì gọi là **cofactor**.
 - Any row or column works, so take one with zeros.
 ~ Dòng hay cột nào cũng được, nên chọn chỗ có nhiều số 0.
+>h Worked example: use the row with a zero ~ Ví dụ tính tay: chọn dòng có số 0
+$$A=\begin{bmatrix}2&1&3\\0&4&1\\5&0&2\end{bmatrix}$$
+#. Row 2 has the signs $-,+,-$. The 0 costs nothing.
+~ Dòng 2 có dấu $-,+,-$. Số 0 thì khỏi tính.
+#. $+4\cdot\det\begin{bmatrix}2&3\\5&2\end{bmatrix}=4\,(4-15)=-44$
+~ $+4\cdot\det\begin{bmatrix}2&3\\5&2\end{bmatrix}=4\,(4-15)=-44$
+#. $-1\cdot\det\begin{bmatrix}2&1\\5&0\end{bmatrix}=-1\,(0-5)=5$
+~ $-1\cdot\det\begin{bmatrix}2&1\\5&0\end{bmatrix}=-1\,(0-5)=5$
+#. Together: $\det A=-39$
+~ Cộng lại: $\det A=-39$
 >h Cofactors or elimination? ~ Dùng cofactor hay khử?
 | Matrix | Take |
 | $3\times3$, letters like $\lambda$, lots of zeros | cofactors |
@@ -176,6 +211,13 @@ $A=PDP^{-1}$ needs $n$ independent eigenvectors. Two things can get in the way.
 ~| **hình học (geometric)** | số biến tự do của $A-\lambda I$ |
 - Diagonalizable exactly when both agree for every $\lambda$.
 ~ Chéo hóa được đúng khi hai số này bằng nhau với mọi $\lambda$.
+>h Worked example: $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ ~ Ví dụ tính tay: $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$
+#. Triangle, so $\lambda=2$ twice: algebraic 2
+~ Tam giác, nên $\lambda=2$ hai lần: bội đại số 2
+#. $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has one free variable: geometric 1
+~ $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ có một biến tự do: bội hình học 1
+#. $1<2$, so it's not diagonalizable
+~ $1<2$, nên không chéo hóa được
 >v Why do different eigenvalues give independent eigenvectors? ~ Vì sao trị riêng khác nhau thì vector riêng độc lập?
 - From $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf 0$ apply $A$, then subtract $\lambda_2$ times the original: $c_1(\lambda_1-\lambda_2)\mathbf v_1=\mathbf 0$. So $c_1=0$, and $c_2=0$ follows.
 ~ Từ $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf 0$, nhân $A$ rồi trừ đi $\lambda_2$ lần phương trình đầu: $c_1(\lambda_1-\lambda_2)\mathbf v_1=\mathbf 0$. Vậy $c_1=0$, rồi $c_2=0$.
@@ -288,6 +330,14 @@ Want a curve instead of a line? Change the columns. The algebra stays the same.
 $$A=\begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\\vdots&\vdots&\vdots\end{bmatrix},\qquad A^TA\,\hat{\mathbf c}=A^T\mathbf y$$
 - $x_i^2$ is just another known number. The unknowns $c_j$ are only multiplied and added, so it's still linear.
 ~ $x_i^2$ cũng chỉ là một con số đã biết. Các ẩn $c_j$ chỉ bị nhân và cộng, nên vẫn là tuyến tính.
+>h Worked example: a parabola through $(0,1)$, $(1,2)$, $(2,7)$ ~ Ví dụ tính tay: parabol qua $(0,1)$, $(1,2)$, $(2,7)$
+$$A=\begin{bmatrix}1&0&0\\1&1&1\\1&2&4\end{bmatrix}$$
+#. Row 1: $c_0=1$. The rest: $c_1+c_2=1$ and $2c_1+4c_2=6$
+~ Dòng 1: $c_0=1$. Còn lại: $c_1+c_2=1$ và $2c_1+4c_2=6$
+#. $c_2=2$, $c_1=-1$, so $y=1-x+2x^2$
+~ $c_2=2$, $c_1=-1$, nên $y=1-x+2x^2$
+- Three points, three columns: an exact fit. With a fourth point you need $A^TA\,\hat{\mathbf c}=A^T\mathbf y$.
+~ Ba điểm, ba cột: fit chính xác. Có điểm thứ tư thì phải dùng $A^TA\,\hat{\mathbf c}=A^T\mathbf y$.
 >h Columns you can use ~ Các cột có thể dùng
 - $x^2$, $x^3$ for bends
 ~ $x^2$, $x^3$ cho chỗ uốn
@@ -299,8 +349,6 @@ $$A=\begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\\vdots&\vdots&\vdots\end{bmatrix},\
 >f one wish per point ~ mỗi điểm viết một phương trình | coefficients into $A$ ~ hệ số vào $A$ | solve $A^TA\hat{\mathbf c}=A^T\mathbf y$ ~ giải $A^TA\hat{\mathbf c}=A^T\mathbf y$ | plot the leftovers ~ vẽ phần dư
 - Take the smallest model whose residuals show no pattern.
 ~ Chọn mô hình nhỏ nhất mà phần dư không còn hình thù gì.
-- $N$ columns for $N$ points hit every point, and the noise too.
-~ $N$ cột cho $N$ điểm thì trúng mọi điểm, trúng luôn cả nhiễu.
 >trap $y=c\,e^{kx}$ isn't linear in $k$. Take logs: $\ln y=\ln c+kx$ is a line.
 ~ $y=c\,e^{kx}$ không tuyến tính theo $k$. Lấy log: $\ln y=\ln c+kx$ là một đường thẳng.
 @fig curve {v:{d:1},ctl:[['d','model',0,3,1,['constant','line','parabola','cubic']]],o:(()=>{const D=[[0,1.2],[1,2.9],[2,5.4],[3,6.1],[4,6.6],[5,5.2],[6,3.4]],c=k=>lsq(D.map(q=>[0,1,2,3].slice(0,k+1).map(j=>q[0]**j)),D.map(q=>q[1])),y=(x,k)=>c(k).reduce((s,b,j)=>s+b*x**j,0);return{D,y,x:[-.4,6.6],y_:0,...{y:[0,8]},f:[(x,v)=>y(x,Math.round(v.d))],c:[0],h:y,xl:'x',yl:'y',dots:()=>D.map(q=>[...q,3,8]),under:(p,F,v)=>D.map(q=>p.ln(F.P(...q),F.P(q[0],y(q[0],Math.round(v.d))),OR,2.6)).join('')}})(),eq:(v,o)=>{const k=Math.round(v.d);return R`A\text{ has the columns }${['1','x','x^2','x^3'].slice(0,k+1).join(',\\ ')}\qquad\text{SSE}=\og{${n(o.D.reduce((s,q)=>s+(q[1]-o.h(q[0],k))**2,0))}}`}}
@@ -356,11 +404,13 @@ $$P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}$$
 $$[\,P_{\mathcal C}\mid P_{\mathcal B}\,]\sim[\,I\mid P_{\mathcal C\leftarrow\mathcal B}\,]$$
 - It's the trick you know from the inverse, with $P_{\mathcal B}$ in place of $I$.
 ~ Vẫn là mẹo tìm nghịch đảo, chỉ thay $I$ bằng $P_{\mathcal B}$.
->h Worked example ~ Ví dụ tính tay
-$\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$.
-~ $\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$.
-#. The figure gives $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$.
-~ Hình cho $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$.
+>h Worked example: $\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$ ~ Ví dụ tính tay: $\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$
+#. New basis on the left: $\left[\begin{array}{cc|cc}1&1&3&0\\1&-1&1&2\end{array}\right]$
+~ Cơ sở mới đặt bên trái: $\left[\begin{array}{cc|cc}1&1&3&0\\1&-1&1&2\end{array}\right]$
+#. $R_2-R_1$, then divide by $-2$: $(0,1\,|\,1,-1)$
+~ $R_2-R_1$, rồi chia cho $-2$: $(0,1\,|\,1,-1)$
+#. $R_1-R_2$: $(1,0\,|\,2,1)$, so $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$
+~ $R_1-R_2$: $(1,0\,|\,2,1)$, nên $P_{\mathcal C\leftarrow\mathcal B}=\begin{bmatrix}2&1\\1&-1\end{bmatrix}$
 #. Test with $(1,1)$ in $\mathcal B$: that's the point $(3,3)$. The matrix says $(3,0)$, and $3(1,1)=(3,3)$ ✓
 ~ Thử với $(1,1)$ trong $\mathcal B$: đó là điểm $(3,3)$. Ma trận nói $(3,0)$, và $3(1,1)=(3,3)$ ✓
 >trap Read $\mathcal C\leftarrow\mathcal B$ from right to left. It takes $\mathcal B$ and gives $\mathcal C$. The way back is the inverse.
@@ -387,6 +437,10 @@ Write 1 where there's an arrow from $i$ to $j$ and 0 where there isn't. That's t
 ~| $A^2$, ô $(i,j)$ | số đường đi 2 bước từ $i$ tới $j$ |
 ~| $A^3$, ô $(i,j)$ | số đường đi 3 bước |
 ~| $A$ đối xứng | không có chiều, chỉ có nối |
+>h Worked example: arrows 1→2, 1→3, 2→3, 3→1 ~ Ví dụ tính tay: mũi tên 1→2, 1→3, 2→3, 3→1
+$$A=\begin{bmatrix}0&1&1\\0&0&1\\1&0&0\end{bmatrix},\qquad A^2=\begin{bmatrix}1&0&1\\1&0&0\\0&1&1\end{bmatrix}$$
+- Row 1 of $A^2$: in two steps you get from 1 to 1 (over 3) and from 1 to 3 (over 2).
+~ Dòng 1 của $A^2$: hai bước thì từ 1 về 1 (qua 3) và từ 1 tới 3 (qua 2).
 >h Why powers count ~ Vì sao lũy thừa lại đếm được
 $$\sum_k a_{ik}a_{kj}$$
 - $a_{ik}a_{kj}$ is 1 only if you can go $i\to k\to j$. The sum counts all stopovers $k$ that work.
@@ -412,6 +466,15 @@ A page matters if pages that matter link to it. It sounds circular, but it's an 
 $$G=0.85\,P+0.15\cdot\tfrac1n\begin{bmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{bmatrix}$$
 - Column $j$ of $P$ splits the visitor of page $j$ equally among its links.
 ~ Cột $j$ của $P$ chia đều người đang ở trang $j$ cho các link của nó.
+>h Worked example: three pages ~ Ví dụ tính tay: ba trang
+A links to B and C, B links to C, C links to A.
+~ A dẫn tới B và C, B dẫn tới C, C dẫn tới A.
+#. Without jumps: $b=\frac a2$, $c=\frac a2+b$, $a=c$
+~ Chưa có nhảy: $b=\frac a2$, $c=\frac a2+b$, $a=c$
+#. Adding up to 1: $(0.4,\ 0.2,\ 0.4)$
+~ Tổng bằng 1: $(0.4,\ 0.2,\ 0.4)$
+#. With the 15% jump: $(0.39,\ 0.21,\ 0.40)$. C now wins, because two pages link to it.
+~ Có 15% nhảy: $(0.39,\ 0.21,\ 0.40)$. Giờ C thắng, vì có hai trang dẫn tới nó.
 >h Why the 15% jump? ~ Vì sao cần 15% nhảy ngẫu nhiên?
 | Problem | Without the jump | Fix |
 | page without links | the visitor vanishes | fill its column with $\frac1n$ |

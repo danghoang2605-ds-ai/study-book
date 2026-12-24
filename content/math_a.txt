@@ -11,14 +11,34 @@ Every linear equation in $x$ and $y$ is a line. Solving two of them means lookin
 ~| trùng nhau | vô số | $2x+2y=6$ chỉ lặp lại nó |
 - One, none or infinitely many: that's all that can happen, in any number of dimensions.
 ~ Một, không, hoặc vô số: chỉ có vậy thôi, ở bao nhiêu chiều cũng thế.
+>h Worked example: $x+y=3$, $2x+y=5$ ~ Ví dụ tính tay: $x+y=3$, $2x+y=5$
+#. Subtract the first from the second: $x=2$
+~ Lấy phương trình sau trừ phương trình đầu: $x=2$
+#. Put it back: $2+y=3$, so $y=1$
+~ Thay lại: $2+y=3$, nên $y=1$
+#. Check in **both**: $2+1=3$ and $4+1=5$ ✓
+~ Thử vào **cả hai**: $2+1=3$ và $4+1=5$ ✓
+>h What the last line tells you ~ Dòng cuối cùng cho biết gì
+| You end up with | Solutions |
+| $x=2$ | one |
+| $0=2$ | none |
+| $0=0$ | infinitely many, one equation was a copy |
+~| Cuối cùng ra | Số nghiệm |
+~|  | một |
+~|  | vô nghiệm |
+~|  | vô số, có một phương trình là bản sao |
 >h What counts as linear? ~ Thế nào là tuyến tính?
 - Yes: $2x-5y+z=4$. Numbers times unknowns, added up.
 ~ Có: $2x-5y+z=4$. Số nhân ẩn rồi cộng lại.
 - No: $x^2$, $xy$, $\sqrt x$.
 ~ Không: $x^2$, $xy$, $\sqrt x$.
+- With three unknowns each equation is a plane, and three planes usually meet in one point.
+~ Có ba ẩn thì mỗi phương trình là một mặt phẳng, và ba mặt phẳng thường gặp nhau tại một điểm.
 >v Why never exactly two solutions? ~ Vì sao không bao giờ có đúng hai nghiệm?
 - If $P$ and $Q$ both solve every equation, each line contains both points, and so the whole line through them. That's infinitely many.
 ~ Nếu $P$ và $Q$ đều là nghiệm thì mỗi đường đều chứa cả hai điểm, tức là chứa trọn đường thẳng qua chúng. Vậy là vô số.
+>trap $0=0$ doesn't mean “no solution”. It says nothing new, so points are left over. Only $0=$ something else kills the system.
+~ $0=0$ không có nghĩa là “vô nghiệm”. Nó chỉ không nói thêm gì, nên vẫn còn nghiệm. Chỉ khi ra $0=$ số khác 0 thì hệ mới vô nghiệm.
 @fig cross {o:{ax:['x','y']},v:{d:1,h:3,m:[2,1,5],k:[1,1,3]},ctl:[['d','$d$',0,2,.05],['h','$c$',0,5,.25]],eq:v=>{v.k=[1,v.d,v.h];const D=2*v.d-1;return lines([R`2x+y=5\qquad x${near(v.d,0,.001)?'':'+'+(near(v.d,1,.001)?'':n(v.d)+R`\,`)+'y'}=${n(v.h)}`,near(D,0)?(near(v.h,2.5)?R`\gd{\text{same line: infinitely many}}`:R`\og{\text{parallel: no solution}}`):R`\text{solution }${tv([(5*v.d-v.h)/D,(2*v.h-5)/D])}`])}}
 @ok near(v.d,.5)&&near(v.h,2.5) ;; {d:.5,h:2.5}
 >g Give the system infinitely many solutions.
@@ -40,19 +60,27 @@ $$R_i\to R_i-\ell R_j,\qquad \ell=\frac{\text{entry to clear}}{\text{pivot}}$$
 ~ cộng một bội của dòng này vào dòng khác
 - All three can be undone, so no solution is lost or added.
 ~ Cả ba đều đi ngược lại được, nên không mất cũng không thêm nghiệm.
->h Worked example: one step ~ Ví dụ tính tay: một bước
-Row 1 is $(1,1,1\,|\,6)$, row 2 is $(2,3,1\,|\,11)$. To clear the 2 take $\ell=\frac21$:
-~ Dòng 1 là $(1,1,1\,|\,6)$, dòng 2 là $(2,3,1\,|\,11)$. Để khử số 2 lấy $\ell=\frac21$:
-$$(2,3,1\,|\,11)-2\,(1,1,1\,|\,6)=(0,1,-1\,|\,-1)$$
->h Will everyone get the same? ~ Ai làm cũng ra giống nhau à?
-| | Unique? |
-| echelon form | no, it depends on your swaps |
-| pivot positions | yes |
-| RREF | yes |
-~| | Duy nhất? |
-~| dạng bậc thang | không, tùy bạn đổi dòng thế nào |
-~| vị trí pivot | có |
-~|  | có |
+>h Worked example: from start to finish ~ Ví dụ tính tay: từ đầu tới cuối
+$$\left[\begin{array}{ccc|c}1&1&1&6\\2&3&1&11\\1&-1&2&5\end{array}\right]$$
+#. $R_2-2R_1$: $(0,1,-1\,|\,-1)$
+~ $R_2-2R_1$: $(0,1,-1\,|\,-1)$
+#. $R_3-R_1$: $(0,-2,1\,|\,-1)$
+~ $R_3-R_1$: $(0,-2,1\,|\,-1)$
+#. $R_3+2R_2$: $(0,0,-1\,|\,-3)$. Now it's a staircase.
+~ $R_3+2R_2$: $(0,0,-1\,|\,-3)$. Giờ đã thành bậc thang.
+#. From the bottom up (**back substitution**): $z=3$, then $y=-1+3=2$, then $x=6-2-3=1$
+~ Giải từ dưới lên (**back substitution**): $z=3$, rồi $y=-1+3=2$, rồi $x=6-2-3=1$
+>h Is it echelon form? ~ Đã là dạng bậc thang chưa?
+| Matrix | | Because |
+| $\begin{bmatrix}1&2&3\\0&0&4\end{bmatrix}$ | yes | each pivot is further right than the one above |
+| $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ | no | the second pivot moves left |
+| $\begin{bmatrix}1&5\\0&1\end{bmatrix}$ | yes, but not RREF | there's a 5 above a pivot |
+~| Ma trận | | Vì |
+~|  | rồi | pivot sau luôn nằm lệch phải hơn pivot trên |
+~|  | chưa | pivot thứ hai lùi về bên trái |
+~|  | rồi, nhưng chưa phải RREF | còn số 5 phía trên pivot |
+- The RREF and the pivot places are the same for everyone. The echelon form depends on your swaps.
+~ RREF và vị trí pivot thì ai làm cũng ra giống nhau. Dạng bậc thang thì tùy cách bạn đổi dòng.
 >trap Change one row at a time and use the new rows from then on. Changing two rows with each other in the same step can destroy the system.
 ~ Mỗi bước chỉ đổi một dòng, rồi dùng dòng mới cho bước sau. Đổi hai dòng theo nhau trong cùng một bước có thể làm hỏng cả hệ.
 @fig elim {o:{s:[[[[1,1,1,6],[2,3,1,11],[1,-1,2,5]],R`\text{start}`,[[0,0]]],[[[1,1,1,6],[0,1,-1,-1],[1,-1,2,5]],R`R_2\to R_2-2R_1`,[[0,0]]],[[[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],R`R_3\to R_3-R_1`,[[0,0],[1,1]]],[[[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],R`R_3\to R_3+2R_2\quad\text{echelon form}`,[[0,0],[1,1],[2,2]]],[[[1,1,1,6],[0,1,-1,-1],[0,0,1,3]],R`R_3\to -R_3`,[[0,0],[1,1],[2,2]]],[[[1,1,0,3],[0,1,0,2],[0,0,1,3]],R`R_1\to R_1-R_3,\ R_2\to R_2+R_3`,[[0,0],[1,1],[2,2]]],[[[1,0,0,1],[0,1,0,2],[0,0,1,3]],R`R_1\to R_1-R_2:\quad\gd{(x,y,z)=(1,2,3)}`,[[0,0],[1,1],[2,2]]]]}}
@@ -70,6 +98,15 @@ $$\mathbf x=\begin{bmatrix}1\\0\\2\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bma
 ~| Phần | Là gì |
 ~| điểm | một nghiệm của $A\mathbf x=\mathbf b$ |
 ~| $t\,\cdot$ hướng | nghiệm của $A\mathbf x=\mathbf 0$, thêm bao nhiêu cũng được |
+>h Worked example: two free variables ~ Ví dụ tính tay: hai biến tự do
+$$\left[\begin{array}{cccc|c}1&2&0&-1&3\\0&0&1&4&1\end{array}\right]$$
+#. No pivot in columns 2 and 4: $x_2=s$, $x_4=t$
+~ Cột 2 và 4 không có pivot: $x_2=s$, $x_4=t$
+#. Each row gives its pivot variable: $x_1=3-2s+t$, $x_3=1-4t$
+~ Mỗi dòng cho ra biến pivot của nó: $x_1=3-2s+t$, $x_3=1-4t$
+#. Sort by plain numbers, $s$ and $t$:
+~ Gom riêng phần số, phần $s$ và phần $t$:
+$$\mathbf x=\begin{bmatrix}3\\0\\1\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}1\\0\\-4\\1\end{bmatrix}$$
 >h How big is the solution set? ~ Tập nghiệm lớn cỡ nào?
 | Free variables | Solutions |
 | 0 | one point |
@@ -84,6 +121,8 @@ $$\mathbf x=\begin{bmatrix}1\\0\\2\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bma
 >v Why does this catch every solution? ~ Vì sao viết vậy là đủ mọi nghiệm?
 - Take two solutions $\mathbf p$ and $\mathbf q$. Then $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$, so $\mathbf q$ is $\mathbf p$ plus something from $A\mathbf x=\mathbf 0$.
 ~ Lấy hai nghiệm $\mathbf p$ và $\mathbf q$. Khi đó $A(\mathbf q-\mathbf p)=\mathbf b-\mathbf b=\mathbf 0$, nên $\mathbf q$ chính là $\mathbf p$ cộng một nghiệm của $A\mathbf x=\mathbf 0$.
+>trap The sign flips when a number changes sides. The 2 in row 1 becomes $-2$ in the direction, the $-1$ becomes $+1$.
+~ Chuyển vế thì đổi dấu. Số 2 ở dòng 1 thành $-2$ trong vector chỉ hướng, còn $-1$ thành $+1$.
 @fig sol
 @ok near(v.t,-1) ;; {t:-1}
 >g Find the solution with $x_1=3$. The arrow shows $(x_1,x_2)$.
@@ -94,7 +133,22 @@ $$\mathbf x=\begin{bmatrix}1\\0\\2\end{bmatrix}+t\begin{bmatrix}-2\\1\\0\end{bma
 ## m1-pivots | Count pivots and you know how many solutions | Đếm pivot là biết có bao nhiêu nghiệm
 Reduce, look where the pivots are, and you know how many solutions there are.
 ~ Khử xong, nhìn pivot nằm ở đâu là biết có bao nhiêu nghiệm.
->q Is there a pivot in the last column, like $[0\ 0\,|\,c]$? ~ Có pivot ở cột cuối không, kiểu $[0\ 0\,|\,c]$? | yes ~ có :: **no solution**, the row says $0=c$ ~ **vô nghiệm**, dòng đó nói $0=c$ | no, and every variable has a pivot ~ không, và biến nào cũng có pivot :: **one** solution ~ **một** nghiệm | no, and some variable is free ~ không, và có biến tự do :: **infinitely many** ~ **vô số**
+>q Is there a pivot in the last column, like $[0\ 0\,|\,c]$? ~ Có pivot ở cột cuối không, kiểu $[0\ 0\,|\,c]$? | yes ~ có :: **no solution**, the row says $0=c$ ~ **vô nghiệm**, dòng đó nói $0=c$ | no, nothing is free ~ không, không biến nào tự do :: **one** solution ~ **một** nghiệm | no, something is free ~ không, có biến tự do :: **infinitely many** ~ **vô số**
+>h Worked example: which $h$ and $k$? ~ Ví dụ tính tay: $h$ và $k$ nào?
+$x+2y=3$ and $3x+hy=k$. This is a favorite exam question.
+~ $x+2y=3$ và $3x+hy=k$. Dạng này rất hay ra thi.
+#. $R_2-3R_1$: $\ (h-6)\,y=k-9$
+~ $R_2-3R_1$: $\ (h-6)\,y=k-9$
+#. Now ask when each side is 0:
+~ Giờ xem khi nào mỗi vế bằng 0:
+| | Row 2 says | Solutions |
+| $h\ne6$ | $y$ has a pivot | one |
+| $h=6,\ k\ne9$ | $0=$ something | none |
+| $h=6,\ k=9$ | $0=0$ | infinitely many |
+~| | Dòng 2 nói | Số nghiệm |
+~|  | $y$ có pivot | một |
+~|  | $0=$ số khác 0 | vô nghiệm |
+~|  |  | vô số |
 >h What the shape already tells you ~ Chỉ nhìn kích thước đã biết gì
 | $m\times n$ coefficients | So |
 | more unknowns ($n>m$) | someone is free, never exactly one solution |
@@ -112,16 +166,19 @@ Reduce, look where the pivots are, and you know how many solutions there are.
 Same $A$, many different $\mathbf b$? Eliminate once and write down the multipliers. That's $A=LU$.
 ~ Cùng $A$ mà nhiều $\mathbf b$ khác nhau? Khử một lần rồi ghi lại các hệ số nhân. Đó là $A=LU$.
 $$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatrix}1&0\\3&1\end{bmatrix}}_{L}\underbrace{\begin{bmatrix}2&1\\0&2\end{bmatrix}}_{U}$$
-- $U$ is the echelon form. The 3 in $L$ is the multiplier from $R_2-3R_1$.
-~ $U$ là dạng bậc thang. Số 3 trong $L$ là hệ số nhân của $R_2-3R_1$.
+>h Worked example: split $A$ ~ Ví dụ tính tay: tách $A$
+#. Multiplier: $\ell=\frac62=3$
+~ Hệ số nhân: $\ell=\frac62=3$
+#. $R_2-3R_1=(0,2)$. The result is $U$.
+~ $R_2-3R_1=(0,2)$. Kết quả là $U$.
+#. $L$ has 1s on the diagonal and the 3 at the place it made zero.
+~ $L$ có số 1 trên đường chéo, và số 3 nằm đúng chỗ mà nó đã khử thành 0.
+>h Worked example: solve with $\mathbf b=(4,16)$ ~ Ví dụ tính tay: giải với $\mathbf b=(4,16)$
 >f split $A=LU$ once ~ tách $A=LU$ một lần | $L\mathbf c=\mathbf b$, top down ~ $L\mathbf c=\mathbf b$, từ trên xuống | $U\mathbf x=\mathbf c$, bottom up ~ $U\mathbf x=\mathbf c$, từ dưới lên
->h Worked example: $\mathbf b=(4,16)$ ~ Ví dụ tính tay: $\mathbf b=(4,16)$
-#. $c_1=4$, $c_2=16-3\cdot4=4$
-~ $c_1=4$, $c_2=16-3\cdot4=4$
-#. $2x_2=4$, so $x_2=2$
-~ $2x_2=4$, nên $x_2=2$
-#. $2x_1+2=4$, so $x_1=1$
-~ $2x_1+2=4$, nên $x_1=1$
+#. $L\mathbf c=\mathbf b$: $c_1=4$, $c_2=16-3\cdot4=4$
+~ $L\mathbf c=\mathbf b$: $c_1=4$, $c_2=16-3\cdot4=4$
+#. $U\mathbf x=\mathbf c$: $x_2=2$, then $2x_1+2=4$, so $x_1=1$
+~ $U\mathbf x=\mathbf c$: $x_2=2$, rồi $2x_1+2=4$, nên $x_1=1$
 >h Is it worth it? ~ Có đáng công không?
 | | Operations | $n=1000$ |
 | elimination | $\frac23n^3$ | 670 million |
@@ -134,6 +191,8 @@ $$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatr
 >v Why do the multipliers rebuild $A$? ~ Vì sao các hệ số nhân dựng lại được $A$?
 - New row 2 is old row 2 minus 3 times row 1. So old row 2 is $3\cdot$ row 1 $+\,1\cdot$ new row 2, and $(3,1)$ is row 2 of $L$.
 ~ Dòng 2 mới = dòng 2 cũ $-3\cdot$ dòng 1. Lật lại: dòng 2 cũ = $3\cdot$ dòng 1 + $1\cdot$ dòng 2 mới. Số 3 và 1 chính là dòng hai của $L$.
+>trap The step was $R_2\,\mathbf-\,3R_1$, but $L$ gets $+3$. $L$ tells you how to go **back** from $U$ to $A$.
+~ Bước làm là $R_2\,\mathbf-\,3R_1$, nhưng $L$ ghi $+3$. $L$ chỉ cách đi **ngược** từ $U$ về $A$.
 @fig lu
 @ok Math.round(v.i)===5 ;; {i:5}
 >g Walk through all steps: first split $A$, then go down through $L$ and up through $U$.
@@ -186,11 +245,20 @@ That's the same as asking whether $[\,\va\ \ \vb\,|\,\mathbf b\,]$ has a solutio
 ~ Hỏi vậy cũng là hỏi $[\,\va\ \ \vb\,|\,\mathbf b\,]$ có nghiệm không. Các vector là cột, các lượng $c$ là ẩn.
 - A pivot in the last column means “no”.
 ~ Có pivot ở cột cuối nghĩa là “không”.
->h Worked example: reach $(4,2)$ with $(1,0)$ and $(1,1)$ ~ Ví dụ tính tay: tới $(4,2)$ bằng $(1,0)$ và $(1,1)$
-#. Second entry: $c_2=2$
-~ Thành phần thứ hai: $c_2=2$
-#. First entry: $c_1+c_2=4$, so $c_1=2$
-~ Thành phần thứ nhất: $c_1+c_2=4$, nên $c_1=2$
+>h Worked example: yes and no ~ Ví dụ tính tay: được và không được
+#. $(4,2)$ from $(1,0)$ and $(1,1)$: second entry $c_2=2$, first entry $c_1+c_2=4$, so $c_1=2$. Yes.
+~ $(4,2)$ từ $(1,0)$ và $(1,1)$: thành phần sau cho $c_2=2$, thành phần đầu $c_1+c_2=4$, nên $c_1=2$. Được.
+#. $(1,2,4)$ from $(1,0,1)$ and $(0,1,1)$: the first two entries force $c_1=1$, $c_2=2$. The third gives 3, not 4. No.
+~ $(1,2,4)$ từ $(1,0,1)$ và $(0,1,1)$: hai thành phần đầu ép $c_1=1$, $c_2=2$. Thành phần thứ ba ra 3, không phải 4. Không được.
+>h Three questions, one meaning ~ Ba câu hỏi, một ý
+- Is $\mathbf b$ in the span of the columns of $A$?
+~ $\mathbf b$ có nằm trong span các cột của $A$ không?
+- Is $\mathbf b$ a linear combination of them?
+~ $\mathbf b$ có phải tổ hợp tuyến tính của chúng không?
+- Does $A\mathbf x=\mathbf b$ have a solution?
+~ $A\mathbf x=\mathbf b$ có nghiệm không?
+>trap The span of two vectors isn't a set of two vectors. It holds **all** their mixes, infinitely many, and always $\mathbf 0$.
+~ Span của hai vector không phải là tập gồm hai vector. Nó chứa **mọi** cách trộn chúng, vô số, và luôn có $\mathbf 0$.
 @fig span {v:{a:[1,0],b:[1,1],c1:1,c2:1,tg:1},ctl:[['c1','$c_1$',-3,3,.5],['c2','$c_2$',-3,3,.5]],eq:v=>R`${n(v.c1)}\,\va+${par(v.c2)}\,\vb=\gd{${tv(add(mul(v.c1,v.a),mul(v.c2,v.b)))}}`}
 @ok near(v.c1,-2)&&near(v.c2,3) ;; {c1:-2,c2:3}
 >g Move the gold point into the orange ring at $(1,3)$.
@@ -217,6 +285,13 @@ An arrow is wasted if the others can already build it. Then the vectors are **de
 ~ $(1,2)$ và $(3,6)$: cái sau gấp 3 cái đầu. Phụ thuộc.
 - $(1,2)$ and $(3,5)$: $c_1=-3c_2$ from the first entries, then $-6c_2+5c_2=0$. Only 0 works. Independent.
 ~ $(1,2)$ và $(3,5)$: thành phần đầu cho $c_1=-3c_2$, rồi $-6c_2+5c_2=0$. Chỉ có 0. Độc lập.
+>h What you gain ~ Được gì
+- Throw a wasted vector out, and the span stays exactly the same.
+~ Bỏ một vector thừa đi thì span vẫn y nguyên.
+- With independent vectors every point of the span has only **one** recipe.
+~ Vector độc lập thì mỗi điểm trong span chỉ có **một** công thức trộn.
+>trap Dependent doesn't mean that **every** vector is a mix of the others. $(1,0)$, $(2,0)$, $(0,1)$ are dependent, but you can't build $(0,1)$ from the first two.
+~ Phụ thuộc không có nghĩa là vector **nào** cũng trộn được từ các vector kia. $(1,0)$, $(2,0)$, $(0,1)$ phụ thuộc, nhưng không thể tạo $(0,1)$ từ hai cái đầu.
 @fig span {drag:['a','b'],eq:v=>near(det(v.a,v.b),0)?R`\text{dependent, rank }1`:R`\text{independent, rank }2`}
 @ok near(det(v.a,v.b),0)&&len(v.a)>.4&&len(v.b)>.4 ;; {a:[2,1],b:[-1,-.5]}
 >g Make the span collapse to a line.
@@ -233,13 +308,21 @@ Put the vectors in the columns, reduce once, and read off both answers.
 ~| Có pivot ở mọi | Nghĩa là |
 ~| **dòng** | chúng sinh ra $\mathbb R^m$, đâu cũng tới được |
 ~| **cột** | chúng độc lập, không ai thừa |
-- $n$ vectors in $\mathbb R^n$: check one, get the other for free.
-~ $n$ vector trong $\mathbb R^n$: kiểm tra một cái là có luôn cái kia.
->h A column without a pivot is a recipe ~ Cột không có pivot là một công thức pha
-- In the example the third column reduces to $(1,1)$. So $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
-~ Trong ví dụ, cột ba khử thành $(1,1)$. Vậy $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
-- Row operations change the columns but keep their relations.
-~ Phép biến đổi dòng làm đổi các cột nhưng giữ nguyên quan hệ giữa chúng.
+>h Worked example: $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ ~ Ví dụ tính tay: $(1,1,0)$, $(0,1,1)$, $(1,2,1)$
+$$\begin{bmatrix}1&0&1\\1&1&2\\0&1&1\end{bmatrix}\to\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}$$
+- Row 3 has no pivot: they don't span $\mathbb R^3$.
+~ Dòng 3 không có pivot: chúng không span được $\mathbb R^3$.
+- Column 3 has no pivot: dependent. Its entries $(1,1)$ are the recipe, $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
+~ Cột 3 không có pivot: phụ thuộc. Các số $(1,1)$ của nó chính là công thức, $\mathbf v_3=1\,\mathbf v_1+1\,\mathbf v_2$.
+>h Can it work at all? Count first ~ Có thể được không? Đếm trước đã
+| $p$ vectors in $\mathbb R^m$ | Then |
+| $p<m$ | they can't span, some row stays empty |
+| $p>m$ | they're dependent, some column stays empty |
+| $p=m$ | one check answers both |
+~| $p$ vector trong $\mathbb R^m$ | Thì |
+~|  | không span được, có dòng thiếu pivot |
+~|  | phụ thuộc, có cột thiếu pivot |
+~|  | kiểm tra một cái là ra cả hai |
 >v Why rows for one and columns for the other? ~ Vì sao cái thì nhìn dòng, cái thì nhìn cột?
 - **Rows**: $A\mathbf x=\mathbf b$ only fails through a row $[0\cdots0\,|\,c]$. With a pivot in every row that can't happen.
 ~ **Dòng**: $A\mathbf x=\mathbf b$ chỉ hỏng khi có dòng $[0\cdots0\,|\,c]$. Dòng nào cũng có pivot thì không thể có.
@@ -262,20 +345,23 @@ A **basis** has enough arrows to reach everything and none to spare. So every po
 ~| sinh đủ và độc lập | không, đó là cơ sở |
 - Every basis of a space has the same size, its **dimension**.
 ~ Mọi cơ sở của một không gian có cùng số vector, gọi là **số chiều**.
->h Worked example: recipe of $(4,5)$ ~ Ví dụ tính tay: công thức của $(4,5)$
-Basis $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$.
-~ Cơ sở $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$.
+>h Worked example: recipe of $(4,5)$ in the basis $(2,1)$, $(-1,1)$ ~ Ví dụ tính tay: công thức của $(4,5)$ trong cơ sở $(2,1)$, $(-1,1)$
 #. $2c_1-c_2=4$ and $c_1+c_2=5$
 ~ $2c_1-c_2=4$ và $c_1+c_2=5$
 #. Add them: $3c_1=9$, so $c_1=3$, $c_2=2$
 ~ Cộng lại: $3c_1=9$, nên $c_1=3$, $c_2=2$
->h Getting a basis from a list ~ Lấy cơ sở từ một danh sách
+>h Worked example: a basis from a list ~ Ví dụ tính tay: lấy cơ sở từ một danh sách
 >f vectors as columns ~ xếp vector thành cột | reduce ~ khử | keep the **original** columns at the pivots ~ giữ các cột **gốc** ở vị trí pivot
-- Not the reduced ones: row operations move the column space.
-~ Đừng lấy cột đã khử: phép biến đổi dòng làm dời không gian cột.
+$$\begin{bmatrix}1&2&1\\2&4&1\\1&2&0\end{bmatrix}\to\begin{bmatrix}1&2&1\\0&0&-1\\0&0&0\end{bmatrix}$$
+- Pivots in columns 1 and 3. Basis: the **original** columns $(1,2,1)$ and $(1,1,0)$. Dimension 2.
+~ Pivot ở cột 1 và 3. Cơ sở: hai cột **gốc** $(1,2,1)$ và $(1,1,0)$. Số chiều 2.
+- Column 2 is $2\times$ column 1, nothing lost.
+~ Cột 2 bằng $2\times$ cột 1, bỏ đi chẳng mất gì.
 >v Why do all bases have the same size? ~ Vì sao mọi cơ sở có cùng số vector?
 - Say one basis has 2 vectors. Three others, written in it, have only 2 coordinates each, and three vectors with 2 entries are always dependent.
 ~ Giả sử một cơ sở có 2 vector. Ba vector khác viết theo nó chỉ có 2 tọa độ, mà ba vector 2 thành phần thì luôn phụ thuộc.
+>trap Dimension counts the **vectors** in the basis, not their entries. This plane sits in $\mathbb R^3$ and has dimension 2.
+~ Số chiều đếm số **vector** trong cơ sở, không phải số thành phần. Mặt phẳng này nằm trong $\mathbb R^3$ mà chỉ 2 chiều.
 @fig basis {drag:['b1','b2','x']}
 @ok (()=>{if(near(det(v.b1,v.b2),0))return false;const c=SCENES.basis.C(v);return near(c[0],2)&&near(c[1],-1)&&len(v.x)>.4})() ;; {b1:[2,1],b2:[-1,1],x:[5,1]}
 >g Place $\mathbf x$ so that its recipe is $2\mathbf b_1-1\mathbf b_2$.
@@ -294,11 +380,18 @@ $$\dim W+\dim W^\perp=n$$
 ~ $x+y=0$ và $y+z=0$
 #. $W^\perp=\operatorname{Span}\{(1,-1,1)\}$, and $2+1=3$ ✓
 ~ $W^\perp=\operatorname{Span}\{(1,-1,1)\}$, và $2+1=3$ ✓
+>h Worked example: a line, $W=\operatorname{Span}\{(1,2,2)\}$ ~ Ví dụ tính tay: một đường, $W=\operatorname{Span}\{(1,2,2)\}$
+#. One equation: $x+2y+2z=0$, so $y$ and $z$ are free
+~ Một phương trình: $x+2y+2z=0$, nên $y$ và $z$ tự do
+#. $W^\perp=\operatorname{Span}\{(-2,1,0),\,(-2,0,1)\}$, a plane, and $1+2=3$ ✓
+~ $W^\perp=\operatorname{Span}\{(-2,1,0),\,(-2,0,1)\}$, một mặt phẳng, và $1+2=3$ ✓
 >h Where you've met it ~ Bạn đã gặp nó ở đâu
 - Regression: fitted values are in $W$, residuals in $W^\perp$.
 ~ Hồi quy: giá trị fit nằm trong $W$, phần dư nằm trong $W^\perp$.
 - The dimensions are the degrees of freedom: $N=(p+1)+(N-p-1)$.
 ~ Số chiều chính là bậc tự do: $N=(p+1)+(N-p-1)$.
+>tip Check perpendicular to the **basis** vectors only. Then it's perpendicular to every mix of them too.
+~ Chỉ cần kiểm tra vuông góc với các vector **cơ sở**. Vậy là vuông góc với mọi tổ hợp của chúng.
 @fig sheet {v:{cols:0,dat:1,b0:1,b1:.5,y:[1,3,2]},eq:v=>R`\vr=(-0.5,\,1,\,-0.5)\qquad\vr\perp\one=(1,1,1)\qquad\vr\perp\vx=(1,2,3)`}
 
 ## m2-prac | Practice | Luyện tập
@@ -348,6 +441,8 @@ A vector is a list of numbers and an arrow. Add entry by entry, or walk along on
 ~ tổng $(4,3)$, độ dài 5, vector đơn vị $(0.8,\,0.6)$
 - difference $(2,-1)$, length 2.24, the distance between the tips
 ~ hiệu $(2,-1)$, độ dài 2.24, chính là khoảng cách giữa hai ngọn
+>trap Lengths don't add like numbers. $(3,0)$ and $(0,4)$ have lengths 3 and 4, but their sum $(3,4)$ has length 5.
+~ Độ dài không cộng như số. $(3,0)$ và $(0,4)$ dài 3 và 4, nhưng tổng $(3,4)$ chỉ dài 5.
 @fig plane {v:{sum:1},drag:['a','b'],eq:v=>R`\va+\vb=\gd{${tv(add(v.a,v.b))}}\qquad\|\va-\vb\|=${n(len(sub(v.a,v.b)))}`}
 @ok len(add(v.a,v.b))<.01&&len(v.a)>.4 ;; {a:[3,1],b:[-3,-1]}
 >g Make the sum $(0,0)$ with neither arrow at zero.
@@ -374,6 +469,8 @@ $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
 ~ $(2,1)\cdot(-1,2)=-2+2=0$, vuông góc
 - $(3,1)\cdot(-1,1)=-3+1=-2$, opposite sides
 ~ $(3,1)\cdot(-1,1)=-3+1=-2$, ngược phía
+- Angle for the first pair: $\cos\theta=\dfrac5{\sqrt{10}\sqrt5}=0.707$, so $\theta=45°$
+~ Góc của cặp đầu: $\cos\theta=\dfrac5{\sqrt{10}\sqrt5}=0.707$, nên $\theta=45°$
 >h Two things you'll keep using ~ Hai điều sẽ dùng mãi
 - $\va\cdot\va=\|\va\|^2$. Every sum of squares in statistics is a squared length.
 ~ $\va\cdot\va=\|\va\|^2$. Mọi tổng bình phương trong thống kê đều là bình phương của một độ dài.
@@ -386,6 +483,8 @@ $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
 ~ Khai triển vế trái theo thành phần: $\|\va\|^2+\|\vb\|^2-2(a_1b_1+a_2b_2)$.
 #. Compare the two. What's left is $a_1b_1+a_2b_2=\|\va\|\|\vb\|\cos\theta$.
 ~ So hai vế, phần còn lại là $a_1b_1+a_2b_2=\|\va\|\|\vb\|\cos\theta$.
+>trap A dot product is a **number**, not an arrow. And a large one doesn't mean “almost parallel”: long arrows give large numbers. For the angle, divide by both lengths.
+~ Dot product là một **con số**, không phải mũi tên. Và số lớn không có nghĩa là “gần song song”: mũi tên dài thì số cũng lớn. Muốn biết góc thì phải chia cho hai độ dài.
 @fig plane {v:{sh:1},drag:['a','b'],eq:v=>{const d=dot(v.a,v.b);return lines([R`\va\cdot\vb=${par(v.a[0])}(${n(v.b[0])})+${par(v.a[1])}(${n(v.b[1])})=\gd{${n(d)}}`,near(d,0)?R`\text{right angle}`:d>0?R`\text{same side}`:R`\text{opposite sides}`])}}
 @ok near(dot(v.a,v.b),0)&&len(v.a)>.9&&len(v.b)>.9 ;; {a:[3,1],b:[-1,3]}
 >g Make the dot product 0. Keep both arrows long.
@@ -409,6 +508,8 @@ $$\|\va+\vb\|^2=\|\va\|^2+2\,\va\cdot\vb+\|\vb\|^2$$
 ~ $\va$ = giá trị fit trừ trung bình, $\vb$ = phần dư. Bình phương tối thiểu làm chúng vuông góc.
 - So SST = SSR + SSE. Every ANOVA table is this one line.
 ~ Vì vậy SST = SSR + SSE. Bảng ANOVA nào cũng chỉ là một dòng này.
+- In numbers: $y=(1,3,2)$ has mean 2 and fit $(1.5,2,2.5)$. $\va=(-0.5,0,0.5)$, $\vb=(-0.5,1,-0.5)$, and $2=0.5+1.5$ ✓
+~ Bằng số: $y=(1,3,2)$ có trung bình 2 và fit $(1.5,2,2.5)$. $\va=(-0.5,0,0.5)$, $\vb=(-0.5,1,-0.5)$, và $2=0.5+1.5$ ✓
 @fig plane {v:{tri:1,a:[3,1],b:[-.5,2.5]},drag:['a'],eq:v=>R`${n(dot(add(v.a,v.b),add(v.a,v.b)))}=\underbrace{${n(dot(v.a,v.a))}}_{\|\mathbf a\|^2}+\underbrace{\gd{${par(2*dot(v.a,v.b))}}}_{2\,\mathbf a\cdot\mathbf b}+\underbrace{${n(dot(v.b,v.b))}}_{\|\mathbf b\|^2}`}
 @ok near(dot(v.a,v.b),0)&&len(v.a)>.4 ;; {a:[2.5,.5]}
 >g Drag $\va$ until the gold middle term is 0.
@@ -445,6 +546,8 @@ $$\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}\begin{bmatrix}\beta_0\\\beta_1\end{b
 ~ $A\mathbf x=\mathbf b$
 - $[\,A\,|\,\mathbf b\,]$
 ~ $[\,A\,|\,\mathbf b\,]$
+>trap Count the **columns** of $A$: that's how many entries $\mathbf x$ needs. The rows tell you how many come out.
+~ Đếm **cột** của $A$: đó là số thành phần $\mathbf x$ phải có. Số dòng thì cho biết ra bao nhiêu thành phần.
 @fig three {v:{rowv:0},ctl:[['b0',R`$\beta_0$`,-2,4,.5],['b1',R`$\beta_1$`,-1,3,.5]],eq:v=>R`${n(v.b0)}${col([1,1,1])}+${par(v.b1)}\,\gd{${col([1,2,3])}}=\bl{${col([1,2,3].map(x=>v.b0+v.b1*x))}}`}
 @ok near(v.b0,-1)&&near(v.b1,3) ;; {b0:-1,b1:3}
 >g Mix the columns to get $(2,5,8)$.
@@ -521,6 +624,10 @@ Row $(1,2)$ of $A$ with the columns $(5,7)$ and $(6,8)$ of $B$:
 ~ Dòng $(1,2)$ của $A$ với cột $(5,7)$ và $(6,8)$ của $B$:
 - $1\cdot5+2\cdot7=19$ and $1\cdot6+2\cdot8=22$
 ~ $1\cdot5+2\cdot7=19$ và $1\cdot6+2\cdot8=22$
+>h Worked example: the order matters ~ Ví dụ tính tay: thứ tự quan trọng
+$A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ slides, $B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ reflects.
+~ $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ làm trượt, $B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ lấy đối xứng.
+$$AB=\begin{bmatrix}1&1\\1&0\end{bmatrix}\ne\begin{bmatrix}0&1\\1&1\end{bmatrix}=BA$$
 >h What you can and can't do ~ Được làm gì, không được làm gì
 | Fine | Not in general |
 | $A(BC)=(AB)C$ | $AB=BA$ |
@@ -569,6 +676,8 @@ $$X^TX=\begin{bmatrix}\one\cdot\one&\one\cdot\mathbf x\\\mathbf x\cdot\one&\math
 >v When can you invert $X^TX$? ~ Khi nào nghịch đảo được $X^TX$?
 - Exactly when the columns of $X$ are independent. If $X^TX\mathbf v=\mathbf 0$, then $\mathbf v^TX^TX\mathbf v=\|X\mathbf v\|^2=0$, so $X\mathbf v=\mathbf 0$.
 ~ Đúng khi các cột của $X$ độc lập. Nếu $X^TX\mathbf v=\mathbf 0$ thì $\mathbf v^TX^TX\mathbf v=\|X\mathbf v\|^2=0$, nên $X\mathbf v=\mathbf 0$.
+>trap $X^TX$ and $XX^T$ are different tables. The first compares columns ($2\times2$ here), the second compares rows ($N\times N$).
+~ $X^TX$ và $XX^T$ là hai bảng khác nhau. Cái đầu so các cột (ở đây $2\times2$), cái sau so các dòng ($N\times N$).
 @fig mult {v:{set:1,ci:0,cj:1},eq:v=>{const s=SCENES.mult.sets[1],i=Math.round(v.ci),j=Math.round(v.cj),c=s.B.map(r=>r[j]);return R`${s.A[i].map((x,k)=>R`\gd{${x}}\cdot\bl{${c[k]}}`).join('+')}=${dot(s.A[i],c)}`}}
 @ok v.ci===0&&v.cj===0 ;; {ci:0,cj:0}
 >g Tap the cell that counts the observations.
@@ -619,11 +728,19 @@ The picture ends with $A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$. Multiply 
 ~ Hình kết thúc với $A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$. Nhân ngược với dòng đầu $(2,1)$ của $A$:
 - $2\cdot3+1\cdot(-5)=1$ and $2\cdot(-1)+1\cdot2=0$, the first row of $I$ ✓
 ~ $2\cdot3+1\cdot(-5)=1$ và $2\cdot(-1)+1\cdot2=0$, đúng dòng đầu của $I$ ✓
+>h No inverse? You'll see it ~ Không có nghịch đảo? Nhìn là thấy
+$$\left[\begin{array}{cc|cc}1&2&1&0\\2&4&0&1\end{array}\right]\to\left[\begin{array}{cc|cc}1&2&1&0\\0&0&-2&1\end{array}\right]$$
+- The left half of row 2 is empty, so it can never become $I$.
+~ Nửa trái của dòng 2 rỗng, nên không bao giờ thành $I$ được.
 >v Why does it work? ~ Vì sao làm vậy được?
 - Column $j$ of $A^{-1}$ solves $A\mathbf x=\mathbf e_j$. All these systems share the same $A$, so one elimination handles them together.
 ~ Cột $j$ của $A^{-1}$ là nghiệm của $A\mathbf x=\mathbf e_j$. Các hệ này chung một $A$, nên khử một lần là xong hết.
 - Each row operation is a multiplication by a small **elementary matrix** $E$. $E_k\cdots E_1A=I$, so $A^{-1}=E_k\cdots E_1$.
 ~ Mỗi phép biến đổi dòng là nhân với một **ma trận sơ cấp** $E$. $E_k\cdots E_1A=I$, nên $A^{-1}=E_k\cdots E_1$.
+- To get the $E$ of a step, do the same step to $I$: $R_2-3R_1$ gives $E=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$.
+~ Muốn có $E$ của một bước thì làm đúng bước đó trên $I$: $R_2-3R_1$ cho $E=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$.
+>trap Use row operations on the **whole** row, right half included. Never mix in a column operation.
+~ Biến đổi trên **cả** dòng, gồm cả nửa phải. Đừng bao giờ chen vào một phép biến đổi cột.
 @fig elim {o:{aug:2,s:[[[[2,1,1,0],[5,3,0,1]],R`[\,A\mid I\,]`,[[0,0]]],[[[1,.5,.5,0],[5,3,0,1]],R`R_1\to\tfrac12R_1`,[[0,0]]],[[[1,.5,.5,0],[0,.5,-2.5,1]],R`R_2\to R_2-5R_1`,[[0,0],[1,1]]],[[[1,.5,.5,0],[0,1,-5,2]],R`R_2\to2R_2`,[[0,0],[1,1]]],[[[1,0,3,-1],[0,1,-5,2]],R`R_1\to R_1-\tfrac12R_2:\quad\gd{A^{-1}}\text{ on the right}`,[[0,0],[1,1]]]]}}
 
 ## m4-prac | Practice | Luyện tập

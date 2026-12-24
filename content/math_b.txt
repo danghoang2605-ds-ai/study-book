@@ -42,6 +42,15 @@ Take the data $(1,3,2)$. The first two plants already fix the line, and it predi
 ~|  | $\hat{\mathbf x}$ có khoảng hở $\Vert\mathbf b-A\mathbf x\Vert$ ngắn nhất |
 - The gap squared is $\sum(y_i-\hat y_i)^2$, the SSE. “Shortest gap” and “least squares” are the same thing.
 ~ Bình phương khoảng hở là $\sum(y_i-\hat y_i)^2$, tức SSE. “Khoảng hở ngắn nhất” với “bình phương tối thiểu” là một.
+>h Worked example: which line has the shorter gap? ~ Ví dụ tính tay: đường nào có khoảng hở ngắn hơn?
+| Prediction | Gaps to $(1,3,2)$ | Squares add up to |
+| $(2,2,2)$ | $-1,\ 1,\ 0$ | 2 |
+| $(1.5,\,2,\,2.5)$ | $-0.5,\ 1,\ -0.5$ | **1.5** |
+~| Dự đoán | Khoảng hở tới $(1,3,2)$ | Tổng bình phương |
+~|  |  |  |
+~|  |  |  |
+- $\sqrt{1.5}=1.22$. No line gets below that.
+~ $\sqrt{1.5}=1.22$. Không đường nào xuống thấp hơn được.
 - How to find it: drop a perpendicular onto the sheet. That's the projection chapter.
 ~ Cách tìm: hạ đường vuông góc xuống tấm phẳng. Đó là chương về phép chiếu.
 @fig sheet {v:{y:[1,3,2],tg:1,b0:2,b1:.25},ctl:[['b0',R`$\beta_0$`,-2,6,.25],['b1',R`$\beta_1$`,-1.5,1.5,.25]],eq:v=>lines([R`\X\bb=${tv(fit3(v.b0,v.b1))}`,R`\text{gap}=\og{${n(len(sub(v.y,fit3(v.b0,v.b1))))}}`])}
@@ -65,8 +74,15 @@ $\operatorname{Nul}(A)$ is everything $A$ sends to $\mathbf 0$. If there's more 
 ~ Khử: $\begin{bmatrix}1&2\\0&0\end{bmatrix}$, nên $x_1=-2x_2$ và $x_2$ tự do.
 #. Set $x_2=1$: basis vector $(-2,1)$.
 ~ Cho $x_2=1$: vector cơ sở $(-2,1)$.
-- Several free variables? Set one to 1 and the others to 0, each in turn.
-~ Nhiều biến tự do? Lần lượt cho một biến bằng 1, các biến kia bằng 0.
+>h Worked example: two free variables, $A=[\,1\ \ 2\ \ {-1}\,]$ ~ Ví dụ tính tay: hai biến tự do, $A=[\,1\ \ 2\ \ {-1}\,]$
+#. $x_1=-2x_2+x_3$
+~ $x_1=-2x_2+x_3$
+#. $x_2=1$, $x_3=0$: $(-2,1,0)$
+~ $x_2=1$, $x_3=0$: $(-2,1,0)$
+#. $x_2=0$, $x_3=1$: $(1,0,1)$
+~ $x_2=0$, $x_3=1$: $(1,0,1)$
+- One basis vector per free variable: set it to 1, the others to 0.
+~ Mỗi biến tự do cho một vector cơ sở: cho nó bằng 1, các biến khác bằng 0.
 >trap $\operatorname{Nul}(A)$ holds inputs, as long as $A$ has columns. $\operatorname{Col}(A)$ holds outputs, as long as $A$ has rows.
 ~ $\operatorname{Nul}(A)$ chứa đầu vào, dài bằng số cột của $A$. $\operatorname{Col}(A)$ chứa đầu ra, dài bằng số dòng của $A$.
 @fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
@@ -141,6 +157,8 @@ An intercept and a 0/1 column for all three brands is one column too many. The b
 ~| **tổng bằng 0**: các hiệu ứng cộng lại bằng 0 | trung bình chung (nhóm bằng nhau) |
 - Group means, differences and $F$ are the same either way. Such quantities are called **estimable**, and only they deserve a conclusion.
 ~ Trung bình nhóm, hiệu giữa các nhóm và $F$ đều như nhau. Những đại lượng đó gọi là **ước lượng được (estimable)**, và chỉ nên kết luận trên chúng.
+>trap Software drops one column for you. The numbers it prints are then **differences from the baseline group**, not group means.
+~ Phần mềm tự bỏ một cột cho bạn. Khi đó các số in ra là **chênh lệch so với nhóm gốc**, không phải trung bình nhóm.
 @fig brand {ctl:[['t','$t$',0,10,.5]],eq:v=>R`\bb=(\og{${n(v.t)}},\,\og{${n(5-v.t)}},\,\og{${n(10-v.t)}},\,\og{${n(6-v.t)}})`}
 @ok near(v.t,6) ;; {t:6}
 >g Make the coefficient of brand C equal to 0.
@@ -252,6 +270,8 @@ $$x_i=\frac{\det A_i(\mathbf b)}{\det A}$$
 ~ $\mathbf b=x_1\mathbf a_1+x_2\mathbf a_2$. Phần sau chỉ trượt dọc $\mathbf a_2$, không thêm diện tích.
 - So the area with $\mathbf b$ is $x_1$ times the area with $\mathbf a_1$.
 ~ Vì vậy diện tích dùng $\mathbf b$ gấp $x_1$ lần diện tích dùng $\mathbf a_1$.
+>trap If $\det A=0$ you can't use it: you'd divide by 0. The system then has no solution or infinitely many.
+~ Nếu $\det A=0$ thì không dùng được, vì phải chia cho 0. Khi đó hệ vô nghiệm hoặc vô số nghiệm.
 >tip Good for $2\times2$ systems and for letters. For anything larger, eliminate.
 ~ Hợp với hệ $2\times2$ và hệ có chữ. Lớn hơn thì cứ khử.
 @fig basis {v:{b1:[3,1],b2:[1,2],x:[9,8],ar:1,view:[5,5,13,11]},drag:['x'],eq:v=>{const D=det(v.b1,v.b2),a=det(v.x,v.b2),b=det(v.b1,v.x);return R`x_1=\dfrac{${n(a)}}{${n(D)}}=\gd{${n(a/D)}}\qquad x_2=\dfrac{${n(b)}}{${n(D)}}=\gd{${n(b/D)}}`}}
@@ -305,8 +325,8 @@ $$A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0$$
 >h Only the direction counts ~ Chỉ hướng là quan trọng
 - Every multiple of $\mathbf v$ is an eigenvector too. Together with $\mathbf 0$ they form the **eigenspace**.
 ~ Mọi bội của $\mathbf v$ cũng là vector riêng. Gộp với $\mathbf 0$ thành **không gian riêng (eigenspace)**.
-- $\mathbf 0$ itself doesn't count, since $A\mathbf 0=\lambda\mathbf 0$ for any $\lambda$.
-~ Riêng $\mathbf 0$ thì không tính, vì $A\mathbf 0=\lambda\mathbf 0$ với mọi $\lambda$.
+>trap An eigen**value** may be 0. An eigen**vector** may not be $\mathbf 0$, because $A\mathbf 0=\lambda\mathbf 0$ holds for every $\lambda$ and says nothing.
+~ Trị riêng có thể bằng 0. Vector riêng thì không được là $\mathbf 0$, vì $A\mathbf 0=\lambda\mathbf 0$ đúng với mọi $\lambda$ nên chẳng nói lên gì.
 @fig eig {v:{th:15}}
 @ok near(v.th,45,.6) ;; {th:45}
 >g Turn the blue arrow until $A\mathbf x$ lies on the same line and is three times as long.
@@ -327,6 +347,10 @@ $$\det(A-\lambda I)=\lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0$$
 ~ $\lambda=5$: $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}$ nói $x=y$, nên $(1,1)$.
 #. $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ says $y=-2x$, so $(1,-2)$.
 ~ $\lambda=2$: $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}$ nói $y=-2x$, nên $(1,-2)$.
+>h Worked example: $3\times3$ ~ Ví dụ tính tay: $3\times3$
+$$\det\begin{bmatrix}3-\lambda&0&0\\0&4-\lambda&1\\0&2&3-\lambda\end{bmatrix}=(3-\lambda)(\lambda^2-7\lambda+10)$$
+- Expand along the row with zeros and **don't multiply out**. You can read off $\lambda=3,\,5,\,2$.
+~ Khai triển theo dòng nhiều số 0 và **đừng nhân bung ra**. Đọc ngay được $\lambda=3,\,5,\,2$.
 >h Catch your own mistakes ~ Tự bắt lỗi
 - The eigenvalues add up to the trace and multiply to the determinant.
 ~ Các trị riêng cộng lại bằng trace, nhân lại bằng định thức.
@@ -355,9 +379,13 @@ $$A=PDP^{-1},\qquad A^k=PD^kP^{-1}$$
 ~|  | các trị riêng trên đường chéo, cùng thứ tự |
 - If this works, $A$ is **diagonalizable**.
 ~ Làm được vậy thì $A$ gọi là **chéo hóa được (diagonalizable)**.
->h Worked example: $A^3(2,-1)$ without multiplying ~ Ví dụ tính tay: $A^3(2,-1)$ mà không nhân ma trận
+>h Worked example: build $P$ and $D$ ~ Ví dụ tính tay: lập $P$ và $D$
 $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ has $\lambda=5$ with $(1,1)$ and $\lambda=2$ with $(1,-2)$.
 ~ $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ có $\lambda=5$ với $(1,1)$ và $\lambda=2$ với $(1,-2)$.
+$$P=\begin{bmatrix}1&1\\1&-2\end{bmatrix},\qquad D=\begin{bmatrix}5&0\\0&2\end{bmatrix}$$
+- Quick check without $P^{-1}$: is $AP=PD$? Both are $\begin{bmatrix}5&2\\5&-4\end{bmatrix}$ ✓
+~ Kiểm tra nhanh, khỏi cần $P^{-1}$: $AP=PD$ không? Cả hai đều là $\begin{bmatrix}5&2\\5&-4\end{bmatrix}$ ✓
+>h Worked example: $A^3(2,-1)$ without multiplying ~ Ví dụ tính tay: $A^3(2,-1)$ mà không nhân ma trận
 #. Split: $(2,-1)=(1,1)+(1,-2)$
 ~ Tách: $(2,-1)=(1,1)+(1,-2)$
 #. Stretch: $5^3(1,1)+2^3(1,-2)$
@@ -373,6 +401,8 @@ $$A^k\mathbf x_0=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2$$
 ~ Xét từng cột, $AP=[\,\lambda_1\mathbf v_1\ \ \lambda_2\mathbf v_2\,]=PD$. Nhân $P^{-1}$ vào bên phải.
 - In $A^k=PDP^{-1}PDP^{-1}\cdots$ every inner $P^{-1}P$ cancels.
 ~ Trong $A^k=PDP^{-1}PDP^{-1}\cdots$, mọi $P^{-1}P$ ở giữa triệt tiêu.
+>trap Same order in both: the first column of $P$ belongs to the first number in $D$.
+~ Cùng thứ tự ở cả hai: cột đầu của $P$ đi với số đầu của $D$.
 @fig curve {v:{k:0},ctl:[['k','$k$',0,8,1]],o:{x:[0,8.4],y:[0,1.6],xl:'k',f:[x=>Math.pow(1.05,x),x=>Math.pow(.6,x)],c:[0,1],lab:[()=>[R`\bl{1.05^k}`,7,1.41,'',0,-18],()=>[R`\og{0.6^k}`,3.2,.2,'',26,-14]],dots:v=>[[v.k,1.05**v.k,0,9],[v.k,.6**v.k,1,9]]},eq:v=>R`D^{${Math.round(v.k)}}=\begin{bmatrix}\bl{${(1.05**v.k).toFixed(3)}}&0\\0&\og{${(.6**v.k).toFixed(3)}}\end{bmatrix}`}
 
 ## m7-sym | Symmetric matrices have perpendicular eigenvectors | Ma trận đối xứng có các vector riêng vuông góc
@@ -397,6 +427,8 @@ $$Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad D=\begin{bmatrix}
 >v Why perpendicular? ~ Vì sao vuông góc?
 - $\lambda_1\,\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\,\mathbf v_1\cdot\mathbf v_2$. With $\lambda_1\ne\lambda_2$ only 0 fits.
 ~ $\lambda_1\,\mathbf v_1\cdot\mathbf v_2=(S\mathbf v_1)\cdot\mathbf v_2=\mathbf v_1\cdot(S\mathbf v_2)=\lambda_2\,\mathbf v_1\cdot\mathbf v_2$. Với $\lambda_1\ne\lambda_2$ thì chỉ có 0 là hợp.
+>trap A repeated $\lambda$ gives you a whole plane of eigenvectors, and two you happen to pick may not be perpendicular. Straighten them with Gram–Schmidt first.
+~ $\lambda$ lặp cho cả một mặt phẳng vector riêng, hai cái bạn chọn đại có thể không vuông góc. Dùng Gram–Schmidt chỉnh lại trước.
 @fig eig {o:{A:[[2.5,-.866],[-.866,1.5]]},v:{th:20}}
 @ok near(v.th,150,.6)||near(v.th,60,.6) ;; {th:150}
 >g Find one eigenvector, then add 90° and look again.
@@ -411,6 +443,15 @@ $$A\mathbf v_i=\sigma_i\mathbf u_i,\qquad A=U\Sigma V^T$$
 >f $V^T$ turns ~ $V^T$ quay | $\Sigma$ stretches by $\sigma_1\ge\sigma_2\ge\dots$ ~ $\Sigma$ kéo dãn theo $\sigma_1\ge\sigma_2\ge\dots$ | $U$ turns again ~ $U$ quay lần nữa
 - The $\sigma_i$ are the **singular values**. They're never negative.
 ~ Các $\sigma_i$ là **giá trị suy biến (singular values)**. Chúng không bao giờ âm.
+>h Sizes for an $m\times n$ matrix ~ Kích thước khi $A$ là $m\times n$
+| Piece | Size | Holds |
+| $U$ | $m\times m$ | output directions $\mathbf u_i$ |
+| $\Sigma$ | $m\times n$ | the $\sigma_i$ on the diagonal |
+| $V^T$ | $n\times n$ | input directions $\mathbf v_i$ as **rows** |
+~| Phần | Kích thước | Chứa |
+~|  |  | các hướng đầu ra $\mathbf u_i$ |
+~|  |  | các $\sigma_i$ trên đường chéo |
+~|  |  | các hướng đầu vào $\mathbf v_i$, xếp thành **dòng** |
 >h How to find it ~ Cách tìm
 #. $A^TA$ is symmetric. Its eigenvectors are the $\mathbf v_i$.
 ~ $A^TA$ đối xứng. Vector riêng của nó là các $\mathbf v_i$.
@@ -492,6 +533,8 @@ $$\va\cdot(\vy-b\va)=0\quad\Rightarrow\quad b=\frac{\va\cdot\vy}{\va\cdot\va}$$
 >v Why can't another point be closer? ~ Vì sao không có điểm nào gần hơn?
 - Any other point $\mathbf q$ on the line makes a right triangle: $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$. The long side is longer.
 ~ Điểm $\mathbf q$ nào khác trên đường cũng tạo tam giác vuông: $\|\vy-\mathbf q\|^2=\|\vy-b\va\|^2+\|b\va-\mathbf q\|^2$. Cạnh huyền thì dài hơn.
+>trap Divide by $\va\cdot\va$, the length **squared**, not by the length. And $b$ is only a number: the point is $b\,\va$.
+~ Chia cho $\va\cdot\va$, tức **bình phương** độ dài, không phải độ dài. Và $b$ chỉ là một con số: điểm cần tìm là $b\,\va$.
 @fig proj {ctl:[['b','$b$',-.5,2,.05]],eq:v=>{const r=sub(v.y,mul(v.b,v.a));return R`\|\vr\|^2=\og{${n(dot(r,r))}}\qquad\va\cdot\vr=${n(dot(v.a,r))}`}}
 @ok near(v.b,1,.02) ;; {b:1}
 >g Shrink the orange square as far as it goes. Watch the second number.
@@ -522,6 +565,8 @@ $$X^T(\vy-X\bh)=\mathbf 0\quad\Rightarrow\quad X^TX\,\bh=X^T\vy$$
 >v Why is this point the closest? ~ Vì sao điểm này gần nhất?
 - For any other point of the sheet, Pythagoras adds a piece: $\|\vy-X\mathbf c\|^2=\|\vy-X\bh\|^2+\|X\bh-X\mathbf c\|^2$.
 ~ Với điểm khác trên tấm phẳng, Pythagoras cộng thêm một phần: $\|\vy-X\mathbf c\|^2=\|\vy-X\bh\|^2+\|X\bh-X\mathbf c\|^2$.
+>trap $\bh$ and $\hat{\vy}$ aren't the same thing. $\bh=(1,\,0.5)$ is the recipe, $\hat{\vy}=X\bh=(1.5,\,2,\,2.5)$ is the closest point.
+~ $\bh$ và $\hat{\vy}$ là hai thứ khác nhau. $\bh=(1,\,0.5)$ là công thức trộn, $\hat{\vy}=X\bh=(1.5,\,2,\,2.5)$ là điểm gần nhất.
 @fig sheet {v:{cols:0,dat:1,mini:1,b0:2.8,b1:-.9},ctl:[['b0',R`$\beta_0$`,-1,4,.05],['b1',R`$\beta_1$`,-1.5,1.5,.05]],eq:v=>{const r=sub(v.y,fit3(v.b0,v.b1));return lines([R`\one\cdot\vr=${n(dot([1,1,1],r))}\qquad\mathbf x\cdot\vr=${n(dot([1,2,3],r))}`,R`\|\vr\|^2=\og{${n(dot(r,r))}}`])}}
 @ok near(v.b0,1,.02)&&near(v.b1,.5,.02) ;; {b0:1,b1:.5}
 >g Make both dot products 0.
@@ -549,6 +594,8 @@ $$N\,b_0+\Big(\sum x\Big)b_1=\sum y,\qquad \Big(\sum x\Big)b_0+\Big(\sum x^2\Big
 ~ Độ dốc vẫn như cũ, còn hai đường trong hình thành vuông góc.
 - Nearly parallel lines cross at a delicate point, so a small error moves it far.
 ~ Hai đường gần song song thì giao điểm rất nhạy, sai một chút là lệch xa.
+>tip Forgot them? Write $y=b_0+b_1x$ for every point and add up. Then multiply by $x$ and add up again.
+~ Quên công thức? Viết $y=b_0+b_1x$ cho mọi điểm rồi cộng lại. Sau đó nhân với $x$ rồi cộng lại lần nữa.
 @fig cross {v:{s:0,m:[5,15,35],k:[15,55,126],view:[3.4,2.1,10,6.2]},ctl:[['s','$m$',0,5,.25]],eq:v=>{const s=v.s;v.m=[5,15-5*s,35];v.k=[15-5*s,55-30*s+5*s*s,126-35*s];return R`X^TX=${mat([[5,15-5*s],[15-5*s,55-30*s+5*s*s]])}\quad\mathbf b=${tv([.7+2.1*s,2.1])}`}}
 @ok near(v.s,3) ;; {s:3}
 >g Make the two lines perpendicular.
@@ -569,6 +616,8 @@ $$\mathbf w_1=\mathbf a_1,\qquad \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\
 ~ $\mathbf w_2=(3,1)-2(1,1)=(1,-1)$
 #. $(1,1)\cdot(1,-1)=0$ ✓
 ~ $(1,1)\cdot(1,-1)=0$ ✓
+- Fractions? $(1,0,1)-\frac12(1,1,0)=(\frac12,-\frac12,1)$. Multiply by 2 and go on with $(1,-1,2)$: only the direction counts.
+~ Ra phân số? $(1,0,1)-\frac12(1,1,0)=(\frac12,-\frac12,1)$. Nhân 2 rồi làm tiếp với $(1,-1,2)$: chỉ hướng mới quan trọng.
 >h Three vectors or more ~ Ba vector trở lên
 $$\mathbf w_3=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\mathbf w_1-\frac{\mathbf a_3\cdot\mathbf w_2}{\mathbf w_2\cdot\mathbf w_2}\mathbf w_2$$
 - Project onto the new $\mathbf w$'s, not the old $\mathbf a$'s.
@@ -620,6 +669,8 @@ $$\mathbf x=P_{\mathcal B}\{\mathbf x\}_{\mathcal B},\qquad \{\mathbf x\}_{\math
 ~ trừ nhau: $c_1=1$, $c_2=2$
 #. walk it: $(2,1)+2(1,1)=(4,3)$ ✓
 ~ đi thử: $(2,1)+2(1,1)=(4,3)$ ✓
+>h Worked example: the same with $P_{\mathcal B}^{-1}$ ~ Ví dụ tính tay: làm lại bằng $P_{\mathcal B}^{-1}$
+$$\begin{bmatrix}2&1\\1&1\end{bmatrix}^{-1}\begin{bmatrix}4\\3\end{bmatrix}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}4\\3\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}$$
 >h Why bother? ~ Đổi làm gì cho mệt?
 | Basis of | What gets easy |
 | eigenvectors | the matrix only stretches |
@@ -656,6 +707,8 @@ The same motion can look messy in one basis and simple in another. $A$ and $B=P^
 ~| Giống | Khác |
 ~| định thức, trace, hạng | các con số |
 ~| trị riêng | địa chỉ của vector riêng |
+>trap Same eigenvalues don't make two matrices similar. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ and $2I$ both have 2 twice, but only one of them is a pure stretch.
+~ Trị riêng giống nhau chưa đủ để hai ma trận đồng dạng. $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ và $2I$ đều có 2 hai lần, nhưng chỉ một cái là kéo dãn thuần túy.
 @fig warp {v:{p:[-.6,.8],q:[.8,.6],t:0,view:[.4,1,6.6,4.6]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A=\begin{bmatrix}-0.6&0.8\\0.8&0.6\end{bmatrix}\qquad\det A=-1\text{: a flip}`}
 
 ## m9-prac | Practice | Luyện tập
@@ -687,28 +740,31 @@ The same motion can look messy in one basis and simple in another. $A$ and $B=P^
 ## m10-flow | In a network, flow in equals flow out | Trong mạng lưới, dòng vào bằng dòng ra
 At every junction, what flows in must flow out. One equation per junction, and you have a linear system.
 ~ Ở mỗi nút, chảy vào bao nhiêu thì chảy ra bấy nhiêu. Mỗi nút một phương trình, thế là có hệ tuyến tính.
-- A free variable is a **loop**: extra flow going round that nobody outside notices.
-~ Biến tự do là một **vòng**: lượng chảy vòng quanh mà bên ngoài không ai thấy.
-- Real limits cut it down. One-way streets need $x_i\ge0$, which leaves $20\le t\le100$ here.
-~ Giới hạn thực tế thu hẹp lại. Đường một chiều cần $x_i\ge0$, ở đây còn $20\le t\le100$.
->h Worked example: $t=60$ on $A\to B$ ~ Ví dụ tính tay: $t=60$ trên $A\to B$
-| Junction | In | Out |
-| A | 100 | 60 to B, 40 to C |
-| B | 60 | 20 to C, 40 to D |
-| C | $40+20$ | 60 to D |
-| D | $40+60$ | 100 ✓ |
-~| Nút | Vào | Ra |
-~|  |  | 60 sang B, 40 sang C |
-~|  |  | 20 sang C, 40 sang D |
-~|  |  | 60 sang D |
-~|  |  | 100 ✓ |
+| Junction | In = out |
+| A | $100=x_{AB}+x_{AC}$ |
+| B | $x_{AB}=20+x_{BD}$ |
+| C | $x_{AC}+20=x_{CD}$ |
+| D | $x_{BD}+x_{CD}=100$ |
+~| Nút | Vào = ra |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
 >h Setting it up ~ Cách lập
 #. Name the flow on every road. Guessed the direction wrong? It comes out negative.
 ~ Đặt tên cho lượng chảy trên mỗi đường. Đoán sai chiều? Nó sẽ ra số âm.
 #. Write in = out for each junction.
 ~ Viết vào = ra cho mỗi nút.
-#. Reduce, then add the real-world limits.
-~ Khử, rồi thêm giới hạn thực tế.
+#. Reduce. One flow stays free: $x_{AB}=t$, $x_{AC}=100-t$, $x_{BD}=t-20$, $x_{CD}=120-t$.
+~ Khử. Còn một lượng tự do: $x_{AB}=t$, $x_{AC}=100-t$, $x_{BD}=t-20$, $x_{CD}=120-t$.
+>h Worked example: $t=60$ ~ Ví dụ tính tay: $t=60$
+- $x_{AB}=60$, $x_{AC}=40$, $x_{BD}=40$, $x_{CD}=60$. At D: $40+60=100$ ✓
+~ $x_{AB}=60$, $x_{AC}=40$, $x_{BD}=40$, $x_{CD}=60$. Tại D: $40+60=100$ ✓
+>h Reading the answer ~ Đọc kết quả
+- The free variable is a **loop**: extra flow going round that nobody outside notices.
+~ Biến tự do là một **vòng**: lượng chảy vòng quanh mà bên ngoài không ai thấy.
+- One-way streets need every flow $\ge0$. That leaves $20\le t\le100$.
+~ Đường một chiều thì lượng nào cũng phải $\ge0$. Còn lại $20\le t\le100$.
 - One equation is always redundant, because everything that leaves one junction enters another.
 ~ Luôn có một phương trình thừa, vì cái gì rời nút này thì vào nút kia.
 @fig graph {o:{mode:'none',dir:1,n:{A:[-3.8,0],B:[0,2],C:[0,-2],D:[3.8,0]},e:[['A','B'],['A','C'],['B','D'],['C','D'],['B','C']],el:(e,v)=>{const t=v.t;return{AB:n(t),AC:n(100-t),BC:'20',BD:n(t-20),CD:n(120-t)}[e[0]+e[1]]},q:v=>v.t<20?R`\og{B\to D\text{ would be negative}}`:R`\text{into }B:${n(v.t)}\qquad\text{out of }B:20+${n(v.t-20)}`,ctl:[['t','$t$',0,100,5]]},v:{t:60}}
@@ -742,6 +798,8 @@ Or just run it, everybody in B at the start:
 >v Why is 1 always an eigenvalue? ~ Vì sao 1 luôn là trị riêng?
 - The columns of $P-I$ add up to 0, so its rows are dependent and the determinant is 0.
 ~ Các cột của $P-I$ có tổng 0, nên các dòng phụ thuộc và định thức bằng 0.
+>trap Some books put the probabilities in **rows**. Then rows add up to 1 and you solve $\mathbf q^TP=\mathbf q^T$. Look which way your teacher does it.
+~ Có sách xếp xác suất theo **dòng**. Khi đó tổng mỗi dòng bằng 1 và phải giải $\mathbf q^TP=\mathbf q^T$. Xem thầy cô bạn dùng kiểu nào.
 @fig mk
 @ok v.k>9 ;; {k:12}
 >g Run the chain until it stops changing. Everybody starts in state B.
@@ -803,6 +861,8 @@ $$\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmat
 >v Doesn't a matrix always keep the origin? ~ Chẳng phải ma trận luôn giữ gốc sao?
 - It does. $(0,0,0)$ stays put. Our point $(0,0)$ is written $(0,0,1)$, and that one moves. In 3-D the shift is really a shear.
 ~ Đúng vậy. $(0,0,0)$ vẫn đứng yên. Còn điểm $(0,0)$ của ta viết là $(0,0,1)$, và nó di chuyển. Nhìn trong 3 chiều, phép dời thật ra là phép trượt.
+>trap The order matters here too. “Rotate, then shift” and “shift, then rotate” land in different places.
+~ Ở đây thứ tự cũng quan trọng. “Quay rồi dời” và “dời rồi quay” rơi vào chỗ khác nhau.
 @fig homog
 @ok v.t>2.97 ;; {t:3}
 >g Turn the F about the gold point. Move through the three stages.
