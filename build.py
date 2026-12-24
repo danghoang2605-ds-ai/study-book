@@ -57,6 +57,10 @@ for fn in sorted(glob.glob('content/*.txt')):
         if L.startswith('@see '): cur['see']=L[5:].split();continue
         if L.startswith('>g '): cur['goal']=[L[3:],'','',''];last=(cur['goal'],1);continue
         if L.startswith('>w '): cur['goal'][2]=L[3:];last=(cur['goal'],3);continue
+        if L.startswith('>h '):
+            a=two(L[3:]);cur['b'].append(['h',*a]);last=None
+            if not a[1]: err(where,'heading without VI',L)
+            continue
         k='p';t=L
         if L.startswith('>tip '):k,t='tip',L[5:]
         elif L.startswith('>trap '):k,t='trap',L[6:]

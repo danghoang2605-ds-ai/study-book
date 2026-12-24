@@ -15,6 +15,24 @@
 ~ **Kết luận và xác nhận.** Trả lời câu hỏi ở bước 1, rồi thử lại cài đặt tốt nhất bằng các lần chạy mới.
 **The distance between levels** decides a lot. Too close: the difference drowns in the noise. Too far: the response may rise and fall in between, and two levels cannot see that.
 ~ **Khoảng cách giữa các mức** quyết định rất nhiều. Quá gần: chênh lệch chìm trong nhiễu. Quá xa: đáp ứng có thể tăng rồi giảm ở giữa, và hai mức không thấy được điều đó.
+>h What kind of problem is it? ~ Đây là loại bài toán nào?
+The objective decides the design. Most experiments belong to one of five kinds:
+~ Mục tiêu quyết định thiết kế. Phần lớn thí nghiệm thuộc một trong năm loại:
+| Kind | Question | Typical design |
+| treatment comparison | which of a few is best? | one-way layout, blocks |
+| variable screening | which of many factors matter? | fractional factorial |
+| response surface exploration | how does $y$ depend on the few that matter? | factors with 3 or more levels |
+| system optimization | which setting is best? | small steps toward the top, then a closer look |
+| system robustness | which setting works even when conditions vary? | location and dispersion, Unit 8 |
+~| Loại | Câu hỏi | Thiết kế thường dùng |
+~| so sánh nghiệm thức | trong vài cái, cái nào tốt nhất? | một yếu tố, chia khối |
+~| sàng lọc biến | trong nhiều yếu tố, cái nào quan trọng? | giai thừa một phần |
+~| khảo sát bề mặt đáp ứng | $y$ phụ thuộc vài yếu tố quan trọng ra sao? | yếu tố có từ 3 mức |
+~| tối ưu hệ thống | cài đặt nào tốt nhất? | đi từng bước nhỏ lên đỉnh, rồi xem kỹ |
+~| độ bền của hệ thống | cài đặt nào vẫn tốt khi điều kiện thay đổi? | vị trí và độ phân tán, Unit 8 |
+>h Why so much before the data? ~ Vì sao phải làm nhiều trước khi có dữ liệu?
+A weak analysis can be repeated tomorrow. A weak design cannot be repaired. If the operator changed together with the treatment, or if there are no replicates, the information you need is simply not in the data.
+~ Phân tích dở thì mai làm lại được. Thiết kế dở thì không sửa được. Nếu người vận hành thay đổi cùng lúc với nghiệm thức, hoặc không có lần lặp nào, thì thông tin bạn cần đơn giản là không có trong dữ liệu.
 >tip If you expect a curve, use at least three levels.
 ~ Nếu dự đoán có đường cong, dùng ít nhất ba mức.
 @fig curve {v:{d:6},ctl:[['d','distance',5,90,1]],o:(()=>{const f=x=>18+30*Math.exp(-(((x-140)/32)**2));return{h:f,x:[90,200],y:[10,56],xl:'\\text{temperature}',yl:'\\text{yield}',f:[f],c:[3],d:['3 5'],w:[1.4],under:(p,F,v)=>[100,100+v.d].map((x,i)=>rc(F.X(x)-11,F.Y(f(x)+3),22,F.Y(f(x)-3)-F.Y(f(x)+3),i?BL:OR,.22,4)).join(''),dots:v=>[[100,f(100),1,10],[100+v.d,f(100+v.d),0,10]]}})(),eq:(v,o)=>{const d=o.h(100+v.d)-o.h(100);return R`\text{levels }100\text{ and }${Math.round(100+v.d)}\qquad\text{difference }\gd{${n(d)}}${Math.abs(d)<6?R`\ \og{\text{drowned in the noise }\pm3}`:v.d>52?R`\ \og{\text{the peak is missed}}`:''}`}}
@@ -39,6 +57,14 @@ In the picture the top of the hill lies on a slanted ridge. Raising only the tem
 ~| kết luận đúng cho | một cài đặt của các yếu tố khác | cả vùng đã thử |
 **Count the runs.** Three factors at two levels, each effect with 4 runs against 4: the full cube needs 8 runs. One factor at a time with the same precision needs 4 at the start and 4 for each change, so 16.
 ~ **Đếm số lần chạy.** Ba yếu tố hai mức, mỗi hiệu ứng so 4 lần chạy với 4: khối lập phương đầy đủ cần 8 lần. Thay từng yếu tố với cùng độ chính xác cần 4 lần ở điểm đầu và 4 lần cho mỗi thay đổi, tức 16.
+>h Why all combinations use the data better ~ Vì sao mọi tổ hợp dùng dữ liệu tốt hơn
+Look at two factors at two levels, four runs. To judge factor $A$ you compare the two runs with high $A$ with the two runs with low $A$. In each pair $B$ is once high and once low, so its influence cancels. To judge $B$ you use the **same four runs**, only grouped differently. Every run works for every factor. This is called **hidden replication**.
+~ Xét hai yếu tố, mỗi cái hai mức, bốn lần chạy. Để đánh giá $A$, bạn so hai lần chạy có $A$ cao với hai lần có $A$ thấp. Trong mỗi cặp, $B$ có một lần cao và một lần thấp, nên ảnh hưởng của nó triệt tiêu. Để đánh giá $B$, bạn dùng **chính bốn lần chạy đó**, chỉ gom nhóm khác đi. Mỗi lần chạy phục vụ mọi yếu tố. Cái này gọi là **lặp lại ẩn (hidden replication)**.
+With one factor at a time, the runs made for $A$ say nothing about $B$. You need new runs for each question.
+~ Với cách thay đổi từng yếu tố một, các lần chạy dành cho $A$ không nói gì về $B$. Mỗi câu hỏi lại cần những lần chạy mới.
+>h When would it be good enough? ~ Khi nào cách đó đủ tốt?
+Only if the factors do not interact. Then the best temperature is the same for every time, and the order of the search does not matter. But you cannot know this beforehand, and one factor at a time never shows it to you.
+~ Chỉ khi các yếu tố không tương tác. Khi đó nhiệt độ tốt nhất là như nhau với mọi thời gian, và thứ tự tìm kiếm không quan trọng. Nhưng bạn không biết trước điều này, và cách từng yếu tố một không bao giờ cho bạn thấy.
 @fig hill
 @ok Math.round(v.m)===1&&Math.round(v.s)===3 ;; {m:1,s:3}
 >g Walk through both strategies with four runs each. Which one finds the good corner?
@@ -57,6 +83,20 @@ Sometimes the best value is not “large” or “small” but **on target**, fo
 ~ **Đúng đích là tốt nhất, hai bước.** Trước hết chọn các mức làm độ phân tán nhỏ. Sau đó dùng một **yếu tố điều chỉnh**, thứ dời trung bình mà không đổi độ phân tán, để đưa trung bình tới đích.
 Why this order? If you hit the target first and then reduce the spread, the mean may move away again.
 ~ Vì sao theo thứ tự này? Nếu nhắm trúng đích trước rồi mới giảm dao động, trung bình có thể lại lệch đi.
+>h Why the logarithm of the variance? ~ Vì sao lấy logarit của phương sai?
+#. A variance cannot be negative, and factors usually **multiply** it: “twice as much spread”. The logarithm turns this into adding: $\ln(2s^2)=\ln2+\ln s^2$. That is the form our models need.
+~ Phương sai không thể âm, và các yếu tố thường **nhân** nó lên: “phân tán gấp đôi”. Logarit biến điều này thành phép cộng: $\ln(2s^2)=\ln2+\ln s^2$. Đó là dạng mà mô hình của ta cần.
+#. The values $s_i^2$ jump more when $\sigma_i^2$ is large. Those of $\ln s_i^2$ all have about the same variance, roughly $2/(n-1)$ with $n$ values per run, whatever $\sigma_i^2$ is.
+~ Các giá trị $s_i^2$ nhảy mạnh hơn khi $\sigma_i^2$ lớn. Còn $\ln s_i^2$ đều có phương sai gần như nhau, khoảng $2/(n-1)$ với $n$ giá trị mỗi lần chạy, bất kể $\sigma_i^2$ là bao nhiêu.
+>h The analysis, step by step ~ Phân tích từng bước
+#. For every run compute $\bar y_i$ and $\ln s_i^2$ from its repeated values.
+~ Với mỗi lần chạy, tính $\bar y_i$ và $\ln s_i^2$ từ các giá trị lặp của nó.
+#. Compute the 7 effects twice: once with the $\bar y_i$, once with the $\ln s_i^2$. Make a half-normal plot of each.
+~ Tính 7 hiệu ứng hai lần: một lần với $\bar y_i$, một lần với $\ln s_i^2$. Vẽ half-normal plot cho mỗi bộ.
+#. Write two small models, one for the location and one for the dispersion, with the active effects only.
+~ Viết hai mô hình nhỏ, một cho vị trí và một cho độ phân tán, chỉ gồm các hiệu ứng có tác dụng.
+#. Set the factors of the dispersion model to their quiet levels. Then solve the location model for the adjustment factor so that $\hat y$ equals the target.
+~ Đặt các yếu tố của mô hình phân tán ở mức ít phân tán. Rồi giải mô hình vị trí theo yếu tố điều chỉnh sao cho $\hat y$ bằng mục tiêu.
 >trap For “larger is better” and “smaller is better” the order is turned around: first move the mean, then reduce the spread.
 ~ Với “càng lớn càng tốt” và “càng nhỏ càng tốt” thì thứ tự đảo lại: dời trung bình trước, giảm dao động sau.
 @fig aim
@@ -81,6 +121,12 @@ In a fraction every estimate is a sum of aliases. Look at the partners of an eff
 ~ **Thử nhanh**: đếm số chữ của alias ngắn nhất. 1 hoặc 2 chữ: không clear. 3: clear. Từ 4: strongly clear.
 **Two ways to halve a $2^5$.** With $I=BCDE$ the factor $Q$ is in no word, so everything about $Q$ is strongly clear, but $BC=DE$ and similar pairs are mixed. With $I=BCDEQ$ all ten two-factor interactions are clear. Take the first plan only if you expect $Q$ to be special.
 ~ **Hai cách chia đôi $2^5$.** Với $I=BCDE$, yếu tố $Q$ không nằm trong từ nào nên mọi thứ về $Q$ đều strongly clear, nhưng $BC=DE$ và các cặp tương tự bị trộn. Với $I=BCDEQ$, cả mười tương tác hai yếu tố đều clear. Chỉ chọn cách đầu nếu bạn đoán $Q$ đặc biệt.
+>h Why “3 letters” is enough ~ Vì sao “3 chữ” là đủ
+An estimate always gives you the **sum** of its alias group. If the partners are interactions of three or more factors, they are probably close to 0, and the sum is practically the effect itself. That is what “clear” means: not free of aliases, but free of **likely** aliases.
+~ Một ước lượng luôn cho bạn **tổng** của nhóm alias. Nếu các bạn đồng hành là tương tác từ ba yếu tố, chúng có lẽ gần 0, và tổng gần như chính là hiệu ứng đó. “Clear” nghĩa là vậy: không phải không có alias, mà là không có alias **dễ xảy ra**.
+>h From the resolution ~ Suy ra từ độ phân giải
+In a design of resolution IV every main effect is clear. In resolution V every main effect is strongly clear and every two-factor interaction is clear. In resolution III some main effects are not clear, but others may be, so there you have to look at each effect.
+~ Trong thiết kế độ phân giải IV, mọi hiệu ứng chính đều clear. Ở độ phân giải V, mọi hiệu ứng chính đều strongly clear và mọi tương tác hai yếu tố đều clear. Ở độ phân giải III, một số hiệu ứng chính không clear, nhưng số khác có thể clear, nên phải xem từng hiệu ứng.
 @fig tables {o:{t:v=>{const w=v.k>.5?'BCDEQ':'BCDE',m=(a,b)=>[...a].filter(c=>!b.includes(c)).join('')+[...b].filter(c=>!a.includes(c)).join(''),s=x=>[...x].sort((a,b)=>'BCDEQ'.indexOf(a)-'BCDEQ'.indexOf(b)).join(''),st=n=>n<3?'no':n===3?'clear':'strongly',L=['B','C','D','E','Q'],T=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)T.push(L[i]+L[j]);const row=x=>{const a=s(m(x,w));return[x,a,st(a.length)]},hl=R=>(i,j)=>j===2?(R[i][2]==='no'?'o':R[i][2]==='clear'?'b':'g'):null,A=L.map(row),B=T.map(row);return[{title:'main effects',head:['effect','alias','clear?'],rows:A,hl:hl(A),mid:1},{title:'two-factor interactions',head:['effect','alias','clear?'],rows:B,hl:hl(B)}]}},v:{k:0},ctl:[['k','plan',0,1,1,['I = BCDE','I = BCDEQ']]],eq:v=>v.k>.5?R`\bl{\text{all 10 two-factor interactions are clear}}`:R`\og{\text{6 of 10 are mixed in pairs}}\qquad\gd{\text{all 4 with }Q\text{ are strongly clear}}`}
 @ok v.k>.5 ;; {k:1}
 >g Choose the plan in which no two-factor interaction is mixed with another one.
@@ -94,6 +140,8 @@ Set the mean squares equal to what they estimate, and solve for the two **varian
 $$\hat\sigma_\eta^2=\text{MS}_{\text{obs}},\qquad \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n$$
 **Example.** 4 plants per pot, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. The pots differ more than the plants inside them. If the result is negative, report 0.
 ~ **Ví dụ.** 4 cây mỗi chậu, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$: $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu. Nếu ra số âm thì báo cáo 0.
+**Why divide by $n$?** The pot row estimates $\sigma_\eta^2+n\sigma_\epsilon^2$ and the plant row $\sigma_\eta^2$. Subtract, and only $n\sigma_\epsilon^2$ is left. Divide by $n$, and you have the pots alone. A negative result can happen by luck when the pots hardly differ. A variance cannot be negative, so the best answer is then 0.
+~ **Vì sao chia cho $n$?** Dòng chậu ước lượng $\sigma_\eta^2+n\sigma_\epsilon^2$ còn dòng cây ước lượng $\sigma_\eta^2$. Trừ đi thì chỉ còn $n\sigma_\epsilon^2$. Chia cho $n$ là được riêng phần chậu. Kết quả âm có thể xảy ra do may rủi khi các chậu gần như không khác nhau. Phương sai không thể âm, nên khi đó đáp án tốt nhất là 0.
 **Plan the next study.** The variance of a treatment mean has two parts:
 ~ **Lên kế hoạch cho lần sau.** Phương sai của trung bình một nghiệm thức có hai phần:
 $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
