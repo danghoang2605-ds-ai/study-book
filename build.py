@@ -88,7 +88,7 @@ for id,s in SEC.items():
             if b[0] in('p','li','tip','trap') and not b[2] and re.search(r'[A-Za-z]{3}',re.sub(r'\$[^$]*\$|`[^`]*`','',b[1])): err(id,w,'no VI:',b[1][:60])
             if b[0] not in('code','tab'):
                 for x in b[1:]:
-                    if b[0]!='m' and x.count('$')%2: err(id,w,'odd $:',x[:70])
+                    if b[0]!='m' and re.sub(r'`[^`]*`','',x).count('$')%2: err(id,w,'odd $:',x[:70])
     chk(s['b'],'text')
     if not s['t'][1]: err(id,'title vi')
     if 'goal' in s and (not all(s['goal']) or 'okf' not in s): err(id,'goal incomplete')

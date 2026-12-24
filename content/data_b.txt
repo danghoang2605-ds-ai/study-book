@@ -19,6 +19,16 @@ The message after a crash is called a **traceback**. The last line says **what**
 ~ **Tìm nguyên nhân trong bốn bước**: đọc dòng cuối, in giá trị và `type` của nó ngay trước chỗ hỏng, tạo ví dụ nhỏ nhất vẫn còn lỗi, đổi **một** thứ rồi chạy lại.
 **The worst errors give no message.** The program runs and the number is wrong. Test with a case you can do by hand: `assert mean([1, 2, 6]) == 3`.
 ~ **Lỗi tệ nhất không có thông báo.** Chương trình chạy và con số sai. Hãy thử với trường hợp tính tay được: `assert mean([1, 2, 6]) == 3`.
+>h Three kinds of errors ~ Ba loại lỗi
+#. **Syntax errors**: Python cannot even read the program, for example because a bracket or a colon is missing. Nothing runs. Look at the marked line **and** the one before it.
+~ **Lỗi cú pháp (syntax)**: Python còn không đọc được chương trình, ví dụ thiếu ngoặc hoặc dấu hai chấm. Không gì chạy cả. Hãy xem dòng bị đánh dấu **và** dòng trước nó.
+#. **Runtime errors** (exceptions): the program starts and stops at one place. These are the errors in the table.
+~ **Lỗi khi chạy (runtime, exception)**: chương trình bắt đầu rồi dừng ở một chỗ. Đó là các lỗi trong bảng.
+#. **Logic errors**: it runs to the end, and the answer is wrong. Only tests and thinking can find them.
+~ **Lỗi logic**: nó chạy tới cuối và đáp án sai. Chỉ có test và suy nghĩ mới tìm ra.
+>h Why the cause is often earlier ~ Vì sao nguyên nhân thường nằm trước đó
+Python stops where a wrong value first makes an operation **impossible**. The value may have been wrong for a long time. If `df.mean()` fails because a column is text, the mistake was made when the file was read. So walk backwards: where does this value come from? Print it there.
+~ Python dừng ở chỗ mà một giá trị sai lần đầu làm phép toán trở nên **không thể**. Giá trị đó có thể đã sai từ lâu. Nếu `df.mean()` hỏng vì một cột là chữ, lỗi đã xảy ra lúc đọc file. Vì vậy hãy đi ngược lại: giá trị này từ đâu tới? In nó ra ở đó.
 >trap `try: … except: pass` hides every error, also those you did not expect. Catch only the one you know: `except ValueError:`.
 ~ `try: … except: pass` giấu mọi lỗi, kể cả lỗi bạn không ngờ tới. Chỉ bắt lỗi bạn biết: `except ValueError:`.
 @fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
@@ -48,6 +58,20 @@ Your courses use both. The ideas are the same, only the words differ.
 ~| trung bình theo nhóm | `aggregate(cups ~ rain, df, mean)` | `df.groupby("rain")["cups"].mean()` |
 ~| hồi quy | `lm(y ~ x, df)` | `smf.ols("y ~ x", df).fit()` |
 ~| giá trị thiếu | `NA`, `is.na(x)` | `NaN`, `x.isna()` |
+>h The same analysis in both languages ~ Cùng một phân tích bằng hai ngôn ngữ
+```
+# R
+m <- lm(cups ~ temp + factor(rain), df)
+summary(m); anova(m); confint(m)
+```
+```
+# Python
+m = smf.ols("cups ~ temp + C(rain)", df).fit()
+m.summary(); sm.stats.anova_lm(m); m.conf_int()
+```
+The formula reads “cups explained by temp and rain”. The intercept is added automatically, `- 1` removes it. `a:b` is only the interaction, `a*b` means `a + b + a:b`. This notation is identical in R and in statsmodels.
+~ Công thức đọc là “cups được giải thích bởi temp và rain”. Hệ số chặn tự động được thêm, `- 1` để bỏ. `a:b` chỉ là tương tác, `a*b` nghĩa là `a + b + a:b`. Cách viết này giống hệt nhau trong R và statsmodels.
+>h Where they differ ~ Chỗ khác nhau
 **Three differences that cause most mistakes.**
 ~ **Ba khác biệt gây ra nhiều lỗi nhất.**
 #. R counts from **1**, Python from **0**. In R the end of `1:3` is included, in Python the end of `0:3` is not.
@@ -77,6 +101,15 @@ A wrong option gives no error, only strange data. So check every time: number of
 ~ **Số lại là chữ** (`object`): có dấu phẩy thập phân, đơn vị hay một từ nằm trong cột.
 #. **Codes lost their zeros**: 04010 became 4010. Zip codes and ids are text.
 ~ **Mã bị mất số 0**: 04010 thành 4010. Mã bưu điện và id là chữ.
+>h What a CSV file really is ~ File CSV thật ra là gì
+Open it in a text editor: each line is a row, and a separator stands between the cells. There is no information about types. pandas looks at a column and **guesses**: if all entries look like numbers, it becomes numbers. A single “n/a” or “12 cups” turns the whole column into text. That is why `dtypes` is the first thing to check.
+~ Mở nó bằng trình soạn văn bản: mỗi dòng là một hàng, giữa các ô là dấu ngăn cách. Không có thông tin nào về kiểu dữ liệu. pandas nhìn một cột rồi **đoán**: nếu mọi mục trông như số thì thành số. Chỉ một “n/a” hay “12 cups” là cả cột thành chữ. Vì vậy `dtypes` là thứ đầu tiên cần kiểm tra.
+Strange letters such as `Ã©` mean the wrong **encoding**. Try `encoding="utf-8"` or `encoding="latin-1"`.
+~ Các chữ lạ như `Ã©` nghĩa là sai **bảng mã (encoding)**. Hãy thử `encoding="utf-8"` hoặc `encoding="latin-1"`.
+>h Paths ~ Đường dẫn
+`"data/sales.csv"` is looked up starting from the folder in which the program runs. `FileNotFoundError` usually means that this folder is another one than you think. Avoid paths like `C:/Users/...`, they work only on your computer.
+~ `"data/sales.csv"` được tìm bắt đầu từ thư mục mà chương trình đang chạy. `FileNotFoundError` thường nghĩa là thư mục đó không phải cái bạn nghĩ. Tránh đường dẫn kiểu `C:/Users/...`, chúng chỉ chạy trên máy bạn.
+>h Nested data ~ Dữ liệu lồng nhau
 **JSON** is nested like Python dictionaries and lists. An API sends it over the web:
 ~ **JSON** lồng nhau như dictionary và list của Python. API gửi nó qua mạng:
 ```
@@ -109,6 +142,18 @@ df = df.drop_duplicates()
 ~ `errors="coerce"` biến mọi thứ không phải số thành `NaN`. Vì vậy hãy đếm trước và sau: mất bao nhiêu giá trị, và những giá trị nào?
 An impossible value ($-4$ cups, age 230) becomes **missing**, not 0. A zero would pull every mean down.
 ~ Giá trị không thể có ($-4$ cốc, tuổi 230) trở thành **thiếu**, không phải 0. Số 0 sẽ kéo mọi trung bình xuống.
+>h Why this order? ~ Vì sao theo thứ tự này?
+#. **Spelling first**: as long as “Broad” and “broad ” count as two stands, every group mean is wrong.
+~ **Chính tả trước**: chừng nào “Broad” và “broad ” còn bị tính là hai quầy, mọi trung bình nhóm đều sai.
+#. **Then types**: only numbers can be compared with limits.
+~ **Rồi tới kiểu dữ liệu**: chỉ số mới so được với giới hạn.
+#. **Then impossible values**: set them to missing. The limits come from knowledge, not from the data: a day cannot have $-4$ cups.
+~ **Rồi giá trị không thể có**: đặt thành thiếu. Giới hạn đến từ hiểu biết, không phải từ dữ liệu: một ngày không thể bán $-4$ cốc.
+#. **Doubles last**: two rows may become equal only after the spelling has been repaired.
+~ **Trùng lặp cuối cùng**: hai dòng có thể chỉ giống nhau sau khi đã sửa chính tả.
+>h Impossible or only unusual? ~ Không thể có hay chỉ là hiếm?
+$-4$ cups is impossible, so remove the value. 400 cups on a festival day is unusual but may be true, so keep it and note it. Removing everything that looks strange makes the data prettier and the conclusion wrong. Keep a short list of all repairs with the number of cells each one changed.
+~ $-4$ cốc là không thể, nên bỏ giá trị đó. 400 cốc vào ngày lễ hội thì hiếm nhưng có thể đúng, nên giữ lại và ghi chú. Bỏ mọi thứ trông lạ làm dữ liệu đẹp hơn và kết luận sai đi. Hãy giữ một danh sách ngắn các lần sửa, kèm số ô mà mỗi lần đã thay đổi.
 >trap Two equal rows are not always a double. Two customers may buy the same thing. Use an id: `duplicated(subset=["order_id"])`.
 ~ Hai dòng giống nhau không phải lúc nào cũng là trùng. Hai khách có thể mua cùng một thứ. Hãy dùng id: `duplicated(subset=["order_id"])`.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value: count what you lose}`,R`-4\text{ cups is impossible: missing, not }0`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
@@ -134,6 +179,15 @@ pd.crosstab(df["review"], df["passed"],
 ~| `"index"` | từng dòng | trong số người đi học, bao nhiêu người đậu? |
 ~| `"columns"` | từng cột | trong số người đậu, bao nhiêu người có đi? |
 ~| `"all"` | cả bảng | bao nhiêu người vừa đi vừa đậu? |
+>h Joint, marginal, conditional ~ Đồng thời, biên, có điều kiện
+#. A cell divided by the total is a **joint** share: came **and** passed.
+~ Một ô chia cho tổng là tỉ lệ **đồng thời (joint)**: có tới **và** đậu.
+#. A row sum or column sum divided by the total is a **marginal** share: passed, whether they came or not. `margins=True` adds these sums.
+~ Tổng dòng hay tổng cột chia cho tổng chung là tỉ lệ **biên (marginal)**: đậu, dù có tới hay không. `margins=True` thêm các tổng này.
+#. A cell divided by its row sum is a **conditional** share: passed, **among** those who came.
+~ Một ô chia cho tổng dòng của nó là tỉ lệ **có điều kiện (conditional)**: đậu, **trong số** những người có tới.
+If the two variables are unrelated (independent), all rows have the same percentages. The more the rows differ, the stronger the relation.
+~ Nếu hai biến không liên quan (độc lập), mọi dòng có cùng các phần trăm. Các dòng càng khác nhau thì quan hệ càng mạnh.
 To compare groups, divide by the group you **start from**. That is the conditional probability $P(\text{passed}\mid\text{came})$.
 ~ Muốn so các nhóm, hãy chia cho nhóm mà bạn **xuất phát từ đó**. Đó là xác suất có điều kiện $P(\text{đậu}\mid\text{có đi})$.
 >trap “75% of those who passed came to the review” does not show that the review helps. Compare 80% with 40%: the pass rates of the two **rows**.
@@ -157,6 +211,11 @@ Covariances have units, such as cups times degrees, so their size is hard to rea
 sns.heatmap(df.corr(), annot=True,
             vmin=-1, vmax=1, cmap="RdBu_r")
 ```
+>h Why $X_c^TX_c$ gives all pairs ~ Vì sao $X_c^TX_c$ cho mọi cặp
+The rows of $X_c^T$ are the centered columns. Cell $(j,k)$ of the product is row $j$ of $X_c^T$ dotted with column $k$ of $X_c$, so $\sum_i(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)$. Divide by $n-1$, and that is the covariance. For $j=k$ it is $\sum_i(x_{ij}-\bar x_j)^2/(n-1)$, the variance.
+~ Các dòng của $X_c^T$ là các cột đã trừ trung bình. Ô $(j,k)$ của tích là dòng $j$ của $X_c^T$ nhân vô hướng với cột $k$ của $X_c$, tức $\sum_i(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)$. Chia cho $n-1$ là được hiệp phương sai. Với $j=k$ là $\sum_i(x_{ij}-\bar x_j)^2/(n-1)$, tức phương sai.
+Without centering you would measure how far the columns are from 0, not how they move together.
+~ Không trừ trung bình thì bạn đo các cột cách 0 bao xa, chứ không phải chúng biến động cùng nhau thế nào.
 Where it returns: PCA takes the eigenvectors of this matrix. In a regression, two predictors with $|r|$ near 1 are a warning.
 ~ Gặp lại ở đâu: PCA lấy vector riêng của ma trận này. Trong hồi quy, hai biến giải thích có $|r|$ gần 1 là một cảnh báo.
 **By hand**, with the columns $(1,2,3)$ and $(2,4,3)$. Centered: $(-1,0,1)$ and $(-1,1,0)$. Dot products: $2$ and $2$ on the diagonal, $1$ beside it. Divide by $n-1=2$:
@@ -185,6 +244,11 @@ GROUP BY c.name
 ~ **INNER JOIN** chỉ giữ khách có đơn hàng. **LEFT JOIN** giữ mọi khách. Chỗ không có đơn nào khớp thì các cột của đơn là `NULL`.
 `COUNT(*)` counts rows, `COUNT(o.id)` counts rows where `o.id` is not NULL. For a customer without orders that is 1 against 0.
 ~ `COUNT(*)` đếm dòng, `COUNT(o.id)` đếm dòng có `o.id` khác NULL. Với khách không có đơn nào, kết quả là 1 so với 0.
+>h Why two tables at all? ~ Vì sao lại có hai bảng?
+If every order also stored the name and the address of the customer, a move would have to be changed in a hundred rows. So each fact is stored once. The customer table has a **primary key** `id`, unique for each row. The order table repeats only this number, as a **foreign key** `customer_id`. The join puts the facts together again when you need them.
+~ Nếu mỗi đơn hàng lưu luôn tên và địa chỉ khách, một lần chuyển nhà phải sửa cả trăm dòng. Vì vậy mỗi thông tin chỉ lưu một lần. Bảng khách hàng có **khóa chính (primary key)** `id`, duy nhất cho mỗi dòng. Bảng đơn hàng chỉ lặp lại con số này, làm **khóa ngoại (foreign key)** `customer_id`. Join ghép các thông tin lại khi bạn cần.
+Read the query like this: for each customer, attach every order whose `customer_id` equals the customer's `id`. Without `ON`, every customer would be combined with every order.
+~ Đọc câu truy vấn như sau: với mỗi khách, gắn vào mọi đơn có `customer_id` bằng `id` của khách. Không có `ON`, mỗi khách sẽ bị ghép với mọi đơn hàng.
 **From Python**, with a placeholder instead of glued text:
 ~ **Từ Python**, dùng dấu giữ chỗ thay vì ghép chuỗi:
 ```
@@ -290,6 +354,25 @@ An **object** carries data (attributes) and the functions that work on them (met
 ~ Trong `m.fit(y)`, Python đặt `m` vào chỗ của `self`.
 This is exactly how scikit-learn works: every model has `fit` and `predict`, so you can swap one for another without changing the rest.
 ~ scikit-learn hoạt động đúng như vậy: mô hình nào cũng có `fit` và `predict`, nên thay cái này bằng cái khác mà không phải sửa phần còn lại.
+>h A small class, complete ~ Một class nhỏ, đầy đủ
+```
+class MeanModel:
+    def __init__(self):
+        self.mean_ = None
+    def fit(self, y):
+        self.mean_ = sum(y) / len(y)
+        return self
+    def predict(self, n):
+        return [self.mean_] * n
+```
+#. `m = MeanModel()` builds an object and runs `__init__`. The drawer `mean_` exists, but it is empty.
+~ `m = MeanModel()` tạo một object và chạy `__init__`. Ngăn chứa `mean_` đã có, nhưng còn trống.
+#. `m.fit([10, 20])` means `MeanModel.fit(m, [10, 20])`. So inside, `self` is `m`, and 15 is put into its drawer.
+~ `m.fit([10, 20])` nghĩa là `MeanModel.fit(m, [10, 20])`. Vậy bên trong, `self` là `m`, và 15 được đặt vào ngăn của nó.
+#. `m.predict(2)` reads the drawer and gives `[15.0, 15.0]`.
+~ `m.predict(2)` đọc ngăn đó và cho `[15.0, 15.0]`.
+A second object `m2 = MeanModel()` has its own drawer. The plan is shared, the data are not. That is the point of a class: data and the functions that belong to them stay together.
+~ Object thứ hai `m2 = MeanModel()` có ngăn riêng. Bản thiết kế dùng chung, dữ liệu thì không. Đó là ý nghĩa của class: dữ liệu và các hàm thuộc về nó ở cùng một chỗ.
 **A useful ready-made class** is `Counter`, a dictionary that counts:
 ~ **Một class có sẵn hữu ích** là `Counter`, một dictionary biết đếm:
 ```
@@ -308,6 +391,14 @@ Gradient descent needs the slope of the cost. If you cannot find it by hand, mea
 $$J'(\theta)\approx\frac{J(\theta+h)-J(\theta)}h,\qquad\text{better: }\frac{J(\theta+h)-J(\theta-h)}{2h}$$
 Move a little, see how much $J$ changes, divide. The smaller $h$, the closer the secant is to the tangent.
 ~ Nhích một chút, xem $J$ thay đổi bao nhiêu, rồi chia. $h$ càng nhỏ, cát tuyến càng gần tiếp tuyến.
+>h Why the second formula is better ~ Vì sao công thức thứ hai tốt hơn
+The first one uses the secant from $\theta$ to the right, so for a curve that bends upwards it is a little too steep. The second goes the same distance to both sides, and the two errors cancel. In numbers: the error of the first shrinks like $h$, that of the second like $h^2$. With $h=0.01$ that is the difference between 0.01 and 0.0001.
+~ Công thức đầu dùng cát tuyến từ $\theta$ sang phải, nên với đường cong uốn lên nó hơi quá dốc. Công thức sau đi cùng khoảng cách về hai phía, và hai sai lệch triệt tiêu. Bằng số: sai lệch của công thức đầu giảm theo $h$, của công thức sau giảm theo $h^2$. Với $h=0.01$, đó là khác biệt giữa 0.01 và 0.0001.
+Do not make $h$ tiny. A computer keeps about 16 digits. If $J(\theta+h)$ and $J(\theta)$ agree in 15 of them, their difference is mostly rounding error. About $h=10^{-5}$ is a good choice.
+~ Đừng chọn $h$ quá nhỏ. Máy tính giữ khoảng 16 chữ số. Nếu $J(\theta+h)$ và $J(\theta)$ trùng nhau 15 chữ số thì hiệu của chúng chủ yếu là sai số làm tròn. Khoảng $h=10^{-5}$ là hợp lý.
+For $p$ weights this method needs about $2p$ evaluations of $J$ for a single step. With a million weights that is hopeless, and this is why neural networks use backpropagation.
+~ Với $p$ trọng số, cách này cần khoảng $2p$ lần tính $J$ cho một bước duy nhất. Với một triệu trọng số thì vô vọng, và vì vậy mạng nơ-ron dùng backpropagation.
+>h From one weight to many ~ Từ một trọng số tới nhiều
 **Several weights.** The **partial derivative** $\partial J/\partial\theta_1$ moves only $\theta_1$ and keeps all others fixed. All partial derivatives together are the **gradient**. It points uphill, so gradient descent walks against it.
 ~ **Nhiều trọng số.** **Đạo hàm riêng** $\partial J/\partial\theta_1$ chỉ nhích $\theta_1$ và giữ nguyên các biến khác. Gộp mọi đạo hàm riêng ta được **gradient**. Nó chỉ hướng lên dốc, nên gradient descent đi ngược lại.
 **When is the bottom the real bottom?** If $J$ is **convex** (a bowl: every chord lies above the curve), any flat point is the global minimum. MSE and log loss of linear models are convex, neural networks are not.
@@ -337,6 +428,13 @@ With $p$ features there are $2^p$ possible models. For 20 features that is alrea
 $$R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-p-1},\qquad \text{AIC}=n\ln\frac{\text{RSS}}n+2p$$
 High adjusted $R^2$ is good, **low** AIC is good.
 ~ Adjusted $R^2$ cao là tốt, AIC **thấp** là tốt.
+>h Where the penalty comes from ~ Mức phạt đến từ đâu
+Every new feature lowers RSS on the training rows, even pure noise does. So the scores add a price. In AIC a feature must lower $n\ln\frac{\text{RSS}}n$ by more than 2 to be worth it. Adjusted $R^2$ divides RSS by its degrees of freedom: it rises only if RSS falls faster than $n-p-1$. **BIC** charges $\ln n$ instead of 2 and so chooses smaller models.
+~ Mỗi đặc trưng mới làm giảm RSS trên các dòng train, kể cả nhiễu thuần. Vì vậy các thước đo cộng thêm một cái giá. Trong AIC, đặc trưng phải làm $n\ln\frac{\text{RSS}}n$ giảm hơn 2 mới đáng. $R^2$ hiệu chỉnh chia RSS cho bậc tự do của nó: nó chỉ tăng nếu RSS giảm nhanh hơn $n-p-1$. **BIC** tính giá $\ln n$ thay vì 2 nên chọn mô hình nhỏ hơn.
+>h Greedy is not perfect ~ Tham lam không hoàn hảo
+Forward selection never takes anything back. Two features may be useless alone and strong together, and then it misses them. For $p$ features it fits about $p(p+1)/2$ models in place of $2^p$: 210 against a million for $p=20$. That is the trade.
+~ Forward selection không bao giờ lấy lại gì. Hai đặc trưng có thể vô dụng khi đứng riêng nhưng mạnh khi đi cùng nhau, và khi đó nó bỏ sót. Với $p$ đặc trưng, nó fit khoảng $p(p+1)/2$ mô hình thay vì $2^p$: 210 so với một triệu khi $p=20$. Đó là sự đánh đổi.
+>h Worked example ~ Ví dụ tính tay
 **By hand.** $n=50$. A new feature lowers RSS from 100 to 95. The first part of AIC falls from $50\ln2=34.7$ to $50\ln1.9=32.1$, a gain of 2.6. The feature costs 2. So AIC falls by 0.6: just worth it.
 ~ **Tính tay.** $n=50$. Một đặc trưng mới làm RSS giảm từ 100 xuống 95. Phần đầu của AIC giảm từ $50\ln2=34.7$ xuống $50\ln1.9=32.1$, lợi 2.6. Đặc trưng tốn 2. Vậy AIC giảm 0.6: vừa đủ đáng.
 >trap The search belongs **inside** cross validation. If you select with all rows first and validate afterwards, the test folds have already helped to choose. And p-values after a search are too small.
@@ -352,6 +450,16 @@ High adjusted $R^2$ is good, **low** AIC is good.
 Which class makes this email most probable? Bayes, with one brave simplification: inside a class the words are treated as **independent**. That is the “naive” part.
 ~ Lớp nào làm cho email này dễ xảy ra nhất? Dùng Bayes, với một đơn giản hóa táo bạo: trong một lớp, các từ được coi là **độc lập**. Đó là phần “ngây thơ” (naive).
 $$P(\text{class}\mid\text{words})\ \propto\ P(\text{class})\cdot\prod_wP(w\mid\text{class})$$
+>h From Bayes to the formula ~ Từ Bayes tới công thức
+#. Bayes: $P(\text{class}\mid\text{words})=\dfrac{P(\text{words}\mid\text{class})\,P(\text{class})}{P(\text{words})}$.
+~ Bayes: $P(\text{class}\mid\text{words})=\dfrac{P(\text{words}\mid\text{class})\,P(\text{class})}{P(\text{words})}$.
+#. The bottom is the same for every class. To find the winner you can leave it out, and this is what $\propto$ (“proportional to”) says. At the end divide by the sum, so that the shares add up to 1.
+~ Mẫu số như nhau với mọi lớp. Để tìm lớp thắng có thể bỏ nó đi, và đó là ý nghĩa của $\propto$ (“tỉ lệ với”). Cuối cùng chia cho tổng để các phần cộng lại bằng 1.
+#. $P(\text{words}\mid\text{class})$ for a whole combination of words cannot be counted, because most combinations never occurred. The naive assumption replaces it by a product of single words, and those can be counted.
+~ $P(\text{words}\mid\text{class})$ cho cả một tổ hợp từ thì không đếm được, vì phần lớn tổ hợp chưa từng xuất hiện. Giả định naive thay nó bằng tích của từng từ, và những cái đó đếm được.
+>h Wrong assumption, good result ~ Giả định sai, kết quả tốt
+Words are of course not independent: “free” and “offer” like to come together. So the probabilities are often too extreme, 0.999 where 0.9 would be fair. But for the **decision** only the order of the classes matters, and that is usually right.
+~ Dĩ nhiên các từ không độc lập: “free” và “offer” hay đi cùng nhau. Vì vậy xác suất thường quá cực đoan, 0.999 trong khi 0.9 mới hợp lý. Nhưng với **quyết định**, chỉ thứ tự các lớp là quan trọng, và cái đó thường đúng.
 **Example.** 40% of all mails are spam. The mail says “free offer”:
 ~ **Ví dụ.** 40% email là spam. Email viết “free offer”:
 $$\text{spam: }0.4\cdot0.25\cdot0.30=0.030,\qquad\text{normal: }0.6\cdot0.04\cdot0.05=0.0012$$
@@ -375,6 +483,12 @@ The ID3 tree measures the disorder in a group with **entropy**:
 $$H=-\sum_kp_k\log_2p_k$$
 Pure group: $H=0$, nothing left to ask. Half and half: $H=1$ bit, one full question. Four equal classes: 2 bits.
 ~ Nhóm thuần: $H=0$, không còn gì để hỏi. Nửa nửa: $H=1$ bit, đúng một câu hỏi. Bốn lớp bằng nhau: 2 bit.
+>h Where the logarithm comes from ~ Logarit đến từ đâu
+How surprising is an event with probability $p$? Something certain should have surprise 0, and two independent events should add their surprises. Only a logarithm does this: surprise $=-\log_2p$. Probability $\frac12$ gives 1 bit, $\frac14$ gives 2 bits. Entropy is the **average** surprise: each value weighted by how often it occurs.
+~ Một biến cố có xác suất $p$ gây ngạc nhiên cỡ nào? Điều chắc chắn phải có độ ngạc nhiên 0, và hai biến cố độc lập thì độ ngạc nhiên phải cộng lại. Chỉ logarit làm được vậy: độ ngạc nhiên $=-\log_2p$. Xác suất $\frac12$ cho 1 bit, $\frac14$ cho 2 bit. Entropy là độ ngạc nhiên **trung bình**: mỗi giá trị nhân với tần suất xuất hiện của nó.
+For the group with 1 yes among 4: $-\frac14\log_2\frac14-\frac34\log_2\frac34=0.5+0.311=0.811$. For $p=0$ one sets $0\cdot\log_20=0$.
+~ Với nhóm có 1 yes trong 4: $-\frac14\log_2\frac14-\frac34\log_2\frac34=0.5+0.311=0.811$. Với $p=0$ quy ước $0\cdot\log_20=0$.
+>h What a cut saves ~ Một lát cắt tiết kiệm được gì
 **Information gain** is what a cut saves: entropy before, minus the weighted entropy after.
 ~ **Information gain** là phần mà một lát cắt tiết kiệm được: entropy trước, trừ entropy có trọng số sau.
 **By hand.** 10 rows, 5 yes. The cut sends 4 rows (1 yes) to the left, 6 rows (4 yes) to the right:
@@ -399,6 +513,25 @@ With $g=\sigma$ that is exactly a logistic regression. A **layer** is many neuro
 ~ Với $g=\sigma$ thì đó đúng là hồi quy logistic. Một **lớp** là nhiều nơ-ron cạnh nhau, chung đầu vào. Trong mạng **truyền thẳng**, các con số chỉ đi tới: đầu vào, lớp ẩn, đầu ra.
 **Why a hidden layer?** “Exactly one of the two is on” (XOR) cannot be separated by one line. The hidden neurons build two new features, “at least one” and “not both”. For these, one line is enough.
 ~ **Vì sao cần lớp ẩn?** “Đúng một trong hai bật” (XOR) không tách được bằng một đường thẳng. Các nơ-ron ẩn tạo hai đặc trưng mới, “ít nhất một” và “không phải cả hai”. Với chúng, một đường là đủ.
+>h How the hidden layer solves XOR ~ Lớp ẩn giải XOR thế nào
+Take step neurons that fire when their sum is above 0.
+~ Lấy các nơ-ron bậc thang, kích hoạt khi tổng lớn hơn 0.
+| $x_1$ | $x_2$ | at least one: $x_1+x_2-0.5$ | not both: $1.5-x_1-x_2$ | both fire? |
+| 0 | 0 | no | yes | no |
+| 1 | 0 | yes | yes | **yes** |
+| 0 | 1 | yes | yes | **yes** |
+| 1 | 1 | yes | no | no |
+~|  |  | ít nhất một: $x_1+x_2-0.5$ | không phải cả hai: $1.5-x_1-x_2$ | cả hai kích hoạt? |
+~|  |  | không | có | không |
+~|  |  | có | có | **có** |
+~|  |  | có | có | **có** |
+~|  |  | có | không | không |
+The last column is XOR. Each hidden neuron draws one line, and the output neuron combines the two half planes. More neurons mean more lines, and with enough of them a network can follow almost any shape.
+~ Cột cuối chính là XOR. Mỗi nơ-ron ẩn vẽ một đường thẳng, và nơ-ron đầu ra kết hợp hai nửa mặt phẳng. Nhiều nơ-ron hơn là nhiều đường hơn, và với đủ nơ-ron, mạng có thể theo gần như mọi hình dạng.
+>h The output layer ~ Lớp đầu ra
+It fits the task: no bend for a number, a sigmoid for yes–no, softmax for several classes.
+~ Nó tùy bài toán: không uốn nếu cần một con số, sigmoid cho có–không, softmax cho nhiều lớp.
+>h The size of a network ~ Kích thước của mạng
 **Count the weights**: (inputs $+1$) $\times$ neurons for every layer. Here $(2+1)\cdot2+(2+1)\cdot1=9$.
 ~ **Đếm trọng số**: (đầu vào $+1$) $\times$ số nơ-ron cho mỗi lớp. Ở đây $(2+1)\cdot2+(2+1)\cdot1=9$.
 **One neuron by hand.** Inputs $(1,1)$, weights $2$ and $-1$, bias $-0.5$: $z=2-1-0.5=0.5$. ReLU gives $0.5$, the sigmoid gives $0.62$. With the inputs $(0,1)$ you get $z=-1.5$, and ReLU gives 0.
@@ -422,6 +555,13 @@ How must each weight change so that the cost $J$ falls? We need $\partial J/\par
 $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 #. **Step**: $w\leftarrow w-\alpha\,\dfrac{dJ}{dw}$, then the next small group of rows (**batch**). Once through all rows is an **epoch**.
 ~ **Bước**: $w\leftarrow w-\alpha\,\dfrac{dJ}{dw}$, rồi tới nhóm dòng nhỏ tiếp theo (**batch**). Đi hết mọi dòng một lần là một **epoch**.
+>h Why backwards is cheap ~ Vì sao đi ngược lại rẻ
+In a long chain the factors near the cost $J$ are needed for **every** weight. If you start at the end, you compute them once, keep the product and only multiply one more factor at each layer. So one backward pass costs about as much as one forward pass, no matter whether there are ten or ten million weights.
+~ Trong một chuỗi dài, các thừa số gần chi phí $J$ được cần cho **mọi** trọng số. Nếu bắt đầu từ cuối, bạn tính chúng một lần, giữ tích lại và ở mỗi lớp chỉ nhân thêm một thừa số. Vì vậy một lượt đi ngược tốn khoảng bằng một lượt đi xuôi, dù có mười hay mười triệu trọng số.
+**The slopes of the common steps**: weighted sum, with respect to $w$: the input $x$. ReLU: 1 if $z>0$, else 0. Sigmoid: $\sigma(z)(1-\sigma(z))$. Squared error: $2(\hat y-y)$.
+~ **Độ dốc của các bước thường gặp**: tổng có trọng số, theo $w$: đầu vào $x$. ReLU: 1 nếu $z>0$, ngược lại 0. Sigmoid: $\sigma(z)(1-\sigma(z))$. Sai số bình phương: $2(\hat y-y)$.
+**Start with small random weights.** If all weights were equal, all neurons of a layer would get the same slope and stay equal forever.
+~ **Khởi đầu bằng các trọng số ngẫu nhiên nhỏ.** Nếu mọi trọng số bằng nhau, mọi nơ-ron trong một lớp sẽ nhận cùng độ dốc và mãi giống nhau.
 If a value feeds several neurons, **add** the slopes of all paths.
 ~ Nếu một giá trị đi vào nhiều nơ-ron thì **cộng** độ dốc của mọi đường.
 **By hand**, for $J=(wx-1)^2$ with $x=2$, $w=2$. Forward: $z=wx=4$, $h=z-1=3$, $J=h^2=9$. Backward: $\frac{dJ}{dh}=2h=6$, $\frac{dh}{dz}=1$, $\frac{dz}{dw}=x=2$, so $\frac{dJ}{dw}=12$. Step with $\alpha=0.01$: $w=2-0.12=1.88$, and $J$ falls to 7.62.
@@ -446,6 +586,16 @@ A photo with $200\times200$ pixels has 40,000 inputs. One dense neuron would nee
 ~ **Pooling** giữ giá trị lớn nhất của mỗi khối $2\times2$, nên bản đồ nhỏ lại và dịch chuyển nhỏ không còn quan trọng.
 #. After several such layers a normal dense layer decides on the class.
 ~ Sau vài lớp như vậy, một lớp dày đặc bình thường quyết định lớp.
+>h Why this fits pictures ~ Vì sao cách này hợp với ảnh
+#. **Neighbors belong together.** An edge is a relation between nearby pixels, so a small filter is enough to see it.
+~ **Các điểm cạnh nhau có liên quan.** Một cạnh là quan hệ giữa các điểm ảnh gần nhau, nên filter nhỏ là đủ để thấy.
+#. **The place does not matter.** An eye is an eye, on the left or on the right. Using the same weights everywhere (**weight sharing**) builds this in.
+~ **Vị trí không quan trọng.** Mắt là mắt, ở bên trái hay bên phải. Dùng cùng trọng số ở mọi nơi (**chia sẻ trọng số**) đưa sẵn điều này vào.
+**Example of a filter**: $\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$ computes “right column minus left column”. On a flat area that is 0, at the border from dark to bright it is large. So it finds vertical edges.
+~ **Ví dụ một filter**: $\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$ tính “cột phải trừ cột trái”. Trên vùng phẳng nó bằng 0, ở ranh giới từ tối sang sáng nó lớn. Vậy nó tìm các cạnh thẳng đứng.
+A second layer looks at the maps of the first one, so it sees combinations of edges: corners, circles. This is how simple parts become objects, layer by layer.
+~ Lớp thứ hai nhìn vào các map của lớp đầu, nên thấy các tổ hợp cạnh: góc, vòng tròn. Cứ thế từng lớp, các phần đơn giản thành đồ vật.
+>h Sizes ~ Kích thước
 Size of the map: $n-f+1$, here $7-3+1=5$. The weights in the filters are **learned**, not chosen by you. Early filters find edges, later ones eyes or wheels.
 ~ Kích thước bản đồ: $n-f+1$, ở đây $7-3+1=5$. Trọng số trong bộ lọc được **học**, không phải do bạn chọn. Bộ lọc lớp đầu tìm cạnh, lớp sau tìm mắt hay bánh xe.
 >trap The number of weights does not depend on the size of the picture. A $3\times3$ filter has 9 weights plus a bias, for every photo.
