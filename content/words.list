@@ -3,13 +3,13 @@ Response | biến đáp ứng | The number you measure at the end of an experime
 Factor | yếu tố | Something you change on purpose, such as the temperature. | Thứ bạn chủ động thay đổi, ví dụ nhiệt độ. | s2-words | -
 Level | mức | One setting of a factor, such as 180 degrees. | Một giá trị của yếu tố, ví dụ 180 độ. | s2-words | -
 Treatment | nghiệm thức | What a unit receives: one combination of factor levels. | Thứ mà một đơn vị nhận được: một tổ hợp các mức. | s2-words | treatments?
-Experimental unit | đơn vị thí nghiệm | The smallest thing that gets its own treatment by chance. | Vật nhỏ nhất được gán ngẫu nhiên một nghiệm thức riêng. | s2-words | experimental units?
-Replicate | lần lặp thật | A **new unit** with the same treatment. Only replicates show the noise between units. | Một **đơn vị mới** với cùng nghiệm thức. Chỉ lần lặp thật mới cho thấy nhiễu giữa các đơn vị. | s2-rep | replicates?
+Experimental unit | đơn vị thí nghiệm | The smallest thing that gets its own treatment by chance. | Vật nhỏ nhất được gán ngẫu nhiên một treatment riêng. | s2-words | experimental units?
+Replicate | lần lặp thật | A **new unit** with the same treatment. Only replicates show the noise between units. | Một **đơn vị mới** với cùng treatment. Chỉ lần lặp thật mới cho thấy nhiễu giữa các đơn vị. | s2-rep | replicates?
 Repetition | đo lại | Measuring the **same** unit once more. It shows only the measuring error. | Đo lại **cùng một** đơn vị. Nó chỉ cho thấy sai số đo. | s2-rep | -
-Randomization | ngẫu nhiên hóa | Chance decides who gets which treatment, so hidden differences are spread fairly. | Để may rủi quyết định ai nhận nghiệm thức nào, nhờ đó các khác biệt ẩn được chia đều. | stat-perm | randomization
+Randomization | ngẫu nhiên hóa | Chance decides who gets which treatment, so hidden differences are spread fairly. | Để may rủi quyết định ai nhận treatment nào, nhờ đó các khác biệt ẩn được chia đều. | stat-perm | randomization
 Permutation test | kiểm định hoán vị | Shuffle the group labels many times and see how often chance alone gives a difference as large as yours. | Xáo nhãn nhóm nhiều lần và xem riêng may rủi tạo ra chênh lệch lớn như của bạn thường tới mức nào. | stat-perm | permutation tests?
 Nuisance factor | yếu tố gây nhiễu | It changes the result, but you do not want to study it, such as the day or the machine. | Nó làm thay đổi kết quả nhưng không phải thứ bạn muốn nghiên cứu, ví dụ ngày hoặc máy. | s2-block | nuisance(?: factor)?s?
-Block | khối | A group of similar units. Treatments are compared inside it, so its own level cancels. | Một nhóm đơn vị giống nhau. Các nghiệm thức được so bên trong khối nên mức riêng của khối triệt tiêu. | s2-block | -
+Block | khối | A group of similar units. Treatments are compared inside it, so its own level cancels. | Một nhóm đơn vị giống nhau. Các treatment được so bên trong block nên mức riêng của block triệt tiêu. | s2-block | -
 Confounded | bị lẫn vào nhau | Two effects always change together, so the data cannot tell them apart. | Hai hiệu ứng luôn thay đổi cùng nhau nên dữ liệu không tách ra được. | s8-block | confound(?:ed|ing|s)?
 Residual | phần dư | Data minus prediction: what the model did not explain. | Dữ liệu trừ dự đoán: phần mô hình chưa giải thích được. | reg-ls | residuals?
 Least squares | bình phương tối thiểu | Choose the line with the smallest sum of squared residuals. | Chọn đường thẳng có tổng bình phương phần dư nhỏ nhất. | reg-ls | least squares
@@ -27,10 +27,10 @@ Predictor | biến dự đoán | An input column of the model, written $x$. | M�
 Collinear | cộng tuyến | Predictors that carry the same information. Their slopes become shaky. | Các biến mang cùng thông tin. Khi đó độ dốc của chúng không ổn định. | reg-mult | (?:multi)?collinear(?:ity)?
 F statistic | thống kê F | Variation between the groups divided by the noise inside them. Near 1 means: nothing special. | Biến động giữa các nhóm chia cho nhiễu bên trong nhóm. Gần 1 nghĩa là không có gì đặc biệt. | s3-f | -
 Type I error | sai lầm loại I | Calling an effect real although it is only noise. | Kết luận có hiệu ứng trong khi đó chỉ là nhiễu. | s3-multi | type I errors?|false alarms?
-Relative efficiency | hiệu quả tương đối | How many times more units you would need without the blocks. | Nếu không chia khối thì cần gấp bao nhiêu lần đơn vị. | s4-worth | relative efficiency
+Relative efficiency | hiệu quả tương đối | How many times more units you would need without the blocks. | Nếu không chia block thì cần gấp bao nhiêu lần đơn vị. | s4-worth | relative efficiency
 Interaction | tương tác | The effect of one factor depends on the level of another. | Hiệu ứng của yếu tố này phụ thuộc vào mức của yếu tố kia. | s5-inter | interactions?
 Latin square | hình vuông Latin | Every letter appears once in each row and once in each column. It blocks two nuisances. | Mỗi chữ xuất hiện đúng một lần trong mỗi dòng và mỗi cột. Nó chặn hai yếu tố gây nhiễu. | s6-latin | Latin squares?
-BIBD | thiết kế khối không đầy đủ cân bằng | Blocks are too small for all treatments, but every pair of treatments meets equally often. | Khối quá nhỏ để chứa mọi nghiệm thức, nhưng cặp nghiệm thức nào cũng gặp nhau số lần bằng nhau. | s7-balance | -
+BIBD | thiết kế khối không đầy đủ cân bằng | Blocks are too small for all treatments, but every pair of treatments meets equally often. | Block quá nhỏ để chứa mọi treatment, nhưng cặp treatment nào cũng gặp nhau số lần bằng nhau. | s7-balance | -
 Main effect | hiệu ứng chính | The average change in $y$ when one factor goes from low to high. | Mức thay đổi trung bình của $y$ khi một yếu tố đi từ thấp lên cao. | s8-cube | main effects?
 Half-normal plot | đồ thị nửa chuẩn | Effects sorted by size. Pure noise lies on a line, real effects stick out. | Các hiệu ứng xếp theo độ lớn. Nhiễu nằm trên một đường, hiệu ứng thật lệch hẳn ra. | s8-halfn | half-normal plots?
 Alias | hiệu ứng trùng (alias) | Two effects that are estimated by the same column. You see only their sum. | Hai hiệu ứng được ước lượng bằng cùng một cột. Bạn chỉ thấy tổng của chúng. | s9-alias | alias(?:es|ed)?

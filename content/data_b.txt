@@ -32,7 +32,7 @@ A crash prints a traceback. Read it from the bottom: the last line says what, th
 ~| logic | chẳng báo gì, chỉ ra con số sai |
 - Only a case you can do by hand catches the last kind: `assert mean([1, 2, 6]) == 3`.
 ~ Kiểu cuối chỉ bắt được bằng ví dụ tự tính tay được: `assert mean([1, 2, 6]) == 3`.
->trap `try: … except: pass` hides every error, also those you did not expect. Catch only the one you know: `except ValueError:`.
+>trap `try: … except: pass` hides every error, even the ones you didn't expect. Catch only the one you know: `except ValueError:`.
 ~ `try: … except: pass` giấu mọi lỗi, kể cả lỗi bạn không ngờ tới. Chỉ bắt lỗi bạn biết: `except ValueError:`.
 @fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
 
@@ -92,7 +92,7 @@ m.summary(); sm.stats.anova_lm(m); m.conf_int()
 #. R functions stop at missing values (`mean(x)` gives `NA`, write `na.rm = TRUE`). pandas skips them silently.
 ~ Hàm của R dừng lại ở giá trị thiếu (`mean(x)` cho `NA`, viết `na.rm = TRUE`). pandas lặng lẽ bỏ qua chúng.
 >trap A treatment coded 1, 2, 3 is a **number** for both languages. Tell them that it is a group: `factor(trt)` in R, `C(trt)` in a Python formula.
-~ Nghiệm thức mã hóa 1, 2, 3 là **số** đối với cả hai ngôn ngữ. Phải nói rõ đó là nhóm: `factor(trt)` trong R, `C(trt)` trong công thức Python.
+~ Treatment mã hóa 1, 2, 3 là **số** đối với cả hai ngôn ngữ. Phải nói rõ đó là nhóm: `factor(trt)` trong R, `C(trt)` trong công thức Python.
 
 ## io-files | Loading a file: look before you calculate | Đọc file: nhìn trước khi tính
 A CSV is plain text. pandas has to guess the rest, so look at what it made of the file before you calculate.

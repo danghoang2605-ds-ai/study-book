@@ -117,18 +117,18 @@
 + one oven ~ một lò :: The temperature is given to an oven, not to a cookie. ~ Nhiệt độ được gán cho lò, không phải cho từng bánh.
 - one cookie ~ một cái bánh :: A cookie is what you **measure**. ~ Bánh là thứ được **đo**.
 - the temperature ~ nhiệt độ :: That is the factor. ~ Đó là yếu tố.
-? Two factors: seed (3 kinds) and water (2 amounts). How many treatments? ~ Hai yếu tố: hạt giống (3 loại) và nước (2 mức). Có bao nhiêu nghiệm thức?
-+ $6$ :: A treatment is a combination of levels: $3\cdot2$. ~ Nghiệm thức là một tổ hợp các mức: $3\cdot2$.
+? Two factors: seed (3 kinds) and water (2 amounts). How many treatments? ~ Hai yếu tố: hạt giống (3 loại) và nước (2 mức). Có bao nhiêu treatment?
++ $6$ :: A treatment is a combination of levels: $3\cdot2$. ~ Treatment là một tổ hợp các mức: $3\cdot2$.
 - $5$ :: Levels are not added. ~ Không cộng các mức.
 - $2$ :: That is the number of factors. ~ Đó là số yếu tố.
 
 # s2-why
-? All of treatment A was measured in the morning, all of B in the afternoon. What helps? ~ Toàn bộ nghiệm thức A đo buổi sáng, B đo buổi chiều. Cách nào có ích?
-+ a new plan that mixes A and B over the day ~ kế hoạch mới trộn A và B trong ngày :: Time and treatment are confounded. No calculation can separate them afterwards. ~ Thời gian và nghiệm thức bị trộn lẫn. Không phép tính nào tách được về sau.
+? All of treatment A was measured in the morning, all of B in the afternoon. What helps? ~ Toàn bộ treatment A đo buổi sáng, B đo buổi chiều. Cách nào có ích?
++ a new plan that mixes A and B over the day ~ kế hoạch mới trộn A và B trong ngày :: Time and treatment are confounded. No calculation can separate them afterwards. ~ Thời gian và treatment bị trộn lẫn. Không phép tính nào tách được về sau.
 - twice as many measurements of each ~ đo mỗi loại gấp đôi số lần :: That repeats the same bias more precisely. ~ Như vậy chỉ lặp lại cùng một độ chệch chính xác hơn.
 - a stricter significance level ~ mức ý nghĩa nghiêm hơn :: The difference may be real, but it may come from the time of day. ~ Chênh lệch có thể có thật, nhưng có thể do thời điểm trong ngày.
 ? What does randomization protect you from? ~ Ngẫu nhiên hóa bảo vệ bạn khỏi điều gì?
-+ causes that you did not think of ~ những nguyên nhân bạn chưa nghĩ tới :: Known causes are better handled by blocks. ~ Nguyên nhân đã biết thì nên xử lý bằng khối.
++ causes that you did not think of ~ những nguyên nhân bạn chưa nghĩ tới :: Known causes are better handled by blocks. ~ Nguyên nhân đã biết thì nên xử lý bằng block.
 - large measurement noise ~ nhiễu đo lường lớn :: That needs replication. ~ Cái đó cần lặp lại.
 - too few experimental units ~ quá ít đơn vị thí nghiệm :: Shuffling does not create units. ~ Xáo trộn không tạo thêm đơn vị.
 
@@ -150,19 +150,19 @@
 - $0.04$ :: Divide by the number of shuffles, 5000. ~ Phải chia cho số lần xáo, 5000.
 =! 40/5000==.008
 ? Why may we shuffle the labels? ~ Vì sao được phép xáo nhãn?
-+ If the treatment does nothing, every label would give the same $y$ ~ Nếu nghiệm thức không có tác dụng thì nhãn nào cũng cho cùng $y$ :: So all assignments were equally likely, thanks to randomization. ~ Nên mọi cách gán đều đồng khả năng, nhờ ngẫu nhiên hóa.
++ If the treatment does nothing, every label would give the same $y$ ~ Nếu treatment không có tác dụng thì nhãn nào cũng cho cùng $y$ :: So all assignments were equally likely, thanks to randomization. ~ Nên mọi cách gán đều đồng khả năng, nhờ ngẫu nhiên hóa.
 - Because the data are normally distributed ~ Vì dữ liệu có phân phối chuẩn :: No normal distribution is needed. That is the beauty of it. ~ Không cần phân phối chuẩn. Đó là cái hay của nó.
 - Because both groups have the same size ~ Vì hai nhóm có cùng cỡ :: It works for unequal sizes, too. ~ Cỡ khác nhau vẫn dùng được.
 
 # s2-block
-? What makes a **good** block? ~ Thế nào là một khối **tốt**?
-+ alike inside, different from other blocks ~ giống nhau bên trong, khác các khối khác :: Then the block removes much variation from the comparison. ~ Khi đó khối loại bỏ được nhiều biến động khỏi phép so sánh.
-- different inside, alike between blocks ~ khác nhau bên trong, các khối giống nhau :: Then the noise stays inside, where you compare. ~ Khi đó nhiễu nằm lại bên trong, đúng chỗ bạn so sánh.
-- as large as possible ~ càng lớn càng tốt :: Large blocks are usually less alike inside. ~ Khối lớn thường kém đồng nhất.
-? Three recipes are tasted by 10 people. Which plan uses blocks? ~ Ba công thức được 10 người nếm. Kế hoạch nào dùng khối?
-+ Everybody tastes all three, in random order ~ Ai cũng nếm cả ba, theo thứ tự ngẫu nhiên :: Each person is a block. Strict tasters cancel out. ~ Mỗi người là một khối. Người khó tính bị triệt tiêu.
+? What makes a **good** block? ~ Thế nào là một block **tốt**?
++ alike inside, different from other blocks ~ giống nhau bên trong, khác các block khác :: Then the block removes much variation from the comparison. ~ Khi đó block loại bỏ được nhiều biến động khỏi phép so sánh.
+- different inside, alike between blocks ~ khác nhau bên trong, các block giống nhau :: Then the noise stays inside, where you compare. ~ Khi đó nhiễu nằm lại bên trong, đúng chỗ bạn so sánh.
+- as large as possible ~ càng lớn càng tốt :: Large blocks are usually less alike inside. ~ Block lớn thường kém đồng nhất.
+? Three recipes are tasted by 10 people. Which plan uses blocks? ~ Ba công thức được 10 người nếm. Kế hoạch nào dùng block?
++ Everybody tastes all three, in random order ~ Ai cũng nếm cả ba, theo thứ tự ngẫu nhiên :: Each person is a block. Strict tasters cancel out. ~ Mỗi người là một block. Người khó tính bị triệt tiêu.
 - 30 people, 10 for each recipe ~ 30 người, mỗi công thức 10 người :: That is a one-way layout. People's taste is part of the noise. ~ Đó là bố trí một yếu tố. Khẩu vị mỗi người nằm trong nhiễu.
-- Everybody tastes A first, then B, then C ~ Ai cũng nếm A trước, rồi B, rồi C :: Blocks, but without randomization: order and recipe are mixed up. ~ Có khối nhưng không ngẫu nhiên hóa: thứ tự và công thức bị trộn lẫn.
+- Everybody tastes A first, then B, then C ~ Ai cũng nếm A trước, rồi B, rồi C :: Blocks, but without randomization: order and recipe are mixed up. ~ Có block nhưng không ngẫu nhiên hóa: thứ tự và công thức bị trộn lẫn.
 
 # s2-plan
 ? Which response is best for “how good is the glue?” ~ Biến đáp ứng nào tốt nhất cho câu “keo tốt tới đâu?”
@@ -225,29 +225,29 @@
 - groups of unequal size ~ các nhóm khác cỡ :: That is no assumption at all. ~ Đó không phải là giả định.
 
 # s4-table
-? 6 blocks, 4 treatments, one value per cell. The residual df are ~ 6 khối, 4 nghiệm thức, mỗi ô một giá trị. df phần dư là
+? 6 blocks, 4 treatments, one value per cell. The residual df are ~ 6 block, 4 treatment, mỗi ô một giá trị. df phần dư là
 + $15$ :: $(6-1)(4-1)$. ~ $(6-1)(4-1)$.
-- $20$ :: That is $N-k=24-4$, without the blocks. ~ Đó là $N-k=24-4$, chưa có khối.
-- $18$ :: That is $24-6$: the treatments are missing. ~ Đó là $24-6$: thiếu nghiệm thức.
+- $20$ :: That is $N-k=24-4$, without the blocks. ~ Đó là $N-k=24-4$, chưa có block.
+- $18$ :: That is $24-6$: the treatments are missing. ~ Đó là $24-6$: thiếu treatment.
 =! 5*3==15
-? In an RCBD each treatment mean is an average over ~ Trong RCBD, mỗi trung bình nghiệm thức là trung bình của
-+ $b$ values, one from each block ~ $b$ giá trị, mỗi khối một giá trị :: So SSTr $=b\sum\hat\tau_j^2$. ~ Nên SSTr $=b\sum\hat\tau_j^2$.
-- $k$ values, one from each treatment ~ $k$ giá trị, mỗi nghiệm thức một giá trị :: That is a **block** mean. ~ Đó là trung bình của một **khối**.
+? In an RCBD each treatment mean is an average over ~ Trong RCBD, mỗi trung bình treatment là trung bình của
++ $b$ values, one from each block ~ $b$ giá trị, mỗi block một giá trị :: So SSTr $=b\sum\hat\tau_j^2$. ~ Nên SSTr $=b\sum\hat\tau_j^2$.
+- $k$ values, one from each treatment ~ $k$ giá trị, mỗi treatment một giá trị :: That is a **block** mean. ~ Đó là trung bình của một **block**.
 - $bk$ values ~ $bk$ giá trị :: That is the grand mean. ~ Đó là trung bình chung.
-? You analyze an RCBD as a one-way layout and forget the blocks. What happens to $F$? ~ Bạn phân tích RCBD như bố trí một yếu tố và quên khối. $F$ sẽ thế nào?
-+ usually smaller: SSBlock lands in SSE ~ thường nhỏ hơn: SSBlock rơi vào SSE :: Differences between blocks then count as noise. ~ Khi đó khác biệt giữa các khối bị tính là nhiễu.
+? You analyze an RCBD as a one-way layout and forget the blocks. What happens to $F$? ~ Bạn phân tích RCBD như bố trí một yếu tố và quên block. $F$ sẽ thế nào?
++ usually smaller: SSBlock lands in SSE ~ thường nhỏ hơn: SSBlock rơi vào SSE :: Differences between blocks then count as noise. ~ Khi đó khác biệt giữa các block bị tính là nhiễu.
 - always larger: more residual df ~ luôn lớn hơn: nhiều df phần dư hơn :: More df help a little, but the extra sum of squares usually costs more. ~ Thêm df giúp một chút, nhưng tổng bình phương thêm vào thường thiệt nhiều hơn.
-- the same, treatments are balanced ~ như cũ, vì nghiệm thức cân bằng :: SSTr stays the same, but MSE does not. ~ SSTr giữ nguyên, nhưng MSE thì không.
+- the same, treatments are balanced ~ như cũ, vì treatment cân bằng :: SSTr stays the same, but MSE does not. ~ SSTr giữ nguyên, nhưng MSE thì không.
 
 # s4-worth
 ? The relative efficiency is 3. What does it mean? ~ Hiệu quả tương đối bằng 3. Nghĩa là gì?
-+ Without blocks you need 3 times the replicates ~ Không có khối thì cần gấp 3 lần số lần lặp :: For the same precision of a treatment mean. ~ Để trung bình nghiệm thức chính xác như nhau.
++ Without blocks you need 3 times the replicates ~ Không có block thì cần gấp 3 lần số lần lặp :: For the same precision of a treatment mean. ~ Để trung bình treatment chính xác như nhau.
 - The $F$ value is 3 times as large ~ Giá trị $F$ lớn gấp 3 :: Related, but not the same number. ~ Có liên quan nhưng không phải cùng con số.
-- You need 3 blocks ~ Bạn cần 3 khối :: It says nothing about the number of blocks. ~ Nó không nói gì về số khối.
-? The block $F$ is only 1.1. What do you do with the blocks? ~ $F$ của khối chỉ là 1.1. Bạn làm gì với các khối?
-+ Keep them in this analysis ~ Giữ chúng trong phân tích này :: You randomized inside blocks. For the **next** experiment you may drop them. ~ Bạn đã ngẫu nhiên hóa trong khối. Lần thí nghiệm **sau** có thể bỏ.
+- You need 3 blocks ~ Bạn cần 3 block :: It says nothing about the number of blocks. ~ Nó không nói gì về số block.
+? The block $F$ is only 1.1. What do you do with the blocks? ~ $F$ của block chỉ là 1.1. Bạn làm gì với các block?
++ Keep them in this analysis ~ Giữ chúng trong phân tích này :: You randomized inside blocks. For the **next** experiment you may drop them. ~ Bạn đã ngẫu nhiên hóa trong block. Lần thí nghiệm **sau** có thể bỏ.
 - Remove them to gain df ~ Bỏ đi để có thêm df :: Choosing the model by the result makes the p-value wrong. ~ Chọn mô hình theo kết quả làm p-value sai.
-- Test the blocks with Tukey ~ Kiểm định các khối bằng Tukey :: Nobody is interested in comparing blocks. ~ Không ai quan tâm tới việc so các khối.
+- Test the blocks with Tukey ~ Kiểm định các block bằng Tukey :: Nobody is interested in comparing blocks. ~ Không ai quan tâm tới việc so các block.
 
 # s5-ofat
 ? In a full $2^3$ design with 8 runs, how many runs enter the estimate of the effect of $A$? ~ Trong thiết kế $2^3$ đầy đủ 8 lần chạy, bao nhiêu lần chạy tham gia ước lượng hiệu ứng $A$?
@@ -287,9 +287,9 @@
 - $15$ and $125$ ~ $15$ và $125$ :: Each of the 25 cells is a run. ~ Mỗi ô trong 25 ô là một lần chạy.
 - $25$ and $75$ ~ $25$ và $75$ :: Three factors with 5 levels: $5\cdot5\cdot5$. ~ Ba yếu tố 5 mức: $5\cdot5\cdot5$.
 ? When is a Latin square **not** allowed? ~ Khi nào **không** được dùng hình vuông Latin?
-+ if row and treatment may interact ~ khi dòng và nghiệm thức có thể tương tác :: The square has no room to see an interaction. It would disturb the treatment effects. ~ Hình vuông không có chỗ để thấy tương tác. Nó sẽ làm nhiễu hiệu ứng nghiệm thức.
++ if row and treatment may interact ~ khi dòng và treatment có thể tương tác :: The square has no room to see an interaction. It would disturb the treatment effects. ~ Hình vuông không có chỗ để thấy tương tác. Nó sẽ làm nhiễu hiệu ứng treatment.
 - if there are two nuisance factors ~ khi có hai yếu tố gây nhiễu :: That is exactly its purpose. ~ Đó chính là mục đích của nó.
-- if the treatments are categories ~ khi nghiệm thức là loại :: Letters are categories by nature. ~ Các chữ cái vốn là loại.
+- if the treatments are categories ~ khi treatment là loại :: Letters are categories by nature. ~ Các chữ cái vốn là loại.
 
 # s6-table
 ? The residual df of a $6\times6$ Latin square are ~ df phần dư của hình vuông Latin $6\times6$ là
@@ -314,29 +314,29 @@
 =! 24-16==8
 
 # s7-balance
-? $t=5$ treatments in blocks of $k=3$, $b=10$ blocks. What are $r$ and $\lambda$? ~ $t=5$ nghiệm thức, khối cỡ $k=3$, $b=10$ khối. $r$ và $\lambda$ là gì?
+? $t=5$ treatments in blocks of $k=3$, $b=10$ blocks. What are $r$ and $\lambda$? ~ $t=5$ treatment, block cỡ $k=3$, $b=10$ block. $r$ và $\lambda$ là gì?
 + $r=6$, $\lambda=3$ :: $bk=30=5r$, then $\lambda=\frac{6\cdot2}4$. ~ $bk=30=5r$, rồi $\lambda=\frac{6\cdot2}4$.
-- $r=6$, $\lambda=2$ :: $r(k-1)=12$ partners are shared by $t-1=4$ others: 3 each. ~ $r(k-1)=12$ bạn cùng khối chia cho $t-1=4$ nghiệm thức khác: mỗi cái 3.
+- $r=6$, $\lambda=2$ :: $r(k-1)=12$ partners are shared by $t-1=4$ others: 3 each. ~ $r(k-1)=12$ bạn cùng block chia cho $t-1=4$ treatment khác: mỗi cái 3.
 - $r=2$, $\lambda=1$ :: $r=bk/t$, not $b/t$. ~ $r=bk/t$, không phải $b/t$.
 =! 10*3/5==6 and 6*2/4==3
 ? What does $\lambda$ count? ~ $\lambda$ đếm cái gì?
-+ how often two treatments share a block ~ hai nghiệm thức chung khối bao nhiêu lần :: The same number for every pair. That is the “balanced”. ~ Cặp nào cũng cùng số đó. Đó là chữ “cân bằng”.
-- how often a treatment is used ~ một nghiệm thức được dùng bao nhiêu lần :: That is $r$. ~ Đó là $r$.
-- how many treatments fit into a block ~ một khối chứa được bao nhiêu nghiệm thức :: That is $k$. ~ Đó là $k$.
++ how often two treatments share a block ~ hai treatment chung block bao nhiêu lần :: The same number for every pair. That is the “balanced”. ~ Cặp nào cũng cùng số đó. Đó là chữ “cân bằng”.
+- how often a treatment is used ~ một treatment được dùng bao nhiêu lần :: That is $r$. ~ Đó là $r$.
+- how many treatments fit into a block ~ một block chứa được bao nhiêu treatment :: That is $k$. ~ Đó là $k$.
 
 # s7-adj
-? Why are raw treatment means unfair in a BIBD? ~ Vì sao trung bình thô của nghiệm thức không công bằng trong BIBD?
-+ Treatments met different blocks ~ Các nghiệm thức gặp các khối khác nhau :: One may have been in the generous blocks only. ~ Một nghiệm thức có thể toàn nằm trong các khối “dễ tính”.
-- Treatments have different numbers of values ~ Các nghiệm thức có số giá trị khác nhau :: Every treatment has $r$ values. ~ Nghiệm thức nào cũng có $r$ giá trị.
-- The blocks have different sizes ~ Các khối có cỡ khác nhau :: Every block has $k$ units. ~ Khối nào cũng có $k$ đơn vị.
-? You compute $Q_A=3$, $Q_B=-5$, $Q_C=1$ for three treatments. What do you notice? ~ Bạn tính được $Q_A=3$, $Q_B=-5$, $Q_C=1$ cho ba nghiệm thức. Bạn nhận thấy gì?
-+ There is a mistake, the sum must be 0 ~ Có lỗi, tổng phải bằng 0 :: $3-5+1=-1$. The totals minus all block sums must cancel. ~ $3-5+1=-1$. Tổng các nghiệm thức trừ tổng các khối phải triệt tiêu.
+? Why are raw treatment means unfair in a BIBD? ~ Vì sao trung bình thô của treatment không công bằng trong BIBD?
++ Treatments met different blocks ~ Các treatment gặp các block khác nhau :: One may have been in the generous blocks only. ~ Một treatment có thể toàn nằm trong các block “dễ tính”.
+- Treatments have different numbers of values ~ Các treatment có số giá trị khác nhau :: Every treatment has $r$ values. ~ Treatment nào cũng có $r$ giá trị.
+- The blocks have different sizes ~ Các block có cỡ khác nhau :: Every block has $k$ units. ~ Block nào cũng có $k$ đơn vị.
+? You compute $Q_A=3$, $Q_B=-5$, $Q_C=1$ for three treatments. What do you notice? ~ Bạn tính được $Q_A=3$, $Q_B=-5$, $Q_C=1$ cho ba treatment. Bạn nhận thấy gì?
++ There is a mistake, the sum must be 0 ~ Có lỗi, tổng phải bằng 0 :: $3-5+1=-1$. The totals minus all block sums must cancel. ~ $3-5+1=-1$. Tổng các treatment trừ tổng các block phải triệt tiêu.
 - $B$ is significantly worse ~ $B$ tệ hơn có ý nghĩa :: Nothing can be tested before the sum is right. ~ Chưa thể kiểm định gì khi tổng còn sai.
 - The design is not balanced ~ Thiết kế không cân bằng :: Balance is a property of the plan, not of the data. ~ Cân bằng là tính chất của kế hoạch, không phải của dữ liệu.
-? In R, which model gives the adjusted test for treatments? ~ Trong R, mô hình nào cho kiểm định nghiệm thức đã hiệu chỉnh?
-+ `lm(y ~ factor(block) + factor(trt))` :: `anova` adjusts each row for the rows above it, so blocks go first. ~ `anova` hiệu chỉnh mỗi dòng theo các dòng phía trên, nên khối phải đứng trước.
-- `lm(y ~ factor(trt) + factor(block))` :: Here the treatment row is not adjusted. ~ Ở đây dòng nghiệm thức chưa được hiệu chỉnh.
-- `lm(y ~ factor(trt))` :: This ignores the blocks completely. ~ Mô hình này bỏ qua hoàn toàn các khối.
+? In R, which model gives the adjusted test for treatments? ~ Trong R, mô hình nào cho kiểm định treatment đã hiệu chỉnh?
++ `lm(y ~ factor(block) + factor(trt))` :: `anova` adjusts each row for the rows above it, so blocks go first. ~ `anova` hiệu chỉnh mỗi dòng theo các dòng phía trên, nên block phải đứng trước.
+- `lm(y ~ factor(trt) + factor(block))` :: Here the treatment row is not adjusted. ~ Ở đây dòng treatment chưa được hiệu chỉnh.
+- `lm(y ~ factor(trt))` :: This ignores the blocks completely. ~ Mô hình này bỏ qua hoàn toàn các block.
 
 # s8-cube
 ? $\bar y$ at $A=+$ is 34, at $A=-$ it is 26. What is the effect of $A$, and the regression coefficient? ~ $\bar y$ tại $A=+$ là 34, tại $A=-$ là 26. Hiệu ứng $A$ và hệ số hồi quy là bao nhiêu?
@@ -384,13 +384,13 @@
 - set both to the level with the largest mean ~ đặt cả hai ở mức có trung bình lớn nhất :: The goal is 50, not “as large as possible”. ~ Mục tiêu là 50, không phải “càng lớn càng tốt”.
 
 # s8-block
-? A $2^4$ design in two blocks. Which effect do you confound with the block? ~ Thiết kế $2^4$ trong hai khối. Bạn trộn hiệu ứng nào với khối?
+? A $2^4$ design in two blocks. Which effect do you confound with the block? ~ Thiết kế $2^4$ trong hai block. Bạn trộn hiệu ứng nào với block?
 + $ABCD$ :: The highest order is the least likely to matter. ~ Bậc cao nhất ít có khả năng quan trọng nhất.
 - $AB$ :: Two-factor interactions are often real. ~ Tương tác hai yếu tố thường có thật.
 - $A$ :: You would lose a main effect. ~ Bạn sẽ mất một hiệu ứng chính.
-? $2^4$ in four blocks with $B_1=ABD$ and $B_2=BCD$. What else is lost? ~ $2^4$ trong bốn khối với $B_1=ABD$ và $B_2=BCD$. Còn mất gì nữa?
+? $2^4$ in four blocks with $B_1=ABD$ and $B_2=BCD$. What else is lost? ~ $2^4$ trong bốn block với $B_1=ABD$ và $B_2=BCD$. Còn mất gì nữa?
 + $AC$ :: $ABD\cdot BCD=AC$. The product always goes, too. ~ $ABD\cdot BCD=AC$. Tích của chúng cũng luôn mất theo.
-- nothing else ~ không mất gì nữa :: Four blocks have 3 df, so three effects are lost. ~ Bốn khối có 3 df nên mất ba hiệu ứng.
+- nothing else ~ không mất gì nữa :: Four blocks have 3 df, so three effects are lost. ~ Bốn block có 3 df nên mất ba hiệu ứng.
 - $ABCD$ :: Letters that appear twice cancel: $B$ and $D$. ~ Chữ xuất hiện hai lần thì triệt tiêu: $B$ và $D$.
 
 # s9-alias
@@ -468,8 +468,8 @@
 - $1$ and $50$ ~ $1$ và $50$ :: That is the mouse row, $tr(n-1)$. ~ Đó là dòng của chuột, $tr(n-1)$.
 - $1$ and $58$ ~ $1$ và $58$ :: That treats 60 mice as 60 independent units. ~ Đó là coi 60 con chuột như 60 đơn vị độc lập.
 =! 2*4==8 and 10*5==50 and 60-2==58
-? Mean squares: treatment 60, pots 20, plants 4. The correct $F$ is ~ Trung bình bình phương: nghiệm thức 60, chậu 20, cây 4. $F$ đúng là
-+ $3$ :: $60/20$. Pots carry the treatment. ~ $60/20$. Chậu là nơi nhận nghiệm thức.
+? Mean squares: treatment 60, pots 20, plants 4. The correct $F$ is ~ Trung bình bình phương: treatment 60, chậu 20, cây 4. $F$ đúng là
++ $3$ :: $60/20$. Pots carry the treatment. ~ $60/20$. Chậu là nơi nhận treatment.
 - $15$ :: $60/4$ uses the plant row and makes the noise too small. ~ $60/4$ dùng dòng của cây và làm nhiễu quá nhỏ.
 - $5$ :: $20/4$ tests whether the pots differ. ~ $20/4$ kiểm định xem các chậu có khác nhau không.
 ? What is the easy way to the same $F$ when all pots have the same $n$? ~ Khi mọi chậu có cùng $n$, cách dễ để ra cùng $F$ là gì?
@@ -483,7 +483,7 @@
 - $24$ :: The division by $n$ is missing. ~ Thiếu phép chia cho $n$.
 - $4.5$ :: That is $27/6$. The plant part must be subtracted first. ~ Đó là $27/6$. Phải trừ phần của cây trước.
 =! (27-3)/6==4
-? $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. You can afford 24 plants per treatment. Best plan? ~ $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. Bạn đủ tiền cho 24 cây mỗi nghiệm thức. Kế hoạch tốt nhất?
+? $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. You can afford 24 plants per treatment. Best plan? ~ $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. Bạn đủ tiền cho 24 cây mỗi treatment. Kế hoạch tốt nhất?
 + 12 pots with 2 plants ~ 12 chậu, mỗi chậu 2 cây :: $\frac6{12}+\frac2{24}=0.58$, the smallest variance here. ~ $\frac6{12}+\frac2{24}=0.58$, phương sai nhỏ nhất ở đây.
 - 6 pots with 4 plants ~ 6 chậu, mỗi chậu 4 cây :: $\frac66+\frac2{24}=1.08$. ~ $\frac66+\frac2{24}=1.08$.
 - 2 pots with 12 plants ~ 2 chậu, mỗi chậu 12 cây :: $\frac62+\frac2{24}=3.08$. ~ $\frac62+\frac2{24}=3.08$.
@@ -491,9 +491,9 @@
 
 # s10-map
 ? Five chefs each cook all 4 recipes once, in random order. Which design? ~ Năm đầu bếp, mỗi người nấu cả 4 công thức một lần theo thứ tự ngẫu nhiên. Thiết kế nào?
-+ randomized blocks (RCBD) ~ khối ngẫu nhiên (RCBD) :: The chef is the nuisance, every block holds all treatments. ~ Đầu bếp là yếu tố gây nhiễu, khối nào cũng có mọi nghiệm thức.
++ randomized blocks (RCBD) ~ block ngẫu nhiên (RCBD) :: The chef is the nuisance, every block holds all treatments. ~ Đầu bếp là yếu tố gây nhiễu, block nào cũng có mọi treatment.
 - one-way layout with $n=5$ ~ bố trí một yếu tố với $n=5$ :: The 5 values of a recipe come from 5 known people. Use that. ~ 5 giá trị của một công thức đến từ 5 người đã biết. Hãy dùng điều đó.
-- balanced incomplete blocks ~ khối không đầy đủ cân bằng :: Nothing is incomplete here. ~ Ở đây không thiếu gì.
+- balanced incomplete blocks ~ block không đầy đủ cân bằng :: Nothing is incomplete here. ~ Ở đây không thiếu gì.
 ? 6 factors at two levels, only 16 runs. Which design, and what do you check first? ~ 6 yếu tố hai mức, chỉ 16 lần chạy. Thiết kế nào, và kiểm tra gì trước?
 + $2^{6-2}$, the defining relation ~ $2^{6-2}$, quan hệ định nghĩa :: Before looking at effects you must know what is aliased. ~ Trước khi nhìn hiệu ứng phải biết cái gì bị alias.
 - $2^6$, the residual df ~ $2^6$, df phần dư :: That needs 64 runs. ~ Cái đó cần 64 lần chạy.

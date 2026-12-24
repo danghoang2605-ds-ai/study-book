@@ -132,7 +132,7 @@ $$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatr
 - A 0 where a pivot should be? Swap rows first, and record it in $P$: $PA=LU$.
 ~ Chỗ pivot lại là số 0? Đổi dòng trước rồi ghi vào $P$: $PA=LU$.
 >v Why do the multipliers rebuild $A$? ~ Vì sao các hệ số nhân dựng lại được $A$?
-- New row 2 = old row 2 $-3\cdot$ row 1. Turn it around: old row 2 = $3\cdot$ row 1 + $1\cdot$ new row 2. The 3 and 1 are the second row of $L$.
+- New row 2 is old row 2 minus 3 times row 1. So old row 2 is $3\cdot$ row 1 $+\,1\cdot$ new row 2, and $(3,1)$ is row 2 of $L$.
 ~ Dòng 2 mới = dòng 2 cũ $-3\cdot$ dòng 1. Lật lại: dòng 2 cũ = $3\cdot$ dòng 1 + $1\cdot$ dòng 2 mới. Số 3 và 1 chính là dòng hai của $L$.
 @fig lu
 @ok Math.round(v.i)===5 ;; {i:5}
