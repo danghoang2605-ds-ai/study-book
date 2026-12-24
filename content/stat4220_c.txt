@@ -147,6 +147,26 @@ $$\hat\sigma_\eta^2=\text{MS}_{\text{obs}},\qquad \hat\sigma_\epsilon^2=\frac{\t
 $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
 More pots ($r$) shrink both parts. More plants per pot ($n$) shrink only the second one.
 ~ Thêm chậu ($r$) làm nhỏ cả hai phần. Thêm cây mỗi chậu ($n$) chỉ làm nhỏ phần thứ hai.
+>h Two kinds of luck ~ Hai loại may rủi
+#. $\sigma_\epsilon^2$ measures how much whole **pots** differ, although they got the same treatment: soil, light, watering. All plants in a pot share it.
+~ $\sigma_\epsilon^2$ đo các **chậu** khác nhau bao nhiêu dù cùng nghiệm thức: đất, ánh sáng, tưới nước. Mọi cây trong chậu cùng chịu.
+#. $\sigma_\eta^2$ measures how much **plants** inside one pot differ. Every plant has its own.
+~ $\sigma_\eta^2$ đo các **cây** trong một chậu khác nhau bao nhiêu. Mỗi cây có phần riêng.
+The table of the last lesson gives two mean squares. Neither of them is a variance component itself, but each tells what it estimates **on average**:
+~ Bảng ở bài trước cho hai trung bình bình phương. Bản thân chúng chưa phải thành phần phương sai, nhưng mỗi cái cho biết **trung bình** nó ước lượng gì:
+| Row | Estimates |
+| plants, $\text{MS}_{\text{obs}}$ | $\sigma_\eta^2$ |
+| pots, $\text{MS}_{\text{exp}}$ | $\sigma_\eta^2+n\,\sigma_\epsilon^2$ |
+~| Dòng | Ước lượng |
+~| cây, $\text{MS}_{\text{obs}}$ |  |
+~| chậu, $\text{MS}_{\text{exp}}$ |  |
+**Why the second row contains both.** The mean of a pot varies by $\sigma_\epsilon^2+\frac{\sigma_\eta^2}n$: the luck of the pot, plus what is left of the plants after averaging $n$ of them. The mean square counts each pot mean $n$ times, once for every plant. So multiply by $n$: $n\sigma_\epsilon^2+\sigma_\eta^2$.
+~ **Vì sao dòng thứ hai chứa cả hai.** Trung bình của một chậu dao động $\sigma_\epsilon^2+\frac{\sigma_\eta^2}n$: may rủi của chậu, cộng phần còn lại của các cây sau khi lấy trung bình $n$ cây. Trung bình bình phương tính mỗi trung bình chậu $n$ lần, mỗi cây một lần. Vậy nhân với $n$: $n\sigma_\epsilon^2+\sigma_\eta^2$.
+>h Solve for the two components ~ Giải ra hai thành phần
+>h Use them to plan ~ Dùng chúng để lên kế hoạch
+**With numbers**, 24 plants per treatment, $\sigma_\epsilon^2=4$ and $\sigma_\eta^2=2$. In 2 pots of 12 plants: $\frac42+\frac2{24}=2.08$. In 6 pots of 4 plants: $\frac46+\frac2{24}=0.75$. The same number of plants to measure, and the variance is almost three times smaller.
+~ **Với số cụ thể**, 24 cây mỗi nghiệm thức, $\sigma_\epsilon^2=4$ và $\sigma_\eta^2=2$. Trong 2 chậu, mỗi chậu 12 cây: $\frac42+\frac2{24}=2.08$. Trong 6 chậu, mỗi chậu 4 cây: $\frac46+\frac2{24}=0.75$. Số cây phải đo như nhau mà phương sai nhỏ đi gần ba lần.
+>h How alike are plants in one pot? ~ Các cây cùng chậu giống nhau cỡ nào?
 The share $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ is the correlation of two plants in the same pot. Near 1: a second plant tells you almost nothing new.
 ~ Tỷ lệ $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ là tương quan của hai cây trong cùng chậu. Gần 1: cây thứ hai hầu như không cho biết gì mới.
 @fig bars {o:{y:v=>[0,Math.max(.6,(v.e/2+v.p/24)*1.15)],yl:'\\operatorname{Var}',b:v=>[2,3,4,6,12,24].map(r=>[String(r),v.p/24,1,n(v.e/r+v.p/24),[v.e/r,0]])},v:{e:4,p:2},ctl:[['e','pots $\\sigma_\\epsilon^2$',0,6,.5],['p','plants $\\sigma_\\eta^2$',0,6,.5]],eq:v=>R`24\text{ plants in }r=2,3,\dots,24\text{ pots}\qquad\bl{\sigma_\epsilon^2/r}+\og{\sigma_\eta^2/24}`}

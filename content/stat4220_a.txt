@@ -767,7 +767,7 @@ $\alpha_i$ is the **main effect** of level $i$ of $A$: how far its average lies 
 >h Where the additive guess comes from ~ Dự đoán cộng tính đến từ đâu
 Start at the grand mean, add the row effect, add the column effect:
 ~ Bắt đầu từ trung bình chung, cộng hiệu ứng dòng, cộng hiệu ứng cột:
-$$\bar y_{\cdots}+(\text{row}-\bar y_{\cdots})+(\text{column}-\bar y_{\cdots})=\text{row}+\text{column}-\bar y_{\cdots}$$
+$$\begin{aligned}&\bar y_{\cdots}+(\text{row}-\bar y_{\cdots})+(\text{column}-\bar y_{\cdots})\\&\quad=\text{row}+\text{column}-\bar y_{\cdots}\end{aligned}$$
 If this guess is right in every cell, there is no interaction, and the lines in the picture are parallel.
 ~ Nếu dự đoán này đúng ở mọi ô thì không có tương tác, và các đường trong hình song song.
 >h In what order do you read the results? ~ Đọc kết quả theo thứ tự nào?

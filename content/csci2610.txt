@@ -63,7 +63,7 @@ Let $x$ run through $1,2,3$. Then $\forall x\,P(x)$ is $P(1)\land P(2)\land P(3)
 >h Negating an “if” inside a “for all” ~ Phủ định một “nếu” bên trong “với mọi”
 This is the case you meet most often. Go from the outside to the inside:
 ~ Đây là trường hợp hay gặp nhất. Đi từ ngoài vào trong:
-$$\neg\forall x\,(P(x)\to Q(x))\equiv\exists x\,\neg(P(x)\to Q(x))\equiv\exists x\,(P(x)\land\neg Q(x))$$
+$$\begin{aligned}\neg\forall x\,(P(x)\to Q(x))&\equiv\exists x\,\neg(P(x)\to Q(x))\\&\equiv\exists x\,(P(x)\land\neg Q(x))\end{aligned}$$
 In words: “not every student who studies passes” means “there is a student who studies and does not pass”. Such an $x$ is called a **counterexample**.
 ~ Nói bằng lời: “không phải sinh viên nào chăm học cũng đậu” nghĩa là “có một sinh viên chăm học mà không đậu”. Một $x$ như vậy gọi là **phản ví dụ (counterexample)**.
 >h Worked example ~ Ví dụ tính tay
@@ -177,7 +177,7 @@ $$|\mathcal P(A)|=2^{|A|},\qquad |A\times B|=|A|\,|B|$$
 >h De Morgan for sets, proved ~ Chứng minh De Morgan cho tập hợp
 Follow one element $x$ and translate each sign into logic:
 ~ Đi theo một phần tử $x$ và dịch từng dấu sang logic:
-$$x\in\overline{A\cup B}\iff\neg(x\in A\lor x\in B)\iff x\notin A\land x\notin B\iff x\in\overline A\cap\overline B$$
+$$\begin{aligned}x\in\overline{A\cup B}&\iff\neg(x\in A\lor x\in B)\\&\iff x\notin A\land x\notin B\\&\iff x\in\overline A\cap\overline B\end{aligned}$$
 Every step works in both directions, so the two sets have the same elements. This is the standard way to prove a set identity.
 ~ Bước nào cũng đi được cả hai chiều, nên hai tập có cùng phần tử. Đây là cách chuẩn để chứng minh một đẳng thức tập hợp.
 >trap $\in$ is for elements, $\subseteq$ for sets. $1\in\{1,2\}$ and $\{1\}\subseteq\{1,2\}$, but $\{1\}\notin\{1,2\}$.

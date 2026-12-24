@@ -41,7 +41,7 @@ $i$ is the row, $j$ the column, $l$ the letter. Once you know the row and the co
 >h Why the grand mean comes back twice ~ Vì sao trung bình chung được trả lại hai lần
 The prediction starts at the grand mean and adds three effects:
 ~ Dự đoán bắt đầu từ trung bình chung rồi cộng ba hiệu ứng:
-$$\hat y=\bar y_{\cdots}+(\text{row}-\bar y_{\cdots})+(\text{col}-\bar y_{\cdots})+(\text{letter}-\bar y_{\cdots})=\text{row}+\text{col}+\text{letter}-2\bar y_{\cdots}$$
+$$\begin{aligned}\hat y&=\bar y_{\cdots}+(\text{row}-\bar y_{\cdots})\\&\quad+(\text{col}-\bar y_{\cdots})+(\text{letter}-\bar y_{\cdots})\\&=\text{row}+\text{col}+\text{letter}-2\bar y_{\cdots}\end{aligned}$$
 The residual is $y-\hat y$, so the sign in front of $2\bar y_{\cdots}$ turns to plus. In the RCBD there were two effects and one copy came back. With three effects it is two copies.
 ~ Phần dư là $y-\hat y$, nên dấu trước $2\bar y_{\cdots}$ thành dấu cộng. Ở RCBD có hai hiệu ứng và trả lại một lần. Có ba hiệu ứng thì trả lại hai lần.
 >h Counting the df ~ Đếm df
@@ -264,7 +264,7 @@ The signs in the bracket are the products of the two signs. This is the **sign r
 >h Three factors ~ Ba yếu tố
 $ABC$ asks whether the $AB$ interaction is the same at both levels of $C$:
 ~ $ABC$ hỏi xem tương tác $AB$ có như nhau ở hai mức của $C$ không:
-$$\text{INT}(A,B,C)=\tfrac12\big[\text{INT}(A,B\mid C^+)-\text{INT}(A,B\mid C^-)\big]$$
+$$\begin{aligned}\text{INT}(A,B,C)=\tfrac12\big[&\text{INT}(A,B\mid C^+)\\&-\text{INT}(A,B\mid C^-)\big]\end{aligned}$$
 In practice it is usually small, and later units make good use of that.
 ~ Trong thực tế nó thường nhỏ, và các unit sau tận dụng điều đó.
 >h Worked example ~ Ví dụ tính tay
@@ -419,10 +419,12 @@ Now take $D=ABC$ and multiply both sides by $D$: $DD=ABCD$, so $I=ABCD$. In word
 ~ Giờ lấy $D=ABC$ và nhân hai vế với $D$: $DD=ABCD$, vậy $I=ABCD$. Nói bằng lời: trong mọi lần chạy bạn giữ lại, tích của bốn dấu là $+$.
 >h The complete list for $I=ABCD$ ~ Danh sách đầy đủ cho $I=ABCD$
 | Estimate | is the sum of |
-| 1 to 4 | $A+BCD,\ \ B+ACD,\ \ C+ABD,\ \ D+ABC$ |
+| 1 and 2 | $A+BCD,\ \ B+ACD$ |
+| 3 and 4 | $C+ABD,\ \ D+ABC$ |
 | 5 to 7 | $AB+CD,\ \ AC+BD,\ \ AD+BC$ |
 ~| Ước lượng | là tổng của |
-~| 1 tới 4 |  |
+~| 1 và 2 |  |
+~| 3 và 4 |  |
 ~| 5 tới 7 |  |
 7 estimates and the mean make 8 numbers from 8 runs. In general there are $2^{k-p}-1$ estimates, each a sum of $2^p$ effects.
 ~ 7 ước lượng và trung bình là 8 con số từ 8 lần chạy. Nói chung có $2^{k-p}-1$ ước lượng, mỗi cái là tổng của $2^p$ hiệu ứng.

@@ -428,7 +428,7 @@ $$V(X)=E\big[(X-E(X))^2\big]=E(X^2)-E(X)^2,\qquad \sigma=\sqrt{V(X)}$$
 >h Why the second form is the same ~ Vì sao dạng thứ hai là cùng một thứ
 Write $\mu=E(X)$, a fixed number, and expand the square:
 ~ Viết $\mu=E(X)$, một số cố định, rồi khai triển bình phương:
-$$E(X^2-2\mu X+\mu^2)=E(X^2)-2\mu\,E(X)+\mu^2=E(X^2)-\mu^2$$
+$$\begin{aligned}E(X^2-2\mu X+\mu^2)&=E(X^2)-2\mu\,E(X)+\mu^2\\&=E(X^2)-\mu^2\end{aligned}$$
 This form is usually faster to compute. Remember that $E(X^2)$ means: square the values, keep the probabilities.
 ~ Dạng này thường tính nhanh hơn. Nhớ rằng $E(X^2)$ nghĩa là: bình phương các giá trị, giữ nguyên xác suất.
 >h Shifting and stretching ~ Dời và kéo giãn

@@ -242,7 +242,7 @@ $X$ gives a **number** to every outcome, for example “number of sixes” or �
 >h Why expected values add ~ Vì sao kỳ vọng cộng được
 Go through all outcomes $s$ and weigh each by its probability $p(s)$:
 ~ Đi qua mọi kết quả $s$ và nhân mỗi cái với xác suất $p(s)$:
-$$E(X+Y)=\sum_s\big(X(s)+Y(s)\big)p(s)=\sum_sX(s)p(s)+\sum_sY(s)p(s)=E(X)+E(Y)$$
+$$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY(s)p(s)\\&=E(X)+E(Y)\end{aligned}$$
 Nowhere did we multiply probabilities, so independence is not needed. For products it is: $E(XY)=E(X)E(Y)$ holds only if $X$ and $Y$ are independent.
 ~ Không chỗ nào ta nhân các xác suất với nhau, nên không cần độc lập. Với tích thì cần: $E(XY)=E(X)E(Y)$ chỉ đúng nếu $X$ và $Y$ độc lập.
 >h Why an indicator has $E=P$ ~ Vì sao biến chỉ báo có $E=P$
