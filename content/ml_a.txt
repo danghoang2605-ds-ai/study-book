@@ -101,7 +101,7 @@ $$E(\text{test error})=\text{bias}^2+\text{variance}+\sigma^2$$
 @ok (()=>{const D=[...Array(10)].map((_,i)=>SCENES.flex.fit(i+1).b);return Math.round(v.d)===D.indexOf(Math.min(...D))+1})() ;; {d:[...Array(10)].map((_,i)=>SCENES.flex.fit(i+1).b).reduce((b,x,i,a)=>x<a[b]?i:b,0)+1}
 >g Find the degree with the smallest test error.
 ~ Tìm bậc có sai số test nhỏ nhất.
->w Beyond this degree the training error still falls, but the test error does not. That gap is overfitting.
+>w Beyond this degree the training error still falls, but the test error doesn't. That gap is overfitting.
 ~ Vượt qua bậc này, sai số train vẫn giảm nhưng sai số test thì không. Khoảng cách đó chính là overfitting.
 
 ## ml-ridge | Ridge shrinks, Lasso can switch off | Ridge thu nhỏ, Lasso có thể tắt hẳn
@@ -148,7 +148,7 @@ $$\hat{\mathbf b}=(X^TX+\lambda I)^{-1}X^T\mathbf y$$
 @ok v.l>=4 ;; {l:4}
 >g Raise $\lambda$ until the Lasso coefficient is exactly 0.
 ~ Tăng $\lambda$ tới khi hệ số Lasso đúng bằng 0.
->w At $\lambda=4$ Lasso is at 0, and Ridge is still at 0.4. That is why Lasso also selects variables.
+>w At $\lambda=4$ Lasso is at 0, and Ridge is still at 0.4. That's why Lasso also selects variables.
 ~ Tại $\lambda=4$ Lasso đã về 0, còn Ridge vẫn ở 0.4. Vì vậy Lasso còn chọn biến.
 
 ## ml-logit | Logistic regression: a line for the log-odds | Hồi quy logistic: đường thẳng cho log-odds

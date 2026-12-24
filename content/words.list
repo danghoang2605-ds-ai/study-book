@@ -8,20 +8,20 @@ Replicate | lần lặp thật | A **new unit** with the same treatment. Only re
 Repetition | đo lại | Measuring the **same** unit once more. It shows only the measuring error. | Đo lại **cùng một** đơn vị. Nó chỉ cho thấy sai số đo. | s2-rep | -
 Randomization | ngẫu nhiên hóa | Chance decides who gets which treatment, so hidden differences are spread fairly. | Để may rủi quyết định ai nhận treatment nào, nhờ đó các khác biệt ẩn được chia đều. | stat-perm | randomization
 Permutation test | kiểm định hoán vị | Shuffle the group labels many times and see how often chance alone gives a difference as large as yours. | Xáo nhãn nhóm nhiều lần và xem riêng may rủi tạo ra chênh lệch lớn như của bạn thường tới mức nào. | stat-perm | permutation tests?
-Nuisance factor | yếu tố gây nhiễu | It changes the result, but you do not want to study it, such as the day or the machine. | Nó làm thay đổi kết quả nhưng không phải thứ bạn muốn nghiên cứu, ví dụ ngày hoặc máy. | s2-block | nuisance(?: factor)?s?
+Nuisance factor | yếu tố gây nhiễu | It changes the result, but you don't want to study it, such as the day or the machine. | Nó làm thay đổi kết quả nhưng không phải thứ bạn muốn nghiên cứu, ví dụ ngày hoặc máy. | s2-block | nuisance(?: factor)?s?
 Block | khối | A group of similar units. Treatments are compared inside it, so its own level cancels. | Một nhóm đơn vị giống nhau. Các treatment được so bên trong block nên mức riêng của block triệt tiêu. | s2-block | -
-Confounded | bị lẫn vào nhau | Two effects always change together, so the data cannot tell them apart. | Hai hiệu ứng luôn thay đổi cùng nhau nên dữ liệu không tách ra được. | s8-block | confound(?:ed|ing|s)?
-Residual | phần dư | Data minus prediction: what the model did not explain. | Dữ liệu trừ dự đoán: phần mô hình chưa giải thích được. | reg-ls | residuals?
+Confounded | bị lẫn vào nhau | Two effects always change together, so the data can't tell them apart. | Hai hiệu ứng luôn thay đổi cùng nhau nên dữ liệu không tách ra được. | s8-block | confound(?:ed|ing|s)?
+Residual | phần dư | Data minus prediction: what the model didn't explain. | Dữ liệu trừ dự đoán: phần mô hình chưa giải thích được. | reg-ls | residuals?
 Least squares | bình phương tối thiểu | Choose the line with the smallest sum of squared residuals. | Chọn đường thẳng có tổng bình phương phần dư nhỏ nhất. | reg-ls | least squares
 Intercept | hệ số chặn | The prediction at $x=0$. | Giá trị dự đoán tại $x=0$. | reg-ls | intercepts?
 Degrees of freedom | bậc tự do | How many values can still move freely after some numbers were estimated from the data. | Số giá trị còn tự do sau khi đã ước lượng vài con số từ dữ liệu. | st-df | degrees? of freedom
 Standard error | sai số chuẩn | The typical distance between an estimate and the truth, if you repeated the whole experiment. | Khoảng cách điển hình giữa ước lượng và giá trị thật nếu lặp lại cả thí nghiệm. | reg-se | standard errors?
 Null hypothesis | giả thuyết không | The claim “there is no effect”. A test asks how well the data fit it. | Khẳng định “không có hiệu ứng nào”. Kiểm định hỏi dữ liệu khớp với nó tới đâu. | reg-t | null hypothes[ie]s
-p-value | giá trị p | How often chance alone gives a result at least as extreme as yours, if there is no effect. | Nếu không có hiệu ứng, riêng may rủi cho kết quả cực đoan ít nhất như của bạn thường tới mức nào. | reg-t | p-values?
+p-value | giá trị p | How often chance alone gives a result at least as extreme as yours, if there's no effect. | Nếu không có hiệu ứng, riêng may rủi cho kết quả cực đoan ít nhất như của bạn thường tới mức nào. | reg-t | p-values?
 Sum of squares | tổng bình phương | Squared distances added up. It measures variation. | Cộng các khoảng cách đã bình phương. Nó đo mức biến động. | reg-anova | sums? of squares
 Mean square | bình phương trung bình | A sum of squares divided by its degrees of freedom. | Tổng bình phương chia cho bậc tự do của nó. | reg-anova | mean squares?
 R squared | hệ số xác định | The share of the variation that the model explains, from 0 to 1. | Phần biến động mà mô hình giải thích được, từ 0 tới 1. | reg-anova | -
-Prediction interval | khoảng dự đoán | A range for **one new value**. It is always wider than the range for the mean. | Khoảng cho **một giá trị mới**. Nó luôn rộng hơn khoảng cho trung bình. | reg-pi | prediction intervals?
+Prediction interval | khoảng dự đoán | A range for **one new value**. It's always wider than the range for the mean. | Khoảng cho **một giá trị mới**. Nó luôn rộng hơn khoảng cho trung bình. | reg-pi | prediction intervals?
 Confidence interval | khoảng tin cậy | A range for the unknown true value. In 95% of all repeated samples such a range covers it. | Khoảng cho giá trị thật chưa biết. Lấy mẫu lại nhiều lần thì 95% các khoảng như vậy chứa nó. | reg-pi | confidence intervals?
 Predictor | biến dự đoán | An input column of the model, written $x$. | Một cột đầu vào của mô hình, ký hiệu $x$. | reg-mult | predictors?
 Collinear | cộng tuyến | Predictors that carry the same information. Their slopes become shaky. | Các biến mang cùng thông tin. Khi đó độ dốc của chúng không ổn định. | reg-mult | (?:multi)?collinear(?:ity)?
@@ -45,7 +45,7 @@ Free variable | ẩn tự do | An unknown whose column has no pivot. You may cho
 Linear combination | tổ hợp tuyến tính | Stretch some vectors, then add them. | Kéo giãn vài vector rồi cộng lại. | la-mix | linear combinations?
 Span | không gian sinh (span) | Everything you can reach by mixing the given vectors. | Mọi nơi tới được khi trộn các vector đã cho. | la-mix | span
 Linearly independent | độc lập tuyến tính | No vector of the set is a mix of the others. | Không vector nào là hỗn hợp của các vector còn lại. | la-collapse | (?:linearly )?independent
-Subspace | không gian con | A set that contains zero and that you cannot leave by adding or stretching. | Tập chứa vector 0, và cộng hay kéo giãn thế nào cũng không ra khỏi tập. | m2-sub | subspaces?
+Subspace | không gian con | A set that contains zero and that you can't leave by adding or stretching. | Tập chứa vector 0, và cộng hay kéo giãn thế nào cũng không ra khỏi tập. | m2-sub | subspaces?
 Basis | cơ sở | Vectors that reach the whole space, with none of them wasted. | Các vector đi tới được cả không gian mà không có cái nào thừa. | m2-basis | basis|bases
 Orthogonal complement | phần bù trực giao | All vectors that are perpendicular to a whole space. | Mọi vector vuông góc với cả một không gian. | m2-perp | orthogonal complements?
 Orthogonal | trực giao | Another word for perpendicular: the dot product is 0. | Cách gọi khác của vuông góc: tích vô hướng bằng 0. | la-dot | orthogonal(?! pairs)
@@ -57,7 +57,7 @@ Null space | không gian không (null space) | All $\mathbf x$ that $A$ sends to
 Rank | hạng | The number of pivots: how many directions survive. | Số pivot: còn lại bao nhiêu hướng. | m5-four | the rank
 Determinant | định thức | The factor by which areas (or volumes) grow. Zero means: flattened. | Hệ số phóng diện tích (hoặc thể tích). Bằng 0 nghĩa là bị ép dẹt. | la-det | determinants?
 Cofactor | phần bù đại số | A small determinant with a sign from the chessboard pattern. | Một định thức nhỏ kèm dấu theo kiểu bàn cờ. | m6-cofactor | cofactors?
-Eigenvector | vector riêng | A direction that $A$ only stretches and does not turn. | Hướng mà $A$ chỉ kéo giãn chứ không xoay. | m7-eig | eigenvectors?
+Eigenvector | vector riêng | A direction that $A$ only stretches and doesn't turn. | Hướng mà $A$ chỉ kéo giãn chứ không xoay. | m7-eig | eigenvectors?
 Eigenvalue | trị riêng | The stretch factor of an eigenvector. | Hệ số kéo giãn của một vector riêng. | m7-eig | eigenvalues?
 Characteristic polynomial | đa thức đặc trưng | $\det(A-\lambda I)$. Its roots are the eigenvalues. | $\det(A-\lambda I)$. Các nghiệm của nó là trị riêng. | m7-find | characteristic polynomials?
 Diagonalizable | chéo hóa được | There are enough eigenvectors for a basis, so $A=PDP^{-1}$. | Có đủ vector riêng để làm cơ sở, nên $A=PDP^{-1}$. | m7-diag | diagonalizable
@@ -70,7 +70,7 @@ Coordinates | tọa độ | How many steps of each basis vector lead to the poin
 Similar matrices | ma trận đồng dạng | The same motion, described in two different bases. | Cùng một phép biến hình, mô tả trong hai cơ sở khác nhau. | m9-similar | similar
 Adjacency matrix | ma trận kề | A table with a 1 where two vertices are joined. | Bảng có số 1 ở chỗ hai đỉnh nối với nhau. | m10-graph | adjacency matrix
 Steady state | trạng thái dừng | Shares that no longer change from step to step. | Các tỷ lệ không còn thay đổi qua từng bước. | m10-markov | steady states?
-Implication | phép kéo theo | “If $p$ then $q$”. It is false only when $p$ is true and $q$ is false. | “Nếu $p$ thì $q$”. Nó chỉ sai khi $p$ đúng mà $q$ sai. | d1-if | implications?
+Implication | phép kéo theo | “If $p$ then $q$”. It's false only when $p$ is true and $q$ is false. | “Nếu $p$ thì $q$”. Nó chỉ sai khi $p$ đúng mà $q$ sai. | d1-if | implications?
 Contrapositive | mệnh đề phản đảo | “If not $q$ then not $p$”. Always the same truth value as “if $p$ then $q$”. | “Nếu không $q$ thì không $p$”. Luôn cùng giá trị với “nếu $p$ thì $q$”. | d1-if | contrapositive
 Converse | mệnh đề đảo | “If $q$ then $p$”. A different statement, it may be false. | “Nếu $q$ thì $p$”. Đây là một mệnh đề khác, có thể sai. | d1-if | converse
 Tautology | hằng đúng | A formula that is true in every row of its truth table. | Công thức đúng ở mọi dòng của bảng chân trị. | d1-laws | tautolog(?:y|ies)
@@ -123,11 +123,11 @@ Correlation | tương quan | How well a straight line describes two columns, fro
 Covariance | hiệp phương sai | Do two columns move together? The sign gives the direction. | Hai cột có thay đổi cùng nhau không? Dấu cho biết chiều. | st-corr | covariances?
 Central limit theorem | định lý giới hạn trung tâm | Means of many values follow a bell curve, whatever the data look like. | Trung bình của nhiều giá trị có hình chuông, dữ liệu trông thế nào cũng vậy. | st-clt | central limit theorem
 Imputation | điền giá trị thiếu | Filling gaps with a reasonable value. | Điền chỗ trống bằng một giá trị hợp lý. | cl-missing | imput(?:e|ed|ing|ation)
-Leakage | rò rỉ dữ liệu | The model sees something in training that it will not have in real use. | Khi huấn luyện, mô hình thấy thứ mà lúc dùng thật sẽ không có. | cl-leak | leakage|leaks?
+Leakage | rò rỉ dữ liệu | The model sees something in training that it won't have in real use. | Khi huấn luyện, mô hình thấy thứ mà lúc dùng thật sẽ không có. | cl-leak | leakage|leaks?
 Long table | bảng dài | One row for each single measurement. | Mỗi phép đo một dòng. | pd-reshape | -
 Key | khóa | The column that tells which rows belong together. | Cột cho biết những dòng nào thuộc về nhau. | pd-merge | -
 Histogram | biểu đồ tần số | Counts how many values fall into each interval. | Đếm số giá trị rơi vào mỗi khoảng. | viz-hist | histograms?
-Cosine similarity | độ tương tự cosine | The cosine of the angle between two rows. The length does not matter. | Cosine của góc giữa hai dòng. Độ dài không quan trọng. | st-dist | cosine similarity
+Cosine similarity | độ tương tự cosine | The cosine of the angle between two rows. The length doesn't matter. | Cosine của góc giữa hai dòng. Độ dài không quan trọng. | st-dist | cosine similarity
 Cost function | hàm mất mát | One number that says how bad the predictions are. | Một con số cho biết dự đoán tệ tới mức nào. | ml-cost | cost functions?
 Gradient | gradient | The direction in which the cost grows fastest. We walk the other way. | Hướng làm chi phí tăng nhanh nhất. Ta đi ngược lại. | ml-gd | gradients?
 Learning rate | tốc độ học | How long each step is. Too large and it jumps out of the valley. | Độ dài mỗi bước. Quá lớn thì nhảy ra khỏi thung lũng. | ml-gd | learning rates?
@@ -145,7 +145,7 @@ Principal component | thành phần chính | A new axis along which the data spr
 Moving average | trung bình trượt | The mean of a window that slides along the series. | Trung bình của một cửa sổ trượt dọc chuỗi. | ts-trend | moving averages?
 Autocorrelation | tự tương quan | The correlation of a series with its own past. | Tương quan của chuỗi với chính quá khứ của nó. | ts-acf | autocorrelations?
 Lag | độ trễ | How many steps back you compare. | So với bao nhiêu bước trước đó. | ts-acf | lags?
-NULL | NULL | SQL's sign for “unknown”. It is not 0, and `= NULL` never matches. | Ký hiệu “không biết” của SQL. Nó không phải số 0, và `= NULL` không bao giờ khớp. | sql-query | -
+NULL | NULL | SQL's sign for “unknown”. It isn't 0, and `= NULL` never matches. | Ký hiệu “không biết” của SQL. Nó không phải số 0, và `= NULL` không bao giờ khớp. | sql-query | -
 Baseline | mốc so sánh | The simplest guess, such as always the mean. A model must beat it. | Cách đoán đơn giản nhất, ví dụ luôn đoán trung bình. Mô hình phải thắng nó. | c1-fit | baselines?
 z-score | điểm z | How many standard deviations a value lies above the mean. | Một giá trị nằm trên trung bình bao nhiêu độ lệch chuẩn. | c3-norm | z-scores?
 Standard deviation | độ lệch chuẩn | The typical distance of one value from the mean. | Khoảng cách điển hình của một giá trị tới trung bình. | c3-norm | standard deviations?

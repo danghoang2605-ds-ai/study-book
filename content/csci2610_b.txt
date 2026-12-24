@@ -13,7 +13,7 @@ Before you count anything, ask four questions.
 ~| có được lặp không? | chọn cột bên dưới |
 | $r$ from $n$ | no repetition | repetition |
 | order matters: a **permutation** | $P(n,r)=\frac{n!}{(n-r)!}$ | $n^r$ |
-| order does not: a **combination** | $\binom nr=\frac{n!}{r!\,(n-r)!}$ | $\binom{n+r-1}{r}$ |
+| order doesn't: a **combination** | $\binom nr=\frac{n!}{r!\,(n-r)!}$ | $\binom{n+r-1}{r}$ |
 ~| chọn $r$ từ $n$ | không lặp | được lặp |
 ~| có kể thứ tự: **hoán vị, chỉnh hợp** |  |  |
 ~| không kể thứ tự: **tổ hợp** |  |  |
@@ -265,7 +265,7 @@ $$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY
 ?? A die is rolled 12 times. What is the expected number of **different** faces that appear?
 ~ Gieo xúc xắc 12 lần. Kỳ vọng số mặt **khác nhau** xuất hiện là bao nhiêu?
 = expected number ~ kỳ vọng | 5.327 | 6*(1-(5/6)**12)
-! Let $X_i=1$ if face $i$ appears at least once: $P=1-(\frac56)^{12}=0.888$. Add six of them: $5.33$. The $X_i$ are dependent, but that does not matter.
+! Let $X_i=1$ if face $i$ appears at least once: $P=1-(\frac56)^{12}=0.888$. Add six of them: $5.33$. The $X_i$ are dependent, but that doesn't matter.
 ~ Đặt $X_i=1$ nếu mặt $i$ xuất hiện ít nhất một lần: $P=1-(\frac56)^{12}=0.888$. Cộng sáu biến: $5.33$. Các $X_i$ phụ thuộc nhau, nhưng không sao.
 ?? A fair coin is flipped 3 times. $E$: the first flip is heads. $F$: exactly two heads. Are they independent? Give $P(E\cap F)$ and $P(E)P(F)$.
 ~ Tung đồng xu công bằng 3 lần. $E$: lần đầu ngửa. $F$: có đúng hai lần ngửa. Chúng độc lập không? Cho $P(E\cap F)$ và $P(E)P(F)$.
@@ -343,7 +343,7 @@ $$f(n)=a\,f(n/b)+c\,n^d$$
 @ok Math.round(v.a)===Math.round(v.b)**Math.round(v.d)&&Math.round(v.d)===1 ;; {a:2,b:2,d:1}
 >g With linear work ($d=1$), make every level cost the same.
 ~ Với công việc tuyến tính ($d=1$), làm cho mọi tầng tốn như nhau.
->w That is merge sort: 2 halves and linear merging, $O(n\log n)$. Binary search has $a=1,b=2,d=0$: also equal levels, $O(\log n)$.
+>w That's merge sort: 2 halves and linear merging, $O(n\log n)$. Binary search has $a=1,b=2,d=0$: also equal levels, $O(\log n)$.
 ~ Đó là merge sort: 2 nửa và trộn tuyến tính, $O(n\log n)$. Tìm kiếm nhị phân có $a=1,b=2,d=0$: các tầng cũng bằng nhau, $O(\log n)$.
 
 ## d8-ie | Inclusion–exclusion repairs double counting | Bao hàm–loại trừ sửa lỗi đếm trùng
@@ -512,7 +512,7 @@ A **relation** on $A$ is a list of pairs. Draw each pair $(a,b)$, written $aRb$,
 @ok Math.round(v.i)===6 ;; {i:6}
 >g Tap a second maximal element. (12 is one.)
 ~ Bấm vào một phần tử tối đại khác. (12 là một cái.)
->w 10 has nothing above it, and 12 does not either. So there are two maximal elements and no greatest one.
+>w 10 has nothing above it, and 12 doesn't either. So there are two maximal elements and no greatest one.
 ~ Không có gì ở trên 10, và 12 cũng vậy. Vậy có hai phần tử tối đại và không có phần tử lớn nhất.
 
 ## d9-prac | Practice | Luyện tập
@@ -522,7 +522,7 @@ A **relation** on $A$ is a list of pairs. Draw each pair $(a,b)$, written $aRb$,
 + reflexive, symmetric, not transitive ~ phản xạ, đối xứng, không bắc cầu
 - reflexive, antisymmetric, transitive ~ phản xạ, phản đối xứng, bắc cầu
 - symmetric only ~ chỉ đối xứng
-! $0R1$ and $1R2$, but $|0-2|=2>1$. “Close to” is not an equivalence relation, small steps add up.
+! $0R1$ and $1R2$, but $|0-2|=2>1$. “Close to” isn't an equivalence relation, small steps add up.
 ~ $0R1$ và $1R2$, nhưng $|0-2|=2>1$. “Gần nhau” không phải quan hệ tương đương, vì các bước nhỏ cộng dồn lại.
 ?? How many relations on a set with 4 elements are both reflexive and symmetric?
 ~ Trên tập 4 phần tử có bao nhiêu quan hệ vừa phản xạ vừa đối xứng?

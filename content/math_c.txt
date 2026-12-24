@@ -83,7 +83,7 @@ Ask where $(1,0)$ and $(0,1)$ land, write the answers as columns, and you have t
 ~ Nó có tuyến tính không đã? $T(x,y)=(x+1,y)$ thì không, vì nó dời $\mathbf 0$. $T(x,y)=(xy,y)$ cũng không: gấp đôi đầu vào thì thành phần đầu gấp 4.
 @fig warp {o:{M:[['stretch',[2,0],[0,1]],['reflect',[0,1],[1,0]],['shear',[1,0],[1,1]],['project',[1,0],[0,0]],['quarter turn',[0,1],[-1,0]]]},v:{k:0,t:1},drag:[],ctl:[['k','motion',0,4,1,['stretch','reflect','shear','project','quarter turn']],['t','before, after',0,1,.01]],eq:v=>{const M=[[[2,0],[0,1]],[[0,1],[1,0]],[[1,1],[0,1]],[[1,0],[0,0]],[[0,-1],[1,0]]][Math.round(v.k)];return R`A=${mat(M)}\qquad\det A=${M[0][0]*M[1][1]-M[0][1]*M[1][0]}`}}
 @ok Math.round(v.k)===3&&v.t>.98 ;; {k:3,t:1}
->g Four of these motions can be undone. Find the one that cannot.
+>g Four of these motions can be undone. Find the one that can't.
 ~ Bốn chuyển động ở đây có thể đảo ngược. Tìm cái không thể.
 >w The projection. Every point $(x,y)$ lands on $(x,0)$, so the height is lost for ever. One column is $\mathbf 0$: only one pivot, no inverse.
 ~ Phép chiếu. Mọi điểm $(x,y)$ rơi vào $(x,0)$, nên chiều cao mất hẳn. Một cột là $\mathbf 0$: chỉ có một pivot, không có nghịch đảo.
@@ -106,7 +106,7 @@ For a square matrix these are all the same statement. Check the easiest one and 
 >h Not square? Ask two questions ~ Không vuông? Hỏi hai câu
 | Rank $r$ of an $m\times n$ matrix | Then a solution |
 | $r=m$, pivot in every row | **exists** for every $\mathbf b$ |
-| $r=n$, pivot in every column | is **unique**, if there is one |
+| $r=n$, pivot in every column | is **unique**, if there's one |
 ~| Hạng $r$ của ma trận $m\times n$ | Khi đó nghiệm |
 ~| $r=m$, dòng nào cũng có pivot | **tồn tại** với mọi $\mathbf b$ |
 ~| $r=n$, cột nào cũng có pivot | **duy nhất**, nếu có |
@@ -119,7 +119,7 @@ For a square matrix these are all the same statement. Check the easiest one and 
 @ok (q=>q.r===q.k&&q.r<q.m)(SCENES.dims.q(v)) ;; {m:5,n:2,r:2}
 >g Choose sizes so that the answer is “none or exactly one”.
 ~ Chọn kích thước sao cho câu trả lời là “không có hoặc đúng một”.
->w More equations than unknowns, and a pivot in every column. That is a regression: 5 data points, 2 coefficients. Usually no exact solution, so least squares takes over.
+>w More equations than unknowns, and a pivot in every column. That's a regression: 5 data points, 2 coefficients. Usually no exact solution, so least squares takes over.
 ~ Nhiều phương trình hơn ẩn, và mỗi cột có pivot. Đó chính là hồi quy: 5 điểm dữ liệu, 2 hệ số. Thường không có nghiệm đúng, nên bình phương tối thiểu vào cuộc.
 
 ## m6-cofactor | Cofactor expansion: three small determinants | Khai triển theo phần bù đại số: ba định thức nhỏ
@@ -279,7 +279,7 @@ $$P=A(A^TA)^{-1}A^T,\qquad\text{for a line: }P=\frac{\mathbf a\mathbf a^T}{\math
 @ok v.t>.98 ;; {t:1}
 >g Apply $P$. Where does the whole plane land?
 ~ Áp dụng $P$. Cả mặt phẳng rơi vào đâu?
->w On the line through $(2,1)$. Points of that line do not move at all, and everything else falls straight down onto it.
+>w On the line through $(2,1)$. Points of that line don't move at all, and everything else falls straight down onto it.
 ~ Trên đường thẳng qua $(2,1)$. Các điểm của đường đó không hề nhúc nhích, mọi thứ khác rơi vuông góc xuống nó.
 
 ## m8-fit | Fit a curve: only the columns change | Khớp một đường cong: chỉ các cột thay đổi
@@ -402,7 +402,7 @@ $$\sum_k a_{ik}a_{kj}$$
 @ok [0,1,2,3].reduce((s,i)=>s+Math.round(v.m[i])*Math.round(v.m[i*4+3]),0)===2 ;; {m:[0,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0]}
 >g Add arrows until there are exactly two walks of two steps from 1 to 4.
 ~ Thêm mũi tên cho tới khi có đúng hai đường đi hai bước từ 1 tới 4.
->w For example $1\to3\to4$ next to $1\to2\to4$. A direct arrow $1\to4$ does not count: that is one step.
+>w For example $1\to3\to4$ next to $1\to2\to4$. A direct arrow $1\to4$ doesn't count: that is one step.
 ~ Ví dụ $1\to3\to4$ bên cạnh $1\to2\to4$. Mũi tên trực tiếp $1\to4$ không tính: đó là một bước.
 
 ## m10-page | PageRank: importance is an eigenvector | PageRank: độ quan trọng là một vector riêng

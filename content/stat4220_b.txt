@@ -29,7 +29,7 @@ Two nuisances at once, say days and drivers. Put days in the rows, drivers in th
 @ok SCENES.latin.good(v.g,4) ;; {g:[1,2,3,4,2,1,4,3,3,4,1,2,4,3,2,1]}
 >g Complete the square. Tap an open cell to change its letter.
 ~ Điền cho đủ hình vuông. Bấm vào ô trống để đổi chữ.
->w $k^2=16$ runs do the work of a $4\times4\times4$ layout with 64 runs. The price: you must assume that days, drivers and treatments do not interact.
+>w $k^2=16$ runs do the work of a $4\times4\times4$ layout with 64 runs. The price: you must assume that days, drivers and treatments don't interact.
 ~ $k^2=16$ lần chạy làm thay việc của bố trí $4\times4\times4$ với 64 lần. Cái giá: phải giả định ngày, tài xế và treatment không tương tác.
 
 ## s6-table | Three sums of squares of the same kind | Ba tổng bình phương cùng một kiểu
@@ -227,7 +227,7 @@ $$Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k
 - Because $\sum\tau_j=0$ is an assumption about the truth. ~ Vì $\sum\tau_j=0$ là giả định về giá trị thật.
 + All treatment totals add up to $\sum y$, and all block means, each used $k$ times, also add up to $\sum y$. ~ Tổng mọi treatment cộng lại là $\sum y$, và các trung bình block, mỗi cái dùng $k$ lần, cũng cộng lại là $\sum y$.
 - Because the design is balanced. ~ Vì thiết kế cân bằng.
-- It is only approximately 0. ~ Nó chỉ xấp xỉ 0.
+- It's only approximately 0. ~ Nó chỉ xấp xỉ 0.
 ! Each block mean is subtracted once for every treatment in the block, so $k$ times, and $k\cdot\bar y_{\text{block}}$ is the block total. So the sum is $\sum y-\sum y=0$, whether the design is balanced or not.
 ~ Mỗi trung bình block bị trừ một lần cho mỗi treatment trong block, tức $k$ lần, và $k\cdot\bar y_{\text{block}}$ chính là tổng block. Vậy tổng là $\sum y-\sum y=0$, dù thiết kế có cân bằng hay không.
 
@@ -453,7 +453,7 @@ $$\text{estimate}=AB+CD$$
 @ok ['AB','CD'].includes(o.cols[Math.round(v.c)]) ;; {c:4}
 >g Tap the columns until you find the twin of $AB$.
 ~ Bấm vào các cột tới khi tìm được cột sinh đôi của $AB$.
->w $AB=CD$. If this estimate is large, the data cannot say which of the two did it. Experience (hierarchy, heredity) or extra runs must decide.
+>w $AB=CD$. If this estimate is large, the data can't say which of the two did it. Experience (hierarchy, heredity) or extra runs must decide.
 ~ $AB=CD$. Nếu ước lượng này lớn, dữ liệu không nói được cái nào trong hai gây ra. Phải dựa vào kinh nghiệm (hierarchy, heredity) hoặc chạy thêm.
 
 ## s9-words | Word algebra finds every alias | Đại số từ tìm ra mọi alias
@@ -562,7 +562,7 @@ $$\begin{aligned}D&=\tfrac12\big[(D+AB)+(D-AB)\big]\\AB&=\tfrac12\big[(D+AB)-(D-
 @ok v.f>.5 ;; {f:1}
 >g Four runs with $D=AB$, so $I=ABD$, an odd word. Add the mirror half and compare the columns $D$ and $AB$.
 ~ Bốn lần chạy với $D=AB$, tức là $I=ABD$, một từ lẻ. Thêm nửa đảo dấu rồi so cột $D$ với cột $AB$.
->w In the mirror half $D$ changes its sign, but $AB$ does not: minus times minus is plus. Equal in four runs, opposite in the other four, so the data can now tell them apart.
+>w In the mirror half $D$ changes its sign, but $AB$ doesn't: minus times minus is plus. Equal in four runs, opposite in the other four, so the data can now tell them apart.
 ~ Ở nửa đảo dấu, $D$ đổi dấu còn $AB$ thì không: trừ nhân trừ là cộng. Bốn lần chạy giống nhau, bốn lần kia ngược nhau, nên giờ dữ liệu phân biệt được hai hiệu ứng.
 
 ## s9-prac | Practice | Luyện tập
@@ -583,7 +583,7 @@ $$\begin{aligned}D&=\tfrac12\big[(D+AB)+(D-AB)\big]\\AB&=\tfrac12\big[(D+AB)-(D-
 ~ Thí nghiệm $2^{3-1}$ với $I=ABC$ ước lượng $A+BC=8$. Nửa fold-over ($I=-ABC$) ước lượng $A-BC=2$. Tìm $A$ và $BC$.
 = $A=$ | 5 | (8+2)/2
 = $BC=$ | 3 | (8-2)/2
-! Add the two: $2A=10$. Subtract: $2BC=6$. That is exactly what combining the halves into the full $2^3$ does.
+! Add the two: $2A=10$. Subtract: $2BC=6$. That's exactly what combining the halves into the full $2^3$ does.
 ~ Cộng hai cái: $2A=10$. Trừ: $2BC=6$. Đó đúng là điều xảy ra khi ghép hai nửa thành $2^3$ đầy đủ.
 
 ## s10-model | Two kinds of error live at two levels | Hai loại sai số nằm ở hai tầng

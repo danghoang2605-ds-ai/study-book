@@ -73,7 +73,7 @@ $\operatorname{Nul}(A)$ is everything $A$ sends to $\mathbf 0$. If there's more 
 @ok v.t>.99 ;; {t:1}
 >g Apply $A$ and watch the plane collapse.
 ~ Áp dụng $A$ và xem mặt phẳng sụp xuống.
->w Two dimensions went in, one came out. One dimension was lost, and that is the null space.
+>w Two dimensions went in, one came out. One dimension was lost, and that's the null space.
 ~ Hai chiều đi vào, một chiều đi ra. Một chiều bị mất, đó chính là không gian không (null space).
 
 ## m5-four | One number, the rank, gives four dimensions | Một con số, hạng, cho cả bốn số chiều
@@ -168,9 +168,9 @@ An intercept and a 0/1 column for all three brands is one column too many. The b
 ?? A regression uses an intercept, temperature in °C and temperature in °F. What happens?
 ~ Một hồi quy dùng hệ số chặn, nhiệt độ theo °C và nhiệt độ theo °F. Điều gì xảy ra?
 - The fit is wrong, because the units are mixed. ~ Mô hình sai vì trộn đơn vị.
-+ The predictions are fine, but the coefficients are not unique. ~ Dự đoán vẫn tốt, nhưng các hệ số không duy nhất.
++ The predictions are fine, but the coefficients aren't unique. ~ Dự đoán vẫn tốt, nhưng các hệ số không duy nhất.
 - Both the predictions and the coefficients are unique. ~ Cả dự đoán lẫn hệ số đều duy nhất.
-- There is no best fit. ~ Không có mô hình khớp tốt nhất.
+- There's no best fit. ~ Không có mô hình khớp tốt nhất.
 ! $F=32\cdot\one+1.8\,C$ is a mixture of two other columns, so the rank is 2. The sheet, and the closest point on it, are the same as without $F$. Only the recipe is ambiguous, and R reports `NA`.
 ~ $F=32\cdot\one+1.8\,C$ là hỗn hợp của hai cột kia, nên hạng là 2. Tấm phẳng và điểm gần nhất trên đó vẫn như khi không có $F$. Chỉ công thức pha là không xác định, và R báo `NA`.
 
@@ -601,8 +601,8 @@ $$\mathbf w_3=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf w_1}{\mathbf w_1\cdot\ma
 ?? A student projects $\mathbf b=(2,3)$ onto the plane $\mathbb R^2$ with the basis $(1,0),(1,1)$ by adding two projections and gets $(2,0)+(2.5,2.5)=(4.5,2.5)$. What went wrong?
 ~ Một bạn chiếu $\mathbf b=(2,3)$ lên $\mathbb R^2$ với cơ sở $(1,0),(1,1)$ bằng cách cộng hai hình chiếu và được $(4.5,2.5)$. Sai ở đâu?
 - One of the two projections is computed wrongly. ~ Một trong hai hình chiếu tính sai.
-+ The basis is not perpendicular, so shared parts are counted twice. ~ Cơ sở không vuông góc, nên phần chung bị tính hai lần.
-- You cannot project onto the whole plane. ~ Không thể chiếu lên cả mặt phẳng.
++ The basis isn't perpendicular, so shared parts are counted twice. ~ Cơ sở không vuông góc, nên phần chung bị tính hai lần.
+- You can't project onto the whole plane. ~ Không thể chiếu lên cả mặt phẳng.
 - The vectors must have length 1. ~ Các vector phải có độ dài 1.
 ! $\mathbf b$ is already in $\mathbb R^2$, so its projection must be $\mathbf b$ itself. $(1,0)\cdot(1,1)=1\ne0$, so the first shadow is contained again in the second. Straighten the basis with Gram–Schmidt first: $(1,0),(0,1)$ gives $(2,0)+(0,3)$.
 ~ $\mathbf b$ đã nằm trong $\mathbb R^2$ nên hình chiếu phải là chính nó. $(1,0)\cdot(1,1)=1\ne0$, nên bóng thứ nhất lại nằm trong bóng thứ hai. Nắn cơ sở bằng Gram–Schmidt trước: $(1,0),(0,1)$ cho $(2,0)+(0,3)$.
@@ -667,13 +667,13 @@ The same motion can look messy in one basis and simple in another. $A$ and $B=P^
 ~ $P_{\mathcal B}=\begin{bmatrix}1&3\\2&5\end{bmatrix}$ có định thức $-1$, nên $P_{\mathcal B}^{-1}=\begin{bmatrix}-5&3\\2&-1\end{bmatrix}$ và $P_{\mathcal B}^{-1}(4,5)=(-20+15,\,8-5)=(-5,3)$.
 ! Check: $-5(1,2)+3(3,5)=(4,5)$.
 ~ Kiểm tra: $-5(1,2)+3(3,5)=(4,5)$.
-?? Which pair **cannot** be similar?
+?? Which pair **can't** be similar?
 ~ Cặp nào **không thể** đồng dạng?
 - $\begin{bmatrix}1&5\\0&2\end{bmatrix}$ and $\begin{bmatrix}2&0\\0&1\end{bmatrix}$
 + $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ and $\begin{bmatrix}3&1\\0&2\end{bmatrix}$
 - $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ and $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$
 - $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ and $\begin{bmatrix}5&0\\0&2\end{bmatrix}$
-! Compare trace and determinant. The second pair has traces 4 and 5, so they cannot be the same motion. In the others both numbers agree and the eigenvalues are different, so both matrices are similar to the same diagonal matrix.
+! Compare trace and determinant. The second pair has traces 4 and 5, so they can't be the same motion. In the others both numbers agree and the eigenvalues are different, so both matrices are similar to the same diagonal matrix.
 ~ So sánh vết và định thức. Cặp thứ hai có vết 4 và 5, nên không thể là cùng một phép biến hình. Các cặp khác khớp cả hai số và có hai trị riêng khác nhau, nên cùng đồng dạng với một ma trận chéo.
 ?? Find the matrix of the projection onto the line spanned by $(3,1)$. Give its first row.
 ~ Tìm ma trận của phép chiếu lên đường sinh bởi $(3,1)$. Nhập dòng đầu.
@@ -807,7 +807,7 @@ $$\begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmat
 @ok v.t>2.97 ;; {t:3}
 >g Turn the F about the gold point. Move through the three stages.
 ~ Quay chữ F quanh điểm vàng. Đi qua cả ba giai đoạn.
->w At the end the gold point is back where it started. It is the only point that did not move: the center of the turn.
+>w At the end the gold point is back where it started. It's the only point that didn't move: the center of the turn.
 ~ Cuối cùng điểm vàng về đúng chỗ cũ. Nó là điểm duy nhất không bị dời: tâm của phép quay.
 
 ## m10-prac | Practice | Luyện tập

@@ -179,6 +179,6 @@ $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigm
 @ok v.e<.01&&v.p>0 ;; {e:0,p:2}
 >g When does it not matter how the 24 plants are divided into pots?
 ~ Khi nào thì chia 24 cây vào các chậu ra sao cũng như nhau?
->w Only if the pots do not differ at all, $\sigma_\epsilon^2=0$. In every other case more pots with fewer plants win.
+>w Only if the pots don't differ at all, $\sigma_\epsilon^2=0$. In every other case more pots with fewer plants win.
 ~ Chỉ khi các chậu hoàn toàn không khác nhau, $\sigma_\epsilon^2=0$. Mọi trường hợp khác thì nhiều chậu với ít cây hơn sẽ thắng.
 

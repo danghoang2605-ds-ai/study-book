@@ -5,7 +5,7 @@ A crash prints a traceback. Read it from the bottom: the last line says what, th
 | `NameError` | a typing mistake, or a cell you skipped |
 | `TypeError` | wrong kind of value, such as text plus number |
 | `ValueError` | right kind, impossible value: `int("12a")` |
-| `KeyError` | this key or column name does not exist |
+| `KeyError` | this key or column name doesn't exist |
 | `IndexError` | position beyond the end of the list |
 | `AttributeError` | this object has no such method, often it is `None` |
 ~| Lỗi | Thường có nghĩa |
@@ -174,7 +174,7 @@ df = df.drop_duplicates()
 >h Keep a list ~ Ghi lại
 - `errors="coerce"` turns whatever isn't a number into `NaN`. Count before and after: how many did you lose, and which?
 ~ `errors="coerce"` biến thứ không phải số thành `NaN`. Đếm trước và sau: mất bao nhiêu, là những cái nào?
->trap Two equal rows are not always a double. Two customers may buy the same thing. Use an id: `duplicated(subset=["order_id"])`.
+>trap Two equal rows aren't always a double. Two customers may buy the same thing. Use an id: `duplicated(subset=["order_id"])`.
 ~ Hai dòng giống nhau không phải lúc nào cũng là trùng. Hai khách có thể mua cùng một thứ. Hãy dùng id: `duplicated(subset=["order_id"])`.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value: count what you lose}`,R`-4\text{ cups is impossible: missing, not }0`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
 @ok Math.round(v.k)===4 ;; {k:4}
@@ -360,7 +360,7 @@ Three numbers from the output are enough.
 @ok Math.round(v.i)===4 ;; {i:4}
 >g Find the number that tells you how far a typical point lies from the line.
 ~ Tìm con số cho biết một điểm điển hình nằm cách đường thẳng bao xa.
->w $\hat\sigma=0.7958$. All standard errors in the table are this number divided by a root, so it is the first thing a better experiment makes smaller.
+>w $\hat\sigma=0.7958$. All standard errors in the table are this number divided by a root, so it's the first thing a better experiment makes smaller.
 ~ $\hat\sigma=0.7958$. Mọi sai số chuẩn trong bảng đều là số này chia cho một căn, nên đó là thứ đầu tiên mà một thí nghiệm tốt hơn làm nhỏ đi.
 
 ## reg-pi | Two bands: where is the line, and where is the next point? | Hai dải: đường thẳng ở đâu, và điểm tiếp theo ở đâu?

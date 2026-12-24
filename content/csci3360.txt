@@ -104,7 +104,7 @@ The linear algebra of this course is one short line each in NumPy.
 | solve $A\mathbf x=\mathbf b$ | `np.linalg.solve(A, b)` | which mix gives $\mathbf b$? |
 | rank | `np.linalg.matrix_rank(X)` | is a column wasted? |
 | least squares | `np.linalg.lstsq(X, y)[0]` | the closest mix |
-| eigenvectors | `np.linalg.eigh(S)` | directions that do not turn (symmetric $S$) |
+| eigenvectors | `np.linalg.eigh(S)` | directions that don't turn (symmetric $S$) |
 ~| Toán | NumPy | Câu hỏi nó trả lời |
 ~|  |  | hai mũi tên có cùng hướng không? |
 ~|  |  | dài bao nhiêu? |
@@ -200,7 +200,7 @@ from scipy.stats import norm
 @ok near(v.c,1.96) ;; {c:1.96}
 >g Find the $z$ that leaves exactly 5% in the two tails together.
 ~ Tìm $z$ để hai đuôi cộng lại đúng 5%.
->w 1.96. That is where the “about 2 standard errors” of every 95% interval comes from.
+>w 1.96. That's where the “about 2 standard errors” of every 95% interval comes from.
 ~ 1.96. Đó là nguồn gốc của “khoảng 2 sai số chuẩn” trong mọi khoảng tin cậy 95%.
 
 ## c3-prac | Practice | Luyện tập
@@ -434,7 +434,7 @@ Scramble one column on purpose. If the model gets much worse, it was relying on 
 ~ Giá trị train của một cột: 2, 4, 6, 8. Một giá trị test là 11. Chuẩn hóa nó bằng các con số của train (độ lệch chuẩn dùng $n-1$).
 = $z=$ | 2.32 | (11-5)/np.std([2,4,6,8],ddof=1) | .02
 = min-max | 1.5 | (11-2)/6
-! Mean 5, sd $\sqrt{20/3}=2.58$: $z=2.32$. Min-max gives 1.5, outside $[0,1]$. That is fine: a test value may be larger than everything seen before.
+! Mean 5, sd $\sqrt{20/3}=2.58$: $z=2.32$. Min-max gives 1.5, outside $[0,1]$. That's fine: a test value may be larger than everything seen before.
 ~ Trung bình 5, độ lệch chuẩn $\sqrt{20/3}=2.58$: $z=2.32$. Min-max cho 1.5, ngoài $[0,1]$. Không sao: giá trị test có thể lớn hơn mọi thứ đã thấy.
 ?? Which step leaks information?
 ~ Bước nào làm rò rỉ thông tin?
@@ -504,7 +504,7 @@ Truth $f=50$, model $\hat f=48$, noise variance 9.
 @ok v.h<.05&&v.s>=.9 ;; {h:0,s:1.5}
 >g Make the model perfect, but keep some noise. How small can the error get?
 ~ Làm cho mô hình hoàn hảo nhưng vẫn giữ nhiễu. Sai số nhỏ nhất được bao nhiêu?
->w It stops at $\sigma^2$. If your error is already near that level, a better algorithm will not help. Better features might.
+>w It stops at $\sigma^2$. If your error is already near that level, a better algorithm won't help. Better features might.
 ~ Nó dừng ở $\sigma^2$. Nếu sai số của bạn đã gần mức đó thì thuật toán tốt hơn cũng không giúp được. Đặc trưng tốt hơn thì có thể.
 
 ## c7-knn | KNN: ask the nearest neighbors | KNN: hỏi những người hàng xóm gần nhất
@@ -608,7 +608,7 @@ $$D=0:\ \hat y=b_0+b_1x,\qquad D=1:\ \hat y=(b_0+b_2)+(b_1+b_3)x$$
 @ok near(v.b+3*v.c,0)&&v.c<=-2 ;; {b:12,c:-4}
 >g Session helps beginners but not experts: let the lines cross at 3 hours, with $b_3\le-2$.
 ~ Buổi ôn giúp người mới nhưng không giúp người giỏi: cho hai đường cắt nhau ở 3 giờ, với $b_3\le-2$.
->w The gap at $x$ is $b_2+b_3x$. It is 0 at $x=-b_2/b_3$, for example $12/4=3$.
+>w The gap at $x$ is $b_2+b_3x$. It's 0 at $x=-b_2/b_3$, for example $12/4=3$.
 ~ Khoảng cách tại $x$ là $b_2+b_3x$. Nó bằng 0 tại $x=-b_2/b_3$, ví dụ $12/4=3$.
 
 ## c8-prac | Practice | Luyện tập
@@ -627,7 +627,7 @@ $$D=0:\ \hat y=b_0+b_1x,\qquad D=1:\ \hat y=(b_0+b_2)+(b_1+b_3)x$$
 ~ Thêm 10 cột ngẫu nhiên làm $R^2$ tăng từ 0.50 lên 0.62 với $n=40$, ban đầu $p=2$. So sánh $R^2$ hiệu chỉnh $=1-(1-R^2)\frac{n-1}{n-p-1}$.
 = before ~ trước | 0.473 | 1-.5*39/37
 = after ~ sau | 0.451 | 1-.38*39/27
-! $1-0.5\cdot\frac{39}{37}=0.473$ and $1-0.38\cdot\frac{39}{27}=0.451$. The adjusted value falls: the new columns are not worth their price.
+! $1-0.5\cdot\frac{39}{37}=0.473$ and $1-0.38\cdot\frac{39}{27}=0.451$. The adjusted value falls: the new columns aren't worth their price.
 ~ $1-0.5\cdot\frac{39}{37}=0.473$ và $1-0.38\cdot\frac{39}{27}=0.451$. Giá trị hiệu chỉnh giảm: các cột mới không đáng giá.
 
 ## c9-like | Maximum likelihood: which parameter makes the data least surprising? | Hợp lý cực đại: tham số nào làm dữ liệu ít bất ngờ nhất?

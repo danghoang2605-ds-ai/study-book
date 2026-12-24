@@ -66,7 +66,7 @@ rng.normal(14, 4, 5)    # 5 random days
 @ok SCENES.map.is(v,o).i ;; {m:[0,2,3]}
 >g Make this function one-to-one: no two temperatures with the same sales.
 ~ Làm cho hàm này là đơn ánh: không có hai nhiệt độ cho cùng số ly.
->w Every input has exactly one arrow, so it is a function. A relation could start two arrows at the same 60.
+>w Every input has exactly one arrow, so it's a function. A relation could start two arrows at the same 60.
 ~ Mỗi đầu vào có đúng một mũi tên, nên đây là hàm số. Một quan hệ thì có thể có hai mũi tên xuất phát từ cùng số 60.
 
 ## p2-sim | Too hard to compute? Play the game many times | Khó tính quá? Chơi thử thật nhiều lần
@@ -127,7 +127,7 @@ print(x, y)
 = $p=$ | 0.2 | sum(sum(c)<=23 for c in itertools.combinations([12,15,20,9,14],2))/10
 ! There are $\binom52=10$ ways. The gap is at least as large as the real one exactly when the rainy sum is at most 23: $\{9,12\}$ and $\{9,14\}$. So $p=2/10=0.2$.
 ~ Có $\binom52=10$ cách. Chênh lệch ít nhất bằng chênh lệch thật đúng khi tổng ngày mưa không quá 23: $\{9,12\}$ và $\{9,14\}$. Vậy $p=2/10=0.2$.
-! With only 5 days even a perfect separation gives $p=0.1$. Small data cannot prove much.
+! With only 5 days even a perfect separation gives $p=0.1$. Small data can't prove much.
 ~ Chỉ với 5 ngày thì dù tách biệt hoàn hảo cũng chỉ được $p=0.1$. Dữ liệu nhỏ không chứng minh được nhiều.
 ?? A simulation with 2,500 games gives a share of 0.20. How many games do you need for a standard error of 0.002?
 ~ Mô phỏng 2,500 ván cho tỉ lệ 0.20. Cần bao nhiêu ván để sai số chuẩn là 0.002?
@@ -143,7 +143,7 @@ print(x, y)
 - `A - A.mean(axis=1)`
 + `A - A.mean(axis=1, keepdims=True)`
 - `A - A.mean()`
-! Row means need `axis=1`, which gives shape `(4,)`. From the right, 3 against 4 does not fit: error. `keepdims=True` keeps `(4, 1)`, and the 1 is stretched over the columns.
+! Row means need `axis=1`, which gives shape `(4,)`. From the right, 3 against 4 doesn't fit: error. `keepdims=True` keeps `(4, 1)`, and the 1 is stretched over the columns.
 ~ Trung bình dòng cần `axis=1`, cho shape `(4,)`. So từ bên phải, 3 với 4 không khớp: báo lỗi. `keepdims=True` giữ `(4, 1)`, và số 1 được kéo giãn qua các cột.
 ?? `x = np.array([4, 8, 15, 16, 23, 42])`. Compute the three results.
 ~ `x = np.array([4, 8, 15, 16, 23, 42])`. Tính ba kết quả.
@@ -311,7 +311,7 @@ A **lexicon** gives each word a score: good $+1$, great $+2$, cold $-1$, awful $
 ~ Một cột có 10, 14, 18 và hai giá trị thiếu. Bạn điền cả hai bằng trung bình. Phương sai mẫu trước và sau là bao nhiêu?
 = before ~ trước | 16 | float(np.var([10,14,18],ddof=1))
 = after ~ sau | 8 | float(np.var([10,14,18,14,14],ddof=1))
-! The sum of squares stays $16+0+16=32$, but it is divided by 4 instead of 2. The filled column looks half as variable.
+! The sum of squares stays $16+0+16=32$, but it's divided by 4 instead of 2. The filled column looks half as variable.
 ~ Tổng bình phương vẫn là $16+0+16=32$, nhưng chia cho 4 thay vì 2. Cột đã điền trông chỉ biến động bằng một nửa.
 
 ## p6-prac | Practice | Luyện tập
@@ -319,7 +319,7 @@ A **lexicon** gives each word a score: good $+1$, great $+2$, cold $-1$, awful $
 ~ Hai quầy bán: A 10, 20 và B 30, 30, 60. Với dòng **cuối** của B, `transform("mean")` và chênh lệch so với trung bình nhóm là bao nhiêu?
 = `transform("mean")` | 40 | (30+30+60)/3
 = difference ~ chênh lệch | 20 | 60-40
-! `transform` writes the group mean 40 into every row of B, so the last row gets $60-40=20$. `agg` would give only two rows, and the subtraction would not fit.
+! `transform` writes the group mean 40 into every row of B, so the last row gets $60-40=20$. `agg` would give only two rows, and the subtraction wouldn't fit.
 ~ `transform` ghi trung bình nhóm 40 vào mọi dòng của B, nên dòng cuối là $60-40=20$. `agg` chỉ cho hai dòng, phép trừ sẽ không khớp.
 ?? `orders` has the customer keys a, a, b, c. `people` has a, b, b, d. How many rows do an inner and a left join (orders on the left) have?
 ~ `orders` có các khóa khách a, a, b, c. `people` có a, b, b, d. Inner join và left join (orders bên trái) có bao nhiêu dòng?
@@ -401,7 +401,7 @@ Which two customers are alike? You need a number for how far apart two **rows** 
 ~ Với năm ngày bán cà phê, $b_1=0.435$ và sai số chuẩn $0.160$, 3 df và $t^*=3.18$. Tính $t$ và đầu trên của khoảng tin cậy 95%.
 = $t=$ | 2.72 | .435/.160 | .02
 = upper end ~ đầu trên | 0.944 | .435+3.18*.160
-! $t=2.72<3.18$, and the interval $(-0.07,\ 0.94)$ contains 0. With 5 days the effect of temperature is not proved, although $r=0.84$ looks strong.
+! $t=2.72<3.18$, and the interval $(-0.07,\ 0.94)$ contains 0. With 5 days the effect of temperature isn't proved, although $r=0.84$ looks strong.
 ~ $t=2.72<3.18$, và khoảng $(-0.07,\ 0.94)$ chứa 0. Với 5 ngày, ảnh hưởng của nhiệt độ chưa được chứng minh, dù $r=0.84$ trông rất mạnh.
 ?? A logistic model has $\ln\frac p{1-p}=-3+0.5x$. Find $p$ at $x=8$, and the factor on the odds for 2 more units of $x$.
 ~ Mô hình logistic có $\ln\frac p{1-p}=-3+0.5x$. Tìm $p$ tại $x=8$, và hệ số nhân của odds khi $x$ tăng 2 đơn vị.
@@ -465,7 +465,7 @@ season = rest.groupby(day).mean()
 >h Swings grow with the level? ~ Mức càng cao dao động càng lớn?
 - Then the parts multiply: $y_t=T_t\cdot S_t\cdot R_t$. Take logs and it's a sum again.
 ~ Vậy thì các phần nhân nhau: $y_t=T_t\cdot S_t\cdot R_t$. Lấy log là lại thành tổng.
->trap A centered window uses future days. That is fine for describing the past, but for a forecast it is leakage.
+>trap A centered window uses future days. That's fine for describing the past, but for a forecast it is leakage.
 ~ Cửa sổ căn giữa dùng cả những ngày tương lai. Để mô tả quá khứ thì được, nhưng để dự báo thì là rò rỉ.
 @fig ts
 @ok Math.round(v.w)===7 ;; {w:7}
@@ -582,7 +582,7 @@ A result is worth something if others can read it, repeat it and trust it.
 ~ Doanh số hai tuần, thứ Hai tới Chủ nhật: 10, 12, 11, 13, 20, 30, 16 và 12, 14, 13, 15, 22, 32, 18. Trung bình trượt 7 ngày căn giữa tại thứ Năm đầu tiên và tại ngày kế tiếp là bao nhiêu?
 = Thursday ~ thứ Năm | 16 | (10+12+11+13+20+30+16)/7
 = Friday ~ thứ Sáu | 16.29 | (12+11+13+20+30+16+12)/7
-! $112/7=16$. One day later the first Monday (10) leaves and the second Monday (12) comes in: $114/7=16.29$. The weekend peak does not disturb the average.
+! $112/7=16$. One day later the first Monday (10) leaves and the second Monday (12) comes in: $114/7=16.29$. The weekend peak doesn't disturb the average.
 ~ $112/7=16$. Ngày sau đó, thứ Hai đầu (10) rời đi và thứ Hai sau (12) vào: $114/7=16.29$. Đỉnh cuối tuần không làm nhiễu trung bình.
 ?? For the second week above, what is the MAE of the seasonal naive forecast?
 ~ Với tuần thứ hai ở trên, MAE của dự báo seasonal naive là bao nhiêu?
@@ -595,5 +595,5 @@ A result is worth something if others can read it, repeat it and trust it.
 - both in HAVING ~ cả hai trong HAVING
 + weekend in WHERE, mean in HAVING ~ cuối tuần trong WHERE, trung bình trong HAVING
 - mean in WHERE, weekend in HAVING ~ trung bình trong WHERE, cuối tuần trong HAVING
-! “Weekend” is a property of a row, so it is filtered before grouping. The mean exists only after grouping.
+! “Weekend” is a property of a row, so it's filtered before grouping. The mean exists only after grouping.
 ~ “Cuối tuần” là tính chất của một dòng, nên lọc trước khi gom nhóm. Trung bình chỉ có sau khi gom nhóm.

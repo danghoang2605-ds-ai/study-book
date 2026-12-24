@@ -20,7 +20,20 @@ A truth table with 5 letters has 32 rows. With laws you change a statement step 
 >h Worked example: simplify $\neg(p\to q)\lor q$ ~ Ví dụ: rút gọn $\neg(p\to q)\lor q$
 Get rid of the arrow first. The laws only know $\neg,\land,\lor$.
 ~ Bỏ mũi tên trước. Các luật chỉ biết $\neg,\land,\lor$.
-$$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De Morgan}\\&\equiv(p\lor q)\land(\neg q\lor q)&&\text{distributive}\\&\equiv(p\lor q)\land T&&\text{negation}\\&\equiv p\lor q&&\text{identity}\end{aligned}$$
+| Step | Law |
+| $\neg(p\to q)\lor q$ | start |
+| $\neg(\neg p\lor q)\lor q$ | arrow removed |
+| $(p\land\neg q)\lor q$ | De Morgan |
+| $(p\lor q)\land(\neg q\lor q)$ | distributive |
+| $(p\lor q)\land T$ | negation |
+| $p\lor q$ | identity |
+~| Bước | Luật |
+~|  | bắt đầu |
+~|  | bỏ mũi tên |
+~|  |  |
+~|  | phân phối |
+~|  | phủ định |
+~|  | đồng nhất |
 >h Three names ~ Ba cái tên
 | Name | True in |
 | **tautology** | every row |
@@ -39,7 +52,7 @@ $$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De M
 @ok v.r===2 ;; {r:2}
 >g Tap the row where $q$ is true but both absorption columns are false.
 ~ Bấm vào dòng mà $q$ đúng nhưng cả hai cột hấp thụ đều sai.
->w Both columns copy $p$ in every row. That is the absorption law: $q$ is swallowed.
+>w Both columns copy $p$ in every row. That's the absorption law: $q$ is swallowed.
 ~ Cả hai cột chép lại $p$ ở mọi dòng. Đó là luật hấp thụ: $q$ bị nuốt mất.
 
 ## d1-forms | From a truth table to a circuit | Từ bảng chân trị tới mạch điện
@@ -194,7 +207,7 @@ $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
 @ok v.b.every(x=>Math.round(x)===0) ;; {b:[0,0,0,0]}
 >g Choose the empty set.
 ~ Chọn tập rỗng.
->w Four times “out”. That is one of the 16 choices, so $\varnothing\subseteq S$ for every $S$.
+>w Four times “out”. That's one of the 16 choices, so $\varnothing\subseteq S$ for every $S$.
 ~ Bốn lần “không lấy”. Đó là một trong 16 cách chọn, nên $\varnothing\subseteq S$ với mọi $S$.
 
 ## d2-comp | Compose functions from the inside out | Hợp hàm: làm từ trong ra ngoài
@@ -229,7 +242,7 @@ $$(f\circ g)(x)=f(g(x))$$
 @ok v.i===2 ;; {i:2}
 >g Which element of $A$ ends at $x$, but not through $b$? Follow it.
 ~ Phần tử nào của $A$ kết thúc ở $x$ mà không đi qua $b$? Hãy đi theo nó.
->w $g(3)=d$ and $f(d)=x$. The element 1 also ends at $x$, through $b$. So $f\circ g$ is not one-to-one, because $f$ already is not.
+>w $g(3)=d$ and $f(d)=x$. The element 1 also ends at $x$, through $b$. So $f\circ g$ isn't one-to-one, because $f$ already isn't.
 ~ $g(3)=d$ và $f(d)=x$. Phần tử 1 cũng kết thúc ở $x$, nhưng qua $b$. Vậy $f\circ g$ không là đơn ánh, vì ngay $f$ đã không phải.
 
 ## d2-floor | Floor goes left, ceiling goes right | Floor đi sang trái, ceiling đi sang phải
@@ -395,7 +408,7 @@ $$a\oplus k\oplus k=a$$
 @ok Math.round(v.o)===2&&SCENES.bits.num(v.b)===SCENES.bits.num(v.c) ;; {o:2,b:[1,0,1,0],c:[1,0,1,0]}
 >g Choose XOR and make the result 0 in every place.
 ~ Chọn XOR và làm cho kết quả bằng 0 ở mọi vị trí.
->w XOR is 0 exactly when both rows are equal. That is how a computer tests “are these two the same?”.
+>w XOR is 0 exactly when both rows are equal. That's how a computer tests “are these two the same?”.
 ~ XOR bằng 0 đúng khi hai dòng giống hệt nhau. Máy tính kiểm tra “hai thứ này có giống nhau không?” theo cách đó.
 
 ## d4-prime | Primes are the atoms of the integers | Số nguyên tố là nguyên tử của số nguyên
@@ -427,7 +440,7 @@ $$360=2^3\cdot3^2\cdot5$$
 @ok v.i===4 ;; {i:4}
 >g Cross out multiples until only primes are left.
 ~ Gạch các bội cho tới khi chỉ còn số nguyên tố.
->w After 7 you can stop. The next prime is 11, and $11^2=121$ is far above 60, so every number that is not prime has already been crossed out.
+>w After 7 you can stop. The next prime is 11, and $11^2=121$ is far above 60, so every number that isn't prime has already been crossed out.
 ~ Sau 7 có thể dừng. Số nguyên tố tiếp theo là 11, mà $11^2=121$ vượt xa 60, nên mọi hợp số đều đã bị gạch.
 
 ## d4-pow | Large powers: square, and reduce every time | Lũy thừa lớn: bình phương, và rút gọn mỗi lần
@@ -579,7 +592,7 @@ $$P(E)=\frac{|E|}{|S|}$$
 @ok Math.round(v.s)===7 ;; {s:7}
 >g Which sum is the most likely?
 ~ Tổng nào dễ xảy ra nhất?
->w 7, with 6 of 36 pairs. It is the only sum that every first die can still reach.
+>w 7, with 6 of 36 pairs. It's the only sum that every first die can still reach.
 ~ 7, với 6 trong 36 cặp. Đó là tổng duy nhất mà xúc xắc đầu ra số nào cũng còn đạt được.
 
 ## d7-var | Variance: how far from the expected value? | Phương sai: cách giá trị kỳ vọng bao xa?

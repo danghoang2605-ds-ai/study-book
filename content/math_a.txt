@@ -605,7 +605,7 @@ $$\mathbf x=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\4\end
 @ok v.t<.012 ;; {t:0}
 >g Bring the F back to its starting square.
 ~ Đưa chữ F về ô vuông ban đầu.
->w That is the effect of $A^{-1}$: from “after” back to “before”.
+>w That's the effect of $A^{-1}$: from “after” back to “before”.
 ~ Đó là tác dụng của $A^{-1}$: từ “sau” trở về “trước”.
 
 ## m4-gj | Row reduction finds any inverse | Khử dòng tìm được mọi nghịch đảo
@@ -641,7 +641,7 @@ The picture ends with $A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}$. Multiply 
 - $3I-A$
 + $\tfrac12(3I-A)$
 - $\tfrac12(A-3I)$
-- It cannot be known without the entries of $A$. ~ Không biết được nếu không có các phần tử của $A$.
+- It can't be known without the entries of $A$. ~ Không biết được nếu không có các phần tử của $A$.
 ! Move $2I$ alone: $3A-A^2=2I$, so $A\cdot\tfrac12(3I-A)=I$. A matrix that gives $I$ with $A$ is the inverse.
 ~ Tách $2I$ ra: $3A-A^2=2I$, nên $A\cdot\tfrac12(3I-A)=I$. Ma trận nào nhân với $A$ ra $I$ thì là nghịch đảo.
 ?? $X$ is $6\times3$ with columns $\one,\mathbf u,\mathbf v$, where $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Find the diagonal of $(X^TX)^{-1}$.

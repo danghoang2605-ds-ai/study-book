@@ -247,7 +247,7 @@ A join puts two tables side by side where the key agrees. `how` decides what hap
 ~ Viết giống nhau chưa, có thừa dấu cách không?
 - `indicator=True` adds a column that says where each row came from.
 ~ `indicator=True` thêm một cột cho biết dòng đó đến từ đâu.
->trap There is no error message. Compare the number of rows before and after, or write `validate="many_to_one"`.
+>trap There's no error message. Compare the number of rows before and after, or write `validate="many_to_one"`.
 ~ Không có thông báo lỗi nào. Hãy so số dòng trước và sau, hoặc viết `validate="many_to_one"`.
 @fig tables {o:{t:v=>{const L=[['Ana',52],['Ben',60],['Chi',61],['Dev',70]],Q=[['Ana',2],['Dev',3],['Dev',1],['Gus',4]],k=Math.round(v.k),J=[];L.forEach(l=>{const q=Q.filter(z=>z[0]===l[0]);q.length?q.forEach(z=>J.push([...l,z[1]])):k&&J.push([...l,'NaN'])});if(k===2)J.push(['Gus','NaN',4]);return[{title:'students',head:['name','score'],rows:L,hl:i=>L[i][0]==='Dev'?'g':null},{title:'visits',head:['name','min'],rows:Q,hl:i=>Q[i][0]==='Dev'?'g':null},{title:['inner','left','outer'][k],head:['name','score','min'],rows:J,hl:(i,j)=>J[i][j]==='NaN'?'o':J[i][0]==='Dev'?'g':null}]}},v:{k:0},ctl:[['k','join',0,2,1,['inner','left','outer']]],eq:v=>[R`\gd{3}\text{ rows: Ben and Chi are gone, Dev counts twice}`,R`\gd{5}\text{ rows from 4 students}`,R`\gd{6}\text{ rows}`][Math.round(v.k)]}
 
@@ -316,7 +316,7 @@ Where is the middle of these numbers, and how far do they spread?
 @ok SCENES.box.S(v,o).x>16 ;; {out:46}
 >g Drag the last value until the mean is above every other value. Watch the median.
 ~ Kéo giá trị cuối tới khi trung bình lớn hơn mọi giá trị còn lại. Để ý trung vị.
->w The mean left the crowd, the median did not move at all. A z-score uses the mean and the sd, so one huge value can even hide itself (**masking**).
+>w The mean left the crowd, the median didn't move at all. A z-score uses the mean and the sd, so one huge value can even hide itself (**masking**).
 ~ Trung bình đã rời khỏi đám đông, trung vị không nhúc nhích. z-score dùng trung bình và độ lệch chuẩn, nên một giá trị rất lớn có thể tự che mình (**masking**).
 
 ## st-corr | Correlation is the angle between two columns | Tương quan là góc giữa hai cột
@@ -356,7 +356,7 @@ $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
 @ok near(v.r,0,.03) ;; {r:0}
 >g Move $r$ until the two arrows form a right angle. What does the cloud look like now?
 ~ Kéo $r$ tới khi hai mũi tên vuông góc. Đám mây điểm trông thế nào?
->w At $r=0$ the cloud has no direction: knowing $x$ does not help you to guess $y$ with a line. At $r=1$ both arrows lie on top of each other and all points are on one line.
+>w At $r=0$ the cloud has no direction: knowing $x$ doesn't help you to guess $y$ with a line. At $r=1$ both arrows lie on top of each other and all points are on one line.
 ~ Tại $r=0$ đám mây không nghiêng về hướng nào: biết $x$ không giúp đoán $y$ bằng một đường thẳng. Tại $r=1$ hai mũi tên chồng lên nhau và mọi điểm nằm trên một đường.
 @see la-dot
 
@@ -377,7 +377,7 @@ $$\text{SE}=\frac{s}{\sqrt n},\qquad \bar x\pm t^*\,\text{SE}$$
 ~ Hai xúc xắc: tổng 7 có sáu cách, tổng 2 chỉ có một. Bắt đầu có đỉnh.
 - Many dice: middle sums have countless ways, extreme ones hardly any.
 ~ Nhiều xúc xắc: tổng ở giữa có vô số cách, tổng cực đoan gần như không có.
-- That is the **central limit theorem**. It works for almost any starting shape, and $n=30$ is often enough unless the data are very skewed.
+- That's the **central limit theorem**. It works for almost any starting shape, and $n=30$ is often enough unless the data are very skewed.
 ~ Đó là **định lý giới hạn trung tâm (central limit theorem)**. Hình dạng ban đầu gần như thế nào cũng được, và $n=30$ thường là đủ trừ khi dữ liệu rất lệch.
 >h Worked example: 25 students, mean 60, $s=10$ ~ Ví dụ tính tay: 25 sinh viên, trung bình 60, $s=10$
 #. $\text{SE}=\frac{10}{\sqrt{25}}=2$.
@@ -499,7 +499,7 @@ cross_val_score(pipe, X_train, y_train, cv=5)
 @ok v.w<.5 ;; {w:0}
 >g Choose the honest way to standardize.
 ~ Chọn cách chuẩn hóa trung thực.
->w With training numbers only, the test days have $z$ above 5. That is the surprise you want to see before the real use.
+>w With training numbers only, the test days have $z$ above 5. That's the surprise you want to see before the real use.
 ~ Chỉ dùng số của phần train, các ngày test có $z$ trên 5. Đó là điều bất ngờ bạn cần thấy trước khi dùng thật.
 
 ## viz-choose | The types of the variables choose the chart | Kiểu biến quyết định loại biểu đồ

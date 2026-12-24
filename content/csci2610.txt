@@ -36,7 +36,7 @@ $$p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p$$
 @ok v.r===1 ;; {r:1}
 >g Tap the only row where $p\to q$ is false.
 ~ Bấm vào dòng duy nhất mà $p\to q$ sai.
->w $p$ true and $q$ false. Compare the columns: $\neg p\lor q$ and the contrapositive agree in every row, the converse does not.
+>w $p$ true and $q$ false. Compare the columns: $\neg p\lor q$ and the contrapositive agree in every row, the converse doesn't.
 ~ $p$ đúng và $q$ sai. So các cột: $\neg p\lor q$ và phản đảo giống nhau ở mọi dòng, còn mệnh đề đảo thì không.
 
 ## d1-demorgan | De Morgan: “not” flips “and” into “or” | De Morgan: “không” biến “và” thành “hoặc”
@@ -110,7 +110,7 @@ $\forall$ means “for all”, $\exists$ means “there is”. These **quantifie
 @ok (()=>{const q=SCENES.quant.is(v,o);return q.r.every(Boolean)&&!q.c.some(Boolean)})() ;; {m:[1,0,0,0,1,0,0,0,1]}
 >g Change the cells until the first statement is true and the second is false.
 ~ Đổi các ô tới khi câu thứ nhất đúng và câu thứ hai sai.
->w Every $x$ has its own $y$, but no single $y$ serves all of them. That is the picture of $x+y=0$: each number has its own partner. The other way round is impossible: one full column puts a T into every row.
+>w Every $x$ has its own $y$, but no single $y$ serves all of them. That's the picture of $x+y=0$: each number has its own partner. The other way round is impossible: one full column puts a T into every row.
 ~ Mỗi $x$ có $y$ riêng, nhưng không có $y$ nào dùng chung cho tất cả. Đó là hình ảnh của $x+y=0$: mỗi số có bạn riêng. Chiều ngược lại là không thể: một cột toàn T thì dòng nào cũng có T.
 
 ## d1-proofs | Choose the proof by looking at the conclusion | Nhìn kết luận để chọn cách chứng minh
@@ -161,9 +161,9 @@ The conclusion tells you which proof to try.
 ?? Which statement is the negation of “For every real $x$ there is an integer $n$ with $n>x$ and $n<x+1$”?
 ~ Câu nào là phủ định của “Với mọi số thực $x$ có số nguyên $n$ sao cho $n>x$ và $n<x+1$”?
 - For every $x$ there is an $n$ with $n\le x$ or $n\ge x+1$. ~ Với mọi $x$ có $n$ sao cho $n\le x$ hoặc $n\ge x+1$.
-- There is an $x$ and an $n$ with $n\le x$ or $n\ge x+1$. ~ Có $x$ và có $n$ sao cho $n\le x$ hoặc $n\ge x+1$.
-+ There is an $x$ such that every integer $n$ has $n\le x$ or $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ hoặc $n\ge x+1$.
-- There is an $x$ such that every integer $n$ has $n\le x$ and $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ và $n\ge x+1$.
+- There's an $x$ and an $n$ with $n\le x$ or $n\ge x+1$. ~ Có $x$ và có $n$ sao cho $n\le x$ hoặc $n\ge x+1$.
++ There's an $x$ such that every integer $n$ has $n\le x$ or $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ hoặc $n\ge x+1$.
+- There's an $x$ such that every integer $n$ has $n\le x$ and $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ và $n\ge x+1$.
 ! Flip both quantifiers, keep the order, and use De Morgan inside: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. The negation is true: take $x=3$. So the original claim is false.
 ~ Đổi cả hai lượng từ, giữ thứ tự, dùng De Morgan bên trong: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. Phủ định này đúng: lấy $x=3$. Vậy câu gốc sai.
 ?? How many of the 8 rows of the truth table make $(p\to q)\land(q\to r)\land\neg r$ true? What does it tell you about $p$?
@@ -177,7 +177,7 @@ The conclusion tells you which proof to try.
 - A check of the cases $n=1,3,5,7$. ~ Kiểm tra các trường hợp $n=1,3,5,7$.
 + The reason why $k(k+1)$ is even. ~ Lý do vì sao $k(k+1)$ là số chẵn.
 - The case where $n$ is even. ~ Trường hợp $n$ chẵn.
-! Of two neighbors $k$ and $k+1$, one is even, so $k(k+1)=2m$ and $n^2-1=8m$. The even case is not part of the claim.
+! Of two neighbors $k$ and $k+1$, one is even, so $k(k+1)=2m$ and $n^2-1=8m$. The even case isn't part of the claim.
 ~ Trong hai số liền nhau $k$ và $k+1$ có một số chẵn, nên $k(k+1)=2m$ và $n^2-1=8m$. Trường hợp chẵn không nằm trong phát biểu.
 
 ## d2-sets | Set rules are logic rules in disguise | Quy tắc tập hợp chính là quy tắc logic trá hình
@@ -685,10 +685,16 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 - Rule: look back $j$ places, check $j$ base cases.
 ~ Quy tắc: nhìn lùi $j$ bước thì kiểm tra $j$ trường hợp cơ sở.
 >h Worked example: stamps of 4 and 5 make every $n\ge12$ ~ Ví dụ: tem 4 và 5 ghép được mọi $n\ge12$
-| Amount | 12 | 13 | 14 | 15 |
-| stamps | $4{+}4{+}4$ | $4{+}4{+}5$ | $4{+}5{+}5$ | $5{+}5{+}5$ |
-~| Số tiền |  |  |  |  |
-~| tem |  |  |  |  |
+| Amount | Stamps |
+| 12 | $4+4+4$ |
+| 13 | $4+4+5$ |
+| 14 | $4+5+5$ |
+| 15 | $5+5+5$ |
+~| Số tiền | Tem |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
 #. Those are the four base cases, because the step goes back by 4.
 ~ Đó là bốn trường hợp cơ sở, vì bước quy nạp lùi 4.
 #. For $k+1\ge16$, the amount $k+1-4\ge12$ can be made. Add one 4.
@@ -704,9 +710,9 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 ~ Vòng lặp: **bất biến (invariant)** đúng trước và sau mỗi vòng.
 @fig bars {o:{y:[0,6],b:v=>{const m=Math.round(v.n),r=[];for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)r.push([(m-5*b)/4,b]);const q=r[0]||[0,0];return[['4\\text{ cents}',q[0],0],['5\\text{ cents}',q[1],2]]}},v:{n:12},ctl:[['n','amount',4,27,1]],eq:v=>{const m=Math.round(v.n);for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)return R`${m}=${(m-5*b)/4}\cdot4+${b}\cdot5`;return R`\og{${m}\text{ is impossible}}`}}
 @ok Math.round(v.n)===11 ;; {n:11}
->g Find the largest amount that cannot be made.
+>g Find the largest amount that can't be made.
 ~ Tìm số tiền lớn nhất không tạo được.
->w 11. That is why the claim starts at 12, and why four base cases are needed: the step goes back by 4.
+>w 11. That's why the claim starts at 12, and why four base cases are needed: the step goes back by 4.
 ~ 11. Vì vậy khẳng định bắt đầu từ 12, và cần bốn trường hợp cơ sở: bước quy nạp lùi lại 4.
 
 ## d5-prac | Practice | Luyện tập

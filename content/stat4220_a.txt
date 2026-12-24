@@ -132,7 +132,7 @@ $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
 @ok near(v.a+v.b+v.c,5) ;; {a:4,b:-2,c:3}
 >g Choose the first three so that the last one must be $-5$.
 ~ Chọn ba số đầu để số cuối buộc phải là $-5$.
->w Any three numbers with sum 5 work. You had three free choices and then nothing left to decide. That is what “3 df” means.
+>w Any three numbers with sum 5 work. You had three free choices and then nothing left to decide. That's what “3 df” means.
 ~ Ba số bất kỳ có tổng bằng 5 đều được. Bạn có ba lựa chọn tự do, sau đó không còn gì để quyết định. “3 df” nghĩa là vậy.
 
 ## reg-se | The slope wobbles, and you can control how much | Độ dốc dao động, và bạn điều khiển được mức dao động
@@ -332,14 +332,14 @@ $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
 = $\operatorname{se}_1/\operatorname{se}_2=$ | 1.464 | sqrt(ssq([0,0,0,10,10,10])/ssq([0,2,4,6,8,10]))
 ! $S_{xx}$ is 70 for plan 1 and $6\cdot25=150$ for plan 2. The ratio is $\sqrt{150/70}=1.46$.
 ~ $S_{xx}$ là 70 ở kế hoạch 1 và $6\cdot25=150$ ở kế hoạch 2. Tỉ số là $\sqrt{150/70}=1.46$.
-! Plan 2 cannot see a curve, because two levels fit any straight line. Two-level designs in Unit 8 make this trade on purpose.
+! Plan 2 can't see a curve, because two levels fit any straight line. Two-level designs in Unit 8 make this trade on purpose.
 ~ Kế hoạch 2 không thấy được đường cong, vì hai mức thì đường thẳng nào cũng khớp. Các thiết kế hai mức ở Unit 8 cố ý chấp nhận đánh đổi này.
 ?? Output for $N=30$: `x1` has estimate 4.0, se 1.6; `x2` has estimate 0.9, se 0.3. Which conclusion is right? (Use $t_{27,\,0.025}=2.05$.)
 ~ Kết quả với $N=30$: `x1` có ước lượng 4.0, se 1.6; `x2` có ước lượng 0.9, se 0.3. Kết luận nào đúng? (Dùng $t_{27,\,0.025}=2.05$.)
 - `x1` matters more, because 4.0 is larger than 0.9. ~ `x1` quan trọng hơn vì 4.0 lớn hơn 0.9.
 - Only `x2` is significant. ~ Chỉ `x2` có ý nghĩa thống kê.
-+ Both are significant, and the sizes cannot be compared without units. ~ Cả hai đều có ý nghĩa, và không thể so độ lớn khi không biết đơn vị.
-- `x1` is not significant, because its se is large. ~ `x1` không có ý nghĩa vì se lớn.
++ Both are significant, and the sizes can't be compared without units. ~ Cả hai đều có ý nghĩa, và không thể so độ lớn khi không biết đơn vị.
+- `x1` isn't significant, because its se is large. ~ `x1` không có ý nghĩa vì se lớn.
 ! $t_1=4/1.6=2.5$ and $t_2=0.9/0.3=3$, both above 2.05. An estimate depends on the unit of $x$ (grams or kilograms), so its size alone says nothing about importance.
 ~ $t_1=4/1.6=2.5$ và $t_2=0.9/0.3=3$, đều vượt 2.05. Ước lượng phụ thuộc đơn vị của $x$ (gram hay kilogram), nên chỉ nhìn độ lớn thì không nói được gì về tầm quan trọng.
 
@@ -532,9 +532,9 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 ?? A teacher tests two apps. App A goes to all 24 students of class 1, app B to all 26 of class 2. She analyzes 50 scores. What is the main problem?
 ~ Một giáo viên thử hai app. App A cho cả 24 học sinh lớp 1, app B cho cả 26 học sinh lớp 2. Cô phân tích 50 điểm số. Vấn đề chính là gì?
 - The groups have different sizes. ~ Hai nhóm có số lượng khác nhau.
-+ There is one unit per treatment, and app and class are confounded. ~ Mỗi treatment chỉ có một đơn vị, và app lẫn hoàn toàn với lớp.
++ There's one unit per treatment, and app and class are confounded. ~ Mỗi treatment chỉ có một đơn vị, và app lẫn hoàn toàn với lớp.
 - 50 scores are too few for a $t$ test. ~ 50 điểm số là quá ít cho kiểm định $t$.
-- The students were not blocked by gender. ~ Học sinh chưa được chia block theo giới tính.
+- The students weren't blocked by gender. ~ Học sinh chưa được chia block theo giới tính.
 ! The coin (if any) was tossed for classes, so $n=1$ per app and there are 0 df for the noise between classes. Any difference could come from the teacher, the hour or the mood of the class.
 ~ Đồng xu (nếu có) được tung cho lớp, nên mỗi app chỉ có $n=1$ và không có df nào cho nhiễu giữa các lớp. Mọi chênh lệch có thể do giáo viên, giờ học hay không khí lớp.
 ! Repair: use several classes per app, or give both apps inside each class (the class becomes a block).
@@ -632,7 +632,7 @@ $$E(\text{MSE})=\sigma^2,\qquad E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{
 @ok near(v.c,4.2,.03)&&near(v.a,3,.4)&&near(v.b,16,.4) ;; {a:3,b:16,c:4.2}
 >g Put in the pulp result: 3 and 16 df, $F=4.20$.
 ~ Nhập kết quả pulp: 3 và 16 df, $F=4.20$.
->w The shaded tail is $p=0.023$. The operators do not all have the same mean. Which ones differ is the next question.
+>w The shaded tail is $p=0.023$. The operators don't all have the same mean. Which ones differ is the next question.
 ~ Phần đuôi tô màu là $p=0.023$. Các người vận hành không có cùng trung bình. Ai khác ai là câu hỏi tiếp theo.
 
 ## s3-multi | Many comparisons need a stricter cutoff | So sánh nhiều cặp thì cần ngưỡng khắt khe hơn
@@ -724,9 +724,9 @@ The $F$ test makes three promises about the errors. Plot residuals against group
 ~ Có người báo cáo: “$F_{3,20}=0.31$. $F$ nhỏ như vậy chứng minh bốn treatment có cùng trung bình.” Câu trả lời nào tốt nhất?
 - Correct, a small $F$ proves equality. ~ Đúng, $F$ nhỏ chứng minh bằng nhau.
 + It only fails to show a difference. A tiny $F$ may also hint at a wrong noise estimate. ~ Nó chỉ không cho thấy khác biệt. $F$ quá nhỏ còn có thể gợi ý ước lượng nhiễu bị sai.
-- $F$ can never be below 1, so there is a calculation error. ~ $F$ không bao giờ dưới 1, nên tính sai.
+- $F$ can never be below 1, so there's a calculation error. ~ $F$ không bao giờ dưới 1, nên tính sai.
 - It proves a difference in the left tail. ~ Nó chứng minh khác biệt ở đuôi trái.
-! Under $H_0$ the $F$ value is around 1, sometimes below. No evidence of a difference is not evidence of no difference. If $F$ is suspiciously small, ask whether a big nuisance (a block) was hidden in the residual.
+! Under $H_0$ the $F$ value is around 1, sometimes below. No evidence of a difference isn't evidence of no difference. If $F$ is suspiciously small, ask whether a big nuisance (a block) was hidden in the residual.
 ~ Khi $H_0$ đúng, $F$ quanh mức 1, đôi khi dưới 1. Không có bằng chứng về khác biệt không phải là bằng chứng của không khác biệt. Nếu $F$ nhỏ đáng ngờ, hãy hỏi có yếu tố gây nhiễu lớn (một block) đang bị giấu trong phần dư không.
 
 ## s4-table | RCBD: the blocks take their share out of the noise | RCBD: các block lấy phần của mình ra khỏi nhiễu
@@ -824,10 +824,10 @@ $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
 ?? In an oven study, temperature (3 levels) is assigned at random to dough pieces, and the dough comes from 6 batches, one piece per temperature from each batch. A student writes a model with temperature as the block. What is right?
 ~ Trong nghiên cứu lò nướng, nhiệt độ (3 mức) được gán ngẫu nhiên cho các miếng bột, bột lấy từ 6 mẻ, mỗi mẻ một miếng cho mỗi nhiệt độ. Một bạn viết mô hình với nhiệt độ là block. Đúng ra là gì?
 - Temperature is the block, because it was controlled. ~ Nhiệt độ là block vì nó được kiểm soát.
-+ Batch is the block, because you could not assign it by coin. ~ Mẻ là block, vì không thể gán mẻ bằng cách tung đồng xu.
-- Both are treatments, so it is a two-way layout. ~ Cả hai là treatment, nên là bố trí hai yếu tố.
-- There is no block, use a one-way layout. ~ Không có block, dùng bố trí một yếu tố.
-! Ask: could I have decided it by coin? Temperature yes, so it is the treatment. The batch comes as it is: a nuisance and a block. The residual has $5\cdot2=10$ df.
++ Batch is the block, because you couldn't assign it by coin. ~ Mẻ là block, vì không thể gán mẻ bằng cách tung đồng xu.
+- Both are treatments, so it's a two-way layout. ~ Cả hai là treatment, nên là bố trí hai yếu tố.
+- There's no block, use a one-way layout. ~ Không có block, dùng bố trí một yếu tố.
+! Ask: could I have decided it by coin? Temperature yes, so it's the treatment. The batch comes as it is: a nuisance and a block. The residual has $5\cdot2=10$ df.
 ~ Hãy hỏi: tôi có thể quyết định nó bằng đồng xu không? Nhiệt độ thì có, nên nó là treatment. Mẻ thì có sẵn như vậy: là yếu tố gây nhiễu và là block. Phần dư có $5\cdot2=10$ df.
 
 ## s5-inter | Interaction means “it depends” | Tương tác nghĩa là “còn tùy”
@@ -927,7 +927,7 @@ $I$ levels of $A$, $J$ levels of $B$, $n$ values per cell:
 = $F_{AB}=$ | 8 | 3*4*4/6
 ! SSAB $=n\sum\sum\hat\omega^2=3(4\cdot2^2)=48$ on 1 df, so $F=48/6=8$ on 1 and 8 df. The cutoff is 5.32, so the interaction is significant.
 ~ SSAB $=n\sum\sum\hat\omega^2=3(4\cdot2^2)=48$ với 1 df, nên $F=48/6=8$ với 1 và 8 df. Ngưỡng là 5.32, nên tương tác có ý nghĩa.
-! So do not report “the effect of $A$”. Report the effect of $A$ at $B_1$ ($+2$) and at $B_2$ ($+10$).
+! So don't report “the effect of $A$”. Report the effect of $A$ at $B_1$ ($+2$) and at $B_2$ ($+10$).
 ~ Vì vậy đừng báo cáo “hiệu ứng của $A$”. Hãy báo cáo hiệu ứng của $A$ tại $B_1$ ($+2$) và tại $B_2$ ($+10$).
 ?? A layout has factors with 2, 3 and 4 levels and $n=2$ values per cell. Give the df of the three-factor interaction and of the residual.
 ~ Một bố trí có các yếu tố 2, 3 và 4 mức, mỗi ô $n=2$ giá trị. Cho df của tương tác ba yếu tố và của phần dư.
