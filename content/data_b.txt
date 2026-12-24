@@ -37,10 +37,8 @@ A crash prints a traceback. Read it from the bottom: the last line says what, th
 @fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
 
 ## r-py | R and Python: the same job in two languages | R và Python: cùng một việc bằng hai ngôn ngữ
-Your courses use both.
-~ Các môn của bạn dùng cả hai.
-- The ideas are the same, only the words differ.
-~ Ý tưởng giống nhau, chỉ khác từ ngữ.
+Your courses use both languages. The ideas are the same, only the words differ.
+~ Các môn của bạn dùng cả hai ngôn ngữ. Ý tưởng y như nhau, chỉ khác cách viết.
 | Job | R | Python |
 | assign | `x <- c(4, 8, 15)` | `x = np.array([4, 8, 15])` |
 | first value | `x[1]` | `x[0]` |
@@ -63,7 +61,18 @@ Your courses use both.
 ~| trung bình theo nhóm | `aggregate(cups ~ rain, df, mean)` | `df.groupby("rain")["cups"].mean()` |
 ~| hồi quy | `lm(y ~ x, df)` | `smf.ols("y ~ x", df).fit()` |
 ~| giá trị thiếu | `NA`, `is.na(x)` | `NaN`, `x.isna()` |
->h The same analysis in both languages ~ Cùng một phân tích bằng hai ngôn ngữ
+>h Four differences that cause most mistakes ~ Bốn khác biệt gây lỗi nhiều nhất
+| | R | Python |
+| counting starts at | 1 | 0 |
+| end of `1:3` / `0:3` | included | not included |
+| `x[-1]` | **drops** the first value | **takes** the last value |
+| missing value in a mean | gives `NA`, add `na.rm = TRUE` | pandas skips it silently |
+~| | R | Python |
+~| đếm bắt đầu từ |  |  |
+~| điểm cuối của `1:3` / `0:3` | có lấy | không lấy |
+~| `x[-1]` | **bỏ** giá trị đầu | **lấy** giá trị cuối |
+~| thiếu giá trị khi tính trung bình | ra `NA`, thêm `na.rm = TRUE` | pandas lặng lẽ bỏ qua |
+>h The same regression twice ~ Cùng một hồi quy, viết hai lần
 ```
 # R
 m <- lm(cups ~ temp + factor(rain), df)
@@ -74,23 +83,17 @@ summary(m); anova(m); confint(m)
 m = smf.ols("cups ~ temp + C(rain)", df).fit()
 m.summary(); sm.stats.anova_lm(m); m.conf_int()
 ```
-- The formula reads “cups explained by temp and rain”.
-~ Công thức đọc là “cups được giải thích bởi temp và rain”.
-- The intercept is added automatically, `- 1` removes it.
-~ Hệ số chặn tự động được thêm, `- 1` để bỏ.
-- `a:b` is only the interaction, `a*b` means `a + b + a:b`.
-~ `a:b` chỉ là tương tác, `a*b` nghĩa là `a + b + a:b`.
-- This notation is identical in R and in statsmodels.
-~ Cách viết này giống hệt nhau trong R và statsmodels.
->h Where they differ ~ Chỗ khác nhau
-- **Three differences that cause most mistakes.**
-~ **Ba khác biệt gây ra nhiều lỗi nhất.**
-#. R counts from **1**, Python from **0**. In R the end of `1:3` is included, in Python the end of `0:3` is not.
-~ R đếm từ **1**, Python đếm từ **0**. Trong R, đầu cuối của `1:3` được tính, trong Python đầu cuối của `0:3` thì không.
-#. `x[-1]` **drops** the first value in R, but **takes** the last value in Python.
-~ `x[-1]` **bỏ** giá trị đầu trong R, nhưng **lấy** giá trị cuối trong Python.
-#. R functions stop at missing values (`mean(x)` gives `NA`, write `na.rm = TRUE`). pandas skips them silently.
-~ Hàm của R dừng lại ở giá trị thiếu (`mean(x)` cho `NA`, viết `na.rm = TRUE`). pandas lặng lẽ bỏ qua chúng.
+>h Reading a formula ~ Đọc công thức
+| Written | Means |
+| `y ~ a` | y explained by a, intercept included |
+| `- 1` | no intercept |
+| `a:b` | only the interaction |
+| `a*b` | `a + b + a:b` |
+~| Viết | Nghĩa |
+~|  | y giải thích bằng a, có sẵn intercept |
+~|  | bỏ intercept |
+~|  | chỉ interaction |
+~|  |  |
 >trap A treatment coded 1, 2, 3 is a **number** for both languages. Tell them that it is a group: `factor(trt)` in R, `C(trt)` in a Python formula.
 ~ Treatment mã hóa 1, 2, 3 là **số** đối với cả hai ngôn ngữ. Phải nói rõ đó là nhóm: `factor(trt)` trong R, `C(trt)` trong công thức Python.
 
@@ -140,10 +143,9 @@ df = pd.json_normalize(r.json()["results"])
 ~ Ba lỗi im lặng, ba tùy chọn. Nếu không nhìn `df.dtypes` thì chẳng ai báo cho bạn.
 
 ## cl-repair | Repair the obvious first: types, spelling, impossible values, doubles | Sửa cái hiển nhiên trước: kiểu, chính tả, giá trị không thể có, dòng trùng
-Do it in this order, and write every step as code.
-~ Làm theo thứ tự này, và viết mỗi bước thành code.
-- Never repair by hand in the file: tomorrow a new file comes.
-~ Đừng sửa tay trong file: ngày mai lại có file mới.
+Repair with code, in this order. Never by hand in the file, because tomorrow a new file comes.
+~ Sửa bằng code, theo thứ tự này. Đừng sửa tay trong file, vì mai lại có file mới.
+>f spelling ~ chính tả | types ~ kiểu dữ liệu | impossible values ~ giá trị vô lý | doubles ~ dòng trùng
 ```
 s = df["stand"].str.strip().str.lower()
 df["stand"] = s.replace({"brd": "broad"})
@@ -153,32 +155,25 @@ bad = (df["cups"] < 0) | (df["cups"] > 500)
 df.loc[bad, "cups"] = np.nan
 df = df.drop_duplicates()
 ```
-- `errors="coerce"` turns everything that is not a number into `NaN`.
-~ `errors="coerce"` biến mọi thứ không phải số thành `NaN`.
-- So count before and after: how many values did you lose, and which?
-~ Vì vậy hãy đếm trước và sau: mất bao nhiêu giá trị, và những giá trị nào?
-- An impossible value ($-4$ cups, age 230) becomes **missing**, not 0.
-~ Giá trị không thể có ($-4$ cốc, tuổi 230) trở thành **thiếu**, không phải 0.
-- A zero would pull every mean down.
-~ Số 0 sẽ kéo mọi trung bình xuống.
 >h Why this order? ~ Vì sao theo thứ tự này?
-#. **Spelling first**: as long as “Broad” and “broad ” count as two stands, every group mean is wrong.
-~ **Chính tả trước**: chừng nào “Broad” và “broad ” còn bị tính là hai quầy, mọi trung bình nhóm đều sai.
-#. **Then types**: only numbers can be compared with limits.
-~ **Rồi tới kiểu dữ liệu**: chỉ số mới so được với giới hạn.
-#. **Then impossible values**: set them to missing. The limits come from knowledge, not from the data: a day cannot have $-4$ cups.
-~ **Rồi giá trị không thể có**: đặt thành thiếu. Giới hạn đến từ hiểu biết, không phải từ dữ liệu: một ngày không thể bán $-4$ cốc.
-#. **Doubles last**: two rows may become equal only after the spelling has been repaired.
-~ **Trùng lặp cuối cùng**: hai dòng có thể chỉ giống nhau sau khi đã sửa chính tả.
->h Impossible or only unusual? ~ Không thể có hay chỉ là hiếm?
-- $-4$ cups is impossible, so remove the value.
-~ $-4$ cốc là không thể, nên bỏ giá trị đó.
-- 400 cups on a festival day is unusual but may be true, so keep it and note it.
-~ 400 cốc vào ngày lễ hội thì hiếm nhưng có thể đúng, nên giữ lại và ghi chú.
-- Removing everything that looks strange makes the data prettier and the conclusion wrong.
-~ Bỏ mọi thứ trông lạ làm dữ liệu đẹp hơn và kết luận sai đi.
-- Keep a short list of all repairs with the number of cells each one changed.
-~ Hãy giữ một danh sách ngắn các lần sửa, kèm số ô mà mỗi lần đã thay đổi.
+- “Broad” and “broad ” count as two stands, so every group mean is wrong.
+~ “Broad” và “broad ” bị tính là hai quầy, nên trung bình nhóm nào cũng sai.
+- Only numbers can be compared with limits.
+~ Chỉ số mới so được với giới hạn.
+- Two rows may become equal only after the spelling is fixed.
+~ Có khi sửa chính tả xong hai dòng mới trùng nhau.
+>h Impossible or just unusual? ~ Vô lý hay chỉ lạ?
+| Value | Do |
+| $-4$ cups, age 230 | make it **missing**, not 0 |
+| 400 cups on a festival day | keep it, note it |
+~| Giá trị | Làm gì |
+~| $-4$ ly, 230 tuổi | cho thành **thiếu (missing)**, không phải 0 |
+~| 400 ly vào ngày lễ hội | giữ lại, ghi chú |
+- A zero would pull every mean down. Throwing out everything strange makes the data pretty and the conclusion wrong.
+~ Số 0 kéo mọi trung bình xuống. Bỏ hết cái lạ thì dữ liệu đẹp mà kết luận sai.
+>h Keep a list ~ Ghi lại
+- `errors="coerce"` turns whatever isn't a number into `NaN`. Count before and after: how many did you lose, and which?
+~ `errors="coerce"` biến thứ không phải số thành `NaN`. Đếm trước và sau: mất bao nhiêu, là những cái nào?
 >trap Two equal rows are not always a double. Two customers may buy the same thing. Use an id: `duplicated(subset=["order_id"])`.
 ~ Hai dòng giống nhau không phải lúc nào cũng là trùng. Hai khách có thể mua cùng một thứ. Hãy dùng id: `duplicated(subset=["order_id"])`.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value: count what you lose}`,R`-4\text{ cups is impossible: missing, not }0`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
@@ -189,38 +184,39 @@ df = df.drop_duplicates()
 ~ Giờ `groupby("stand")` tìm thấy hai nhóm. Trước bước 1, nó sẽ thấy bốn nhóm.
 
 ## pd-cross | A cross table answers three different questions | Một bảng chéo trả lời ba câu hỏi khác nhau
-Two categories at once: count every combination.
-~ Hai biến phân loại cùng lúc: đếm mọi tổ hợp.
+Two categories at once: count every combination. Then decide what to divide by, because that decides the question.
+~ Hai biến phân loại cùng lúc: đếm mọi tổ hợp. Rồi quyết định chia cho cái gì, vì điều đó quyết định câu hỏi.
 ```
 pd.crosstab(df["review"], df["passed"])
 pd.crosstab(df["review"], df["passed"],
             normalize="index")
 ```
-| `normalize=` | Adds up to 100% in | Answers |
-| `"index"` | every row | of those who came, how many passed? |
-| `"columns"` | every column | of those who passed, how many came? |
-| `"all"` | the whole table | how many did both? |
-~| `normalize=` | Cộng thành 100% theo | Trả lời |
-~| `"index"` | từng dòng | trong số người đi học, bao nhiêu người đậu? |
-~| `"columns"` | từng cột | trong số người đậu, bao nhiêu người có đi? |
-~| `"all"` | cả bảng | bao nhiêu người vừa đi vừa đậu? |
->h Joint, marginal, conditional ~ Đồng thời, biên, có điều kiện
-#. A cell divided by the total is a **joint** share: came **and** passed.
-~ Một ô chia cho tổng là tỉ lệ **đồng thời (joint)**: có tới **và** đậu.
-#. A row sum or column sum divided by the total is a **marginal** share: passed, whether they came or not. `margins=True` adds these sums.
-~ Tổng dòng hay tổng cột chia cho tổng chung là tỉ lệ **biên (marginal)**: đậu, dù có tới hay không. `margins=True` thêm các tổng này.
-#. A cell divided by its row sum is a **conditional** share: passed, **among** those who came.
-~ Một ô chia cho tổng dòng của nó là tỉ lệ **có điều kiện (conditional)**: đậu, **trong số** những người có tới.
-- If the two variables are unrelated (independent), all rows have the same percentages.
-~ Nếu hai biến không liên quan (độc lập), mọi dòng có cùng các phần trăm.
-- The more the rows differ, the stronger the relation.
-~ Các dòng càng khác nhau thì quan hệ càng mạnh.
-- To compare groups, divide by the group you **start from**.
-~ Muốn so các nhóm, hãy chia cho nhóm mà bạn **xuất phát từ đó**.
-- That is the conditional probability $P(\text{passed}\mid\text{came})$.
-~ Đó là xác suất có điều kiện $P(\text{đậu}\mid\text{có đi})$.
->trap “75% of those who passed came to the review” does not show that the review helps. Compare 80% with 40%: the pass rates of the two **rows**.
-~ “75% người đậu có đi học ôn” không chứng tỏ buổi ôn có ích. Hãy so 80% với 40%: tỷ lệ đậu của hai **dòng**.
+| `normalize=` | Divide by | Question | Here |
+| `"index"` | row sum | of those who came, how many passed? | 80% |
+| `"columns"` | column sum | of those who passed, how many came? | 75% |
+| `"all"` | everything | how many did both? | 48% |
+~| `normalize=` | Chia cho | Câu hỏi | Ở đây |
+~|  | tổng dòng | trong số người đi học, mấy người đậu? |  |
+~|  | tổng cột | trong số người đậu, mấy người đi học? |  |
+~|  | tất cả | mấy người có cả hai? |  |
+>h Three names ~ Ba cái tên
+| Name | Cell or sum | Example |
+| **joint** | cell / total | came **and** passed |
+| **marginal** | row or column sum / total | passed, came or not |
+| **conditional** | cell / its row sum | passed, **among** those who came |
+~| Tên | Ô hay tổng | Ví dụ |
+~| **joint** (đồng thời) | ô / tổng chung | đi học **và** đậu |
+~| **marginal** (biên) | tổng dòng hoặc cột / tổng chung | đậu, đi học hay không cũng tính |
+~| **conditional** (có điều kiện) | ô / tổng dòng của nó | đậu, **trong số** người đi học |
+- `margins=True` adds the sums to the table.
+~ `margins=True` thêm các tổng vào bảng.
+>h Is there a relation? ~ Có liên hệ không?
+- Rows with the same percentages: unrelated (independent). The more they differ, the stronger the relation.
+~ Các dòng có tỉ lệ giống nhau: không liên quan (độc lập). Càng khác nhau thì liên hệ càng mạnh.
+- To compare groups, divide by the group you **start from**: $P(\text{passed}\mid\text{came})$.
+~ Muốn so các nhóm thì chia cho nhóm bạn **xuất phát**: $P(\text{đậu}\mid\text{đi học})$.
+>trap “75% of those who passed had come to the review” doesn't show that the review helps. Compare the two **rows**: 80% against 40%.
+~ “75% người đậu có đi ôn” không chứng tỏ buổi ôn có ích. Hãy so hai **dòng**: 80% với 40%.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),C=[[24,6],[8,12]],p=x=>Math.round(100*x)+'%',M=C.map((r,i)=>r.map((x,j)=>k===0?x:k===1?p(x/(r[0]+r[1])):k===2?p(x/(C[0][j]+C[1][j])):p(x/50)));return[{title:['counts','normalize = "index"','normalize = "columns"','normalize = "all"'][k],head:['review','passed','failed',...(k<2?['sum']:[])],rows:[['came',...M[0],...(k<2?[k?'100%':30]:[])],['did not',...M[1],...(k<2?[k?'100%':20]:[])],...(k===0||k===2?[['sum',k?'100%':32,k?'100%':18,...(k?[]:[50])]]:[])],hl:(i,j)=>i>1||j<1||j>2?null:k===1?(i?'o':'b'):k===2?(j===1?'b':'o'):k===3?'g':null}]}},v:{k:0},ctl:[['k','divide by',0,3,1,['nothing','row','column','all']]],eq:v=>[R`50\text{ students}`,R`P(\text{passed}\mid\text{came})=\tfrac{24}{30}=\gd{80\%}\qquad P(\text{passed}\mid\text{did not})=\tfrac{8}{20}=40\%`,R`P(\text{came}\mid\text{passed})=\tfrac{24}{32}=\gd{75\%}`,R`P(\text{came and passed})=\tfrac{24}{50}=\gd{48\%}`][Math.round(v.k)]}
 @ok Math.round(v.k)===1 ;; {k:1}
 >g Show the numbers that compare the two groups fairly.
@@ -229,51 +225,39 @@ pd.crosstab(df["review"], df["passed"],
 ~ Mỗi dòng cộng thành 100%: 80% so với 40%. Hai nhóm có 30 và 20 người nên số đếm thô sẽ gây hiểu lầm.
 
 ## st-cov | The covariance matrix holds every pair at once | Ma trận hiệp phương sai chứa mọi cặp cùng lúc
-With many columns you want to know for every pair whether they move together.
-~ Khi có nhiều cột, bạn muốn biết từng cặp có biến động cùng nhau không.
-One table holds all the answers:
-~ Một bảng chứa mọi câu trả lời:
+With many columns you want to know for every pair: do they move together? One table holds all the answers.
+~ Có nhiều cột thì bạn muốn biết từng cặp: chúng có cùng lên xuống không? Một bảng chứa hết câu trả lời.
 $$S=\frac1{n-1}X_c^TX_c,\qquad S_{jk}=\text{cov}(x_j,x_k)$$
-- $X_c$ is the data table with the mean of each column subtracted.
-~ $X_c$ là bảng dữ liệu sau khi trừ trung bình từng cột.
-- Every cell is a dot product of two columns.
-~ Mỗi ô là tích vô hướng của hai cột.
-- On the **diagonal** stand the variances, and the matrix is symmetric.
-~ Trên **đường chéo** là các phương sai, và ma trận đối xứng.
-- Covariances have units, such as cups times degrees, so their size is hard to read.
-~ Hiệp phương sai có đơn vị, như cốc nhân độ, nên khó đọc độ lớn.
-- Divide by both sds and you get the **correlation matrix**, with 1 on the diagonal.
-~ Chia cho hai độ lệch chuẩn ta được **ma trận tương quan**, với 1 trên đường chéo.
-Drawn in colors, it is the usual **heat map**:
-~ Vẽ bằng màu, nó chính là **heat map** quen thuộc:
+| Where | What stands there |
+| diagonal | the variances |
+| cell $(j,k)$ | covariance of columns $j$ and $k$, same as $(k,j)$ |
+~| Chỗ nào | Có gì ở đó |
+~| đường chéo | các phương sai |
+~| ô $(j,k)$ | hiệp phương sai của cột $j$ và $k$, giống ô $(k,j)$ |
+- $X_c$ is the data with each column's mean subtracted. Every cell is a dot product of two columns.
+~ $X_c$ là dữ liệu đã trừ trung bình từng cột. Mỗi ô là dot product của hai cột.
+>h Worked example: columns $(1,2,3)$ and $(2,4,3)$ ~ Ví dụ tính tay: hai cột $(1,2,3)$ và $(2,4,3)$
+#. centered: $(-1,0,1)$ and $(-1,1,0)$
+~ trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$
+#. dot products: 2 and 2 on the diagonal, 1 beside it
+~ dot product: 2 và 2 trên đường chéo, 1 ở bên cạnh
+#. divide by $n-1=2$:
+~ chia cho $n-1=2$:
+$$S=\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}$$
+>h Correlation is easier to read ~ Tương quan dễ đọc hơn
+- Covariance has units, like cups times degrees. Divide by both sds: the **correlation matrix**, with 1 on the diagonal.
+~ Hiệp phương sai có đơn vị, như ly nhân độ. Chia cho cả hai sd: ra **ma trận tương quan**, đường chéo toàn 1.
+Drawn in colors it's a **heat map**:
+~ Tô màu lên thì thành **heat map**:
 ```
 sns.heatmap(df.corr(), annot=True,
             vmin=-1, vmax=1, cmap="RdBu_r")
 ```
->h Why $X_c^TX_c$ gives all pairs ~ Vì sao $X_c^TX_c$ cho mọi cặp
-- The rows of $X_c^T$ are the centered columns.
-~ Các dòng của $X_c^T$ là các cột đã trừ trung bình.
-- Cell $(j,k)$ of the product is row $j$ of $X_c^T$ dotted with column $k$ of $X_c$, so $\sum_i(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)$.
-~ Ô $(j,k)$ của tích là dòng $j$ của $X_c^T$ nhân vô hướng với cột $k$ của $X_c$, tức $\sum_i(x_{ij}-\bar x_j)(x_{ik}-\bar x_k)$.
-- Divide by $n-1$, and that is the covariance.
-~ Chia cho $n-1$ là được hiệp phương sai.
-- For $j=k$ it is $\sum_i(x_{ij}-\bar x_j)^2/(n-1)$, the variance.
-~ Với $j=k$ là $\sum_i(x_{ij}-\bar x_j)^2/(n-1)$, tức phương sai.
-- Without centering you would measure how far the columns are from 0, not how they move together.
-~ Không trừ trung bình thì bạn đo các cột cách 0 bao xa, chứ không phải chúng biến động cùng nhau thế nào.
-- Where it returns: PCA takes the eigenvectors of this matrix.
-~ Gặp lại ở đâu: PCA lấy vector riêng của ma trận này.
+>h You'll meet it again ~ Bạn sẽ gặp lại nó
+- PCA takes the eigenvectors of this matrix.
+~ PCA lấy vector riêng của ma trận này.
 - In a regression, two predictors with $|r|$ near 1 are a warning.
-~ Trong hồi quy, hai biến giải thích có $|r|$ gần 1 là một cảnh báo.
-- **By hand**, with the columns $(1,2,3)$ and $(2,4,3)$.
-~ **Tính tay** với hai cột $(1,2,3)$ và $(2,4,3)$.
-- Centered: $(-1,0,1)$ and $(-1,1,0)$.
-~ Sau khi trừ trung bình: $(-1,0,1)$ và $(-1,1,0)$.
-- Dot products: $2$ and $2$ on the diagonal, $1$ beside it.
-~ Tích vô hướng: $2$ và $2$ trên đường chéo, $1$ ở bên cạnh.
-Divide by $n-1=2$:
-~ Chia cho $n-1=2$:
-$$S=\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}$$
+~ Trong hồi quy, hai biến có $|r|$ gần 1 là dấu hiệu cảnh báo.
 >trap Fix the color scale to $-1$ and $1$. Otherwise a harmless 0.2 can look as dark as 0.9.
 ~ Cố định thang màu từ $-1$ tới $1$. Nếu không, giá trị 0.2 vô hại có thể trông đậm như 0.9.
 @fig tables {o:(()=>{const D=[[50,20,4,3.1],[55,18,6,2.9],[60,15,9,3.2],[65,14,10,2.8],[70,11,14,3.1],[75,9,15,2.9]],m=[0,1,2,3].map(j=>mean(D.map(r=>r[j]))),S=[0,1,2,3].map(a=>[0,1,2,3].map(b=>D.reduce((s,r)=>s+(r[a]-m[a])*(r[b]-m[b]),0)/5)),C=S.map((r,a)=>r.map((x,b)=>x/Math.sqrt(S[a][a]*S[b][b]))),N=['temp','hot','iced','price'];return{t:v=>{const k=Math.round(v.k),M=k?C:S;return[{title:k?'correlation':'covariance',head:['',...N],rows:N.map((q,i)=>[q,...M[i].map(x=>x.toFixed(k?2:Math.abs(x)<1?2:1))]),w:[9,9,9,9,9],hl:(i,j)=>!j?null:i===j-1?'x':C[i][j-1]>.5?'b':C[i][j-1]<-.5?'o':null}]}}})(),v:{k:0},ctl:[['k','show',0,1,1,['covariance','correlation']]],eq:v=>v.k>.5?R`\bl{\text{blue: rise together}}\qquad\og{\text{orange: one rises, the other falls}}`:R`\text{the diagonal holds the variances: }87.5,\ 17.1,\ \dots`}
@@ -284,10 +268,8 @@ $$S=\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}$$
 ~ Giá (price): dòng của nó không có màu. Cà phê nóng và đá gần như ngược hẳn nhau, vì cả hai đều đi theo nhiệt độ.
 
 ## sql-join | JOIN: put two tables together by a key | JOIN: ghép hai bảng theo một khóa
-Names are in one table, orders in another.
-~ Tên nằm ở một bảng, đơn hàng nằm ở bảng khác.
-The customer number connects them:
-~ Mã khách hàng nối chúng lại:
+Names are in one table, orders in another. The customer number connects them.
+~ Tên nằm ở một bảng, đơn hàng ở bảng khác. Mã khách hàng nối chúng lại.
 ```
 SELECT c.name, COUNT(o.id) AS n
 FROM customers AS c
@@ -295,38 +277,34 @@ LEFT JOIN orders AS o
   ON o.customer_id = c.id
 GROUP BY c.name
 ```
-- **INNER JOIN** keeps only customers with orders.
-~ **INNER JOIN** chỉ giữ khách có đơn hàng.
-- **LEFT JOIN** keeps every customer.
-~ **LEFT JOIN** giữ mọi khách.
-- Where no order fits, the order columns are `NULL`.
-~ Chỗ không có đơn nào khớp thì các cột của đơn là `NULL`.
-- `COUNT(*)` counts rows, `COUNT(o.id)` counts rows where `o.id` is not NULL.
-~ `COUNT(*)` đếm dòng, `COUNT(o.id)` đếm dòng có `o.id` khác NULL.
-- For a customer without orders that is 1 against 0.
-~ Với khách không có đơn nào, kết quả là 1 so với 0.
->h Why two tables at all? ~ Vì sao lại có hai bảng?
-- If every order also stored the name and the address of the customer, a move would have to be changed in a hundred rows.
-~ Nếu mỗi đơn hàng lưu luôn tên và địa chỉ khách, một lần chuyển nhà phải sửa cả trăm dòng.
-- So each fact is stored once.
-~ Vì vậy mỗi thông tin chỉ lưu một lần.
-- The customer table has a **primary key** `id`, unique for each row.
-~ Bảng khách hàng có **khóa chính (primary key)** `id`, duy nhất cho mỗi dòng.
-- The order table repeats only this number, as a **foreign key** `customer_id`.
-~ Bảng đơn hàng chỉ lặp lại con số này, làm **khóa ngoại (foreign key)** `customer_id`.
-- The join puts the facts together again when you need them.
-~ Join ghép các thông tin lại khi bạn cần.
-- Read the query like this: for each customer, attach every order whose `customer_id` equals the customer's `id`.
-~ Đọc câu truy vấn như sau: với mỗi khách, gắn vào mọi đơn có `customer_id` bằng `id` của khách.
-- Without `ON`, every customer would be combined with every order.
-~ Không có `ON`, mỗi khách sẽ bị ghép với mọi đơn hàng.
-**From Python**, with a placeholder instead of glued text:
-~ **Từ Python**, dùng dấu giữ chỗ thay vì ghép chuỗi:
+| Join | Keeps |
+| **INNER JOIN** | only customers with orders |
+| **LEFT JOIN** | every customer, `NULL` where no order fits |
+~| Join | Giữ lại |
+~|  | chỉ khách có đơn |
+~|  | mọi khách, chỗ không có đơn thì là `NULL` |
+- Read it like this: for each customer, attach every order whose `customer_id` equals the customer's `id`.
+~ Đọc thế này: với mỗi khách, gắn mọi đơn có `customer_id` bằng `id` của khách.
+>h `COUNT(*)` or `COUNT(o.id)`? ~ `COUNT(*)` hay `COUNT(o.id)`?
+| A customer without orders | |
+| `COUNT(*)` counts rows | 1 |
+| `COUNT(o.id)` skips NULL | 0 |
+~| Khách không có đơn nào | |
+~| `COUNT(*)` đếm dòng |  |
+~| `COUNT(o.id)` bỏ qua NULL |  |
+>h Why two tables? ~ Vì sao phải hai bảng?
+- Each fact is stored once. A new address is changed in one row, not in a hundred.
+~ Mỗi thông tin lưu một lần. Đổi địa chỉ chỉ sửa một dòng, không phải một trăm.
+- **Primary key**: `id`, unique in the customer table. **Foreign key**: `customer_id`, the same number in the orders.
+~ **Khóa chính (primary key)**: `id`, duy nhất trong bảng khách. **Khóa ngoại (foreign key)**: `customer_id`, cùng số đó trong bảng đơn.
+>h From Python ~ Từ Python
 ```
 con = sqlite3.connect("shop.db")
 q = "SELECT * FROM orders WHERE total > ?"
 df = pd.read_sql(q, con, params=(20,))
 ```
+- The `?` is a placeholder. Never glue text into a query.
+~ Dấu `?` là chỗ giữ sẵn. Đừng bao giờ ghép chuỗi vào câu lệnh.
 >trap A condition on the right table in `WHERE`, such as `o.total > 20`, throws the NULL rows away and turns your LEFT JOIN into an INNER JOIN. Put it into `ON`.
 ~ Điều kiện cho bảng bên phải đặt trong `WHERE`, như `o.total > 20`, sẽ vứt các dòng NULL và biến LEFT JOIN thành INNER JOIN. Hãy đặt nó trong `ON`.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),A=[[1,'Ana'],[2,'Ben'],[3,'Chi']],B=[[7,1,30],[8,1,12],[9,2,25]],J=A.flatMap(([i,n])=>{const m=B.filter(b=>b[1]===i);return m.length?m.map(b=>[n,b[0],b[2]]):k?[[n,'NULL','NULL']]:[]});return[{title:'customers',head:['id','name'],rows:A},{title:'orders',head:['id','cust','total'],rows:B},{title:k?'LEFT JOIN':'INNER JOIN',head:['name','o.id','total'],rows:J,hl:(i,j)=>J[i][1]==='NULL'?'o':'b'}]}},v:{k:0},ctl:[['k','join',0,1,1,['INNER','LEFT']]],eq:v=>v.k>.5?R`4\text{ rows: Chi appears without an order}`:R`3\text{ rows: Chi has disappeared}`}

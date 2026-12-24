@@ -36,39 +36,30 @@ var = s / (len(v) - 1)
 ~ `range(2, 30, 3)` là 2, 5, 8, …, 29. Các số chẵn là 2, 8, 14, 20, 26.
 
 ## p2-rel | A function gives one answer. Data often give many | Hàm số cho một câu trả lời. Dữ liệu thường cho nhiều
-In mathematics a function gives **exactly one** output for every input.
-~ Trong toán, hàm số cho **đúng một** đầu ra với mỗi đầu vào.
-- Two days with 60 degrees can sell 12 and 17 cups, so real data are only a **relation**.
-~ Hai ngày cùng 60 độ có thể bán 12 và 17 ly, nên dữ liệu thật chỉ là một **quan hệ**.
-We model them as a function plus an error:
-~ Ta mô hình hóa nó thành hàm số cộng sai số:
+A function gives **exactly one** output for each input. Real data don't: two days with 60 degrees can sell 12 and 17 cups.
+~ Hàm số cho **đúng một** đầu ra với mỗi đầu vào. Dữ liệu thật thì không: hai ngày cùng 60 độ có thể bán 12 và 17 ly.
+| Word | Means | Same $x$, several $y$? |
+| **relation** | any set of pairs $(x,y)$ | allowed |
+| **function** | each $x$ has one $y$ | no |
+| **model** | a function through the middle of a relation | the distances to it are errors |
+~| Từ | Nghĩa | Cùng $x$, nhiều $y$? |
+~| **quan hệ (relation)** | tập cặp $(x,y)$ bất kỳ | được |
+~| **hàm số (function)** | mỗi $x$ có một $y$ | không |
+~| **mô hình (model)** | một hàm chạy giữa quan hệ | khoảng cách tới nó là sai số |
 $$y=f(x)+\text{error}$$
-- A Python function with a random part breaks the “one output” rule in the same way.
-~ Hàm Python có phần ngẫu nhiên cũng phá luật “một đầu ra” như vậy.
-- To make it repeatable, set the **seed** once at the top.
-~ Muốn lặp lại được kết quả, đặt **seed** một lần ở đầu.
+- In a plot of a function no vertical line hits two points.
+~ Trong đồ thị hàm số, không đường thẳng đứng nào chạm hai điểm.
+>h Random numbers in Python ~ Số ngẫu nhiên trong Python
 ```
 rng = np.random.default_rng(4365)
 rng.normal(14, 4, 5)    # 5 random days
 ```
->h Function, relation, model ~ Hàm, quan hệ, mô hình
-#. A **relation** is any set of pairs $(x,y)$. The same $x$ may appear with several $y$.
-~ **Quan hệ** là một tập các cặp $(x,y)$ bất kỳ. Cùng một $x$ có thể đi với nhiều $y$.
-#. A **function** is a relation in which every $x$ has exactly one $y$. In a plot: no vertical line hits two points.
-~ **Hàm** là quan hệ mà mỗi $x$ có đúng một $y$. Trên hình: không đường thẳng đứng nào chạm hai điểm.
-#. A **model** is a function that runs through the middle of a relation. At $x=60$ it gives one number, the typical $y$. The distances of the real points to it are the errors.
-~ **Mô hình** là một hàm chạy qua giữa một quan hệ. Tại $x=60$ nó cho một con số, $y$ điển hình. Khoảng cách từ các điểm thật tới nó là sai số.
->h What a seed does ~ Seed làm gì
-- A computer has no real chance.
-~ Máy tính không có may rủi thật.
-- It starts from a number, the **seed**, and calculates a long list that looks random.
-~ Nó bắt đầu từ một con số, gọi là **seed**, rồi tính ra một danh sách dài trông như ngẫu nhiên.
-- The same seed always gives the same list.
-~ Cùng seed luôn cho cùng danh sách.
-- So your result can be checked by others, and an error can be found again.
-~ Nhờ vậy người khác kiểm tra được kết quả của bạn, và lỗi có thể tìm lại được.
-- Do not try several seeds until you like the result: that is choosing your luck.
-~ Đừng thử nhiều seed tới khi ưng kết quả: như thế là chọn may rủi cho mình.
+- The **seed** (4365) starts a long list that only looks random. Same seed, same list.
+~ **Seed** (4365) bắt đầu một dãy dài chỉ trông như ngẫu nhiên. Cùng seed thì cùng dãy.
+- Set it once at the top, so others can check your result.
+~ Đặt một lần ở đầu để người khác kiểm tra được kết quả.
+- Don't try seeds until you like the answer. That's choosing your luck.
+~ Đừng thử seed tới khi ưng kết quả. Vậy là tự chọn may mắn.
 >trap A seed inside a loop gives the same “random” numbers in every round.
 ~ Đặt seed bên trong vòng lặp thì mỗi vòng đều cho cùng các số “ngẫu nhiên”.
 @fig map {o:{a:['50','60','70'],b:['9','12','17','20'],}}
@@ -79,51 +70,35 @@ rng.normal(14, 4, 5)    # 5 random days
 ~ Mỗi đầu vào có đúng một mũi tên, nên đây là hàm số. Một quan hệ thì có thể có hai mũi tên xuất phát từ cùng số 60.
 
 ## p2-sim | Too hard to compute? Play the game many times | Khó tính quá? Chơi thử thật nhiều lần
-How likely is at least one six in four rolls?
-~ Tung bốn lần thì khả năng có ít nhất một mặt 6 là bao nhiêu?
-Let the computer play 10,000 games and count:
-~ Cho máy chơi 10,000 ván rồi đếm:
+How likely is at least one six in four rolls? Let the computer play 10,000 games and count.
+~ Tung bốn lần, khả năng có ít nhất một mặt sáu là bao nhiêu? Cho máy chơi 10.000 ván rồi đếm.
 ```
 rng = np.random.default_rng(1)
 rolls = rng.integers(1, 7, size=(10000, 4))
 win = (rolls == 6).any(axis=1)
 win.mean()
 ```
-- One row is one game: four dice.
-~ Mỗi dòng là một ván: bốn viên xúc xắc.
-- `any` asks for at least one 6, and the mean of True and False is the share of wins.
-~ `any` hỏi có ít nhất một số 6 không, và trung bình của True/False là tỉ lệ thắng.
->h Why playing gives the right answer ~ Vì sao chơi thử cho đáp án đúng
-- The **law of large numbers**: the share of wins among $n$ independent games comes closer and closer to the true probability as $n$ grows.
-~ **Luật số lớn (law of large numbers)**: tỉ lệ thắng trong $n$ ván độc lập ngày càng gần xác suất thật khi $n$ tăng.
-- So a probability can be measured like a length, only with some error.
-~ Vậy xác suất đo được như đo độ dài, chỉ là có chút sai số.
->h The recipe for any simulation ~ Công thức cho mọi mô phỏng
-#. Write **one** game as code: which random numbers, and when is it a win?
-~ Viết **một** ván thành code: cần số ngẫu nhiên nào, và khi nào là thắng?
-#. Repeat it many times, best as rows of one large array.
-~ Lặp lại nhiều lần, tốt nhất là thành các dòng của một mảng lớn.
-#. Take the mean of the results. For a yes–no question that is the share of True.
-~ Lấy trung bình các kết quả. Với câu hỏi có–không, đó là tỉ lệ True.
-#. State the standard error, and test the code on a case whose answer you know.
-~ Nêu sai số chuẩn, và thử code trên một trường hợp đã biết đáp án.
-- **Check the ends.** `rng.integers(1, 7)` gives 1 to 6, the 7 is never included.
-~ **Kiểm tra hai đầu.** `rng.integers(1, 7)` cho 1 tới 6, không bao giờ có 7.
-- How exact is it?
-~ Chính xác tới đâu?
-- The standard error of a share is
-~ Sai số chuẩn của một tỉ lệ là
-$$\sqrt{\hat p(1-\hat p)/n}$$
-- With $n=10\,000$ that is $0.005$.
-~ Với $n=10\,000$ là $0.005$.
-- For one more digit you need 100 times as many games.
-~ Muốn chính xác thêm một chữ số thì cần gấp 100 lần số ván.
-- **Compare with the exact answer.** No six in four rolls has the chance $(5/6)^4=0.482$.
-~ **So với đáp án chính xác.** Không có mặt 6 nào trong bốn lần tung có xác suất $(5/6)^4=0.482$.
-- So at least one six: $0.518$.
-~ Vậy ít nhất một mặt 6: $0.518$.
-- The simulation should land within about $\pm0.01$ of it.
-~ Mô phỏng nên rơi trong khoảng $\pm0.01$ quanh số này.
+| Code | Does |
+| `size=(10000, 4)` | one row per game, four dice |
+| `any(axis=1)` | at least one 6 in the row? |
+| `win.mean()` | share of True |
+~| Code | Làm gì |
+~|  | mỗi dòng một ván, bốn viên xúc xắc |
+~|  | trong dòng có ít nhất một số 6? |
+~|  | tỉ lệ True |
+>h Recipe for any simulation ~ Công thức cho mọi mô phỏng
+>f write **one** game ~ viết **một** ván | repeat it many times ~ lặp lại thật nhiều | take the mean ~ lấy trung bình | state the standard error ~ ghi standard error
+- It works because of the **law of large numbers**: with more games the share gets closer to the true probability.
+~ Nó đúng nhờ **luật số lớn**: càng nhiều ván, tỉ lệ càng gần xác suất thật.
+>h How exact is it? ~ Chính xác cỡ nào?
+$$\text{SE}=\sqrt{\hat p(1-\hat p)/n}$$
+- $n=10\,000$ gives 0.005. One more digit costs 100 times as many games.
+~ $n=10\,000$ cho 0.005. Muốn thêm một chữ số thì cần gấp 100 lần số ván.
+>h Worked example: the exact answer ~ Ví dụ: đáp án chính xác
+- No six: $(5/6)^4=0.482$. At least one: $0.518$. The simulation should land within about $\pm0.01$.
+~ Không có mặt sáu: $(5/6)^4=0.482$. Ít nhất một: $0.518$. Mô phỏng nên rơi trong khoảng $\pm0.01$.
+>trap `rng.integers(1, 7)` gives 1 to 6. The end is never included.
+~ `rng.integers(1, 7)` cho 1 tới 6. Số cuối không bao giờ được lấy.
 @fig curve {v:{n:2},ctl:[['n','games $10^n$',1,4,.05]],o:(()=>{const u=rng(5),P=1-(5/6)**4,S=[];let w=0;for(let i=1;i<=10000;i++){let k=0;for(let j=0;j<4;j++)if(u()<1/6)k=1;w+=k;S.push(w/i)}return{S,P,x:[1,4],y:[.2,.85],xl:'\\log_{10}n',yl:'\\text{share}',q:500,f:[(x,v)=>x<=v.n+.001?S[Math.max(0,Math.round(10**x)-1)]:NaN,x=>P+2*Math.sqrt(P*(1-P)/10**x),x=>P-2*Math.sqrt(P*(1-P)/10**x),x=>P],c:[0,1,1,2],w:[2.4,1.5,1.5,1.4],d:['','5 5','5 5','2 4']}})(),eq:(v,o)=>{const m=Math.round(10**v.n);return R`n=${m}:\quad\hat p=\bl{${o.S[m-1].toFixed(3)}}\qquad\text{exact }\gd{${o.P.toFixed(3)}}`}}
 @ok v.n>3.9 ;; {n:4}
 >g Play 10,000 games and watch the share settle down.
@@ -185,51 +160,38 @@ print(x, y)
 ~ `loc` dùng nhãn và lấy cả điểm cuối: 20, 30, 40. `iloc` chỉ dùng vị trí 1 và 2.
 
 ## t-tokens | Text becomes data in three steps | Văn bản thành dữ liệu qua ba bước
-#. **Clean**: lower case, strange characters out.
-~ **Làm sạch**: chuyển chữ thường, bỏ ký tự lạ.
-#. **Tokenize**: cut into words.
-~ **Tách từ (tokenize)**: cắt thành các từ.
-#. **Count** or score, one row per document.
-~ **Đếm** hoặc chấm điểm, mỗi văn bản một dòng.
+A computer can't average a review. First turn the words into counts.
+~ Máy không lấy trung bình một bài review được. Trước hết đổi chữ thành số đếm.
+>f **clean**: lower case, no strange signs ~ **làm sạch**: chữ thường, bỏ ký tự lạ | **tokenize**: cut into words ~ **tokenize**: cắt thành từ | **count**: one row per text ~ **đếm**: mỗi văn bản một dòng
 ```
 words = re.findall(r"[a-z']+", text.lower())
 Counter(words).most_common(3)
 ```
-- **Compare rates, not counts**: a long review has more of every word.
-~ **So tỉ lệ, đừng so số đếm**: bài dài thì từ nào cũng nhiều hơn.
-- Divide by the number of words.
-~ Hãy chia cho tổng số từ.
+- Without cleaning, “Great”, “great” and “great!” are three different words.
+~ Không làm sạch thì “Great”, “great” và “great!” là ba từ khác nhau.
+- Compare **rates**, not counts. A long review has more of every word.
+~ So **tỉ lệ**, đừng so số đếm. Review dài thì từ nào cũng nhiều hơn.
+>h Bag of words ~ Bag of words
+| | dog | bites | man |
+| “dog bites man” | 1 | 1 | 1 |
+| “man bites dog” | 1 | 1 | 1 |
+~| |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+- That's a **document–term matrix**: a row per text, a column per word. Almost all cells are 0.
+~ Đó là **document–term matrix**: mỗi văn bản một dòng, mỗi từ một cột. Gần như ô nào cũng 0.
+- The order is lost. Word pairs (**bigrams**) like “not good” bring a little of it back.
+~ Thứ tự bị mất. Cặp từ (**bigram**) như “not good” lấy lại được một chút.
+>h Stop words ~ Stop words
 - **Stop words** (the, a, is) carry little meaning and are often removed.
-~ **Stop words** (the, a, is) ít mang nghĩa và thường được bỏ đi.
->h Why these steps? ~ Vì sao cần các bước này?
-- For the computer “Great”, “great” and “great!” are three different texts.
-~ Với máy tính, “Great”, “great” và “great!” là ba văn bản khác nhau.
-- Without cleaning, one word would be spread over three counters.
-~ Không làm sạch thì một từ bị rải vào ba bộ đếm.
-- Lower case and removing punctuation bring them together.
-~ Chuyển chữ thường và bỏ dấu câu gộp chúng lại.
-- Each further step (removing endings, removing stop words) joins or drops more, and also loses some meaning.
-~ Mỗi bước thêm nữa (bỏ đuôi từ, bỏ stop words) gộp hoặc bỏ thêm, và cũng mất bớt ý nghĩa.
-- So decide by your question what may go.
-~ Vì vậy hãy dựa vào câu hỏi của bạn để quyết định bỏ gì.
->h From words to a table ~ Từ các từ tới một bảng
-- A model needs numbers in rows and columns.
-~ Mô hình cần các con số xếp theo dòng và cột.
-- One row for every document, one column for every word, and in the cell the count: this is the **document–term matrix**, also called bag of words.
-~ Mỗi tài liệu một dòng, mỗi từ một cột, trong ô là số lần xuất hiện: đó là **document–term matrix**, còn gọi là bag of words.
-- Almost all cells are 0.
-~ Gần như mọi ô bằng 0.
-- The order of the words is lost: “dog bites man” and “man bites dog” give the same row.
-~ Thứ tự từ bị mất: “dog bites man” và “man bites dog” cho cùng một dòng.
-- Pairs of neighboring words (**bigrams**) such as “not good” bring a little of it back.
-~ Các cặp từ cạnh nhau (**bigram**) như “not good” lấy lại một phần.
+~ **Stop words** (the, a, is) ít mang nghĩa nên thường bị bỏ.
 >trap Many stop lists contain “not”. Remove it, and “not good” becomes “good”.
 ~ Nhiều danh sách stop words có cả “not”. Bỏ nó đi thì “not good” thành “good”.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),W=['great','latte','great','price','not','good','service','latte'];if(k===0)return[{title:'raw text',nohead:1,head:[''],rows:[['Great latte, great price!'],['Not good service. LATTE $4.50']]}];if(k===1)return[{title:'after lower()',nohead:1,head:[''],rows:[['great latte, great price!'],['not good service. latte $4.50']]}];if(k===2)return[{title:'tokens',head:['0','1','2','3'],rows:[W.slice(0,4),['4','5','6','7'],W.slice(4)],w:[10,10,10,10],hl:(i,j)=>i!==1?'b':null}];const C=[['great',2],['latte',2],['price',1],['not',1],['good',1],['service',1]];return[{title:'counts and rates',head:['word','count','rate'],rows:C.map(c=>[...c,(c[1]/8).toFixed(3)]),hl:i=>i<2?'g':null}]}},v:{k:0},ctl:[['k','step',0,3,1,['raw','lower','tokenize','count']]]}
 
 ## t-regex | A regular expression describes a shape | Biểu thức chính quy mô tả một hình dạng
-You do not search for one text, but for a pattern, such as “three digits, a dash, four digits”.
-~ Bạn không tìm một đoạn chữ cụ thể, mà tìm một mẫu, ví dụ “ba chữ số, gạch nối, bốn chữ số”.
+You don't search for one text but for a shape, like “three digits, a dash, four digits”.
+~ Bạn không tìm một chuỗi cụ thể mà tìm một hình dạng, như “ba chữ số, gạch ngang, bốn chữ số”.
 | Pattern | Means |
 | `\d` `\w` `\s` | a digit, a word character, a space |
 | `+` `*` `?` `{3}` | 1 or more, 0 or more, 0 or 1, exactly 3 |
@@ -242,38 +204,35 @@ You do not search for one text, but for a pattern, such as “three digits, a da
 ~|  | một trong số này, không thuộc số này |
 ~|  | đầu, cuối, ranh giới của từ |
 ~|  | phần bạn muốn lấy ra |
+>h Worked example: the price `$12.50` ~ Ví dụ: giá `$12.50`
+| Piece | Matches |
+| `\$` | a real dollar sign |
+| `\d+` | one or more digits |
+| `\.` | a real dot |
+| `\d\d` | exactly two digits |
+~| Mảnh | Khớp với |
+~|  | dấu đô la thật |
+~|  | một hoặc nhiều chữ số |
+~|  | dấu chấm thật |
+~|  | đúng hai chữ số |
 ```
 price = s.str.extract(r"\$(\d+\.\d\d)")[0]
 price = price.astype(float)
 ```
-- `extract` gives **text**, so convert it before you calculate.
-~ `extract` trả về **chữ**, nên phải đổi sang số trước khi tính.
->h How the search works ~ Việc tìm diễn ra thế nào
-- The pattern is read from left to right and tried at the first position of the text.
-~ Mẫu được đọc từ trái sang phải và thử ở vị trí đầu của văn bản.
-- If a part does not fit, the whole pattern moves one character to the right and starts again.
-~ Nếu một phần không khớp, cả mẫu dời sang phải một ký tự rồi bắt đầu lại.
-- `+` and `*` are **greedy**: they take as many characters as possible.
-~ `+` và `*` là **tham lam (greedy)**: chúng lấy nhiều ký tự nhất có thể.
-- In `<b>a</b>` the pattern `<.+>` therefore matches everything from the first `<` to the last `>`.
-~ Trong `<b>a</b>`, mẫu `<.+>` vì thế khớp mọi thứ từ `<` đầu tới `>` cuối.
-- With a question mark, `<.+?>`, it takes as few as possible.
-~ Thêm dấu hỏi, `<.+?>`, thì nó lấy ít nhất có thể.
->h Build a pattern in pieces ~ Ghép mẫu từng mảnh
-For the price `$12.50`:
-~ Với giá `$12.50`:
-#. `\$` a real dollar sign,
-~ `\$` một dấu đô la thật,
-#. `\d+` one or more digits, `\.` a real dot,
-~ `\d+` một hay nhiều chữ số, `\.` một dấu chấm thật,
-#. `\d\d` exactly two digits.
-~ `\d\d` đúng hai chữ số.
-- Put the part you want into brackets.
-~ Đặt phần bạn muốn lấy vào ngoặc tròn.
-- Always write patterns as **raw strings**, `r"..."`, otherwise Python reads the backslash first.
-~ Luôn viết mẫu dạng **raw string**, `r"..."`, nếu không Python sẽ đọc dấu gạch chéo ngược trước.
-- Test the pattern on texts that should match **and** on some that should not.
-~ Thử mẫu trên các văn bản nên khớp **và** trên vài văn bản không nên khớp.
+- Brackets mark the part you take out. The result is **text**, so convert it.
+~ Dấu ngoặc đánh dấu phần lấy ra. Kết quả là **chữ**, nên phải đổi sang số.
+>h Greedy ~ Tham lam (greedy)
+| Pattern on `<b>a</b>` | Matches |
+| `<.+>` | all of it, as much as possible |
+| `<.+?>` | `<b>`, as little as possible |
+~| Mẫu trên `<b>a</b>` | Khớp với |
+~|  | tất cả, dài nhất có thể |
+~|  | `<b>`, ngắn nhất có thể |
+>h Two habits ~ Hai thói quen
+- Write patterns as raw strings, `r"..."`. Otherwise Python reads the backslash first.
+~ Viết mẫu dạng raw string, `r"..."`. Không thì Python đọc dấu gạch chéo trước.
+- Test on texts that should match **and** on some that shouldn't.
+~ Thử trên chuỗi phải khớp **và** cả chuỗi không được khớp.
 >trap A plain dot means “any character”. A real dot is `\.`, with a backslash in front. The dollar sign needs one too.
 ~ Dấu chấm thường nghĩa là “ký tự bất kỳ”. Dấu chấm thật là `\.`, có gạch chéo ngược phía trước. Dấu đô la cũng cần như vậy.
 @fig tables {o:{t:v=>{const s='Tel 555-0142, $4.50',P=[/\d/g,/\d+/g,/\d{3}-\d{4}/g,/\$(\d+\.\d\d)/g,/[A-Z]\w+/g][Math.round(v.p)],m=Array(s.length).fill(null);let k=0;for(const q of s.matchAll(P)){for(let i=0;i<q[0].length;i++)m[q.index+i]=k%2?'o':'g';k++}return[{title:'text',nohead:1,head:[...s].map(()=>''),rows:[[...s]],w:Array(s.length).fill(2.6),hl:(i,j)=>m[j]}]}},v:{p:0},ctl:[['p','pattern',0,4,1,['1','2','3','4','5']]],eq:v=>[R`\texttt{\textbackslash d}\quad\text{one digit: 10 matches}`,R`\texttt{\textbackslash d+}\quad\text{runs of digits: 4 matches}`,R`\texttt{\textbackslash d\{3\}-\textbackslash d\{4\}}\quad\text{1 match}`,R`\texttt{\textbackslash \$(\textbackslash d+\textbackslash .\textbackslash d\textbackslash d)}\quad\text{takes out }4.50`,R`\texttt{[A-Z]\textbackslash w+}\quad\text{a capital, then word characters}`][Math.round(v.p)]}
@@ -284,48 +243,34 @@ For the price `$12.50`:
 ~ `\d{3}-\d{4}`. Với `\d+` thì dấu gạch cắt nó làm đôi.
 
 ## t-sent | Sentiment: add up the scores of the words | Cảm xúc: cộng điểm của các từ
-A **lexicon** is a list of words with scores: good $+1$, great $+2$, cold $-1$, awful $-2$.
-~ **Từ điển cảm xúc (lexicon)** là danh sách từ có điểm: good $+1$, great $+2$, cold $-1$, awful $-2$.
-- The score of a text is the sum, divided by the number of words if the lengths differ.
-~ Điểm của văn bản là tổng, chia cho số từ nếu độ dài khác nhau.
-- It is simple and explains itself, but it does not understand “not good”, irony, or “cold brew”.
-~ Cách này đơn giản và tự giải thích được, nhưng không hiểu “not good”, mỉa mai, hay “cold brew”.
-#. Handle negation: turn the sign of the next word after “not”.
-~ Xử lý phủ định: đổi dấu của từ đứng sau “not”.
-#. Read 20 texts yourself and compare. Without that check you do not know what the number means.
-~ Tự đọc 20 văn bản và so sánh. Không kiểm tra như vậy thì bạn không biết con số nghĩa là gì.
-#. Between two groups, compare means with a standard error or a permutation test.
-~ Khi so hai nhóm, so trung bình kèm sai số chuẩn hoặc kiểm định hoán vị.
->h What the score assumes ~ Điểm số này giả định gì
-- Every word carries a fixed feeling, and feelings simply add up.
-~ Mỗi từ mang một cảm xúc cố định, và cảm xúc đơn giản là cộng lại.
-- That is a rough model.
-~ Đó là một mô hình thô.
-- It works for the **average** of many texts, because many errors cancel, and badly for one single text.
-~ Nó dùng được cho **trung bình** của nhiều văn bản, vì nhiều lỗi triệt tiêu nhau, và dở với một văn bản riêng lẻ.
-- So use it to compare groups or months, not to judge one person.
-~ Vì vậy dùng nó để so các nhóm hay các tháng, đừng dùng để phán xét một người.
->h Why divide by the length ~ Vì sao chia cho độ dài
-- A long text contains more words of every kind.
-~ Văn bản dài chứa nhiều từ thuộc mọi loại hơn.
-- Without dividing, a long friendly review would always beat a short enthusiastic one.
-~ Không chia thì một nhận xét dài thân thiện luôn thắng một nhận xét ngắn nhiệt tình.
-- Two choices are common: divide by all words, or only by the words that are in the lexicon.
-~ Có hai cách thường dùng: chia cho mọi từ, hoặc chỉ cho các từ có trong lexicon.
-- Say which one you used.
-~ Hãy nói rõ bạn dùng cách nào.
->h The other way: learn it ~ Cách khác: học từ dữ liệu
-- If you have texts with known labels, a classifier such as naive Bayes can learn the weights of the words itself.
-~ Nếu có các văn bản đã gán nhãn, một bộ phân loại như naive Bayes tự học được trọng số của từ.
-- It fits your topic better, for example “cold” is bad for coffee and good for beer.
-~ Nó hợp với chủ đề của bạn hơn, ví dụ “cold” xấu với cà phê nhưng tốt với bia.
-- But it needs labeled examples.
-~ Nhưng nó cần ví dụ có nhãn.
->h Worked example ~ Ví dụ tính tay
-- **By hand.** “great latte but cold”: great $+2$, cold $-1$, the other words 0.
-~ **Tính tay.** “great latte but cold”: great $+2$, cold $-1$, các từ khác 0.
-- Sum $+1$, divided by 4 words: $0.25$, slightly positive.
-~ Tổng $+1$, chia cho 4 từ: $0.25$, hơi tích cực.
+A **lexicon** gives each word a score: good $+1$, great $+2$, cold $-1$, awful $-2$. Add them up for a text.
+~ **Lexicon** cho mỗi từ một điểm: good $+1$, great $+2$, cold $-1$, awful $-2$. Cộng lại cho cả văn bản.
+>h Worked example: “great latte but cold” ~ Ví dụ: “great latte but cold”
+| great | latte | but | cold | Sum |
+| $+2$ | 0 | 0 | $-1$ | $+1$ |
+~|  |  |  |  | Tổng |
+~|  |  |  |  |  |
+- Divide by 4 words: 0.25, slightly positive. Without dividing, a long text would always win.
+~ Chia cho 4 từ: 0.25, hơi tích cực. Không chia thì bài dài luôn thắng.
+>h What it can't do ~ Nó không làm được gì
+| Text | Problem |
+| “not good” | turn the sign after “not” |
+| irony | no fix |
+| “cold brew” | the word isn't negative here |
+~| Văn bản | Vấn đề |
+~| “not good” | đảo dấu từ đứng sau “not” |
+~| mỉa mai | chịu |
+~| “cold brew” | từ này ở đây đâu có tiêu cực |
+- It's fine for the **average** of many texts, because errors cancel. It's bad for one single text.
+~ Dùng cho **trung bình** của nhiều văn bản thì ổn, vì sai số bù nhau. Với một văn bản riêng lẻ thì tệ.
+>h Before you trust it ~ Trước khi tin nó
+- Read 20 texts yourself and compare.
+~ Tự đọc 20 bài rồi so.
+- Two groups? Compare means with a standard error or a permutation test.
+~ Hai nhóm? So trung bình kèm standard error hoặc permutation test.
+>h Or learn the scores ~ Hoặc để máy học điểm
+- With labeled texts, a classifier like naive Bayes learns them itself: “cold” is bad for coffee, good for beer.
+~ Có văn bản gắn nhãn thì bộ phân loại như naive Bayes tự học: “cold” là xấu với cà phê, tốt với bia.
 @fig tables {o:{t:v=>{const n=v.n>.5;return[{title:'lexicon scores',head:['review','simple','negation'],rows:[['great latte','+2','+2'],['not good','+1','-1'],['cold and awful','-3','-3'],['not awful at all','-2','+2']],hl:(i,j)=>j===(n?2:1)?((i===1||i===3)?(n?'g':'o'):'b'):null}]}},v:{n:0},ctl:[['n','method',0,1,1,['simple','with negation']]],eq:v=>v.n>.5?R`\gd{\text{all four signs are right}}`:R`\og{\text{two of four signs are wrong}}`}
 
 ## p4-prac | Practice | Luyện tập
@@ -389,46 +334,41 @@ A **lexicon** is a list of words with scores: good $+1$, great $+2$, cold $-1$, 
 ~ “Trong mọi ngày đông khách” cho biết mẫu số: $10+30=40$ ngày đông, nên $10/40=25\%$. Trong crosstab với mưa ở dòng, cần `normalize="columns"`.
 
 ## st-dist | Correlation compares columns, distance compares rows | Tương quan so các cột, khoảng cách so các dòng
-Which two customers are alike?
-~ Hai khách hàng nào giống nhau?
-- You need a number for “how far apart are two rows”.
-~ Bạn cần một con số cho “hai dòng cách nhau bao xa”.
-| Name | Formula | Good for |
-| **Euclid** | $\sqrt{\sum(a_j-b_j)^2}$ | the usual straight line |
-| **Manhattan** | $\sum\lvert a_j-b_j\rvert$ | one odd column matters less |
-| **Cosine similarity** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | texts and tastes: the direction counts, not the length |
-~| Tên | Công thức | Hợp với |
-~|  |  | đường thẳng quen thuộc |
-~|  |  | một cột bất thường ít ảnh hưởng hơn |
-~|  |  | văn bản và sở thích: tính hướng, không tính độ dài |
->h The picture behind each one ~ Hình ảnh đằng sau từng loại
-#. **Euclid**: the length of the arrow $\mathbf a-\mathbf b$, by Pythagoras. Squaring gives large differences in one column much weight.
-~ **Euclid**: độ dài của mũi tên $\mathbf a-\mathbf b$, theo Pythagoras. Bình phương làm chênh lệch lớn ở một cột rất nặng ký.
-#. **Manhattan**: the way along the streets of a city with a square grid. Every unit of difference counts the same.
-~ **Manhattan**: đường đi dọc phố trong thành phố có lưới ô vuông. Mỗi đơn vị chênh lệch tính như nhau.
-#. **Cosine**: the angle between the arrows. A text and the same text written twice point in the same direction, so their similarity is 1, although their Euclidean distance is large.
-~ **Cosine**: góc giữa hai mũi tên. Một văn bản và chính nó viết hai lần chỉ cùng hướng, nên độ tương đồng là 1, dù khoảng cách Euclid lớn.
-- Similarity and distance run in opposite directions.
-~ Độ tương đồng và khoảng cách ngược chiều nhau.
-- Cosine similarity 1 means equal direction, so as a distance one takes $1-\cos$.
-~ Cosine similarity bằng 1 nghĩa là cùng hướng, nên khi cần khoảng cách người ta lấy $1-\cos$.
->h What every distance must obey ~ Mọi khoảng cách phải tuân theo điều gì
-- It is never negative, it is 0 only for equal points, it is the same in both directions, and a detour is never shorter: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$ (triangle inequality).
-~ Không bao giờ âm, chỉ bằng 0 khi hai điểm trùng nhau, hai chiều như nhau, và đi vòng không bao giờ ngắn hơn: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$ (bất đẳng thức tam giác).
->h Scaling ~ Chia thang
-- **Scale first.** Income in dollars and age in years: without scaling, the distance is only the income.
-~ **Chuẩn hóa trước.** Thu nhập tính bằng đô la và tuổi tính bằng năm: không chuẩn hóa thì khoảng cách chỉ là thu nhập.
-$$z=\frac{x-\bar x}{s}$$
-- **By hand**, for $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$.
-~ **Tính tay** cho $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$.
-- Euclid: $\sqrt{3^2+4^2}=5$.
-~ Euclid: $\sqrt{3^2+4^2}=5$.
-- Manhattan: $3+4=7$.
-~ Manhattan: $3+4=7$.
-- Cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$.
-~ Cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$.
-- So the points are far apart, but they point in almost the same direction.
-~ Vậy hai điểm cách xa nhau nhưng gần như cùng hướng.
+Which two customers are alike? You need a number for how far apart two **rows** are.
+~ Hai khách nào giống nhau? Bạn cần một con số cho biết hai **dòng** cách nhau bao xa.
+| Name | Formula | Picture |
+| **Euclid** | $\sqrt{\sum(a_j-b_j)^2}$ | straight line |
+| **Manhattan** | $\sum\lvert a_j-b_j\rvert$ | along city streets |
+| **cosine similarity** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | the angle only |
+~| Tên | Công thức | Hình dung |
+~|  |  | đường thẳng |
+~|  |  | đi theo phố |
+~|  |  | chỉ nhìn góc |
+>h Worked example: $\mathbf a=(1,2)$, $\mathbf b=(4,6)$ ~ Ví dụ tính tay: $\mathbf a=(1,2)$, $\mathbf b=(4,6)$
+- Euclid: $\sqrt{3^2+4^2}=5$
+~ Euclid: $\sqrt{3^2+4^2}=5$
+- Manhattan: $3+4=7$
+~ Manhattan: $3+4=7$
+- cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
+~ cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
+- Far apart, but pointing almost the same way.
+~ Cách xa, nhưng chỉ gần như cùng hướng.
+>h Which one? ~ Chọn cái nào?
+| You want | Take |
+| large differences to count a lot | Euclid |
+| one odd column to matter less | Manhattan |
+| only the mix to count, not the length (texts, tastes) | cosine |
+~| Bạn muốn | Chọn |
+~| chênh lệch lớn được tính nặng |  |
+~| một cột lạ bớt ảnh hưởng |  |
+~| chỉ tính tỉ lệ pha trộn, không tính độ dài (văn bản, khẩu vị) |  |
+- Similarity runs the other way: cosine 1 is “same direction”. As a distance take $1-\cos$.
+~ Độ giống thì ngược lại: cosine 1 là “cùng hướng”. Muốn thành khoảng cách thì lấy $1-\cos$.
+>v What must every distance obey? ~ Khoảng cách nào cũng phải thỏa gì?
+- Never negative, 0 only for equal points, same both ways, and a detour is never shorter: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
+~ Không âm, bằng 0 chỉ khi trùng nhau, hai chiều như nhau, và đi vòng không bao giờ ngắn hơn: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
+>trap Scale first, $z=\frac{x-\bar x}s$. With income in dollars and age in years, the distance is only the income.
+~ Chuẩn hóa trước, $z=\frac{x-\bar x}s$. Thu nhập tính bằng đô còn tuổi tính bằng năm thì khoảng cách chỉ là thu nhập.
 @fig dist
 @ok (()=>{const c=dot(v.a,v.b)/(len(v.a)*len(v.b)||1);return c>.99&&len(sub(v.a,v.b))>2.4})() ;; {a:[4,2],b:[1.5,.75]}
 >g Put the points far apart (more than 2.4) but with cosine 1.
@@ -498,42 +438,33 @@ $$z=\frac{x-\bar x}{s}$$
 ~ $(5-2)/5=0.6$: đúng nhóm. $(3-4)/4=-0.25$: hợp với nhóm kia hơn.
 
 ## ts-trend | A series is trend plus season plus rest | Chuỗi thời gian là xu hướng cộng mùa vụ cộng phần còn lại
-Daily sales go up and down for several reasons at once.
-~ Doanh số hằng ngày lên xuống vì nhiều lý do cùng lúc.
-Take them apart:
-~ Tách chúng ra:
+Daily sales go up and down for several reasons at once. Take them apart.
+~ Doanh số mỗi ngày lên xuống vì nhiều lý do cùng lúc. Tách chúng ra.
 $$y_t=T_t+S_t+R_t$$
-- The **moving average** over one full period removes the season: every window of 7 days contains one Monday, one Tuesday, and so on.
-~ **Trung bình trượt** trên đúng một chu kỳ loại bỏ mùa vụ: mỗi cửa sổ 7 ngày chứa đúng một thứ Hai, một thứ Ba, v.v.
-- What is left is the trend.
-~ Phần còn lại là xu hướng.
->h The three parts ~ Ba phần
-- $T_t$, the **trend**, changes slowly: the business grows.
-~ $T_t$, **xu hướng (trend)**, thay đổi chậm: việc kinh doanh lớn dần.
-- $S_t$, the **season**, repeats with a fixed period: every Friday is strong.
-~ $S_t$, **mùa vụ (season)**, lặp lại theo chu kỳ cố định: thứ Sáu nào cũng đông.
-- $R_t$, the **rest**, is what neither explains.
-~ $R_t$, **phần còn lại**, là cái mà cả hai không giải thích được.
->h Why the window must be one full period ~ Vì sao cửa sổ phải đúng một chu kỳ
-- Take the seasonal effects so that they add up to 0 over a week.
-~ Chọn các hiệu ứng mùa sao cho cộng lại bằng 0 trong một tuần.
-- Every window of 7 days contains each weekday once, so its seasonal part is always 0, wherever the window stands.
-~ Mỗi cửa sổ 7 ngày chứa mỗi thứ một lần, nên phần mùa luôn bằng 0, dù cửa sổ đứng ở đâu.
-- With 5 days the window would sometimes contain the weekend and sometimes not, and the “trend” would wobble weekly.
-~ Với 5 ngày, cửa sổ lúc có cuối tuần lúc không, và “xu hướng” sẽ dao động theo tuần.
-- If the ups and downs grow with the level, the parts multiply: $y_t=T_t\cdot S_t\cdot R_t$.
-~ Nếu biên độ lên xuống tăng theo mức, các phần nhân với nhau: $y_t=T_t\cdot S_t\cdot R_t$.
-- Take the logarithm, and it is a sum again.
-~ Lấy logarit thì lại thành tổng.
->h The season ~ Phần mùa vụ
-- The **season** is then the average leftover of each weekday.
-~ **Mùa vụ** khi đó là phần dư trung bình của từng thứ trong tuần.
+| Part | Is | Example |
+| $T_t$ | **trend**, changes slowly | the business grows |
+| $S_t$ | **season**, repeats | every Friday is strong |
+| $R_t$ | **rest** | what neither explains |
+~| Phần | Là | Ví dụ |
+~|  | **xu hướng (trend)**, đổi chậm | việc kinh doanh đi lên |
+~|  | **mùa vụ (season)**, lặp lại | thứ Sáu nào cũng đông |
+~|  | **phần dư (rest)** | cái hai phần kia không giải thích |
+>h How to split it ~ Cách tách
+>f **moving average** over 7 days = trend ~ **trung bình trượt** 7 ngày = trend | subtract it ~ trừ nó đi | average the leftover per weekday = season ~ trung bình phần còn lại theo thứ = season
 ```
 trend = ts.rolling(7, center=True).mean()
 rest = ts - trend
 day = rest.index.dayofweek
 season = rest.groupby(day).mean()
 ```
+>h Why exactly 7 days? ~ Vì sao đúng 7 ngày?
+- Every window of 7 days has each weekday once, so the season cancels.
+~ Cửa sổ 7 ngày nào cũng có đủ mỗi thứ một lần, nên mùa vụ triệt tiêu.
+- With 5 days, sometimes the weekend is in and sometimes not. The “trend” would wobble.
+~ Với 5 ngày, lúc có cuối tuần lúc không. “Trend” sẽ lắc lư.
+>h Swings grow with the level? ~ Mức càng cao dao động càng lớn?
+- Then the parts multiply: $y_t=T_t\cdot S_t\cdot R_t$. Take logs and it's a sum again.
+~ Vậy thì các phần nhân nhau: $y_t=T_t\cdot S_t\cdot R_t$. Lấy log là lại thành tổng.
 >trap A centered window uses future days. That is fine for describing the past, but for a forecast it is leakage.
 ~ Cửa sổ căn giữa dùng cả những ngày tương lai. Để mô tả quá khứ thì được, nhưng để dự báo thì là rò rỉ.
 @fig ts
@@ -544,53 +475,38 @@ season = rest.groupby(day).mean()
 ~ Đúng 7 (hoặc 14, 21). Với 5 hay 9 vẫn còn gợn sóng nhỏ, vì có thứ được đếm nhiều hơn thứ khác.
 
 ## ts-acf | Autocorrelation: does the series remember? | Tự tương quan: chuỗi có nhớ quá khứ không?
-Remove the trend.
-~ Bỏ xu hướng.
-Then compare the series with itself, moved by $k$ days:
-~ Rồi so chuỗi với chính nó, dời đi $k$ ngày:
+Does the series remember? Compare it with itself, moved by $k$ days. $k$ is called the **lag**.
+~ Chuỗi có “nhớ” không? So nó với chính nó, dời đi $k$ ngày. $k$ gọi là **độ trễ (lag)**.
 $$r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$$
-- A high bar at $k=7$ means: this Friday is like last Friday.
-~ Cột cao tại $k=7$ nghĩa là: thứ Sáu này giống thứ Sáu trước.
-- Bars inside $\pm1.96/\sqrt n$ can be pure luck.
-~ Những cột nằm trong $\pm1.96/\sqrt n$ có thể chỉ là may rủi.
->h How to read the formula ~ Đọc công thức thế nào
-- Put the series on two strips of paper and move one of them by $k$ days.
-~ Viết chuỗi lên hai dải giấy rồi dời một dải đi $k$ ngày.
-- Now each day stands above the day $k$ days earlier.
-~ Giờ mỗi ngày đứng trên ngày trước nó $k$ ngày.
-- Compute the correlation of the pairs.
-~ Tính tương quan của các cặp.
-- $k$ is called the **lag**.
-~ $k$ gọi là **độ trễ (lag)**.
-- $r_0$ is always 1, since the series is compared with itself.
-~ $r_0$ luôn bằng 1, vì chuỗi được so với chính nó.
->h Typical patterns ~ Các hình mẫu thường gặp
-#. All bars near 0: no memory (**white noise**). Nothing more to predict.
-~ Mọi cột gần 0: không có trí nhớ (**nhiễu trắng**). Không còn gì để dự đoán.
-#. Bars that shrink slowly from lag 1 on: neighboring days are alike, or a trend was not removed.
-~ Các cột giảm chậm từ lag 1: ngày cạnh nhau giống nhau, hoặc chưa bỏ xu hướng.
-#. Peaks at 7, 14, 21: a weekly season.
-~ Đỉnh ở 7, 14, 21: mùa vụ theo tuần.
-- The limits $\pm1.96/\sqrt n$ come from the fact that for pure noise $r_k$ wobbles with sd about $1/\sqrt n$.
-~ Giới hạn $\pm1.96/\sqrt n$ xuất phát từ việc với nhiễu thuần, $r_k$ dao động với sd khoảng $1/\sqrt n$.
-- One bar in 20 lies outside just by luck.
-~ Cứ 20 cột thì một cột nằm ngoài chỉ do may rủi.
-- This is also why ordinary standard errors fail for time series: neighboring days are not independent, so $n$ days carry less information than $n$ separate values.
-~ Đây cũng là lý do sai số chuẩn thông thường không đúng với chuỗi thời gian: các ngày cạnh nhau không độc lập, nên $n$ ngày mang ít thông tin hơn $n$ giá trị riêng rẽ.
-- **Beat the simple forecast.** “Same as one week ago” (seasonal naive) is a strong baseline.
-~ **Hãy thắng dự báo đơn giản.** “Giống tuần trước” (seasonal naive) là mốc so sánh rất mạnh.
-- Test on the **last** weeks and never shuffle time.
-~ Kiểm tra trên các tuần **cuối cùng** và không bao giờ xáo thời gian.
-- **By hand.** Take 1, 3, 1, 3.
-~ **Tính tay.** Lấy 1, 3, 1, 3.
-- The mean is 2, the distances are $-1,1,-1,1$, and their squares add up to 4.
-~ Trung bình là 2, các khoảng cách là $-1,1,-1,1$, tổng bình phương là 4.
-- Moved by one day: three products, all $-1$, so $r_1=-3/4$.
-~ Dời một ngày: ba tích, đều bằng $-1$, nên $r_1=-3/4$.
-- Moved by two days: two products, both $+1$, so $r_2=2/4$.
-~ Dời hai ngày: hai tích, đều bằng $+1$, nên $r_2=2/4$.
-- The series repeats every two days.
-~ Chuỗi lặp lại sau mỗi hai ngày.
+- A high bar at $k=7$: this Friday is like last Friday.
+~ Cột cao ở $k=7$: thứ Sáu này giống thứ Sáu trước.
+- Bars inside $\pm1.96/\sqrt n$ can be pure luck. Even then, 1 in 20 pokes out.
+~ Cột nằm trong $\pm1.96/\sqrt n$ có thể chỉ là may rủi. Mà ngay cả vậy, 20 cột cũng có 1 cột thò ra.
+>h Worked example: 1, 3, 1, 3 ~ Ví dụ tính tay: 1, 3, 1, 3
+#. mean 2, distances $-1,1,-1,1$, squares add up to 4
+~ trung bình 2, khoảng cách $-1,1,-1,1$, tổng bình phương 4
+#. moved by 1: three products of $-1$, so $r_1=-\frac34$
+~ dời 1: ba tích bằng $-1$, nên $r_1=-\frac34$
+#. moved by 2: two products of $+1$, so $r_2=\frac24$
+~ dời 2: hai tích bằng $+1$, nên $r_2=\frac24$
+- It repeats every two days, and the numbers say so.
+~ Nó lặp lại mỗi hai ngày, và các con số nói đúng vậy.
+>h Read the picture ~ Đọc hình
+| Bars | Means |
+| all near 0 | no memory (**white noise**), nothing left to predict |
+| shrink slowly | neighbors are alike, or a trend is still in |
+| peaks at 7, 14, 21 | weekly season |
+~| Các cột | Nghĩa là |
+~| đều gần 0 | không nhớ gì (**white noise**), hết cái để dự đoán |
+~| nhỏ dần từ từ | ngày kề nhau giống nhau, hoặc còn trend |
+~| nhô cao ở 7, 14, 21 | mùa vụ theo tuần |
+>h So what? ~ Vậy thì sao?
+- Remove the trend first.
+~ Bỏ trend trước đã.
+- Neighboring days aren't independent, so ordinary standard errors are too small.
+~ Các ngày kề nhau không độc lập, nên standard error thường bị quá nhỏ.
+- Beat “same as one week ago” (**seasonal naive**), and test on the **last** weeks. Never shuffle time.
+~ Phải thắng được “giống tuần trước” (**seasonal naive**), và kiểm tra trên các tuần **cuối**. Đừng bao giờ xáo thời gian.
 @fig ts {o:{m:1},v:{k:1}}
 @ok Math.round(v.k)===7 ;; {k:7}
 >g Which lag remembers best?
@@ -599,8 +515,8 @@ $$r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$$
 ~ Bảy, rồi lại 14 và 21. Ở giữa thì ngày thường bị so với cuối tuần, nên cột chuyển sang âm.
 
 ## sql-query | SQL: say what you want, in this order | SQL: nói điều bạn muốn, theo thứ tự này
-“Which stands sell the most on dry days?” One query answers it:
-~ “Quầy nào bán nhiều nhất vào ngày khô ráo?” Một câu truy vấn trả lời:
+“Which stands sell the most on dry days?” One query answers it.
+~ “Ngày khô ráo quầy nào bán chạy nhất?” Một câu lệnh là trả lời được.
 ```
 SELECT stand, COUNT(*) AS n, AVG(cups) AS mean
 FROM sales
@@ -609,63 +525,55 @@ GROUP BY stand
 HAVING COUNT(*) >= 2
 ORDER BY mean DESC
 ```
-- The database works in another order than you write: **FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY**.
-~ Cơ sở dữ liệu chạy theo thứ tự khác với cách bạn viết: **FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY**.
->h Follow the table through the query ~ Đi theo cái bảng qua câu truy vấn
-#. **FROM** `sales`: take the whole table.
-~ **FROM** `sales`: lấy cả bảng.
-#. **WHERE** `rain = 0`: keep only the dry days.
-~ **WHERE** `rain = 0`: chỉ giữ ngày khô.
-#. **GROUP BY** `stand`: put the rows into one pile per stand. From now on there is one row per pile.
-~ **GROUP BY** `stand`: xếp các dòng thành mỗi quầy một chồng. Từ đây mỗi chồng là một dòng.
-#. **HAVING**: throw away the piles with fewer than 2 days.
-~ **HAVING**: bỏ các chồng có ít hơn 2 ngày.
-#. **SELECT**: compute the columns you want to see, and give them names.
-~ **SELECT**: tính các cột bạn muốn xem và đặt tên cho chúng.
-#. **ORDER BY**: sort the result. `DESC` means largest first. `LIMIT 3` would keep only the first three rows.
-~ **ORDER BY**: sắp xếp kết quả. `DESC` nghĩa là lớn nhất trước. `LIMIT 3` sẽ chỉ giữ ba dòng đầu.
-- Each clause sees only what the one before has left over.
-~ Mỗi mệnh đề chỉ thấy những gì mệnh đề trước để lại.
-- So everything in `SELECT` must either be in `GROUP BY` or stand inside a function such as `AVG`, because a pile of many rows has no single value.
-~ Vì vậy mọi thứ trong `SELECT` phải hoặc nằm trong `GROUP BY`, hoặc nằm trong một hàm như `AVG`, vì một chồng nhiều dòng không có một giá trị duy nhất.
+The database works in another order than you write:
+~ Cơ sở dữ liệu làm theo thứ tự khác thứ tự bạn viết:
+>f FROM: take the table ~ FROM: lấy bảng | WHERE: keep dry days ~ WHERE: giữ ngày khô | GROUP BY: one pile per stand ~ GROUP BY: mỗi quầy một chồng | HAVING: drop small piles ~ HAVING: bỏ chồng nhỏ | SELECT: compute columns ~ SELECT: tính các cột | ORDER BY: sort ~ ORDER BY: sắp xếp
 >h Two filters ~ Hai bộ lọc
-- **WHERE filters rows** before grouping, **HAVING filters groups** after it.
-~ **WHERE lọc dòng** trước khi gom nhóm, **HAVING lọc nhóm** sau đó.
-- So `AVG(cups)` cannot stand in `WHERE`: at that time there are no groups yet.
-~ Vì vậy không thể viết `AVG(cups)` trong `WHERE`: lúc đó chưa có nhóm nào.
+| | Filters | When |
+| **WHERE** | rows | before grouping |
+| **HAVING** | groups | after grouping |
+~| | Lọc | Khi nào |
+~|  | dòng | trước khi gom nhóm |
+~|  | nhóm | sau khi gom nhóm |
+- `AVG(cups)` can't stand in `WHERE`: there are no groups yet.
+~ `AVG(cups)` không đứng trong `WHERE` được: lúc đó chưa có nhóm nào.
+>h What may stand in SELECT? ~ SELECT được chứa gì?
+- Only the grouping columns, or functions like `AVG`. A pile of many rows has no single value.
+~ Chỉ các cột đã gom nhóm, hoặc hàm như `AVG`. Một chồng nhiều dòng không có một giá trị duy nhất.
+- `DESC` means largest first, `LIMIT 3` keeps three rows.
+~ `DESC` là lớn nhất trước, `LIMIT 3` giữ ba dòng.
 >trap `= NULL` never finds anything, because NULL means “unknown”. Write `IS NULL`. And `AVG` skips NULLs.
 ~ `= NULL` không bao giờ tìm được gì, vì NULL nghĩa là “không biết”. Hãy viết `IS NULL`. Và `AVG` bỏ qua NULL.
 @fig tables {o:{t:v=>{const S=[['A',12,0],['A',15,0],['B',9,1],['B',20,0],['B',14,1],['C',30,0],['C',26,0],['C',22,1]],k=Math.round(v.k),W=S.filter(r=>!r[2]),h=['stand','cups','rain'];if(k<2)return[{title:k?'after WHERE rain = 0':'FROM sales',head:h,rows:S,dim:i=>k&&S[i][2],hl:(i,j)=>k&&j===2?(S[i][2]?'o':'g'):null}];const G=[['A',2,'13.5'],['B',1,'20.0'],['C',2,'28.0']];if(k<4)return[{title:k===2?'GROUP BY stand':'after HAVING COUNT(*) >= 2',head:['stand','n','mean'],rows:G,dim:i=>k===3&&G[i][1]<2,hl:(i,j)=>k===3&&j===1?(G[i][1]<2?'o':'g'):null}];return[{title:'ORDER BY mean DESC',head:['stand','n','mean'],rows:[G[2],G[0]],hl:(i,j)=>j===2?'g':null}]}},v:{k:0},ctl:[['k','clause',0,4,1,['FROM','WHERE','GROUP BY','HAVING','ORDER BY']]]}
 
 ## p10-work | Code, a message, and people | Code, thông điệp, và con người
-**Code that others can read.** Names that say what is inside, one function for one job, no numbers without a name, a seed at the top, and a test for the case you fear most.
-~ **Code người khác đọc được.** Đặt tên nói rõ nội dung, mỗi hàm làm một việc, không để con số không tên, đặt seed ở đầu, và viết phép thử cho trường hợp bạn sợ nhất.
-- Run the notebook from top to bottom before you hand it in.
-~ Chạy lại notebook từ trên xuống dưới trước khi nộp.
-- **One message per chart.** Say it in the title, show the uncertainty, and remove what does not help.
-~ **Mỗi biểu đồ một thông điệp.** Nói nó ở tiêu đề, cho thấy độ không chắc chắn, bỏ những gì không giúp ích.
-- Start with the answer, then the evidence, then the limits.
-~ Bắt đầu bằng câu trả lời, rồi bằng chứng, rồi giới hạn.
-- **Data are about people.** Ask who is missing from the data, who could be harmed by a mistake, and whether the persons agreed.
-~ **Dữ liệu nói về con người.** Hãy hỏi ai bị thiếu trong dữ liệu, ai có thể bị hại nếu sai, và những người đó có đồng ý không.
-- Removing names is not enough: birth date, zip code and sex together identify many people.
-~ Bỏ tên thôi chưa đủ: ngày sinh, mã bưu chính và giới tính cộng lại đã xác định được rất nhiều người.
->h Can somebody else repeat it? ~ Người khác có lặp lại được không?
-- A result is **reproducible** if another person gets the same numbers from your files.
-~ Kết quả **lặp lại được (reproducible)** nếu người khác ra cùng con số từ các file của bạn.
-- For that you need the raw data unchanged, code for every step (no repairs by hand), a fixed seed, and a list of the package versions.
-~ Muốn vậy cần dữ liệu gốc không bị sửa, code cho mọi bước (không sửa bằng tay), seed cố định, và danh sách phiên bản các gói.
-- The best test is your own computer tomorrow: restart, run everything, compare.
-~ Cách thử tốt nhất là máy của chính bạn ngày mai: khởi động lại, chạy hết, so sánh.
->h The more you test, the more you find ~ Thử càng nhiều thì càng dễ “thấy”
-- With 20 tests at the 5% level you expect one “significant” result although nothing is there.
-~ Với 20 kiểm định ở mức 5%, bạn kỳ vọng có một kết quả “có ý nghĩa” dù chẳng có gì.
-- If you report only that one, you mislead your readers, even without wanting to.
-~ Nếu chỉ báo cáo cái đó, bạn làm người đọc hiểu sai, dù không cố ý.
-- This is called **p-hacking**.
-~ Đây gọi là **p-hacking**.
-- Decide on the main question before you look at the data, say how many things you tried, and confirm surprises with new data.
-~ Hãy chốt câu hỏi chính trước khi nhìn dữ liệu, nói rõ đã thử bao nhiêu thứ, và xác nhận điều bất ngờ bằng dữ liệu mới.
+A result is worth something if others can read it, repeat it and trust it.
+~ Kết quả chỉ có giá trị khi người khác đọc được, làm lại được và tin được.
+| Part | Do |
+| **code** | clear names, one function per job, a seed at the top, a test for the case you fear |
+| **chart** | one message, in the title, with the uncertainty |
+| **report** | answer first, then evidence, then limits |
+| **people** | who's missing, who could be harmed, did they agree? |
+~| Phần | Làm |
+~|  | tên rõ ràng, mỗi hàm một việc, seed ở đầu, một phép thử cho trường hợp bạn sợ nhất |
+~| **biểu đồ** | một thông điệp, ghi ở tiêu đề, kèm độ bất định |
+~| **báo cáo** | câu trả lời trước, rồi bằng chứng, rồi giới hạn |
+~| **con người** | thiếu ai, ai có thể bị hại, họ có đồng ý không? |
+>h Can somebody repeat it? ~ Người khác làm lại được không?
+- **Reproducible** means another person gets the same numbers from your files.
+~ **Reproducible** nghĩa là người khác ra đúng các con số từ file của bạn.
+- You need raw data untouched, code for every step, a seed, and the package versions.
+~ Cần dữ liệu gốc còn nguyên, code cho mọi bước, seed, và phiên bản các gói.
+- Best test: restart, run everything from top to bottom, compare.
+~ Cách thử tốt nhất: khởi động lại, chạy hết từ trên xuống, rồi so.
+>h The more you test, the more you find ~ Càng thử nhiều càng “thấy” nhiều
+- 20 tests at 5% give about one “significant” result out of nothing. Reporting only that one is **p-hacking**.
+~ 20 kiểm định ở mức 5% cho khoảng một kết quả “có ý nghĩa” từ hư không. Chỉ báo cáo cái đó là **p-hacking**.
+- Fix the main question first, say how many things you tried, confirm surprises with new data.
+~ Chốt câu hỏi chính trước, nói rõ đã thử bao nhiêu thứ, xác nhận điều bất ngờ bằng dữ liệu mới.
+>h Names aren't the only problem ~ Không chỉ có cái tên
+- Birth date, zip code and sex together identify many people. Removing names isn't enough.
+~ Ngày sinh, mã bưu điện và giới tính gộp lại đủ nhận ra nhiều người. Bỏ tên thôi chưa đủ.
 >tip From Python, never glue user input into an SQL text. Use a placeholder: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
 ~ Từ Python, đừng bao giờ ghép dữ liệu người dùng nhập vào câu SQL. Hãy dùng chỗ giữ: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
 

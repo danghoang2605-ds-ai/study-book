@@ -594,7 +594,7 @@ An **Euler circuit** uses every edge exactly once and comes back. You only need 
 ~ Cứ đi, không dùng lại cạnh. Chỉ có thể kẹt ở điểm xuất phát. Còn cạnh thừa? Có một cạnh chạm vào đường đã đi, nên đi thêm một vòng từ đó rồi chèn vào.
 - Two odd vertices: join them by an extra edge, find the circuit, take the edge out again.
 ~ Hai đỉnh lẻ: nối chúng bằng một cạnh phụ, tìm chu trình, rồi bỏ cạnh đó đi.
-@fig graph {o:{mode:'euler',n:{A:[-2,-2.4],B:[2,-2.4],C:[2,.6],D:[-2,.6],E:[0,2.8]},e:[['A','B'],['B','C'],['C','D'],['D','A'],['A','C'],['B','D'],['D','E'],['E','C']],showdeg:1}}
+@fig graph {o:{mode:'euler',n:{A:[-2,-2.4],B:[2,-2.4],C:[2,.6],D:[-2,.6],E:[0,2.8]},e:[['A','B'],['B','C'],['C','D'],['D','A'],['A','C'],['B','D'],['D','E'],['E','C']],showdeg:1},v:{view:[0,.25,10,7.6]}}
 @ok SCENES.graph.used(v.path.map(Math.round)).size===8 ;; {path:[0,1,2,3,4,2,0,3,1]}
 >g Draw the house in one line: tap the vertices one after another, each edge only once.
 ~ Vẽ ngôi nhà bằng một nét: bấm lần lượt các đỉnh, mỗi cạnh chỉ đi một lần.

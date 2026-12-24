@@ -38,13 +38,13 @@ const blocks=bs=>{let h='',ol=0,ul=0,no=0;/* a formula inside a list does not re
  if(k==='p')h+=`<p>${T(inl(a),v&&inl(v))}</p>`;else if(k==='m'){MT.push(a);h+=`<div class="m" data-m="${MT.length-1}">${tex(a,1)}</div>`}else if(k==='li'){if(!ol){h+=`<ol class="d"${no>1?` start="${no}" style="--s:${no}"`:''}>`;ol=1}h+=`<li>${T(inl(a),v&&inl(v))}</li>`}
  else if(k==='u'){if(!ul){h+='<ul class="u">';ul=1}h+=`<li>${T(inl(a),v&&inl(v))}</li>`}
  else if(k==='f')h+=`<ol class="fl">${a.map(x=>`<li>${T(inl(x[0]),x[1]&&inl(x[1]))}</li>`).join('')}</ol>`;
- else if(k==='q')h+=`<div class="dq"><p>${T(inl(a[0]),a[1]&&inl(a[1]))}</p><div class="dqb" style="--n:${v.length}">${v.map(x=>`<div><b>${U_(x[0],x[1])}</b><p>${T(inl(x[2]),x[3]&&inl(x[3]))}</p></div>`).join('')}</div></div>`;
+ else if(k==='q')h+=`<div class="dq"><p>${T(inl(a[0]),a[1]&&inl(a[1]))}</p><div class="dqb" style="--n:${v.length}">${v.map(x=>`<div><b>${T(inl(x[0]),x[1]&&inl(x[1]))}</b><p>${T(inl(x[2]),x[3]&&inl(x[3]))}</p></div>`).join('')}</div></div>`;
  else if(k==='v')h+='';
  else if(k==='h')h+=`<h4 class="sh">${T(inl(a),v&&inl(v))}</h4>`;else if(k==='tip'||k==='trap')h+=`<p class="note ${k}"><b>${k==='tip'?U('Remember','Ghi nhớ'):U('Common mistake','Lỗi hay gặp')}</b>${T(inl(a),v&&inl(v))}</p>`;
  else if(k==='code')h+=code(a);else if(k==='tab')h+=`<div class="tb"><table>${a.map((r,i)=>`<tr>${r.map((c,j)=>{const w=v?.[i]?.[j]?.replace(/\s*\[\[ang \d+\]\]/g,''),z=T(inl(c),w&&inl(w));return i?`<td>${z}</td>`:c?`<th scope="col">${/^\s*\$[^$]+\$\s*$/.test(c)?`<span class="sr">${plain(c)}</span>`:''}${z}</th>`:'<td></td>'}).join('')}</tr>`).join('')}</table></div>`}
  return h+(ol?'</ol>':'')+(ul?'</ul>':'')};
 /* a lesson is one spread: the idea and its figure first, then blocks that fill both columns */
-const lay=r=>{fit(r);spread(r)};
+const lay=r=>{fit(r);spread(r);const F=[...r.querySelectorAll('.fl')].map(f=>{const L=[...f.children];return[f,L.every((x,i)=>!i||x.offsetTop>L[i-1].offsetTop)]});F.forEach(([f,q])=>f.classList.toggle('dn',q))};
 const units=bs=>{const g=[[]];for(const b of bs){if('h v trap tip'.split(' ').includes(b[0]))g.push([]);g.at(-1).push(b)}return[blocks(g[0]),g.slice(1).map((x,i)=>{const[k,a,v]=x[0],o=`style="order:${10+i}"`;return k==='v'?`<details class="un pf" ${o}><summary><span>${T(inl(a),v&&inl(v))}</span></summary>${blocks(x)}</details>`:`<div ${o} class="un${/^Worked example/.test(a)?' ex':k==='h'?'':' nb0'}">${blocks(x)}</div>`})]};
 const spread=r=>{const E=[...r.querySelectorAll('section.two')].filter(e=>e.clientWidth);if(!E.length||getComputedStyle(E[0].firstChild).display==='contents')return;
  const J=E.map(e=>{const t=e.querySelector('.tl_'),f=e.querySelector('.fs_'),[p,q]=e.querySelectorAll('.mc'),u=[...e.querySelectorAll('.un')].sort((a,b)=>a.style.order-b.style.order),H=x=>x.offsetHeight+22,h=u.map(H),n=h.length,F=f?f.offsetHeight+22:0;let a=0;for(const x of t.children)if(!x.classList.contains('un'))a+=H(x);
