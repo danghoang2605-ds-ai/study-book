@@ -111,6 +111,13 @@ Take 4 numbers with a known mean. Three of them can be anything, the fourth is f
 ~| một đường thẳng (2 số) |  |
 ~| $p$ độ dốc và hệ số chặn |  |
 ~| $k$ trung bình nhóm |  |
+>h Worked example: the values 3, 5, 10 ~ Ví dụ tính tay: ba số 3, 5, 10
+#. Mean 6, so the distances are $-3$, $-1$ and $4$.
+~ Trung bình là 6, nên ba khoảng lệch là $-3$, $-1$ và $4$.
+#. They must add up to 0. Know two of them and you know the third: 2 df.
+~ Chúng phải cộng lại bằng 0. Biết hai số là biết luôn số thứ ba: 2 df.
+#. $s^2=\dfrac{9+1+16}{2}=13$
+~ $s^2=\dfrac{9+1+16}{2}=13$
 >h Why you should care ~ Để làm gì?
 - Divide by df and $\hat\sigma^2$ is right on average. Divide by $N$ and it comes out too small.
 ~ Chia cho df thì $\hat\sigma^2$ đúng về trung bình. Chia cho $N$ thì bị nhỏ.
@@ -128,6 +135,8 @@ $$\sum(y_i-\mu)^2=\sum(y_i-\bar y)^2+N(\bar y-\mu)^2$$
 ~ Trung bình thì vế trái là $N\sigma^2$, số hạng cuối là $\sigma^2$.
 - So the middle one is $(N-1)\sigma^2$.
 ~ Vậy số hạng ở giữa là $(N-1)\sigma^2$.
+>trap $N$ counts values, df count **free** values. Software and tables always ask for df.
+~ $N$ đếm số giá trị, df đếm số giá trị còn **tự do**. Phần mềm và bảng tra luôn hỏi df.
 @fig dfree
 @ok near(v.a+v.b+v.c,5) ;; {a:4,b:-2,c:3}
 >g Choose the first three so that the last one must be $-5$.
@@ -236,6 +245,8 @@ $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)
 ~ $R^2=\text{SSR}/\text{SST}$: giải thích được bao nhiêu.
 - $F$: is anything explained at all? With one predictor, $F=t^2$.
 ~ $F$: có giải thích được gì không? Với một biến thì $F=t^2$.
+- Without an intercept (`- 1` in R), $R^2$ is measured from 0 instead of $\bar y$ and comes out near 1 for free.
+~ Không có hệ số chặn (`- 1` trong R) thì $R^2$ được đo từ 0 chứ không phải từ $\bar y$, nên tự nhiên gần 1.
 >h Reading $F$ ~ Đọc $F$
 >q Does any predictor matter? ~ Có biến nào có tác dụng không? | no ~ không :: MSR and MSE both estimate $\sigma^2$, so $F\approx1$ ~ MSR và MSE cùng ước lượng $\sigma^2$, nên $F\approx1$ | yes ~ có :: MSR grows, MSE doesn't, so $F$ is large ~ MSR tăng, MSE thì không, nên $F$ lớn
 - $F$ won't tell you which predictor. For that, look at the $t$ tests.
@@ -282,6 +293,8 @@ If the model is right, the residuals look like noise: an even band around 0. Any
 ~ normal Q–Q plot
 >h One point far away ~ Một điểm nằm xa tít
 >f typo? fix it ~ gõ nhầm? sửa lại | no reason found? fit with and without ~ không rõ lý do? fit cả khi có và không có nó | conclusion changes? report both ~ kết luận đổi? báo cáo cả hai
+- How far is far? Divide the residual by $\hat\sigma$. Beyond $\pm3$ happens about 3 times in 1000, so look at that point.
+~ Bao xa là xa? Lấy phần dư chia $\hat\sigma$. Vượt $\pm3$ chỉ xảy ra khoảng 3 lần trong 1000, nên phải xem lại điểm đó.
 >trap Don't plot residuals against $y$. They always rise with $y$, even in a perfect model, because $y-\hat y$ contains $y$.
 ~ Đừng vẽ phần dư theo $y$. Lúc nào nó cũng tăng theo $y$, kể cả mô hình hoàn hảo, vì $y-\hat y$ chứa sẵn $y$.
 @fig resid
@@ -360,12 +373,25 @@ Three seed types, four fields. Learn these words once, every later unit uses the
 ~| mức | một giá trị của yếu tố | S1, S2 hoặc S3 |
 ~| lần lặp | thêm một đơn vị có cùng treatment | S2 được trồng trên 4 ô |
 ~| block | nhóm các đơn vị giống nhau | một thửa ruộng |
-- A **treatment** is what a unit receives. With two factors it's a combination: seed S2 **and** much water.
-~ **Treatment** là thứ một đơn vị nhận được. Có hai yếu tố thì nó là một tổ hợp: hạt S2 **và** nhiều nước.
-- Count them by multiplying: 3 seeds, 2 amounts of water, 4 replicates make $3\cdot2\cdot4=24$ units.
-~ Đếm bằng cách nhân: 3 loại hạt, 2 mức nước, 4 lần lặp là $3\cdot2\cdot4=24$ đơn vị.
+- A **treatment** is what a unit receives. With two factors: seed S2 **and** much water.
+~ **Treatment** là thứ mà một đơn vị nhận. Có hai yếu tố thì là một tổ hợp: hạt S2 **và** nhiều nước.
 >h Which one is the experimental unit? ~ Đâu là đơn vị thí nghiệm?
 >q What did the lottery hand out treatments to? ~ Bốc thăm chia treatment cho ai? | whole classes ~ cả lớp :: the class, students are only measurements in it ~ là lớp, học sinh chỉ là số đo bên trong | single students ~ từng học sinh :: the student ~ là học sinh
+>h Worked example: a baker ~ Ví dụ: một thợ làm bánh
+Two flours, three oven temperatures. She bakes all combinations every day, for 4 days, one loaf each.
+~ Hai loại bột, ba mức nhiệt. Ngày nào cũng nướng đủ mọi tổ hợp, trong 4 ngày, mỗi tổ hợp một ổ.
+| Word | In this story |
+| unit, response | one loaf, its height |
+| factors | flour (2 levels), temperature (3 levels) |
+| treatments | $2\cdot3=6$ combinations |
+| block | the day |
+| runs | $6\cdot4=24$, so 4 replicates |
+~| Từ | Trong ví dụ này |
+~|  | một ổ bánh, độ cao của nó |
+~|  | bột (2 mức), nhiệt độ (3 mức) |
+~|  | $2\cdot3=6$ tổ hợp |
+~|  | ngày |
+~|  | $6\cdot4=24$, tức là lặp lại 4 lần |
 >h Two kinds of factors ~ Hai kiểu yếu tố
 | | Levels | You can ask |
 | **quantitative** | 20°, 40°, 60° | what happens in between |
@@ -374,10 +400,12 @@ Three seed types, four fields. Learn these words once, every later unit uses the
 ~| **định lượng** |  | ở giữa thì sao |
 ~| **định tính** |  | chỉ khác nhau bao nhiêu |
 >h Nuisance factor ~ Yếu tố gây nhiễu (nuisance)
-- It changes $y$, but nobody asked about it: the field, the day, the operator.
-~ Nó làm đổi $y$ nhưng không ai hỏi tới: thửa ruộng, ngày, người vận hành.
-- Known beforehand? Make it a block. Unknown? Randomize.
-~ Biết trước? Cho nó làm block. Không biết? Randomize.
+- It changes $y$, but nobody asked about it: the day, the operator.
+~ Nó làm $y$ thay đổi nhưng không ai hỏi về nó: ngày, người thao tác.
+- Known beforehand: block it. Unknown: randomize.
+~ Biết trước: chia block. Không biết: ngẫu nhiên hóa.
+>trap A treatment isn't a factor. Flour is a factor, “rye at 200°” is a treatment.
+~ Treatment không phải là yếu tố. Bột là yếu tố, còn “lúa mạch đen ở 200°” mới là treatment.
 @fig words
 @ok Math.round(v.w)===5 ;; {w:5}
 >g The four fields have different soil. Which word describes a field?
@@ -404,6 +432,13 @@ All of A in the morning, all of B in the afternoon:
 $$\bar y_B-\bar y_A=(\text{B}-\text{A})+(\text{afternoon}-\text{morning})+\text{noise}$$
 - One number, two causes. No formula can split them afterwards.
 ~ Một con số, hai nguyên nhân. Sau đó không công thức nào tách ra được.
+>h Worked example: B is truly 2 better, afternoons add 3 ~ Ví dụ: B thật ra hơn 2, buổi chiều cộng thêm 3
+| Plan | You see $\bar y_B-\bar y_A$ |
+| A in the morning, B in the afternoon | $2+3=5$, wrong |
+| half of each in the afternoon | $(2+1.5)-1.5=2$, right |
+~| Kế hoạch | Bạn thấy $\bar y_B-\bar y_A$ |
+~| A buổi sáng, B buổi chiều | $2+3=5$, sai |
+~| mỗi loại một nửa vào buổi chiều | $(2+1.5)-1.5=2$, đúng |
 >h Why a lottery helps ~ Vì sao bốc thăm lại giúp
 - Every unit has the same chance of A or B, so hidden causes land in both groups by luck.
 ~ Đơn vị nào cũng có cơ hội như nhau vào A hoặc B, nên thứ ẩn rơi vào cả hai nhóm một cách ngẫu nhiên.
@@ -440,8 +475,6 @@ $$\operatorname{Var}(\bar y)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(\bar y
 ~ Chúng chung số phận với cái chậu nên cùng cao hoặc cùng thấp.
 - Averaging removes the luck of single plants. The luck of the pot stays.
 ~ Lấy trung bình thì xóa được may rủi của từng cây. May rủi của chậu vẫn còn.
-- Counting them anyway is **pseudoreplication**: the standard error gets too small and noise looks like an effect.
-~ Cứ đếm chúng là mắc lỗi **pseudoreplication**: standard error nhỏ quá mức, nhiễu trông như hiệu ứng.
 >h Two jobs of replication ~ Hai việc của lần lặp
 - It lets you **estimate** $\sigma^2$. With one unit per treatment you can't, so there's no test.
 ~ Cho phép **ước lượng** $\sigma^2$. Mỗi treatment một đơn vị thì chịu, nên không có kiểm định.
@@ -452,6 +485,8 @@ $$\operatorname{Var}(\bar y)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(\bar y
 ~ Độc lập thì phương sai cộng lại, nên tổng có phương sai $n\sigma^2$. Thừa số $\frac1n$ ra ngoài thành bình phương: $\frac1{n^2}\cdot n\sigma^2=\frac{\sigma^2}n$.
 - For a difference both means wobble, so the variances **add**: $\frac{2\sigma^2}n$.
 ~ Với hiệu thì cả hai trung bình đều dao động, nên phương sai **cộng**: $\frac{2\sigma^2}n$.
+>trap Counting the ten plants as ten replicates is **pseudoreplication**. The standard error gets too small and noise looks like an effect.
+~ Coi mười cây là mười lần lặp lại thì mắc lỗi **pseudoreplication**. Sai số chuẩn quá nhỏ, và nhiễu trông như có hiệu ứng.
 @fig nested {v:{r:2,n:4,sp:2,so:1.2}}
 @ok v.sp**2/Math.round(v.r)+v.so**2/Math.round(v.r)/Math.round(v.n)<=.6&&near(v.sp,2)&&near(v.so,1.2) ;; {r:8,n:4}
 >g Keep both sd values. Bring the variance of a treatment mean below 0.6.
@@ -490,6 +525,8 @@ $$p=\frac{\#\{\text{shuffles with a difference}\ge\text{real}\}}{\#\{\text{shuff
 ~| Đường cong | dựng từ chính dữ liệu của bạn | tra sẵn |
 - This is a **permutation test**. With medium-sized groups the two p-values nearly agree.
 ~ Đây là **kiểm định hoán vị (permutation test)**. Khi nhóm cỡ vừa, hai p-value gần như bằng nhau.
+>trap Shuffle the way you really drew. If the lottery was inside blocks, shuffle only inside blocks.
+~ Lúc bốc thăm thế nào thì xáo nhãn thế ấy. Nếu đã bốc thăm trong từng block thì chỉ xáo trong từng block.
 @fig perm
 @ok v.m>=1000 ;; {m:2000}
 >g Do at least 1000 shuffles and read the p-value.
@@ -507,8 +544,19 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 ~| | Nhiễu dùng để so |
 ~| không có block |  |
 ~| có block |  |
-- The seeds are the same. You just see their differences more sharply.
-~ Hạt vẫn thế. Chỉ là bạn thấy khác biệt rõ hơn.
+>h Worked example: two seeds, three fields ~ Ví dụ tính tay: hai loại hạt, ba thửa ruộng
+| Field | S1 | S2 | Difference |
+| dry | 10 | 13 | 3 |
+| normal | 15 | 17 | 2 |
+| wet | 20 | 24 | 4 |
+~| Thửa | S1 | S2 | Hiệu |
+~| khô |  |  |  |
+~| vừa |  |  |  |
+~| ướt |  |  |  |
+- Yields run from 10 to 24, but every difference is close to 3.
+~ Sản lượng chạy từ 10 tới 24, nhưng hiệu nào cũng gần 3.
+- Inside fields: $t=5.2$. Forget the fields: $t=0.7$. Same data!
+~ So trong từng thửa: $t=5.2$. Quên mất thửa ruộng: $t=0.7$. Cùng một bộ số liệu!
 >h A good block ~ Block tốt
 - alike inside, different from the others: a person, a day, a batch, a field
 ~ bên trong giống nhau, giữa các block thì khác: một người, một ngày, một lô, một thửa
@@ -521,6 +569,8 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 >h The price ~ Cái giá phải trả
 - $b$ blocks cost $b-1$ df of the residual. If the blocks really differ, that's cheap. If they're all alike, you paid a little for nothing.
 ~ $b$ block tốn $b-1$ df của phần dư. Các block khác nhau thật thì quá rẻ. Giống hệt nhau thì mất chút ít cho không.
+>trap Draw the lottery again in **every** block. If S1 always gets the left half, you've mixed the seed with the side.
+~ Phải bốc thăm lại trong **từng** block. Nếu S1 lúc nào cũng nằm nửa bên trái thì loại hạt đã bị lẫn với vị trí.
 @fig blk
 @ok v.u>.99 ;; {u:1}
 >g Remove the block averages and compare the two $F$ values.
@@ -591,6 +641,8 @@ $$F=\frac{\sum n_i\hat\tau_i^2\,/\,(k-1)}{\sum\sum r_{ij}^2\,/\,(N-k)}=\frac{\te
 ~ Có $k$ trung bình mà tới $k+1$ tham số. Tăng $\eta$ thêm 5, giảm mọi $\tau_i$ đi 5 thì chẳng có gì đổi. Cần thêm một luật để chọn một đáp án.
 - R sets $\tau_1=0$ instead, so its coefficients are differences from group 1. Means, differences and $F$ stay the same.
 ~ R thì đặt $\tau_1=0$, nên hệ số của nó là chênh lệch so với nhóm 1. Trung bình, chênh lệch và $F$ vẫn y vậy.
+>trap Unequal groups? $\bar y_{\cdot\cdot}$ is the mean of all **values**. Two values with mean 10 and eight with mean 5 give 6, not 7.5.
+~ Các nhóm không bằng nhau? $\bar y_{\cdot\cdot}$ là trung bình của mọi **giá trị**. Hai giá trị trung bình 10 và tám giá trị trung bình 5 cho ra 6, không phải 7.5.
 @fig groups
 @ok SCENES.groups.S(o,v).F<1.5&&v.d>.95 ;; {d:1,s:3}
 >g Keep the group differences at 1 and push $F$ below 1.5.
@@ -613,6 +665,8 @@ $$E(\text{MSE})=\sigma^2,\qquad E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{
 #> op         3   1.34   0.447     4.2  0.023
 #> Residuals 16   1.70   0.106
 ```
+- The same table gives $R^2=\frac{1.34}{3.04}=0.44$, and the variance of all 20 values, $\frac{3.04}{19}=0.16$.
+~ Cũng từ bảng này: $R^2=\frac{1.34}{3.04}=0.44$, và phương sai của cả 20 giá trị là $\frac{3.04}{19}=0.16$.
 >h What you may say ~ Được phép kết luận gì
 | Result | Say |
 | reject | at least one treatment differs, not which one |
@@ -651,13 +705,13 @@ $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}}$$
 ~|  |  | so mọi cặp |
 >h Worked example: means 5, 9, 7, MSE = 1, 6 df, $n=3$ ~ Ví dụ tính tay: trung bình 5, 9, 7, MSE = 1, 6 df, $n=3$
 #. bottom of $t$: $\sqrt{\frac13+\frac13}=0.816$
-~ mẫu của $t$: $\sqrt{\frac13+\frac13}=0.816$
+~ mẫu số của $t$: $\sqrt{\frac13+\frac13}=0.816$
 #. A and B: $4/0.816=4.90$. The other two pairs: 2.45
 ~ A và B: $4/0.816=4.90$. Hai cặp kia: 2.45
 #. Tukey cutoff $4.34/\sqrt2=3.07$, so only A and B differ
-~ ngưỡng Tukey $4.34/\sqrt2=3.07$, nên chỉ A và B khác nhau
-- Pulp: cutoff $4.05/\sqrt2=2.86$. Only B and D differ, with $t=2.99$.
-~ Pulp: ngưỡng $4.05/\sqrt2=2.86$. Chỉ B và D khác nhau, $t=2.99$.
+~ Ngưỡng Tukey $4.34/\sqrt2=3.07$, nên chỉ A và B khác nhau
+- Faster with equal $n$: means differ if they're more than **HSD** $=q\,\hat\sigma/\sqrt n=4.34/\sqrt3=2.51$ apart.
+~ Nhanh hơn khi $n$ bằng nhau: hai trung bình khác nhau nếu cách nhau hơn **HSD** $=q\,\hat\sigma/\sqrt n=4.34/\sqrt3=2.51$.
 >h Intervals ~ Khoảng tin cậy
 - $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$. All of them are right together with 95% confidence.
 ~ $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{ngưỡng}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$. Tất cả cùng đúng với độ tin cậy 95%.
@@ -683,6 +737,17 @@ The $F$ test makes three promises about the errors. Plot residuals against group
 ~| **độc lập** | standard error sai, sau đó không sửa được | nặng nhất |
 ~| **phương sai bằng nhau** | một thước đo không vừa mọi nhóm | tệ khi $n_i$ khác nhau |
 ~| **chuẩn** | trung bình thì đằng nào cũng gần chuẩn | nhẹ |
+>h Worked example: the groups in the picture ~ Ví dụ tính tay: ba nhóm trong hình
+| Group | Mean | sd | sd / mean | sd of $\log y$ |
+| A | 2.7 | 0.57 | 0.21 | 0.21 |
+| B | 8.4 | 2.23 | 0.27 | 0.27 |
+| C | 25.3 | 7.14 | 0.28 | 0.30 |
+~| Nhóm | Trung bình | sd | sd / trung bình | sd của $\log y$ |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+- The sd grows 12 times, but sd / mean hardly changes. So take the log.
+~ sd tăng hơn 12 lần, nhưng sd / trung bình gần như không đổi. Vậy lấy log.
 >h Spread grows with the mean? Transform $y$ ~ Trung bình càng lớn càng phân tán? Biến đổi $y$
 | What you see | Slope of $\ln s_i$ on $\ln\bar y_i$ | Analyze |
 | sd grows like the mean | 1 | $\log y$ |
@@ -702,6 +767,8 @@ The $F$ test makes three promises about the errors. Plot residuals against group
 ~ sd $=c\mu$ với $f=\log$: $\frac1\mu\cdot c\mu=c$
 - sd $=\sqrt\mu$ with the square root: $\frac1{2\sqrt\mu}\cdot\sqrt\mu=\frac12$
 ~ sd $=\sqrt\mu$ với căn bậc hai: $\frac1{2\sqrt\mu}\cdot\sqrt\mu=\frac12$
+>trap Judge normality on the **residuals**. $y$ itself has one hump per group, even when everything is fine.
+~ Muốn xem có chuẩn không thì nhìn **phần dư**. Bản thân $y$ có mỗi nhóm một đỉnh, kể cả khi mọi thứ đều ổn.
 @fig groups {o:{y:[[2.1,2.9,2.4,3.4],[6,9.4,7.2,11],[17,29,22,33]],nm:['A','B','C'],r:[0,40],max:[1,1],lg:1},v:{d:1,s:1,l:0},ctl:[['l','scale',0,1,1,['y','log y']]],eq:v=>v.l>.5?R`\text{sd of }\log y:\ 0.21,\ 0.27,\ 0.30\quad\text{similar}`:R`\text{sd of }y:\ 0.57,\ 2.23,\ 7.14\quad\og{\text{grows with the mean}}`}
 
 ## s3-prac | Practice | Luyện tập
@@ -790,8 +857,11 @@ $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
 ~ $RE=\dfrac{3(22.31)+8(0.472)}{11(0.472)}=13.6$
 #. 4 fields do the work of $13.6\cdot4\approx54$ unblocked plots per seed
 ~ 4 thửa làm được việc của $13.6\cdot4\approx54$ ô không block cho mỗi loại hạt
-- The girder data: block $F$ only 1.62, so blocking hardly helped.
-~ Dữ liệu girder: $F$ của block chỉ 1.62, nên block gần như chẳng giúp gì.
+>h “Was blocking effective?” ~ “Chia block có hiệu quả không?”
+- Test $H_0$: all $\alpha_i=0$, with $F=\text{MSB}/\text{MSE}$.
+~ Kiểm định $H_0$: mọi $\alpha_i=0$, với $F=\text{MSB}/\text{MSE}$.
+- Seeds: $F=22.31/0.472=47.3$, clearly yes. Girders: $F=1.62$, $p=0.17$, hardly.
+~ Hạt giống: $F=22.31/0.472=47.3$, rõ ràng có. Dầm thép: $F=1.62$, $p=0.17$, gần như không.
 >h Only two treatments? ~ Chỉ có hai treatment?
 - Then the RCBD **is** the paired $t$ test, with $F=t^2$ on $b-1$ df. Taking the difference inside each pair cancels the block.
 ~ Khi đó RCBD **chính là** paired $t$ test, $F=t^2$ với $b-1$ df. Lấy hiệu trong từng cặp là block tự triệt tiêu.

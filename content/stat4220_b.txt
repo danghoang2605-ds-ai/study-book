@@ -7,6 +7,8 @@ Two nuisances at once, say days and drivers. Put days in the rows, drivers in th
 ~ 4 ngày, 4 tài xế, 4 treatment là 64 tổ hợp. Hình vuông chỉ cần 16 lần chạy.
 >h How to make one ~ Cách tạo
 >f shift the row by one each time ~ mỗi dòng dịch đi một ô | shuffle the rows ~ xáo các dòng | shuffle the columns ~ xáo các cột | shuffle the letters ~ xáo tên chữ
+- For $k=3$: ABC, then BCA, then CAB. Read down any column: every letter once.
+~ Với $k=3$: ABC, rồi BCA, rồi CAB. Đọc dọc cột nào cũng thấy mỗi chữ đúng một lần.
 >h Why it's fair ~ Vì sao nó công bằng
 - The mean of letter A contains every day once and every driver once.
 ~ Trung bình của chữ A có mỗi ngày một lần, mỗi tài xế một lần.
@@ -74,6 +76,18 @@ A third nuisance, say the machine? Lay a second square with Greek letters on top
 ~ Hai hình vuông **trực giao (orthogonal)** nếu mỗi cặp (Latin, Hy Lạp) xuất hiện đúng một lần.
 - Then letter A meets every machine once, and the machines cancel.
 ~ Khi đó chữ A gặp mỗi máy một lần, và các máy triệt tiêu.
+>h Worked example: $k=3$ ~ Ví dụ: $k=3$
+| | Day 1 | Day 2 | Day 3 |
+| Car 1 | A$\alpha$ | B$\beta$ | C$\gamma$ |
+| Car 2 | B$\gamma$ | C$\alpha$ | A$\beta$ |
+| Car 3 | C$\beta$ | A$\gamma$ | B$\alpha$ |
+~| | Ngày 1 | Ngày 2 | Ngày 3 |
+~| Xe 1 |  |  |  |
+~| Xe 2 |  |  |  |
+~| Xe 3 |  |  |  |
+- A meets $\alpha$, $\beta$, $\gamma$ once each. So do B and C.
+~ A gặp $\alpha$, $\beta$, $\gamma$ mỗi chữ một lần. B và C cũng vậy.
+>h How many df are left? ~ Còn lại bao nhiêu df?
 | $k$ | Residual df | Note |
 | 3 | 0 | no $F$ test possible |
 | 4 | 3 | |
@@ -93,6 +107,8 @@ A third nuisance, say the machine? Lay a second square with Greek letters on top
 >q Do you care how the three factors interact? ~ Bạn có quan tâm ba yếu tố tương tác không? | no, two are nuisances ~ không, hai cái chỉ gây nhiễu :: square, $k^2$ runs ~ hình vuông, $k^2$ lần chạy | yes ~ có :: full layout, $k^3$ runs ~ chạy đủ, $k^3$ lần
 - The square is $\frac1k$ of the full layout. The price: a “treatment effect” could be a row by column interaction. Unit 9 makes the same trade.
 ~ Hình vuông bằng $\frac1k$ của cách chạy đủ. Cái giá: một “hiệu ứng treatment” có thể thật ra là interaction giữa dòng và cột. Unit 9 cũng đánh đổi như vậy.
+>trap With $k=3$ the four rows of the table use ${4\cdot2=8}$ df, and 9 runs have only 8. Nothing is left to test with.
+~ Với $k=3$, bốn dòng của bảng dùng ${4\cdot2=8}$ df, mà 9 lần chạy chỉ có 8. Không còn gì để kiểm định.
 @fig latin {o:{k:4,fix:[...Array(16).keys()],G:[1,2,3,4,3,4,1,2,4,3,2,1,2,1,4,3]},v:{hi:1},ctl:[['hi','letter',1,4,1,['A','B','C','D']]],eq:v=>R`\text{${'ABCD'[Math.round(v.hi)-1]} meets each Greek letter exactly once}`}
 
 ## s6-prac | Practice | Luyện tập
@@ -138,12 +154,14 @@ $$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
 - Left: count the cups by block or by treatment. Right: count the partners of one treatment.
 ~ Bên trái: đếm số tách theo block hoặc theo treatment. Bên phải: đếm bạn cùng block của một treatment.
 >h Worked example: is it possible? ~ Ví dụ tính tay: có làm được không?
-#. cups: $6\cdot2=4\,r$, so $r=3$
-~ số tách: $6\cdot2=4\,r$, nên $r=3$
-#. partners: $3\cdot1=\lambda\cdot3$, so $\lambda=1$
-~ bạn cùng block: $3\cdot1=\lambda\cdot3$, nên $\lambda=1$
-#. both are whole numbers, fine
-~ cả hai là số nguyên, ổn
+| $t,\ b,\ k$ | $r=\frac{bk}t$ | $\lambda=\frac{r(k-1)}{t-1}$ | |
+| 4, 6, 2 (teas) | 3 | 1 | fine |
+| 7, 7, 3 (picture) | 3 | 1 | fine |
+| 5, 5, 2 | 2 | 0.5 | impossible |
+~| $t,\ b,\ k$ | $r=\frac{bk}t$ | $\lambda=\frac{r(k-1)}{t-1}$ | |
+~| 4, 6, 2 (trà) |  |  | được |
+~| 7, 7, 3 (hình) |  |  | được |
+~|  |  |  | không thể |
 >h Why balance matters ~ Vì sao phải cân bằng
 - Treatments in the same block are compared most sharply. If A meets B three times and C never, A–C is a weak comparison.
 ~ Hai treatment cùng block thì so rõ nhất. Nếu A gặp B ba lần mà không gặp C lần nào thì so A với C rất yếu.
@@ -154,6 +172,11 @@ $$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
 ~ Lấy hết $\binom tk$ block thì luôn cân bằng nhưng thường quá nhiều: 35 với $t=7$, $k=3$. Trong hình chỉ cần 7.
 - Smaller ones come from tables. Always $b\ge t$.
 ~ Loại nhỏ hơn thì tra bảng. Luôn có $b\ge t$.
+>v A second design for free ~ Được thêm một thiết kế miễn phí
+- Replace every block by the treatments it leaves **out**. Blocks get size $t-k$, each treatment appears $b-r$ times, each pair meets $b-2r+\lambda$ times.
+~ Thay mỗi block bằng các treatment mà nó **bỏ ra**. Block có cỡ $t-k$, mỗi treatment xuất hiện $b-r$ lần, mỗi cặp gặp nhau $b-2r+\lambda$ lần.
+- From the picture: blocks of 4, $r=4$ and $\lambda=7-6+1=2$.
+~ Từ hình: block cỡ 4, $r=4$ và $\lambda=7-6+1=2$.
 >trap $r$ or $\lambda$ not whole: impossible. Both whole: maybe, that alone is no proof.
 ~ $r$ hoặc $\lambda$ không nguyên: không thể có. Cả hai nguyên: có thể, nhưng chưa chắc.
 @fig bibd {o:{t:7,B:[[0,1,3],[1,2,4],[2,3,5],[3,4,6],[4,5,0],[5,6,1],[6,0,2]]}}
@@ -306,6 +329,8 @@ $$\text{INT}(A,B)=\tfrac12\big(y_{++}-y_{+-}-y_{-+}+y_{--}\big)$$
 ~ Mỗi dấu là tích dấu của hai chữ, nên $\text{INT}(A,B)=\text{INT}(B,A)$.
 - $ABC$: does the $AB$ interaction change with $C$? Usually it's small, and Unit 9 makes use of that.
 ~ $ABC$: interaction $AB$ có đổi theo $C$ không? Thường thì nhỏ, và Unit 9 sẽ tận dụng điều này.
+>trap Keep the $\frac12$. Without it you get twice the interaction.
+~ Đừng quên $\frac12$. Bỏ nó đi thì ra gấp đôi tương tác.
 @fig inter {v:{p:[0,8],q:[1,12],r:[0,10],s:[1,11]}}
 @ok (()=>{const e=SCENES.inter.E(v);return near(e.B,2)&&near(e.AB,3)})() ;; {p:[0,9],q:[1,8],r:[0,6],s:[1,11]}
 >g Build a picture with $B=2$ and $A\times B=3$.
@@ -485,6 +510,14 @@ $$I=ABD=ACE=BCDE$$
 ~ Nhân hiệu ứng với **mọi** từ: $A=BD=CE=ABCDE$.
 - A $2^{k-p}$ design has $p$ generators, $2^p-1$ words and $2^{k-p}-1$ estimates, each a sum of $2^p$ effects.
 ~ Thiết kế $2^{k-p}$ có $p$ generator, $2^p-1$ từ và $2^{k-p}-1$ ước lượng, mỗi cái là tổng của $2^p$ hiệu ứng.
+>h Got only a list of runs? ~ Chỉ có danh sách các lần chạy?
+| $A$ | $B$ | $C$ | $AB$ |
+| $+$ | $+$ | $-$ | $+$ |
+| $+$ | $-$ | $+$ | $-$ |
+| $-$ | $+$ | $+$ | $-$ |
+| $-$ | $-$ | $-$ | $+$ |
+- Multiply columns until one matches. Here $C$ is always the opposite of $AB$: $C=-AB$, so $I=-ABC$.
+~ Nhân các cột với nhau tới khi thấy cột trùng. Ở đây $C$ luôn ngược dấu với $AB$: $C=-AB$, nên $I=-ABC$.
 >trap With $p\ge2$ don't forget the product words, here $ABD\cdot ACE=BCDE$. If two columns are all $+$, so is their product.
 ~ Với $p\ge2$ đừng quên các từ tích, ở đây $ABD\cdot ACE=BCDE$. Hai cột toàn $+$ thì tích của chúng cũng toàn $+$.
 @fig signs {o:{gen:{D:'AB',E:'AC'},cols:['A','B','C','D','E','AB','AC','BC','BD','CE','DE']},v:{c:7}}
@@ -524,6 +557,8 @@ $$I=ABD=ACE=BCDE$$
 >v Why does the shortest word decide? ~ Vì sao từ ngắn nhất quyết định?
 - Alias = effect times word. An effect with $i$ letters cancels at most $i$ of the word's $R$ letters, so at least $R-i$ remain.
 ~ Alias = hiệu ứng nhân từ. Hiệu ứng $i$ chữ chỉ xóa được nhiều nhất $i$ trong $R$ chữ của từ, nên còn ít nhất $R-i$.
+>trap Check the product words too. $E=ABCD$ and $F=ABC$ look long, but $ABCDE\cdot ABCF=DEF$: only resolution III.
+~ Nhớ xem cả các từ tích. $E=ABCD$ và $F=ABC$ trông dài, nhưng $ABCDE\cdot ABCF=DEF$: chỉ là resolution III.
 @fig cube {o:{half:'ABC'},v:{e:0},eq:v=>{const w=['A','B','C','AB','AC','BC','ABC'][Math.round(v.e)],t={A:'BC',B:'AC',C:'AB',AB:'C',AC:'B',BC:'A',ABC:'I'}[w];return R`2^{3-1},\ I=ABC:\quad\gd{${w}=${t}}`}}
 
 ## s9-more | Untangle aliases with a few new runs | Gỡ alias bằng vài lần chạy mới
@@ -618,6 +653,8 @@ $$y_{ijk}=\mu+\tau_i+\epsilon_{ij}+\eta_{ijk}$$
 >q Would other levels do just as well? ~ Lấy mức khác thì có được không? | yes, pots ~ được, như chậu :: random: estimate a variance ~ random: ước lượng một phương sai | no, fertilizers ~ không, như phân bón :: fixed: compare the levels ~ fixed: so sánh các mức
 - Pot 1 of A and pot 1 of B are different pots: pots are **nested** in treatments.
 ~ Chậu 1 của A và chậu 1 của B là hai chậu khác nhau: chậu **nằm lồng (nested)** trong treatment.
+>trap The letters changed. Before, $\eta$ was the overall level. Here that's $\mu$, and $\eta_{ijk}$ is the luck of one plant.
+~ Ký hiệu đã đổi. Trước đây $\eta$ là mức chung. Ở đây mức chung là $\mu$, còn $\eta_{ijk}$ là phần may rủi của một cây.
 @fig nested {v:{r:3,n:4,sp:2.4,so:.8}}
 @ok v.sp<.06&&v.r>=3 ;; {sp:0,r:3}
 >g Set the pot sd to 0. What happens to the orange pot means?
@@ -637,8 +674,8 @@ The table has two noise rows, pots and plants. Divide by the **pot** row, becaus
 ~| Sai số thí nghiệm (chậu) |  |  |
 ~| Sai số quan sát (cây) |  |  |
 $$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)\text{ df}$$
-- With no effect, top and bottom must estimate the same thing. Only the pot row does.
-~ Khi không có hiệu ứng, tử và mẫu phải ước lượng cùng một thứ. Chỉ dòng chậu làm được.
+- The plant row has one use: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ tests whether pots differ at all.
+~ Dòng cây có một công dụng: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ kiểm định xem các chậu có khác nhau không.
 >h Shortcut for equal $n$ ~ Đường tắt khi $n$ bằng nhau
 - Average each pot, then a plain one-way ANOVA on the pot means. Same $F$.
 ~ Lấy trung bình mỗi chậu, rồi one-way ANOVA bình thường trên các trung bình đó. $F$ y hệt.
@@ -649,11 +686,13 @@ $$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)
 #> feed       1     96      96    10.7  0.031
 #> Residuals  4     36       9
 ```
->h What if you divide by the plant row? ~ Nếu chia cho dòng cây thì sao?
-- It's smaller and has many more df, so $F$ gets too big and p too small. That's pseudoreplication again.
-~ Nó nhỏ hơn và nhiều df hơn hẳn, nên $F$ quá lớn, p quá nhỏ. Lại là pseudoreplication.
-- The plant row has one honest use: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ tests whether pots differ at all.
-~ Dòng cây chỉ có một việc đúng: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ kiểm tra xem các chậu có khác nhau không.
+>h Worked example: the output has a pot row **and** a trt × pot row ~ Ví dụ: kết quả có cả dòng pot **và** dòng trt × pot
+Pot 1 of A and pot 1 of B have nothing in common, so the two rows are really one. Stem growth, 3 temperatures, 3 pots, 4 plants:
+~ Chậu 1 của A và chậu 1 của B chẳng liên quan gì nhau, nên hai dòng đó thật ra là một. Chiều cao thân cây, 3 nhiệt độ, 3 chậu, 4 cây:
+#. add them: SS $=2.78+6.40=9.18$, df $=2+4=6$, MS $=1.53$
+~ cộng lại: SS $=2.78+6.40=9.18$, df $=2+4=6$, MS $=1.53$
+#. $F=\dfrac{1.31/2}{1.53}=0.43$. No sign of a temperature effect.
+~ $F=\dfrac{1.31/2}{1.53}=0.43$. Không thấy nhiệt độ có tác dụng.
 >v Why does the pot row contain $n\sigma_\epsilon^2$? ~ Vì sao dòng chậu có $n\sigma_\epsilon^2$?
 - A pot mean has variance $\sigma_\epsilon^2+\sigma_\eta^2/n$. The row multiplies by $n$, the number of values behind each mean: $n\sigma_\epsilon^2+\sigma_\eta^2$.
 ~ Trung bình một chậu có phương sai $\sigma_\epsilon^2+\sigma_\eta^2/n$. Dòng này nhân $n$, số giá trị của mỗi trung bình: $n\sigma_\epsilon^2+\sigma_\eta^2$.
@@ -661,6 +700,8 @@ $$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)
 ~ Trung bình treatment là trung bình của các chậu, nên dao động y vậy, cộng thêm hiệu ứng.
 >v The three sums of squares ~ Ba tổng bình phương
 $$rn\sum(\bar y_{i\cdot\cdot}-\bar y_{\cdots})^2,\qquad n\sum\sum(\bar y_{ij\cdot}-\bar y_{i\cdot\cdot})^2,\qquad \sum\sum\sum(y_{ijk}-\bar y_{ij\cdot})^2$$
+>trap Divide by the plant row and $F$ gets too big, $p$ too small. That's pseudoreplication again.
+~ Chia cho dòng cây thì $F$ quá lớn, $p$ quá nhỏ. Lại là pseudoreplication.
 @fig bars {o:{y:[0,220],l:50,b:v=>[['\\text{treatment}',192,0],['\\text{tanks}',18,2],['\\text{fish}',2,1]]},ctl:[['w','divide by',0,1,1,['fish','tanks']]],v:{w:0},eq:v=>v.w>.5?R`F=\dfrac{192}{18}=\gd{10.7}\text{ on }1,4\text{ df}:\ p=0.031`:R`\og{F=\dfrac{192}{2}=96\text{ on }1,6\text{ df}:\ \text{far too optimistic}}`}
 @ok v.w>.5 ;; {w:1}
 >g Choose the correct denominator for the feed experiment.
@@ -687,7 +728,20 @@ Most lost points come from starting the wrong analysis. Ask these questions in t
 ~| Hai hoặc ba nuisance? | hình vuông Latin, Graeco-Latin (Unit 6) |
 ~| Từ hai yếu tố bạn quan tâm? | two-way layout (Unit 5) |
 ~| Không cái nào ở trên |  |
->h Reading a problem ~ Đọc đề
+>h Worked example: five stories ~ Ví dụ: năm câu chuyện
+| Story | Design |
+| 4 shampoos, 20 people, everyone gets one | one-way layout |
+| 4 shampoos, everyone tests all four | RCBD, a person is a block |
+| 4 shampoos, everyone has time for two | BIBD |
+| 3 tanks per feed, 10 fish weighed in each | subsampling, the tank is the unit |
+| 6 factors, high or low, 16 runs | a fraction, $2^{6-2}$ |
+~| Câu chuyện | Thiết kế |
+~| 4 loại dầu gội, 20 người, mỗi người một loại | bố trí một yếu tố |
+~| 4 loại dầu gội, ai cũng thử cả bốn | RCBD, mỗi người là một block |
+~| 4 loại dầu gội, ai cũng chỉ kịp thử hai | BIBD |
+~| mỗi loại thức ăn 3 bể, mỗi bể cân 10 con cá | subsampling, bể là đơn vị |
+~| 6 yếu tố, cao hoặc thấp, 16 lần chạy | giai thừa một phần, $2^{6-2}$ |
+>h Reading a problem ~ Cách đọc đề
 #. Underline what the **lottery** assigned. That's the experimental unit.
 ~ Gạch chân thứ được **bốc thăm**. Đó là đơn vị thí nghiệm.
 #. List the factors: do you care about it, or is it a nuisance?
@@ -696,11 +750,9 @@ Most lost points come from starting the wrong analysis. Ask these questions in t
 ~ Đếm số lần chạy. Ít hơn mọi tổ hợp nghĩa là hình vuông, BIBD hoặc chạy một phần.
 #. Write the df. If they don't add up to $N-1$, it's another design.
 ~ Viết df. Cộng lại không ra $N-1$ thì là thiết kế khác.
->h One pattern for every table ~ Một khuôn cho mọi bảng
+>v One pattern for every table ~ Một khuôn chung cho mọi bảng
 - SS = (values behind each mean) × (sum of squared effects)
 ~ SS = (số giá trị của mỗi trung bình) × (tổng bình phương hiệu ứng)
-- With $m$ values behind each mean: $\operatorname{se}(\text{difference})=\hat\sigma\sqrt{2/m}$, HSD $=q\,\hat\sigma/\sqrt m$. Only the BIBD is different.
-~ Mỗi trung bình có $m$ giá trị: $\operatorname{se}(\text{hiệu})=\hat\sigma\sqrt{2/m}$, HSD $=q\,\hat\sigma/\sqrt m$. Chỉ BIBD là khác.
 @fig layout
 @ok Math.round(v.d)===3 ;; {d:3}
 >g Four machines, four operators, four treatments, and only 16 runs. Choose the design.

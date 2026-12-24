@@ -1,20 +1,22 @@
 ## s2-plan | Seven steps, and most of them come before the data | Bảy bước, và phần lớn diễn ra trước khi có dữ liệu
 You can redo a weak analysis tomorrow. You can't repair a weak design, so most of the work comes before the data.
 ~ Phân tích dở thì mai làm lại. Thiết kế dở thì không cứu được, nên phần lớn công việc nằm trước khi có dữ liệu.
-#. **Objective**: which decision depends on the result?
-~ **Mục tiêu**: quyết định nào phụ thuộc vào kết quả?
-#. **Response**: measure a number, and say if larger, smaller or on target is best.
-~ **Response**: đo một con số, và nói rõ lớn, nhỏ hay đúng đích là tốt.
-#. **Factors and levels**: what changes, and how far apart?
-~ **Yếu tố và mức**: đổi cái gì, các mức cách nhau bao xa?
-#. **Plan**: replicate, randomize, block.
-~ **Kế hoạch**: lặp, randomize, block.
-#. **Perform** in random order. Write down anything odd.
-~ **Thực hiện** theo thứ tự ngẫu nhiên. Có gì lạ thì ghi lại.
-#. **Analyze**, residuals included.
-~ **Phân tích**, kể cả phần dư.
-#. **Confirm** the best setting with new runs.
-~ **Xác nhận** lại cấu hình tốt nhất bằng lần chạy mới.
+| Step | Which popcorn setting is best? |
+| **1. Objective** | fewest unpopped kernels |
+| **2. Response** | number of unpopped kernels, smaller is better |
+| **3. Factors, levels** | power 70% or 100%, time 2 or 3 minutes |
+| **4. Plan** | 4 combinations, 3 bags each, lottery for the order |
+| **5. Perform** | follow that order, note that bag 7 was torn |
+| **6. Analyze** | two-way ANOVA, then the residuals |
+| **7. Confirm** | 5 new bags at the best setting |
+~| Bước | Nổ bắp rang kiểu nào ngon nhất? |
+~| **1. Mục tiêu** | ít hạt không nổ nhất |
+~| **2. Biến đáp ứng** | số hạt không nổ, càng nhỏ càng tốt |
+~| **3. Yếu tố, mức** | công suất 70% hay 100%, 2 hay 3 phút |
+~| **4. Lập kế hoạch** | 4 tổ hợp, mỗi tổ hợp 3 túi, bốc thăm thứ tự |
+~| **5. Thực hiện** | theo đúng thứ tự đó, ghi lại túi số 7 bị rách |
+~| **6. Phân tích** | ANOVA hai yếu tố, rồi xem phần dư |
+~| **7. Kiểm chứng** | 5 túi mới ở mức tốt nhất |
 >h How far apart should the levels be? ~ Các mức nên cách nhau bao xa?
 | Distance | Problem |
 | too close | the difference drowns in noise |
@@ -47,8 +49,20 @@ You can redo a weak analysis tomorrow. You can't repair a weak design, so most o
 ## s5-ofat | One factor at a time stops at the wrong place | Thay từng yếu tố một sẽ dừng sai chỗ
 Find the best temperature, keep it, then find the best time. It feels careful, but it can stop at the wrong place.
 ~ Tìm nhiệt độ tốt nhất, giữ nguyên, rồi tìm thời gian tốt nhất. Nghe cẩn thận, nhưng có thể dừng sai chỗ.
-- In the picture, raising only the temperature hurts, and so does raising only the time. Raising **both** leads to the top.
-~ Trong hình, chỉ tăng nhiệt độ thì tệ đi, chỉ tăng thời gian cũng vậy. Tăng **cả hai** mới lên đỉnh.
+>h Worked example: the runs in the picture ~ Ví dụ: các lần chạy trong hình
+| | short | long |
+| cool | 33 | 20 |
+| hot | 20 | **84** |
+~| | ngắn | lâu |
+~| mát |  |  |
+~| nóng |  |  |
+#. Start at cool and short: 33.
+~ Bắt đầu ở mát và ngắn: 33.
+#. Only hotter: 20. Only longer: 20. Both look bad, so you stay at 33.
+~ Chỉ nóng hơn: 20. Chỉ lâu hơn: 20. Cái nào cũng tệ, nên bạn ở lại 33.
+#. Raise **both** and you'd get 84, but one at a time never tries that.
+~ Tăng **cả hai** thì được 84, nhưng thử từng yếu tố một thì không bao giờ thử tới.
+>h The two strategies ~ Hai cách làm
 | | One at a time | All combinations |
 | sees interactions | no | yes |
 | each run helps | one comparison | **all** effects |
@@ -89,15 +103,22 @@ Sometimes best means **on target**, like a layer of exactly 14.5 micrometers. Th
 ~ Adjustment factor làm đổi trung bình mà không đổi độ phân tán.
 - The other way round, shrinking the spread could push the mean off target again.
 ~ Làm ngược lại thì lúc giảm phân tán, trung bình có thể lệch khỏi đích.
->h The analysis ~ Phân tích
-#. Compute $\bar y_i$ and $\ln s_i^2$ for every run.
-~ Tính $\bar y_i$ và $\ln s_i^2$ cho mỗi lần chạy.
-#. Compute all effects twice and draw two half-normal plots.
-~ Tính mọi hiệu ứng hai lần và vẽ hai half-normal plot.
-#. Write two small models with the active effects.
-~ Viết hai mô hình nhỏ với các hiệu ứng active.
+>h The analysis ~ Cách phân tích
+#. Compute $\bar y_i$ and $\ln s_i^2$ for every run, then all effects of both.
+~ Tính $\bar y_i$ và $\ln s_i^2$ cho mỗi lần chạy, rồi tính mọi hiệu ứng của cả hai.
+#. Two half-normal plots, two small models.
+~ Vẽ hai đồ thị half-normal, viết hai mô hình nhỏ.
 #. Set the dispersion factors to quiet, then solve $\hat y=$ target.
-~ Đặt các yếu tố phân tán ở mức êm, rồi giải $\hat y=$ đích.
+~ Đặt các yếu tố phân tán ở mức êm nhất, rồi giải $\hat y=$ đích.
+>h Worked example: hit 14.2 ~ Ví dụ tính tay: đích là 14.2
+Say $\hat z=-1.4-0.5x_A$ and $\hat y=14+0.5x_B$. $B$ is a time, 40 s ($-$) or 60 s ($+$).
+~ Giả sử $\hat z=-1.4-0.5x_A$ và $\hat y=14+0.5x_B$. $B$ là thời gian, 40 giây ($-$) hoặc 60 giây ($+$).
+#. Quiet: $x_A=+1$
+~ Êm nhất: $x_A=+1$
+#. On target: $14+0.5x_B=14.2$, so $x_B=0.4$
+~ Đúng đích: $14+0.5x_B=14.2$, nên $x_B=0.4$
+#. Back to seconds: $50+0.4\cdot10=54$
+~ Đổi về giây: $50+0.4\cdot10=54$
 >v Why the log of the variance? ~ Vì sao lấy log của phương sai?
 - Factors usually **multiply** a variance. $\ln(2s^2)=\ln2+\ln s^2$ turns that into adding, which our models need.
 ~ Các yếu tố thường **nhân** phương sai lên. $\ln(2s^2)=\ln2+\ln s^2$ biến nó thành cộng, đúng dạng mô hình cần.
@@ -141,6 +162,8 @@ In a fraction every estimate is a sum of aliases. Whether you can trust it depen
 ~|  | cả 10 interaction hai yếu tố đều clear | $Q$ không có gì đặc biệt |
 - Take the first one only if you expect $Q$ to be special.
 ~ Chỉ chọn cách đầu nếu bạn nghĩ $Q$ đặc biệt.
+>trap Clear isn't the same as significant. Clear tells you **which** effect a number belongs to, not whether it's large.
+~ Clear khác với có ý nghĩa thống kê. Clear cho biết con số đó là của hiệu ứng **nào**, chứ không nói nó lớn hay nhỏ.
 @fig tables {o:{t:v=>{const w=v.k>.5?'BCDEQ':'BCDE',m=(a,b)=>[...a].filter(c=>!b.includes(c)).join('')+[...b].filter(c=>!a.includes(c)).join(''),s=x=>[...x].sort((a,b)=>'BCDEQ'.indexOf(a)-'BCDEQ'.indexOf(b)).join(''),st=n=>n<3?'no':n===3?'clear':'strongly',L=['B','C','D','E','Q'],T=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)T.push(L[i]+L[j]);const row=x=>{const a=s(m(x,w));return[x,a,st(a.length)]},hl=R=>(i,j)=>j===2?(R[i][2]==='no'?'o':R[i][2]==='clear'?'b':'g'):null,A=L.map(row),B=T.map(row);return[{title:'main effects',head:['effect','alias','clear?'],rows:A,hl:hl(A),mid:1},{title:'two-factor interactions',head:['effect','alias','clear?'],rows:B,hl:hl(B)}]}},v:{k:0},ctl:[['k','plan',0,1,1,['I = BCDE','I = BCDEQ']]],eq:v=>v.k>.5?R`\bl{\text{all 10 two-factor interactions are clear}}`:R`\og{\text{6 of 10 are mixed in pairs}}\qquad\gd{\text{all 4 with }Q\text{ are strongly clear}}`}
 @ok v.k>.5 ;; {k:1}
 >g Choose the plan in which no two-factor interaction is mixed with another one.
@@ -160,8 +183,6 @@ More pots or more plants next time? That depends on which kind of luck is larger
 >h Worked example: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$ ~ Ví dụ tính tay: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$
 - $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Pots differ more than the plants inside them.
 ~ $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu.
-- Negative result? Report 0. That happens by luck when pots hardly differ.
-~ Ra số âm? Ghi 0. Chuyện này xảy ra do may rủi khi các chậu gần như giống nhau.
 >h Plan the next experiment ~ Lên kế hoạch lần sau
 $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
 | 24 plants per treatment | Variance |
@@ -175,6 +196,8 @@ $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigm
 >h How alike are plants in one pot? ~ Các cây chung chậu giống nhau cỡ nào?
 - $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ is their correlation. Near 1, a second plant tells you almost nothing new.
 ~ $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ là tương quan của chúng. Gần 1 thì cây thứ hai gần như không cho biết gì mới.
+>trap $\text{MS}_{\text{exp}}$ below $\text{MS}_{\text{obs}}$ gives a negative variance. That's luck when pots hardly differ. Report 0.
+~ $\text{MS}_{\text{exp}}$ nhỏ hơn $\text{MS}_{\text{obs}}$ thì ra phương sai âm. Đó là do may rủi khi các chậu hầu như không khác nhau. Cứ báo cáo 0.
 @fig bars {o:{y:v=>[0,Math.max(.6,(v.e/2+v.p/24)*1.15)],yl:'\\operatorname{Var}',b:v=>[2,3,4,6,12,24].map(r=>[String(r),v.p/24,1,n(v.e/r+v.p/24),[v.e/r,0]])},v:{e:4,p:2},ctl:[['e','pots $\\sigma_\\epsilon^2$',0,6,.5],['p','plants $\\sigma_\\eta^2$',0,6,.5]],eq:v=>R`24\text{ plants in }r=2,3,\dots,24\text{ pots}\qquad\bl{\sigma_\epsilon^2/r}+\og{\sigma_\eta^2/24}`}
 @ok v.e<.01&&v.p>0 ;; {e:0,p:2}
 >g When does it not matter how the 24 plants are divided into pots?

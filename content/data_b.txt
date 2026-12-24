@@ -343,15 +343,18 @@ R printed this for five plants with $x=1,\dots,5$ and $y=3,4,8,9,11$. Python's `
 ~|  | phần giải thích được |  |
 ~|  | có gì hữu ích không? |  |
 >h Worked example: rebuild the table ~ Ví dụ tính tay: dựng lại bảng ANOVA
-Three numbers from the output are enough.
-~ Chỉ cần ba con số trong kết quả.
 #. SSE $=0.7958^2\cdot3=1.9$
 ~ SSE $=0.7958^2\cdot3=1.9$
-#. SST $=1.9/(1-0.9587)=46$
-~ SST $=1.9/(1-0.9587)=46$
-#. SSR $=46-1.9=44.1$
-~ SSR $=46-1.9=44.1$
->h Adjusted $R^2$ ~ Adjusted $R^2$
+#. SST $=1.9/(1-0.9587)=46$, so SSR $=44.1$
+~ SST $=1.9/(1-0.9587)=46$, nên SSR $=44.1$
+#. No $R^2$ given? Go through $F$: SSR $=p\cdot F\cdot$ MSE $=1\cdot69.6\cdot0.633=44.1$
+~ Đề không cho $R^2$? Đi qua $F$: SSR $=p\cdot F\cdot$ MSE $=1\cdot69.6\cdot0.633=44.1$
+>h Two quick reads ~ Hai điều đọc được ngay
+- 0 is inside the 95% interval exactly when $p>0.05$, and inside the 99% interval when $p>0.01$.
+~ Số 0 nằm trong khoảng 95% đúng khi $p>0.05$, và nằm trong khoảng 99% khi $p>0.01$.
+- $\hat\sigma^2$ is in **squared** units: mm$^2$ if $y$ is in mm.
+~ $\hat\sigma^2$ có đơn vị **bình phương**: $y$ tính bằng mm thì nó là mm$^2$.
+>v Adjusted $R^2$ ~ $R^2$ hiệu chỉnh
 - $1-\text{MSE}/(\text{SST}/(N-1))$. It drops when a new predictor explains less than luck would, so use it to compare models of different size.
 ~ $1-\text{MSE}/(\text{SST}/(N-1))$. Nó giảm khi biến mới giải thích ít hơn cả may rủi, nên dùng nó để so các mô hình khác cỡ.
 >trap The p-value in the row of $x$ tests “slope 0, **given the other predictors in the model**”. Remove one predictor and all other rows change.
