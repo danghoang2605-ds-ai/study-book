@@ -164,9 +164,9 @@ Repair with code, in this order. Never by hand in the file, because tomorrow a n
 ```
 s = df["stand"].str.strip().str.lower()
 df["stand"] = s.replace({"brd": "broad"})
-df["cups"] = pd.to_numeric(df["cups"],
-                           errors="coerce")
-bad = (df["cups"] < 0) | (df["cups"] > 500)
+df["cups"] = pd.to_numeric(
+    df["cups"], errors="coerce")
+bad = ~df["cups"].between(0, 500)
 df.loc[bad, "cups"] = np.nan
 df = df.drop_duplicates()
 ```
