@@ -674,6 +674,8 @@ The table has two noise rows, pots and plants. Divide by the **pot** row, becaus
 ~| Sai số thí nghiệm (chậu) |  |  |
 ~| Sai số quan sát (cây) |  |  |
 $$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)\text{ df}$$
+- With no effect, top and bottom must estimate the same thing. Only the pot row does.
+~ Khi không có hiệu ứng, tử và mẫu phải ước lượng cùng một thứ. Chỉ dòng chậu làm được.
 - The plant row has one use: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ tests whether pots differ at all.
 ~ Dòng cây có một công dụng: $\text{MS}_{\text{exp}}/\text{MS}_{\text{obs}}$ kiểm định xem các chậu có khác nhau không.
 >h Shortcut for equal $n$ ~ Đường tắt khi $n$ bằng nhau
@@ -753,6 +755,8 @@ Most lost points come from starting the wrong analysis. Ask these questions in t
 >v One pattern for every table ~ Một khuôn chung cho mọi bảng
 - SS = (values behind each mean) × (sum of squared effects)
 ~ SS = (số giá trị của mỗi trung bình) × (tổng bình phương hiệu ứng)
+- With $m$ values behind each mean: $\operatorname{se}(\text{difference})=\hat\sigma\sqrt{2/m}$, HSD $=q\,\hat\sigma/\sqrt m$. Only the BIBD is different.
+~ Mỗi trung bình có $m$ giá trị: $\operatorname{se}(\text{hiệu})=\hat\sigma\sqrt{2/m}$, HSD $=q\,\hat\sigma/\sqrt m$. Chỉ BIBD là khác.
 @fig layout
 @ok Math.round(v.d)===3 ;; {d:3}
 >g Four machines, four operators, four treatments, and only 16 runs. Choose the design.

@@ -712,6 +712,8 @@ $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}}$$
 ~ Ngưỡng Tukey $4.34/\sqrt2=3.07$, nên chỉ A và B khác nhau
 - Faster with equal $n$: means differ if they're more than **HSD** $=q\,\hat\sigma/\sqrt n=4.34/\sqrt3=2.51$ apart.
 ~ Nhanh hơn khi $n$ bằng nhau: hai trung bình khác nhau nếu cách nhau hơn **HSD** $=q\,\hat\sigma/\sqrt n=4.34/\sqrt3=2.51$.
+- Pulp: cutoff $4.05/\sqrt2=2.86$. Only B and D differ, with $t=2.99$.
+~ Pulp: ngưỡng $4.05/\sqrt2=2.86$. Chỉ B và D khác nhau, $t=2.99$.
 >h Intervals ~ Khoảng tin cậy
 - $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{cutoff}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$. All of them are right together with 95% confidence.
 ~ $(\bar y_{j\cdot}-\bar y_{i\cdot})\pm\text{ngưỡng}\cdot\hat\sigma\sqrt{1/n_i+1/n_j}$. Tất cả cùng đúng với độ tin cậy 95%.

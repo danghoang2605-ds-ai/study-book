@@ -31,6 +31,7 @@ score = {"Ana": 52, "Ben": 60, "Chi": 61}
 ## c1-fit | fit learns, predict uses, a baseline judges | fit để học, predict để dùng, baseline để đánh giá
 `fit` learns from rows with known answers. `predict` answers for new rows. Then you compare with the simplest guess you can think of.
 ~ `fit` học từ các dòng đã biết đáp án. `predict` trả lời cho dòng mới. Sau đó so với cách đoán đơn giản nhất bạn nghĩ ra được.
+>h Worked example: hours and scores ~ Ví dụ: số giờ học và điểm
 ```
 m = LinearRegression()   # empty model
 m.fit(X, y)              # learns

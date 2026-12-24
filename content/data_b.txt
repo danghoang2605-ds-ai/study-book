@@ -160,6 +160,7 @@ df = pd.json_normalize(r.json()["results"])
 Repair with code, in this order. Never by hand in the file, because tomorrow a new file comes.
 ~ Sửa bằng code, theo thứ tự này. Đừng sửa tay trong file, vì mai lại có file mới.
 >f spelling ~ chính tả | types ~ kiểu dữ liệu | impossible values ~ giá trị vô lý | doubles ~ dòng trùng
+>h Worked example: the coffee sales in the picture ~ Ví dụ: bảng bán cà phê trong hình
 ```
 s = df["stand"].str.strip().str.lower()
 df["stand"] = s.replace({"brd": "broad"})
@@ -284,21 +285,26 @@ sns.heatmap(df.corr(), annot=True,
 ## sql-join | JOIN: put two tables together by a key | JOIN: ghép hai bảng theo một khóa
 Names are in one table, orders in another. The customer number connects them.
 ~ Tên nằm ở một bảng, đơn hàng ở bảng khác. Mã khách hàng nối chúng lại.
+>h Worked example: orders per customer ~ Ví dụ: số đơn của mỗi khách
 ```
 SELECT c.name, COUNT(o.id) AS n
 FROM customers AS c
 LEFT JOIN orders AS o
   ON o.customer_id = c.id
 GROUP BY c.name
+#> Ana   2
+#> Ben   1
+#> Chi   0
 ```
+- Read it like this: for each customer, attach every order whose `customer_id` equals the customer's `id`.
+~ Đọc thế này: với mỗi khách, gắn mọi đơn có `customer_id` bằng `id` của khách.
+>h Which join? ~ Chọn JOIN nào?
 | Join | Keeps |
 | **INNER JOIN** | only customers with orders |
 | **LEFT JOIN** | every customer, `NULL` where no order fits |
 ~| Join | Giữ lại |
 ~|  | chỉ khách có đơn |
 ~|  | mọi khách, chỗ không có đơn thì là `NULL` |
-- Read it like this: for each customer, attach every order whose `customer_id` equals the customer's `id`.
-~ Đọc thế này: với mỗi khách, gắn mọi đơn có `customer_id` bằng `id` của khách.
 >h `COUNT(*)` or `COUNT(o.id)`? ~ `COUNT(*)` hay `COUNT(o.id)`?
 | A customer without orders | |
 | `COUNT(*)` counts rows | 1 |

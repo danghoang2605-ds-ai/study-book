@@ -540,8 +540,9 @@ $$r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$$
 ~ Bảy, rồi lại 14 và 21. Ở giữa thì ngày thường bị so với cuối tuần, nên cột chuyển sang âm.
 
 ## sql-query | SQL: say what you want, in this order | SQL: nói điều bạn muốn, theo thứ tự này
-“Which stands sell the most on dry days?” One query answers it.
-~ “Ngày khô ráo quầy nào bán chạy nhất?” Một câu lệnh là trả lời được.
+You describe the result you want. How to get it is the database's job.
+~ Bạn mô tả kết quả mình muốn. Lấy ra bằng cách nào là việc của cơ sở dữ liệu.
+>h Worked example: which stands sell the most on dry days? ~ Ví dụ: quầy nào bán chạy nhất vào ngày khô?
 ```
 SELECT stand, COUNT(*) AS n, AVG(cups) AS mean
 FROM sales
@@ -549,9 +550,12 @@ WHERE rain = 0
 GROUP BY stand
 HAVING COUNT(*) >= 2
 ORDER BY mean DESC
+#> C   2   28.0
+#> A   2   13.5
 ```
-The database works in another order than you write:
-~ Cơ sở dữ liệu làm theo thứ tự khác thứ tự bạn viết:
+- Stand B has only one dry day, so `HAVING` drops it.
+~ Quầy B chỉ có một ngày khô nên bị `HAVING` loại.
+>h The database works in another order than you write ~ Cơ sở dữ liệu chạy theo thứ tự khác với thứ tự bạn viết
 >f FROM: take the table ~ FROM: lấy bảng | WHERE: keep dry days ~ WHERE: giữ ngày khô | GROUP BY: one pile per stand ~ GROUP BY: mỗi quầy một chồng | HAVING: drop small piles ~ HAVING: bỏ chồng nhỏ | SELECT: compute columns ~ SELECT: tính các cột | ORDER BY: sort ~ ORDER BY: sắp xếp
 >h Two filters ~ Hai bộ lọc
 | | Filters | When |
@@ -566,9 +570,9 @@ The database works in another order than you write:
 - Only the grouping columns, or functions like `AVG`. A pile of many rows has no single value.
 ~ Chỉ các cột đã gom nhóm, hoặc hàm như `AVG`. Một chồng nhiều dòng không có một giá trị duy nhất.
 - `DESC` means largest first, `LIMIT 3` keeps three rows.
-~ `DESC` là lớn nhất trước, `LIMIT 3` giữ ba dòng.
+~ `DESC` là lớn trước, `LIMIT 3` giữ ba dòng.
 >trap `= NULL` never finds anything, because NULL means “unknown”. Write `IS NULL`. And `AVG` skips NULLs.
-~ `= NULL` không bao giờ tìm được gì, vì NULL nghĩa là “không biết”. Hãy viết `IS NULL`. Và `AVG` bỏ qua NULL.
+~ `= NULL` không bao giờ tìm ra gì, vì NULL nghĩa là “không biết”. Hãy viết `IS NULL`. Và `AVG` bỏ qua NULL.
 @fig tables {o:{t:v=>{const S=[['A',12,0],['A',15,0],['B',9,1],['B',20,0],['B',14,1],['C',30,0],['C',26,0],['C',22,1]],k=Math.round(v.k),W=S.filter(r=>!r[2]),h=['stand','cups','rain'];if(k<2)return[{title:k?'after WHERE rain = 0':'FROM sales',head:h,rows:S,dim:i=>k&&S[i][2],hl:(i,j)=>k&&j===2?(S[i][2]?'o':'g'):null}];const G=[['A',2,'13.5'],['B',1,'20.0'],['C',2,'28.0']];if(k<4)return[{title:k===2?'GROUP BY stand':'after HAVING COUNT(*) >= 2',head:['stand','n','mean'],rows:G,dim:i=>k===3&&G[i][1]<2,hl:(i,j)=>k===3&&j===1?(G[i][1]<2?'o':'g'):null}];return[{title:'ORDER BY mean DESC',head:['stand','n','mean'],rows:[G[2],G[0]],hl:(i,j)=>j===2?'g':null}]}},v:{k:0},ctl:[['k','clause',0,4,1,['FROM','WHERE','GROUP BY','HAVING','ORDER BY']]]}
 
 ## p10-work | Code, a message, and people | Code, thông điệp, và con người

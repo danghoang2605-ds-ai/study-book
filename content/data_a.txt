@@ -149,6 +149,7 @@ A - A.mean(axis=1)
 ## np-mask | A mask is a column of True and False | Mặt nạ là một cột True và False
 `x > 13` asks every value the same question. Put the answers in the brackets and only the True ones stay.
 ~ `x > 13` hỏi mọi giá trị cùng một câu. Bỏ các câu trả lời vào ngoặc vuông thì chỉ còn những chỗ True.
+>h Worked example: cups sold on five days ~ Ví dụ: số ly bán trong năm ngày
 ```
 x = np.array([12, 15, 9, 20, 14])
 x[x > 13]
@@ -259,6 +260,19 @@ A join puts two tables side by side where the key agrees. `how` decides what hap
 ~|  | chỉ các khóa có ở cả hai bảng |
 ~|  | mọi dòng của bảng trái, chỗ không khớp là `NaN` |
 ~|  | tất cả |
+>h Worked example: scores and visits ~ Ví dụ: điểm và số lần ghé
+```
+m = students.merge(visits, on="name",
+                   how="left")
+#>   name  score  min
+#> 0  Ana     52  2.0
+#> 1  Ben     60  NaN
+#> 2  Chi     61  NaN
+#> 3  Dev     70  3.0
+#> 4  Dev     70  1.0
+```
+- 4 students became 5 rows, because Dev came twice. The mean score moves from 60.75 to 62.6, and nobody warns you.
+~ 4 sinh viên thành 5 dòng, vì Dev ghé hai lần. Điểm trung bình nhảy từ 60.75 lên 62.6 mà không có cảnh báo nào.
 >h Will the table grow? ~ Bảng có phình ra không?
 | Keys | Example | Rows after a left join |
 | one to one | student, ID card | same |
@@ -449,8 +463,8 @@ Before you fill an empty cell, find out why it is empty. That decides what you'r
 ~|  | chính giá trị bị giấu là lý do | không công thức nào cứu được, nên ghi rõ trong báo cáo |
 >h MAR or MNAR? ~ MAR hay MNAR?
 >q Take people who look identical in every column you have. Does the hidden value still change the chance of a gap? ~ Lấy những người giống hệt nhau ở mọi cột bạn có. Giá trị bị giấu còn làm khả năng bị trống thay đổi không? | No ~ Không :: **MAR** | Yes ~ Có :: **MNAR**, even if other columns matter too ~ **MNAR**, kể cả khi các cột khác cũng có ảnh hưởng
-Say income is missing, and we look only at people in their twenties:
-~ Giả sử thiếu thu nhập, và ta chỉ nhìn những người ở tuổi hai mươi mấy:
+Income is missing. Among people in their twenties:
+~ Thu nhập bị trống. Trong nhóm người hai mươi mấy tuổi:
 | Chance of a gap | low income | high income |
 | MAR | 50% | 50% |
 | MNAR | 20% | 80% |
@@ -458,10 +472,10 @@ Say income is missing, and we look only at people in their twenties:
 ~|  |  |  |
 ~|  |  |  |
 >h Finding out ~ Làm sao biết được
-#. Add a 0/1 column “is missing” and compare it with the others. More gaps on weekends? Then the day explains them.
-~ Thêm một cột 0/1 “có bị thiếu không” rồi so với các cột khác. Cuối tuần thiếu nhiều hơn à? Vậy là do ngày.
-#. Ask whoever collected the data. You can't prove MNAR from the table, because the values you'd need are the missing ones.
-~ Hỏi người thu thập dữ liệu. Nhìn bảng không chứng minh được MNAR, vì thứ bạn cần xem chính là thứ đang thiếu.
+#. Add a 0/1 column “is missing” and compare. More gaps on weekends? The day explains them.
+~ Thêm cột 0/1 “bị trống” rồi so với các cột khác. Cuối tuần trống nhiều hơn? Vậy ngày trong tuần giải thích được.
+#. You can't prove MNAR from the table, so ask whoever collected the data.
+~ Nhìn bảng thì không chứng minh được MNAR, nên hãy hỏi người thu thập dữ liệu.
 >h Filling the gap (imputation) ~ Điền chỗ trống (imputation)
 | Fill with | Watch out |
 | mean | the mean stays, but the variance shrinks and correlations fade |
@@ -484,6 +498,8 @@ df["cups"] = df["cups"].fillna(med)
 ~ Trong $s^2=\frac{\sum(x_i-\bar x)^2}{n-1}$, giá trị điền bằng $\bar x$ cộng thêm 0 vào tử.
 - 2, 4, 6 have $s=2$. Fill a gap with the mean 4 and $s=\sqrt{8/3}=1.63$.
 ~ 2, 4, 6 có $s=2$. Điền một ô trống bằng trung bình 4 thì $s=\sqrt{8/3}=1.63$.
+>trap Split first, then fill. If the median comes from all rows, the test rows have already told you something.
+~ Chia dữ liệu trước rồi mới điền. Nếu trung vị tính từ mọi dòng thì các dòng test đã kịp mách nước cho bạn.
 @fig curve {o:{x:[0,10],y:[0,10],xl:'x',yl:'y',f:[],c:[],dots:v=>{const e=[.5,-.8,.9,-.3,-.9,.7,.2,-.6,1,-.4,.6,-.7,.3,-.2],R=[];e.forEach((z,i)=>{const x=.8+i*.62,y=1.6+.72*x+z,m=[2,5,8,11,12].includes(i);R.push([x,m?y+(5.05-y)*v.f:y,m?1:0,m?9:6])});return R}},v:{f:0},ctl:[['f','fill in',0,1,1,['true value','mean']]],eq:v=>{const e=[.5,-.8,.9,-.3,-.9,.7,.2,-.6,1,-.4,.6,-.7,.3,-.2],X=[],Y=[];e.forEach((z,i)=>{const x=.8+i*.62,y=1.6+.72*x+z,m=[2,5,8,11,12].includes(i);X.push(x);Y.push(m&&v.f>.5?5.05:y)});const a=mean(X),b=mean(Y),c=X.reduce((s,x,i)=>s+(x-a)*(Y[i]-b),0);return R`s_y=\gd{${n(Math.sqrt(ss(Y)/13))}}\qquad r=\gd{${n(c/Math.sqrt(ss(X)*ss(Y)))}}`}}
 @ok v.f>.5 ;; {f:1}
 >g Replace the five orange values by the mean. What happens to $s$ and $r$?
