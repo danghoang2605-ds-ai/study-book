@@ -24,7 +24,7 @@ Besides the laws in the table you may use the **commutative** laws ($p\lor q\equ
 ~ **So với các số.** “Và” giống $\cdot$, “hoặc” giống $+$, đúng giống 1, sai giống 0: $p\cdot1=p$, $p+0=p$. Nhưng có thêm luật phân phối thứ hai, $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$, mà với số thì không có.
 **Example.** Simplify $\neg(p\to q)\lor q$. First remove the arrow, because laws work with $\neg,\land,\lor$ only:
 ~ **Ví dụ.** Rút gọn $\neg(p\to q)\lor q$. Trước hết bỏ dấu mũi tên, vì các luật chỉ làm việc với $\neg,\land,\lor$:
-$$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De Morgan}\\&\equiv(p\lor q)\land(\neg q\lor q)&&\text{distributive}\\&\equiv(p\lor q)\land T\equiv p\lor q&&\text{negation, identity}\end{aligned}$$
+$$\begin{aligned}\neg(\neg p\lor q)\lor q&\equiv(p\land\neg q)\lor q&&\text{De Morgan}\\&\equiv(p\lor q)\land(\neg q\lor q)&&\text{distributive}\\&\equiv(p\lor q)\land T&&\text{negation}\\&\equiv p\lor q&&\text{identity}\end{aligned}$$
 A statement that is always true is a **tautology**, always false a **contradiction**. If at least one row is true it is **satisfiable**.
 ~ Mệnh đề luôn đúng là **hằng đúng (tautology)**, luôn sai là **mâu thuẫn (contradiction)**. Có ít nhất một dòng đúng thì gọi là **thỏa được (satisfiable)**.
 >trap Name the law in every line. In a proof “obvious” does not count as a reason.
