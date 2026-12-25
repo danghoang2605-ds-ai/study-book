@@ -105,6 +105,16 @@ def mean(values):
 ~ Tên tạo ra bên trong thì chỉ sống bên trong. Hàm cần gì thì truyền vào.
 - Defaults save typing: with `def f(x, digits=2)`, `f(3)` just works.
 ~ Giá trị mặc định đỡ phải gõ: với `def f(x, digits=2)` thì `f(3)` là chạy.
+>h Functions other people wrote ~ Hàm người khác viết sẵn
+```
+import numpy as np
+import pandas as pd
+np.mean([1, 2, 6])    #> 3.0
+```
+- `import` loads a library, `as np` gives it a short name. Everybody writes `np`, `pd` and `plt`, and the code in this book expects those lines at the top.
+~ `import` nạp một thư viện, `as np` đặt cho nó tên ngắn. Ai cũng viết `np`, `pd`, `plt`, và code trong sách này coi như bạn đã có mấy dòng đó ở đầu.
+- `from sklearn.linear_model import Ridge` takes out one single thing.
+~ `from sklearn.linear_model import Ridge` chỉ lấy ra đúng một thứ.
 >trap Never use a list as a default. With `def add(x, seen=[])` every call shares the **same** list, so old values come back.
 ~ Đừng bao giờ lấy danh sách làm giá trị mặc định. Với `def add(x, seen=[])`, mọi lần gọi dùng chung **một** danh sách, nên giá trị cũ cứ quay lại.
 @fig trace {o:{code:['def double_print(x):','    print(2 * x)','','def double_return(x):','    return 2 * x','','a = double_print(5)','b = double_return(5)','b + 1','a + 1'],st:[[6,{},'call the first function'],[1,{x:5,screen:'10'},'it shows 10 on the screen'],[6,{screen:'10',a:'None'},'but nothing was returned'],[7,{screen:'10',a:'None'},'call the second one'],[4,{x:5,screen:'10',a:'None'}],[7,{screen:'10',a:'None',b:10},'the value 10 came back'],[8,{screen:'10',a:'None',b:10},'11, as expected'],[9,{screen:'10',a:'None',b:10},'TypeError: None + 1 is impossible']]}}
@@ -334,7 +344,7 @@ Where is the middle of these numbers, and how far do they spread?
 | **robust** | median | IQR $=Q_3-Q_1$, from quartile to quartile |
 ~| | Giữa | Độ rộng |
 ~| **bị outlier kéo** | trung bình $\bar x$ | sd $s$ |
-~| **bền (robust)** | trung vị |  |
+~| **bền (robust)** | trung vị | IQR $=Q_3-Q_1$, từ $Q_1$ tới $Q_3$ |
 - The mean is a balance point, so one far value drags it along. The median only cares about the order.
 ~ Trung bình là điểm thăng bằng nên một giá trị ở xa là kéo nó đi. Trung vị chỉ quan tâm thứ tự.
 >h Which one to report ~ Báo cáo cái nào

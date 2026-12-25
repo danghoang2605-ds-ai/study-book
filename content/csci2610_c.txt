@@ -59,11 +59,13 @@ Get rid of the arrow first. The laws only know $\neg,\land,\lor$.
 Any truth table can be written with $\neg,\land,\lor$ alone. That's why a computer gets by with a few kinds of gates.
 ~ Bảng chân trị nào cũng viết được chỉ bằng $\neg,\land,\lor$. Vì vậy máy tính chỉ cần vài loại cổng.
 | | **DNF** | **CNF** |
+| stands for | disjunctive normal form | conjunctive normal form |
 | shape | “or” of “ands” | “and” of “ors” |
 | look at | the **true** rows | the **false** rows |
 | each block | is true in one row only | forbids one row |
 | join with | or | and |
 ~| | **DNF** | **CNF** |
+~| viết tắt của | disjunctive normal form | conjunctive normal form |
 ~| hình dạng | “or” của các “and” | “and” của các “or” |
 ~| nhìn vào | các dòng **đúng** | các dòng **sai** |
 ~| mỗi khối | chỉ đúng ở một dòng | cấm một dòng |
@@ -117,7 +119,7 @@ An argument is **valid** if the conclusion is true in every row where all premis
 - One named rule per line. That's all a formal proof is.
 ~ Mỗi dòng một luật có tên. Chứng minh hình thức chỉ có vậy.
 >h Valid isn't the same as true ~ Hợp lệ khác với đúng
-- “All cats fly. Tom is a cat. So Tom flies.” Valid, since **if** the premises were true, so would be the end.
+- “All cats fly. Tom is a cat. So Tom flies.” Valid: **if** both premises were true, the conclusion would be true as well.
 ~ “Mèo nào cũng bay. Tom là mèo. Vậy Tom bay.” Hợp lệ, vì **nếu** tiền đề đúng thì kết luận cũng đúng.
 >h With quantifiers ~ Khi có lượng từ
 - From $\forall x\,P(x)$ you may use $P(c)$ for any $c$.

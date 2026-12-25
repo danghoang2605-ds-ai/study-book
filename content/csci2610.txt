@@ -532,8 +532,8 @@ On a clock with $m$ hours only the remainder counts. $a\equiv b\pmod m$ (“$a$ 
 - $2\cdot1\equiv2\cdot4\pmod6$, but $1\not\equiv4$.
 ~ $2\cdot1\equiv2\cdot4\pmod6$, nhưng $1\not\equiv4$.
 >h Inverse on a clock ~ Nghịch đảo trên đồng hồ
-- Jump by $a$. If $\gcd(a,m)=1$ you visit **every** hour, so also 1. The multiple that lands on 1 is the **inverse** of $a$.
-~ Nhảy mỗi lần $a$. Nếu $\gcd(a,m)=1$ thì bạn ghé **mọi** giờ, kể cả 1. Số lần nhảy để tới 1 là **nghịch đảo (inverse)** của $a$.
+- Jump by $a$. If $\gcd(a,m)=1$ you visit **every** hour, so also 1. The number of jumps that brings you to 1 is the **inverse** of $a$, written $\bar a$.
+~ Nhảy mỗi lần $a$. Nếu $\gcd(a,m)=1$ thì bạn ghé **mọi** giờ, kể cả 1. Số lần nhảy để tới 1 là **nghịch đảo (inverse)** của $a$, viết là $\bar a$.
 >v Why every hour? ~ Vì sao ghé được mọi giờ?
 - If two jumps $ia$ and $ja$ met, $m$ would divide $(i-j)a$, so also $i-j$. But $i-j$ is smaller than $m$. So all $m$ jumps land apart.
 ~ Nếu hai bước $ia$ và $ja$ trùng nhau thì $m$ chia hết $(i-j)a$, tức chia hết $i-j$. Mà $i-j$ nhỏ hơn $m$. Vậy $m$ bước rơi vào $m$ giờ khác nhau.

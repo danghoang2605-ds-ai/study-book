@@ -446,7 +446,7 @@
 ? You fold over **all** columns of a resolution III design. What do you gain? ~ Bạn gấp **mọi** cột của thiết kế resolution III. Được gì?
 + Main effects are free of two-factor interactions ~ Hiệu ứng chính tách khỏi tương tác hai yếu tố :: All words of odd length vanish. ~ Mọi từ có độ dài lẻ biến mất.
 - All two-factor interactions are clear ~ Mọi tương tác hai yếu tố đều clear :: Words of length 4 stay, so pairs remain mixed. ~ Từ độ dài 4 vẫn còn nên các cặp vẫn trộn.
-- A full factorial design ~ Một thiết kế giai thừa đầy đủ :: It has only twice as many runs. ~ Nó chỉ có số lần chạy gấp đôi.
+- A full factorial design ~ Một full factorial :: It has only twice as many runs. ~ Nó chỉ có số lần chạy gấp đôi.
 ? Only $D$ and its interactions are important to you. Which fold-over? ~ Bạn chỉ quan tâm $D$ và các tương tác của nó. Gấp kiểu nào?
 + reverse only the column $D$ ~ chỉ đảo dấu cột $D$ :: Every word that contains $D$ vanishes. ~ Mọi từ chứa $D$ đều biến mất.
 - reverse all columns ~ đảo dấu mọi cột :: Words of even length with $D$ would stay. ~ Các từ độ dài chẵn có $D$ vẫn còn.
@@ -499,3 +499,43 @@
 - $2^6$, the residual df ~ $2^6$, df phần dư :: That needs 64 runs. ~ Cái đó cần 64 lần chạy.
 - Latin square, the row effects ~ hình vuông Latin, hiệu ứng dòng :: A Latin square is for one factor and two nuisances. ~ Hình vuông Latin dùng cho một yếu tố và hai yếu tố gây nhiễu.
 =! 2**(6-2)==16
+
+# reg-qq
+? In a Q–Q plot the left end lies below the line and the right end above it. What does that mean? ~ Trong Q–Q plot, đầu trái nằm dưới đường và đầu phải nằm trên. Nghĩa là gì?
++ more far values than a normal curve has ~ nhiều giá trị xa hơn so với đường chuẩn :: Small values are too small and large ones too large: heavy tails. ~ Giá trị nhỏ thì quá nhỏ, giá trị lớn thì quá lớn: đuôi dày.
+- a variance that grows with the mean ~ phương sai tăng theo trung bình :: For that, plot the residuals against $\hat y$. ~ Muốn thấy điều đó thì vẽ phần dư theo $\hat y$.
+- a bend that the model missed ~ một chỗ cong mà mô hình bỏ sót :: That shows up in the plot against $\hat y$ too, not here. ~ Cái đó cũng hiện ở hình vẽ theo $\hat y$, không phải ở đây.
+? You check a regression with a Q–Q plot. Which numbers go into it? ~ Bạn kiểm tra một hồi quy bằng Q–Q plot. Đưa những số nào vào?
++ the residuals ~ phần dư :: The assumption is about the errors, and the residuals are our view of them. ~ Giả định nói về sai số, và phần dư là thứ cho ta nhìn thấy chúng.
+- the values $y$ ~ các giá trị $y$ :: $y$ has another mean at every $x$, so it needn't look normal at all. ~ Ở mỗi $x$ thì $y$ có trung bình khác nhau, nên nó không cần trông giống chuẩn.
+- the values $x$ ~ các giá trị $x$ :: The model asks nothing about the shape of $x$. ~ Mô hình không đòi hỏi gì về hình dạng của $x$.
+
+# s1-code
+? You swap the order: `y ~ b + a` instead of `y ~ a + b`. What can change in the output? ~ Bạn đổi thứ tự: `y ~ b + a` thay cho `y ~ a + b`. Kết quả có thể đổi ở đâu?
++ the rows of `anova(g)` ~ các dòng của `anova(g)` :: Each row is judged after the rows above it. ~ Mỗi dòng được xét sau các dòng phía trên nó.
+- the slopes in `summary(g)` ~ độ dốc trong `summary(g)` :: Every slope there is judged with all others in the model. ~ Ở đó mỗi độ dốc được xét khi có đủ các biến khác.
+- the predictions ~ các dự đoán :: Same columns, same closest point. ~ Cùng các cột nên cùng điểm gần nhất.
+? `summary(lm(y ~ x - 1))` shows $R^2=0.998$. What do you make of it? ~ `summary(lm(y ~ x - 1))` cho $R^2=0.998$. Bạn hiểu sao?
++ little, it is measured from 0 ~ chẳng nói lên mấy, nó được đo từ 0 :: Without an intercept the baseline is 0 and not $\bar y$. Large values of $y$ then give a large $R^2$ for free. ~ Không có hệ số chặn thì mốc so sánh là 0 chứ không phải $\bar y$. Khi đó $y$ lớn là tự nhiên $R^2$ lớn.
+- the model is nearly perfect ~ mô hình gần như hoàn hảo :: Compare the residual standard error with the spread of $y$ before you say that. ~ So sai số chuẩn phần dư với độ phân tán của $y$ đã rồi hãy nói.
+- 99.8% of the points lie on the line ~ 99.8% số điểm nằm trên đường :: $R^2$ never counts points. ~ $R^2$ không bao giờ đếm điểm.
+
+# s3-code
+? `TukeyHSD` prints for B-A the interval from 1.49 to 6.51. What do you conclude? ~ `TukeyHSD` in cho B-A khoảng từ 1.49 tới 6.51. Bạn kết luận gì?
++ A and B differ ~ A và B khác nhau :: 0 isn't inside, so “no difference” is ruled out. ~ 0 không nằm trong đó, nên loại được khả năng “không khác”.
+- A and B don't differ ~ A và B không khác nhau :: That would need 0 inside the interval. ~ Vậy thì 0 phải nằm trong khoảng.
+- B is between 1.49 and 6.51 times as large ~ B lớn gấp từ 1.49 tới 6.51 lần :: The interval is for a difference, not for a ratio. ~ Khoảng này nói về hiệu, không phải tỉ số.
+? 4 groups, 6 pairs, 12 residual df, $\alpha=0.05$. Which line gives the Bonferroni cutoff? ~ 4 nhóm, 6 cặp, 12 df phần dư, $\alpha=0.05$. Dòng nào cho ngưỡng Bonferroni?
++ `qt(1 - 0.05/12, 12)` ~ = :: Two sides times 6 pairs is 12, and 12 is also the df. ~ Hai phía nhân 6 cặp là 12, và df cũng là 12.
+- `qt(1 - 0.05/6, 12)` ~ = :: The second side is missing. ~ Thiếu mất một phía.
+- `qtukey(1 - 0.05/12, 4, 12)` ~ = :: Tukey needs no division, it already covers all pairs. ~ Tukey không cần chia, nó đã tính cho mọi cặp.
+
+# s8-code
+? Why is the coefficient doubled in `2 * coef(g)[-1]`? ~ Vì sao phải nhân đôi hệ số trong `2 * coef(g)[-1]`?
++ low to high is two units ~ từ thấp lên cao là hai đơn vị :: A coefficient is the change per unit, and from $-1$ to $+1$ there are two. ~ Hệ số là mức thay đổi mỗi đơn vị, mà từ $-1$ tới $+1$ có hai đơn vị.
+- every run was made twice ~ mỗi lần chạy được làm hai lần :: The 2 is there with or without replicates. ~ Có lặp lại hay không thì vẫn có số 2 đó.
+- a test has two sides ~ kiểm định có hai phía :: No test is involved here. ~ Ở đây chưa có kiểm định nào.
+? You enter the temperature as 160 and 180 instead of $-1$ and $1$. What is `2 * coef(g)` now? ~ Bạn nhập nhiệt độ là 160 và 180 thay cho $-1$ và $1$. Giờ `2 * coef(g)` là gì?
++ no longer the effect ~ không còn là hiệu ứng nữa :: The coefficient is now per degree, and there are 20 of them between the levels. ~ Hệ số giờ tính theo từng độ, mà giữa hai mức có 20 độ.
+- still the same effects ~ vẫn là các hiệu ứng đó :: Only the coding $-1$, $1$ makes “twice the coefficient” right. ~ Chỉ khi ghi là $-1$, $1$ thì “hai lần hệ số” mới đúng.
+- an error message ~ một thông báo lỗi :: R fits it without any complaint. That's what makes it dangerous. ~ R vẫn fit bình thường, không báo gì. Vì vậy mới nguy hiểm.

@@ -33,6 +33,7 @@ Latin square | hình vuông Latin | Every letter appears once in each row and on
 BIBD | thiết kế khối không đầy đủ cân bằng | Blocks are too small for all treatments, but every pair of treatments meets equally often. | Block quá nhỏ để chứa mọi treatment, nhưng cặp treatment nào cũng gặp nhau số lần bằng nhau. | s7-balance | -
 Main effect | hiệu ứng chính | The average change in $y$ when one factor goes from low to high. | Mức thay đổi trung bình của $y$ khi một yếu tố đi từ thấp lên cao. | s8-cube | main effects?
 Half-normal plot | đồ thị nửa chuẩn | Effects sorted by size. Pure noise lies on a line, real effects stick out. | Các hiệu ứng xếp theo độ lớn. Nhiễu nằm trên một đường, hiệu ứng thật lệch hẳn ra. | s8-halfn | half-normal plots?
+Q–Q plot | đồ thị Q–Q | Your sorted values against those of a perfect normal sample. On a line means: normal. | Các giá trị đã xếp của bạn so với một mẫu chuẩn hoàn hảo. Nằm trên đường thẳng nghĩa là chuẩn. | reg-qq | Q–Q plots?|Q–Q
 Alias | hiệu ứng trùng (alias) | Two effects that are estimated by the same column. You see only their sum. | Hai hiệu ứng được ước lượng bằng cùng một cột. Bạn chỉ thấy tổng của chúng. | s9-alias | alias(?:es|ed)?
 Defining relation | quan hệ định nghĩa | The word that equals $I$, for example $I=ABCD$. All aliases follow from it. | Từ bằng $I$, ví dụ $I=ABCD$. Mọi alias đều suy ra từ nó. | s9-words | defining relations?
 Resolution | độ phân giải | The length of the shortest word in the defining relation. Longer is better. | Độ dài của từ ngắn nhất trong quan hệ định nghĩa. Càng dài càng tốt. | s9-res | resolution
@@ -42,6 +43,7 @@ Variance component | thành phần phương sai | The part of the noise that com
 Elimination | phép khử | Subtract multiples of one row from the others until a staircase appears. | Trừ bội số của một dòng khỏi các dòng khác cho tới khi thành bậc thang. | m1-elim | -
 Pivot | phần tử trụ (pivot) | The first nonzero number of a row in the staircase form. | Số khác 0 đầu tiên của một dòng trong dạng bậc thang. | m1-elim | pivots?
 Free variable | ẩn tự do | An unknown whose column has no pivot. You may choose its value. | Ẩn mà cột của nó không có pivot. Bạn được tự chọn giá trị. | m1-free | free variables?
+RREF | dạng bậc thang rút gọn | Reduced row echelon form: every pivot is 1 and stands alone in its column. | Mọi pivot bằng 1 và đứng một mình trong cột của nó. | m1-elim | RREF
 Linear combination | tổ hợp tuyến tính | Stretch some vectors, then add them. | Kéo giãn vài vector rồi cộng lại. | la-mix | linear combinations?
 Span | không gian sinh (span) | Everything you can reach by mixing the given vectors. | Mọi nơi tới được khi trộn các vector đã cho. | la-mix | span
 Linearly independent | độc lập tuyến tính | No vector of the set is a mix of the others. | Không vector nào là hỗn hợp của các vector còn lại. | la-collapse | (?:linearly )?independent
@@ -62,7 +64,7 @@ Eigenvalue | trị riêng | The stretch factor of an eigenvector. | Hệ số k�
 Characteristic polynomial | đa thức đặc trưng | $\det(A-\lambda I)$. Its roots are the eigenvalues. | $\det(A-\lambda I)$. Các nghiệm của nó là trị riêng. | m7-find | characteristic polynomials?
 Diagonalizable | chéo hóa được | There are enough eigenvectors for a basis, so $A=PDP^{-1}$. | Có đủ vector riêng để làm cơ sở, nên $A=PDP^{-1}$. | m7-diag | diagonalizable
 Multiplicity | số bội | How often an eigenvalue is a root, or how many independent eigenvectors it has. | Một trị riêng là nghiệm bao nhiêu lần, hoặc có bao nhiêu vector riêng độc lập. | m7-fail | multiplicit(?:y|ies)
-Singular value | giá trị kỳ dị | How much $A$ stretches along one of its main directions. | $A$ kéo giãn bao nhiêu theo một trong các hướng chính của nó. | m7-svd | singular values?
+Singular value | giá trị suy biến | How much $A$ stretches along one of its main directions. | $A$ kéo giãn bao nhiêu theo một trong các hướng chính của nó. | m7-svd | singular values?
 Projection | hình chiếu | The closest point on a line or plane. The leftover is perpendicular. | Điểm gần nhất trên đường thẳng hoặc mặt phẳng. Phần dư vuông góc với nó. | la-projline | projections?
 Normal equations | phương trình chuẩn | $X^TX\,\hat{\boldsymbol\beta}=X^T\mathbf y$. They say: the leftover is perpendicular to every column. | $X^TX\,\hat{\boldsymbol\beta}=X^T\mathbf y$. Ý nghĩa: phần dư vuông góc với mọi cột. | la-normaleq | normal equations?
 Orthonormal | trực chuẩn | Perpendicular to each other, and every length is 1. | Vuông góc với nhau, và độ dài nào cũng bằng 1. | m8-ortho | orthonormal
@@ -133,7 +135,7 @@ Gradient | gradient | The direction in which the cost grows fastest. We walk the
 Learning rate | tốc độ học | How long each step is. Too large and it jumps out of the valley. | Độ dài mỗi bước. Quá lớn thì nhảy ra khỏi thung lũng. | ml-gd | learning rates?
 Convex | lồi | Shaped like a bowl: there is no false valley. | Có dạng cái bát: không có thung lũng giả. | c7-diff | convex
 Overfitting | quá khớp | The model learned the accidents of the training data. | Mô hình đã học cả những ngẫu nhiên của dữ liệu huấn luyện. | ml-overfit | overfit(?:ting|s)?
-Bias | độ chệch | The error of a model that is too stiff. | Sai số của mô hình quá cứng. | ml-overfit | bias(?!, for)
+Bias | độ chệch | The error of a model that is too stiff. | Sai số của mô hình quá cứng. | ml-overfit | bias(?!, for|, whatever| $|\.$)
 Penalty | hình phạt | An extra cost for large coefficients. | Chi phí thêm cho các hệ số lớn. | ml-ridge | penalt(?:y|ies)
 Odds | tỷ số odds | Chance of yes divided by chance of no. | Khả năng “có” chia cho khả năng “không”. | ml-logit | odds
 Threshold | ngưỡng | From this probability on, you say yes. | Từ xác suất này trở lên thì bạn nói có. | ml-threshold | thresholds?

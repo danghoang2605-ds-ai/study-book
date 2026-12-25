@@ -144,10 +144,16 @@ c12-cnn | \text{output size}=n-f+1 | Filter of size $f$ without padding. | Bộ 
 d5-idea | P(1)\ \land\ \forall k\,\big(P(k)\to P(k+1)\big)\ \Rightarrow\ \forall n\,P(n) | Induction: first domino, and each one knocks over the next. | Quy nạp: quân đầu tiên đổ, và quân nào cũng làm đổ quân kế tiếp.
 d5-strong | P(1),\dots,P(k)\ \Rightarrow\ P(k+1) | Strong induction: use all earlier cases. | Quy nạp mạnh: dùng mọi trường hợp trước đó.
 // ---- code: between backticks, ⏎ starts a new line, no spaces around |
+s1-code | `g = smf.ols("y ~ x", d).fit()⏎print(g.summary())⏎sm.stats.anova_lm(g)` | Python: the same regression, and its ANOVA table. | Python: cũng hồi quy đó, kèm bảng ANOVA.
 reg-ls | `fit <- lm(y ~ x)⏎summary(fit)⏎confint(fit)` | R: slope table, $R^2$, F test, and intervals. | R: bảng độ dốc, $R^2$, kiểm định F và khoảng tin cậy.
 s3-f | `anova(lm(y ~ factor(trt)))` | R: one-way ANOVA. Without `factor` the numbers 1, 2, 3 become a slope. | R: ANOVA một yếu tố. Thiếu `factor` thì các số 1, 2, 3 bị hiểu là độ dốc.
+s3-code | `TukeyHSD(aov(y ~ factor(trt)))⏎pairwise_tukeyhsd(d["y"], d["trt"])` | Which groups differ? The first line is R, the second Python. | Nhóm nào khác nhau? Dòng đầu là R, dòng hai là Python.
 s4-table | `anova(lm(y ~ factor(block) + factor(trt)))` | R: randomized blocks. Block goes first. | R: khối ngẫu nhiên. Khối đứng trước.
 s5-table | `anova(lm(y ~ factor(A) * factor(B)))` | R: two factors with their interaction. | R: hai yếu tố kèm tương tác.
+s6-table | `anova(lm(y ~ factor(row) + factor(col) + trt))` | R: Latin square. In Python write `C(row)` for `factor(row)`. | R: hình vuông Latin. Trong Python viết `C(row)` thay cho `factor(row)`.
+s7-adj | `anova(lm(y ~ factor(block) + factor(trt)))` | R: BIBD. The block must stand first. | R: BIBD. Block bắt buộc đứng trước.
+s8-code | `g <- lm(y ~ A * B * C)⏎eff <- 2 * coef(g)[-1]` | R: all effects of a two-level design, factors coded $-1$ and $1$. | R: mọi hiệu ứng của thiết kế hai mức, yếu tố ghi là $-1$ và $1$.
+s8-code | `g = smf.ols("y ~ A * B * C", d).fit()⏎eff = 2 * g.params.iloc[1:]` | The same in Python. | Cũng vậy trong Python.
 s10-f | `m <- aggregate(y ~ trt + pot, d, mean)⏎anova(lm(y ~ trt, m))` | R: subsampling. First one mean per pot, then a one-way ANOVA. | R: subsampling. Lấy trung bình từng chậu trước, rồi ANOVA một yếu tố.
 py-names | `b = a.copy()` | An independent list. With `b = a` both names share one list. | Một danh sách độc lập. Với `b = a` thì hai tên dùng chung một danh sách.
 py-control | `total = 0⏎for v in values:⏎    total += v` | Start, update, use. The start stands **before** the loop. | Khởi tạo, cập nhật, dùng. Dòng khởi tạo đứng **trước** vòng lặp.

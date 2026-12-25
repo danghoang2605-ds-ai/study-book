@@ -80,7 +80,7 @@ rng.normal(14, 4, 5)    # 5 random days
 
 ## p2-sim | Too hard to compute? Play the game many times | Khó tính quá? Chơi thử thật nhiều lần
 How likely is at least one six in four rolls? Let the computer play 10,000 games and count.
-~ Tung bốn lần, khả năng có ít nhất một mặt sáu là bao nhiêu? Cho máy chơi 10.000 ván rồi đếm.
+~ Tung bốn lần, khả năng có ít nhất một mặt sáu là bao nhiêu? Cho máy chơi 10,000 ván rồi đếm.
 ```
 rng = np.random.default_rng(1)
 rolls = rng.integers(1, 7, size=(10000, 4))
@@ -367,7 +367,7 @@ Which two customers are alike? You need a number for how far apart two **rows** 
 - cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
 ~ cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
 - Far apart, but pointing almost the same way.
-~ Cách xa, nhưng chỉ gần như cùng hướng.
+~ Cách xa nhau, nhưng gần như cùng hướng.
 >h Which one? ~ Chọn cái nào?
 | You want | Take |
 | large differences to count a lot | Euclid |

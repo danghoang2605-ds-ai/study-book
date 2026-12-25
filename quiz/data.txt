@@ -349,7 +349,7 @@ y = f(4)
 # ml-cost
 ? One day in the data is a huge outlier. Which cost lets it influence the model least? ~ Dữ liệu có một ngày ngoại lai rất lớn. Hàm chi phí nào ít bị nó ảnh hưởng nhất?
 + MAE ~ = :: The error counts once, not squared. ~ Sai số được tính một lần, không bình phương.
-- MSE ~ = :: An error of 100 counts 10,000. ~ Sai số 100 được tính thành 10.000.
+- MSE ~ = :: An error of 100 counts 10,000. ~ Sai số 100 được tính thành 10,000.
 - RMSE ~ = :: The root comes at the end. The minimum is at the same place as for MSE. ~ Căn chỉ lấy ở cuối. Điểm cực tiểu giống hệt MSE.
 ? MSE is 36 (minutes squared). What do you tell your boss? ~ MSE là 36 (phút bình phương). Bạn nói gì với sếp?
 + “We are typically off by about 6 minutes” ~ “Thường lệch khoảng 6 phút” :: RMSE $=\sqrt{36}$ has the unit of $y$. ~ RMSE $=\sqrt{36}$ có đơn vị của $y$.

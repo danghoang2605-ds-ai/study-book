@@ -197,6 +197,8 @@ $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ d
 ~ $H_0$, **giả thuyết không (null hypothesis)**, là câu nói nhàm chán rằng chẳng có gì xảy ra.
 - A large $p$ means you haven't shown an effect. It doesn't show there is none.
 ~ $p$ lớn nghĩa là bạn chưa chứng tỏ được có tác dụng. Nó không chứng tỏ là không có.
+- $\alpha$ is the rate of false alarms you accept, usually 5%. $t_{3,\,0.025}=3.18$ leaves 2.5% on each side of the curve with 3 df.
+~ $\alpha$ là tỉ lệ báo động giả bạn chấp nhận, thường là 5%. $t_{3,\,0.025}=3.18$ chừa lại 2.5% ở mỗi bên của đường cong 3 df.
 >h Worked example: the five points ~ Ví dụ tính tay: năm điểm
 #. $t=\frac{2.1}{0.252}=8.34$ on 3 df, $p=0.0036$
 ~ $t=\frac{2.1}{0.252}=8.34$ với 3 df, $p=0.0036$
@@ -258,8 +260,8 @@ $$\underbrace{\sum(y_i-\bar y)^2}_{\text{SST}}=\underbrace{\sum(\hat y_i-\bar y)
 ~ SST $=(-4)^2+(-3)^2+1^2+2^2+4^2=46$, SSE $=1.9$
 #. SSR $=46-1.9=44.1$, so $R^2=0.959$
 ~ SSR $=46-1.9=44.1$, nên $R^2=0.959$
-#. $F=\dfrac{44.1/1}{1.9/3}=69.6$
-~ $F=\dfrac{44.1/1}{1.9/3}=69.6$
+#. $F=\dfrac{44.1/1}{1.9/3}=69.6$ on 1 and 3 df, $p=0.0036$. Same $p$ as the $t$ test, because $8.345^2=69.6$.
+~ $F=\dfrac{44.1/1}{1.9/3}=69.6$ với 1 và 3 df, $p=0.0036$. Bằng đúng $p$ của kiểm định $t$, vì $8.345^2=69.6$.
 >v Why is there no mixed term? ~ Vì sao không có số hạng chéo?
 - Squaring $(\hat y_i-\bar y)+(y_i-\hat y_i)$ and summing also gives $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$.
 ~ Bình phương $(\hat y_i-\bar y)+(y_i-\hat y_i)$ rồi cộng lại còn sinh ra $2\sum(\hat y_i-\bar y)(y_i-\hat y_i)$.
@@ -326,8 +328,13 @@ $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
 ~ $(4,1)\to(5,1)$: 21 thành 23. Đó là độ dốc 2.
 - $(4,1)\to(5,2)$: both move, so it rises by $2+3=5$.
 ~ $(4,1)\to(5,2)$: cả hai cùng đổi nên tăng $2+3=5$.
->trap Two predictors that always move together (**multicollinearity**) can't be told apart. Their standard errors explode, while predictions stay fine. Watch for $\text{VIF}=1/(1-R_j^2)$ above 5 to 10.
-~ Hai biến luôn đi cùng nhau (**đa cộng tuyến, multicollinearity**) thì không tách được ảnh hưởng. Sai số chuẩn phình to, còn dự đoán vẫn ổn. Để ý $\text{VIF}=1/(1-R_j^2)$ trên 5 tới 10.
+>h Two predictors that say the same ~ Hai biến nói cùng một điều
+- If they always move together (**multicollinearity**), nobody can tell which one does the work. Standard errors explode, predictions stay fine.
+~ Nếu chúng luôn đi cùng nhau (**đa cộng tuyến, multicollinearity**) thì không ai biết biến nào thật sự có tác dụng. Sai số chuẩn phình to, còn dự đoán vẫn ổn.
+- Check $\text{VIF}_j=\frac1{1-R_j^2}$, where $R_j^2$ tells how well the other predictors explain $x_j$. Above 5 to 10 is trouble.
+~ Xem $\text{VIF}_j=\frac1{1-R_j^2}$, trong đó $R_j^2$ cho biết các biến kia giải thích $x_j$ tốt tới đâu. Trên 5 tới 10 là có vấn đề.
+>trap “$x_1$ raises $y$ by 2” is half a sentence. Say what stays fixed, because the 2 changes as soon as you add or drop another predictor.
+~ “$x_1$ làm $y$ tăng 2” mới là nửa câu. Phải nói biến nào giữ nguyên, vì thêm hay bớt một biến khác là con số 2 đổi ngay.
 @fig curve {v:{g:6},ctl:[['g','group shift',-8,8,.5]],o:{x:[0,10],y:[-6,18],xl:'x',yl:'y',f:[(x,v)=>x<=5?3+x-v.g*0:NaN,(x,v)=>x>=4?3+x-v.g:NaN,(x,v)=>{const P=SCENES.curve.sp(v),[a,b]=line1(P.map(q=>[q[0],q[1]]));return a+b*x}],c:[0,1,2],d:['','','6 6'],dots:v=>SCENES.curve.sp(v)},eq:v=>{const[a,b]=line1(SCENES.curve.sp(v).map(q=>[q[0],q[1]]));return R`\text{group ignored: slope }\gd{${n(b)}}\qquad\text{inside each group: slope }1`}}
 
 ## s1-prac | Practice | Luyện tập
@@ -376,7 +383,7 @@ Three seed types, four fields. Learn these words once, every later unit uses the
 - A **treatment** is what a unit receives. With two factors: seed S2 **and** much water.
 ~ **Treatment** là thứ mà một đơn vị nhận. Có hai yếu tố thì là một tổ hợp: hạt S2 **và** nhiều nước.
 >h Which one is the experimental unit? ~ Đâu là đơn vị thí nghiệm?
->q What did the lottery hand out treatments to? ~ Bốc thăm chia treatment cho ai? | whole classes ~ cả lớp :: the class, students are only measurements in it ~ là lớp, học sinh chỉ là số đo bên trong | single students ~ từng học sinh :: the student ~ là học sinh
+>q Who drew a treatment in the lottery? ~ Ai được bốc thăm treatment? | whole classes ~ cả lớp :: the class, students are only measurements in it ~ là lớp, học sinh chỉ là số đo bên trong | single students ~ từng học sinh :: the student ~ là học sinh
 >h Worked example: a baker ~ Ví dụ: một thợ làm bánh
 Two flours, three oven temperatures. She bakes all combinations every day, for 4 days, one loaf each.
 ~ Hai loại bột, ba mức nhiệt. Ngày nào cũng nướng đủ mọi tổ hợp, trong 4 ngày, mỗi tổ hợp một ổ.
@@ -611,10 +618,14 @@ $$y_{ij}=\eta+\tau_i+\varepsilon_{ij},\qquad \hat\eta=\bar y_{\cdot\cdot},\quad 
 | $\eta$ | overall level |
 | $\tau_i$ | effect of treatment $i$, with $\sum\tau_i=0$ |
 | $\bar y_{i\cdot}$ | mean of group $i$, a dot means averaged |
+| $\varepsilon_{ij}$ | noise: independent, $N(0,\sigma^2)$ |
+| $r_{ij}$ | residual, the value minus its group mean |
 ~| Ký hiệu | Nghĩa |
 ~|  | mức chung |
 ~|  | hiệu ứng của treatment $i$, với $\sum\tau_i=0$ |
 ~|  | trung bình nhóm $i$, dấu chấm nghĩa là đã lấy trung bình |
+~|  | nhiễu: độc lập, $N(0,\sigma^2)$ |
+~|  | phần dư, tức giá trị trừ trung bình nhóm |
 $$F=\frac{\sum n_i\hat\tau_i^2\,/\,(k-1)}{\sum\sum r_{ij}^2\,/\,(N-k)}=\frac{\text{MSTr (between)}}{\text{MSE (inside)}}$$
 >h Worked example: the picture ~ Ví dụ tính tay: đúng cái hình
 | Group | Values | Mean | $\hat\tau$ |
@@ -703,6 +714,8 @@ $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}}$$
 ~| Cách | Bác bỏ nếu $\lvert t\rvert$ vượt | Dùng khi |
 ~|  |  | ít so sánh, định sẵn trước |
 ~|  |  | so mọi cặp |
+- $q$ comes from a table (**studentized range**): read it at $k$ groups and $N-k$ df.
+~ $q$ tra trong bảng **studentized range**: ở dòng cột ứng với $k$ nhóm và $N-k$ df.
 >h Worked example: means 5, 9, 7, MSE = 1, 6 df, $n=3$ ~ Ví dụ tính tay: trung bình 5, 9, 7, MSE = 1, 6 df, $n=3$
 #. bottom of $t$: $\sqrt{\frac13+\frac13}=0.816$
 ~ mẫu số của $t$: $\sqrt{\frac13+\frac13}=0.816$
@@ -733,11 +746,11 @@ The $F$ test makes three promises about the errors. Plot residuals against group
 ~ Kiểm định $F$ dựa vào ba giả định về sai số. Vẽ phần dư theo trung bình nhóm để xem có đúng không.
 | Assumption | If it fails | How bad? |
 | **independent** | standard errors are wrong, no repair later | worst |
-| **equal variance** | one ruler doesn't fit all groups | bad with unequal $n_i$ |
+| **equal variance** | one $\hat\sigma$ can't describe all groups | bad with unequal $n_i$ |
 | **normal** | averages are nearly normal anyway | mild |
 ~| Giả định | Nếu sai | Nặng cỡ nào? |
 ~| **độc lập** | standard error sai, sau đó không sửa được | nặng nhất |
-~| **phương sai bằng nhau** | một thước đo không vừa mọi nhóm | tệ khi $n_i$ khác nhau |
+~| **phương sai bằng nhau** | một $\hat\sigma$ không tả nổi mọi nhóm | tệ khi $n_i$ khác nhau |
 ~| **chuẩn** | trung bình thì đằng nào cũng gần chuẩn | nhẹ |
 >h Worked example: the groups in the picture ~ Ví dụ tính tay: ba nhóm trong hình
 | Group | Mean | sd | sd / mean | sd of $\log y$ |
@@ -810,6 +823,8 @@ $$y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij}$$
 ~| Block |  |  |  |
 ~| Treatment |  |  |  |
 ~| Phần dư |  | phần còn lại |  |
+- “Write down the model” also means the rules: $\sum\alpha_i=\sum\tau_j=0$, and the $\varepsilon_{ij}$ are independent $N(0,\sigma^2)$.
+~ Đề bảo “viết mô hình” thì ghi luôn điều kiện: $\sum\alpha_i=\sum\tau_j=0$, và các $\varepsilon_{ij}$ độc lập, $N(0,\sigma^2)$.
 - $\alpha_i$ belongs to block $i$, $\tau_j$ to treatment $j$. Each estimate is “own mean minus grand mean”.
 ~ $\alpha_i$ là của block $i$, $\tau_j$ của treatment $j$. Ước lượng nào cũng là “trung bình của nó trừ trung bình chung”.
 >h Worked example: means 21.25, 25.5, 23, overall 23.25 ~ Ví dụ tính tay: trung bình 21.25, 25.5, 23, chung 23.25
@@ -830,6 +845,19 @@ $$y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij}$$
 ~| không có |  |  |
 - Same data, but now you'd find nothing.
 ~ Vẫn dữ liệu đó, vậy mà giờ chẳng thấy gì.
+>h Which seeds differ? ~ Hạt nào khác hạt nào?
+- Tukey again, now with $b$ values behind each mean: HSD $=q_{3,6}\,\hat\sigma/\sqrt b=4.34\cdot0.687/\sqrt4=1.49$.
+~ Lại dùng Tukey, giờ mỗi trung bình có $b$ giá trị: HSD $=q_{3,6}\,\hat\sigma/\sqrt b=4.34\cdot0.687/\sqrt4=1.49$.
+- 21.25, 23 and 25.5 are all farther apart than that, so all three differ.
+~ 21.25, 23 và 25.5 đều cách nhau xa hơn thế, nên cả ba khác nhau.
+>h In R and Python ~ Trong R và Python
+```
+# R
+anova(lm(y ~ factor(block) + factor(trt)))
+# Python
+g = smf.ols("y ~ C(block) + C(trt)", d).fit()
+sm.stats.anova_lm(g)
+```
 >h What it assumes ~ Giả định gì
 - Block and treatment effects add up. A seed that's only good on wet fields shows up as large residuals.
 ~ Hiệu ứng block và treatment cộng vào nhau. Hạt nào chỉ tốt trên ruộng ướt sẽ lộ ra ở phần dư lớn.
@@ -928,8 +956,8 @@ $$\hat\omega_{ij}=\text{cell mean}-\underbrace{(\text{row}+\text{column}-\text{g
 >h Always test $A\times B$ first ~ Luôn kiểm định $A\times B$ trước
 >q Is $A\times B$ significant? ~ $A\times B$ có ý nghĩa không? | yes ~ có :: compare cells, one level of $A$ at a time ~ so từng ô, mỗi lần một mức của $A$ | no ~ không :: test $A$ and $B$, compare their means ~ kiểm định $A$ và $B$, so trung bình của chúng
 >v The full model ~ Mô hình đầy đủ
-- $y_{ijl}=\eta+\alpha_i+\beta_j+\omega_{ij}+\varepsilon_{ijl}$ with **main effects** $\alpha_i$, $\beta_j$, interaction $\omega_{ij}$ and replicates $l=1,\dots,n$. All effects add up to 0 over each index.
-~ $y_{ijl}=\eta+\alpha_i+\beta_j+\omega_{ij}+\varepsilon_{ijl}$ với **hiệu ứng chính** $\alpha_i$, $\beta_j$, interaction $\omega_{ij}$ và lần lặp $l=1,\dots,n$. Hiệu ứng nào cũng cộng lại bằng 0 theo từng chỉ số.
+- $y_{ijl}=\eta+\alpha_i+\beta_j+\omega_{ij}+\varepsilon_{ijl}$ with **main effects** $\alpha_i$, $\beta_j$, interaction $\omega_{ij}$ and replicates $l=1,\dots,n$. All effects add up to 0 over each index, and the $\varepsilon_{ijl}$ are independent $N(0,\sigma^2)$.
+~ $y_{ijl}=\eta+\alpha_i+\beta_j+\omega_{ij}+\varepsilon_{ijl}$ với **hiệu ứng chính** $\alpha_i$, $\beta_j$, interaction $\omega_{ij}$ và lần lặp $l=1,\dots,n$. Hiệu ứng nào cũng cộng lại bằng 0 theo từng chỉ số, và các $\varepsilon_{ijl}$ độc lập, $N(0,\sigma^2)$.
 >trap A main effect of 0 can hide two strong opposite effects. Look at the picture before you say “no effect”.
 ~ Hiệu ứng chính bằng 0 có thể giấu hai hiệu ứng mạnh ngược nhau. Nhìn hình trước khi nói “không có tác dụng”.
 @fig inter
@@ -973,6 +1001,16 @@ $I$ levels of $A$, $J$ levels of $B$, $n$ values per cell:
 ~|  |  |  |
 - Interaction $F=9.09$: bolt or mandrel matters for P&O and hardly at all for C&W.
 ~ Interaction có $F=9.09$: bulông hay mandrel thì quan trọng với P&O, còn với C&W gần như không.
+>h In R and Python ~ Trong R và Python
+```
+# R
+anova(lm(y ~ factor(A) * factor(B)))
+# Python
+g = smf.ols("y ~ C(A) * C(B)", d).fit()
+sm.stats.anova_lm(g)
+```
+- `A * B` is short for `A + B + A:B`. To compare the levels of $A$ with Tukey, $nJ$ values are behind each mean: HSD $=q\,\hat\sigma/\sqrt{nJ}$.
+~ `A * B` viết tắt cho `A + B + A:B`. Muốn so các mức của $A$ bằng Tukey thì mỗi trung bình có $nJ$ giá trị: HSD $=q\,\hat\sigma/\sqrt{nJ}$.
 >v Three factors ~ Ba yếu tố
 - Seven terms: $A$, $B$, $C$, three pairs and $A\times B\times C$. With 2, 3, 4 levels and $n=2$ (48 values): $1+2+3+2+3+6+6+24=47$.
 ~ Bảy số hạng: $A$, $B$, $C$, ba cặp và $A\times B\times C$. Với 2, 3, 4 mức và $n=2$ (48 giá trị): $1+2+3+2+3+6+6+24=47$.

@@ -37,6 +37,7 @@ Two nuisances at once, say days and drivers. Put days in the rows, drivers in th
 ## s6-table | Three sums of squares of the same kind | Ba tổng bình phương cùng một kiểu
 Each value is overall level + row + column + letter + noise. Rows, columns and letters all get the same kind of SS.
 ~ Mỗi giá trị là mức chung + dòng + cột + chữ + nhiễu. Dòng, cột và chữ đều có SS cùng một kiểu.
+$$y_{ijl}=\eta+\alpha_i+\beta_j+\tau_l+\varepsilon_{ijl}$$
 | Source | df | SS |
 | Rows | $k-1$ | $k\sum(\text{row mean}-\bar y)^2$ |
 | Columns | $k-1$ | $k\sum(\text{column mean}-\bar y)^2$ |
@@ -49,6 +50,8 @@ Each value is overall level + row + column + letter + noise. Rows, columns and l
 ~| Phần dư |  | phần còn lại |
 - Your question is answered by the **letters** row: $F$ on $k-1$ and $(k-1)(k-2)$ df.
 ~ Câu hỏi của bạn nằm ở dòng **chữ**: $F$ với $k-1$ và $(k-1)(k-2)$ df.
+- Rules of the model: row, column and letter effects each add up to 0, the noise is independent $N(0,\sigma^2)$, and nothing interacts.
+~ Điều kiện của mô hình: hiệu ứng dòng, cột và chữ, loại nào cũng cộng lại bằng 0, nhiễu độc lập $N(0,\sigma^2)$, và không có tương tác.
 >h Worked example: letters in the picture ~ Ví dụ tính tay: các chữ trong hình
 #. A stands in the cells 18, 20, 19, 21, mean 19.5. The others: 23.5, 23, 26.5
 ~ A nằm ở các ô 18, 20, 19, 21, trung bình 19.5. Còn lại: 23.5, 23, 26.5
@@ -60,9 +63,19 @@ Each value is overall level + row + column + letter + noise. Rows, columns and l
 $$r=y-\text{row}-\text{col}-\text{letter}+2\,\bar y$$
 - Each of the three means contains the grand mean, and only one copy belongs in the prediction. So two come back.
 ~ Cả ba trung bình đều chứa trung bình chung, mà dự đoán chỉ cần một. Nên trả lại hai.
+>h In R and Python ~ Trong R và Python
+```
+# R
+anova(lm(y ~ factor(row) + factor(col) + trt))
+# Python
+f = "y ~ C(row) + C(col) + C(trt)"
+sm.stats.anova_lm(smf.ols(f, d).fit())
+```
+- Which letters differ? HSD $=q\,\hat\sigma/\sqrt k$ with $(k-1)(k-2)$ df. For a Graeco-Latin square add `+ greek`.
+~ Chữ nào khác nhau? HSD $=q\,\hat\sigma/\sqrt k$ với $(k-1)(k-2)$ df. Với hình vuông Graeco-Latin thì thêm `+ greek`.
 >v Why $k^2$ values and not $k^3$? ~ Vì sao $k^2$ giá trị chứ không phải $k^3$?
-- $y_{ijl}=\eta+\alpha_i+\beta_j+\tau_l+\varepsilon_{ijl}$, but the square fixes $l$ once you know row $i$ and column $j$. Only $(i,j,l)\in S$ was run.
-~ $y_{ijl}=\eta+\alpha_i+\beta_j+\tau_l+\varepsilon_{ijl}$, nhưng biết dòng $i$ và cột $j$ là hình vuông đã định sẵn $l$. Chỉ $(i,j,l)\in S$ được chạy.
+- $y_{ijl}$ has three indices, but the square fixes $l$ once you know row $i$ and column $j$. Only $(i,j,l)\in S$ was run.
+~ $y_{ijl}$ có ba chỉ số, nhưng biết dòng $i$ và cột $j$ là hình vuông đã định sẵn $l$. Chỉ $(i,j,l)\in S$ được chạy.
 - df: $(k^2-1)-3(k-1)=(k-1)(k-2)$
 ~ df: $(k^2-1)-3(k-1)=(k-1)(k-2)$
 >trap Letter means come from all over the square. Mark the cells of one letter before you add.
@@ -190,6 +203,8 @@ $$bk=rt,\qquad r(k-1)=\lambda(t-1)$$
 Raw means are unfair when one tea only met the generous judges. So subtract what its blocks give anyway.
 ~ Trung bình thô không công bằng nếu một loại trà chỉ gặp giám khảo dễ tính. Vậy hãy trừ đi phần mà block của nó vốn đã cho.
 $$Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k}{\lambda t}\,Q_j$$
+- The model is the one of the RCBD, $y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij}$, but only some pairs $(i,j)$ were run.
+~ Mô hình giống RCBD, $y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij}$, chỉ là một số cặp $(i,j)$ không được chạy.
 - $Q_j$ is the **adjusted treatment total**. The block effect is in both parts, so it cancels.
 ~ $Q_j$ là **tổng treatment đã hiệu chỉnh (adjusted treatment total)**. Hiệu ứng block có ở cả hai phần nên triệt tiêu.
 >h Worked example: $t=4$, $k=2$, $\lambda=1$, factor $\frac{k}{\lambda t}=\frac12$ ~ Ví dụ tính tay: $t=4$, $k=2$, $\lambda=1$, hệ số $\frac{k}{\lambda t}=\frac12$
@@ -207,8 +222,10 @@ $$Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k
 ~ kiểm tra: $\sum Q_j=0$ ✓
 #. SSTrt(adj) $=\frac{k}{\lambda t}\sum Q_j^2=\frac12\cdot72.5=36.25$
 ~ SSTrt(adj) $=\frac{k}{\lambda t}\sum Q_j^2=\frac12\cdot72.5=36.25$
-#. $F=11.15$ on 3 and $bk-b-t+1=3$ df
-~ $F=11.15$ với 3 và $bk-b-t+1=3$ df
+#. SSE $=3.25$ on $bk-b-t+1=3$ df, so MSE $=1.083$
+~ SSE $=3.25$ với $bk-b-t+1=3$ df, nên MSE $=1.083$
+#. $F=\dfrac{36.25/3}{1.083}=11.15$ on 3 and 3 df, $p=0.039$
+~ $F=\dfrac{36.25/3}{1.083}=11.15$ với 3 và 3 df, $p=0.039$
 >h Why “adjusted”? ~ Vì sao gọi là “adjusted”?
 - Blocks and treatments overlap here. Blocks go first and take all they can, treatments get what they explain **on top**.
 ~ Ở đây block và treatment chồng lên nhau. Block đi trước, lấy hết phần có thể, treatment chỉ được phần giải thích **thêm**.
@@ -219,8 +236,16 @@ $$Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k
 ~ Tổng của $j$ chứa $r\tau_j$. Các trung bình block chứa $\frac1k\big(r\tau_j+\lambda\sum_{i\ne j}\tau_i\big)$, và $\sum_{i\ne j}\tau_i=-\tau_j$.
 - The difference is $\frac{\tau_j}k\big(r(k-1)+\lambda\big)=\frac{\lambda t}k\tau_j$. Turn the factor around to get $\tau_j$.
 ~ Hiệu là $\frac{\tau_j}k\big(r(k-1)+\lambda\big)=\frac{\lambda t}k\tau_j$. Đảo hệ số lại là ra $\tau_j$.
->trap In R the block goes **first**: `lm(y ~ factor(block) + factor(trt))`. `anova` adjusts each row for the rows above it.
-~ Trong R, block viết **trước**: `lm(y ~ factor(block) + factor(trt))`. `anova` hiệu chỉnh mỗi dòng theo các dòng phía trên.
+>h In R and Python ~ Trong R và Python
+```
+# R
+anova(lm(y ~ factor(block) + factor(trt)))
+# Python
+g = smf.ols("y ~ C(block) + C(trt)", d).fit()
+sm.stats.anova_lm(g, typ=1)
+```
+>trap The block goes **first** in the formula. `anova` adjusts each row only for the rows above it, so the other order tests the unfair raw means.
+~ Trong công thức, block viết **trước**. `anova` chỉ hiệu chỉnh mỗi dòng theo các dòng phía trên, nên viết ngược lại là kiểm định trung bình thô không công bằng.
 @fig tables {o:{Y:[[10,13,'',''],[12,'',17,''],[11,'','',15],['',18,22,''],['',16,'',19],['','',21,23]],t:(v)=>{const Y=[[10,13,'',''],[12,'',17,''],[11,'','',15],['',18,22,''],['',16,'',19],['','',21,23]],k=Math.round(v.k);return[{title:'tasting scores',head:['block','A','B','C','D','mean'],rows:Y.map((r,i)=>[i+1,...r,(r.filter(x=>x!=='').reduce((a,b)=>a+b,0)/2).toFixed(1)]),w:[6.5,5,5,5,5,6.5],hl:(i,j)=>Y[i][k]===''?null:j===k+1?'b':j===5?'o':null,dim:i=>Y[i][k]===''}]}},v:{k:2},ctl:[['k','tea',0,3,1,['A','B','C','D']]],eq:(v,o)=>{const k=Math.round(v.k),B=o.Y.filter(r=>r[k]!==''),T=B.reduce((s,r)=>s+r[k],0),M=B.map(r=>r.filter(x=>x!=='').reduce((a,b)=>a+b,0)/2),m=M.reduce((a,b)=>a+b,0),c='ABCD'[k];return lines([R`\text{raw mean of ${c}}=${n(T/3)}`,R`Q_${c}=\bl{${T}}-\og{(${M.map(n).join('+')})}=${n(T-m)}`,R`\hat\tau_${c}=\tfrac24\,Q_${c}=\gd{${n((T-m)/2)}}`])}}
 @ok Math.round(v.k)===3 ;; {k:3}
 >g By raw means tea C wins (20 against 19 for D). Which tea wins after the adjustment?
@@ -359,8 +384,8 @@ One run per corner leaves no residual, so no $F$ test. But most effects are pure
 >h Worked example: where does $A=23$ go? ~ Ví dụ tính tay: vẽ $A=23$ ở đâu?
 - Largest of $I=7$, so rank $i=7$: $0.5+0.5\cdot\frac{6.5}7=0.964$
 ~ Lớn nhất trong $I=7$, nên hạng $i=7$: $0.5+0.5\cdot\frac{6.5}7=0.964$
-- `qnorm(0.964)` is 1.80, so the point is $(1.80,\,23)$
-~ `qnorm(0.964)` là 1.80, nên điểm là $(1.80,\,23)$
+- $\Phi^{-1}(0.964)=1.80$, in R `qnorm(0.964)`. So the point is $(1.80,\,23)$.
+~ $\Phi^{-1}(0.964)=1.80$, trong R là `qnorm(0.964)`. Vậy điểm là $(1.80,\,23)$.
 $$\left(\Phi^{-1}\!\left(0.5+0.5\,\tfrac{i-0.5}{I}\right),\ |\hat\theta|_{(i)}\right)$$
 >h Three habits of nature ~ Ba thói quen của tự nhiên
 | Name | Says |
@@ -469,6 +494,11 @@ $$\text{estimate}=AB+CD$$
 ~| $AB$ và $CD$ | cái nào cũng có thể: lập luận, hoặc chạy thêm |
 - That's an assumption, so say it in the report.
 ~ Đó là giả định, nên phải ghi rõ trong báo cáo.
+>h What the software does ~ Phần mềm làm gì
+- Put both $AB$ and $CD$ into the model, and R prints `NA` for the second one: that column is already there.
+~ Cho cả $AB$ và $CD$ vào mô hình thì R in `NA` cho cái thứ hai: cột đó đã có rồi.
+- Python gives each of them half of the sum. Those two numbers mean nothing on their own.
+~ Python chia đôi tổng cho hai cái. Đứng riêng thì hai con số đó vô nghĩa.
 >h Why a fraction makes sense ~ Vì sao chạy một phần lại hợp lý
 - 7 factors need 128 runs. They'd estimate 7 main effects, 21 two-factor interactions and **99** higher ones, almost all zero.
 ~ 7 yếu tố cần 128 lần chạy. Chúng ước lượng 7 hiệu ứng chính, 21 interaction hai yếu tố và **99** cái bậc cao hơn, gần như đều bằng 0.
@@ -548,7 +578,7 @@ $$I=ABD=ACE=BCDE$$
 #. Take the highest resolution.
 ~ Lấy resolution cao nhất.
 #. Still a tie? Take the one with the fewest shortest words (**minimum aberration**).
-~ Vẫn hòa? Lấy cái có ít từ ngắn nhất nhất (**minimum aberration**).
+~ Vẫn hòa? Lấy cái mà số từ ngắn nhất là ít nhất (**minimum aberration**).
 >h A free gift: projection ~ Quà tặng: phép chiếu
 - Any $R-1$ factors form a complete design. In the picture, look at the 4 runs from above, the front or the side: always a full square.
 ~ $R-1$ yếu tố bất kỳ tạo thành một thiết kế đầy đủ. Trong hình, nhìn 4 lần chạy từ trên, trước hay bên: luôn thấy hình vuông đủ.
@@ -567,11 +597,11 @@ $AB+CD$ came out large. Which one is it? Think first, it's free: does heredity f
 | Trouble | Remedy | Extra runs |
 | main effects mixed with two-factor interactions | **fold over** all columns | as many again |
 | one factor matters most | fold over its column | as many again |
-| one pair, like $AB+CD$ | a few **optimal** runs, $\lvert X^TX\rvert$ large | 1 to 4 |
+| one pair, like $AB+CD$ | a few **D-optimal** runs, which make $\lvert X^TX\rvert$ as large as possible | 1 to 4 |
 ~| Rắc rối | Cách chữa | Chạy thêm |
 ~| hiệu ứng chính trộn với interaction hai yếu tố | **fold over** mọi cột | gấp đôi |
 ~| một yếu tố quan trọng nhất | fold over cột của nó | gấp đôi |
-~| một cặp, như $AB+CD$ | vài lần chạy **tối ưu**, $\lvert X^TX\rvert$ lớn | 1 tới 4 |
+~| một cặp, như $AB+CD$ | vài lần chạy **D-optimal**, làm $\lvert X^TX\rvert$ lớn nhất có thể | 1 tới 4 |
 - Fold over means: repeat the design with the signs reversed.
 ~ Fold over nghĩa là chạy lại thiết kế với dấu đảo ngược.
 >h Worked example: $I=ABD$ ~ Ví dụ tính tay: $I=ABD$
@@ -626,13 +656,15 @@ The pot gets the fertilizer, but you measure the plants in it. That's **subsampl
 ~ Chậu nhận phân bón, nhưng bạn đo từng cây trong chậu. Đó là **subsampling**, và có hai loại may rủi.
 $$y_{ijk}=\mu+\tau_i+\epsilon_{ij}+\eta_{ijk}$$
 | Symbol | Meaning |
-| $\tau_i$ | effect of treatment $i$ |
+| $\mu+\tau_i$ | mean of treatment $i$, with $\sum\tau_i=0$ |
 | $\epsilon_{ij}\sim N(0,\sigma_\epsilon^2)$ | luck of pot $j$, the **experimental** error |
 | $\eta_{ijk}\sim N(0,\sigma_\eta^2)$ | luck of plant $k$, the **observational** error |
 ~| Ký hiệu | Nghĩa |
-~|  | hiệu ứng của treatment $i$ |
+~|  | trung bình của treatment $i$, với $\sum\tau_i=0$ |
 ~|  | may rủi của chậu $j$, sai số **thí nghiệm** |
 ~|  | may rủi của cây $k$, sai số **quan sát** |
+- Every $\epsilon$ and every $\eta$ is drawn independently of all others.
+~ Mọi $\epsilon$ và $\eta$ đều được rút độc lập với nhau.
 >h Worked example: one pot ~ Ví dụ tính tay: một chậu
 #. the fertilizer gives 20 on average
 ~ phân bón cho trung bình 20
@@ -687,6 +719,10 @@ $$F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\text{ on }t-1,\ t(r-1)
 #>           Df Sum Sq Mean Sq F value Pr(>F)
 #> feed       1     96      96    10.7  0.031
 #> Residuals  4     36       9
+# Python
+m = (fish.groupby(["feed", "tank"])["y"]
+         .mean().reset_index())
+sm.stats.anova_lm(smf.ols("y ~ feed", m).fit())
 ```
 >h Worked example: the output has a pot row **and** a trt × pot row ~ Ví dụ: kết quả có cả dòng pot **và** dòng trt × pot
 Pot 1 of A and pot 1 of B have nothing in common, so the two rows are really one. Stem growth, 3 temperatures, 3 pots, 4 plants:
@@ -742,7 +778,7 @@ Most lost points come from starting the wrong analysis. Ask these questions in t
 ~| 4 loại dầu gội, ai cũng thử cả bốn | RCBD, mỗi người là một block |
 ~| 4 loại dầu gội, ai cũng chỉ kịp thử hai | BIBD |
 ~| mỗi loại thức ăn 3 bể, mỗi bể cân 10 con cá | subsampling, bể là đơn vị |
-~| 6 yếu tố, cao hoặc thấp, 16 lần chạy | giai thừa một phần, $2^{6-2}$ |
+~| 6 yếu tố, cao hoặc thấp, 16 lần chạy | fractional factorial, $2^{6-2}$ |
 >h Reading a problem ~ Cách đọc đề
 #. Underline what the **lottery** assigned. That's the experimental unit.
 ~ Gạch chân thứ được **bốc thăm**. Đó là đơn vị thí nghiệm.

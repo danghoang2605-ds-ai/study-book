@@ -214,7 +214,7 @@
 # d4-mod
 ? $-17\bmod5=$ ?
 + $3$ :: $-17=5\cdot(-4)+3$. The remainder is never negative. ~ $-17=5\cdot(-4)+3$. Số dư không bao giờ âm.
-- $-2$ :: $-17=5\cdot(-3)-2$ has a negative rest, so it isn't the remainder. ~ $-17=5\cdot(-3)-2$ có phần dư âm nên không phải số dư.
+- $-2$ :: $-17=5\cdot(-3)-2$ leaves $-2$, but a remainder is never negative. ~ $-17=5\cdot(-3)-2$ để lại $-2$, mà số dư không bao giờ âm.
 - $2$ :: That is $17\bmod5$. The sign matters. ~ Đó là $17\bmod5$. Dấu có ảnh hưởng.
 =! (-17)%5==3
 ? The last digit of $7\cdot13\cdot29$ is ~ Chữ số cuối của $7\cdot13\cdot29$ là
@@ -332,7 +332,7 @@
 - the term number $k$ ~ số hạng thứ $k$ :: That one is already inside the old sum. ~ Số hạng đó đã nằm trong tổng cũ.
 
 # d5-strong
-? The step uses $P(k-2)$. How many base cases do you need at least? ~ Bước quy nạp dùng $P(k-2)$ để suy ra $P(k+1)$. Cần ít nhất bao nhiêu trường hợp cơ sở?
+? To prove $P(k+1)$ the step uses $P(k-2)$. How many base cases do you need at least? ~ Bước quy nạp dùng $P(k-2)$ để suy ra $P(k+1)$. Cần ít nhất bao nhiêu trường hợp cơ sở?
 + $3$ :: From $k+1$ you go back by 3 places, so three starting cases must be checked. ~ Từ $k+1$ lùi 3 bước, nên phải kiểm tra ba trường hợp đầu.
 - $1$ :: Then the second and third case would point to cases before the start. ~ Khi đó trường hợp thứ hai và thứ ba trỏ về trước điểm bắt đầu.
 - $2$ :: $k-2$ is three places before $k+1$, not two. ~ $k-2$ đứng trước $k+1$ ba bước, không phải hai.
@@ -442,7 +442,7 @@ def f(n):
 =! abs(.4*.5-.2)<1e-12
 
 # d7-bayes
-? A disease has 1% prevalence. The test finds 90% of the ill and gives 10% false alarms. A positive result means illness with about ~ Một bệnh có tỷ lệ 1%. Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10%. Kết quả dương tính nghĩa là bệnh với xác suất khoảng
+? 1% of all people have a disease. The test finds 90% of the ill and gives 10% false alarms. A positive result means illness with about ~ Một bệnh có tỷ lệ 1%. Xét nghiệm tìm ra 90% người bệnh và báo nhầm 10%. Kết quả dương tính nghĩa là bệnh với xác suất khoảng
 + $8\%$ :: Of 1000 people: 9 real, 99 false. $9/108$. ~ Trong 1000 người: 9 thật, 99 nhầm. $9/108$.
 - $90\%$ :: That is $P(+\mid\text{ill})$, the other direction. ~ Đó là $P(+\mid\text{bệnh})$, chiều ngược lại.
 - $50\%$ :: That would need equally many real and false positives. ~ Điều đó cần số dương tính thật và giả bằng nhau.

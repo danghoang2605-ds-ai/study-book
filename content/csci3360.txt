@@ -57,7 +57,7 @@ $$R^2=1-\frac{\text{MSE of the model}}{\text{MSE of the baseline}}=1-\frac{2.8}{
 ~|  | chẳng hơn gì trung bình |
 ~| âm | tệ hơn cả trung bình, có thể gặp trên dữ liệu mới |
 >h What kind of problem is it? ~ Đây là loại bài toán nào?
->q What is $y$? ~ $y$ là gì? | a number ~ là số :: regression ~ regression | a class ~ là lớp :: classification ~ classification | no ~ không có :: unsupervised, e.g. clustering ~ unsupervised, ví dụ clustering
+>q What is $y$? ~ $y$ là gì? | a number ~ là số :: regression ~ regression | a class ~ là lớp :: classification ~ classification | there is no $y$ ~ không có $y$ :: unsupervised, e.g. clustering ~ unsupervised, ví dụ clustering
 >trap 0.963 was measured on the rows the model learned from. Expect less on new ones.
 ~ 0.963 được đo trên chính các dòng mô hình đã học. Trên dòng mới sẽ thấp hơn.
 @fig reg {o:{pts:[[1,52],[2,60],[3,61],[4,70],[5,77]],x:[0,6],y:[40,90],xl:'\\text{hours}',yl:'\\text{score}',sq:0,b0:[30,70,1],b1:[-2,10,.5]},v:{b0:64,b1:0}}

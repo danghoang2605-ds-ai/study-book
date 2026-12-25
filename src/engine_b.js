@@ -48,8 +48,9 @@ const lay=r=>{fit(r);spread(r);const F=[...r.querySelectorAll('.fl')].map(f=>{co
 const units=bs=>{const g=[[]];for(const b of bs){if('h v trap tip'.split(' ').includes(b[0]))g.push([]);g.at(-1).push(b)}return[blocks(g[0]),g.slice(1).map((x,i)=>{const[k,a,v]=x[0],o=`style="order:${10+i}"`;return k==='v'?`<details class="un pf" ${o}><summary><span>${T(inl(a),v&&inl(v))}</span></summary>${blocks(x)}</details>`:`<div ${o} class="un${/^Worked example/.test(a)?' ex':k==='h'?'':' nb0'}">${blocks(x)}</div>`})]};
 const spread=r=>{const E=(r.matches('section.two')?[r]:[...r.querySelectorAll('section.two')]).filter(e=>e.clientWidth);if(!E.length||getComputedStyle(E[0].firstChild).display==='contents')return;
  const J=E.map(e=>{const t=e.querySelector('.tl_'),f=e.querySelector('.fs_'),[p,q]=e.querySelectorAll('.mc'),u=[...e.querySelectorAll('.un')].sort((a,b)=>a.style.order-b.style.order),H=x=>x.offsetHeight+22,h=u.map(H),n=h.length,F=f?f.offsetHeight+22:0;let a=0;for(const x of t.children)if(!x.classList.contains('un'))a+=H(x);
-  /* the first k blocks stay beside the figure, the others share two columns below it */
-  let best=[0,0],m=1e9;for(let k=0;k<=(f?n:0);k++){for(let z=0;z<1<<n-k;z++){let x=0,y=0,c=0,R=0;for(let i=k;i<n;i++)if(z>>i-k&1){y+=h[i];R++}else{x+=h[i];c+=R}const w=Math.max(a,F)+Math.max(x,y)+Math.abs(x-y)*.3+Math.max(0,a-F)*.25+Math.max(0,F-a)*.4+c*45;if(w<m){m=w;best=[k,z]}}a+=h[k]||0}
+  /* the first k blocks stay beside the figure, the others share two columns below it.
+     Reading order: down the left column and then down the right one, or every block starts no higher than the one before it */
+  let best=[0,0],m=1e9;for(let k=0;k<=(f?n:0);k++){for(let z=0;z<1<<n-k;z++){let x=0,y=0,c=0,R=0,l=z&1?1e9:0,o=1;for(let i=k;i<n;i++){const r=z>>i-k&1,t=r?y:x;if(t<l-2)o=0;l=t;if(r){y+=h[i];R++}else{x+=h[i];c+=R}}const w=Math.max(a,F)+Math.max(x,y)+Math.abs(x-y)*.3+Math.max(0,a-F)*.25+Math.max(0,F-a)*.4+(c?o?c*15:1e5:0);if(w<m){m=w;best=[k,z]}}a+=h[k]||0}
   return[t,p,q,u,best,f,F]});
  for(const[t,p,q,u,[k,z],f,F]of J){u.forEach((x,i)=>(i<k?t:z>>i-k&1?q:p).append(x));p.parentNode.hidden=k===u.length;if(f)f.style.top=Math.min(74,innerHeight-F-6)+'px'}};
 const mathOnly=s=>/^\s*\$[^$]+\$\s*$/.test(s)?` aria-label="${plain(s)}"`:'';
@@ -71,7 +72,7 @@ const wireQ=(e,o={})=>{const k=e.dataset.q,q=askOf(k);let first=true;e.querySele
 /* a problem with numbers to type or answers to choose */
 const hit=(a,s)=>{const v=a[2],A=Math.abs(v),tol=v&&A<.1?A*.02+1e-4:Math.max(.0051,A*(a[3]||.004));return nums(s).some(z=>Math.abs(z-v)<=tol)};
 const wireP=(b,q,done)=>{const ins=[...b.querySelectorAll('.fill input')],chk=()=>{const a=ins.every(x=>x.parentNode.className==='yes'),o=!q.o||b.querySelector('.os .yes');if(a&&o&&!b.classList.contains('solved')){b.classList.add('solved');done?.()}};
- ins.forEach((x,k)=>{x.oninput=()=>{const y=hit(q.a[k],x.value);x.parentNode.className=y?'yes':'';x.removeAttribute('aria-invalid');chk()};x.onblur=()=>{if(x.value&&x.parentNode.className!=='yes'){x.parentNode.className='no';x.setAttribute('aria-invalid','true')}}});
+ ins.forEach((x,k)=>{x.oninput=()=>{const y=hit(q.a[k],x.value);x.parentNode.className=y?'yes':'';x.removeAttribute('aria-invalid');chk()};x.onblur=()=>{if(x.value&&x.parentNode.className!=='yes'){x.parentNode.className='no';x.setAttribute('aria-invalid','true')}};x.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();x.onblur();if(x.parentNode.className==='yes')ins.slice(k+1).find(z=>!z.value)?.focus()}});
  b.querySelector('.os')?.addEventListener('click',z=>{const t=z.target.closest('[data-j]');if(!t)return;t.className=q.o[t.dataset.j][2]?'yes':'no';chk()})};
 /* ---- a star and a note for every lesson ---- */
 const STAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.800l2.200 4.600 5 .7-3.600 3.500.9 5-4.500-2.400-4.500 2.400.9-5L2.800 8.100l5-.7z"/></svg>',PEN='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 16.500l.8-3.600L13.500 3.700l2.800 2.800-9.200 9.200zM11.700 5.500l2.800 2.800"/></svg>';

@@ -116,6 +116,7 @@ $$E(\text{test error})=\text{bias}^2+\text{variance}+\sigma^2$$
 ## ml-ridge | Ridge shrinks, Lasso can switch off | Ridge thu nhỏ, Lasso có thể tắt hẳn
 Least squares can give huge, jumpy coefficients. Add a price for size, and they calm down.
 ~ Bình phương tối thiểu có thể cho hệ số rất to và thất thường. Bắt trả giá cho độ lớn thì chúng dịu lại.
+$$\text{Ridge: SSE}+\lambda\sum b_j^2\qquad\text{Lasso: SSE}+\lambda\sum|b_j|$$
 - We accept a little bias and get much less variance.
 ~ Ta chấp nhận một ít bias để giảm nhiều variance.
 | | Ridge | Lasso |
@@ -381,8 +382,8 @@ $$\Sigma\mathbf v=\lambda\mathbf v$$
 >h Loadings and scores ~ Loadings và scores
 - **Loadings** are the entries of $\mathbf v$: $(0.7,\,0.7)$ is “the average of both”, $(0.7,\,-0.7)$ “the difference”.
 ~ **Loadings** là các thành phần của $\mathbf v$: $(0.7,\,0.7)$ là “trung bình hai cột”, $(0.7,\,-0.7)$ là “hiệu”.
-- **Scores** are the new coordinates $Z\mathbf v_1,Z\mathbf v_2$ of the rows. Plot the first two to see a wide table in one picture.
-~ **Scores** là tọa độ mới $Z\mathbf v_1,Z\mathbf v_2$ của các dòng. Vẽ hai cái đầu là thấy cả bảng nhiều cột trong một hình.
+- **Scores** are the new coordinates of the rows: $Z\mathbf v_1$, $Z\mathbf v_2$, where $Z$ is the centered and scaled table. Plot these two to see a wide table in one picture.
+~ **Scores** là tọa độ mới của các dòng: $Z\mathbf v_1$, $Z\mathbf v_2$, với $Z$ là bảng đã trừ trung bình và chia độ lệch chuẩn. Vẽ hai cái đầu là thấy cả bảng nhiều cột trong một hình.
 - Scores are uncorrelated, which also cures multicollinearity.
 ~ Các scores không tương quan với nhau, nên cũng chữa được đa cộng tuyến.
 >h Worked example: two columns with $r=0.8$ ~ Ví dụ tính tay: hai cột có $r=0.8$

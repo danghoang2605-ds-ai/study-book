@@ -38,6 +38,7 @@ async def main():
         # practice
         await go('math3300/practice');await pg.select_option('#skill','inv');q1=await pg.inner_text('.ses .pq');await pg.click('.nx .bt');q2=await pg.inner_text('.ses .pq');ok('new numbers',q1!=q2)
         ok('a wrong number is not accepted',await ev("()=>{const I=[...document.querySelectorAll('.ses input')];I.forEach(x=>{x.value='77.7';x.dispatchEvent(new Event('input',{bubbles:true}))});return!document.querySelector('.ses .solved')}"))
+        await pg.click('.nx .bt');await pg.locator('.ses .fill input').last.click();await pg.keyboard.type('77.7');await pg.keyboard.press('Enter');ok('Enter marks a wrong number',await pg.locator('.ses .fill input').last.get_attribute('aria-invalid')=='true')
         # mixed test
         await go('csci2610/test');await pg.click('#none');await pg.click('#ts .bt');ok('a test needs a chapter',await ev("!!document.querySelector('#ts')"));await pg.check('[name=ch][value="3"]');await pg.click('#ts .bt');await wait(300)
         L=await ev("[...document.querySelectorAll('.paper>li')].length");ok('ten questions',L==10);ok('only chapter 4',await ev("[...document.querySelectorAll('.paper .qz')].every(e=>COURSES.find(c=>c.id==='csci2610').ch[3].s.includes(e.dataset.q.split('#')[0]))"))

@@ -1,6 +1,6 @@
 ## la-sheet | The column space is a flat sheet | Không gian cột là một tấm phẳng
-Give every plant its own axis. All predictions a model can make then form a flat sheet through 0, the **column space** of $X$.
-~ Cho mỗi cây một trục riêng. Mọi dự đoán mà mô hình làm được sẽ tạo thành một tấm phẳng đi qua 0, gọi là **không gian cột** của $X$.
+Take three plants and give each one its own axis. All predictions a line can make then form a flat sheet through 0, the **column space** of $X$.
+~ Lấy ba cái cây, cho mỗi cây một trục riêng. Mọi dự đoán mà một đường thẳng làm được sẽ tạo thành một tấm phẳng đi qua 0, gọi là **không gian cột** của $X$.
 - The two columns are arrows: $\one=(1,1,1)$ and $\vx=(1,2,3)$. The sheet is their span.
 ~ Hai cột là hai mũi tên: $\one=(1,1,1)$ và $\vx=(1,2,3)$. Tấm phẳng là span của chúng.
 - $A\mathbf x=\mathbf b$ has a solution exactly when $\mathbf b$ lies on the sheet.
@@ -83,7 +83,7 @@ $\operatorname{Nul}(A)$ is everything $A$ sends to $\mathbf 0$. If there's more 
 ~ $x_2=0$, $x_3=1$: $(1,0,1)$
 - One basis vector per free variable: set it to 1, the others to 0.
 ~ Mỗi biến tự do cho một vector cơ sở: cho nó bằng 1, các biến khác bằng 0.
->trap $\operatorname{Nul}(A)$ holds inputs, as long as $A$ has columns. $\operatorname{Col}(A)$ holds outputs, as long as $A$ has rows.
+>trap $\operatorname{Nul}(A)$ holds inputs, with one entry per **column** of $A$. $\operatorname{Col}(A)$ holds outputs, with one entry per **row**.
 ~ $\operatorname{Nul}(A)$ chứa đầu vào, dài bằng số cột của $A$. $\operatorname{Col}(A)$ chứa đầu ra, dài bằng số dòng của $A$.
 @fig warp {v:{t:0,p:[1,2],q:[2,4],view:[1.6,2.2,11,8]},drag:[],ctl:[['t','before, after',0,1,.01]],eq:v=>R`A\begin{bmatrix}-2\\1\end{bmatrix}=\begin{bmatrix}1(-2)+2(1)\\2(-2)+4(1)\end{bmatrix}=\gd{\begin{bmatrix}0\\0\end{bmatrix}}`}
 @ok v.t>.99 ;; {t:1}
@@ -499,7 +499,7 @@ $$A\mathbf v_i=\sigma_i\mathbf u_i,\qquad A=U\Sigma V^T$$
 ! $A^5\mathbf x_0=3^5(2,1)+(-1)^5(2,-1)=(486,243)-(2,-1)=(484,244)$. No matrix product was needed.
 ~ $A^5\mathbf x_0=3^5(2,1)+(-1)^5(2,-1)=(486,243)-(2,-1)=(484,244)$. Không cần nhân ma trận lần nào.
 ?? $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ gives $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$. Find the singular values, and the share of $\sigma_1^2$ in the total.
-~ $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ cho $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$. Tìm các giá trị kỳ dị (singular values), và phần của $\sigma_1^2$ trong tổng.
+~ $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$ cho $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$. Tìm các giá trị suy biến (singular values), và phần của $\sigma_1^2$ trong tổng.
 = $\sigma_1=$ | 6.708 | sqrt(45)
 = $\sigma_2=$ | 2.236 | sqrt(5)
 = share of $\sigma_1^2$ ~ phần của $\sigma_1^2$ | 0.9 | 45/50
@@ -575,8 +575,8 @@ $$X^T(\vy-X\bh)=\mathbf 0\quad\Rightarrow\quad X^TX\,\bh=X^T\vy$$
 ~ $\bb=(1,0.5)$ và $\|\vr\|^2=1.5$. Không đường nào tốt hơn.
 
 ## la-normaleq | The normal equations of a regression are two lines | Phương trình chuẩn của hồi quy là hai đường thẳng
-For a straight line, the normal equations are just two equations in $b_0$ and $b_1$.
-~ Với đường thẳng, hệ phương trình chuẩn chỉ là hai phương trình theo $b_0$ và $b_1$.
+Least squares for a straight line comes down to two equations in $b_0$ and $b_1$, the **normal equations**.
+~ Bình phương tối thiểu cho đường thẳng rút lại còn hai phương trình theo $b_0$ và $b_1$, gọi là **hệ phương trình chuẩn (normal equations)**.
 $$N\,b_0+\Big(\sum x\Big)b_1=\sum y,\qquad \Big(\sum x\Big)b_0+\Big(\sum x^2\Big)b_1=\sum xy$$
 - First: the residuals add up to 0. Second: they're perpendicular to $x$.
 ~ Phương trình đầu: tổng phần dư bằng 0. Phương trình sau: phần dư vuông góc với $x$.

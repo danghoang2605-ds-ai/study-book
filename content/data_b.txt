@@ -2,14 +2,14 @@
 A crash prints a traceback. Read it from the bottom: the last line says what, the lines above say where.
 ~ Khi chương trình hỏng, Python in ra traceback. Đọc từ dưới lên: dòng cuối nói lỗi gì, các dòng trên nói ở đâu.
 | Error | Usually means |
-| `NameError` | a typing mistake, or a cell you skipped |
+| `NameError` | a typing mistake, a cell you skipped, or a missing `import` |
 | `TypeError` | wrong kind of value, such as text plus number |
 | `ValueError` | right kind, impossible value: `int("12a")` |
 | `KeyError` | this key or column name doesn't exist |
 | `IndexError` | position beyond the end of the list |
 | `AttributeError` | this object has no such method, often it is `None` |
 ~| Lỗi | Thường có nghĩa |
-~| `NameError` | gõ sai tên, hoặc chưa chạy ô đó |
+~| `NameError` | gõ sai tên, chưa chạy ô đó, hoặc quên `import` |
 ~| `TypeError` | sai loại giá trị, ví dụ chữ cộng số |
 ~| `ValueError` | đúng loại nhưng giá trị không hợp lệ: `int("12a")` |
 ~| `KeyError` | khóa hay tên cột này không tồn tại |
@@ -46,7 +46,7 @@ TypeError: unsupported operand type(s)
 ~ Kiểu cuối chỉ bắt được bằng ví dụ tự tính tay được: `assert mean([1, 2, 6]) == 3`.
 >trap `try: … except: pass` hides every error, even the ones you didn't expect. Catch only the one you know: `except ValueError:`.
 ~ `try: … except: pass` giấu mọi lỗi, kể cả lỗi bạn không ngờ tới. Chỉ bắt lỗi bạn biết: `except ValueError:`.
-@fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number and a text cannot be added'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
+@fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number plus a text'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
 
 ## r-py | R and Python: the same job in two languages | R và Python: cùng một việc bằng hai ngôn ngữ
 Your courses use both languages. The ideas are the same, only the words differ.
@@ -122,7 +122,7 @@ df.isna().sum()
 >h Something looks wrong ~ Trông có gì đó sai sai
 | You see | Reason | Fix |
 | one wide column | wrong separator | `sep=";"` |
-| numbers as `object` | decimal comma, a unit, or “n/a” | `decimal=","`, then clean |
+| numbers as `object` | decimal comma, a unit, or “n/a” | `decimal=","` and clean |
 | 04010 became 4010 | an ID was read as a number | `dtype={"zip": str}` |
 | `Ã©` in the text | wrong encoding | `encoding="utf-8"` or `"latin-1"` |
 ~| Bạn thấy | Lý do | Cách sửa |
@@ -404,14 +404,16 @@ $$\hat y_0\pm t^*\hat\sigma\sqrt{\;?+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
 - The extra 1: this person's own luck.
 ~ Số 1 thêm vào: may rủi của riêng người đó.
 >h Worked example: $x_0=3$ ~ Ví dụ tính tay: $x_0=3$
-#. $\bar x=3$, SSE $=14$ on 3 df: $\hat\sigma=2.16$, $t^*=3.18$.
-~ $\bar x=3$, SSE $=14$ với 3 df: $\hat\sigma=2.16$, $t^*=3.18$.
+#. $n=5$, $\bar x=3$, $S_{xx}=10$. SSE $=14$ on 3 df, so $\hat\sigma=\sqrt{14/3}=2.16$.
+~ $n=5$, $\bar x=3$, $S_{xx}=10$. SSE $=14$ với 3 df, nên $\hat\sigma=\sqrt{14/3}=2.16$.
+#. $t^*$ is the 5% cutoff of the $t$ curve. For 3 df it's 3.18.
+~ $t^*$ là ngưỡng 5% của đường $t$. Với 3 df thì là 3.18.
 #. The mean: $64\pm3.18\cdot2.16\sqrt{0.2}=64\pm3.1$
 ~ Trung bình: $64\pm3.18\cdot2.16\sqrt{0.2}=64\pm3.1$
 #. One student: $64\pm3.18\cdot2.16\sqrt{1.2}=64\pm7.5$
 ~ Một sinh viên: $64\pm3.18\cdot2.16\sqrt{1.2}=64\pm7.5$
-- In R: `predict(m, new, interval = "prediction")`
-~ Trong R: `predict(m, new, interval = "prediction")`
+- R: `predict(g, new, interval = "prediction")`. Python: `g.get_prediction(new).summary_frame()`
+~ R: `predict(g, new, interval = "prediction")`. Python: `g.get_prediction(new).summary_frame()`
 >trap Stay inside your data. Nothing in it promises that the line goes on straight.
 ~ Đừng đi ra ngoài vùng dữ liệu. Không có gì đảm bảo đường vẫn thẳng ở đó.
 @fig curve {v:{c:1,x:3},ctl:[['x','$x_0$',0,8,.5],['c','copies of the 5 students',1,40,1]],o:(()=>{const se=(v,x,one)=>{const c=Math.round(v.c),d=5*c-2,s=Math.sqrt(14*c/d);return Tq(.975,d)*s*Math.sqrt(one+1/(5*c)+(x-3)**2/(10*c))},f=x=>46+6*x;return{se,x:[0,8.2],y:[30,110],xl:'\\text{hours}',yl:'\\text{score}',f:[f,(x,v)=>f(x)-se(v,x,0),(x,v)=>f(x)+se(v,x,0),(x,v)=>f(x)-se(v,x,1),(x,v)=>f(x)+se(v,x,1)],c:[3,0,0,1,1],w:[1.6,2.4,2.4,2.4,2.4],d:['','','','6 5','6 5'],under:(p,F,v)=>p.ln(F.P(v.x,f(v.x)-se(v,v.x,0)),F.P(v.x,f(v.x)+se(v,v.x,0)),BL,6,'',.6),dots:v=>[...[[1,52],[2,60],[3,61],[4,70],[5,77]].map(z=>[...z,3,7]),[v.x,f(v.x),2,8]]}})(),eq:(v,o)=>lines([R`\hat y_0=46+6\cdot${n(v.x)}=\gd{${n(46+6*v.x)}}`,R`\bl{\text{mean: }\pm${o.se(v,v.x,0).toFixed(1)}}\qquad\og{\text{new student: }\pm${o.se(v,v.x,1).toFixed(1)}}`])}
@@ -699,7 +701,7 @@ $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 
 ## c12-cnn | A CNN slides one small filter over the whole picture | CNN trượt một bộ lọc nhỏ trên cả bức ảnh
 A small photo has 40,000 pixels, so a single dense neuron would need 40,000 weights. A CNN slides one small **filter** over the picture and reuses it everywhere.
-~ Một tấm ảnh nhỏ có 40.000 điểm ảnh, nên một nơ-ron thường cần 40.000 trọng số. CNN thì trượt một **filter** nhỏ khắp ảnh và dùng lại nó ở mọi chỗ.
+~ Một tấm ảnh nhỏ có 40,000 điểm ảnh, nên một nơ-ron thường cần 40,000 trọng số. CNN thì trượt một **filter** nhỏ khắp ảnh và dùng lại nó ở mọi chỗ.
 >f **convolution**: multiply cell by cell, add up ~ **tích chập**: nhân từng ô rồi cộng | **feature map**: large where the pattern is ~ **feature map**: lớn ở nơi có mẫu | **pooling**: keep the largest of each $2\times2$ ~ **pooling**: giữ số lớn nhất mỗi ô $2\times2$ | dense layer decides ~ lớp dense quyết định
 >h What a filter sees ~ Filter nhìn thấy gì
 $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$

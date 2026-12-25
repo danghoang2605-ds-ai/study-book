@@ -49,7 +49,7 @@ You can redo a weak analysis tomorrow. You can't repair a weak design, so most o
 ## s5-ofat | One factor at a time stops at the wrong place | Thay từng yếu tố một sẽ dừng sai chỗ
 Find the best temperature, keep it, then find the best time. It feels careful, but it can stop at the wrong place.
 ~ Tìm nhiệt độ tốt nhất, giữ nguyên, rồi tìm thời gian tốt nhất. Nghe cẩn thận, nhưng có thể dừng sai chỗ.
->h Worked example: the runs in the picture ~ Ví dụ: các lần chạy trong hình
+>h Worked example: the four corners in the picture ~ Ví dụ: bốn góc trong hình
 | | short | long |
 | cool | 33 | 20 |
 | hot | 20 | **84** |
@@ -85,8 +85,8 @@ Two factors, four runs:
 @ok Math.round(v.m)===1&&Math.round(v.s)===3 ;; {m:1,s:3}
 >g Walk through both strategies with four runs each. Which one finds the good corner?
 ~ Đi qua cả hai chiến lược, mỗi cái bốn lần chạy. Cái nào tìm ra góc tốt?
->w The four corners: 33, 20, 20 and 84. Each change alone lowers the result, both together raise it. One factor at a time stops at 61 and never learns about the ridge.
-~ Bốn góc: 33, 20, 20 và 84. Mỗi thay đổi riêng lẻ làm giảm kết quả, cả hai cùng lúc thì tăng. Thay từng yếu tố dừng ở 61 và không bao giờ biết tới sống đồi.
+>w One factor at a time takes small steps here: 33, 40, 28, 61. Then each factor has had its turn and it stops, although the top is 90. The four corners give 33, 20, 20 and 84, so they show that both changes together help.
+~ Thay từng yếu tố ở đây đi các bước nhỏ: 33, 40, 28, 61. Rồi yếu tố nào cũng đã tới lượt nên nó dừng, dù đỉnh là 90. Bốn góc cho 33, 20, 20 và 84, nên cho thấy đổi cả hai cùng lúc mới có lợi.
 
 ## s8-disp | Hit the target with little variation: two analyses | Đúng đích và ít dao động: hai phân tích
 Sometimes best means **on target**, like a layer of exactly 14.5 micrometers. Then you care about the mean and about the spread.
@@ -205,3 +205,224 @@ $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigm
 >w Only if the pots don't differ at all, $\sigma_\epsilon^2=0$. In every other case more pots with fewer plants win.
 ~ Chỉ khi các chậu hoàn toàn không khác nhau, $\sigma_\epsilon^2=0$. Mọi trường hợp khác thì nhiều chậu với ít cây hơn sẽ thắng.
 
+## reg-qq | Q–Q plot: are the residuals normal? | Q–Q plot: phần dư có phân phối chuẩn không?
+A **Q–Q plot** compares your residuals with a perfect normal sample of the same size. If the points follow the line, the normal assumption is fine.
+~ **Q–Q plot** so phần dư của bạn với một mẫu chuẩn hoàn hảo cùng cỡ. Các điểm đi theo đường thẳng thì giả định phân phối chuẩn là ổn.
+| The points | The residuals are | Then |
+| follow the line | normal | go on |
+| leave it at both ends, like an S | heavy-tailed, too many far values | look for outliers |
+| make one bow | skewed to one side | try $\log y$ or $\sqrt y$ |
+| follow it, except one | fine, except one | check that run |
+~| Các điểm | Phần dư | Làm gì |
+~| đi theo đường thẳng | chuẩn | làm tiếp |
+~| rời đường ở cả hai đầu, như chữ S | đuôi dày, quá nhiều giá trị xa | tìm outlier |
+~| cong thành một cánh cung | lệch về một phía | thử $\log y$ hoặc $\sqrt y$ |
+~| đi theo, trừ một điểm | ổn, trừ một điểm | xem lại lần chạy đó |
+>h How it's made ~ Hình được vẽ thế nào
+#. Sort the residuals from small to large.
+~ Xếp phần dư từ nhỏ tới lớn.
+#. For rank $i$ of $n$, find where a normal curve would put it: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, in R `qnorm`.
+~ Với hạng $i$ trong $n$, tìm chỗ mà đường chuẩn sẽ đặt nó: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, trong R là `qnorm`.
+#. Plot your value against that one.
+~ Vẽ giá trị của bạn theo giá trị đó.
+>h Worked example: the five plants ~ Ví dụ tính tay: năm cái cây
+The residuals of $\hat y=0.7+2.1x$ are $0.2,\,-0.9,\,1,\,-0.1,\,-0.2$.
+~ Phần dư của $\hat y=0.7+2.1x$ là $0.2,\,-0.9,\,1,\,-0.1,\,-0.2$.
+| Rank | Yours | A normal curve says |
+| 1 | $-0.9$ | $\Phi^{-1}(0.1)=-1.28$ |
+| 2 | $-0.2$ | $\Phi^{-1}(0.3)=-0.52$ |
+| 3 | $-0.1$ | $0$ |
+| 4 | $0.2$ | $0.52$ |
+| 5 | $1$ | $1.28$ |
+~| Hạng | Của bạn | Đường chuẩn nói |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+- Both columns climb in step, so nothing looks wrong. Five points can't show much, though.
+~ Hai cột tăng cùng nhịp nên không thấy gì bất thường. Nhưng năm điểm thì cũng chẳng cho thấy được nhiều.
+>h In R and Python ~ Trong R và Python
+```
+# R
+qqnorm(resid(g)); qqline(resid(g))
+# Python
+sm.qqplot(g.resid, line="s")
+```
+>trap Don't panic over a few wiggles. Small samples always wiggle, and the normal assumption is the mildest of all. Only a clear pattern counts.
+~ Đừng hoảng vì vài chỗ nhấp nhô. Mẫu nhỏ lúc nào cũng nhấp nhô, và giả định chuẩn là giả định nhẹ nhất. Chỉ hình dạng rõ ràng mới đáng lo.
+@fig qq
+@ok near(v.k,1,.02) ;; {k:1}
+>g Which pattern shows too many far values on both sides?
+~ Kiểu nào cho thấy quá nhiều giá trị xa ở cả hai phía?
+>w The S shape. The left end lies below the line and the right end above it, so both tails reach farther than a normal curve would.
+~ Hình chữ S. Đầu trái nằm dưới đường, đầu phải nằm trên, nên cả hai đuôi vươn xa hơn đường chuẩn.
+
+## s1-code | One regression, in R and in Python | Một hồi quy, viết bằng R và bằng Python
+The homework of this course has R problems and Python problems. The steps are the same, only the names differ.
+~ Bài tập môn này có cả câu làm bằng R lẫn câu làm bằng Python. Các bước giống nhau, chỉ khác tên lệnh.
+| You want | R | Python |
+| read a file | `d <- read.table("a.txt", header=TRUE)` | `d = pd.read_csv("a.txt", sep=r"\s+")` |
+| fit | `g <- lm(y ~ x, d)` | `g = smf.ols("y ~ x", d).fit()` |
+| slopes, $R^2$, $F$ | `summary(g)` | `g.summary()` |
+| ANOVA table | `anova(g)` | `sm.stats.anova_lm(g)` |
+| intervals | `confint(g)` | `g.conf_int()` |
+| residuals, fit | `resid(g)`, `fitted(g)` | `g.resid`, `g.fittedvalues` |
+~| Bạn cần | R | Python |
+~| đọc file |  |  |
+~| fit |  |  |
+~| độ dốc, $R^2$, $F$ |  |  |
+~| bảng ANOVA |  |  |
+~| khoảng tin cậy |  |  |
+~| phần dư, giá trị fit |  |  |
+>h The five plants in R ~ Năm cái cây trong R
+```
+x <- c(1, 2, 3, 4, 5)
+y <- c(3, 4, 8, 9, 11)
+g <- lm(y ~ x)
+anova(g)
+#>           Df Sum Sq Mean Sq F value   Pr(>F)
+#> x          1   44.1  44.100  69.632 0.003608
+#> Residuals  3    1.9   0.633
+```
+>h The same in Python ~ Cũng vậy trong Python
+```
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+d = pd.DataFrame({"x": [1, 2, 3, 4, 5],
+                  "y": [3, 4, 8, 9, 11]})
+g = smf.ols("y ~ x", d).fit()
+sm.stats.anova_lm(g).round(4)
+#>           df sum_sq mean_sq       F PR(>F)
+#> x        1.0   44.1 44.1000 69.6316 0.0036
+#> Residual 3.0    1.9  0.6333     NaN    NaN
+```
+- Same numbers. The Python code in this course expects these three imports at the top.
+~ Cùng các con số. Code Python trong môn này coi như bạn đã có ba dòng import đó ở đầu.
+>h Small changes to the formula ~ Đổi công thức một chút
+| You write | It means |
+| `y ~ x - 1` | no intercept |
+| `sqrt(y) ~ x` | root of $y$, in Python `np.sqrt(y) ~ x` |
+| `y ~ factor(trt)` | groups, in Python `C(trt)` |
+~| Bạn viết | Nghĩa là |
+~|  | không có hệ số chặn |
+~|  | căn của $y$, trong Python là `np.sqrt(y) ~ x` |
+~|  | các nhóm, trong Python là `C(trt)` |
+>h Two plots after every fit ~ Fit xong thì vẽ hai hình
+```
+# R
+plot(fitted(g), resid(g)); abline(h = 0)
+qqnorm(resid(g)); qqline(resid(g))
+# Python
+plt.scatter(g.fittedvalues, g.resid)
+sm.qqplot(g.resid, line="s")
+```
+>trap `anova(g)` judges each predictor only after the rows above it, so the order in the formula matters. In `summary(g)` it doesn't.
+~ `anova(g)` chỉ xét mỗi biến sau các dòng phía trên nó, nên thứ tự trong công thức có ảnh hưởng. Trong `summary(g)` thì không.
+
+## s3-code | One-way layout in R and in Python | One-way layout bằng R và bằng Python
+Three steps: say that the treatment is a group, print the ANOVA table, ask Tukey who differs.
+~ Ba bước: nói rằng treatment là nhóm, in bảng ANOVA, rồi hỏi Tukey ai khác ai.
+>h In R ~ Trong R
+```
+y <- c(4, 6, 5, 9, 8, 10, 6, 8, 7)
+trt <- rep(c("A", "B", "C"), each = 3)
+g <- aov(y ~ factor(trt))
+summary(g)
+#>             Df Sum Sq Mean Sq F value Pr(>F)
+#> factor(trt)  2     24      12      12  0.008
+#> Residuals    6      6       1
+TukeyHSD(g)
+#>     diff     lwr    upr  p adj
+#> B-A    4  1.4948 6.5052 0.0065
+#> C-A    2 -0.5052 4.5052 0.1089
+#> C-B   -2 -4.5052 0.5052 0.1089
+```
+- B-A: 0 isn't between 1.49 and 6.51, so A and B differ. The other two intervals contain 0.
+~ B-A: 0 không nằm giữa 1.49 và 6.51, nên A và B khác nhau. Hai khoảng còn lại đều chứa 0.
+- `plot(TukeyHSD(g))` draws the three intervals.
+~ `plot(TukeyHSD(g))` vẽ ba khoảng đó.
+>h In Python ~ Trong Python
+```
+from statsmodels.stats.multicomp import (
+    pairwise_tukeyhsd)
+d = pd.DataFrame({"trt": list("AAABBBCCC"),
+                  "y": [4,6,5, 9,8,10, 6,8,7]})
+g = smf.ols("y ~ C(trt)", d).fit()
+sm.stats.anova_lm(g)
+print(pairwise_tukeyhsd(d["y"], d["trt"]))
+```
+- In the last column, `reject`, True means: these two groups differ.
+~ Cột cuối `reject` ghi True nghĩa là hai nhóm đó khác nhau.
+>h Cutoffs without a table ~ Lấy ngưỡng không cần tra bảng
+```
+# R
+qtukey(0.95, 3, 6)     #> 4.339
+qt(1 - 0.05/6, 6)      #> 3.287
+1 - pf(12, 2, 6)       #> 0.008
+# Python
+from scipy.stats import t, f, studentized_range
+studentized_range.ppf(0.95, 3, 6)
+t.ppf(1 - 0.05/6, 6)
+f.sf(12, 2, 6)
+```
+- In this order: $q$ for Tukey, $t$ for Bonferroni, the p-value of $F=12$.
+~ Theo thứ tự: $q$ của Tukey, $t$ của Bonferroni, p-value của $F=12$.
+- In `0.05/6` the 6 is $2k'$: two sides times 3 pairs. The other 6 is the df.
+~ Trong `0.05/6`, số 6 là $2k'$: hai phía nhân 3 cặp. Số 6 còn lại là df.
+>h Residuals by group ~ Phần dư theo từng nhóm
+- R: `boxplot(resid(g) ~ trt)`. Python: `sns.boxplot(x=d["trt"], y=g.resid)`.
+~ R: `boxplot(resid(g) ~ trt)`. Python: `sns.boxplot(x=d["trt"], y=g.resid)`.
+>trap `TukeyHSD` wants a model from `aov`. Give it one from `lm` and it stops with an error.
+~ `TukeyHSD` cần mô hình tạo bằng `aov`. Đưa mô hình của `lm` vào là nó báo lỗi rồi dừng.
+
+## s8-code | All effects of the cube in a few lines | Mọi hiệu ứng của khối lập phương trong vài dòng
+Code every factor as $-1$ and $+1$, fit all interactions, double the coefficients. That's the whole analysis.
+~ Ghi mỗi yếu tố thành $-1$ và $+1$, fit đủ mọi interaction, rồi nhân đôi hệ số. Phân tích chỉ có vậy.
+>h In R: the eight runs of the cube ~ Trong R: tám lần chạy của khối lập phương
+```
+A <- rep(c(-1, 1), 4)
+B <- rep(c(-1, -1, 1, 1), 2)
+C <- rep(c(-1, 1), each = 4)
+y <- c(60, 72, 54, 68, 52, 83, 45, 80)
+g <- lm(y ~ A * B * C)
+eff <- 2 * coef(g)[-1]
+#>    A    B    C  A:B  A:C  B:C A:B:C
+#> 23.0 -5.0  1.5  1.5 10.0  0.0   0.5
+```
+- `A * B * C` writes all seven terms, `[-1]` drops the intercept.
+~ `A * B * C` viết đủ bảy số hạng, `[-1]` bỏ hệ số chặn.
+>h The same in Python ~ Cũng vậy trong Python
+```
+A = np.tile([-1, 1], 4)
+B = np.tile([-1, -1, 1, 1], 2)
+C = np.repeat([-1, 1], 4)
+y = [60, 72, 54, 68, 52, 83, 45, 80]
+d = pd.DataFrame({"A": A, "B": B,
+                  "C": C, "y": y})
+g = smf.ols("y ~ A * B * C", d).fit()
+eff = 2 * g.params.iloc[1:]
+```
+>h The half-normal plot ~ Vẽ half-normal plot
+```
+# R
+s <- sort(abs(eff))
+q <- qnorm(0.5 + 0.5 * (1:7 - 0.5) / 7)
+plot(q, s); text(q, s, names(s), pos = 2)
+# Python
+from scipy.stats import norm
+s = eff.abs().sort_values()
+i = np.arange(1, 8)
+q = norm.ppf(0.5 + 0.5 * (i - 0.5) / 7)
+plt.scatter(q, s)
+```
+- 7 is the number of effects, $2^3-1$. With four factors it's 15.
+~ 7 là số hiệu ứng, $2^3-1$. Bốn yếu tố thì là 15.
+>h Interaction plots ~ Vẽ interaction plot
+- R: `interaction.plot(A, C, y)`, then `interaction.plot(C, A, y)`.
+~ R: `interaction.plot(A, C, y)`, rồi `interaction.plot(C, A, y)`.
+- Python: `interaction_plot(A, C, y)` from `statsmodels.graphics.factorplots`.
+~ Python: `interaction_plot(A, C, y)` lấy từ `statsmodels.graphics.factorplots`.
+>trap Keep the factors as plain numbers $-1$ and $1$. With `factor(A)` the coefficients are differences from the low level, and doubling them gives nonsense.
+~ Để các yếu tố là số $-1$ và $1$ bình thường. Viết `factor(A)` thì hệ số là chênh lệch so với mức thấp, nhân đôi lên là vô nghĩa.

@@ -1,14 +1,14 @@
 const COURSES=[
 {id:'stat4220',code:'STAT 4220',name:'Applied Experimental Designs',vi:'Thiết kế thí nghiệm',lead:['Compare like with like, let chance decide the rest, and ask one question every time: is the difference larger than the noise?','So sánh những thứ giống nhau, phần còn lại để may rủi quyết định, và luôn hỏi một câu: chênh lệch có lớn hơn nhiễu không?'],hero:{sc:'cube',v:{e:4},eq:null,ctl:[]},ch:[
-{n:0,t:['Linear algebra review','Ôn đại số tuyến tính'],d:['Only what this course uses. The full lessons are in MATH 3300, and progress is shared.','Chỉ phần môn này cần. Bài đầy đủ nằm ở MATH 3300, và tiến độ dùng chung.'],s:['la-dot','la-pyth','la-gram','la-inv','la-toomany','la-projsheet','la-normaleq']},
-{n:1,t:['Linear regression','Hồi quy tuyến tính'],s:['s1-model','reg-ls','st-df','reg-se','reg-t','reg-anova','reg-read','reg-pi','reg-resid','reg-mult','s1-prac']},
+{n:0,t:['Linear algebra review','Ôn đại số tuyến tính'],d:['Only what this course uses. The full lessons are in MATH 3300, and progress is shared.','Chỉ phần môn này cần. Bài đầy đủ nằm ở MATH 3300, và tiến độ dùng chung.'],s:['la-dot','la-pyth','la-rows','la-mult','la-gram','la-inv','la-sheet','la-toomany','la-projline','la-projsheet','la-normaleq']},
+{n:1,t:['Linear regression','Hồi quy tuyến tính'],s:['s1-model','reg-ls','st-df','reg-se','reg-t','reg-anova','reg-read','reg-pi','reg-resid','reg-qq','reg-mult','r-py','s1-code','s1-prac']},
 {n:2,t:['Principles of design','Nguyên tắc thiết kế'],s:['s2-words','s2-why','s2-rep','stat-perm','s2-block','s2-plan','s2-prac']},
-{n:3,t:['One-way layout','Bố trí một yếu tố'],s:['s3-model','s3-f','s3-multi','s3-check','s3-prac']},
+{n:3,t:['One-way layout','Bố trí một yếu tố'],s:['s3-model','s3-f','s3-multi','s3-check','s3-code','s3-prac']},
 {n:4,t:['Randomized blocks','Khối ngẫu nhiên'],s:['s4-table','s4-worth','s4-prac']},
 {n:5,t:['Two-way and multi-way layouts','Bố trí hai và nhiều yếu tố'],s:['s5-ofat','s5-inter','s5-table','s5-prac']},
 {n:6,t:['Latin squares','Hình vuông Latin'],s:['s6-latin','s6-table','s6-graeco','s6-prac']},
 {n:7,t:['Balanced incomplete blocks','Khối không đầy đủ cân bằng'],s:['s7-balance','s7-adj','s7-prac']},
-{n:8,t:['Two-level full factorials','Giai thừa đầy đủ hai mức'],s:['s8-cube','s8-int','s8-halfn','s8-disp','s8-block','s8-prac']},
+{n:8,t:['Two-level full factorials','Giai thừa đầy đủ hai mức'],s:['s8-cube','s8-int','s8-halfn','s8-code','s8-disp','s8-block','s8-prac']},
 {n:9,t:['Fractional factorials','Giai thừa một phần'],s:['s9-alias','s9-words','s9-res','s9-clear','s9-more','s9-prac']},
 {n:10,t:['Subsampling, and the map of designs','Subsampling, và bản đồ các thiết kế'],s:['s10-model','s10-f','s10-var','s10-map','s10-prac']}]},
 {id:'math3300',code:'MATH 3300',name:'Applied Linear Algebra',vi:'Đại số tuyến tính ứng dụng',lead:['Every question ends with one of two pictures: a grid that a matrix moves, or a point that falls straight down onto a sheet.','Mọi câu hỏi đều kết thúc bằng một trong hai hình: một tấm lưới bị ma trận dời đi, hoặc một điểm rơi thẳng xuống tấm phẳng.'],hero:{sc:'warp',v:{p:[2,1],q:[-.5,1.5],t:1,view:[.9,1.3,8,5.4]},from:{t:0},drag:[],eq:null,ctl:[]},ch:[
@@ -52,7 +52,7 @@ const COURSES=[
 {n:5,t:['Data manipulation and visualization','Xử lý và trực quan hóa dữ liệu'],s:['pd-group','pd-reshape','pd-merge','viz-choose','viz-hist','c5-prac']},
 {n:6,t:['Data and feature engineering','Dữ liệu và tạo đặc trưng'],s:['cl-leak','cl-missing','c6-scale','c6-cat','c6-imp','c6-prac']},
 {n:7,t:['Statistical learning','Học thống kê'],s:['c7-model','ml-overfit','c7-knn','ml-cv','c9-nb','c7-prac']},
-{n:8,t:['Linear regression','Hồi quy tuyến tính'],s:['reg-ls','st-df','reg-anova','reg-se','reg-t','reg-read','reg-pi','reg-mult','c8-cat','reg-resid','c7-diff','ml-gd','c8-select','ml-ridge','c8-prac']},
+{n:8,t:['Linear regression','Hồi quy tuyến tính'],s:['reg-ls','st-df','reg-anova','reg-se','reg-t','reg-read','reg-pi','reg-mult','c8-cat','reg-resid','reg-qq','c7-diff','ml-gd','c8-select','ml-ridge','c8-prac']},
 {n:9,t:['Logistic regression and trees','Hồi quy logistic và cây quyết định'],s:['ml-logit','c9-like','ml-threshold','c9-roc','c9-split','c9-ent','c9-prac']},
 {n:10,t:['KNN, forests, boosting','KNN, random forest, boosting'],s:['c10-dim','c10-bag','c10-boost','c10-prac']},
 {n:11,t:['Unsupervised learning','Học không giám sát'],s:['ml-km','ml-k','c11-hier','c11-dbscan','ml-pca','c11-prac']},

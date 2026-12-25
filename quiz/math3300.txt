@@ -95,7 +95,7 @@
 - They form another basis ~ Chúng tạo một cơ sở khác :: Every basis has exactly 3 vectors. ~ Cơ sở nào cũng có đúng 3 vector.
 ? The RREF has pivots in columns 1 and 3. A basis of the span of the original columns is ~ RREF có pivot ở cột 1 và 3. Cơ sở của span các cột gốc là
 + columns 1 and 3 of the **original** matrix ~ cột 1 và 3 của ma trận **gốc** :: Row operations change the columns, but not which ones are needed. ~ Phép biến đổi dòng làm đổi các cột, nhưng không đổi việc cột nào cần thiết.
-- columns 1 and 3 of the RREF ~ cột 1 và 3 của RREF :: They are $\mathbf e_1,\mathbf e_2$ and usually lie elsewhere. ~ Chúng là $\mathbf e_1,\mathbf e_2$ và thường nằm ở chỗ khác.
+- columns 1 and 3 of the RREF ~ cột 1 và 3 của RREF :: They are $(1,0,\dots)$ and $(0,1,\dots)$, and those usually lie elsewhere. ~ Chúng là $(1,0,\dots)$ và $(0,1,\dots)$, thường nằm ở chỗ khác.
 - the nonzero rows of the RREF ~ các dòng khác 0 của RREF :: That's a basis of the row space. ~ Đó là cơ sở của không gian dòng.
 
 # m2-perp
@@ -384,10 +384,10 @@
 - $Q$ is symmetric as well ~ $Q$ cũng đối xứng :: Not in general. $Q$ is orthogonal. ~ Nói chung không. $Q$ là ma trận trực giao.
 
 # m7-svd
-? The eigenvalues of $A^TA$ are 49 and 4. The singular values of $A$ are ~ Trị riêng của $A^TA$ là 49 và 4. Các trị kỳ dị của $A$ là
+? The eigenvalues of $A^TA$ are 49 and 4. The singular values of $A$ are ~ Trị riêng của $A^TA$ là 49 và 4. Các giá trị suy biến của $A$ là
 + $7$ and $2$ ~ $7$ và $2$ :: $\sigma_i=\sqrt{\lambda_i}$. ~ $\sigma_i=\sqrt{\lambda_i}$.
 - $49$ and $4$ ~ $49$ và $4$ :: The root was forgotten. ~ Quên lấy căn.
-- $7$ and $-2$ ~ $7$ và $-2$ :: Singular values are never negative. ~ Trị kỳ dị không bao giờ âm.
+- $7$ and $-2$ ~ $7$ và $-2$ :: Singular values are never negative. ~ Giá trị suy biến không bao giờ âm.
 ? What can the SVD do that $A=PDP^{-1}$ can't? ~ SVD làm được gì mà $A=PDP^{-1}$ không làm được?
 + It exists for every matrix, also $m\times n$ ~ Nó tồn tại với mọi ma trận, kể cả $m\times n$ :: Even for matrices without enough eigenvectors. ~ Kể cả ma trận không đủ vector riêng.
 - It gives the powers $A^k$ faster ~ Nó cho lũy thừa $A^k$ nhanh hơn :: For powers you need the same $P$ on both sides. $U$ and $V$ differ. ~ Để tính lũy thừa cần cùng một $P$ ở hai bên. $U$ và $V$ khác nhau.

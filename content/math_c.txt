@@ -238,7 +238,7 @@ A full SVD in four steps, for $A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$.
 #. Unit eigenvectors: $\mathbf v_1=\frac1{\sqrt2}(1,1)$ and $\mathbf v_2=\frac1{\sqrt2}(1,-1)$.
 ~ Vector riêng đơn vị: $\mathbf v_1=\frac1{\sqrt2}(1,1)$ và $\mathbf v_2=\frac1{\sqrt2}(1,-1)$.
 #. Singular values: $\sigma_1=\sqrt8=2\sqrt2$, $\sigma_2=\sqrt2$. Always the **roots**, sorted from large to small.
-~ Trị kỳ dị: $\sigma_1=\sqrt8=2\sqrt2$, $\sigma_2=\sqrt2$. Luôn lấy **căn**, xếp từ lớn tới nhỏ.
+~ Giá trị suy biến: $\sigma_1=\sqrt8=2\sqrt2$, $\sigma_2=\sqrt2$. Luôn lấy **căn**, xếp từ lớn tới nhỏ.
 #. $\mathbf u_i=A\mathbf v_i/\sigma_i$: $A\mathbf v_1=\frac1{\sqrt2}(4,0)$ gives $\mathbf u_1=(1,0)$, and $A\mathbf v_2=\frac1{\sqrt2}(0,-2)$ gives $\mathbf u_2=(0,-1)$.
 ~ $\mathbf u_i=A\mathbf v_i/\sigma_i$: $A\mathbf v_1=\frac1{\sqrt2}(4,0)$ cho $\mathbf u_1=(1,0)$, và $A\mathbf v_2=\frac1{\sqrt2}(0,-2)$ cho $\mathbf u_2=(0,-1)$.
 $$A=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T=\begin{bmatrix}2&2\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\-1&1\end{bmatrix}$$
@@ -439,7 +439,7 @@ Write 1 where there's an arrow from $i$ to $j$ and 0 where there isn't. That's t
 ~| $A$ đối xứng | không có chiều, chỉ có nối |
 >h Worked example: arrows 1→2, 1→3, 2→3, 3→1 ~ Ví dụ tính tay: mũi tên 1→2, 1→3, 2→3, 3→1
 $$A=\begin{bmatrix}0&1&1\\0&0&1\\1&0&0\end{bmatrix},\qquad A^2=\begin{bmatrix}1&0&1\\1&0&0\\0&1&1\end{bmatrix}$$
-- Row 1 of $A^2$: in two steps you get from 1 to 1 (over 3) and from 1 to 3 (over 2).
+- Row 1 of $A^2$: in two steps you get from 1 to 1 (through 3) and from 1 to 3 (through 2).
 ~ Dòng 1 của $A^2$: hai bước thì từ 1 về 1 (qua 3) và từ 1 tới 3 (qua 2).
 >h Why powers count ~ Vì sao lũy thừa lại đếm được
 $$\sum_k a_{ik}a_{kj}$$
