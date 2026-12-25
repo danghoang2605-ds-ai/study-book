@@ -14,7 +14,7 @@ async def main():
         w,h=(1366,800) if mode=='d' else (390,800)
         c=await b.new_context(viewport={'width':w,'height':h},reduced_motion='reduce'); pg=await c.new_page()
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
-        await pg.goto(U);await pg.wait_for_timeout(500)
+        await pg.goto(U+'?all');await pg.wait_for_timeout(500)
         cs=await pg.evaluate("COURSES.map(c=>c.id)")
         if mode=='m' or 'vi' in only: await pg.click('#bvi')
         for k in cs:
@@ -35,7 +35,7 @@ async def main():
   if(!isDoneX(id)&&(g||q.pr||q.qc))bad.push('not done '+id)}return bad}""".replace("isDoneX(id)","document.querySelector(`[data-s=\"${id}\"] .done`).getAttribute('aria-pressed')==='true'"))
             print(k,'interaction problems',r)
             await pg.wait_for_timeout(1500);o=await pg.evaluate(OVER);o=[x for x in o];print('   after:',o)
-        await pg.reload();await pg.evaluate("location.hash=''");await pg.wait_for_timeout(500)
+        await pg.reload();await pg.wait_for_timeout(2500);await pg.evaluate("location.hash=''");await pg.wait_for_timeout(800)
         print('progress after reload',await pg.evaluate("[...document.querySelectorAll('#homeText svg')].map(e=>e.getAttribute('aria-label'))"))
         print('JS errors',set(errs));await b.close()
 asyncio.run(main())

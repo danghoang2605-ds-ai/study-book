@@ -69,7 +69,7 @@ async def main():
         c2=await b.new_context();p2=await c2.new_page();await p2.goto(U);await p2.set_input_files('#impf',f);await p2.wait_for_timeout(600);B=await p2.evaluate("JSON.parse(localStorage.getItem('studybook'))");ok('a saved file loads in a new browser',B['q']==A['q'] and B['g']==A['g'] and B['t']==A['t'] and B['m']==A['m']!={} and B['s']==A['s'])
         c3=await b.new_context();p3=await c3.new_page();await p3.goto(U)
         await p3.evaluate("localStorage.setItem('studybook',JSON.stringify({g:{'la-dot':1,'la-mix':1},p:{},d:{'st-df':1},last:{}}))");await p3.reload();await p3.evaluate("location.hash='math3300/la-dot'");await p3.wait_for_timeout(900)
-        ok('lessons finished in the old version stay finished',await p3.evaluate("['la-dot','la-mix'].every(i=>document.querySelector(`#${i} .done`).getAttribute('aria-pressed')==='true')"))
+        ok('lessons finished in the old version stay finished',await p3.evaluate("['la-dot','la-mix'].every(i=>document.querySelector(`nav [data-l=\"${i}\"]`).classList.contains('ok'))"))
         await p3.evaluate("localStorage.setItem('studybook','{\"q\":{\"nope#9\":[1],\"la-dot#0\":\"x\"},\"t\":5,\"g\":null}')");await p3.reload();await p3.evaluate("location.hash='math3300/review'");await p3.wait_for_timeout(500);ok('broken saved data do not break the page',await p3.evaluate("!!document.querySelector('#tool h1')"))
         ok('no script errors '+str(E[:2]),not E);print(len(bad),'failed',bad);await b.close()
 asyncio.run(main())

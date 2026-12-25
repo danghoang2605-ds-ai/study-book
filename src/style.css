@@ -126,3 +126,6 @@ details.pf{margin:0;padding:0;border-bottom:1px solid var(--line)}details.pf+det
 @media(max-width:760px){section.two{display:grid;grid-template-columns:minmax(0,1fr);row-gap:20px}.top,.top.one,.tl_,.fg,.fs_,.more,.mc{display:contents}.two .stage{order:1}.two .goal{order:2}.two>.qk{order:90;margin-top:6px}.two>.ft{order:91;margin-top:0}.fl{column-gap:28px}.un.ex{padding:14px 16px 16px}}
 .dqb>div>b{white-space:normal;width:max-content;max-width:calc(100% - 4px);line-height:1.3;text-align:center}.vi-on .dqb>div>b .viu{display:block;font-weight:500}.vi-on .dqb>div>b .dt{display:none}
 @media(min-width:761px) and (max-width:899px){pre{font-size:11px;padding:14px 14px}}
+/* a lesson that is not built yet: only its title and an empty space */
+section.wait{display:block;overflow:hidden;box-sizing:border-box}
+@media(max-width:430px){#bar .ib{min-width:41px;padding:0 6px}#pick{padding:0 2px}#here{overflow:visible}}

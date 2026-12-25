@@ -2,7 +2,7 @@ const lerp=(a,b,t)=>Array.isArray(b)?!Array.isArray(a)||a.length!==b.length?b:b.
 const $=i=>document.getElementById(i),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 /* one independent live figure */
 const mount=(host,step,name,onWin)=>{
-const scene=SCENES[step.sc];if(!scene){host.textContent='missing scene '+step.sc;return{show(){}}}
+const scene=SCENES[step.sc];if(!scene){host.textContent='missing scene '+step.sc;return{show(){},off(){},line(){}}}
 const O_={...scene.o,...step.o},home=structuredClone({...scene.base,...step.v}),drag=step.drag||scene.drag||[],ctl=typeof(step.ctl||scene.ctl)==='function'?(step.ctl||scene.ctl)(O_):(step.ctl||scene.ctl||[]),eqf=step.eq===null?null:step.eq||scene.eq,tap=step.tap||scene.tap;
 let V=structuredClone({...home,...step.from}),orb={y:-.55,p:.46,...scene.orb},W=0,H=0,P,labs=[],run=0,touched=false,settle=0,near_=false,played=!step.from;const pool=[];
 host.innerHTML='<div class="fig"><svg><g></g><g></g></svg><div class="lab" aria-hidden="true"></div></div>'+(eqf||ctl.length?'<div class="dock"><div class="eq"></div><div class="ctl"></div></div>':'');
@@ -11,6 +11,7 @@ if(scene.tall)fig.classList.add('tall');
 fig.setAttribute('role','group');fig.setAttribute('aria-label',(step.alt||scene.alt||'Interactive figure.')+(scene.orbit?' Left and right arrow keys turn it.':''));if(scene.orbit){fig.classList.add('orbit');fig.tabIndex=0}
 const go=(to,ms=750)=>{const id=++run,from={};for(const k in to)from[k]=k in V?V[k]:to[k];const end=()=>{Object.assign(V,structuredClone(to));draw()};if(calm.matches)return end();const t0=performance.now(),f=t=>{if(id!==run)return;const q=Math.min(1,(t-t0)/ms);if(q>=1)return end();const e=1-(1-q)**3.2;for(const k in to)V[k]=lerp(from[k],to[k],e);draw();requestAnimationFrame(f)};requestAnimationFrame(f)};
 /*KIT*/
+const line=()=>{const w=EQ?.clientWidth,z=EQ?.scrollWidth;if(w&&z>w+1)EQ.style.setProperty('--z',Math.max(.64,w/z*.98))};
 const draw=()=>{if(!W)return;const e=eqf?.(V,O_)||'';P=kit();labs=[];G.innerHTML=scene.draw(P,V,O_);
  labs.forEach((l,i)=>{let d=pool[i];if(!d){d=pool[i]=document.createElement('div');lab.append(d)}if(d.t!==l[2]){d.t=l[2];d.innerHTML=tex(l[2],2);d.w=0}if(d.className!==l[4]){d.className=l[4];d.w=0}});
  /* keep labels inside the frame and off each other */
@@ -19,7 +20,7 @@ const draw=()=>{if(!W)return;const e=eqf?.(V,O_)||'';P=kit();labs=[];G.innerHTML
  labs.forEach((l,i)=>pool[i].style.cssText=`opacity:${l[3]};transform:translate(${bx[i].x}px,${bx[i].y}px) translate(0,-50%)`);for(let i=labs.length;i<pool.length;i++)pool[i].style.opacity=0;
  for(const h of HS.children){h.setAttribute('transform',`translate(${P.pt(V[h.k])})`);h.setAttribute('aria-valuetext',vec(V[h.k]))}
  for(const z of ctlSync)z();
- if(EQ&&EQ.t!==e){EQ.t=e;EQ.style.setProperty('--z',1);EQ.innerHTML=e?eqHtml(e):'';const w=EQ.clientWidth,z=EQ.scrollWidth;if(w&&z>w+1)EQ.style.setProperty('--z',Math.max(.64,w/z*.98))}
+ if(EQ&&(EQ.t!==e||!EQ.in)){EQ.in=1;if(EQ.t!==e){EQ.style.setProperty('--z',1);EQ.innerHTML=e?eqHtml(e):''}EQ.t=e;line()}
  clearTimeout(settle);if(touched&&step.ok&&step.ok(V,O_))settle=setTimeout(onWin,300)};
 const touch=()=>{run++;played=touched=true};
 const con=step.con||scene.con,snap=step.snap||scene.snap||.5;
@@ -43,6 +44,8 @@ for(const[k,l,a,b,s,names]of ctl){const N=Math.round((b-a)/s)+1,plain_=l.replace
  const count=s>=1&&N<=61&&!/angle|direction/.test(l),e=el('div','cr'+(names?' nm':'')+(count?' ct':''));e.innerHTML=`<span class="cl">${rich(l)}</span>${count?`<button type="button" class="pm" aria-label="Less">${ico('M5 10h10')}</button>`:''}<input type="range" min="${a}" max="${b}" step="${s}" name="${name}-${k}">${count?`<button type="button" class="pm" aria-label="More">${ico('M5 10h10M10 5v10')}</button>`:''}<output></output>`;const r=e.querySelector('input'),o=e.querySelector('output');r.k=k;r.setAttribute('aria-label',plain_);r.oninput=()=>{touch();V[k]=+r.value;draw()};
  if(count){const[m,p]=e.querySelectorAll('.pm');m.onclick=()=>to(Math.max(a,a+(at()-1)*s));p.onclick=()=>to(Math.min(b,a+(at()+1)*s))}
  ctlSync.push(()=>{const v=V[k];if(document.activeElement!==r||+r.value!==v)r.value=v;r.style.setProperty('--p',(100*(v-a)/(b-a))+'%');o.textContent=names?nm(v):f(v)});CT.append(e)}
+/* the line under the figure is there from the start, so the text below never moves when the figure is drawn */
+if(EQ){EQ.t=eqf?.(V,O_)||'';EQ.innerHTML=EQ.t?eqHtml(EQ.t):''}
 let q=null;fig.addEventListener('pointerdown',e=>{if(scene.orbit&&!e.target.closest('[data-c]')){run++;q=[e.clientX,e.clientY];fig.setPointerCapture(e.pointerId)}});fig.addEventListener('pointermove',e=>{if(!q)return;orb.y+=(e.clientX-q[0])*.007;if(e.pointerType==='mouse')orb.p=Math.max(.12,Math.min(1.35,orb.p+(e.clientY-q[1])*.005));q=[e.clientX,e.clientY];draw()});for(const x of['pointerup','pointercancel'])fig.addEventListener(x,()=>q=null);
 const hit=d=>{touch();if(tap){const c=tap(V,d,O_);if(c){Object.assign(V,c);draw()}}else{const[i,j]=d.split(',').map(Number);go({ci:i,cj:j},260)}};
 fig.addEventListener('keydown',e=>{const c=e.target.closest('[data-c]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const d=c.dataset.c;hit(d);G.querySelector(`[data-c="${d}"]`)?.focus()}else if(scene.orbit&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();orb.y+=e.key==='ArrowLeft'?-.12:.12;draw()}});
@@ -52,5 +55,5 @@ if(name!=='home'&&name!=='hero'){const z=el('button','big');z.type='button';cons
 const size=()=>{W=fig.clientWidth;H=fig.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`)};
 const obs=[];const io=new IntersectionObserver(es=>{const on=es.at(-1).isIntersecting;if(on&&!near_){near_=true;size();draw();const ro=new ResizeObserver(()=>{size();draw()});ro.observe(fig);obs.push(ro);io.disconnect()}},{rootMargin:'700px'});io.observe(fig);obs.push(io);
 if(step.from){const o=new IntersectionObserver(es=>{if(es.at(-1).isIntersecting){o.disconnect();if(!played){played=true;go(home,1500)}}},{threshold:.5});o.observe(fig);obs.push(o)}
-document.fonts?.ready.then(()=>{pool.forEach(d=>d.w=0);near_&&draw()});
-return{show(v){touched=played=true;go(v,1100)},off(){run++;clearTimeout(settle);obs.forEach(o=>o.disconnect())}}};
+FT.then(()=>{pool.forEach(d=>d.w=0);near_&&draw()});
+return{line,show(v){touched=played=true;go(v,1100)},off(){run++;clearTimeout(settle);obs.forEach(o=>o.disconnect())}}};
