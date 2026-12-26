@@ -129,7 +129,7 @@ If two terms differ in only one variable, you can combine them into one term wit
 ~| 4 ô | bớt hai biến |
 - A block may have 1, 2, 4 or 8 cells and should be as large as possible. Blocks may overlap, and they may continue from one edge of the map to the opposite edge.
 ~ Một khối có 1, 2, 4 hoặc 8 ô và nên lấy càng lớn càng tốt. Các khối được phép chồng lên nhau, và được phép nối từ mép này sang mép đối diện.
->h Worked example ~ Ví dụ tính tay
+>h Worked example: simplifying a circuit with four products ~ Ví dụ tính tay: rút gọn một mạch có bốn tích
 $$xyz+xy\overline z+x\overline yz+\overline xyz$$
 #. The map has four 1s. There's no block of four, but there are three blocks of two.
 ~ Bản đồ có bốn số 1. Không có khối bốn ô, nhưng có ba khối hai ô.
@@ -182,7 +182,7 @@ In some sums almost all terms cancel. This happens when each term can be written
 $$\sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0$$
 - This is called a **telescoping sum**. Every value in the middle appears once with a plus and once with a minus, so only the first and the last value are left.
 ~ Đây gọi là **telescoping sum**. Mỗi giá trị ở giữa xuất hiện một lần với dấu cộng và một lần với dấu trừ, nên chỉ còn lại giá trị đầu và giá trị cuối.
->h Worked example: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$ ~ Ví dụ: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$
+>h Worked example: adding $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$ ~ Ví dụ: tính $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$
 #. Split each term into a difference: $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$
 ~ Tách mỗi số hạng thành một hiệu: $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$
 #. Write out the sum: $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1n-\frac1{n+1}\right)$
@@ -193,7 +193,7 @@ $$\sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0$$
 $$\sum_{k=1}^{n}r^{k-1}=\sum_{j=0}^{n-1}r^{j}\qquad(j=k-1)$$
 - When you shift the index, three things have to change together: the lower limit, the upper limit and the term itself.
 ~ Khi dời chỉ số, phải đổi cùng lúc ba thứ: cận dưới, cận trên và chính số hạng.
->h Worked example: a double sum ~ Ví dụ tính tay: tổng kép
+>h Worked example: calculating a double sum ~ Ví dụ tính tay: tính một tổng kép
 $$\sum_{i=1}^{3}\sum_{j=1}^{4}(2i+j)$$
 #. Start with the inner sum, where $i$ is treated as a constant: $4\cdot2i+(1+2+3+4)=8i+10$
 ~ Bắt đầu từ tổng bên trong, coi $i$ như hằng số: $4\cdot2i+(1+2+3+4)=8i+10$

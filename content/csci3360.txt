@@ -68,8 +68,8 @@ $$R^2=1-\frac{\text{MSE of the model}}{\text{MSE of the baseline}}=1-\frac{2.8}{
 ~ Đường $\hat y=46+6x$ có SSE 14, nên MSE là $14/5=2.8$. Theo mô hình này, học thêm một giờ thì điểm cao hơn 6 điểm.
 
 ## c1-prac | Practice | Luyện tập
-?? What does this return for `[4, 8, 15, 16]`?
-~ Với `[4, 8, 15, 16]`, hàm này trả về gì?
+?? What does this function return for `[4, 8, 15, 16]`?
+~ Với `[4, 8, 15, 16]`, hàm này trả về giá trị gì?
 ```
 def g(v):
     out = {}
@@ -82,14 +82,14 @@ def g(v):
 = second ~ thứ hai | 3 | 3
 ! `enumerate` gives the position and the value of each element. The even values are 4 at position 0, 8 at position 1 and 16 at position 3, so the dictionary is `{4: 0, 8: 1, 16: 3}`. The positions add up to 4, and the length is 3.
 ~ `enumerate` cho vị trí và giá trị của từng phần tử. Các số chẵn là 4 ở vị trí 0, 8 ở vị trí 1 và 16 ở vị trí 3, nên dictionary là `{4: 0, 8: 1, 16: 3}`. Tổng các vị trí là 4 và độ dài là 3.
-?? The model is $\hat y=2+3x$ and the data are $(1,4),(2,9),(3,11)$. Calculate the MSE and the $R^2$ compared with the mean.
-~ Mô hình là $\hat y=2+3x$ và dữ liệu là $(1,4),(2,9),(3,11)$. Tính MSE và $R^2$ so với baseline là trung bình.
+?? The model is $\hat y=2+3x$ and the data are $(1,4),(2,9),(3,11)$. What is the MSE, and what is $R^2$ compared with a model that always predicts the mean?
+~ Mô hình là $\hat y=2+3x$ và dữ liệu là $(1,4),(2,9),(3,11)$. MSE bằng bao nhiêu, và $R^2$ bằng bao nhiêu khi so với mô hình luôn dự đoán trung bình?
 = MSE | 0.667 | (1+1+0)/3
 = $R^2=$ | 0.923 | 1-2/26
 ! The predictions are 5, 8 and 11, so the errors are $-1,1,0$ and SSE $=2$. The mean is 8, so SST $=16+1+9=26$. This gives $R^2=1-\frac2{26}=0.923$.
 ~ Các dự đoán là 5, 8 và 11, nên sai số là $-1,1,0$ và SSE $=2$. Trung bình là 8, nên SST $=16+1+9=26$. Từ đó $R^2=1-\frac2{26}=0.923$.
-?? After `a = [1, 2]`, `b = [a, a]`, `b[0].append(3)`: what is `len(b[1])`?
-~ Sau `a = [1, 2]`, `b = [a, a]`, `b[0].append(3)`: `len(b[1])` bằng bao nhiêu?
+?? You run `a = [1, 2]`, then `b = [a, a]`, and then `b[0].append(3)`. What is `len(b[1])` now?
+~ Bạn chạy `a = [1, 2]`, sau đó `b = [a, a]`, rồi `b[0].append(3)`. Bây giờ `len(b[1])` bằng bao nhiêu?
 = length ~ độ dài | 3 | 3
 ! Both elements of `b` refer to the **same** list `a`. So if you append a value through one of them, you also see it in the other.
 ~ Cả hai phần tử của `b` đều trỏ tới **cùng** một list `a`. Vì vậy khi append qua một phần tử, phần tử kia cũng thay đổi theo.
@@ -141,22 +141,22 @@ np.linalg.solve(X.T @ X, X.T @ score)
 ~ `A * B` nhân hai ma trận theo từng phần tử. Muốn nhân ma trận thì phải viết `A @ B`. Ngoài ra nên dùng `solve` thay cho `inv(A) @ b`, vì nó nhanh hơn và chính xác hơn.
 
 ## c2-prac | Practice | Luyện tập
-?? `X` has shape `(100, 4)`, `b` has shape `(4,)`, `y` has shape `(100,)`. What are the shapes of `X.T @ X` and `X.T @ (y - X @ b)`?
-~ `X` có shape `(100, 4)`, `b` có shape `(4,)`, `y` có shape `(100,)`. Shape của `X.T @ X` và `X.T @ (y - X @ b)` là gì?
+?? The shapes are `(100, 4)` for `X`, `(4,)` for `b` and `(100,)` for `y`. What are the shapes of `X.T @ X` and `X.T @ (y - X @ b)`?
+~ Shape của `X` là `(100, 4)`, của `b` là `(4,)` và của `y` là `(100,)`. Vậy `X.T @ X` và `X.T @ (y - X @ b)` có shape là gì?
 - `(100, 100)` and `(4,)`
 + `(4, 4)` and `(4,)`
 - `(4, 4)` and `(100,)`
 - `(4, 4)` and `(4, 1)`
 ! For the first one, $(4\times100)(100\times4)=4\times4$. The residual has 100 entries, and multiplying by $X^T$ gives 4 dot products, one for each column of $X$.
 ~ Với biểu thức đầu, $(4\times100)(100\times4)=4\times4$. Phần dư có 100 phần tử, và nhân với $X^T$ cho ra 4 dot product, mỗi cột của $X$ một cái.
-?? Project $\mathbf y=(3,1,5)$ onto $\mathbf x=(1,1,1)$. Find the coefficient and the length of the residual.
-~ Chiếu $\mathbf y=(3,1,5)$ lên $\mathbf x=(1,1,1)$. Tìm hệ số và độ dài của phần dư.
+?? You project $\mathbf y=(3,1,5)$ onto $\mathbf x=(1,1,1)$. What is the coefficient, and how long is the residual?
+~ Bạn chiếu $\mathbf y=(3,1,5)$ lên $\mathbf x=(1,1,1)$. Hệ số bằng bao nhiêu, và phần dư có độ dài bao nhiêu?
 = coefficient ~ hệ số | 3 | 9/3
 = length ~ độ dài | 2.828 | sqrt(0+4+4)
 ! The coefficient is $\hat b=\frac{\mathbf x\cdot\mathbf y}{\mathbf x\cdot\mathbf x}=\frac93=3$, which is the mean of $\mathbf y$. The residual $(0,-2,2)$ has the length $\sqrt8$, and its square is the SST.
 ~ Hệ số là $\hat b=\frac{\mathbf x\cdot\mathbf y}{\mathbf x\cdot\mathbf x}=\frac93=3$, chính là trung bình của $\mathbf y$. Phần dư $(0,-2,2)$ có độ dài $\sqrt8$, và bình phương của nó là SST.
-?? $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$ is a covariance matrix. Find both eigenvalues and the proportion of the variance that belongs to the larger one.
-~ $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$ là ma trận hiệp phương sai. Tìm hai trị riêng, và tỉ lệ phương sai ứng với trị lớn hơn.
+?? A covariance matrix is $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$. Find its two eigenvalues. What proportion of the variance belongs to the larger one?
+~ Một ma trận hiệp phương sai là $S=\begin{bmatrix}6&2\\2&3\end{bmatrix}$. Tìm hai trị riêng của nó. Trị riêng lớn hơn ứng với bao nhiêu phần của phương sai?
 = larger ~ lớn | 7 | ev([[6,2],[2,3]])[-1]
 = smaller ~ nhỏ | 2 | ev([[6,2],[2,3]])[0]
 = share ~ tỉ lệ | 0.778 | 7/9
@@ -188,7 +188,7 @@ $$z=\frac{x-\mu}{\sigma}$$
 ~| Giá trị $x$ nào chỉ có 10% vượt qua? | `norm.ppf(0.90)` = 1.28, nên $x=\mu+1.28\sigma$ |
 - A probability is always an area under the curve. The height of the curve at a point isn't a probability.
 ~ Xác suất luôn là diện tích dưới đường cong. Độ cao của đường cong tại một điểm không phải là xác suất.
->h Worked example: mean 64 and sd 10 ~ Ví dụ tính tay: trung bình 64 và sd 10
+>h Worked example: exam scores with mean 64 and sd 10 ~ Ví dụ tính tay: điểm thi có trung bình 64 và sd 10
 #. The z-score of 84 is $z=\frac{84-64}{10}=2$.
 ~ z-score của 84 là $z=\frac{84-64}{10}=2$.
 #. About 95% of the scores are within 2 sd of the mean, so about 2.5% are higher than 84.
@@ -208,8 +208,8 @@ from scipy.stats import norm
 ~ Đó là 1.96. Đây là lý do khoảng tin cậy 95% rộng khoảng 2 sai số chuẩn về mỗi phía.
 
 ## c3-prac | Practice | Luyện tập
-?? 64 students have a mean score of 71 with a standard deviation of 12. Find the standard error and the lower end of the 95% interval, using the factor 2.
-~ 64 sinh viên có điểm trung bình 71 và độ lệch chuẩn 12. Tính sai số chuẩn và đầu dưới của khoảng 95%, dùng hệ số 2.
+?? A group of 64 students has a mean score of 71 with a standard deviation of 12. What is the standard error, and where does the 95% interval start if you use the factor 2?
+~ Một nhóm 64 sinh viên có điểm trung bình 71 và độ lệch chuẩn 12. Sai số chuẩn là bao nhiêu, và khoảng 95% bắt đầu từ đâu nếu dùng hệ số 2?
 = SE | 1.5 | 12/8
 = lower end ~ đầu dưới | 68 | 71-3
 ! The standard error is $12/\sqrt{64}=1.5$, so the interval is $71\pm3$. To make it half as wide, you would need $4\cdot64=256$ students.
@@ -219,8 +219,8 @@ from scipy.stats import norm
 = probability ~ xác suất | 0.632 | .06/(.06+.035)
 ! Imagine 1000 parts. Of the 300 parts made at night, 60 are defective, and of the 700 made during the day, 35 are defective. So the probability is $60/95=0.632$.
 ~ Hãy hình dung 1000 sản phẩm. Trong 300 sản phẩm ca đêm có 60 cái lỗi, trong 700 sản phẩm ca ngày có 35 cái lỗi. Vậy xác suất là $60/95=0.632$.
-?? $X$ is binomial with $n=100$ and $p=0.2$. Use the normal approximation: what is the $z$ of 28? Is a result of 28 or more significant at the 5% level (one-sided, critical value 1.64)?
-~ $X$ có phân phối nhị thức với $n=100$ và $p=0.2$. Dùng xấp xỉ chuẩn: $z$ của 28 là bao nhiêu? Kết quả từ 28 trở lên có ý nghĩa thống kê ở mức 5% không (một phía, giá trị tới hạn 1.64)?
+?? $X$ is binomial with $n=100$ and $p=0.2$. What is the $z$ value of 28 in the normal approximation? Is a result of 28 or more significant at the 5% level (one-sided, critical value 1.64)?
+~ $X$ có phân phối nhị thức với $n=100$ và $p=0.2$. Khi dùng xấp xỉ chuẩn, giá trị $z$ của 28 là bao nhiêu? Kết quả từ 28 trở lên có ý nghĩa thống kê ở mức 5% không (một phía, giá trị tới hạn 1.64)?
 = $z=$ | 2 | (28-20)/4
 ! The mean is $np=20$ and the sd is $\sqrt{100\cdot0.2\cdot0.8}=4$. So $z=8/4=2$, which is larger than $1.64$. The result is significant.
 ~ Trung bình là $np=20$ và độ lệch chuẩn là $\sqrt{100\cdot0.2\cdot0.8}=4$. Vậy $z=8/4=2$, lớn hơn $1.64$, nên kết quả có ý nghĩa thống kê.
@@ -253,8 +253,8 @@ If you take a slice of a NumPy array, the values aren't copied. The slice is a *
 @fig trace {o:{code:['a = np.array([12, 15, 9, 20])','w = a[1:3]','w[0] = 99','c = a[a > 10]','c[0] = 0','d = a[1:3].copy()'],st:[[0,{a:'[12 15  9 20]'}],[1,{a:'[12 15  9 20]',w:'[15  9]'},'w is a window onto a'],[2,{a:'[12 99  9 20]',w:'[99  9]'},'a has changed'],[3,{a:'[12 99  9 20]',w:'[99  9]',c:'[12 99 20]'},'a mask makes a copy'],[4,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]'},'a stays as it is'],[5,{a:'[12 99  9 20]',w:'[99  9]',c:'[ 0 99 20]',d:'[99  9]'},'copy() when you want to be safe']]}}
 
 ## c4-prac | Practice | Luyện tập
-?? Let `M = np.arange(12).reshape(3, 4)`. Calculate the results.
-~ Cho `M = np.arange(12).reshape(3, 4)`. Hãy tính các kết quả.
+?? You create `M = np.arange(12).reshape(3, 4)`. What do these three expressions give?
+~ Bạn tạo `M = np.arange(12).reshape(3, 4)`. Ba biểu thức sau cho kết quả gì?
 = `M[1, 2]` | 6 | int(np.arange(12).reshape(3,4)[1,2])
 = `M.sum(axis=0)[3]` | 21 | int(np.arange(12).reshape(3,4).sum(axis=0)[3])
 = `M[M % 5 == 0].sum()` | 15 | int(sum(a for a in range(12) if a%5==0))
@@ -342,7 +342,7 @@ Q is 20 years old and has an income of 50,000.
 ~| cây: **không cần chuẩn hóa** | chỉ so một giá trị với một ngưỡng |
 >trap A test value may lie outside $[0,1]$. For example, if the training minimum is 10 and the maximum is 50, then 60 becomes $\frac{60-10}{40}=1.25$. This is correct, so don't change it.
 ~ Giá trị test có thể nằm ngoài $[0,1]$. Chẳng hạn nếu min của train là 10 và max là 50 thì 60 trở thành $\frac{60-10}{40}=1.25$. Như vậy là đúng, đừng sửa lại.
-@fig bars {o:{y:v=>[[0,420],[0,7],[0,1.1]][Math.round(v.k)],b:v=>[20,30,45,60,400].map((x,i)=>{const k=Math.round(v.k);return[String(x),k===0?x:k===1?Math.log(x):(x-20)/380,i===4?1:0]})},v:{k:0},ctl:[['k','show',0,2,1,['raw','ln','min-max']]],eq:v=>[R`\text{one value rules}`,R`\gd{\text{differences between the small ones are visible}}`,R`\og{\text{four values are pressed below }0.11}`][Math.round(v.k)]}
+@fig bars {o:{y:v=>[[0,420],[0,7],[0,1.1]][Math.round(v.k)],b:v=>[20,30,45,60,400].map((x,i)=>{const k=Math.round(v.k);return[String(x),k===0?x:k===1?Math.log(x):(x-20)/380,i===4?1:0]})},v:{k:0},ctl:[['k','show',0,2,1,['raw','ln','min-max']]],eq:v=>[R`\text{one large value dominates}`,R`\gd{\text{now the small values differ visibly}}`,R`\og{\text{the other four lie below }0.11}`][Math.round(v.k)]}
 @ok Math.round(v.k)===1 ;; {k:1}
 >g Choose the scale on which you can compare all five people.
 ~ Chọn thang đo mà trên đó so sánh được cả năm người.
@@ -375,7 +375,7 @@ Every row has exactly one color, so red + green + blue = 1 in each row. This is 
 ~| nhóm B |  |  |
 - The solution is to leave out one column. The color you leave out becomes the **reference** category.
 ~ Cách giải quyết là bỏ đi một cột. Màu bị bỏ trở thành **nhóm tham chiếu (reference)**.
->h Worked example: $\hat y=100+20G+50B$ without the column for red ~ Ví dụ tính tay: $\hat y=100+20G+50B$, không có cột của màu đỏ
+>h Worked example: reading $\hat y=100+20G+50B$, where red has no column ~ Ví dụ tính tay: đọc mô hình $\hat y=100+20G+50B$, trong đó màu đỏ không có cột
 - The predictions are 100 for red, 120 for green and 150 for blue.
 ~ Dự đoán là 100 cho đỏ, 120 cho xanh lá và 150 cho xanh dương.
 - The coefficient 20 is the difference between green and red. The prediction for red itself is the intercept.
@@ -389,7 +389,7 @@ Every row has exactly one color, so red + green + blue = 1 in each row. This is 
 ~ Với các dòng test, dùng trung bình từ dữ liệu train.
 >tip If a category could appear that wasn't in the training data, use `OneHotEncoder(handle_unknown="ignore")`.
 ~ Nếu có thể gặp nhóm chưa từng có trong dữ liệu train, hãy dùng `OneHotEncoder(handle_unknown="ignore")`.
-@fig tables {o:{t:v=>{const C=['red','blue','red','green'],k=Math.round(v.k),H=['blue','green','red'],q=k===2?['green','red']:H;const T=[{title:'data',head:['color'],rows:C.map(c=>[c])}];T.push(k===0?{title:'numbers',head:['code'],rows:C.map(c=>[{red:1,green:2,blue:3}[c]]),hl:()=>'o'}:{title:k===1?'one-hot':'drop one',head:k===2?['ones',...q]:q,rows:C.map(c=>[...(k===2?[1]:[]),...q.map(h=>+(h===c))]),hl:(i,j)=>{const h=(k===2?['',...q]:q)[j];return h===C[i]?'b':null}});return T}},v:{k:0},ctl:[['k','encoding',0,2,1,['1, 2, 3','one-hot','drop one']]],eq:v=>[R`\og{\text{invents: blue}=3\times\text{red}}`,R`\text{one column for each color}`,R`\text{blue is the reference: all zeros}`][Math.round(v.k)]}
+@fig tables {o:{t:v=>{const C=['red','blue','red','green'],k=Math.round(v.k),H=['blue','green','red'],q=k===2?['green','red']:H;const T=[{title:'data',head:['color'],rows:C.map(c=>[c])}];T.push(k===0?{title:'numbers',head:['code'],rows:C.map(c=>[{red:1,green:2,blue:3}[c]]),hl:()=>'o'}:{title:k===1?'one-hot':'drop one',head:k===2?['ones',...q]:q,rows:C.map(c=>[...(k===2?[1]:[]),...q.map(h=>+(h===c))]),hl:(i,j)=>{const h=(k===2?['',...q]:q)[j];return h===C[i]?'b':null}});return T}},v:{k:0},ctl:[['k','encoding',0,2,1,['1, 2, 3','one-hot','drop one']]],eq:v=>[R`\og{\text{this code implies: blue}=3\times\text{red}}`,R`\text{one column for each color}`,R`\text{blue is the reference: all zeros}`][Math.round(v.k)]}
 @see la-toomany
 
 ## c6-imp | Permutation importance | Permutation importance
@@ -398,7 +398,7 @@ How can you find out if a model really uses a certain column? You shuffle the va
 >f fit the model once ~ fit mô hình một lần | calculate the error on the validation rows ~ tính sai số trên các dòng validation | shuffle one column ~ xáo trộn một cột | predict again with the same model ~ dự đoán lại bằng chính mô hình đó | compare the two errors ~ so hai sai số
 - The **permutation importance** is the error after shuffling minus the error before. Repeat this several times and take the mean.
 ~ **Permutation importance** bằng sai số sau khi xáo trừ đi sai số trước khi xáo. Hãy lặp lại vài lần rồi lấy trung bình.
->h Worked example: $\hat y=40+10x$ ~ Ví dụ tính tay: $\hat y=40+10x$
+>h Worked example: shuffling the hours in the model $\hat y=40+10x$ ~ Ví dụ tính tay: xáo cột số giờ trong mô hình $\hat y=40+10x$
 | Hours | Real score | Hours after shuffling | Prediction |
 | 1 | 50 | 3 | 70 |
 | 2 | 60 | 1 | 50 |
@@ -450,8 +450,8 @@ How can you find out if a model really uses a certain column? You shuffle the va
 - You fill missing ages in both parts with the training median. ~ Bạn điền tuổi bị thiếu ở cả hai phần bằng trung vị của tập train.
 ! The logarithm and the weekday only depend on the row itself. A median, however, is calculated from many rows, and here the test rows were among them.
 ~ Logarit và thứ trong tuần chỉ phụ thuộc vào chính dòng đó. Còn trung vị thì tính từ nhiều dòng, và ở đây có cả các dòng test.
-?? City has 5 categories, size has 3 ordered categories, and there are 4 numeric columns. The linear model has an intercept, a one-hot encoding of city without one category, and size coded as 0, 1, 2. How many columns does $X$ have?
-~ City có 5 nhóm, size có 3 nhóm có thứ tự, và có 4 cột số. Mô hình tuyến tính có intercept, city mã hóa one-hot bỏ đi một nhóm, và size mã hóa là 0, 1, 2. $X$ có bao nhiêu cột?
+?? The column city has 5 categories, the column size has 3 ordered categories, and there are 4 numeric columns. The linear model has an intercept, a one-hot encoding of city without one category, and size coded as 0, 1, 2. How many columns does $X$ have?
+~ Cột city có 5 nhóm, cột size có 3 nhóm có thứ tự, và còn 4 cột số. Mô hình tuyến tính có intercept, city được mã hóa one-hot và bỏ đi một nhóm, còn size được mã hóa là 0, 1, 2. $X$ có bao nhiêu cột?
 = columns ~ số cột | 10 | 1+4+1+4
 ! The intercept needs 1 column, city needs $5-1=4$, size needs 1, and the numeric columns are 4. The total is 10.
 ~ Intercept cần 1 cột, city cần $5-1=4$ cột, size cần 1 cột, và có 4 cột số. Tổng cộng 10 cột.
@@ -483,7 +483,7 @@ $$E(Y-\hat Y)^2=\underbrace{(f-\hat f)^2}_{\text{reducible}}+\underbrace{\operat
 ~| phương sai $\sigma^2$ của nhiễu | thường giả định là có |
 - Sometimes the variance of the noise grows with $x$, for example because expensive houses differ more in price than cheap ones. This is called **heteroscedasticity**.
 ~ Đôi khi phương sai của nhiễu tăng theo $x$, chẳng hạn vì giá của những căn nhà đắt tiền chênh lệch nhau nhiều hơn nhà rẻ. Hiện tượng này gọi là **heteroscedasticity**.
->h Worked example ~ Ví dụ tính tay
+>h Worked example: splitting an error of 13 into two parts ~ Ví dụ tính tay: tách sai số 13 thành hai phần
 The true value is $f=50$, the model says $\hat f=48$, and the variance of the noise is 9.
 ~ Giá trị thật là $f=50$, mô hình cho $\hat f=48$, và phương sai của nhiễu là 9.
 - The expected squared error is $(50-48)^2+9=13$. A better model could remove the 4, but not the 9.
@@ -521,7 +521,7 @@ To make a prediction for a new point, KNN looks for the $K$ training points that
 ~ Với bài phân loại, KNN dự đoán lớp mà đa số láng giềng thuộc về. Với bài hồi quy, nó dự đoán trung bình của các láng giềng.
 - The distance is usually the Euclidean distance: $d=\sqrt{\sum_j(a_j-b_j)^2}$
 ~ Khoảng cách thường dùng là khoảng cách Euclid: $d=\sqrt{\sum_j(a_j-b_j)^2}$
->h Worked example: the new point $(4,5)$ with $K=3$ ~ Ví dụ tính tay: điểm mới $(4,5)$ với $K=3$
+>h Worked example: classifying the point $(4,5)$ with $K=3$ ~ Ví dụ tính tay: phân loại điểm $(4,5)$ với $K=3$
 | Point | Distance | Class | |
 | $(4,6)$ | $\sqrt{0+1}=1.00$ | pass | ✓ |
 | $(3,4)$ | $\sqrt{1+1}=1.41$ | fail | ✓ |
@@ -569,14 +569,14 @@ To make a prediction for a new point, KNN looks for the $K$ training points that
 ~ Điều này xảy ra ở cạnh một điểm lẻ khác màu. Với $K=1$, chỉ riêng điểm bất thường đó quyết định kết quả, còn với $K$ lớn hơn thì các láng giềng khác cũng được tính tới.
 
 ## c7-prac | Practice | Luyện tập
-?? One model has squared bias 4 and variance 3, another one has squared bias 1 and variance 7. The variance of the noise is 2. Find both expected test errors.
-~ Một mô hình có bias bình phương 4 và variance 3, mô hình khác có bias bình phương 1 và variance 7. Phương sai của nhiễu là 2. Tính sai số test kỳ vọng của cả hai.
+?? One model has a squared bias of 4 and a variance of 3. Another one has a squared bias of 1 and a variance of 7. The variance of the noise is 2. What test error do you expect from each model?
+~ Một mô hình có bias bình phương bằng 4 và variance bằng 3. Mô hình khác có bias bình phương bằng 1 và variance bằng 7. Phương sai của nhiễu là 2. Sai số test kỳ vọng của mỗi mô hình là bao nhiêu?
 = first ~ mô hình một | 9 | 4+3+2
 = second ~ mô hình hai | 10 | 1+7+2
 ! The noise is the same for both, so the errors are $4+3+2=9$ and $1+7+2=10$. The second model has less bias, but because of its large variance it's still worse.
 ~ Nhiễu giống nhau với cả hai, nên các sai số là $4+3+2=9$ và $1+7+2=10$. Mô hình thứ hai có bias nhỏ hơn, nhưng vì variance lớn nên vẫn tệ hơn.
-?? The training points on a line are 1 (red), 2 (blue), 3 (red), 6 (blue) and 7 (blue). Classify $x=2.2$ with $K=1$ and with $K=3$, and $x=4.4$ with $K=3$. Which answer is correct?
-~ Các điểm train trên một đường là 1 (đỏ), 2 (xanh), 3 (đỏ), 6 (xanh) và 7 (xanh). Phân loại $x=2.2$ với $K=1$ và với $K=3$, rồi $x=4.4$ với $K=3$. Đáp án nào đúng?
+?? The training points on a line are 1 (red), 2 (blue), 3 (red), 6 (blue) and 7 (blue). You classify $x=2.2$ with $K=1$, then $x=2.2$ with $K=3$, and then $x=4.4$ with $K=3$. Which colors do you get, in this order?
+~ Các điểm train trên một đường thẳng là 1 (đỏ), 2 (xanh), 3 (đỏ), 6 (xanh) và 7 (xanh). Bạn phân loại $x=2.2$ với $K=1$, rồi $x=2.2$ với $K=3$, rồi $x=4.4$ với $K=3$. Lần lượt bạn được những màu nào?
 - blue, blue, blue ~ xanh, xanh, xanh
 + blue, red, blue ~ xanh, đỏ, xanh
 - blue, red, red ~ xanh, đỏ, đỏ
@@ -601,7 +601,7 @@ $$\hat y=b_0+b_1x+b_2D+b_3\,xD$$
 ~| $b_3$ (**tương tác, interaction**) | thay đổi độ dốc của nhóm $D=1$ |
 >h Write down the equation for each group ~ Viết phương trình cho từng nhóm
 $$D=0:\ \hat y=b_0+b_1x,\qquad D=1:\ \hat y=(b_0+b_2)+(b_1+b_3)x$$
->h Worked example: $\hat y=40+8x+12D-3xD$ ~ Ví dụ tính tay: $\hat y=40+8x+12D-3xD$
+>h Worked example: reading the model $\hat y=40+8x+12D-3xD$ ~ Ví dụ tính tay: đọc mô hình $\hat y=40+8x+12D-3xD$
 | Hours $x$ | No review session: $40+8x$ | Review session: $52+5x$ |
 | 2 | 56 | **62** |
 | 4 | 72 | 72 |
@@ -630,19 +630,19 @@ $$D=0:\ \hat y=b_0+b_1x,\qquad D=1:\ \hat y=(b_0+b_2)+(b_1+b_3)x$$
 ~ Chênh lệch giữa hai đường tại $x$ là $b_2+b_3x$. Nó bằng 0 tại $x=-b_2/b_3$, chẳng hạn tại $12/4=3$.
 
 ## c8-prac | Practice | Luyện tập
-?? For five students we have $\hat y=46+6x$, RSS $=14$ and $S_{xx}=10$. Calculate the standard error of the slope and $t$.
-~ Với năm sinh viên $\hat y=46+6x$, RSS $=14$, $S_{xx}=10$. Tính sai số chuẩn của độ dốc và $t$.
+?? For five students, the fitted line is $\hat y=46+6x$ with RSS $=14$ and $S_{xx}=10$. What are the standard error of the slope and its $t$ value?
+~ Với năm sinh viên, đường hồi quy là $\hat y=46+6x$, có RSS $=14$ và $S_{xx}=10$. Sai số chuẩn của độ dốc và giá trị $t$ của nó là bao nhiêu?
 = SE | 0.683 | sqrt(14/3/10)
 = $t=$ | 8.78 | 6/sqrt(14/3/10) | .03
 ! First, RSE$^2=14/(5-2)=4.67$. The standard error is $\sqrt{4.67/10}=0.683$, so $t=6/0.683=8.78$ with 3 df. This is much larger than the critical value 3.18, so the slope is significant.
 ~ Trước hết, RSE$^2=14/(5-2)=4.67$. Sai số chuẩn là $\sqrt{4.67/10}=0.683$, nên $t=6/0.683=8.78$ với 3 df. Giá trị này lớn hơn nhiều so với giá trị tới hạn 3.18, nên độ dốc có ý nghĩa thống kê.
-?? In the model $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$, by about how many percent is a house with a pool more expensive than one of the same area without a pool?
-~ Trong mô hình $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$, nhà có hồ bơi đắt hơn nhà cùng diện tích không có hồ bơi khoảng bao nhiêu phần trăm?
+?? A model for house prices is $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$. Two houses have the same area, but only one has a pool. By about how many percent is it more expensive?
+~ Một mô hình cho giá nhà là $\ln(\text{price})=11+0.0004\cdot\text{area}+0.12\cdot\text{pool}$. Hai căn nhà có cùng diện tích, nhưng chỉ một căn có hồ bơi. Căn đó đắt hơn khoảng bao nhiêu phần trăm?
 = percent ~ phần trăm | 12.7 | (exp(.12)-1)*100
 ! If $\ln(\text{price})$ increases by 0.12, the price is multiplied by $e^{0.12}=1.127$. For small coefficients you can also use the coefficient itself as an approximation, which gives 12%.
 ~ Nếu $\ln(\text{price})$ tăng 0.12 thì giá được nhân với $e^{0.12}=1.127$. Với hệ số nhỏ, cũng có thể lấy chính hệ số làm xấp xỉ, tức là 12%.
-?? A model has $n=40$, $p=2$ and $R^2=0.50$. After adding 10 random columns, $R^2$ is 0.62. Compare the adjusted $R^2=1-(1-R^2)\frac{n-1}{n-p-1}$ before and after.
-~ Một mô hình có $n=40$, $p=2$ và $R^2=0.50$. Sau khi thêm 10 cột ngẫu nhiên, $R^2$ là 0.62. So sánh adjusted $R^2=1-(1-R^2)\frac{n-1}{n-p-1}$ trước và sau.
+?? A model has $n=40$, $p=2$ and $R^2=0.50$. After you add 10 columns of random numbers, $R^2$ rises to 0.62. What is the adjusted $R^2=1-(1-R^2)\frac{n-1}{n-p-1}$ before and after?
+~ Một mô hình có $n=40$, $p=2$ và $R^2=0.50$. Khi thêm 10 cột số ngẫu nhiên, $R^2$ tăng lên 0.62. Adjusted $R^2=1-(1-R^2)\frac{n-1}{n-p-1}$ trước và sau bằng bao nhiêu?
 = before ~ trước | 0.473 | 1-.5*39/37
 = after ~ sau | 0.451 | 1-.38*39/27
 ! Before, it's $1-0.5\cdot\frac{39}{37}=0.473$, and afterwards $1-0.38\cdot\frac{39}{27}=0.451$. The adjusted value decreases, so the new columns don't improve the model.
@@ -743,7 +743,7 @@ $$G=2p(1-p)$$
 ~| hai lớp, mỗi lớp một nửa |  |
 - $G$ is the probability that two randomly chosen members have different classes. With more than two classes, the formula is $1-\sum p_k^2$.
 ~ $G$ là xác suất hai phần tử chọn ngẫu nhiên thuộc hai lớp khác nhau. Khi có nhiều hơn hai lớp, công thức là $1-\sum p_k^2$.
->h Worked example: 10 rows, 5 of them “yes” ~ Ví dụ tính tay: 10 dòng, trong đó 5 dòng “yes”
+>h Worked example: how good is a split of 10 rows, 5 of them “yes”? ~ Ví dụ tính tay: một lần chia 10 dòng, trong đó 5 dòng “yes”, tốt tới đâu?
 | Part | Rows | Yes | Gini |
 | before | 10 | 5 | 0.5 |
 | left | 4 | 1 | $2\cdot\frac14\cdot\frac34=0.375$ |
@@ -775,8 +775,8 @@ $$G=2p(1-p)$$
 ~ Sau lần chia tốt nhất, một bên chỉ còn một lớp. Nếu chỉ tách ra một hoặc hai điểm thì gain nhỏ, vì nhóm đó có trọng số nhỏ.
 
 ## c9-prac | Practice | Luyện tập
-?? A node has 10 rows, 5 of them “yes”. A split puts 4 rows (1 yes) on the left and 6 rows (4 yes) on the right. Calculate the Gini gain.
-~ Một nút có 10 dòng, trong đó 5 dòng “yes”. Một lần chia đưa 4 dòng (1 yes) sang trái và 6 dòng (4 yes) sang phải. Tính Gini gain.
+?? A node has 10 rows, and 5 of them are “yes”. A split sends 4 rows (1 yes) to the left and 6 rows (4 yes) to the right. What is the Gini gain of this split?
+~ Một nút có 10 dòng, trong đó 5 dòng là “yes”. Một lần chia đưa 4 dòng (1 yes) sang trái và 6 dòng (4 yes) sang phải. Gini gain của lần chia này là bao nhiêu?
 = weighted Gini after ~ Gini có trọng số sau khi chia | 0.417 | .4*2*.25*.75+.6*2*(2/3)*(1/3)
 = gain | 0.083 | .5-(.4*.375+.6*4/9)
 ! Before the split, the Gini index is 0.5. Afterwards it's $2\cdot\frac14\cdot\frac34=0.375$ on the left and $2\cdot\frac23\cdot\frac13=0.444$ on the right. The weighted mean is $0.4\cdot0.375+0.6\cdot0.444=0.417$, so the gain is $0.5-0.417=0.083$.
@@ -807,7 +807,7 @@ $$\text{edge}=0.01^{1/d}$$
 ~|  |  |  |
 ~|  |  |  |
 ~|  |  |  |
->h Worked example: $d=10$ ~ Ví dụ tính tay: $d=10$
+>h Worked example: how large is the neighborhood in $d=10$ dimensions? ~ Ví dụ tính tay: vùng lân cận trong $d=10$ chiều lớn cỡ nào?
 #. The edge of the box is $0.01^{1/10}=0.63$.
 ~ Cạnh của hộp là $0.01^{1/10}=0.63$.
 #. In a single dimension, a point isn't close to the border with probability $0.98$. For all ten dimensions this is $0.98^{10}=0.82$, so 18% of the points are close to a border.
@@ -854,7 +854,7 @@ $$\operatorname{Var}(\text{mean})=\rho\sigma^2+\frac{1-\rho}{B}\sigma^2$$
 ~|  | một mẫu bootstrap | chọn ngẫu nhiên khoảng $\sqrt p$ đặc trưng |
 - If all features were allowed at every split, a strong feature would be the first question in almost every tree, and the trees would be very similar.
 ~ Nếu mọi đặc trưng đều được xét ở mỗi lần chia thì một đặc trưng mạnh sẽ là câu hỏi đầu tiên của hầu hết các cây, và các cây sẽ rất giống nhau.
->h Worked example with $\sigma^2=1$ ~ Ví dụ tính tay với $\sigma^2=1$
+>h Worked example: the variance of a forest when $\sigma^2=1$ ~ Ví dụ tính tay: phương sai của một random forest khi $\sigma^2=1$
 | | 10 trees | 100 trees |
 | $\rho=0.5$ | 0.55 | 0.505 |
 | $\rho=0.2$ | 0.28 | 0.208 |
@@ -896,7 +896,7 @@ $$\hat f\leftarrow\hat f+\eta\cdot\text{tree(residuals)}$$
 ~| chủ yếu làm giảm | variance | bias |
 ~| khi thêm cây | không tệ đi | có thể overfit |
 ~| cần điều chỉnh | rất ít | $\eta$, độ sâu, số cây |
->h Worked example: one round with $\eta=0.5$ ~ Ví dụ tính tay: một vòng với $\eta=0.5$
+>h Worked example: one round of boosting with $\eta=0.5$ ~ Ví dụ tính tay: một vòng boosting với $\eta=0.5$
 | $y$ | Now | Residual | Tree | New |
 | 10 | 14 | $-4$ | $-3$ | 12.5 |
 | 12 | 14 | $-2$ | $-3$ | 12.5 |
@@ -959,7 +959,7 @@ At the beginning, every point is a cluster of its own. In each step, the two nea
 ~|  | giữa hai điểm gần nhau nhất | thường thành chuỗi dài |
 ~|  | giữa hai điểm xa nhau nhất | tròn và gọn |
 ~|  | khoảng cách trung bình, hoặc mức tăng của sai số bình phương | thường là lựa chọn đầu tiên phù hợp |
->h Worked example: the points 1, 2, 6, 9 ~ Ví dụ tính tay: các điểm 1, 2, 6, 9
+>h Worked example: merging the points 1, 2, 6 and 9 ~ Ví dụ tính tay: gộp các điểm 1, 2, 6 và 9
 #. First, 1 and 2 are merged at the distance 1.
 ~ Trước hết, 1 và 2 được gộp ở khoảng cách 1.
 #. Then 6 and 9 are merged at the distance 3.
@@ -1004,7 +1004,7 @@ K-means looks for round clusters. DBSCAN looks for regions with many points, whi
 ~| $\varepsilon$ | Kết quả |
 ~| quá nhỏ | gần như mọi điểm đều là nhiễu |
 ~| quá lớn | mọi điểm thuộc cùng một cụm lớn |
->h Worked example: 1, 2, 3, 7 with $\varepsilon=1$ and min. points 3 ~ Ví dụ tính tay: 1, 2, 3, 7 với $\varepsilon=1$ và min. points 3
+>h Worked example: DBSCAN on 1, 2, 3 and 7, with $\varepsilon=1$ and min. points 3 ~ Ví dụ tính tay: DBSCAN cho 1, 2, 3 và 7, với $\varepsilon=1$ và min. points 3
 - The point 2 has the three points 1, 2 and 3 within its radius, so it's a core point.
 ~ Điểm 2 có ba điểm 1, 2 và 3 trong bán kính, nên nó là điểm lõi.
 - The points 1 and 3 have only two points in their radius, but they're close to the core point 2. So they're border points.

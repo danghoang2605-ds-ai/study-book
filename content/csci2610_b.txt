@@ -19,7 +19,7 @@ Before you use a counting formula, answer these four questions. They tell you wh
 ~| không kể thứ tự: **combination** (tổ hợp) |  |  |
 - By definition $0!=1$, because there's exactly one way to arrange nothing.
 ~ Theo định nghĩa thì $0!=1$, vì chỉ có đúng một cách sắp xếp khi không có gì để xếp.
->h Worked example: four questions with $n=10$, $r=2$ ~ Ví dụ tính tay: bốn câu hỏi với $n=10$, $r=2$
+>h Worked example: the four questions with $n=10$ and $r=2$ ~ Ví dụ tính tay: bốn câu hỏi với $n=10$ và $r=2$
 | Question | Number of ways |
 | choose a president and a secretary from 10 people | $10\cdot9=90$ |
 | choose a team of 2 from 10 people | $90/2=45$ |
@@ -50,7 +50,7 @@ $$\star\star\,|\,\star\star\star\star\,|\,\star\quad\text{is}\quad2,\ 4,\ 1$$
 - Each pattern of stars and bars describes exactly one way of sharing the cookies, so you only have to count the patterns.
 ~ Mỗi hình gồm sao và vạch ứng với đúng một cách chia bánh, nên chỉ cần đếm số hình.
 $$x_1+\dots+x_n=r,\ x_i\ge0:\qquad\binom{r+n-1}{n-1}$$
->h Worked example: 7 cookies for 3 children ~ Ví dụ tính tay: 7 cái bánh cho 3 bé
+>h Worked example: sharing 7 cookies among 3 children ~ Ví dụ tính tay: chia 7 cái bánh cho 3 đứa trẻ
 - There are 9 places, and you choose 2 of them for the bars: $\binom92=36$.
 ~ Có 9 chỗ, chọn 2 chỗ để đặt vạch: $\binom92=36$.
 - If every child has to get at least one cookie, give out 3 cookies first and distribute the remaining 4: $\binom62=15$.
@@ -91,7 +91,7 @@ $$(x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k$$
 - When you expand $(x+y)(x+y)(x+y)$, you take $x$ or $y$ from each bracket. To get $x^2y$, one of the three brackets has to provide the $y$, so this term appears 3 times.
 ~ Khi khai triển $(x+y)(x+y)(x+y)$, ta lấy $x$ hoặc $y$ từ mỗi ngoặc. Muốn được $x^2y$ thì một trong ba ngoặc phải cho $y$, nên số hạng này xuất hiện 3 lần.
 $$(x+y)^3=x^3+3x^2y+3xy^2+y^3$$
->h Worked example: the $x^3$ term of $(2x-3)^5$ ~ Ví dụ tính tay: số hạng chứa $x^3$ của $(2x-3)^5$
+>h Worked example: finding the $x^3$ term of $(2x-3)^5$ ~ Ví dụ tính tay: tìm số hạng chứa $x^3$ của $(2x-3)^5$
 #. The first part is $2x$. The second part is $-3$, and the minus sign belongs to it.
 ~ Phần thứ nhất là $2x$. Phần thứ hai là $-3$, gồm cả dấu trừ.
 #. To get $x^3$, you take the first part 3 times and the second part $k=2$ times.
@@ -138,7 +138,7 @@ You want to be sure that 3 of your cards have the same suit.
 ~ Giả sử hộp nào cũng chứa nhiều nhất $\lceil N/k\rceil-1$ vật, tức là ít hơn $N/k$. Khi đó cả $k$ hộp cộng lại chứa ít hơn $N$ vật, trong khi ta biết có $N$ vật.
 >trap To be **sure** of 3 cards in one suit, you need $4\cdot2+1=9$ cards. The answer $4\cdot3=12$ is a common mistake.
 ~ Để **chắc chắn** có 3 lá cùng chất, cần $4\cdot2+1=9$ lá. Trả lời $4\cdot3=12$ là lỗi hay gặp.
-@fig bars {o:{y:[0,5],b:v=>{const m=Math.round(v.n);return['\\spadesuit','\\heartsuit','\\diamondsuit','\\clubsuit'].map((s,i)=>{const c=Math.floor(m/4)+(i<m%4?1:0);return[s,c,c>=3?2:0]})}},v:{n:6},ctl:[['n','cards',1,16,1]],eq:v=>R`\text{worst luck: the fullest suit has }\lceil ${Math.round(v.n)}/4\rceil=\gd{${Math.ceil(Math.round(v.n)/4)}}`}
+@fig bars {o:{y:[0,5],b:v=>{const m=Math.round(v.n);return['\\spadesuit','\\heartsuit','\\diamondsuit','\\clubsuit'].map((s,i)=>{const c=Math.floor(m/4)+(i<m%4?1:0);return[s,c,c>=3?2:0]})}},v:{n:6},ctl:[['n','cards',1,16,1]],eq:v=>R`\text{in the worst case, the fullest suit has }\lceil ${Math.round(v.n)}/4\rceil=\gd{${Math.ceil(Math.round(v.n)/4)}}`}
 @ok Math.round(v.n)===9 ;; {n:9}
 >g Find the smallest number of cards that guarantees 3 cards of the same suit.
 ~ Tìm số lá bài nhỏ nhất đảm bảo có 3 lá cùng chất.
@@ -146,8 +146,8 @@ You want to be sure that 3 of your cards have the same suit.
 ~ Là 9. Với 8 lá, vẫn có thể mỗi chất chỉ có đúng 2 lá.
 
 ## d6-prac | Practice | Luyện tập
-?? From 7 women and 5 men, choose a team of 5 with **at least 3 women**. How many teams?
-~ Từ 7 nữ và 5 nam, chọn đội 5 người có **ít nhất 3 nữ**. Có bao nhiêu đội?
+?? You choose a team of 5 from 7 women and 5 men, and the team must have **at least 3 women**. How many teams are possible?
+~ Bạn chọn một đội 5 người từ 7 nữ và 5 nam, trong đó phải có **ít nhất 3 nữ**. Có bao nhiêu cách chọn đội?
 = teams ~ số đội | 546 | sum(comb(7,k)*comb(5,5-k) for k in (3,4,5))
 ! Consider the possible numbers of women separately: $\binom73\binom52+\binom74\binom51+\binom75=350+175+21=546$.
 ~ Xét riêng từng số lượng nữ có thể có: $\binom73\binom52+\binom74\binom51+\binom75=350+175+21=546$.
@@ -158,8 +158,8 @@ You want to be sure that 3 of your cards have the same suit.
 = solutions ~ số nghiệm | 969 | comb(19,3)
 ! First give out the required minimum, $3+1=4$. That leaves 16 stars for 4 boxes, which are separated by 3 bars: $\binom{16+3}{3}=\binom{19}3=969$.
 ~ Trước hết phát phần tối thiểu bắt buộc, $3+1=4$. Còn lại 16 sao cho 4 hộp, ngăn cách bởi 3 vạch: $\binom{16+3}{3}=\binom{19}3=969$.
-?? How many different arrangements do the letters of STATISTICS have, and how many of them start with S?
-~ Có bao nhiêu cách sắp xếp khác nhau các chữ cái của STATISTICS, và bao nhiêu cách bắt đầu bằng S?
+?? In how many different ways can you arrange the letters of STATISTICS, and how many of these arrangements start with S?
+~ Có bao nhiêu cách sắp xếp khác nhau các chữ cái của từ STATISTICS, và trong đó bao nhiêu cách bắt đầu bằng S?
 = all ~ tất cả | 50400 | factorial(10)//(6*6*2)
 = start with S ~ bắt đầu bằng S | 15120 | factorial(9)//(2*6*2)
 ! There are 10 letters with 3 S, 3 T and 2 I, so the number is $\frac{10!}{3!\,3!\,2!}=50\,400$. If one S is fixed at the start, there are $\frac{9!}{2!\,3!\,2!}=15\,120$. That's $\frac3{10}$ of all arrangements, which makes sense because 3 of the 10 letters are S.
@@ -268,8 +268,8 @@ $$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY
 = probability ~ xác suất | 0.8 | .4*.3/(.4*.3+.6*.05)
 ! Imagine 1000 emails. Of the 400 spam emails, 120 contain “offer”, and of the other 600 emails, 30 do. So the probability is $\frac{120}{150}=0.8$.
 ~ Hãy hình dung có 1000 email. Trong 400 email spam có 120 cái chứa “offer”, trong 600 email còn lại có 30 cái. Vậy xác suất là $\frac{120}{150}=0.8$.
-?? A die is rolled 12 times. What is the expected number of **different** faces that appear?
-~ Gieo xúc xắc 12 lần. Kỳ vọng số mặt **khác nhau** xuất hiện là bao nhiêu?
+?? You roll a die 12 times. How many **different** faces do you expect to see?
+~ Bạn gieo một con xúc xắc 12 lần. Kỳ vọng của số mặt **khác nhau** xuất hiện là bao nhiêu?
 = expected number ~ kỳ vọng | 5.327 | 6*(1-(5/6)**12)
 ! Let $X_i=1$ if face $i$ appears at least once, which has probability $P=1-(\frac56)^{12}=0.888$. Adding the six expected values gives $5.33$. The $X_i$ aren't independent, but the expected values can still be added.
 ~ Đặt $X_i=1$ nếu mặt $i$ xuất hiện ít nhất một lần, xác suất là $P=1-(\frac56)^{12}=0.888$. Cộng sáu giá trị kỳ vọng được $5.33$. Các $X_i$ không độc lập, nhưng vẫn cộng kỳ vọng được.
@@ -296,7 +296,7 @@ $$a_n=a_{n-1}+a_{n-2},\qquad a_1=1,\ a_2=2$$
 ~| Nghiệm đặc trưng | Nghiệm tổng quát |
 ~|  |  |
 ~| một nghiệm kép $r_0$ |  |
->h Worked example: $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$ ~ Ví dụ: $a_n=a_{n-1}+2a_{n-2}$, $a_0=2$, $a_1=7$
+>h Worked example: solving $a_n=a_{n-1}+2a_{n-2}$ with $a_0=2$ and $a_1=7$ ~ Ví dụ: giải $a_n=a_{n-1}+2a_{n-2}$ với $a_0=2$ và $a_1=7$
 #. The characteristic equation is $r^2-r-2=0$, and its roots are 2 and $-1$.
 ~ Phương trình đặc trưng là $r^2-r-2=0$, có hai nghiệm 2 và $-1$.
 #. The starting values give $\alpha+\beta=2$ and $2\alpha-\beta=7$, so $\alpha=3$ and $\beta=-1$.
@@ -314,9 +314,9 @@ $$a_n=a_{n-1}+a_{n-2},\qquad a_1=1,\ a_2=2$$
 ~ Nếu có thêm số hạng tự do, như $a_n=3a_{n-1}+2$, thì trước hết phải tìm một nghiệm riêng, ở đây là $-1$. Cộng nó vào nghiệm tổng quát, và chỉ dùng các giá trị đầu ở bước **cuối cùng**.
 @fig bars {o:{y:[0,24],b:v=>{const a=[1,1];for(let i=2;i<8;i++)a.push(a[i-1]+a[i-2]);return a.slice(1).map((x,i)=>[String(i+1),x,i+1===Math.round(v.n)?2:i+1===Math.round(v.n)-1||i+1===Math.round(v.n)-2?0:3])}},v:{n:4},ctl:[['n','stairs',3,7,1]],eq:v=>{const a=[1,1];for(let i=2;i<9;i++)a.push(a[i-1]+a[i-2]);const m=Math.round(v.n);return R`a_{${m}}=\bl{${a[m-1]}}+\bl{${a[m-2]}}=\gd{${a[m]}}`}}
 
-## d8-master | The master theorem for divide and conquer | Định lý thợ (master theorem) cho thuật toán chia để trị
+## d8-master | The master theorem for divide and conquer | Master theorem cho thuật toán chia để trị
 A divide-and-conquer algorithm makes $a$ recursive calls on inputs of size $n/b$, and does $cn^d$ additional work itself. The master theorem gives you the total running time.
-~ Thuật toán chia để trị thực hiện $a$ lời gọi đệ quy với đầu vào cỡ $n/b$, và tự làm thêm $cn^d$ công việc. Định lý thợ cho biết tổng thời gian chạy.
+~ Thuật toán chia để trị thực hiện $a$ lời gọi đệ quy với đầu vào cỡ $n/b$, và tự làm thêm $cn^d$ công việc. Master theorem cho biết tổng thời gian chạy.
 $$f(n)=a\,f(n/b)+c\,n^d$$
 | Compare $a$ with $b^d$ | Where most of the work is done | Result |
 | $a<b^d$ | at the top level | $O(n^d)$ |
@@ -371,7 +371,7 @@ $$\begin{aligned}|A\cup B\cup C|&=|A|+|B|+|C|\\&\quad-|A\cap B|-|A\cap C|-|B\cap
 ~| cả 3 tập |  |  |  |  |
 - In every case the total is 1, so each element is counted exactly once.
 ~ Trường hợp nào tổng cũng bằng 1, nên mỗi phần tử được đếm đúng một lần.
->h Worked example: the numbers from 1 to 100 that are divisible by 2, 3 or 5 ~ Ví dụ tính tay: các số từ 1 tới 100 chia hết cho 2, 3 hoặc 5
+>h Worked example: how many numbers from 1 to 100 are divisible by 2, 3 or 5? ~ Ví dụ tính tay: từ 1 tới 100 có bao nhiêu số chia hết cho 2, 3 hoặc 5?
 #. Divisible by one of the numbers: $50+33+20=103$.
 ~ Chia hết cho từng số: $50+33+20=103$.
 #. Divisible by two of them, which means by 6, 10 or 15: $16+10+6=32$.
@@ -396,22 +396,22 @@ $$D_n=n!\left(1-\frac1{1!}+\frac1{2!}-\dots\pm\frac1{n!}\right)\approx\frac{n!}{
 @fig venn {o:{k:3,e:[['|A|+|B|+|C|',(a,b,c)=>a||b||c],['\\text{pairs are counted twice}',(a,b,c)=>a+b+c>=2],['\\text{the middle was counted 3 times, removed 3 times}',(a,b,c)=>a&&b&&c]]},eq:v=>[R`\bl{|A|+|B|+|C|}\text{ counts the overlaps too often}`,R`-|A\cap B|-|A\cap C|-|B\cap C|`,R`+\gd{|A\cap B\cap C|}\text{ goes back in}`][Math.round(v.e)]}
 
 ## d8-prac | Practice | Luyện tập
-?? $a_n$ is the number of bit strings of length $n$ **without two consecutive 1s**. Find a recurrence and compute $a_6$.
-~ $a_n$ là số chuỗi bit độ dài $n$ **không có hai số 1 liên tiếp**. Tìm hệ thức truy hồi và tính $a_6$.
+?? Let $a_n$ be the number of bit strings of length $n$ **without two consecutive 1s**. Find a recurrence for $a_n$ and use it to calculate $a_6$.
+~ Gọi $a_n$ là số chuỗi bit độ dài $n$ **không có hai số 1 liên tiếp**. Tìm hệ thức truy hồi cho $a_n$ rồi dùng nó để tính $a_6$.
 = $a_1=$ | 2 | 2
 = $a_2=$ | 3 | 3
 = $a_6=$ | 21 | sum('11' not in format(i,'06b') for i in range(64))
 ! If the last bit is 0, the first $n-1$ bits can be any valid string. If the last bit is 1, the bit before it has to be 0, and the first $n-2$ bits can be any valid string. So $a_n=a_{n-1}+a_{n-2}$, which gives $2,3,5,8,13,21$.
 ~ Nếu bit cuối là 0 thì $n-1$ bit đầu là một chuỗi hợp lệ bất kỳ. Nếu bit cuối là 1 thì bit trước nó phải là 0, còn $n-2$ bit đầu là một chuỗi hợp lệ bất kỳ. Vậy $a_n=a_{n-1}+a_{n-2}$, cho dãy $2,3,5,8,13,21$.
-?? Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$, $a_1=6$. Give $\alpha$, $\beta$ in $a_n=(\alpha+\beta n)3^n$ and check $a_2$.
-~ Giải $a_n=6a_{n-1}-9a_{n-2}$ với $a_0=1$, $a_1=6$. Cho $\alpha$, $\beta$ trong $a_n=(\alpha+\beta n)3^n$ và kiểm tra $a_2$.
+?? Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$ and $a_1=6$. What are $\alpha$ and $\beta$ in $a_n=(\alpha+\beta n)3^n$? Use $a_2$ to check your answer.
+~ Giải $a_n=6a_{n-1}-9a_{n-2}$ với $a_0=1$ và $a_1=6$. $\alpha$ và $\beta$ trong $a_n=(\alpha+\beta n)3^n$ bằng bao nhiêu? Hãy dùng $a_2$ để kiểm tra lại.
 = $\alpha=$ | 1 | 1
 = $\beta=$ | 1 | 6/3-1
 = $a_2=$ | 27 | 6*6-9
 ! $r^2-6r+9=(r-3)^2$. $a_0=\alpha=1$, $a_1=3(\alpha+\beta)=6$, so $\beta=1$ and $a_n=(1+n)3^n$. $a_2=3\cdot9=27=36-9$.
 ~ $r^2-6r+9=(r-3)^2$. $a_0=\alpha=1$, $a_1=3(\alpha+\beta)=6$, nên $\beta=1$ và $a_n=(1+n)3^n$. $a_2=3\cdot9=27=36-9$.
-?? How many functions from a set of 5 elements **onto** a set of 3 elements are there?
-~ Có bao nhiêu hàm từ tập 5 phần tử **lên (toàn ánh)** tập 3 phần tử?
+?? How many functions from a set with 5 elements **onto** a set with 3 elements are there?
+~ Có bao nhiêu hàm **toàn ánh (onto)** từ một tập 5 phần tử tới một tập 3 phần tử?
 = functions ~ số hàm | 150 | 3**5-3*2**5+3
 ! Count all functions and subtract those that miss at least one element: $3^5-\binom312^5+\binom321^5=243-96+3=150$.
 ~ Đếm tất cả các hàm rồi trừ những hàm bỏ sót ít nhất một phần tử: $3^5-\binom312^5+\binom321^5=243-96+3=150$.
@@ -431,7 +431,7 @@ A **relation** on a set $A$ is a set of ordered pairs. You can draw each pair $(
 ~| **bắc cầu (transitive)** | nếu đi được trong hai bước thì cũng có mũi tên đi thẳng |  |
 - You can also write a relation as a matrix, with a 1 in row $a$ and column $b$ for each pair. The relation is reflexive when all entries on the diagonal are 1.
 ~ Cũng có thể viết quan hệ thành ma trận, ghi số 1 ở dòng $a$, cột $b$ cho mỗi cặp. Quan hệ là phản xạ khi mọi phần tử trên đường chéo đều bằng 1.
->h Worked example: $R=\{(1,1),(2,2),(1,2)\}$ on $\{1,2,3\}$ ~ Ví dụ tính tay: $R=\{(1,1),(2,2),(1,2)\}$ trên $\{1,2,3\}$
+>h Worked example: the properties of $R=\{(1,1),(2,2),(1,2)\}$ on $\{1,2,3\}$ ~ Ví dụ tính tay: các tính chất của $R=\{(1,1),(2,2),(1,2)\}$ trên $\{1,2,3\}$
 | Property | Does it hold? | Reason |
 | reflexive | no | $(3,3)$ is missing |
 | symmetric | no | $(2,1)$ is missing |
@@ -468,7 +468,7 @@ An **equivalence relation** is a relation that is reflexive, symmetric and trans
 ~ **Lớp tương đương (equivalence class)** $[a]$ gồm mọi phần tử có quan hệ với $a$.
 - Two classes are either equal or have nothing in common. Together, the classes divide the set into separate parts, which is called a **partition**.
 ~ Hai lớp hoặc bằng nhau, hoặc không có phần tử chung nào. Gộp lại, các lớp chia tập hợp thành những phần tách rời, gọi là một **phân hoạch (partition)**.
->h Worked example: the numbers $0,1,\dots,8$ mod 3 ~ Ví dụ tính tay: các số $0,1,\dots,8$ theo mod 3
+>h Worked example: sorting the numbers $0,1,\dots,8$ into classes mod 3 ~ Ví dụ tính tay: xếp các số $0,1,\dots,8$ vào các lớp theo mod 3
 | Class | Members | Pairs |
 | $[0]$ | 0, 3, 6 | $3\cdot3$ |
 | $[1]$ | 1, 4, 7 | $3\cdot3$ |
@@ -479,7 +479,7 @@ An **equivalence relation** is a relation that is reflexive, symmetric and trans
 ~|  |  |  |
 - The relation has 27 pairs. If you sort the matrix by classes, the 1s form square blocks.
 ~ Quan hệ này có 27 cặp. Nếu sắp xếp ma trận theo lớp thì các số 1 tạo thành những khối vuông.
->h Worked example: congruence mod $m$ is an equivalence relation ~ Ví dụ tính tay: đồng dư theo mod $m$ là một quan hệ tương đương
+>h Worked example: showing that congruence mod $m$ is an equivalence relation ~ Ví dụ tính tay: chứng minh đồng dư theo mod $m$ là quan hệ tương đương
 - It's reflexive, because $a-a=0$ is a multiple of $m$.
 ~ Phản xạ, vì $a-a=0$ là bội của $m$.
 - It's symmetric, because $a-b=km$ gives $b-a=(-k)m$.
@@ -512,7 +512,7 @@ A **partial order** is a relation that is reflexive, antisymmetric and transitiv
 ~| | Ý nghĩa | Có thể có bao nhiêu |
 ~| **maximal** (tối đại) | không có phần tử nào khác ở trên nó | ít nhất một nếu tập hữu hạn, có thể có nhiều |
 ~| **greatest** (lớn nhất) | nó ở trên tất cả các phần tử khác | nhiều nhất một |
->h Worked example: “divides” on $\{1,2,3,4,6\}$ ~ Ví dụ: “chia hết” trên $\{1,2,3,4,6\}$
+>h Worked example: the relation “divides” on $\{1,2,3,4,6\}$ ~ Ví dụ: quan hệ “chia hết” trên $\{1,2,3,4,6\}$
 - Nothing is above 4, and nothing is above 6. Both are maximal, so there's no greatest element.
 ~ Không có phần tử nào ở trên 4, và cũng không có phần tử nào ở trên 6. Cả hai đều là maximal, nên không có phần tử greatest.
 - 1 divides all the other numbers, so it's the least element.
@@ -532,8 +532,8 @@ A **partial order** is a relation that is reflexive, antisymmetric and transitiv
 ~ Không có gì ở trên 10, và cũng không có gì ở trên 12. Vậy có hai phần tử maximal và không có phần tử greatest.
 
 ## d9-prac | Practice | Luyện tập
-?? On the real numbers, $aRb$ means $|a-b|\le1$. Which properties hold?
-~ Trên tập số thực, $aRb$ nghĩa là $|a-b|\le1$. Những tính chất nào đúng?
+?? On the real numbers, $aRb$ means that $|a-b|\le1$. Which properties does this relation have?
+~ Trên tập số thực, $aRb$ nghĩa là $|a-b|\le1$. Quan hệ này có những tính chất nào?
 - reflexive, symmetric, transitive ~ phản xạ, đối xứng, bắc cầu
 + reflexive, symmetric, not transitive ~ phản xạ, đối xứng, không bắc cầu
 - reflexive, antisymmetric, transitive ~ phản xạ, phản đối xứng, bắc cầu
@@ -597,7 +597,7 @@ An **Euler circuit** uses every edge exactly once and returns to its starting po
 >q How many vertices of the connected graph have odd degree? ~ Đồ thị liên thông có bao nhiêu đỉnh bậc lẻ? | none ~ không có :: there's an Euler circuit ~ có chu trình Euler | exactly two ~ đúng hai :: there's an Euler path from one of them to the other ~ có đường đi Euler từ đỉnh lẻ này tới đỉnh lẻ kia | more than two ~ nhiều hơn hai :: there's neither ~ không có cả hai
 - Each time you pass through a vertex, you use two of its edges, one to arrive and one to leave. That's why the edges at a vertex have to come in pairs.
 ~ Mỗi lần đi qua một đỉnh, bạn dùng hai cạnh của nó, một cạnh để vào và một cạnh để ra. Vì vậy các cạnh tại mỗi đỉnh phải đi theo cặp.
->h Worked example: the complete graph $K_4$ ~ Ví dụ tính tay: đồ thị đầy đủ $K_4$
+>h Worked example: does the complete graph $K_4$ have an Euler circuit? ~ Ví dụ tính tay: đồ thị đầy đủ $K_4$ có chu trình Euler không?
 - All four vertices have degree 3. With four odd vertices, there's neither an Euler circuit nor an Euler path.
 ~ Cả bốn đỉnh đều có bậc 3. Có bốn đỉnh lẻ nên không có chu trình Euler, cũng không có đường đi Euler.
 >h What's the difference between Euler and Hamilton? ~ Euler khác Hamilton ở chỗ nào?
@@ -689,8 +689,8 @@ $$v-e+r=2,\qquad e\le3v-6\ \ (v\ge3)$$
 ~ Cần bốn màu. Vòng ngoài là chu trình lẻ nên cần 3 màu. Đỉnh ở giữa kề với mọi đỉnh của vòng nên cần màu thứ tư.
 
 ## d10-prac | Practice | Luyện tập
-?? A connected planar graph has 12 vertices, all of degree 3. How many edges and how many regions?
-~ Một đồ thị phẳng liên thông có 12 đỉnh, mọi đỉnh bậc 3. Có bao nhiêu cạnh và bao nhiêu miền?
+?? A connected planar graph has 12 vertices, and each of them has degree 3. How many edges and how many regions does the graph have?
+~ Một đồ thị phẳng liên thông có 12 đỉnh, đỉnh nào cũng có bậc 3. Đồ thị này có bao nhiêu cạnh và bao nhiêu miền?
 = edges ~ số cạnh | 18 | 12*3/2
 = regions ~ số miền | 8 | 2-12+18
 ! $2e=36$, so $e=18$. Euler: $r=2-v+e=2-12+18=8$.
@@ -703,8 +703,8 @@ $$v-e+r=2,\qquad e\le3v-6\ \ (v\ge3)$$
 - only for $n=3$ ~ chỉ với $n=3$
 ! Every vertex has degree $n-1$. For an Euler circuit this has to be even, so $n$ has to be odd.
 ~ Mọi đỉnh đều có bậc $n-1$. Để có chu trình Euler thì số này phải chẵn, nên $n$ phải lẻ.
-?? In Dijkstra's algorithm the labels are $A{:}0$ (final), $B{:}7$, $C{:}3$, $D{:}\infty$, with edges $C$–$B$ of weight 2 and $C$–$D$ of weight 9, $B$–$D$ of weight 3. What is the final label of $D$?
-~ Trong thuật toán Dijkstra, các nhãn là $A{:}0$ (đã chốt), $B{:}7$, $C{:}3$, $D{:}\infty$, với cạnh $C$–$B$ trọng số 2, $C$–$D$ trọng số 9, $B$–$D$ trọng số 3. Nhãn cuối của $D$ là gì?
+?? At some point in Dijkstra's algorithm, the labels are $A{:}0$ (final), $B{:}7$, $C{:}3$ and $D{:}\infty$. The remaining edges are $C$–$B$ with weight 2, $C$–$D$ with weight 9 and $B$–$D$ with weight 3. What is the final label of $D$?
+~ Tại một thời điểm trong thuật toán Dijkstra, các nhãn là $A{:}0$ (đã chốt), $B{:}7$, $C{:}3$ và $D{:}\infty$. Các cạnh còn lại là $C$–$B$ có trọng số 2, $C$–$D$ có trọng số 9 và $B$–$D$ có trọng số 3. Nhãn cuối cùng của $D$ là bao nhiêu?
 = $D=$ | 8 | min(3+9, 3+2+3)
 ! First $C$ becomes final with 3. The label of $B$ changes to $\min(7,5)=5$ and the label of $D$ to 12. Then $B$ becomes final with 5, and the label of $D$ changes to $\min(12,8)=8$.
 ~ Trước hết chốt $C$ với nhãn 3. Nhãn của $B$ đổi thành $\min(7,5)=5$ và nhãn của $D$ thành 12. Sau đó chốt $B$ với nhãn 5, và nhãn của $D$ đổi thành $\min(12,8)=8$.

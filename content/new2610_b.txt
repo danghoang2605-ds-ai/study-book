@@ -11,7 +11,7 @@ An induction proof always has the same four parts. Write each of them in its own
 ~| **bước cơ sở (base case)** | “$P(b)$ is true because …” |
 ~| **giả thiết quy nạp (IH)** | “Assume $P(k)$ for some $k\ge b$, that is, …” |
 ~| **bước quy nạp (inductive step)** | “We show $P(k+1)$, that is, …”, và chỉ rõ chỗ dùng IH |
->h Worked example: $2^n<n!$ for all $n\ge4$ ~ Ví dụ tính tay: $2^n<n!$ với mọi $n\ge4$
+>h Worked example: proving that $2^n<n!$ for all $n\ge4$ ~ Ví dụ tính tay: chứng minh $2^n<n!$ với mọi $n\ge4$
 #. **Claim.** Let $P(n)$ be the statement $2^n<n!$. We show that $P(n)$ is true for all $n\ge4$.
 ~ **Mệnh đề.** Gọi $P(n)$ là mệnh đề $2^n<n!$. Ta chứng minh $P(n)$ đúng với mọi $n\ge4$.
 #. **Base case.** Since $2^4=16<24=4!$, the statement $P(4)$ is true.
@@ -101,7 +101,7 @@ def power(a, n):
 ~ Bước cơ sở: với $n=0$, hàm trả về $1=a^0$ ✓
 #. Inductive step: if `power(a, k)` returns $a^k$, then `power(a, k+1)` returns $a\cdot a^k=a^{k+1}$ ✓
 ~ Bước quy nạp: nếu `power(a, k)` trả về $a^k$ thì `power(a, k+1)` trả về $a\cdot a^k=a^{k+1}$ ✓
->h Worked example: a loop for $n!$ ~ Ví dụ tính tay: vòng lặp tính $n!$
+>h Worked example: a loop that calculates $n!$ ~ Ví dụ tính tay: vòng lặp tính $n!$
 ```
 i, f = 1, 1
 while i < n:
@@ -182,7 +182,7 @@ Many counting problems use one of five methods. You can usually tell from the wo
 In a **combinatorial proof** you count the same thing in two different ways. Both results have to be equal, so you've proved a formula without any algebra.
 ~ Trong **chứng minh tổ hợp (combinatorial proof)**, ta đếm cùng một thứ theo hai cách khác nhau. Hai kết quả phải bằng nhau, nên ta chứng minh được công thức mà không cần biến đổi đại số.
 >f choose a counting question ~ chọn một câu hỏi đếm | answer it so that you get the left side ~ trả lời sao cho ra vế trái | answer it so that you get the right side ~ trả lời sao cho ra vế phải | so both sides are equal ~ vậy hai vế bằng nhau
->h Worked example: $k\binom nk=n\binom{n-1}{k-1}$ ~ Ví dụ tính tay: $k\binom nk=n\binom{n-1}{k-1}$
+>h Worked example: proving that $k\binom nk=n\binom{n-1}{k-1}$ ~ Ví dụ tính tay: chứng minh $k\binom nk=n\binom{n-1}{k-1}$
 **Question**: in how many ways can you choose a team of $k$ people with a captain from $n$ people?
 ~ **Câu hỏi**: từ $n$ người, có bao nhiêu cách chọn một đội $k$ người trong đó có một đội trưởng?
 #. For the left side, choose the team first in $\binom nk$ ways, and then choose one of its $k$ members as the captain.
@@ -249,7 +249,7 @@ When you roll two dice, there are 36 outcomes. Often you're only interested in o
 ~| **hình học (geometric)** | số lần thử tới lần thành công đầu tiên | $(1-p)^{k-1}p$, trung bình $\frac1p$ |
 - For example, if you roll a die until you get a six, you need $\frac1{1/6}=6$ rolls on average.
 ~ Chẳng hạn, nếu tung xúc xắc cho tới khi ra mặt sáu thì trung bình cần $\frac1{1/6}=6$ lần.
->h Worked example: a loaded die ~ Ví dụ tính tay: xúc xắc không cân
+>h Worked example: the probabilities of a loaded die ~ Ví dụ tính tay: các xác suất của một con xúc xắc không đều
 - Suppose that 6 is twice as likely as each of the other numbers. If the others have probability $x$, then $5x+2x=1$, so $x=\frac17$ and $P(6)=\frac27$.
 ~ Giả sử mặt 6 có khả năng xuất hiện gấp đôi mỗi mặt khác. Nếu mỗi mặt khác có xác suất $x$ thì $5x+2x=1$, nên $x=\frac17$ và $P(6)=\frac27$.
 - The probability of an even number is $P(\text{even})=\frac17+\frac17+\frac27=\frac47$. You have to add the probabilities here, because the outcomes aren't equally likely.
@@ -321,7 +321,7 @@ $$a_n=\underbrace{a_n^{(h)}}_{\text{without the extra}}+\underbrace{a_n^{(p)}}_{
 ~|  |  |
 ~| $s^n$, với $s$ không phải nghiệm đặc trưng |  |
 ~| $s^n$, với $s$ là nghiệm đặc trưng |  |
->h Worked example: $a_n=3a_{n-1}+2$ with $a_0=1$ ~ Ví dụ tính tay: $a_n=3a_{n-1}+2$ với $a_0=1$
+>h Worked example: solving $a_n=3a_{n-1}+2$ with $a_0=1$ ~ Ví dụ tính tay: giải $a_n=3a_{n-1}+2$ với $a_0=1$
 #. Without the extra term, the recurrence is $a_n=3a_{n-1}$ and has the solutions $\alpha\,3^n$.
 ~ Bỏ số hạng thêm đi, hệ thức truy hồi là $a_n=3a_{n-1}$ và có nghiệm $\alpha\,3^n$.
 #. For the extra term, try a constant $c$. Then $c=3c+2$, so $c=-1$.
@@ -339,7 +339,7 @@ Take $a_n=2a_{n-1}+2^n$ with $a_0=1$. The characteristic root is 2, which is als
 ~ Khi đó $a_n=\alpha2^n+n2^n$, và $a_0=1$ cho $\alpha=1$. Vậy nghiệm là $a_n=(n+1)2^n$.
 #. A check gives $a_1=4=2\cdot1+2$ ✓
 ~ Kiểm tra lại: $a_1=4=2\cdot1+2$ ✓
->h Worked example: a double root ~ Ví dụ tính tay: nghiệm kép
+>h Worked example: a recurrence with a double root ~ Ví dụ tính tay: hệ thức truy hồi có nghiệm kép
 $a_n=6a_{n-1}-9a_{n-2}$, $a_0=1$, $a_1=6$.
 #. The characteristic equation is $r^2-6r+9=(r-3)^2$, so $a_n=(\alpha+\beta n)3^n$.
 ~ Phương trình đặc trưng có $r^2-6r+9=(r-3)^2$, nên $a_n=(\alpha+\beta n)3^n$.
@@ -367,7 +367,7 @@ $$G(x)=a_0+a_1x+a_2x^2+a_3x^3+\dots$$
 ~|  |  |
 - The last row is the formula for stars and bars.
 ~ Dòng cuối chính là công thức stars and bars.
->h Worked example: 5 cookies for 3 children ~ Ví dụ tính tay: chia 5 cái bánh cho 3 đứa trẻ
+>h Worked example: sharing 5 cookies among 3 children ~ Ví dụ tính tay: chia 5 cái bánh cho 3 đứa trẻ
 Every child gets at least 1 and at most 3 cookies.
 ~ Mỗi đứa được ít nhất 1 và nhiều nhất 3 cái.
 #. For one child we write $x+x^2+x^3$, which means “1 or 2 or 3 cookies”.
@@ -396,7 +396,7 @@ There are 6 different jobs and 3 workers, and every worker has to get at least o
 - An assignment like this is an **onto** function from the jobs to the workers. Count all functions and subtract those that leave out at least one worker.
 ~ Mỗi cách phân công như vậy là một hàm **onto** (toàn ánh) từ các việc tới các người làm. Ta đếm tất cả các hàm rồi trừ những hàm bỏ sót ít nhất một người.
 $$n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\dots$$
->h Worked example: $m=6$ jobs and $n=3$ workers ~ Ví dụ tính tay: $m=6$ việc và $n=3$ người
+>h Worked example: giving $m=6$ jobs to $n=3$ workers ~ Ví dụ tính tay: giao $m=6$ việc cho $n=3$ người
 #. Without any condition, there are 3 choices for each job, so there are $3^6=729$ functions.
 ~ Khi không có điều kiện, mỗi việc có 3 lựa chọn, nên có $3^6=729$ hàm.
 #. Subtract the functions that leave out one particular worker. There are 3 workers and $2^6=64$ functions for each of them, which is $-192$.
@@ -434,7 +434,7 @@ A relation is a set of pairs, so you can use all operations for sets. There are 
 ~|  |  | là con của |
 ~|  | $aRb$ và $bSc$ với một $b$ nào đó | dùng $R$ trước, rồi tới $S$ |
 ~|  | đi được từ $a$ tới $c$ bằng hai bước của $R$ | là ông bà của |
->h Worked example ~ Ví dụ tính tay
+>h Worked example: the inverse and two compositions ~ Ví dụ tính tay: quan hệ ngược và hai phép hợp
 Let $R=\{(1,2),(2,3),(2,4)\}$ and $S=\{(2,1),(3,3),(4,1)\}$.
 ~ Cho $R=\{(1,2),(2,3),(2,4)\}$ và $S=\{(2,1),(3,3),(4,1)\}$.
 #. $R^{-1}=\{(2,1),(3,2),(4,2)\}$
@@ -486,7 +486,7 @@ Some graphs appear so often that they have their own names. You should know what
 ~ Nếu có hai đỉnh kề nhau trùng màu thì đồ thị không bipartite. Nếu không có thì hai màu chính là hai nhóm.
 - A graph is bipartite exactly when it has no cycle of odd length.
 ~ Đồ thị là bipartite đúng khi nó không có chu trình độ dài lẻ.
->h Worked example: the edges of $Q_3$ ~ Ví dụ tính tay: số cạnh của $Q_3$
+>h Worked example: counting the edges of $Q_3$ ~ Ví dụ tính tay: đếm số cạnh của $Q_3$
 - There are 8 vertices, and each has 3 neighbors, because you can change one of 3 bits. So the number of edges is $\frac{8\cdot3}2=12$ ✓ This graph is the cube.
 ~ Có 8 đỉnh, mỗi đỉnh có 3 đỉnh kề, vì có thể đổi một trong 3 bit. Vậy số cạnh là $\frac{8\cdot3}2=12$ ✓ Đồ thị này chính là hình lập phương.
 - Color a vertex by whether its number of 1s is even or odd. Every edge changes exactly one bit, so it always joins two vertices of different colors.

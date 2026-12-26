@@ -35,8 +35,8 @@ Main effect | hiệu ứng chính | The average change in $y$ when one factor go
 Half-normal plot | đồ thị nửa chuẩn | A plot of the absolute effects, sorted by size. Effects that are only noise lie near a line, and real effects lie far from it. | Đồ thị trị tuyệt đối của các hiệu ứng, xếp theo độ lớn. Hiệu ứng chỉ do nhiễu nằm gần một đường thẳng, còn hiệu ứng thật nằm xa đường đó. | s8-halfn | half-normal plots?
 Q–Q plot | đồ thị Q–Q | A plot of your sorted values against the values expected from a normal distribution. If the points lie near a line, the data are roughly normal. | Đồ thị các giá trị đã sắp xếp so với giá trị mong đợi của phân phối chuẩn. Nếu các điểm nằm gần một đường thẳng thì dữ liệu gần chuẩn. | reg-qq | Q–Q plots?|Q–Q
 Alias | hiệu ứng trùng (alias) | Two effects are aliased if their columns are identical. You can then only estimate their sum. | Hai hiệu ứng bị alias khi các cột của chúng giống hệt nhau. Khi đó chỉ ước lượng được tổng của chúng. | s9-alias | alias(?:es|ed)?
-Defining relation | quan hệ định nghĩa | It lists all words that are equal to $I$, for example $I=ABCD$. You can find all aliases from it. | Nó liệt kê mọi từ bằng $I$, chẳng hạn $I=ABCD$. Từ đó tìm được mọi alias. | s9-words | defining relations?
-Resolution | độ phân giải | The length of the shortest word in the defining relation. A larger resolution is better. | Độ dài của từ ngắn nhất trong quan hệ định nghĩa. Resolution càng lớn càng tốt. | s9-res | resolution
+Defining relation | defining relation | It lists all words that are equal to $I$, for example $I=ABCD$. You can find all aliases from it. | Nó liệt kê mọi từ bằng $I$, chẳng hạn $I=ABCD$. Từ đó tìm được mọi alias. | s9-words | defining relations?
+Resolution | độ phân giải | The length of the shortest word in the defining relation. A larger resolution is better. | Độ dài của từ ngắn nhất trong defining relation. Resolution càng lớn càng tốt. | s9-res | resolution
 Clear effect | hiệu ứng “clear” | A main effect or two-factor interaction that is only aliased with interactions of three or more factors. | Hiệu ứng chính hoặc tương tác hai yếu tố chỉ bị alias với các tương tác của từ ba yếu tố trở lên. | s9-clear | -
 Subsampling | lấy mẫu con | You measure several smaller parts of each experimental unit, for example several plants in one pot. | Đo nhiều phần nhỏ của mỗi đơn vị thí nghiệm, chẳng hạn nhiều cây trong một chậu. | s10-model | subsampl(?:es?|ing)
 Variance component | thành phần phương sai | The part of the total variance that comes from one level, for example from the pots or from the plants. | Phần của tổng phương sai đến từ một cấp, chẳng hạn từ các chậu hoặc từ các cây. | s10-var | variance components?
@@ -55,7 +55,7 @@ Transpose | chuyển vị | You get the transpose if you write the rows of a mat
 Inverse | nghịch đảo | The matrix that reverses the effect of $A$, so $A^{-1}A=I$. | Ma trận đảo ngược tác dụng của $A$, tức là $A^{-1}A=I$. | la-inv | -
 Singular | suy biến | A square matrix is singular if it has no inverse. Its determinant is then 0. | Ma trận vuông không có nghịch đảo thì gọi là suy biến. Khi đó định thức của nó bằng 0. | la-inv | singular(?! val| vec)
 Column space | không gian cột | The set of all vectors $A\mathbf x$, so all linear combinations of the columns of $A$. | Tập mọi vector $A\mathbf x$, tức là mọi tổ hợp tuyến tính của các cột của $A$. | la-sheet | column spaces?
-Null space | không gian không (null space) | The set of all vectors $\mathbf x$ with $A\mathbf x=\mathbf 0$. | Tập mọi vector $\mathbf x$ thỏa $A\mathbf x=\mathbf 0$. | m5-null | null spaces?
+Null space | không gian nghiệm | The set of all vectors $\mathbf x$ with $A\mathbf x=\mathbf 0$. | Tập mọi vector $\mathbf x$ thỏa $A\mathbf x=\mathbf 0$. | m5-null | null spaces?
 Rank | hạng | The number of pivots of a matrix. It's also the dimension of the column space. | Số pivot của ma trận. Đây cũng là số chiều của không gian cột. | m5-four | the rank
 Determinant | định thức | A number that tells you by which factor $A$ changes areas or volumes. If it's 0, the matrix has no inverse. | Con số cho biết $A$ làm diện tích hoặc thể tích thay đổi bao nhiêu lần. Nếu bằng 0 thì ma trận không có nghịch đảo. | la-det | determinants?
 Cofactor | phần bù đại số | The determinant that is left after you delete one row and one column, multiplied by the sign $(-1)^{i+j}$. | Định thức còn lại sau khi bỏ một dòng và một cột, nhân với dấu $(-1)^{i+j}$. | m6-cofactor | cofactors?
@@ -166,7 +166,7 @@ Dendrogram | biểu đồ cây | A tree diagram that shows the order in which th
 Linkage | cách đo khoảng cách nhóm | The rule that says how the distance between two groups is measured. | Quy tắc cho biết khoảng cách giữa hai nhóm được đo thế nào. | c11-hier | linkages?
 Core point | điểm lõi | A point that has at least the required number of points within the distance $\varepsilon$. | Điểm có ít nhất số điểm yêu cầu nằm trong khoảng cách $\varepsilon$. | c11-dbscan | core points?
 Activation function | hàm kích hoạt | A nonlinear function that is applied after each neuron. Without it, the whole network would be a linear model. | Hàm phi tuyến được áp dụng sau mỗi nơ-ron. Không có nó thì cả mạng chỉ là một mô hình tuyến tính. | c12-nn | activation(?: functions?)?
-Hidden layer | lớp ẩn | A layer of neurons between the input and the output. | Lớp nơ-ron nằm giữa đầu vào và đầu ra. | c12-nn | hidden layers?
+Hidden layer | layer ẩn (lớp ẩn) | A layer of neurons between the input and the output. | Layer (tầng) nơ-ron nằm giữa đầu vào và đầu ra. | c12-nn | hidden layers?
 Chain rule | quy tắc chuỗi | The derivative of a composition of functions is the product of their derivatives. | Đạo hàm của hàm hợp bằng tích các đạo hàm. | c12-bp | chain rule
 Filter | bộ lọc | A small matrix of weights that is moved across the whole picture. | Ma trận trọng số nhỏ được di chuyển trên khắp bức ảnh. | c12-cnn | filters?
 Feature map | bản đồ đặc trưng | The output of a filter. Its values are large where the picture contains the pattern of the filter. | Đầu ra của một bộ lọc. Giá trị lớn ở những chỗ bức ảnh có chứa mẫu của bộ lọc. | c12-cnn | feature maps?
@@ -199,7 +199,7 @@ Ordinal | thứ bậc (ordinal) | Categories that have an order, for example sma
 Nominal | định danh (nominal) | Categories that have no order, for example colors. | Các loại không có thứ tự, chẳng hạn màu sắc. | p1-kinds | -
 Scope | scope | The part of a program in which you can use a certain name. | Phần của chương trình mà ở đó dùng được một cái tên. | p2-scope | -
 Bigram | cặp từ (bigram) | Two neighboring words that are counted as one unit. | Hai từ đứng cạnh nhau được đếm như một đơn vị. | t-tokens | bigrams?
-Masking | masking | Outliers can make the sd so large that they no longer look unusual themselves. | Các ngoại lai có thể làm sd lớn tới mức chính chúng không còn trông bất thường. | cl-out | -
+Masking | masking | Outliers can make the sd so large that they no longer look unusual themselves. | Các outlier có thể làm sd lớn tới mức chính chúng không còn trông bất thường. | cl-out | -
 Robust | robust | A statistic is robust if a few extreme values hardly change it. | Một đại lượng thống kê là robust nếu vài giá trị cực đoan hầu như không làm nó thay đổi. | cl-out | -
 Axes | axes | One single chart inside a Matplotlib figure. | Một biểu đồ nằm trong một figure của Matplotlib. | viz-mpl | -
 Seasonal naive | seasonal naive | A forecast that simply uses the value from one season before, for example from the same weekday last week. | Dự báo chỉ dùng lại giá trị của một chu kỳ trước, chẳng hạn của cùng thứ đó tuần trước. | ts-fore | -
@@ -221,6 +221,6 @@ Early stopping | early stopping | You stop the training when the validation loss
 Augmentation | augmentation | You create additional training pictures by shifting, rotating or cropping the ones you have. | Tạo thêm ảnh huấn luyện bằng cách dời, xoay hoặc cắt các ảnh đã có. | c13-img | -
 Padding | padding | Zeros are added around the picture so that the feature map doesn't get smaller. | Thêm các số 0 quanh bức ảnh để feature map không bị nhỏ lại. | c13-size | -
 Stride | stride | The number of pixels by which the filter moves in each step. | Số pixel mà bộ lọc dịch chuyển ở mỗi bước. | c13-size | -
-Transfer learning | transfer learning | You use a network that was trained with other data, and train only its last layers again. | Dùng một mạng đã huấn luyện với dữ liệu khác và chỉ huấn luyện lại các lớp cuối của nó. | c13-run | -
+Transfer learning | transfer learning | You use a network that was trained with other data, and train only its last layers again. | Dùng một mạng đã huấn luyện với dữ liệu khác và chỉ huấn luyện lại các layer cuối của nó. | c13-run | -
 Hidden state | hidden state | The vector in which a recurrent network stores what it has seen in the steps before. | Vector mà mạng hồi quy dùng để lưu những gì đã thấy ở các bước trước. | c13-rnn | -
 Embedding | embedding | A short vector that stands for a word. Words with a similar meaning have similar vectors. | Một vector ngắn đại diện cho một từ. Những từ gần nghĩa có vector gần giống nhau. | c13-rnn | embeddings?

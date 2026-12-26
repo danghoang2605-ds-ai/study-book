@@ -1,8 +1,8 @@
-## cl-out | Finding and dealing with outliers | Tìm và xử lý ngoại lai (outlier)
+## cl-out | Finding and dealing with outliers | Tìm và xử lý outlier
 An outlier is a value that is far away from all the others. There are rules for finding outliers, but what you should do with them depends on why they occurred.
 ~ Ngoại lai (outlier) là giá trị nằm rất xa các giá trị còn lại. Có những quy tắc để tìm ra outlier, nhưng nên làm gì với nó thì tùy vào lý do nó xuất hiện.
 $$\text{suspicious if below }Q_1-1.5\,\text{IQR}\ \text{ or above }Q_3+1.5\,\text{IQR}$$
->h Worked example: 9, 12, 14, 15, 20, 60 ~ Ví dụ tính tay: 9, 12, 14, 15, 20, 60
+>h Worked example: is 60 an outlier in 9, 12, 14, 15, 20, 60? ~ Ví dụ tính tay: 60 có phải là outlier trong 9, 12, 14, 15, 20, 60 không?
 #. The quartiles are $Q_1=12.5$ and $Q_3=18.75$, so $\text{IQR}=6.25$.
 ~ Các tứ phân vị là $Q_1=12.5$ và $Q_3=18.75$, nên $\text{IQR}=6.25$.
 #. The limits are $12.5-9.4=3.1$ and $18.75+9.4=28.1$.
@@ -36,7 +36,7 @@ In Matplotlib, the **figure** is the whole image and an **axes** is one chart in
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.plot(day, cups, marker="o",
         label="cups")
-ax.set_title("Rain costs 4 cups a day")
+ax.set_title("4 fewer cups on rainy days")
 ax.set_xlabel("day")
 ax.set_ylabel("cups sold")
 ax.legend()
@@ -124,7 +124,7 @@ $$J(b_0,b_1)=\frac1n\sum(b_0+b_1x_i-y_i)^2$$
 ~| Đạo hàm theo | Công thức, với $e_i=\hat y_i-y_i$ |
 ~|  |  |
 ~|  |  |
->h Worked example: the points $(0,1)$ and $(1,3)$ with $\alpha=0.1$ ~ Ví dụ tính tay: hai điểm $(0,1)$ và $(1,3)$ với $\alpha=0.1$
+>h Worked example: the first two steps for $(0,1)$ and $(1,3)$ with $\alpha=0.1$ ~ Ví dụ tính tay: hai bước đầu với hai điểm $(0,1)$ và $(1,3)$, $\alpha=0.1$
 #. Start at $(0,0)$. Both predictions are 0, so the errors are $-1$ and $-3$, and $J=\frac{1+9}2=5$.
 ~ Bắt đầu ở $(0,0)$. Cả hai dự đoán đều bằng 0, nên các sai số là $-1$ và $-3$, và $J=\frac{1+9}2=5$.
 #. The derivatives are $\frac22(-1-3)=-4$ and $\frac22(-1\cdot0-3\cdot1)=-3$.
@@ -155,7 +155,7 @@ for step in range(1000):
 ## ml-pca2 | PCA calculated by hand | Tính PCA bằng tay
 In this example you calculate a PCA by hand for five points. After that, you'll understand every number that `PCA()` returns.
 ~ Trong ví dụ này, ta tính PCA bằng tay cho năm điểm. Sau đó bạn sẽ hiểu mọi con số mà `PCA()` trả về.
->h Worked example: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$ ~ Ví dụ tính tay: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$
+>h Worked example: PCA of $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$ ~ Ví dụ tính tay: PCA của $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$
 #. **Center the data.** Both means are already 0, so nothing changes here.
 ~ **Trừ trung bình.** Cả hai trung bình đã bằng 0 nên không cần thay đổi gì.
 #. **Calculate the covariance matrix**, dividing by $n-1=4$: $\ \Sigma=\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix}$

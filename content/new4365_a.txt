@@ -94,7 +94,7 @@ math.isclose(0.1 + 0.2, 0.3)      #> True
 ~|  |  |
 >trap `bool("False")` gives `True`, because every string that isn't empty counts as true. This is also the case for `"0"`.
 ~ `bool("False")` cho `True`, vì mọi chuỗi không rỗng đều được coi là đúng. Với `"0"` cũng vậy.
-@fig tables {o:{low:1,t:v=>{const E=[['7 / 2','3.5','float'],['7 // 2','3','int'],['7 % 2','1','int'],['"7" + "2"',"'72'",'str'],['"7" * 2',"'77'",'str'],['7 > 2','True','bool'],['True + True','2','int'],['"7" + 2','TypeError','']][Math.round(v.k)];return[{head:['you write','you get','type'],rows:[E],w:[12,10,6],hl:(i,j)=>j===1?(E[2]?'g':'o'):j===2&&E[2]?'b':null}]}},v:{k:0},ctl:[['k','example',0,7,1]],eq:v=>['\\text{a normal division gives a float}','\\text{rounded down}','7=2\\cdot3+\\gd1','\\text{text: glued together}','\\text{text: repeated}','\\text{a comparison gives True or False}','\\text{True counts as 1}','\\og{\\text{text and number don\'t mix: convert first}}'][Math.round(v.k)]}
+@fig tables {o:{low:1,t:v=>{const E=[['7 / 2','3.5','float'],['7 // 2','3','int'],['7 % 2','1','int'],['"7" + "2"',"'72'",'str'],['"7" * 2',"'77'",'str'],['7 > 2','True','bool'],['True + True','2','int'],['"7" + 2','TypeError','']][Math.round(v.k)];return[{head:['you write','you get','type'],rows:[E],w:[12,10,6],hl:(i,j)=>j===1?(E[2]?'g':'o'):j===2&&E[2]?'b':null}]}},v:{k:0},ctl:[['k','example',0,7,1]],eq:v=>['\\text{a normal division gives a float}','\\text{rounded down}','7=2\\cdot3+\\gd1','\\text{strings are joined together}','\\text{text: repeated}','\\text{a comparison gives True or False}','\\text{True counts as 1}','\\og{\\text{text and number don\'t mix: convert first}}'][Math.round(v.k)]}
 
 ## py-text | Working with strings | Làm việc với chuỗi ký tự
 A string is a sequence of characters, and you can access its parts by position, just like in a list. For cleaning text you mostly need only a few methods.
@@ -138,7 +138,7 @@ s.replace("large", "L") #> 'latte, L'
 ~ Sau dấu hai chấm là định dạng: `.2f` cho hai chữ số thập phân, `%` cho phần trăm, `,` để tách hàng nghìn. Điều này chỉ làm thay đổi cách in ra, không làm thay đổi con số.
 >trap If you only write `s.strip()`, the variable `s` stays the same, because the result isn't stored anywhere. You have to write `s = s.strip()`.
 ~ Nếu chỉ viết `s.strip()` thì biến `s` vẫn như cũ, vì kết quả không được lưu lại. Phải viết `s = s.strip()`.
-@fig tables {o:{low:1,t:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b)),W=[...'stats'];return[{title:'w = "stats"',head:W.map((_,i)=>i),rows:[W,W.map((_,i)=>'−'+(5-i))],w:Array(5).fill(6),hl:(i,j)=>i===0&&j>=a&&j<b?'g':null,dim:(i,j)=>i===1}]}},v:{a:1,b:4},ctl:[['a','from',0,5,1],['b','to',0,5,1]],eq:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b));return `\\texttt{w[${a}:${b}]}=\\gd{\\texttt{'${'stats'.slice(a,b)}'}}\\qquad${b}-${a}=${b-a}\\text{ characters}`}}
+@fig tables {o:{low:1,t:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b)),W=[...'stats'];return[{title:'w = "stats"',head:W.map((_,i)=>i),rows:[W,W.map((_,i)=>'−'+(5-i))],w:Array(5).fill(6),hl:(i,j)=>i===0&&j>=a&&j<b?'g':null,dim:(i,j)=>i===1}]}},v:{a:1,b:4},ctl:[['a','from',0,5,1],['b','to',0,5,1]],eq:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b));return `\\texttt{w[${a}:${b}]}=\\gd{\\texttt{"${'stats'.slice(a,b)}"}}\\qquad${b}-${a}=${b-a}\\text{ characters}`}}
 
 ## p1-kinds | Numeric, ordinal and nominal variables | Biến numeric, ordinal và nominal
 Before you calculate anything, think about what the values in a column mean. This decides which statistics and which charts make sense.
@@ -223,7 +223,7 @@ print(n)
 ~ Cuối cùng, thử code trong đầu với một ví dụ nhỏ gồm 2 hoặc 3 giá trị.
 >trap Don't conclude from the names what the code is **supposed** to do. Follow exactly what is written in each line, because it may contain a mistake on purpose.
 ~ Đừng nhìn tên rồi suy ra code **định** làm gì. Hãy làm theo đúng những gì viết trong từng dòng, vì có thể đề cố ý cài một lỗi.
-@fig trace {o:{code:['x = [1, 2, 3]','y = x','y = y + [4]','x.append(9)','print(x, y)'],st:[[0,{x:'[1, 2, 3]'},'one list'],[1,{x:'[1, 2, 3]',y:'[1, 2, 3]'},'a second name for the same list'],[2,{x:'[1, 2, 3]',y:'[1, 2, 3, 4]'},'+ builds a new list, y moves there'],[3,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'append changes the list of x'],[4,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'two different lists']]}}
+@fig trace {o:{code:['x = [1, 2, 3]','y = x','y = y + [4]','x.append(9)','print(x, y)'],st:[[0,{x:'[1, 2, 3]'},'one list'],[1,{x:'[1, 2, 3]',y:'[1, 2, 3]'},'a second name for the same list'],[2,{x:'[1, 2, 3]',y:'[1, 2, 3, 4]'},'+ builds a new list, and y now refers to it'],[3,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'append changes the list of x'],[4,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'two different lists']]}}
 
 ## p2-scope | Local variables and parameters | Biến cục bộ và tham số
 When a function is called, Python creates new variables for it. They disappear as soon as the function returns. The part of the program in which a name can be used is called its **scope**.
@@ -394,7 +394,7 @@ df["money"] = df.apply(price, axis=1)
 ## t-count | Counting words in texts | Đếm từ trong văn bản
 A large part of text analysis is simple: you count the words, divide by the length of the text and compare the results.
 ~ Phần lớn công việc phân tích văn bản khá đơn giản: đếm từ, chia cho độ dài văn bản rồi so sánh kết quả.
->h Worked example ~ Ví dụ tính tay
+>h Worked example: counting the words of a short review ~ Ví dụ tính tay: đếm từ trong một đánh giá ngắn
 “Great latte. Great staff, but the latte was cold. The cold brew was great.”
 ~ “Great latte. Great staff, but the latte was cold. The cold brew was great.”
 | Word | Count | Rate |

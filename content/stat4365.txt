@@ -131,38 +131,38 @@ print(x, y)
 = `y` | 22 | (3+2)*2+(1+3)*3
 ! The `x` inside the function is a local variable, so the `x` outside is still 3. The two calls give $f(3)=(3+2)\cdot2=10$ and $f(1,k{=}3)=(1+3)\cdot3=12$.
 ~ `x` trong hàm là biến cục bộ, nên `x` bên ngoài vẫn là 3. Hai lần gọi cho $f(3)=(3+2)\cdot2=10$ và $f(1,k{=}3)=(1+3)\cdot3=12$.
-?? Dry days sold 12, 15, 20 cups, rainy days 9 and 14. Over **all** ways to put the 2 rain labels on the 5 days, what is the one-sided permutation $p$-value for “dry days sell more”?
-~ Ngày khô bán 12, 15, 20 ly, ngày mưa bán 9 và 14. Xét **mọi** cách gán 2 nhãn mưa cho 5 ngày, $p$-value hoán vị một phía cho “ngày khô bán nhiều hơn” là bao nhiêu?
+?? On dry days a stand sold 12, 15 and 20 cups, and on rainy days 9 and 14. Look at **all** ways to put the 2 rain labels on the 5 days. What is the one-sided permutation $p$-value for “dry days sell more”?
+~ Một quầy bán được 12, 15 và 20 ly vào ngày khô, 9 và 14 ly vào ngày mưa. Xét **mọi** cách gán 2 nhãn mưa cho 5 ngày. $p$-value hoán vị một phía cho câu “ngày khô bán nhiều hơn” là bao nhiêu?
 = $p=$ | 0.2 | sum(sum(c)<=23 for c in itertools.combinations([12,15,20,9,14],2))/10
 ! There are $\binom52=10$ ways to choose the rainy days. The difference is at least as large as the observed one if the sum of the rainy days is at most 23. This is true for $\{9,12\}$ and $\{9,14\}$, so $p=2/10=0.2$.
 ~ Có $\binom52=10$ cách chọn các ngày mưa. Chênh lệch lớn ít nhất bằng chênh lệch quan sát được khi tổng của các ngày mưa không quá 23. Điều này đúng với $\{9,12\}$ và $\{9,14\}$, nên $p=2/10=0.2$.
 ! With only 5 days, even perfectly separated groups would give $p=0.1$. So with so few data you can't get a significant result.
 ~ Chỉ có 5 ngày thì dù hai nhóm tách biệt hoàn toàn cũng chỉ được $p=0.1$. Vì vậy với dữ liệu ít như thế, không thể có kết quả có ý nghĩa thống kê.
-?? A simulation with 2,500 games gives a share of 0.20. How many games do you need for a standard error of 0.002?
-~ Mô phỏng 2,500 ván cho tỉ lệ 0.20. Cần bao nhiêu ván để sai số chuẩn là 0.002?
+?? You simulate 2,500 games and win 20% of them, so the share is 0.20. How many games would you need for a standard error of 0.002?
+~ Bạn mô phỏng 2,500 ván và thắng 20%, tức là tỉ lệ 0.20. Cần bao nhiêu ván để sai số chuẩn chỉ còn 0.002?
 = SE now ~ SE hiện tại | 0.008 | sqrt(.2*.8/2500)
 = games ~ số ván | 40000 | .16/.002**2
 ! The standard error is now $\sqrt{0.16/2500}=0.008$. To make it four times smaller, you need $4^2=16$ times as many games, which is $40\,000$.
 ~ Sai số chuẩn hiện tại là $\sqrt{0.16/2500}=0.008$. Muốn nó nhỏ đi 4 lần thì cần gấp $4^2=16$ lần số ván, tức là $40\,000$.
 
 ## p3-prac | Practice | Luyện tập
-?? `A` has shape `(4, 3)`. Which expression subtracts from each **row** the mean of this row?
-~ `A` có shape `(4, 3)`. Biểu thức nào trừ khỏi mỗi **dòng** trung bình của chính dòng đó?
+?? `A` has shape `(4, 3)`. You want to subtract from each **row** its own mean. Which expression does this?
+~ `A` có shape `(4, 3)`. Bạn muốn trừ khỏi mỗi **dòng** trung bình của chính dòng đó. Biểu thức nào làm được điều này?
 - `A - A.mean(axis=0)`
 - `A - A.mean(axis=1)`
 + `A - A.mean(axis=1, keepdims=True)`
 - `A - A.mean()`
 ! For the row means you need `axis=1`, which gives the shape `(4,)`. Compared from the right, 3 and 4 don't fit together, so you get an error. With `keepdims=True` the shape is `(4, 1)`, and the 1 is repeated for all columns.
 ~ Muốn có trung bình của dòng thì cần `axis=1`, cho shape `(4,)`. So từ bên phải, 3 và 4 không khớp nhau nên báo lỗi. Với `keepdims=True`, shape là `(4, 1)`, và số 1 được lặp lại cho mọi cột.
-?? Let `x = np.array([4, 8, 15, 16, 23, 42])`. Calculate the three results.
-~ Cho `x = np.array([4, 8, 15, 16, 23, 42])`. Hãy tính ba kết quả.
+?? You have `x = np.array([4, 8, 15, 16, 23, 42])`. What do these three expressions give?
+~ Bạn có `x = np.array([4, 8, 15, 16, 23, 42])`. Ba biểu thức sau cho kết quả gì?
 = `(x % 2 == 0).sum()` | 4 | sum(a%2==0 for a in (4,8,15,16,23,42))
 = `x[(x > 10) & (x < 30)].mean()` | 18 | (15+16+23)/3
 = `x[~(x > 10)][-1]` | 8 | 8
 ! The even numbers are 4, 8, 16 and 42. Between 10 and 30 there are 15, 16 and 23, and their mean is 18. The values that aren't above 10 are `[4, 8]`, and the last of them is 8.
 ~ Các số chẵn là 4, 8, 16 và 42. Giữa 10 và 30 có 15, 16 và 23, trung bình là 18. Những giá trị không lớn hơn 10 là `[4, 8]`, và số cuối cùng là 8.
-?? A DataFrame has the index labels `[10, 20, 30, 40]` and the column `v = [1, 2, 3, 4]`. Calculate both sums.
-~ Một DataFrame có nhãn index `[10, 20, 30, 40]` và cột `v = [1, 2, 3, 4]`. Tính hai tổng.
+?? A DataFrame has the index labels `[10, 20, 30, 40]` and the column `v = [1, 2, 3, 4]`. What are these two sums?
+~ Một DataFrame có nhãn index `[10, 20, 30, 40]` và cột `v = [1, 2, 3, 4]`. Hai tổng sau bằng bao nhiêu?
 = `df.loc[20:40, "v"].sum()` | 9 | 2+3+4
 = `df.iloc[1:3]["v"].sum()` | 5 | 2+3
 ! `loc` uses the labels and includes the last one, so it selects 20, 30 and 40. `iloc` uses the positions and only selects 1 and 2.
@@ -172,7 +172,7 @@ print(x, y)
 You can't calculate the average of a review. So the first step is always to turn the text into numbers, usually by counting words.
 ~ Ta không thể tính trung bình của một bài review. Vì vậy bước đầu tiên luôn là đổi văn bản thành con số, thường là bằng cách đếm từ.
 >f **clean** the text: lower case, no special characters ~ **làm sạch**: đổi thành chữ thường, bỏ ký tự đặc biệt | **tokenize** it: split it into words ~ **tokenize**: tách thành từng từ | **count** the words: one row for each text ~ **đếm** từ: mỗi văn bản một dòng
->h Worked example: “Great latte, GREAT staff!” ~ Ví dụ: “Great latte, GREAT staff!”
+>h Worked example: counting the words of “Great latte, GREAT staff!” ~ Ví dụ: đếm từ trong “Great latte, GREAT staff!”
 ```
 t = text.lower()
 words = re.findall(r"[a-z']+", t)
@@ -297,8 +297,8 @@ A **lexicon** is a list that gives a score to certain words, for example good $+
 - `[0-9]{4}.[0-9]{2}`
 ! The first pattern stops after `2027-01`. The third one also accepts `--`, because `*` allows no digits at all. The last one only has two groups of digits, and its dot stands for any character.
 ~ Mẫu đầu tiên dừng ở `2027-01`. Mẫu thứ ba chấp nhận cả `--`, vì `*` cho phép không có chữ số nào. Mẫu cuối chỉ có hai nhóm chữ số, và dấu chấm trong đó là ký tự bất kỳ.
-?? “coffee” appears 18 times in 600 words of store A, and 27 times in 1,500 words of store B. Give both rates per 100 words.
-~ “coffee” xuất hiện 18 lần trong 600 từ của quán A, và 27 lần trong 1,500 từ của quán B. Tính tỉ lệ trên 100 từ.
+?? The word “coffee” appears 18 times in the 600 words of store A, and 27 times in the 1,500 words of store B. How often is that per 100 words?
+~ Từ “coffee” xuất hiện 18 lần trong 600 từ của quán A, và 27 lần trong 1,500 từ của quán B. Tính trên 100 từ thì là bao nhiêu lần?
 = A | 3 | 18/600*100
 = B | 1.8 | 27/1500*100
 ! B mentions coffee more often in total, but A mentions it more often per 100 words. If texts have different lengths, you can't compare the raw counts.
@@ -310,8 +310,8 @@ A **lexicon** is a list that gives a score to certain words, for example good $+
 ~ Mẫu này tìm các từ có đúng 4 ký tự: This, café, iced và 2027. Chữ số cũng khớp với `\w`, và Python coi é là một chữ cái.
 
 ## p5-prac | Practice | Luyện tập
-?? Find the quartiles (position $p(n-1)$, counted from 0) and the upper fence for 9, 11, 12, 13, 14, 15, 16, 20, 90.
-~ Tìm các tứ phân vị (vị trí $p(n-1)$, đếm từ 0) và giới hạn trên (upper fence) của 9, 11, 12, 13, 14, 15, 16, 20, 90.
+?? The values are 9, 11, 12, 13, 14, 15, 16, 20 and 90. What are the two quartiles (position $p(n-1)$, counted from 0) and the upper fence?
+~ Các giá trị là 9, 11, 12, 13, 14, 15, 16, 20 và 90. Hai tứ phân vị (vị trí $p(n-1)$, đếm từ 0) và giới hạn trên (upper fence) là bao nhiêu?
 = $Q_1=$ | 12 | float(np.quantile([9,11,12,13,14,15,16,20,90],.25))
 = $Q_3=$ | 16 | float(np.quantile([9,11,12,13,14,15,16,20,90],.75))
 = upper fence ~ giới hạn trên | 22 | 16+1.5*4
@@ -330,20 +330,20 @@ A **lexicon** is a list that gives a score to certain words, for example good $+
 ~ Tổng bình phương vẫn là $16+0+16=32$, nhưng giờ chia cho 4 thay vì 2. Vì vậy phương sai chỉ còn một nửa, dù ta không hề có thêm thông tin gì.
 
 ## p6-prac | Practice | Luyện tập
-?? Two stands sold these numbers of cups: A 10, 20 and B 30, 30, 60. What do `transform("mean")` and the difference from the group mean give for the **last** row of B?
-~ Hai quầy bán được số ly như sau: A 10, 20 và B 30, 30, 60. Với dòng **cuối** của B, `transform("mean")` và chênh lệch so với trung bình nhóm là bao nhiêu?
+?? Stand A sold 10 and 20 cups, and stand B sold 30, 30 and 60. Look at the **last** row of B. What does `transform("mean")` give there, and how far is the row from its group mean?
+~ Quầy A bán được 10 và 20 ly, còn quầy B bán được 30, 30 và 60 ly. Xét dòng **cuối** của B. Ở đó `transform("mean")` cho giá trị nào, và dòng này cách trung bình nhóm bao nhiêu?
 = `transform("mean")` | 40 | (30+30+60)/3
 = difference ~ chênh lệch | 20 | 60-40
 ! `transform` writes the group mean 40 into every row of B, so the last row gives $60-40=20$. `agg` would return only two rows, one for each stand, so you couldn't subtract them from the five original rows.
 ~ `transform` ghi trung bình nhóm 40 vào mọi dòng của B, nên dòng cuối cho $60-40=20$. `agg` chỉ trả về hai dòng, mỗi quầy một dòng, nên không thể trừ khỏi năm dòng ban đầu.
-?? `orders` has the customer keys a, a, b, c. `people` has a, b, b, d. How many rows do an inner and a left join (orders on the left) have?
-~ `orders` có các khóa khách a, a, b, c. `people` có a, b, b, d. Inner join và left join (orders bên trái) có bao nhiêu dòng?
+?? The table `orders` has the customer keys a, a, b, c, and the table `people` has a, b, b, d. How many rows do you get from an inner join and from a left join with `orders` on the left?
+~ Bảng `orders` có các khóa khách hàng a, a, b, c, còn bảng `people` có a, b, b, d. Inner join, và left join với `orders` ở bên trái, cho bao nhiêu dòng?
 = inner | 4 | 2*1+1*2
 = left | 5 | 2*1+1*2+1
 ! Key a gives $2\cdot1=2$ rows and key b gives $1\cdot2=2$ rows, so the inner join has 4 rows. The left join also keeps the order of customer c, with `NaN`, so it has 5. The person d isn't in either of them.
 ~ Khóa a cho $2\cdot1=2$ dòng, khóa b cho $1\cdot2=2$ dòng, nên inner join có 4 dòng. Left join giữ thêm đơn hàng của khách c, với `NaN`, nên có 5 dòng. Người d không có trong cả hai.
-?? Of 40 rainy days 10 were busy, of 60 dry days 30 were busy. “Of all busy days, how many percent were rainy?”
-~ Trong 40 ngày mưa có 10 ngày đông khách, trong 60 ngày khô có 30 ngày đông. “Trong mọi ngày đông khách, bao nhiêu phần trăm là ngày mưa?”
+?? A stand was busy on 10 of 40 rainy days and on 30 of 60 dry days. What percentage of all busy days were rainy?
+~ Một quầy đông khách trong 10 trên 40 ngày mưa và 30 trên 60 ngày khô. Trong tất cả các ngày đông khách, bao nhiêu phần trăm là ngày mưa?
 = percent ~ phần trăm | 25 | 10/40*100
 ! “Of all busy days” tells you the denominator. There were $10+30=40$ busy days, so the answer is $10/40=25\%$. In a crosstab with rain in the rows, you would use `normalize="columns"`.
 ~ “Trong mọi ngày đông khách” cho biết mẫu số. Có $10+30=40$ ngày đông khách, nên đáp số là $10/40=25\%$. Trong crosstab có mưa theo dòng, bạn sẽ dùng `normalize="columns"`.
@@ -359,7 +359,7 @@ If you want to know which two customers are similar, you need a number that desc
 ~|  |  | độ dài đường thẳng nối hai điểm |
 ~|  |  | quãng đường nếu chỉ đi theo các con phố vuông góc |
 ~|  |  | chỉ góc giữa hai vector |
->h Worked example: $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$ ~ Ví dụ tính tay: $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$
+>h Worked example: how far apart are $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$? ~ Ví dụ tính tay: $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$ cách nhau bao xa?
 - The Euclidean distance is $\sqrt{3^2+4^2}=5$.
 ~ Khoảng cách Euclid là $\sqrt{3^2+4^2}=5$.
 - The Manhattan distance is $3+4=7$.
@@ -392,40 +392,40 @@ If you want to know which two customers are similar, you need a number that desc
 ~ Hai điểm phải nằm trên cùng một tia xuất phát từ gốc tọa độ. Ví dụ là hai văn bản dùng cùng những từ, nhưng một bài dài gấp đôi. Cosine coi chúng như nhau, còn khoảng cách Euclid giữa chúng thì lớn.
 
 ## p7-prac | Practice | Luyện tập
-?? Calculate the covariance and the correlation of $x=1,2,3,4$ and $y=2,1,4,5$.
-~ Tính covariance và hệ số tương quan của $x=1,2,3,4$ và $y=2,1,4,5$.
+?? What are the covariance and the correlation of $x=1,2,3,4$ and $y=2,1,4,5$?
+~ Covariance và hệ số tương quan của $x=1,2,3,4$ và $y=2,1,4,5$ là bao nhiêu?
 = covariance ~ covariance | 2 | float(np.cov([1,2,3,4],[2,1,4,5])[0,1])
 = $r=$ | 0.849 | float(np.corrcoef([1,2,3,4],[2,1,4,5])[0,1])
 ! The deviations are $(-1.5,-.5,.5,1.5)$ and $(-1,-2,1,2)$. Their products add up to $1.5+1+0.5+3=6$, so the covariance is $6/3=2$. With $S_{xx}=5$ and $S_{yy}=10$, we get $r=6/\sqrt{50}=0.849$.
 ~ Các độ lệch là $(-1.5,-.5,.5,1.5)$ và $(-1,-2,1,2)$. Tổng các tích là $1.5+1+0.5+3=6$, nên covariance là $6/3=2$. Với $S_{xx}=5$ và $S_{yy}=10$, ta có $r=6/\sqrt{50}=0.849$.
-?? Do two steps of gradient descent for $J(\theta)=\theta^2-4\theta+7$ from $\theta=6$ with $\alpha=0.25$.
-~ Làm hai bước gradient descent cho $J(\theta)=\theta^2-4\theta+7$ từ $\theta=6$ với $\alpha=0.25$.
+?? You minimize $J(\theta)=\theta^2-4\theta+7$ with gradient descent. You start at $\theta=6$ and use $\alpha=0.25$. Where are you after one step and after two steps?
+~ Bạn dùng gradient descent để tìm giá trị nhỏ nhất của $J(\theta)=\theta^2-4\theta+7$. Bạn bắt đầu ở $\theta=6$ và dùng $\alpha=0.25$. Sau một bước và sau hai bước, bạn ở đâu?
 = $\theta_1=$ | 4 | 6-.25*(2*6-4)
 = $\theta_2=$ | 3 | 4-.25*(2*4-4)
 ! The derivative is $J'=2\theta-4$. The first step gives $6-0.25\cdot8=4$ and the second one $4-0.25\cdot4=3$. The minimum is at 2, and the distance to it is halved in every step, because $1-2\alpha=0.5$.
 ~ Đạo hàm là $J'=2\theta-4$. Bước thứ nhất cho $6-0.25\cdot8=4$, bước thứ hai cho $4-0.25\cdot4=3$. Cực tiểu nằm ở 2, và khoảng cách tới đó giảm một nửa sau mỗi bước, vì $1-2\alpha=0.5$.
-?? Customer A: age 30, income 50,000. B: age 60, income 50,500. C: age 31, income 52,000. The sds are 10 years and 5,000 dollars. Who is nearer to A after standardizing, and how far?
-~ Khách A: 30 tuổi, thu nhập 50,000. B: 60 tuổi, 50,500. C: 31 tuổi, 52,000. Độ lệch chuẩn là 10 năm và 5,000 đô. Sau khi chuẩn hóa, ai gần A hơn và cách bao xa?
+?? Customer A is 30 years old and earns 50,000. Customer B is 60 and earns 50,500, and customer C is 31 and earns 52,000. The standard deviations are 10 years and 5,000 dollars. How far are B and C from A after standardizing?
+~ Khách A 30 tuổi và có thu nhập 50,000. Khách B 60 tuổi và có thu nhập 50,500, còn khách C 31 tuổi và có thu nhập 52,000. Độ lệch chuẩn là 10 năm và 5,000 đô. Sau khi chuẩn hóa, B và C cách A bao xa?
 = distance A–B ~ khoảng cách A–B | 3.002 | sqrt(3**2+.1**2)
 = distance A–C ~ khoảng cách A–C | 0.412 | sqrt(.1**2+.4**2)
 ! In the original units, B seems to be closer (about 501 compared with 2000). After standardizing, B differs from A by $(3,0.1)$ and C only by $(0.1,0.4)$. So C is the customer who is more similar to A.
 ~ Theo đơn vị gốc thì B có vẻ gần A hơn (khoảng 501 so với 2000). Sau khi chuẩn hóa, B lệch với A $(3,0.1)$, còn C chỉ lệch $(0.1,0.4)$. Vậy C mới là khách hàng giống A hơn.
 
 ## p8-prac | Practice | Luyện tập
-?? For the five coffee days $b_1=0.435$ and its standard error is $0.160$, with 3 df and $t^*=3.18$. Give $t$ and the upper end of the 95% interval.
-~ Với năm ngày bán cà phê, $b_1=0.435$ và sai số chuẩn $0.160$, 3 df và $t^*=3.18$. Tính $t$ và đầu trên của khoảng tin cậy 95%.
+?? For the five coffee days, the slope is $b_1=0.435$ and its standard error is $0.160$. There are 3 df, so $t^*=3.18$. What is $t$, and where does the 95% interval end?
+~ Với năm ngày bán cà phê, độ dốc là $b_1=0.435$ và sai số chuẩn là $0.160$. Có 3 df nên $t^*=3.18$. $t$ bằng bao nhiêu, và khoảng tin cậy 95% kết thúc ở đâu?
 = $t=$ | 2.72 | .435/.160 | .02
 = upper end ~ đầu trên | 0.944 | .435+3.18*.160
 ! Since $t=2.72<3.18$, the interval $(-0.07,\ 0.94)$ contains 0. So with only 5 days, the effect of the temperature isn't significant, even though $r=0.84$ is high.
 ~ Vì $t=2.72<3.18$ nên khoảng $(-0.07,\ 0.94)$ có chứa 0. Như vậy chỉ với 5 ngày, ảnh hưởng của nhiệt độ chưa có ý nghĩa thống kê, dù $r=0.84$ khá cao.
-?? A logistic model has $\ln\frac p{1-p}=-3+0.5x$. Find $p$ at $x=8$, and the factor on the odds for 2 more units of $x$.
-~ Mô hình logistic có $\ln\frac p{1-p}=-3+0.5x$. Tìm $p$ tại $x=8$, và hệ số nhân của odds khi $x$ tăng 2 đơn vị.
+?? A logistic model is $\ln\frac p{1-p}=-3+0.5x$. What is $p$ at $x=8$? And by which factor do the odds change when $x$ increases by 2?
+~ Một mô hình logistic là $\ln\frac p{1-p}=-3+0.5x$. $p$ bằng bao nhiêu tại $x=8$? Và khi $x$ tăng 2 đơn vị thì odds được nhân với bao nhiêu?
 = $p=$ | 0.731 | 1/(1+exp(-1))
 = odds factor ~ hệ số nhân odds | 2.718 | exp(1)
 ! At $x=8$ we have $z=-3+4=1$, so $p=1/(1+e^{-1})=0.731$. Two more units of $x$ multiply the odds by $e^{0.5\cdot2}=e$.
 ~ Tại $x=8$ ta có $z=-3+4=1$, nên $p=1/(1+e^{-1})=0.731$. Khi $x$ tăng thêm 2 đơn vị, odds được nhân với $e^{0.5\cdot2}=e$.
-?? A spam filter has $TP=40$, $FN=10$, $FP=20$ and $TN=930$. Find the accuracy, the recall and the precision.
-~ Một bộ lọc spam có $TP=40$, $FN=10$, $FP=20$ và $TN=930$. Tính accuracy, recall và precision.
+?? A spam filter has $TP=40$, $FN=10$, $FP=20$ and $TN=930$. What are its accuracy, recall and precision?
+~ Một bộ lọc spam có $TP=40$, $FN=10$, $FP=20$ và $TN=930$. Accuracy, recall và precision của nó là bao nhiêu?
 = accuracy | 0.97 | 970/1000
 = recall | 0.8 | 40/50
 = precision | 0.667 | 40/60
@@ -433,8 +433,8 @@ If you want to know which two customers are similar, you need a number that desc
 ~ Accuracy 97% nghe rất tốt, nhưng một bộ lọc không bao giờ báo spam cũng đã đạt 95%. Recall cho biết cứ năm thư spam thì có một thư không bị phát hiện, còn precision cho biết cứ ba thư bị đánh dấu spam thì có một thư bình thường.
 
 ## p9-prac | Practice | Luyện tập
-?? Two standardized columns have correlation 0.6. Which share of the variance does the first component explain? What is the score on PC1 of the row $(2,1)$?
-~ Hai cột đã chuẩn hóa có tương quan 0.6. Thành phần thứ nhất giải thích bao nhiêu phần phương sai? Score trên PC1 của dòng $(2,1)$ là bao nhiêu?
+?? Two standardized columns have a correlation of 0.6. What share of the variance does the first component explain, and what is the PC1 score of the row $(2,1)$?
+~ Hai cột đã chuẩn hóa có tương quan 0.6. Thành phần thứ nhất giải thích bao nhiêu phần phương sai, và score trên PC1 của dòng $(2,1)$ là bao nhiêu?
 = share ~ tỉ lệ | 0.8 | 1.6/2
 = score | 2.121 | 3/sqrt(2)
 ! The eigenvalues are $\lambda=1\pm0.6$, so the proportion is $1.6/2=0.8$. PC1 is $\frac1{\sqrt2}(1,1)$, and the score is the dot product $\frac{2+1}{\sqrt2}=2.12$.
@@ -507,7 +507,7 @@ $$r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$$
 ~ Cột cao ở $k=7$ nghĩa là mỗi ngày giống với cùng thứ đó của tuần trước.
 - Bars between $-1.96/\sqrt n$ and $1.96/\sqrt n$ could be due to chance. Even if there's no autocorrelation, about 1 in 20 bars lies outside these limits.
 ~ Những cột nằm giữa $-1.96/\sqrt n$ và $1.96/\sqrt n$ có thể chỉ do ngẫu nhiên. Ngay cả khi không có tự tương quan, cứ khoảng 20 cột vẫn có 1 cột vượt ra ngoài giới hạn này.
->h Worked example: 1, 3, 1, 3 ~ Ví dụ tính tay: 1, 3, 1, 3
+>h Worked example: the autocorrelation of 1, 3, 1, 3 ~ Ví dụ tính tay: tự tương quan của 1, 3, 1, 3
 #. The mean is 2 and the deviations are $-1,1,-1,1$. Their squares add up to 4.
 ~ Trung bình là 2 và các độ lệch là $-1,1,-1,1$. Tổng bình phương của chúng là 4.
 #. If you shift the series by 1, you get three products of $-1$, so $r_1=-\frac34$.
@@ -617,8 +617,8 @@ An analysis is only useful if other people can understand it, repeat it and trus
 ~ Khi dùng SQL từ Python, đừng bao giờ chèn thẳng dữ liệu người dùng nhập vào câu truy vấn, vì nó có thể chứa mã độc. Hãy dùng placeholder: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
 
 ## p10-prac | Practice | Luyện tập
-?? Two weeks of sales, Monday to Sunday: 10, 12, 11, 13, 20, 30, 16 and 12, 14, 13, 15, 22, 32, 18. What is the centered 7-day average at the first Thursday, and at the day after?
-~ Doanh số hai tuần, thứ Hai tới Chủ nhật: 10, 12, 11, 13, 20, 30, 16 và 12, 14, 13, 15, 22, 32, 18. Trung bình trượt 7 ngày căn giữa tại thứ Năm đầu tiên và tại ngày kế tiếp là bao nhiêu?
+?? A stand sold 10, 12, 11, 13, 20, 30 and 16 cups in the first week, from Monday to Sunday, and 12, 14, 13, 15, 22, 32 and 18 in the second week. What is the centered 7-day average on the first Thursday, and on the day after?
+~ Từ thứ Hai tới Chủ nhật, một quầy bán được 10, 12, 11, 13, 20, 30 và 16 ly trong tuần đầu, rồi 12, 14, 13, 15, 22, 32 và 18 ly trong tuần thứ hai. Trung bình trượt 7 ngày căn giữa tại thứ Năm đầu tiên và tại ngày kế tiếp là bao nhiêu?
 = Thursday ~ thứ Năm | 16 | (10+12+11+13+20+30+16)/7
 = Friday ~ thứ Sáu | 16.29 | (12+11+13+20+30+16+12)/7
 ! For Thursday, the average is $112/7=16$. One day later, the first Monday (10) is no longer included and the second Monday (12) is added, which gives $114/7=16.29$. The high weekend sales hardly change the average, because every window contains exactly one weekend.

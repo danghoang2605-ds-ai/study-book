@@ -46,7 +46,7 @@ TypeError: unsupported operand type(s)
 ~ Lỗi logic chỉ tìm ra được khi thử một trường hợp đã tính tay, chẳng hạn `assert mean([1, 2, 6]) == 3`.
 >trap Avoid `try: … except: pass`, because it hides all errors, including those you didn't expect. Only catch the error you know about, for example with `except ValueError:`.
 ~ Tránh viết `try: … except: pass`, vì nó che mọi lỗi, kể cả những lỗi bạn không lường trước. Chỉ nên bắt đúng lỗi mà bạn biết, chẳng hạn bằng `except ValueError:`.
-@fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start here: WHAT. A number plus a text'],[8,{},'one line up: WHERE. Inside mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
+@fig trace {o:{code:['def mean(v):','    return sum(v) / len(v)','','cups = ["12", "15", "9"]','mean(cups)','','Traceback (most recent call last):','  line 5, in <module>','  line 2, in mean','TypeError: unsupported operand','  type(s) for +: int and str'],st:[[9,{},'start at the bottom: a number plus a text'],[8,{},'one line up: it happened in mean, line 2'],[1,{'v[0]':"'12'",type:'str'},'print the value: it is text, not a number'],[3,{'v[0]':"'12'",type:'str'},'the real cause: the quotes in line 4'],[4,{'v[0]':12,type:'int'},'after the repair [12, 15, 9] the answer is 12']]}}
 
 ## r-py | R and Python side by side | So sánh R và Python
 You'll use both languages in your courses. They can do the same things, so once you know how something is done in one of them, you only have to learn how it's written in the other.
@@ -191,7 +191,7 @@ df = df.drop_duplicates()
 ~ `errors="coerce"` biến mọi thứ không phải số thành `NaN`. Hãy đếm số giá trị thiếu trước và sau để biết đã mất bao nhiêu giá trị và là những giá trị nào.
 >trap Two identical rows aren't always a mistake, because two customers may have bought the same thing. If there's an ID, use it: `duplicated(subset=["order_id"])`.
 ~ Hai dòng giống hệt nhau không phải lúc nào cũng là lỗi, vì hai khách có thể mua cùng một thứ. Nếu có mã ID thì hãy dùng nó: `duplicated(subset=["order_id"])`.
-@fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value: count what you lose}`,R`-4\text{ cups is impossible: missing, not }0`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
+@fig tables {o:{t:v=>{const k=Math.round(v.k),S=[[1,' Broad','12'],[2,'broad','fifteen'],[3,'Brd','-4'],[4,'campus','20'],[4,'campus','20']];let r=S.map(a=>[...a]);if(k>0)r=r.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>1)r=r.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);if(k>2)r=r.map(a=>[a[0],a[1],a[2]<0?'NaN':a[2]]);if(k>3)r=r.slice(0,4);const o=k?(()=>{let q=S.map(a=>[...a]);if(k>1)q=q.map(a=>[a[0],a[1].trim().toLowerCase().replace(/^brd$/,'broad'),a[2]]);if(k>2)q=q.map(a=>[a[0],a[1],isNaN(+a[2])?'NaN':+a[2]]);return q})():null;return[{title:'5 rows as delivered'.replace('5',r.length).replace('as delivered',k?'after step '+k:'as delivered'),head:['id','stand','cups'],rows:r,w:[5,12,11],hl:(i,j)=>o&&k<4&&String(o[i][j])!==String(r[i][j])?'b':!k&&(j===1&&i!==1&&i<3||j===2&&(i===1||i===2)||i===4)?'o':null}]}},v:{k:0},ctl:[['k','step',0,4,1,['raw','1 spelling','2 numbers','3 impossible','4 doubles']]],eq:v=>[R`\og{\text{five problems in five rows}}`,R`\text{one name for every stand}`,R`\text{fifteen becomes a missing value}`,R`-4\text{ cups is impossible, so it becomes missing}`,R`\gd{\text{ready: 4 rows, 2 stands, 2 missing values}}`][Math.round(v.k)]}
 @ok Math.round(v.k)===4 ;; {k:4}
 >g Go through the four steps and watch how the table changes.
 ~ Bấm qua cả bốn bước và quan sát bảng thay đổi thế nào.
@@ -251,7 +251,7 @@ $$S=\frac1{n-1}X_c^TX_c,\qquad S_{jk}=\text{cov}(x_j,x_k)$$
 ~| ô $(j,k)$ | covariance của cột $j$ và cột $k$, giống với ô $(k,j)$ |
 - $X_c$ is the data matrix after you've subtracted its mean from each column. Every entry of $X_c^TX_c$ is the dot product of two columns.
 ~ $X_c$ là ma trận dữ liệu sau khi đã trừ trung bình ở từng cột. Mỗi phần tử của $X_c^TX_c$ là dot product của hai cột.
->h Worked example: the columns $(1,2,3)$ and $(2,4,3)$ ~ Ví dụ tính tay: hai cột $(1,2,3)$ và $(2,4,3)$
+>h Worked example: covariance and correlation of $(1,2,3)$ and $(2,4,3)$ ~ Ví dụ tính tay: covariance và tương quan của $(1,2,3)$ và $(2,4,3)$
 #. Subtract the means to get $(-1,0,1)$ and $(-1,1,0)$.
 ~ Trừ trung bình, ta được $(-1,0,1)$ và $(-1,1,0)$.
 #. The dot product of each column with itself is 2, and the dot product of the two columns is 1.
@@ -403,7 +403,7 @@ $$\hat y_0\pm t^*\hat\sigma\sqrt{\;?+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
 ~ $\frac{(x_0-\bar x)^2}{S_{xx}}$ có mặt vì độ dốc cũng là một ước lượng. $x_0$ càng xa $\bar x$ thì sai số của độ dốc càng ảnh hưởng nhiều tới dự đoán.
 - The additional 1 in the prediction interval stands for the random deviation of this one person.
 ~ Số 1 thêm vào trong khoảng dự đoán ứng với độ lệch ngẫu nhiên của riêng người đó.
->h Worked example: $x_0=3$ ~ Ví dụ tính tay: $x_0=3$
+>h Worked example: both intervals at $x_0=3$ ~ Ví dụ tính tay: hai khoảng tại $x_0=3$
 #. Here $n=5$, $\bar x=3$ and $S_{xx}=10$. With SSE $=14$ and 3 df we get $\hat\sigma=\sqrt{14/3}=2.16$.
 ~ Ở đây $n=5$, $\bar x=3$ và $S_{xx}=10$. Với SSE $=14$ và 3 df, ta có $\hat\sigma=\sqrt{14/3}=2.16$.
 #. For a 95% interval, $t^*$ cuts off 5% of the $t$ distribution in both tails together. With 3 df this is 3.18.
@@ -474,7 +474,7 @@ c.most_common(1)        #> [('red', 2)]
 Sometimes there's no simple formula for the derivative of the cost function. You can still estimate the slope by changing $\theta$ a little and measuring how much $J$ changes.
 ~ Đôi khi không có công thức đơn giản cho đạo hàm của hàm chi phí. Khi đó vẫn ước lượng được độ dốc bằng cách thay đổi $\theta$ một chút rồi đo xem $J$ thay đổi bao nhiêu.
 $$J'(\theta)\approx\frac{J(\theta+h)-J(\theta)}h,\qquad\text{better: }\frac{J(\theta+h)-J(\theta-h)}{2h}$$
->h Worked example: $J=\theta^2$ at $\theta=3$ ~ Ví dụ tính tay: $J=\theta^2$ tại $\theta=3$
+>h Worked example: the derivative of $J=\theta^2$ at $\theta=3$ ~ Ví dụ tính tay: đạo hàm của $J=\theta^2$ tại $\theta=3$
 The exact derivative is 6. We use $h=0.1$.
 ~ Đạo hàm chính xác là 6. Ta dùng $h=0.1$.
 - The one-sided difference gives $\frac{9.61-9}{0.1}=6.1$.
@@ -543,7 +543,7 @@ Naive Bayes classifies a text by multiplying probabilities. For each class you m
 $$P(\text{class}\mid\text{words})\ \propto\ P(\text{class})\cdot\prod_wP(w\mid\text{class})$$
 - It's called **naive** because it assumes that the words are independent within a class. This isn't really true, since “free” and “offer” often appear together, but the classification is still correct in most cases.
 ~ Nó được gọi là **naive** (ngây thơ) vì giả định các từ trong cùng một lớp độc lập với nhau. Thực tế không hẳn vậy, vì “free” và “offer” hay đi cùng nhau, nhưng phần lớn trường hợp kết quả phân loại vẫn đúng.
->h Worked example: “free offer”, when 40% of all mails are spam ~ Ví dụ tính tay: “free offer”, biết 40% email là spam
+>h Worked example: is a mail with “free offer” spam, if 40% of all mails are? ~ Ví dụ tính tay: email có “free offer” có phải spam không, nếu 40% email là spam?
 | | Share | free | offer | Product |
 | spam | 0.4 | 0.25 | 0.30 | 0.030 |
 | normal | 0.6 | 0.04 | 0.05 | 0.0012 |
@@ -615,12 +615,12 @@ There are 10 rows, 5 of them “yes”. After the split, the left group has 4 ro
 
 ## c12-nn | Neural networks | Mạng nơ-ron (neural networks)
 A neuron calculates a weighted sum of its inputs and then applies a nonlinear function to it. A neural network consists of several layers with many neurons in each of them.
-~ Một nơ-ron tính tổng có trọng số của các đầu vào rồi áp dụng một hàm phi tuyến. Mạng nơ-ron gồm nhiều lớp, mỗi lớp có nhiều nơ-ron.
+~ Một nơ-ron tính tổng có trọng số của các đầu vào rồi áp dụng một hàm phi tuyến. Mạng nơ-ron gồm nhiều layer (tầng), mỗi layer có nhiều nơ-ron.
 $$h=g(w_1x_1+w_2x_2+b),\qquad g=\sigma\ \text{ or }\ \operatorname{ReLU}(z)=\max(0,z)$$
 - Here $b$ is called the **bias** and $g$ the **activation function**. If $g$ is the sigmoid $\sigma$, one neuron is the same as logistic regression.
 ~ Ở đây $b$ gọi là **bias** và $g$ gọi là **hàm kích hoạt (activation function)**. Nếu $g$ là sigmoid $\sigma$ thì một nơ-ron chính là hồi quy logistic.
->f inputs ~ đầu vào | hidden layer ~ lớp ẩn | output ~ đầu ra
->h Why do we need a hidden layer? ~ Vì sao cần lớp ẩn?
+>f inputs ~ đầu vào | hidden layer ~ layer ẩn | output ~ đầu ra
+>h Why do we need a hidden layer? ~ Vì sao cần layer ẩn?
 Suppose the output should be 1 if exactly one of the two inputs is 1 (XOR). No single line can separate these cases, but with two hidden neurons it's possible:
 ~ Giả sử đầu ra phải bằng 1 khi đúng một trong hai đầu vào bằng 1 (XOR). Không một đường thẳng nào tách được các trường hợp này, nhưng với hai nơ-ron ẩn thì được:
 | $x_1$ | $x_2$ | at least one | not both | output |
@@ -635,7 +635,7 @@ Suppose the output should be 1 if exactly one of the two inputs is 1 (XOR). No s
 ~|  |  |  |  |  |
 - Each hidden neuron describes one line. If you have enough of them, a network can approximate almost any function.
 ~ Mỗi nơ-ron ẩn ứng với một đường thẳng. Nếu có đủ nhiều nơ-ron, mạng có thể xấp xỉ gần như mọi hàm số.
->h Which activation function for the last layer? ~ Lớp cuối dùng hàm kích hoạt nào?
+>h Which activation function for the last layer? ~ Layer cuối dùng hàm kích hoạt nào?
 | What you want to predict | Activation function |
 | a number | none |
 | yes or no | sigmoid |
@@ -644,13 +644,13 @@ Suppose the output should be 1 if exactly one of the two inputs is 1 (XOR). No s
 ~| một con số | không dùng |
 ~| có hay không |  |
 ~| một trong nhiều lớp |  |
->h Worked example ~ Ví dụ tính tay
+>h Worked example: one neuron, and the weights of a small network ~ Ví dụ tính tay: một nơ-ron, và số trọng số của một mạng nhỏ
 - One neuron has the inputs $(1,1)$, the weights 2 and $-1$ and the bias $-0.5$, so $z=0.5$. With ReLU the output is 0.5, and with the sigmoid it's 0.62.
 ~ Một nơ-ron có đầu vào $(1,1)$, trọng số 2 và $-1$, bias $-0.5$, nên $z=0.5$. Với ReLU, đầu ra là 0.5, còn với sigmoid là 0.62.
 - A network with 2 inputs, 2 hidden neurons and 1 output has $(2+1)\cdot2+(2+1)\cdot1=9$ weights, including the biases.
 ~ Mạng có 2 đầu vào, 2 nơ-ron ẩn và 1 đầu ra có $(2+1)\cdot2+(2+1)\cdot1=9$ trọng số, tính cả bias.
 >trap Without activation functions, ten layers aren't better than one. The product of several matrices is just another matrix, so the whole network would still be linear.
-~ Nếu không có hàm kích hoạt thì mười lớp cũng không hơn gì một lớp. Tích của nhiều ma trận vẫn chỉ là một ma trận, nên cả mạng vẫn là tuyến tính.
+~ Nếu không có hàm kích hoạt thì mười layer cũng không hơn gì một layer. Tích của nhiều ma trận vẫn chỉ là một ma trận, nên cả mạng vẫn là tuyến tính.
 @fig net
 @ok SCENES.net.go(v,o).y>.9 ;; {s:[1,0]}
 >g Switch the inputs on and off until the output is close to 1.
@@ -665,7 +665,7 @@ $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 >f **forward**: calculate all values and store them ~ **forward**: tính và lưu mọi giá trị | **backward**: multiply the derivatives, starting at $J$ ~ **backward**: nhân các đạo hàm, bắt đầu từ $J$ | **update**: $w\leftarrow w-\alpha\frac{dJ}{dw}$ ~ **cập nhật**: $w\leftarrow w-\alpha\frac{dJ}{dw}$
 - Each update usually uses only a small group of rows, called a **batch**. When all rows have been used once, this is one **epoch**.
 ~ Mỗi lần cập nhật thường chỉ dùng một nhóm nhỏ các dòng, gọi là **batch**. Khi mọi dòng đã được dùng một lần thì xong một **epoch**.
->h Worked example: $J=(wx-1)^2$ with $x=2$ and $w=2$ ~ Ví dụ tính tay: $J=(wx-1)^2$ với $x=2$ và $w=2$
+>h Worked example: the derivative of $J=(wx-1)^2$ for $x=2$ and $w=2$ ~ Ví dụ tính tay: đạo hàm của $J=(wx-1)^2$ với $x=2$ và $w=2$
 #. Forward: $z=wx=4$, $h=z-1=3$, $J=h^2=9$.
 ~ Đi tới: $z=wx=4$, $h=z-1=3$, $J=h^2=9$.
 #. Backward: $\frac{dJ}{dh}=6$, $\frac{dh}{dz}=1$, $\frac{dz}{dw}=2$, so $\frac{dJ}{dw}=12$.
@@ -687,11 +687,11 @@ $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 ~ Nếu một giá trị đi vào nhiều nơ-ron thì cộng đạo hàm theo mọi đường lại.
 >h Two practical remarks ~ Hai lưu ý thực tế
 - Start with small random weights. If all weights were equal, all neurons of a layer would always get the same updates and stay identical.
-~ Hãy bắt đầu với các trọng số ngẫu nhiên nhỏ. Nếu mọi trọng số bằng nhau thì các nơ-ron trong một lớp luôn được cập nhật như nhau và mãi giống hệt nhau.
+~ Hãy bắt đầu với các trọng số ngẫu nhiên nhỏ. Nếu mọi trọng số bằng nhau thì các nơ-ron trong một layer luôn được cập nhật như nhau và mãi giống hệt nhau.
 - In the backward pass, factors that several weights have in common are only calculated once. So even with a million weights, it takes about as long as a forward pass.
 ~ Trong lượt backward, các thừa số chung của nhiều trọng số chỉ cần tính một lần. Vì vậy dù có một triệu trọng số, nó cũng chỉ mất thời gian cỡ một lượt forward.
 >trap The derivative of the sigmoid is at most $\frac14$. After ten layers, the product is less than one millionth, and the first layers hardly learn anything (**vanishing gradient**). So use ReLU in the hidden layers.
-~ Đạo hàm của sigmoid lớn nhất chỉ là $\frac14$. Qua mười lớp, tích của chúng nhỏ hơn một phần triệu, nên các lớp đầu hầu như không học được gì (**vanishing gradient**). Vì vậy hãy dùng ReLU trong các lớp ẩn.
+~ Đạo hàm của sigmoid lớn nhất chỉ là $\frac14$. Qua mười layer, tích của chúng nhỏ hơn một phần triệu, nên các layer đầu hầu như không học được gì (**vanishing gradient**). Vì vậy hãy dùng ReLU trong các layer ẩn.
 @fig chain
 @ok Math.round(v.i)===6 ;; {i:6}
 >g Go forward to $J$, and then all the way back to $w$.
@@ -702,7 +702,7 @@ $$\frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw}$$
 ## c12-cnn | Convolutional neural networks (CNN) | Mạng nơ-ron tích chập (CNN)
 A small photo has 40,000 pixels, so a normal neuron would need 40,000 weights. A CNN uses a small **filter** instead, which is moved over the whole picture and has the same weights everywhere.
 ~ Một tấm ảnh nhỏ có 40,000 điểm ảnh, nên một nơ-ron thông thường cần 40,000 trọng số. CNN thì dùng một **filter** nhỏ, trượt trên cả bức ảnh và dùng cùng các trọng số ở mọi vị trí.
->f **convolution**: multiply the cells and add up ~ **tích chập (convolution)**: nhân từng ô rồi cộng lại | **feature map**: large where the pattern was found ~ **feature map**: có giá trị lớn ở nơi tìm thấy mẫu | **pooling**: keep the largest value of each $2\times2$ block ~ **pooling**: giữ giá trị lớn nhất của mỗi khối $2\times2$ | a dense layer makes the decision ~ lớp dense đưa ra quyết định
+>f **convolution**: multiply the cells and add up ~ **tích chập (convolution)**: nhân từng ô rồi cộng lại | **feature map**: large where the pattern was found ~ **feature map**: có giá trị lớn ở nơi tìm thấy mẫu | **pooling**: keep the largest value of each $2\times2$ block ~ **pooling**: giữ giá trị lớn nhất của mỗi khối $2\times2$ | a dense layer makes the decision ~ layer dense đưa ra quyết định
 >h What does a filter recognize? ~ Filter nhận ra điều gì?
 $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$
 >h Worked example: three positions of the window ~ Ví dụ tính tay: ba vị trí của cửa sổ
@@ -717,7 +717,7 @@ $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$
 - This filter calculates the right column minus the left column. So it finds vertical edges.
 ~ Filter này lấy cột phải trừ cột trái, nên nó tìm ra các cạnh dọc.
 - You don't choose the filters yourself, because the network learns them. The first layers usually find edges, and later layers find more complex shapes such as eyes or wheels.
-~ Bạn không phải tự chọn filter, vì mạng sẽ tự học ra chúng. Các lớp đầu thường tìm cạnh, các lớp sau tìm những hình phức tạp hơn như mắt hay bánh xe.
+~ Bạn không phải tự chọn filter, vì mạng sẽ tự học ra chúng. Các layer đầu thường tìm cạnh, các layer sau tìm những hình phức tạp hơn như mắt hay bánh xe.
 >h Why does this work well for pictures? ~ Vì sao cách này phù hợp với ảnh?
 - Pixels that are close to each other usually belong to the same object, so a small window is enough.
 ~ Các điểm ảnh gần nhau thường thuộc cùng một vật, nên dùng cửa sổ nhỏ là đủ.
@@ -728,8 +728,8 @@ $$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$$
 ~ Feature map có kích thước $n-f+1$. Ví dụ, filter $3\times3$ trên ảnh $7\times7$ cho kết quả $5\times5$.
 - The filter has 9 weights and one bias, no matter how large the picture is.
 ~ Filter này có 9 trọng số và một bias, dù ảnh lớn bao nhiêu.
->trap A color photo has 3 layers (red, green, blue). So a $3\times3$ filter then has ${3\cdot3\cdot3=27}$ weights and one bias.
-~ Ảnh màu có 3 lớp (đỏ, lục, lam). Khi đó một filter $3\times3$ có ${3\cdot3\cdot3=27}$ trọng số và một bias.
+>trap A color photo has 3 channels (red, green, blue). So a $3\times3$ filter then has ${3\cdot3\cdot3=27}$ weights and one bias.
+~ Ảnh màu có 3 kênh màu (đỏ, lục, lam). Khi đó một filter $3\times3$ có ${3\cdot3\cdot3=27}$ trọng số và một bias.
 @fig conv
 @ok SCENES.conv.out(o,0)[Math.floor(Math.round(v.t)/5)][Math.round(v.t)%5]===3&&Math.round(v.f)===0 ;; {t:10,f:0}
 >g Keep the filter for left edges, and move the window to a place where the result is 3.

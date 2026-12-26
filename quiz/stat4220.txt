@@ -366,7 +366,7 @@
 # s8-halfn
 ? In a half-normal plot most of the points lie on a line through 0, but two lie far above it. What does this mean for the two effects? ~ Trên đồ thị half-normal, phần lớn điểm nằm trên một đường qua 0, nhưng có hai điểm nằm cao hơn hẳn. Hai hiệu ứng này là gì?
 + They're probably real effects ~ Có lẽ là hiệu ứng thật :: If there were only noise, all points would lie close to the line. ~ Nếu chỉ có nhiễu thì mọi điểm đều nằm gần đường thẳng.
-- They're outliers that you should delete ~ Là các ngoại lai nên xóa đi :: The points in this plot are effects and not observations, so you can't delete them. ~ Các điểm trên đồ thị này là hiệu ứng chứ không phải quan sát, nên không thể xóa.
+- They're outliers that you should delete ~ Là các outlier nên xóa đi :: The points in this plot are effects and not observations, so you can't delete them. ~ Các điểm trên đồ thị này là hiệu ứng chứ không phải quan sát, nên không thể xóa.
 - They prove that the variances are equal ~ Là bằng chứng phương sai bằng nhau :: This plot doesn't give any information about the variances. ~ Đồ thị này không cho thông tin gì về phương sai.
 ? In the plot, $A$, $AB$ and $BCD$ look equally large. Which of them is the least likely to be real? ~ Trên đồ thị, $A$, $AB$ và $BCD$ trông lớn như nhau. Hiệu ứng nào ít có khả năng là thật nhất?
 + $BCD$ :: Effects of low order are usually more important (hierarchy). Also, none of the factors in $BCD$ is active on its own (heredity). ~ Các hiệu ứng bậc thấp thường quan trọng hơn (hierarchy). Ngoài ra, không yếu tố nào trong $BCD$ có tác dụng riêng (heredity).
@@ -404,22 +404,22 @@
 - Yes, there are 24 runs, more than 16 ~ Có, vì có 24 lần chạy, nhiều hơn 16 :: There are 24 runs, but only 8 different combinations. ~ Có 24 lần chạy, nhưng chỉ có 8 tổ hợp khác nhau.
 
 # s9-words
-? The defining relation contains $I=ABCE=BCDF$. What is the third word? ~ Quan hệ định nghĩa có $I=ABCE=BCDF$. Từ thứ ba là gì?
+? The defining relation contains $I=ABCE=BCDF$. What is the third word? ~ Defining relation có $I=ABCE=BCDF$. Từ thứ ba là gì?
 + $ADEF$ :: It's the product $ABCE\cdot BCDF$. The letters $B$ and $C$ appear twice, so they cancel. ~ Đó là tích $ABCE\cdot BCDF$. Chữ $B$ và $C$ xuất hiện hai lần nên triệt tiêu.
 - $ABCDEF$ :: In the product, letters that appear twice have to be removed. ~ Trong tích, những chữ xuất hiện hai lần phải bỏ đi.
 - $BC$ :: These are the letters that both words have in common. They're the ones that cancel. ~ Đây là các chữ chung của hai từ. Chính chúng bị triệt tiêu.
-? The defining relation is $I=ABCDE$. What is the alias of $BC$? ~ Quan hệ định nghĩa là $I=ABCDE$. Alias của $BC$ là gì?
+? The defining relation is $I=ABCDE$. What is the alias of $BC$? ~ Defining relation là $I=ABCDE$. Alias của $BC$ là gì?
 + $ADE$ :: Multiply $BC$ by the word: $BC\cdot ABCDE=ADE$. ~ Nhân $BC$ với từ đó: $BC\cdot ABCDE=ADE$.
 - $BCDE$ :: When you multiply, $B$ and $C$ appear twice, so both of them cancel. ~ Khi nhân, $B$ và $C$ xuất hiện hai lần nên cả hai đều triệt tiêu.
 - $DE$ :: The letter $A$ was forgotten. ~ Đã quên chữ $A$.
-? How many words does the defining relation of a $2^{7-3}$ design have (without $I$)? ~ Quan hệ định nghĩa của một thiết kế $2^{7-3}$ có bao nhiêu từ (không kể $I$)?
+? How many words does the defining relation of a $2^{7-3}$ design have (without $I$)? ~ Defining relation của một thiết kế $2^{7-3}$ có bao nhiêu từ (không kể $I$)?
 + $7$ :: There are $2^3-1=7$ words, namely the three generators and all of their products. ~ Có $2^3-1=7$ từ, gồm ba phần tử sinh và mọi tích của chúng.
 - $3$ :: These are only the generators. Their products are words too. ~ Đây mới chỉ là các phần tử sinh. Tích của chúng cũng là từ.
 - $8$ :: The identity $I$ isn't counted. ~ Không tính $I$.
 =! 2**3-1==7
 
 # s9-res
-? The defining relation is $I=ABD=ACE=BCDE$. What is the resolution? ~ Quan hệ định nghĩa là $I=ABD=ACE=BCDE$. Resolution là bao nhiêu?
+? The defining relation is $I=ABD=ACE=BCDE$. What is the resolution? ~ Defining relation là $I=ABD=ACE=BCDE$. Resolution là bao nhiêu?
 + III ~ = :: The resolution is the length of the **shortest** word, and this has 3 letters. ~ Resolution là độ dài của từ **ngắn nhất**, ở đây có 3 chữ.
 - IV :: 4 is the length of the longest word. ~ 4 là độ dài của từ dài nhất.
 - II :: There's no word with only 2 letters. ~ Không có từ nào chỉ gồm 2 chữ.
@@ -495,7 +495,7 @@
 - one-way layout with $n=5$ ~ bố trí một yếu tố với $n=5$ :: The values of each recipe come from the same 5 chefs. A one-way layout doesn't use this information. ~ Các giá trị của mỗi công thức đến từ cùng 5 đầu bếp. Bố trí một yếu tố không dùng tới thông tin này.
 - balanced incomplete blocks ~ block không đầy đủ cân bằng :: Every chef cooks all 4 recipes, so the blocks are complete. ~ Đầu bếp nào cũng nấu cả 4 công thức nên các block đều đầy đủ.
 ? You want to study 6 factors with two levels, but you only have 16 runs. Which design do you use, and what do you check first? ~ Bạn muốn nghiên cứu 6 yếu tố hai mức nhưng chỉ có 16 lần chạy. Nên dùng thiết kế nào, và kiểm tra điều gì trước?
-+ $2^{6-2}$, the defining relation ~ $2^{6-2}$, quan hệ định nghĩa :: Before you interpret an effect, you have to know with which others it's aliased. ~ Trước khi diễn giải một hiệu ứng, phải biết nó bị alias với những hiệu ứng nào.
++ $2^{6-2}$, the defining relation ~ $2^{6-2}$, defining relation :: Before you interpret an effect, you have to know with which others it's aliased. ~ Trước khi diễn giải một hiệu ứng, phải biết nó bị alias với những hiệu ứng nào.
 - $2^6$, the residual df ~ $2^6$, df phần dư :: The full design would need 64 runs. ~ Thiết kế đầy đủ cần tới 64 lần chạy.
 - Latin square, the row effects ~ hình vuông Latin, hiệu ứng dòng :: A Latin square is used for one treatment factor and two nuisance factors. ~ Hình vuông Latin dùng cho một yếu tố treatment và hai yếu tố gây nhiễu.
 =! 2**(6-2)==16

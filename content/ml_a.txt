@@ -12,7 +12,7 @@ $$\text{MSE}=\frac1n\sum(y_i-\hat y_i)^2,\qquad \text{MAE}=\frac1n\sum|y_i-\hat 
 ~| Dùng khi | sai số lớn đặc biệt tai hại | dữ liệu có outlier |
 - The simplest model always predicts the mean and is called the **baseline**. If your model isn't better than this, it hasn't learned anything useful.
 ~ Mô hình đơn giản nhất luôn dự đoán trung bình, gọi là **baseline**. Nếu mô hình của bạn không tốt hơn baseline thì nó chưa học được điều gì hữu ích.
->h Worked example: the values 10, 12, 20 ~ Ví dụ tính tay: các giá trị 10, 12, 20
+>h Worked example: the best single prediction for 10, 12 and 20 ~ Ví dụ tính tay: một con số dự đoán tốt nhất cho 10, 12 và 20
 | Prediction | MSE | MAE |
 | mean 14 | $\frac{16+4+36}3=$ **18.7** | $\frac{4+2+6}3=4$ |
 | median 12 | $\frac{4+0+64}3=22.7$ | $\frac{2+0+8}3=$ **3.3** |
@@ -56,7 +56,7 @@ $$\theta\leftarrow\theta-\alpha\,J'(\theta)$$
 ~| quá lớn | bước vượt qua cực tiểu và chi phí tăng lên |
 - Plot $J$ against the number of steps. If it increases at any point, make $\alpha$ smaller.
 ~ Hãy vẽ $J$ theo số bước. Nếu có lúc nào nó tăng thì giảm $\alpha$ đi.
->h Worked example: $J=\theta^2$, starting at 3 ~ Ví dụ tính tay: $J=\theta^2$, bắt đầu từ 3
+>h Worked example: minimizing $J=\theta^2$, starting at 3 ~ Ví dụ tính tay: tìm cực tiểu của $J=\theta^2$, bắt đầu từ 3
 - With $\alpha=0.1$ you get $3\to2.4\to1.92$, so the values approach 0.
 ~ Với $\alpha=0.1$ ta được $3\to2.4\to1.92$, tức là các giá trị tiến dần về 0.
 - With $\alpha=1.1$ you get $3\to-3.6$, which is further away from 0 than before.
@@ -134,7 +134,7 @@ $$\text{Ridge: SSE}+\lambda\sum b_j^2\qquad\text{Lasso: SSE}+\lambda\sum|b_j|$$
 ~ Khi có ít dòng hoặc một số đặc trưng tương quan mạnh, bình phương tối thiểu thích nghi theo cả nhiễu. Khi đó hai cột giống nhau có thể nhận một hệ số dương rất lớn và một hệ số âm rất lớn.
 - The penalty makes such large coefficients unattractive. The bias increases a little, but the variance decreases much more.
 ~ Phần phạt làm cho những hệ số lớn như vậy không còn có lợi. Bias tăng một chút, nhưng variance giảm nhiều hơn hẳn.
->h Worked example: SSE $=(b-3)^2$ ~ Ví dụ tính tay: SSE $=(b-3)^2$
+>h Worked example: adding a penalty to SSE $=(b-3)^2$ ~ Ví dụ tính tay: thêm phần phạt vào SSE $=(b-3)^2$
 | $\lambda$ | Ridge $\frac{3}{1+\lambda}$ | Lasso $3-\frac\lambda2$ |
 | 0 | 3 | 3 |
 | 1 | 1.5 | 2.5 |
@@ -183,7 +183,7 @@ $$p=\frac1{1+e^{-(b_0+b_1x)}}\quad\Longleftrightarrow\quad\ln\frac p{1-p}=b_0+b_
 ~ Xác suất đúng bằng 0.5 tại $x=-b_0/b_1$.
 - The probability changes fastest near 0.5 and only very slowly when it's close to 0 or 1.
 ~ Xác suất thay đổi nhanh nhất ở gần 0.5, và rất chậm khi gần 0 hoặc gần 1.
->h Worked example: $b_0=-4$ and $b_1=1$, where $x$ is the number of hours studied ~ Ví dụ tính tay: $b_0=-4$ và $b_1=1$, với $x$ là số giờ học
+>h Worked example: from hours of study to a probability, with $b_0=-4$ and $b_1=1$ ~ Ví dụ tính tay: từ số giờ học tới xác suất, với $b_0=-4$ và $b_1=1$
 | Hours | Log-odds | Odds | $p$ |
 | 4 | 0 | 1 | 0.50 |
 | 5 | 1 | 2.72 | 0.73 |
@@ -234,7 +234,7 @@ If you know the cost of each kind of mistake, say “yes” when
 $$p>\frac{c_{FP}}{c_{FP}+c_{FN}}$$
 - If both mistakes have the same cost, the threshold is 0.5. If a missed case is 9 times as bad as a false alarm, it's 0.1.
 ~ Nếu hai loại sai lầm có chi phí như nhau thì ngưỡng là 0.5. Nếu bỏ sót một ca tệ gấp 9 lần báo nhầm thì ngưỡng là 0.1.
->h Worked example: 100 people, of whom 10 are ill ~ Ví dụ tính tay: 100 người, trong đó 10 người bị bệnh
+>h Worked example: recall and precision for 100 people, of whom 10 are ill ~ Ví dụ tính tay: recall và precision với 100 người, trong đó 10 người bị bệnh
 The model gives 18 alarms, and 8 of them are correct.
 ~ Mô hình báo 18 lần, trong đó 8 lần đúng.
 #. So TP is 8, FN is 2, FP is 10 and TN is 80.
@@ -296,7 +296,7 @@ K-means divides the points into $k$ clusters. You choose the number $k$, and the
 $$W=\sum_{\text{points}}\lVert\mathbf x-\text{own center}\rVert^2$$
 - Neither of the two steps can increase $W$, so the algorithm always comes to an end.
 ~ Cả hai bước đều không thể làm $W$ tăng lên, nên thuật toán luôn dừng.
->h Worked example: the points 1, 2, 9 with the centers 1 and 2 ~ Ví dụ tính tay: các điểm 1, 2, 9 với tâm ban đầu 1 và 2
+>h Worked example: two rounds with the points 1, 2, 9 and the centers 1 and 2 ~ Ví dụ tính tay: hai vòng với các điểm 1, 2, 9 và tâm ban đầu 1 và 2
 | Round | Clusters | New centers |
 | 1 | {1} {2, 9} | 1 and 5.5 |
 | 2 | {1, 2} {9} | 1.5 and 9 |
@@ -344,7 +344,7 @@ $$s=\frac{b-a}{\max(a,b)}$$
 ~| gần 1 | điểm rất hợp với cụm của nó |
 ~| gần 0 | điểm nằm giữa hai cụm |
 ~| âm | có lẽ điểm nằm sai cụm |
->h Worked example ~ Ví dụ tính tay
+>h Worked example: the silhouette of two points ~ Ví dụ tính tay: silhouette của hai điểm
 - For $a=2$ and $b=5$ we get $s=\frac{5-2}5=0.6$.
 ~ Với $a=2$ và $b=5$, ta có $s=\frac{5-2}5=0.6$.
 - For $a=4$ and $b=3$ we get $s=\frac{3-4}4=-0.25$.
@@ -386,7 +386,7 @@ $$\Sigma\mathbf v=\lambda\mathbf v$$
 ~ **Score** là tọa độ của các dòng theo hướng mới, $Z\mathbf v_1$ và $Z\mathbf v_2$, với $Z$ là bảng đã chuẩn hóa. Vẽ hai cột này là có thể xem một bảng nhiều cột trong một hình.
 - The scores of different components are uncorrelated, so using them in a regression avoids multicollinearity.
 ~ Score của các thành phần khác nhau không tương quan với nhau, nên dùng chúng trong hồi quy sẽ tránh được đa cộng tuyến.
->h Worked example: two standardized columns with $r=0.8$ ~ Ví dụ tính tay: hai cột đã chuẩn hóa có $r=0.8$
+>h Worked example: PCA for two standardized columns with $r=0.8$ ~ Ví dụ tính tay: PCA cho hai cột đã chuẩn hóa có $r=0.8$
 - The eigenvalues are $\lambda=1\pm r$, so 1.8 and 0.2, with the directions $(1,1)$ and $(1,-1)$.
 ~ Các trị riêng là $\lambda=1\pm r$, tức là 1.8 và 0.2, theo hướng $(1,1)$ và $(1,-1)$.
 - The first component explains $\frac{1.8}2=90\%$ of the variance. So one new column can almost replace the two old ones.

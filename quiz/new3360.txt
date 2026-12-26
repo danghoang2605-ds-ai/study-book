@@ -134,7 +134,7 @@
 + 55 :: Each neuron has 10 weights and one bias, so there are $(10+1)\cdot5=55$. ~ Mỗi nơ-ron có 10 trọng số và một bias, nên có $(10+1)\cdot5=55$.
 - 50 :: This is $10\cdot5$. The five biases are missing. ~ Đây là $10\cdot5$. Còn thiếu năm bias.
 - 51 :: Here only one bias was counted, but each of the 5 neurons has its own. ~ Ở đây chỉ tính một bias, nhưng mỗi nơ-ron trong 5 nơ-ron có bias riêng.
-? The last layer of a network predicts the price of a house. Which activation function does it need? ~ Lớp cuối của một mạng dự đoán giá nhà. Nó cần hàm kích hoạt nào?
+? The last layer of a network predicts the price of a house. Which activation function does it need? ~ Layer cuối của một mạng dự đoán giá nhà. Nó cần hàm kích hoạt nào?
 + none ~ không dùng :: The price can be any number, so the output shouldn't be limited. ~ Giá có thể là số bất kỳ nên không được giới hạn đầu ra.
 - sigmoid ~ sigmoid :: With a sigmoid, every prediction would be between 0 and 1. ~ Với sigmoid, mọi dự đoán đều nằm giữa 0 và 1.
 - softmax ~ softmax :: Softmax gives the probabilities of several classes, but here you need one number. ~ Softmax cho xác suất của nhiều lớp, còn ở đây cần một con số.
@@ -200,8 +200,8 @@
 + With only a few pictures, good weights would be changed for the worse ~ Khi chỉ có ít ảnh, các trọng số tốt sẽ bị thay đổi xấu đi :: These weights were learned from about a million photos, which is much more than you have. ~ Các trọng số này được học từ khoảng một triệu ảnh, nhiều hơn hẳn số ảnh bạn có.
 - Frozen layers calculate their outputs faster in a prediction ~ Các lớp bị đóng băng tính đầu ra nhanh hơn khi dự đoán :: For a prediction, frozen layers calculate exactly the same as before. ~ Khi dự đoán, các lớp bị đóng băng vẫn tính đúng như trước.
 - Keras doesn't allow you to train all the layers of such a network ~ Keras không cho phép huấn luyện mọi lớp của một mạng như vậy :: If you have enough data, you can also train all the layers. ~ Nếu có đủ dữ liệu thì vẫn có thể huấn luyện mọi lớp.
-? A $2\times2$ pooling layer gets 32 maps of size $16\times16$. What is the output, and how many weights are there? ~ Một lớp pooling $2\times2$ nhận 32 map cỡ $16\times16$. Đầu ra là gì, và có bao nhiêu trọng số?
-+ $8\times8\times32$, no weights ~ $8\times8\times32$, không có trọng số :: The layer only takes the maximum of each $2\times2$ block, so there's nothing to learn. ~ Lớp này chỉ lấy giá trị lớn nhất của mỗi khối $2\times2$ nên không có gì để học.
+? A $2\times2$ pooling layer gets 32 maps of size $16\times16$. What is the output, and how many weights are there? ~ Một layer pooling $2\times2$ nhận 32 map cỡ $16\times16$. Đầu ra là gì, và có bao nhiêu trọng số?
++ $8\times8\times32$, no weights ~ $8\times8\times32$, không có trọng số :: The layer only takes the maximum of each $2\times2$ block, so there's nothing to learn. ~ Layer này chỉ lấy giá trị lớn nhất của mỗi khối $2\times2$ nên không có gì để học.
 - $8\times8\times16$, no weights ~ $8\times8\times16$, không có trọng số :: Pooling makes each map smaller, but the number of maps doesn't change. ~ Pooling làm mỗi map nhỏ lại nhưng không thay đổi số map.
 - $8\times8\times32$, 4 weights ~ $8\times8\times32$, 4 trọng số :: A maximum doesn't need any weights. ~ Lấy giá trị lớn nhất thì không cần trọng số nào.
 

@@ -137,10 +137,10 @@ print(a, b)
 + the standard deviation ~ độ lệch chuẩn :: The sd increases from 1.6 to 32, but the median only changes from 12 to 12.5. ~ sd tăng từ 1.6 lên 32, còn trung vị chỉ thay đổi từ 12 thành 12.5.
 =! round(float(np.std([10,11,12,13,14,90],ddof=1)))==32
 - the median ~ trung vị :: The median only increases by 0.5. ~ Trung vị chỉ tăng 0.5.
-- the IQR ~ IQR :: The IQR changes only a little. That's why it's used for the fences. ~ IQR chỉ thay đổi chút ít. Vì vậy người ta dùng nó cho các hàng rào.
+- the IQR ~ IQR :: The IQR changes only a little. That's why it's used for the fences. ~ IQR chỉ thay đổi chút ít. Vì vậy người ta dùng nó cho các giới hạn.
 ? In a column with heights in meters, one value is 1750. What should you do? ~ Trong một cột chiều cao tính bằng mét có giá trị 1750. Nên làm gì?
 + Change it to 1.750 and write down that you did this ~ Sửa thành 1.750 và ghi lại việc sửa này :: Somebody obviously used millimeters. The cause is clear, so you can correct the value. ~ Rõ ràng có người đã dùng milimét. Nguyên nhân đã rõ nên có thể sửa giá trị này.
-- Delete the row, because it contains an outlier ~ Xóa dòng này, vì có ngoại lai :: The other values in this row are correct, and you would lose them too. ~ Các giá trị khác trong dòng vẫn đúng, và chúng cũng sẽ bị mất.
+- Delete the row, because it contains an outlier ~ Xóa dòng này, vì có outlier :: The other values in this row are correct, and you would lose them too. ~ Các giá trị khác trong dòng vẫn đúng, và chúng cũng sẽ bị mất.
 - Keep it, because you should never change the data ~ Giữ nguyên, vì không bao giờ được sửa dữ liệu :: The value is certainly wrong, because nobody is 1750 m tall. ~ Giá trị này chắc chắn sai, vì không ai cao 1750 m.
 
 # viz-mpl

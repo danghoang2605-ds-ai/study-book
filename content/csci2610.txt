@@ -230,7 +230,7 @@ A function assigns exactly one output to every input. Two properties of function
 ~| **one-to-one** (đơn ánh) | đầu vào khác nhau thì đầu ra khác nhau | chỉ ra $f(a)=f(b)$ kéo theo $a=b$ |  |
 ~| **onto** (toàn ánh) | mọi phần tử của codomain đều là đầu ra | với mỗi $y$, tìm một $x$ có $f(x)=y$ |  |
 ~| **bijection** (song ánh) | vừa one-to-one vừa onto | chứng minh cả hai |  |
->h Worked example: $f(x)=2x+1$ on the real numbers ~ Ví dụ: $f(x)=2x+1$ trên số thực
+>h Worked example: checking $f(x)=2x+1$ on the real numbers ~ Ví dụ: kiểm tra hàm $f(x)=2x+1$ trên số thực
 #. It's one-to-one, because $2a+1=2b+1$ gives $a=b$ ✓
 ~ Hàm này one-to-one, vì $2a+1=2b+1$ cho $a=b$ ✓
 #. It's onto, because for any $y$ you can take $x=\frac{y-1}2$, and then $f(x)=y$ ✓
@@ -326,21 +326,21 @@ Two infinite sets have the same size if there's a bijection between them.
 @fig tables {o:{t:v=>[{title:'the list',head:['','d1','d2','d3','d4','d5'],rows:[['x1',5,1,4,0,9],['x2',3,3,3,3,3],['x3',7,1,8,2,8],['x4',0,0,0,0,0],['x5',2,7,1,8,2]],hl:(i,j)=>j===i+1&&i<v.k?'g':null}]},v:{k:0},ctl:[['k','digits built',0,5,1]],eq:v=>{const d=[5,3,8,0,2],k=Math.round(v.k);return R`\text{new number: }0.\gd{${d.slice(0,k).map(x=>x===4?5:4).join('')||R`\,?`}}\dots`}}
 
 ## d2-prac | Practice | Luyện tập
-?? $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ with $f(m,n)=2m-n$. Which is true?
-~ $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ với $f(m,n)=2m-n$. Câu nào đúng?
+?? A function $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ is defined by $f(m,n)=2m-n$. Which statement is true?
+~ Hàm $f:\mathbb Z\times\mathbb Z\to\mathbb Z$ cho bởi $f(m,n)=2m-n$. Câu nào đúng?
 - one-to-one and onto ~ đơn ánh và toàn ánh
 - one-to-one, not onto ~ đơn ánh, không toàn ánh
 + onto, not one-to-one ~ toàn ánh, không đơn ánh
 - neither one-to-one nor onto ~ không đơn ánh cũng không toàn ánh
 ! It's onto, because for any $y$ the input $(0,-y)$ gives $f=y$. It isn't one-to-one, because $f(0,0)=0=f(1,2)$.
 ~ Hàm này toàn ánh, vì với mỗi $y$, đầu vào $(0,-y)$ cho $f=y$. Nó không đơn ánh, vì $f(0,0)=0=f(1,2)$.
-?? Compute $\displaystyle\sum_{k=5}^{20}(3k-2)$.
-~ Tính $\displaystyle\sum_{k=5}^{20}(3k-2)$.
+?? What is the value of $\displaystyle\sum_{k=5}^{20}(3k-2)$?
+~ Tổng $\displaystyle\sum_{k=5}^{20}(3k-2)$ bằng bao nhiêu?
 = value ~ giá trị | 568 | sum(3*k-2 for k in range(5,21))
 ! Split the sum into $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. There are $16$ terms, and $\sum_{5}^{20}k=210-10=200$. So the value is $600-32=568$.
 ~ Tách tổng thành $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. Có $16$ số hạng, và $\sum_{5}^{20}k=210-10=200$. Vậy giá trị là $600-32=568$.
-?? $|A|=12$, $|B|=9$ and $|A\oplus B|=11$. Find $|A\cap B|$ and $|\mathcal P(A\cap B)|$.
-~ $|A|=12$, $|B|=9$ và $|A\oplus B|=11$. Tìm $|A\cap B|$ và $|\mathcal P(A\cap B)|$.
+?? Two sets have $|A|=12$, $|B|=9$ and $|A\oplus B|=11$. What are $|A\cap B|$ and $|\mathcal P(A\cap B)|$?
+~ Hai tập hợp có $|A|=12$, $|B|=9$ và $|A\oplus B|=11$. $|A\cap B|$ và $|\mathcal P(A\cap B)|$ bằng bao nhiêu?
 = $|A\cap B|=$ | 5 | (12+9-11)/2
 = $|\mathcal P(A\cap B)|=$ | 32 | 2**5
 ! $|A\oplus B|=|A|+|B|-2|A\cap B|$, because the overlap is removed from both. So $21-2x=11$ and $x=5$. The power set has $2^5=32$ elements.
@@ -358,10 +358,10 @@ $$|f(x)|\le C\,|g(x)|\quad\text{for all }x>k$$
 ~|  | ta chỉ quan tâm tới đầu vào lớn |
 - The numbers $C$ and $k$ are called **witnesses**. You only need to find one pair that works, and it doesn't have to be the smallest.
 ~ Hai số $C$ và $k$ gọi là **witnesses**. Chỉ cần tìm được một cặp thỏa mãn, không nhất thiết phải là cặp nhỏ nhất.
->h Worked example: $3x^2+5x+7$ is $O(x^2)$ ~ Ví dụ tính tay: $3x^2+5x+7$ là $O(x^2)$
+>h Worked example: showing that $3x^2+5x+7$ is $O(x^2)$ ~ Ví dụ tính tay: chứng minh $3x^2+5x+7$ là $O(x^2)$
 - For $x>1$, you can replace $x$ and 1 by the larger $x^2$ in every term: $3x^2+5x^2+7x^2=15x^2$. So $C=15$ and $k=1$ work.
 ~ Với $x>1$, ta thay $x$ và 1 trong từng số hạng bằng $x^2$ lớn hơn: $3x^2+5x^2+7x^2=15x^2$. Vậy $C=15$ và $k=1$ thỏa mãn.
->h Worked example: $x^2$ is **not** $O(x)$ ~ Ví dụ tính tay: $x^2$ **không** phải là $O(x)$
+>h Worked example: why $x^2$ is **not** $O(x)$ ~ Ví dụ tính tay: vì sao $x^2$ **không** phải là $O(x)$
 - Suppose $x^2\le Cx$ were true for all large $x$. Dividing by $x$ gives $x\le C$, which can't be true for all large $x$.
 ~ Giả sử $x^2\le Cx$ đúng với mọi $x$ lớn. Chia hai vế cho $x$ được $x\le C$, mà điều này không thể đúng với mọi $x$ lớn.
 >h Big-O, big-Omega and big-Theta ~ Big-O, big-Omega và big-Theta
@@ -478,8 +478,8 @@ The list is 3, 8, 12, 17, 25, 31, 40, with positions 1 to 7:
 @fig tables {o:{low:1,t:v=>{const a=[2,5,7,11,14,18,23,27,31,36,40,45,52,58,63,70],S=[[0,15],[8,15],[8,10],[10,10]],[i,j]=S[Math.round(v.s)],m=Math.floor((i+j)/2);return[{title:'find 40',head:a.map((_,k)=>k),rows:[a],w:Array(16).fill(2.95),hl:(r,c)=>c===m?'g':c>=i&&c<=j?'b':null,dim:(r,c)=>c<i||c>j}]}},v:{s:0},ctl:[['s','look',0,3,1,['1st','2nd','3rd','4th']]],eq:v=>[R`\text{middle: }27<40,\text{ so go right}`,R`\text{middle: }45>40,\text{ so go left}`,R`\text{middle: }36<40,\text{ so go right}`,R`\gd{\text{found at index 10 after 4 looks}}`][Math.round(v.s)]}
 
 ## d3-prac | Practice | Luyện tập
-?? Sort these functions from the slowest to the fastest growth: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. Then give the position of $n^{1.5}$ (1 = slowest).
-~ Sắp xếp các hàm sau từ tăng chậm nhất tới tăng nhanh nhất: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. Sau đó cho biết vị trí của $n^{1.5}$ (1 = chậm nhất).
+?? Sort these functions from the slowest to the fastest growth: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. In which position is $n^{1.5}$, if 1 is the slowest?
+~ Hãy xếp các hàm sau từ tăng chậm nhất tới tăng nhanh nhất: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. Hàm $n^{1.5}$ đứng thứ mấy, nếu 1 là chậm nhất?
 = position ~ vị trí | 3 | 3
 ! The order is $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Any power of a logarithm grows more slowly than any positive power of $n$. For example, $n^{1.5}$ divided by $n\log n$ is $\sqrt n/\log n\to\infty$.
 ~ Thứ tự là $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Mọi lũy thừa của logarit đều tăng chậm hơn mọi lũy thừa dương của $n$. Chẳng hạn $n^{1.5}$ chia cho $n\log n$ bằng $\sqrt n/\log n\to\infty$.
@@ -513,7 +513,7 @@ In modular arithmetic only the remainder matters, just as on a clock with $m$ ho
 ~| hiệu của hai số là bội của $m$ |  |
 - The remainder $r$ satisfies $a=qm+r$ with $0\le r<m$, so it's never negative. For example, $-11=3\cdot(-4)+1$, so $-11\bmod3=1$.
 ~ Phần dư $r$ thỏa $a=qm+r$ với $0\le r<m$, nên không bao giờ âm. Chẳng hạn $-11=3\cdot(-4)+1$, nên $-11\bmod3=1$.
->h Worked example: $17\cdot29\bmod12$ ~ Ví dụ: $17\cdot29\bmod12$
+>h Worked example: calculating $17\cdot29\bmod12$ ~ Ví dụ: tính $17\cdot29\bmod12$
 #. First replace the numbers by their remainders: $17\to5$ and $29\to5$.
 ~ Trước hết thay các số bằng phần dư của chúng: $17\to5$ và $29\to5$.
 #. Then multiply the small numbers: $5\cdot5=25\to1$.
@@ -550,7 +550,7 @@ In modular arithmetic only the remainder matters, just as on a clock with $m$ ho
 The Euclidean algorithm finds the largest number that divides both $a$ and $b$. You divide the larger number by the smaller one, continue with the smaller number and the remainder, and stop when the remainder is 0.
 ~ Thuật toán Euclid tìm số lớn nhất chia hết cả $a$ và $b$. Lấy số lớn chia cho số nhỏ, rồi làm tiếp với số nhỏ và phần dư, dừng lại khi phần dư bằng 0.
 $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
->h Worked example: $\gcd(252,105)$ ~ Ví dụ: $\gcd(252,105)$
+>h Worked example: finding $\gcd(252,105)$ ~ Ví dụ: tìm $\gcd(252,105)$
 #. $252=2\cdot105+42$
 ~ $252=2\cdot105+42$
 #. $105=2\cdot42+21$
@@ -559,7 +559,7 @@ $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 ~ $42=2\cdot21+0$, nên gcd là 21.
 - The gcd is always the last remainder that isn't 0.
 ~ gcd luôn là phần dư khác 0 cuối cùng.
->h Worked example: the inverse of 16 mod 37 ~ Ví dụ tính tay: nghịch đảo của 16 theo mod 37
+>h Worked example: finding the inverse of 16 mod 37 ~ Ví dụ tính tay: tìm nghịch đảo của 16 theo mod 37
 #. First run the algorithm forwards: $5=37-2\cdot16$ and $1=16-3\cdot5$.
 ~ Trước hết chạy thuật toán theo chiều xuôi: $5=37-2\cdot16$ và $1=16-3\cdot5$.
 #. Then substitute the first equation into the second: $1=16-3(37-2\cdot16)$.
@@ -589,7 +589,7 @@ $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 $$a^{p-1}\equiv1\pmod p$$
 - This allows you to reduce the exponent modulo $p-1$.
 ~ Nhờ vậy ta được phép rút gọn số mũ theo modulo $p-1$.
->h Worked example: $3^{100}\bmod7$ ~ Ví dụ: $3^{100}\bmod7$
+>h Worked example: calculating $3^{100}\bmod7$ ~ Ví dụ: tính $3^{100}\bmod7$
 #. The exponent is reduced modulo 6: $100=16\cdot6+4$.
 ~ Số mũ được rút gọn theo modulo 6: $100=16\cdot6+4$.
 #. So $3^{100}\equiv3^4=81\equiv4$.
@@ -598,7 +598,7 @@ $$a^{p-1}\equiv1\pmod p$$
 | Step | Example |
 | choose two primes $p,q$ and compute $n=pq$ | 3, 11, $n=33$ |
 | $(p-1)(q-1)$ | 20 |
-| public $e$ | 3 |
+| choose the public $e$ | 3 |
 | choose the secret $d$ with $ed\equiv1$ mod 20 | 7, because $21\equiv1$ |
 | send $C=M^e\bmod n$ | $4^3=64\equiv31$ |
 | read $M=C^d\bmod n$ | $31^7\equiv4$ ✓ |
@@ -629,21 +629,21 @@ $$a^{p-1}\equiv1\pmod p$$
 ~ $3^6\equiv1$, và 6 chính là $p-1=6$. Từ đó trở đi các giá trị lặp lại, nên $3^{100}=3^{96}\cdot3^4\equiv81\equiv4$.
 
 ## d4-prac | Practice | Luyện tập
-?? Solve $17x\equiv5\pmod{43}$ with $0\le x<43$. First find the inverse of 17.
-~ Giải $17x\equiv5\pmod{43}$ với $0\le x<43$. Tìm nghịch đảo của 17 trước.
+?? Find the inverse of 17 modulo 43, and use it to solve $17x\equiv5\pmod{43}$ with $0\le x<43$.
+~ Tìm nghịch đảo của 17 theo modulo 43, rồi dùng nó để giải $17x\equiv5\pmod{43}$ với $0\le x<43$.
 = $\overline{17}=$ | 38 | pow(17,-1,43)
 = $x=$ | 18 | (pow(17,-1,43)*5)%43
 ! The Euclidean algorithm gives $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Going backwards: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. So $\overline{17}\equiv-5\equiv38$.
 ~ Thuật toán Euclid cho $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Đi ngược lại: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. Vậy $\overline{17}\equiv-5\equiv38$.
 ! $x\equiv-5\cdot5=-25\equiv18$. Check: $17\cdot18=306=7\cdot43+5$.
 ~ $x\equiv-5\cdot5=-25\equiv18$. Kiểm tra: $17\cdot18=306=7\cdot43+5$.
-?? Compute $5^{2027}\bmod11$.
-~ Tính $5^{2027}\bmod11$.
+?? What is $5^{2027}\bmod11$?
+~ $5^{2027}\bmod11$ bằng bao nhiêu?
 = value ~ giá trị | 3 | pow(5,2027,11)
 ! Fermat: $5^{10}\equiv1$, and $2027\equiv7\pmod{10}$. $5^2=25\equiv3$, $5^4\equiv9$, $5^6\equiv27\equiv5$, $5^7\equiv25\equiv3$.
 ~ Fermat: $5^{10}\equiv1$, và $2027\equiv7\pmod{10}$. $5^2=25\equiv3$, $5^4\equiv9$, $5^6\equiv27\equiv5$, $5^7\equiv25\equiv3$.
-?? Find the smallest positive $x$ with $x\equiv2\pmod5$, $x\equiv3\pmod7$ and $x\equiv1\pmod4$.
-~ Tìm $x$ dương nhỏ nhất với $x\equiv2\pmod5$, $x\equiv3\pmod7$ và $x\equiv1\pmod4$.
+?? What is the smallest positive $x$ with $x\equiv2\pmod5$, $x\equiv3\pmod7$ and $x\equiv1\pmod4$?
+~ Số dương $x$ nhỏ nhất thỏa $x\equiv2\pmod5$, $x\equiv3\pmod7$ và $x\equiv1\pmod4$ là số nào?
 = $x=$ | 17 | next(x for x in range(1,200) if x%5==2 and x%7==3 and x%4==1)
 ! Write $x=5a+2$. The second condition gives $5a\equiv1\pmod7$. Since $\bar5=3$, we get $a=7b+3$ and $x=35b+17$. Modulo 4 this is $35b+17\equiv3b+1\equiv1$, so $b\equiv0$ and $x=17$. The solution is unique modulo $140$.
 ~ Viết $x=5a+2$. Điều kiện thứ hai cho $5a\equiv1\pmod7$. Vì $\bar5=3$ nên $a=7b+3$ và $x=35b+17$. Theo modulo 4: $35b+17\equiv3b+1\equiv1$, nên $b\equiv0$ và $x=17$. Nghiệm là duy nhất theo modulo $140$.
@@ -659,7 +659,7 @@ Induction works like a row of dominoes. All of them fall if the **first** one fa
 ~| **bước quy nạp (inductive step)** | giả sử $P(k)$ đúng với một $k$ tùy ý, rồi dùng nó để chứng minh $P(k+1)$ |
 - The assumption that $P(k)$ is true is called the **induction hypothesis** (IH).
 ~ Giả sử “$P(k)$ đúng” gọi là **giả thiết quy nạp (induction hypothesis, IH)**.
->h Worked example: $1+3+5+\dots+(2n-1)=n^2$ ~ Ví dụ tính tay: $1+3+5+\dots+(2n-1)=n^2$
+>h Worked example: proving that $1+3+5+\dots+(2n-1)=n^2$ ~ Ví dụ tính tay: chứng minh $1+3+5+\dots+(2n-1)=n^2$
 #. Basis step, $n=1$: the left side is 1 and the right side is $1^2=1$ ✓
 ~ Bước cơ sở, $n=1$: vế trái là 1 và vế phải là $1^2=1$ ✓
 #. By the IH, the first $k$ odd numbers add up to $k^2$. The next odd number is $2k+1$.
@@ -700,19 +700,19 @@ The structure of an induction proof is always the same. What changes from one ty
 ~| tổng | dùng IH cho tổng cũ, cộng thêm số hạng mới, rồi đặt nhân tử chung |
 ~| chia hết | biến đổi biểu thức mới sao cho biểu thức cũ xuất hiện trong đó |
 ~| bất đẳng thức | viết một chuỗi bất đẳng thức cùng chiều và dùng IH một lần |
->h Worked example with a sum ~ Ví dụ tính tay về tổng
+>h Worked example: proving a formula for a sum ~ Ví dụ tính tay: chứng minh công thức của một tổng
 The claim is $\sum_{i=1}^ni=\frac{n(n+1)}2$. The sum up to $k+1$ is the sum up to $k$ plus one more term:
 ~ Cần chứng minh $\sum_{i=1}^ni=\frac{n(n+1)}2$. Tổng tới $k+1$ bằng tổng tới $k$ cộng thêm một số hạng:
 $$\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$$
 - It's easier to factor out $(k+1)$ than to multiply everything out.
 ~ Đặt $(k+1)$ làm nhân tử chung sẽ dễ hơn là nhân hết ra.
->h Worked example with divisibility ~ Ví dụ tính tay về chia hết
+>h Worked example: proving divisibility ~ Ví dụ tính tay: chứng minh tính chia hết
 The claim is $3\mid4^n-1$. Rewrite the new expression so that $4^k-1$ appears again:
 ~ Cần chứng minh $3\mid4^n-1$. Biến đổi biểu thức mới sao cho $4^k-1$ xuất hiện trở lại:
 $$4^{k+1}-1=4(4^k-1)+3$$
 - The first part is a multiple of 3 by the IH, and the second part is 3. So the whole expression is divisible by 3.
 ~ Phần đầu là bội của 3 theo IH, còn phần sau bằng 3. Vậy cả biểu thức chia hết cho 3.
->h Worked example with an inequality ~ Ví dụ tính tay về bất đẳng thức
+>h Worked example: proving an inequality ~ Ví dụ tính tay: chứng minh một bất đẳng thức
 The claim is $2^n>n^2$ for $n\ge5$. Start with the larger side and make it smaller step by step:
 ~ Cần chứng minh $2^n>n^2$ với $n\ge5$. Bắt đầu từ vế lớn rồi giảm dần từng bước:
 $$2^{k+1}=2\cdot2^k>2k^2\ge k^2+5k>k^2+2k+1$$
@@ -760,8 +760,8 @@ Sometimes the case $k$ alone isn't enough to prove $k+1$, because you need an ea
 ~ Đó là 11, nên khẳng định bắt đầu từ 12. Chứng minh cần bốn trường hợp cơ sở, vì bước quy nạp lùi lại 4.
 
 ## d5-prac | Practice | Luyện tập
-?? In the step of a proof of $\sum_{i=1}^ni\cdot2^i=(n-1)2^{n+1}+2$, you add the new term to the IH. Which line is the correct next line?
-~ Trong bước quy nạp chứng minh $\sum_{i=1}^ni\cdot2^i=(n-1)2^{n+1}+2$, bạn cộng số hạng mới vào IH. Dòng nào đúng?
+?? In the inductive step for $\sum_{i=1}^ni\cdot2^i=(n-1)2^{n+1}+2$, you add the new term to both sides of the inductive hypothesis. Which line comes next?
+~ Trong bước quy nạp của $\sum_{i=1}^ni\cdot2^i=(n-1)2^{n+1}+2$, bạn cộng số hạng mới vào hai vế của giả thiết quy nạp. Dòng tiếp theo là gì?
 - $(k-1)2^{k+1}+2+k\,2^k$
 + $(k-1)2^{k+1}+2+(k+1)2^{k+1}=2k\cdot2^{k+1}+2$
 - $(k-1)2^{k+1}+2+(k+1)2^{k+1}=(2k+2)2^{k+1}+2$
@@ -773,8 +773,8 @@ Sometimes the case $k$ alone isn't enough to prove $k+1$, because you need an ea
 = $k=$ | 1 | 1
 ! It fails when you go from 1 horse to 2 horses. The first group is $\{1\}$ and the last group is $\{2\}$, and these two groups do **not** overlap. One wrong step is enough to make the whole proof invalid.
 ~ Nó sai khi đi từ 1 con lên 2 con. Nhóm đầu là $\{1\}$, nhóm cuối là $\{2\}$, và hai nhóm này **không** có phần chung. Chỉ một bước sai là cả chứng minh không còn giá trị.
-?? A sequence has $a_1=1$, $a_2=3$, $a_n=a_{n-1}+2a_{n-2}$. You want to prove $a_n=\frac{2^{n+1}+(-1)^n}{3}$. How many base cases do you need, and what is $a_6$?
-~ Dãy có $a_1=1$, $a_2=3$, $a_n=a_{n-1}+2a_{n-2}$. Bạn muốn chứng minh $a_n=\frac{2^{n+1}+(-1)^n}{3}$. Cần bao nhiêu trường hợp cơ sở, và $a_6$ bằng bao nhiêu?
+?? A sequence is defined by $a_1=1$, $a_2=3$ and $a_n=a_{n-1}+2a_{n-2}$. You want to prove that $a_n=\frac{2^{n+1}+(-1)^n}{3}$. How many base cases do you need, and what is $a_6$?
+~ Một dãy số cho bởi $a_1=1$, $a_2=3$ và $a_n=a_{n-1}+2a_{n-2}$. Bạn muốn chứng minh rằng $a_n=\frac{2^{n+1}+(-1)^n}{3}$. Cần bao nhiêu trường hợp cơ sở, và $a_6$ bằng bao nhiêu?
 = base cases ~ số trường hợp cơ sở | 2 | 2
 = $a_6=$ | 43 | (2**7+1)/3
 ! The rule goes back two places, so you check $n=1$ and $n=2$: $\frac{4-1}3=1$ and $\frac{8+1}3=3$. The sequence is $1,3,5,11,21,43$, and the formula gives $\frac{128+1}3=43$ as well.

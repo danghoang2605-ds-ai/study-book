@@ -2,7 +2,7 @@
 There's no formula for the best coefficients of a logistic regression, so we use gradient descent. The gradient is very simple, because it only contains the difference between the prediction and the true value.
 ~ Không có công thức cho các hệ số tốt nhất của hồi quy logistic, nên ta dùng gradient descent. Gradient rất đơn giản, vì nó chỉ chứa hiệu giữa dự đoán và giá trị thật.
 $$\frac{\partial J}{\partial b_0}=\frac1n\sum(p_i-y_i),\qquad\frac{\partial J}{\partial b_1}=\frac1n\sum(p_i-y_i)\,x_i$$
->h Worked example: $x=1,2,3,4$ and $y=0,1,0,1$ with $\alpha=1$ ~ Ví dụ tính tay: $x=1,2,3,4$ và $y=0,1,0,1$ với $\alpha=1$
+>h Worked example: one step with $x=1,2,3,4$, $y=0,1,0,1$ and $\alpha=1$ ~ Ví dụ tính tay: một bước với $x=1,2,3,4$, $y=0,1,0,1$ và $\alpha=1$
 #. Start with $b_0=b_1=0$. Then every probability is $p=0.5$, and the log loss is $\ln2=0.693$.
 ~ Bắt đầu với $b_0=b_1=0$. Khi đó mọi xác suất đều là $p=0.5$, và log loss là $\ln2=0.693$.
 #. The differences $p-y$ are $0.5,\ -0.5,\ 0.5,\ -0.5$. Their mean is 0, so $b_0$ doesn't change in this step.
@@ -168,7 +168,7 @@ A random forest has no coefficients that you could interpret. But you can ask ho
 >f take the whole table ~ lấy cả bảng | replace one column by 4 in every row ~ thay một cột bằng 4 ở mọi dòng | predict and take the mean ~ dự đoán rồi lấy trung bình | repeat this for 1, 2, 3, … ~ lặp lại với 1, 2, 3, …
 - The resulting curve is called a **partial dependence plot**. You can draw it for any kind of model.
 ~ Đường cong thu được gọi là **partial dependence plot**. Có thể vẽ nó cho mọi loại mô hình.
->h Worked example: a model with an interaction ~ Ví dụ: mô hình có interaction
+>h Worked example: explaining a model with an interaction ~ Ví dụ: giải thích một mô hình có tương tác
 The model is $\hat y=40+8x+12D-3xD$, and there are three students with $D=0,0,1$.
 ~ Mô hình là $\hat y=40+8x+12D-3xD$, và có ba sinh viên với $D=0,0,1$.
 | Value of $x$ | Predictions | Mean |
@@ -202,7 +202,7 @@ The model is $\hat y=40+8x+12D-3xD$, and there are three students with $D=0,0,1$
 A word that appears in every text doesn't help you to distinguish the texts. So **TF-IDF** multiplies the count of a word by a weight (IDF) that is larger for rare words.
 ~ Một từ xuất hiện trong mọi văn bản thì không giúp phân biệt các văn bản. Vì vậy **TF-IDF** nhân số lần xuất hiện của từ với một trọng số (IDF) lớn hơn cho những từ hiếm.
 $$\text{tf-idf}=\underbrace{\text{count in this text}}_{\text{TF}}\times\underbrace{\ln\frac N{\text{texts with the word}}}_{\text{IDF}}$$
->h Worked example ~ Ví dụ tính tay
+>h Worked example: TF-IDF for three short texts ~ Ví dụ tính tay: TF-IDF cho ba văn bản ngắn
 The three texts are “good coffee”, “good tea” and “good cold coffee”.
 ~ Ba văn bản là “good coffee”, “good tea” và “good cold coffee”.
 | Word | Number of texts with this word | IDF |
@@ -241,4 +241,4 @@ model = LogisticRegression().fit(A, y_train)
 ~| cần có | chỉ các văn bản của bạn | một mô hình đã huấn luyện sẵn |
 >trap sklearn uses a slightly different formula, $\ln\frac{1+N}{1+\text{df}}+1$, and then scales every row to the length 1. So its numbers are different from the ones above, and “good” gets a small weight instead of 0.
 ~ sklearn dùng công thức hơi khác, $\ln\frac{1+N}{1+\text{df}}+1$, sau đó đưa mỗi dòng về độ dài 1. Vì vậy các con số khác với ở trên, và “good” có trọng số nhỏ chứ không bằng 0.
-@fig tables {o:{t:v=>{const k=Math.round(v.k),W=['coffee','cold','good','tea'],C=[[1,0,1,0],[0,0,1,1],[1,1,1,0]],I=[.41,1.1,0,1.1];return[{title:['counts','count x IDF'][k],head:['text',...W],rows:C.map((r,i)=>[i+1,...r.map((c,j)=>k?(c?I[j]||'0':'0'):c)]),w:[5,7,6,6,6],hl:(i,j)=>j===0?null:C[i][j-1]?(k&&!I[j-1]?'x':I[j-1]>1&&k?'g':'b'):null}]}},v:{k:0},ctl:[['k','view',0,1,1,['counts','tf-idf']]],eq:v=>v.k>.5?R`\text{“good” is everywhere, so it weighs }0`:R`\text{one row per text, one column per word}`}
+@fig tables {o:{t:v=>{const k=Math.round(v.k),W=['coffee','cold','good','tea'],C=[[1,0,1,0],[0,0,1,1],[1,1,1,0]],I=[.41,1.1,0,1.1];return[{title:['counts','count x IDF'][k],head:['text',...W],rows:C.map((r,i)=>[i+1,...r.map((c,j)=>k?(c?I[j]||'0':'0'):c)]),w:[5,7,6,6,6],hl:(i,j)=>j===0?null:C[i][j-1]?(k&&!I[j-1]?'x':I[j-1]>1&&k?'g':'b'):null}]}},v:{k:0},ctl:[['k','view',0,1,1,['counts','tf-idf']]],eq:v=>v.k>.5?R`\text{“good” is in every text, so its weight is }0`:R`\text{one row per text, one column per word}`}

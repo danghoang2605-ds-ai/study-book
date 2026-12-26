@@ -2,7 +2,7 @@
 ## m1-round | Rounding errors and partial pivoting | Sai số làm tròn và partial pivoting
 A computer only keeps a limited number of digits. If you divide by a very small pivot, the rounding error gets multiplied by a huge number and can ruin the answer.
 ~ Máy tính chỉ giữ được một số chữ số nhất định. Nếu chia cho một pivot rất nhỏ, sai số làm tròn sẽ bị nhân lên rất nhiều và có thể làm hỏng cả đáp số.
->h Worked example with only 3 digits ~ Ví dụ tính tay khi chỉ giữ 3 chữ số
+>h Worked example: elimination with only 3 digits ~ Ví dụ tính tay: phép khử khi chỉ giữ 3 chữ số
 The system is $0.0001x+y=1$ and $x+y=2$. Its true solution is very close to $(1,1)$.
 ~ Xét hệ $0.0001x+y=1$ và $x+y=2$. Nghiệm đúng rất gần $(1,1)$.
 |  | With the small pivot | After swapping the rows |
@@ -20,8 +20,8 @@ The system is $0.0001x+y=1$ and $x+y=2$. Its true solution is very close to $(1,
 >h The solution: partial pivoting ~ Cách khắc phục: partial pivoting
 - Before you create the zeros in a column, move the entry with the largest absolute value to the pivot position.
 ~ Trước khi tạo số 0 trong một cột, hãy đưa phần tử có giá trị tuyệt đối lớn nhất lên vị trí pivot.
-- All multipliers are then between $-1$ and $1$, so the errors can't grow in this step.
-~ Khi đó mọi hệ số nhân nằm giữa $-1$ và $1$, nên sai số không thể lớn lên ở bước này.
+- All multipliers are then between $-1$ and $1$, so this step makes the errors only a little larger.
+~ Khi đó mọi hệ số nhân nằm giữa $-1$ và $1$, nên bước này chỉ làm sai số tăng rất ít.
 - `np.linalg.solve` does this automatically. This is also why software gives you $PA=LU$ instead of only $LU$.
 ~ `np.linalg.solve` tự động làm việc này. Đây cũng là lý do phần mềm trả về $PA=LU$ thay vì chỉ $LU$.
 >h Sometimes the problem itself is sensitive ~ Có khi bản thân bài toán đã nhạy
@@ -50,13 +50,13 @@ $$\left[\begin{array}{cc|c}1&1&b_1\\1&2&b_2\\1&3&b_3\end{array}\right]\to\left[\
 ~ Với $(1,3,5)$ ta có $1-6+5=0$, nên nó nằm trong span. Với $(1,3,2)$ ta có $1-6+2=-3$, nên nó không nằm trong span.
 #. So the span is a **plane** through the origin, and the condition is the equation of this plane.
 ~ Vậy span là một **mặt phẳng** đi qua gốc tọa độ, và điều kiện trên chính là phương trình của mặt phẳng đó.
->h Do the vectors span the whole space? ~ Các vector có span cả không gian không?
+>h Do the vectors span the whole space? ~ Các vector có span được cả không gian hay không?
 >q After reducing, is there a pivot in every row? ~ Sau khi khử, dòng nào cũng có pivot không? | yes ~ có :: the vectors span $\mathbb R^m$, so every $\mathbf b$ can be reached ~ các vector span $\mathbb R^m$, nên mọi $\mathbf b$ đều tạo ra được | no ~ không :: some $\mathbf b$ can't be reached, and the zero row gives the condition ~ có những $\mathbf b$ không tạo ra được, và dòng toàn 0 cho điều kiện
 >h Answers you can give without reducing ~ Những trường hợp trả lời được mà không cần khử
 | Number of vectors in $\mathbb R^m$ | Can they span the space? |
 | fewer than $m$ | no, because there aren't enough pivots |
 | $m$ or more | possibly, so you have to count the pivots |
-~| Số vector trong $\mathbb R^m$ | Có thể span cả không gian không? |
+~| Số vector trong $\mathbb R^m$ | Có thể span cả không gian hay không? |
 ~| ít hơn $m$ | không, vì không đủ pivot |
 ~| từ $m$ trở lên | có thể, phải đếm pivot mới biết |
 >trap A pivot in every **row** means that the vectors span the space. A pivot in every **column** means that they're independent. Test questions often mix up these two statements on purpose.
@@ -71,7 +71,7 @@ $$\left[\begin{array}{cc|c}1&1&b_1\\1&2&b_2\\1&3&b_3\end{array}\right]\to\left[\
 ## m3-map | Finding a matrix from given inputs and outputs | Tìm ma trận từ các đầu vào và đầu ra cho trước
 A linear transformation is completely determined by what it does to the vectors of a **basis**. We usually take $(1,0)$ and $(0,1)$ because they're the easiest, but any other basis works too.
 ~ Một phép biến đổi tuyến tính được xác định hoàn toàn khi biết nó đưa các vector của một **cơ sở** tới đâu. Ta thường dùng $(1,0)$ và $(0,1)$ vì chúng dễ nhất, nhưng cơ sở nào cũng được.
->h Worked example: $T(1,1)=(4,1)$ and $T(1,-1)=(2,3)$ ~ Ví dụ: $T(1,1)=(4,1)$ và $T(1,-1)=(2,3)$
+>h Worked example: finding $A$ from $T(1,1)=(4,1)$ and $T(1,-1)=(2,3)$ ~ Ví dụ: tìm $A$ từ $T(1,1)=(4,1)$ và $T(1,-1)=(2,3)$
 #. Write $(1,0)$ as a combination of the two inputs: $\frac12(1,1)+\frac12(1,-1)$.
 ~ Viết $(1,0)$ thành tổ hợp của hai đầu vào: $\frac12(1,1)+\frac12(1,-1)$.
 #. Take the same combination of the outputs: $T(1,0)=\frac12(4,1)+\frac12(2,3)=(3,2)$.
@@ -196,7 +196,7 @@ You can use determinants to compute areas and volumes. Put the edge vectors into
 ~| hình bình hành có hai cạnh $\mathbf u,\mathbf v$ |  |
 ~| tam giác có cùng hai cạnh đó | một nửa |
 ~| hình hộp xiên có ba cạnh $\mathbf u,\mathbf v,\mathbf w$ |  |
->h Worked example: triangle $(1,1)$, $(4,2)$, $(2,5)$ ~ Ví dụ: tam giác $(1,1)$, $(4,2)$, $(2,5)$
+>h Worked example: the area of the triangle $(1,1)$, $(4,2)$, $(2,5)$ ~ Ví dụ: diện tích tam giác $(1,1)$, $(4,2)$, $(2,5)$
 #. The edges starting from the first corner are $\mathbf u=(3,1)$ and $\mathbf v=(1,4)$.
 ~ Hai cạnh xuất phát từ đỉnh đầu tiên là $\mathbf u=(3,1)$ và $\mathbf v=(1,4)$.
 #. $\det\begin{bmatrix}3&1\\1&4\end{bmatrix}=11$, so the triangle has an area of 5.5.
@@ -216,7 +216,7 @@ $$\mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1)$$
 ~| vuông góc với cả $\mathbf u$ và $\mathbf v$ | tìm vector pháp tuyến của mặt phẳng |
 ~| độ dài bằng diện tích hình bình hành | tính diện tích trong không gian |
 ~|  | thứ tự hai vector có ảnh hưởng |
->h Worked example: $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$ ~ Ví dụ: $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$
+>h Worked example: the box with the edges $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$ ~ Ví dụ: khối hộp có các cạnh $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$
 #. $\mathbf u\times\mathbf v=(6,-3,1)$. As a check, $(6,-3,1)\cdot(1,2,0)=0$ ✓
 ~ $\mathbf u\times\mathbf v=(6,-3,1)$. Kiểm tra: $(6,-3,1)\cdot(1,2,0)=0$ ✓
 #. The volume of the box is $(\mathbf u\times\mathbf v)\cdot\mathbf w=12+0+1=13$. This is the same as the $3\times3$ determinant.
@@ -230,7 +230,7 @@ $$\mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1)$$
 ## m7-three | Diagonalizing a $3\times3$ matrix, step by step | Chéo hóa một ma trận $3\times3$ từng bước
 The steps are the same as for a $2\times2$ matrix: find the characteristic polynomial, then the null spaces, and then $P$ and $D$. There's just more to keep track of.
 ~ Các bước giống hệt ma trận $2\times2$: tìm đa thức đặc trưng, tìm các null space, rồi lập $P$ và $D$. Chỉ khác là có nhiều thứ phải ghi lại hơn.
->h Worked example ~ Ví dụ tính tay
+>h Worked example: a matrix with ones everywhere except on the diagonal ~ Ví dụ tính tay: ma trận toàn số 1, trừ đường chéo
 $$A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$$
 #. Write $s=2-\lambda$ to keep it short. Then $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
 ~ Đặt $s=2-\lambda$ cho gọn. Khi đó $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
@@ -396,7 +396,7 @@ $$x+y+\og s=6,\qquad x+3y+\og t=12$$
 ~ Các **biến bù (slack variables)** $s,t\ge0$ cho biết mỗi giới hạn còn dư bao nhiêu. Khi $s=0$ thì giới hạn thứ nhất đã dùng hết.
 - At each corner, two of the four variables are 0.
 ~ Tại mỗi đỉnh, hai trong bốn biến bằng 0.
->h Worked example: maximize $P=3x+4y$ ~ Ví dụ: tối đa $P=3x+4y$
+>h Worked example: finding the largest profit $P=3x+4y$ ~ Ví dụ: tìm lợi nhuận lớn nhất $P=3x+4y$
 #. Start at the corner $x=y=0$. There $s=6$, $t=12$ and $P=0$.
 ~ Bắt đầu ở đỉnh $x=y=0$. Tại đó $s=6$, $t=12$ và $P=0$.
 #. Decide which variable to increase. Each unit of $y$ adds 4 to the profit and each unit of $x$ only 3, so increase $y$.
@@ -435,7 +435,7 @@ $$R_y=\begin{bmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\en
 ~| Vị trí máy quay | Quy tắc | Bạn thấy gì |
 ~| ở rất xa | bỏ $z$ | không có chiều sâu, như bản vẽ mặt bằng |
 ~| cách một khoảng $d$ | $\left(\dfrac x{1-z/d},\ \dfrac y{1-z/d}\right)$ | vật ở gần trông to hơn |
->h Worked example: the point $(2,1,3)$ with the camera at $d=6$ ~ Ví dụ tính tay: điểm $(2,1,3)$ với máy quay ở $d=6$
+>h Worked example: where does the point $(2,1,3)$ appear if the camera is at $d=6$? ~ Ví dụ tính tay: điểm $(2,1,3)$ hiện ở đâu nếu máy quay đặt tại $d=6$?
 #. Before the rotation, $1-\frac36=\frac12$, so the point is drawn at $(4,2)$.
 ~ Trước khi quay, $1-\frac36=\frac12$, nên điểm được vẽ ở $(4,2)$.
 #. Rotating by $90^\circ$ around the $y$ axis gives $(2,1,3)\to(3,1,-2)$.

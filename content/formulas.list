@@ -103,7 +103,7 @@ d7-expect | E(X)=\sum_rr\,P(X=r),\qquad E(X+Y)=E(X)+E(Y) | The expected value. T
 d7-expect | P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np | The binomial distribution for $n$ independent trials. | Phân phối nhị thức cho $n$ phép thử độc lập.
 d7-var | V(X)=E(X^2)-E(X)^2,\qquad \text{binomial: }np(1-p) | The variance, in general and for the binomial distribution. | Phương sai, trong trường hợp tổng quát và với phân phối nhị thức.
 d8-rec | r^2=c_1r+c_2\ \Rightarrow\ a_n=\alpha r_1^n+\beta r_2^n | The solution of $a_n=c_1a_{n-1}+c_2a_{n-2}$ if there are two different roots. For a double root, use $(\alpha+\beta n)r^n$. | Nghiệm của $a_n=c_1a_{n-1}+c_2a_{n-2}$ khi có hai nghiệm khác nhau. Với nghiệm kép thì dùng $(\alpha+\beta n)r^n$.
-d8-master | f(n)=a\,f(n/b)+c\,n^d:\quad a<b^d\!:\ n^d,\quad a=b^d\!:\ n^d\log n,\quad a>b^d\!:\ n^{\log_ba} | The master theorem. It gives the order for each of the three cases. | Định lý thợ (master theorem). Nó cho biết bậc trong từng trường hợp.
+d8-master | f(n)=a\,f(n/b)+c\,n^d:\quad a<b^d\!:\ n^d,\quad a=b^d\!:\ n^d\log n,\quad a>b^d\!:\ n^{\log_ba} | The master theorem. It gives the order for each of the three cases. | Master theorem. Nó cho biết bậc trong từng trường hợp.
 d8-ie | \lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert | The common elements are counted twice, so you subtract them once. For three sets, you also add $\lvert A\cap B\cap C\rvert$ at the end. | Các phần tử chung bị đếm hai lần nên phải trừ đi một lần. Với ba tập, cuối cùng còn phải cộng $\lvert A\cap B\cap C\rvert$.
 d9-props | \text{equivalence: R, S, T}\qquad \text{partial order: R, antisymmetric, T} | R stands for reflexive, S for symmetric and T for transitive. | R là phản xạ, S là đối xứng, T là bắc cầu.
 d10-deg | \sum_v\deg(v)=2\lvert E\rvert | The handshake theorem. It follows that the number of vertices with odd degree is even. | Định lý bắt tay. Từ đó suy ra số đỉnh bậc lẻ luôn là số chẵn.
@@ -111,7 +111,7 @@ d10-euler | \text{circuit: 0 odd vertices}\qquad \text{path: exactly 2} | When a
 d10-color | v-e+r=2,\qquad e\le3v-6 | These are true for a connected planar graph. The second rule needs $v\ge3$ and no double edges. | Đúng với đồ thị phẳng liên thông. Quy tắc thứ hai cần $v\ge3$ và không có cạnh kép.
 // ---- data and machine learning
 st-center | \bar x=\frac1n\sum x_i,\qquad s^2=\frac1{n-1}\sum(x_i-\bar x)^2 | The mean and the variance of a sample. | Trung bình và phương sai của một mẫu.
-st-center | Q_1-1.5\,\text{IQR},\qquad Q_3+1.5\,\text{IQR} | The fences. You should check the values that lie outside of them. | Hai hàng rào. Nên kiểm tra những giá trị nằm ngoài.
+st-center | Q_1-1.5\,\text{IQR},\qquad Q_3+1.5\,\text{IQR} | The fences. You should check the values that lie outside of them. | Hai giới hạn. Nên kiểm tra những giá trị nằm ngoài.
 st-corr | r=\frac{\operatorname{cov}(x,y)}{s_x\,s_y}=\cos\theta | The correlation. It only describes how close the points are to a straight line. | Tương quan. Nó chỉ mô tả các điểm nằm gần một đường thẳng tới đâu.
 st-cov | S=\frac1{n-1}X_c^TX_c | The covariance matrix. The mean was subtracted from each column of $X_c$. | Ma trận hiệp phương sai. Mỗi cột của $X_c$ đã được trừ trung bình.
 st-dist | \cos\theta=\frac{\va\cdot\vb}{\|\va\|\,\|\vb\|} | The cosine similarity. It compares the directions of two vectors, for example of two texts. | Độ tương tự cosine. Nó so sánh hướng của hai vector, chẳng hạn của hai văn bản.
@@ -211,7 +211,7 @@ py-text | `s = s.strip().lower()⏎parts = s.split(",")⏎f"{x:.2f}"    # two de
 p3-sets | `a & b    # in both⏎a - b    # only in a⏎a ^ b    # in exactly one` | Three ways to compare two sets. | Ba cách so sánh hai tập.
 pd-new | `df["big"] = np.where(df["x"] > 3, 1, 0)⏎df["d"] = df["x"].diff()` | How to create new columns without a loop. | Cách tạo cột mới mà không cần vòng lặp.
 t-regex2 | `re.sub(r"(\d+)/(\d+)", r"\2/\1", s)⏎s.str.extract(r"(\d+)")` | With groups in brackets, you can extract parts of a text or put them in a different order. | Dùng nhóm trong ngoặc, ta có thể lấy ra từng phần của văn bản hoặc đổi thứ tự của chúng.
-cl-out | [\,Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}\,] | If a value lies outside of these fences, you should check it. | Nếu một giá trị nằm ngoài hai hàng rào này thì nên kiểm tra lại.
+cl-out | [\,Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}\,] | If a value lies outside of these fences, you should check it. | Nếu một giá trị nằm ngoài hai giới hạn này thì nên kiểm tra lại.
 viz-mpl | `fig, ax = plt.subplots()⏎ax.plot(x, y)⏎ax.set_title("the finding")⏎fig.savefig("a.png", dpi=200)` | The basic structure of every chart in Matplotlib. | Cấu trúc cơ bản của mọi biểu đồ trong Matplotlib.
 ml-gd2 | \frac{\partial J}{\partial b_0}=\frac2n\sum e_i,\qquad\frac{\partial J}{\partial b_1}=\frac2n\sum e_ix_i | The error is $e_i=\hat y_i-y_i$. You calculate both slopes first, and then you change $b_0$ and $b_1$. | Sai số là $e_i=\hat y_i-y_i$. Tính cả hai độ dốc trước, rồi mới thay đổi $b_0$ và $b_1$.
 pd-dates | `d = pd.to_datetime(s, format="%m/%d/%Y")⏎x.resample("W").sum()` | The first line converts text to dates, and the second one gives the sum for each week. | Dòng đầu đổi chữ thành ngày, dòng thứ hai cho tổng của mỗi tuần.

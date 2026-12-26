@@ -39,7 +39,7 @@ If your analysis is weak, you can always redo it. If the design is weak, the dat
 ~| hệ thống bền vững (robust) | Cấu hình nào chạy tốt trong mọi điều kiện? | phân tích độ phân tán, Unit 8 |
 >tip If you expect the relationship to be curved, use at least three levels. With two levels you can only fit a straight line.
 ~ Nếu bạn nghĩ quan hệ là đường cong thì hãy dùng ít nhất ba mức. Chỉ có hai mức thì chỉ fit được đường thẳng.
-@fig curve {v:{d:6},ctl:[['d','distance',5,90,1]],o:(()=>{const f=x=>18+30*Math.exp(-(((x-140)/32)**2));return{h:f,x:[90,200],y:[10,56],xl:'\\text{temperature}',yl:'\\text{yield}',f:[f],c:[3],d:['3 5'],w:[1.4],under:(p,F,v)=>[100,100+v.d].map((x,i)=>rc(F.X(x)-11,F.Y(f(x)+3),22,F.Y(f(x)-3)-F.Y(f(x)+3),i?BL:OR,.22,4)).join(''),dots:v=>[[100,f(100),1,10],[100+v.d,f(100+v.d),0,10]]}})(),eq:(v,o)=>{const d=o.h(100+v.d)-o.h(100);return R`\text{levels }100\text{ and }${Math.round(100+v.d)}\qquad\text{difference }\gd{${n(d)}}${Math.abs(d)<6?R`\ \og{\text{drowned in the noise }\pm3}`:v.d>52?R`\ \og{\text{the peak is missed}}`:''}`}}
+@fig curve {v:{d:6},ctl:[['d','distance',5,90,1]],o:(()=>{const f=x=>18+30*Math.exp(-(((x-140)/32)**2));return{h:f,x:[90,200],y:[10,56],xl:'\\text{temperature}',yl:'\\text{yield}',f:[f],c:[3],d:['3 5'],w:[1.4],under:(p,F,v)=>[100,100+v.d].map((x,i)=>rc(F.X(x)-11,F.Y(f(x)+3),22,F.Y(f(x)-3)-F.Y(f(x)+3),i?BL:OR,.22,4)).join(''),dots:v=>[[100,f(100),1,10],[100+v.d,f(100+v.d),0,10]]}})(),eq:(v,o)=>{const d=o.h(100+v.d)-o.h(100);return R`\text{levels }100\text{ and }${Math.round(100+v.d)}\qquad\text{difference }\gd{${n(d)}}${Math.abs(d)<6?R`\ \og{\text{hidden by the noise }\pm3}`:v.d>52?R`\ \og{\text{both levels miss the peak}}`:''}`}}
 @ok v.d>=34&&v.d<=46 ;; {d:40}
 >g Choose the second level so that the difference you see is as large as possible.
 ~ Chọn mức thứ hai sao cho chênh lệch thấy được là lớn nhất.
@@ -180,7 +180,7 @@ Before you repeat the experiment, you have to decide whether to use more pots or
 ~| Dòng trong bảng | Ước lượng cái gì | Suy ra thành phần |
 ~| cây |  |  |
 ~| chậu |  |  |
->h Worked example: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$ ~ Ví dụ tính tay: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$
+>h Worked example: $n=4$ plants per pot, $\text{MS}_{\text{exp}}=18$ and $\text{MS}_{\text{obs}}=2$ ~ Ví dụ tính tay: mỗi chậu $n=4$ cây, $\text{MS}_{\text{exp}}=18$ và $\text{MS}_{\text{obs}}=2$
 - From the two rows we get $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. So the pots differ from each other more than the plants within a pot do.
 ~ Từ hai dòng này, ta có $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Như vậy các chậu khác nhau nhiều hơn so với các cây trong cùng một chậu.
 >h Planning the next experiment ~ Lên kế hoạch cho thí nghiệm sau

@@ -27,7 +27,7 @@ print(a, b)
 ~ Nếu muốn có một list riêng, hãy tạo bản sao bằng `b = a.copy()`.
 >trap `"2" + "3"` gives `"23"` and not 5, because these are strings. Numbers that you read from a file are often strings too, so check them with `type(x)` and convert them with `int()` or `float()`.
 ~ `"2" + "3"` cho `"23"` chứ không phải 5, vì đây là chuỗi ký tự. Số đọc từ file cũng thường ở dạng chuỗi, nên hãy kiểm tra bằng `type(x)` rồi đổi bằng `int()` hoặc `float()`.
-@fig trace {o:{code:['a = [12, 15, 9]','b = a','c = a.copy()','b.append(20)','a = a + [1]'],st:[[0,{a:'[12, 15, 9]'}],[1,{a:'[12, 15, 9]',b:'same list as a'},'two labels, one list'],[2,{a:'[12, 15, 9]',b:'same list as a',c:'[12, 15, 9]'},'c is a new list'],[3,{a:'[12, 15, 9, 20]',b:'same list as a',c:'[12, 15, 9]'},'a has changed too'],[4,{a:'[12, 15, 9, 20, 1]',b:'[12, 15, 9, 20]',c:'[12, 15, 9]'},'a is now tied to a new list, b keeps the old one']]}}
+@fig trace {o:{code:['a = [12, 15, 9]','b = a','c = a.copy()','b.append(20)','a = a + [1]'],st:[[0,{a:'[12, 15, 9]'}],[1,{a:'[12, 15, 9]',b:'same list as a'},'two labels, one list'],[2,{a:'[12, 15, 9]',b:'same list as a',c:'[12, 15, 9]'},'c is a new list'],[3,{a:'[12, 15, 9, 20]',b:'same list as a',c:'[12, 15, 9]'},'a has changed too'],[4,{a:'[12, 15, 9, 20, 1]',b:'[12, 15, 9, 20]',c:'[12, 15, 9]'},'a now refers to a new list, b keeps the old one']]}}
 
 ## py-control | Loops and conditions | Vòng lặp và điều kiện
 To calculate a sum, a count or a maximum, you always use the same kind of loop. You start with a value, update it in every round and use the result at the end. Gradient descent works in the same way.
@@ -130,7 +130,7 @@ With the argument `axis` you tell NumPy which dimension to combine. This dimensi
 ~|  | 3 cột |  | trung bình của từng dòng |
 - The rule is the same in pandas.
 ~ Trong pandas, quy tắc cũng như vậy.
->h Worked example ~ Ví dụ tính tay
+>h Worked example: the mean along each axis ~ Ví dụ tính tay: trung bình theo từng axis
 The array has two rows, 12, 15, 9 and 30, 26, 22.
 ~ Mảng có hai dòng là 12, 15, 9 và 30, 26, 22.
 - `axis=0` gives `[21, 20.5, 15.5]`, one mean for each of the three columns.
@@ -270,7 +270,7 @@ A join combines two tables by matching the values of a common column, the **key*
 ~|  | chỉ các khóa có trong cả hai bảng |
 ~|  | mọi dòng của bảng trái, chỗ nào không khớp thì là `NaN` |
 ~|  | tất cả các dòng |
->h Worked example: scores and visits ~ Ví dụ: điểm và số lần ghé
+>h Worked example: merging scores and visits ~ Ví dụ: ghép bảng điểm với bảng lượt ghé
 ```
 m = students.merge(visits, on="name",
                    how="left")
@@ -354,7 +354,7 @@ To summarize a column of numbers, you usually give two values. One describes whe
 ~ Nếu dữ liệu lệch, như thu nhập hay thời gian chờ, hãy báo cáo trung vị và IQR.
 - A common rule uses the quartiles $Q_1$ and $Q_3$. A value is an outlier if it's below $Q_1-1.5\,\text{IQR}$ or above $Q_3+1.5\,\text{IQR}$.
 ~ Một quy tắc hay dùng dựa vào các tứ phân vị (quartile) $Q_1$ và $Q_3$. Một giá trị là outlier nếu nó nhỏ hơn $Q_1-1.5\,\text{IQR}$ hoặc lớn hơn $Q_3+1.5\,\text{IQR}$.
->h Worked example: 9, 12, 14, 15, 20 ~ Ví dụ tính tay: 9, 12, 14, 15, 20
+>h Worked example: mean, median and sd of 9, 12, 14, 15 and 20 ~ Ví dụ tính tay: trung bình, trung vị và sd của 9, 12, 14, 15 và 20
 #. Both the mean and the median are 14.
 ~ Cả trung bình và trung vị đều bằng 14.
 #. The deviations from the mean are $-5,-2,0,1,6$, and their squares add up to 66.
@@ -387,7 +387,7 @@ $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}=\cos\theta$$
 ~| gần 1 | theo một đường đi lên | cùng hướng [[ang 15]] |
 ~| gần 0 | không theo đường thẳng nào | vuông góc [[ang 90]] |
 ~| gần $-1$ | theo một đường đi xuống | ngược hướng [[ang 165]] |
->h Worked example: $x=(1,2,3)$ and $y=(2,4,3)$ ~ Ví dụ tính tay: $x=(1,2,3)$ và $y=(2,4,3)$
+>h Worked example: the correlation of $x=(1,2,3)$ and $y=(2,4,3)$ ~ Ví dụ tính tay: tương quan của $x=(1,2,3)$ và $y=(2,4,3)$
 #. Subtract the mean from each column. This gives $(-1,0,1)$ and $(-1,1,0)$.
 ~ Trừ trung bình ở mỗi cột, ta được $(-1,0,1)$ và $(-1,1,0)$.
 #. The dot product of the two vectors is 1, and both have the length $\sqrt2$.
@@ -437,7 +437,7 @@ $$\text{SE}=\frac{s}{\sqrt n},\qquad \bar x\pm t^*\,\text{SE}$$
 ~ Với nhiều xúc xắc, có rất nhiều cách để được tổng ở khoảng giữa, nhưng chỉ có rất ít cách để được tổng cực lớn hoặc cực nhỏ.
 - This is the **central limit theorem**. It works for almost every distribution of the data, and $n=30$ is often enough unless the data are very skewed.
 ~ Đó là **định lý giới hạn trung tâm (central limit theorem)**. Nó đúng với gần như mọi phân phối của dữ liệu, và $n=30$ thường là đủ, trừ khi dữ liệu rất lệch.
->h Worked example: 25 students with mean 60 and $s=10$ ~ Ví dụ tính tay: 25 sinh viên có trung bình 60 và $s=10$
+>h Worked example: a confidence interval for 25 students with mean 60 and $s=10$ ~ Ví dụ tính tay: khoảng tin cậy cho 25 sinh viên có trung bình 60 và $s=10$
 #. The standard error is $\text{SE}=\frac{10}{\sqrt{25}}=2$.
 ~ Sai số chuẩn là $\text{SE}=\frac{10}{\sqrt{25}}=2$.
 #. With 24 degrees of freedom we have $t^*=2.06$, so the confidence interval is $60\pm4.1$.
@@ -532,7 +532,7 @@ A test score is only meaningful if the model learned **nothing** from the test r
 ~|  | **tính** các giá trị như trung bình, sd | được | không bao giờ |
 ~|  | **áp dụng** các giá trị đó | được | được |
 ~|  | cả hai | được | không bao giờ |
->h Worked example ~ Ví dụ tính tay
+>h Worked example: standardizing one test row ~ Ví dụ tính tay: chuẩn hóa một dòng test
 The training rows have the mean 50 and the sd 10. One of the test rows has the value 80.
 ~ Các dòng train có trung bình 50 và sd 10. Một dòng test có giá trị 80.
 - Its standardized value is $z=\frac{80-50}{10}=3$. The mean of the test rows isn't used at all.
@@ -582,8 +582,8 @@ First decide which question your chart should answer. The question and the types
 >h How to make a chart that is correct and easy to read ~ Cách vẽ biểu đồ đúng và dễ đọc
 - Bar charts have to start at 0, because we compare the lengths of the bars. This isn't necessary for lines and points.
 ~ Biểu đồ cột phải bắt đầu từ 0, vì người xem so sánh độ dài các cột. Với đường và điểm thì không bắt buộc.
-- Write the result in the title, for example “Rain costs 4 cups a day”.
-~ Hãy viết kết quả vào tiêu đề, chẳng hạn “Rain costs 4 cups a day” (Mưa làm giảm 4 ly mỗi ngày).
+- Write the result in the title, for example “4 fewer cups on rainy days”.
+~ Hãy viết kết quả vào tiêu đề, chẳng hạn “4 fewer cups on rainy days” (ngày mưa bán ít hơn 4 ly).
 - Avoid pie charts. The difference between 23% and 26% is easy to see in a bar chart, but hard to see in a pie chart.
 ~ Nên tránh biểu đồ tròn. Chênh lệch giữa 23% và 26% rất dễ thấy trên biểu đồ cột nhưng khó thấy trên biểu đồ tròn.
 - Use color to distinguish groups, not to show exact numbers, because it's hard to read a number from a color.
@@ -621,7 +621,7 @@ To draw a histogram, you divide the axis into intervals called bins and count ho
 ~| quá nhiều | những chênh lệch ngẫu nhiên trông như các đỉnh |
 - Try several bin widths. You should only trust a pattern if it's visible with all of them.
 ~ Hãy thử vài độ rộng bin khác nhau. Chỉ nên tin một đặc điểm nếu nó vẫn xuất hiện khi đổi độ rộng.
->h Worked example: 1, 2, 2, 3, 7, 8, 8, 9 ~ Ví dụ tính tay: 1, 2, 2, 3, 7, 8, 8, 9
+>h Worked example: two histograms of 1, 2, 2, 3, 7, 8, 8, 9 ~ Ví dụ tính tay: hai histogram của 1, 2, 2, 3, 7, 8, 8, 9
 | Bins from 0 to 10 | Counts | What the picture suggests |
 | 2 | 4, 4 | flat |
 | 4 | 3, 1, 1, 3 | two peaks |

@@ -3,7 +3,7 @@
 In each layer, a network multiplies the inputs by a matrix, adds the bias, and applies an activation function. So if you know how to multiply a matrix by a vector, you can calculate the output of a small network by hand.
 ~ Ở mỗi layer, mạng nhân đầu vào với một ma trận, cộng bias rồi áp dụng một hàm kích hoạt (activation function). Vì vậy nếu biết nhân ma trận với vector thì bạn có thể tính tay đầu ra của một mạng nhỏ.
 $$\mathbf h=g(W_1\mathbf x+\mathbf b_1),\qquad \hat y=\mathbf w_2\cdot\mathbf h+b_2$$
->h Worked example ~ Ví dụ tính tay
+>h Worked example: one forward pass through a small network ~ Ví dụ tính tay: một lượt forward qua một mạng nhỏ
 We use $W_1=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$, $\mathbf b_1=(0,-1)$, $\mathbf w_2=(1,3)$ and $b_2=0.5$, and $g$ is ReLU.
 ~ Ta dùng $W_1=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$, $\mathbf b_1=(0,-1)$, $\mathbf w_2=(1,3)$ và $b_2=0.5$, còn $g$ là ReLU.
 | | $\mathbf x=(2,1)$ | $\mathbf x=(1,2)$ |
@@ -234,7 +234,7 @@ $$\text{new size}=\left\lfloor\frac{n+2p-f}s\right\rfloor+1$$
 ~|  | **padding**: thêm bao nhiêu hàng số 0 ở mỗi phía |
 ~|  | **stride**: mỗi bước filter dời bao nhiêu điểm ảnh |
 $$\text{weights}=(f\cdot f\cdot\text{colors in}+1)\cdot\text{number of filters}$$
->h Worked example: pictures of digits with $28\times28\times1$ ~ Ví dụ tính tay: ảnh chữ số $28\times28\times1$
+>h Worked example: a small CNN for $28\times28\times1$ pictures of digits ~ Ví dụ tính tay: một CNN nhỏ cho ảnh chữ số $28\times28\times1$
 | Layer | Output size | Weights |
 | 8 filters $3\times3$ | $26\times26\times8$ | $(9+1)\cdot8=80$ |
 | pooling $2\times2$ | $13\times13\times8$ | 0 |
@@ -334,7 +334,7 @@ In texts, time series and sound, the order of the values is important. A **recur
 $$h_t=g(w\,x_t+u\,h_{t-1}+b)$$
 - This stored information is $h_t$, the **hidden state**. The weights $w$ and $u$ are the same in every step, so the network can read sequences of any length.
 ~ Thông tin được lưu này là $h_t$, gọi là **hidden state**. Các trọng số $w$ và $u$ giống nhau ở mọi bước, nên mạng đọc được chuỗi dài bao nhiêu cũng được.
->h Worked example: $w=1$ and $u=0.5$ without an activation function ~ Ví dụ tính tay: $w=1$ và $u=0.5$, không có hàm kích hoạt
+>h Worked example: four steps with $w=1$ and $u=0.5$, without an activation function ~ Ví dụ tính tay: bốn bước với $w=1$ và $u=0.5$, không có hàm kích hoạt
 | $t$ | 1 | 2 | 3 | 4 |
 | $x_t$ | 4 | 0 | 0 | 2 |
 | $h_t=x_t+0.5h_{t-1}$ | 4 | 2 | 1 | 2.5 |
@@ -366,7 +366,7 @@ keras.Sequential([
 ~ Riêng layer embedding đã có $10{,}000\cdot32=320{,}000$ trọng số.
 >trap For a time series, first try the seasonal naive forecast and a regression on earlier values. An RNN usually needs thousands of time steps to be better, and even then it often isn't.
 ~ Với chuỗi thời gian, trước hết hãy thử dự báo seasonal naive và hồi quy trên các giá trị trước đó. RNN thường cần hàng nghìn thời điểm mới tốt hơn, mà nhiều khi vẫn không hơn được.
-@fig curve {v:{w:.5},ctl:[['w','$u$',0,1.1,.1]],o:{x:[1,12],y:[0,4.6],xl:'t',yl:'h_t',f:[(x,v)=>4*Math.pow(Math.max(v.w,1e-9),x-1)],c:[0],w:[2],dots:v=>[...Array(12)].map((_,i)=>[i+1,Math.min(4.6,4*(i?Math.pow(Math.max(v.w,1e-9),i):1)),i?0:2,8])},eq:v=>R`\text{one input }4\text{ at }t=1:\qquad h_{10}=4\cdot${n(v.w)}^9=\gd{${(4*v.w**9).toFixed(3)}}${v.w>1.04?R`\quad\og{\text{it explodes}}`:''}`}
+@fig curve {v:{w:.5},ctl:[['w','$u$',0,1.1,.1]],o:{x:[1,12],y:[0,4.6],xl:'t',yl:'h_t',f:[(x,v)=>4*Math.pow(Math.max(v.w,1e-9),x-1)],c:[0],w:[2],dots:v=>[...Array(12)].map((_,i)=>[i+1,Math.min(4.6,4*(i?Math.pow(Math.max(v.w,1e-9),i):1)),i?0:2,8])},eq:v=>R`\text{one input }4\text{ at }t=1:\qquad h_{10}=4\cdot${n(v.w)}^9=\gd{${(4*v.w**9).toFixed(3)}}${v.w>1.04?R`\quad\og{\text{it grows and grows}}`:''}`}
 
 ## c13-when | When should you use deep learning? | Khi nào nên dùng deep learning?
 Deep learning is most useful for data such as pictures, sound and text, because there it's hard to define good features by hand. For ordinary tables, tree-based models are usually just as good and need much less effort.
@@ -425,8 +425,8 @@ Deep learning is most useful for data such as pictures, sound and text, because 
 ~ Layer ẩn có $(20+1)\cdot16=336$ trọng số.
 ! The output layer has $(16+1)\cdot3=51$ weights. Together this is 387.
 ~ Layer đầu ra có $(16+1)\cdot3=51$ trọng số. Tổng cộng là 387.
-?? The cost is $J=(wx-y)^2$ with $x=3$, $y=2$ and $w=1$. Do one step of gradient descent with the learning rate $0.05$.
-~ Hàm chi phí là $J=(wx-y)^2$ với $x=3$, $y=2$ và $w=1$. Làm một bước gradient descent với learning rate $0.05$.
+?? The cost is $J=(wx-y)^2$ with $x=3$ and $y=2$, and right now $w=1$. You do one step of gradient descent with the learning rate $0.05$. What are the derivative and the new $w$?
+~ Hàm chi phí là $J=(wx-y)^2$ với $x=3$ và $y=2$, và hiện tại $w=1$. Bạn làm một bước gradient descent với learning rate $0.05$. Đạo hàm và $w$ mới bằng bao nhiêu?
 = derivative $\frac{dJ}{dw}$ ~ đạo hàm $\frac{dJ}{dw}$ | 6 | 2*(1*3-2)*3
 = new $w$ ~ $w$ mới | 0.7 | 1-.05*6
 ! In the forward pass, $wx=3$, the error is $3-2=1$, and $J=1$.
@@ -452,8 +452,8 @@ Deep learning is most useful for data such as pictures, sound and text, because 
 ~ Bộ trọng số tốt nhất là ở epoch 8, nên hãy quay lại đó. Sau đó có thể thử dropout hoặc thêm dữ liệu.
 
 ## c13-prac | Practice: deep learning | Luyện tập: deep learning
-?? A color picture with $32\times32$ pixels goes through 10 filters of size $5\times5$ without padding and with stride 1. After that there's a $2\times2$ pooling layer.
-~ Một ảnh màu $32\times32$ đi qua 10 filter kích thước $5\times5$, không padding, stride 1. Sau đó là một layer pooling $2\times2$.
+?? A color picture with $32\times32$ pixels goes through 10 filters of size $5\times5$, without padding and with stride 1, and then through a $2\times2$ pooling layer. How large is the picture after each step, and how many weights do the filters have?
+~ Một ảnh màu $32\times32$ đi qua 10 filter kích thước $5\times5$, không padding và stride 1, rồi qua một layer pooling $2\times2$. Sau mỗi bước, ảnh còn kích thước bao nhiêu, và các filter có bao nhiêu trọng số?
 = size after the filters ~ kích thước sau các filter | 28 | 32-5+1
 = size after pooling ~ kích thước sau pooling | 14 | (32-5+1)//2
 = weights in the filters ~ số trọng số của filter | 760 | (5*5*3+1)*10
@@ -461,8 +461,8 @@ Deep learning is most useful for data such as pictures, sound and text, because 
 ~ Kích thước sau các filter là $32-5+1=28$, nên đầu ra là $28\times28\times10$. Pooling giảm chiều cao và chiều rộng còn một nửa, thành $14\times14\times10$.
 ! The picture has 3 colors, so each filter has $5\cdot5\cdot3+1=76$ weights. For ten filters this is 760.
 ~ Ảnh có 3 màu, nên mỗi filter có $5\cdot5\cdot3+1=76$ trọng số. Với mười filter là 760.
-?? One row of a picture is $0,0,0,9,9,9$. The filter $(-1,0,1)$ is moved along this row and gives 4 values. Enter the largest one and their sum.
-~ Một dòng của ảnh là $0,0,0,9,9,9$. Trượt filter $(-1,0,1)$ dọc theo dòng này thì được 4 giá trị. Nhập giá trị lớn nhất và tổng của chúng.
+?? One row of a picture is $0,0,0,9,9,9$. You move the filter $(-1,0,1)$ along this row and get 4 values. What are the largest value and the sum of all four?
+~ Một dòng của ảnh là $0,0,0,9,9,9$. Bạn trượt filter $(-1,0,1)$ dọc theo dòng này và được 4 giá trị. Giá trị lớn nhất và tổng của cả bốn là bao nhiêu?
 = largest ~ lớn nhất | 9 | max(b-a for a,b in zip([0,0,0,9],[0,9,9,9]))
 = sum ~ tổng | 18 | sum(b-a for a,b in zip([0,0,0,9],[0,9,9,9]))
 ! The filter calculates the right value minus the left value in every window of 3 numbers: $0-0,\ 9-0,\ 9-0,\ 9-9$.

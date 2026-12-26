@@ -111,7 +111,7 @@ Suppose you know the mean of 4 numbers. You can choose three of them freely, but
 ~| một đường thẳng (gồm 2 số) |  |
 ~| $p$ độ dốc và hệ số chặn |  |
 ~| $k$ trung bình nhóm |  |
->h Worked example: the values 3, 5, 10 ~ Ví dụ tính tay với ba số 3, 5, 10
+>h Worked example: the variance of the values 3, 5 and 10 ~ Ví dụ tính tay: phương sai của ba số 3, 5 và 10
 #. The mean is 6, so the distances from the mean are $-3$, $-1$ and $4$.
 ~ Trung bình là 6, nên khoảng lệch so với trung bình là $-3$, $-1$ và $4$.
 #. These distances always add up to 0. Once you know two of them you can work out the third, so there are 2 df.
@@ -323,7 +323,7 @@ $$\text{slope without }x_2=\beta_1+\beta_2\,\delta$$
 $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
 - The model gives two parallel lines that are $\beta_2$ apart. If there are $k$ groups, you need $k-1$ of these columns.
 ~ Mô hình cho hai đường song song, cách nhau một đoạn $\beta_2$. Nếu có $k$ nhóm thì cần $k-1$ cột như vậy.
->h Worked example: $\hat y=10+2x_1+3x_2$ ~ Ví dụ tính tay: $\hat y=10+2x_1+3x_2$
+>h Worked example: reading the model $\hat y=10+2x_1+3x_2$ ~ Ví dụ tính tay: đọc mô hình $\hat y=10+2x_1+3x_2$
 - Going from $(4,1)$ to $(5,1)$, only $x_1$ changes and $\hat y$ goes from 21 to 23. That increase is the slope 2.
 ~ Đi từ $(4,1)$ sang $(5,1)$ thì chỉ có $x_1$ thay đổi, và $\hat y$ tăng từ 21 lên 23. Mức tăng này chính là độ dốc 2.
 - Going from $(4,1)$ to $(5,2)$, both predictors change, so $\hat y$ goes up by $2+3=5$.
@@ -338,8 +338,8 @@ $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
 @fig curve {v:{g:6},ctl:[['g','group shift',-8,8,.5]],o:{x:[0,10],y:[-6,18],xl:'x',yl:'y',f:[(x,v)=>x<=5?3+x-v.g*0:NaN,(x,v)=>x>=4?3+x-v.g:NaN,(x,v)=>{const P=SCENES.curve.sp(v),[a,b]=line1(P.map(q=>[q[0],q[1]]));return a+b*x}],c:[0,1,2],d:['','','6 6'],dots:v=>SCENES.curve.sp(v)},eq:v=>{const[a,b]=line1(SCENES.curve.sp(v).map(q=>[q[0],q[1]]));return R`\text{group ignored: slope }\gd{${n(b)}}\qquad\text{inside each group: slope }1`}}
 
 ## s1-prac | Practice | Luyện tập
-?? A regression with $p=2$ predictors and $N=23$ runs has SST $=200$ and $R^2=0.6$. Rebuild the ANOVA table.
-~ Một mô hình hồi quy có $p=2$ biến và $N=23$ lần chạy, với SST $=200$ và $R^2=0.6$. Hãy dựng lại bảng ANOVA.
+?? A regression with $p=2$ predictors and $N=23$ runs has SST $=200$ and $R^2=0.6$. Use these numbers to rebuild the ANOVA table.
+~ Một mô hình hồi quy có $p=2$ biến và $N=23$ lần chạy, với SST $=200$ và $R^2=0.6$. Hãy dùng các số này để dựng lại bảng ANOVA.
 = SSE | 80 | 200*.4
 = MSE $=\hat\sigma^2$ | 4 | 80/20
 = $F$ | 15 | (120/2)/(80/20)
@@ -347,15 +347,15 @@ $$\text{A: }\beta_0+\beta_1x,\qquad \text{B: }(\beta_0+\beta_2)+\beta_1x$$
 ~ SSR $=0.6\cdot200=120$, nên SSE $=80$. Bậc tự do phần dư là $23-2-1=20$, nên MSE $=4$ và $F=(120/2)/4=15$.
 ! You can also find $F$ without knowing SST: $F=\dfrac{R^2/p}{(1-R^2)/(N-p-1)}=\dfrac{0.3}{0.02}=15$.
 ~ Không biết SST vẫn tính được $F$: $F=\dfrac{R^2/p}{(1-R^2)/(N-p-1)}=\dfrac{0.3}{0.02}=15$.
-?? You may run 6 experiments with $x$ between 0 and 10. Plan 1: $x=0,2,4,6,8,10$. Plan 2: $x=0,0,0,10,10,10$. By what factor is $\operatorname{se}(\hat\beta_1)$ smaller under plan 2, and what does plan 2 give up?
-~ Bạn được chạy 6 thí nghiệm với $x$ từ 0 tới 10. Kế hoạch 1: $x=0,2,4,6,8,10$. Kế hoạch 2: $x=0,0,0,10,10,10$. Kế hoạch 2 làm $\operatorname{se}(\hat\beta_1)$ nhỏ hơn bao nhiêu lần, và đánh đổi điều gì?
+?? You may run 6 experiments with $x$ between 0 and 10. Plan 1 uses $x=0,2,4,6,8,10$, and plan 2 uses $x=0,0,0,10,10,10$. How many times smaller is $\operatorname{se}(\hat\beta_1)$ with plan 2? And what can you no longer check with this plan?
+~ Bạn được chạy 6 thí nghiệm với $x$ từ 0 tới 10. Kế hoạch 1 dùng $x=0,2,4,6,8,10$, còn kế hoạch 2 dùng $x=0,0,0,10,10,10$. Với kế hoạch 2, $\operatorname{se}(\hat\beta_1)$ nhỏ hơn bao nhiêu lần? Và kế hoạch này làm bạn không còn kiểm tra được điều gì?
 = $\operatorname{se}_1/\operatorname{se}_2=$ | 1.464 | sqrt(ssq([0,0,0,10,10,10])/ssq([0,2,4,6,8,10]))
 ! $S_{xx}$ is 70 for plan 1 and $6\cdot25=150$ for plan 2. The ratio is $\sqrt{150/70}=1.46$.
 ~ $S_{xx}$ là 70 ở kế hoạch 1 và $6\cdot25=150$ ở kế hoạch 2. Tỉ số là $\sqrt{150/70}=1.46$.
 ! Plan 2 can't detect a curve, because it only has two levels and a straight line always fits the means of two levels exactly. The two-level designs in Unit 8 accept this trade-off on purpose.
 ~ Kế hoạch 2 không phát hiện được đường cong, vì chỉ có hai mức thì luôn có một đường thẳng đi đúng qua hai trung bình. Các thiết kế hai mức ở Unit 8 cố ý chấp nhận sự đánh đổi này.
-?? Output for $N=30$: `x1` has estimate 4.0, se 1.6; `x2` has estimate 0.9, se 0.3. Which conclusion is right? (Use $t_{27,\,0.025}=2.05$.)
-~ Kết quả với $N=30$: `x1` có ước lượng 4.0, se 1.6; `x2` có ước lượng 0.9, se 0.3. Kết luận nào đúng? (Dùng $t_{27,\,0.025}=2.05$.)
+?? In a regression with $N=30$, the estimate for `x1` is 4.0 with se 1.6, and the estimate for `x2` is 0.9 with se 0.3. Which conclusion is right? (Use $t_{27,\,0.025}=2.05$.)
+~ Trong một hồi quy với $N=30$, ước lượng của `x1` là 4.0 với se 1.6, còn ước lượng của `x2` là 0.9 với se 0.3. Kết luận nào đúng? (Dùng $t_{27,\,0.025}=2.05$.)
 - `x1` matters more, because 4.0 is larger than 0.9. ~ `x1` quan trọng hơn vì 4.0 lớn hơn 0.9.
 - Only `x2` is significant. ~ Chỉ `x2` có ý nghĩa thống kê.
 + Both are significant, and the sizes can't be compared without units. ~ Cả hai đều có ý nghĩa, và không thể so độ lớn khi không biết đơn vị.
@@ -470,7 +470,7 @@ $$\operatorname{Var}(\bar y)=\frac{\sigma^2}{n},\qquad \operatorname{Var}(\bar y
 ~ Trong công thức này, $n$ là số đơn vị. Đo lại cùng một đơn vị chỉ là **đo lặp (repetition)** và không làm $n$ tăng lên.
 - To cut the standard error in half you need 4 times as many units.
 ~ Muốn sai số chuẩn giảm còn một nửa thì phải có số đơn vị gấp 4 lần.
->h Worked example: $\sigma=4$ ~ Ví dụ tính tay: $\sigma=4$
+>h Worked example: more units when $\sigma=4$ ~ Ví dụ tính tay: thêm đơn vị khi $\sigma=4$
 | Units $n$ | $\sigma^2/n$ | Standard error |
 | 4 | $16/4=4$ | 2 |
 | 16 | $16/16=1$ | 1 |
@@ -551,7 +551,7 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 ~| | Mức nhiễu dùng để so sánh |
 ~| không chia block |  |
 ~| có chia block |  |
->h Worked example: two seeds, three fields ~ Ví dụ tính tay: hai loại hạt, ba thửa ruộng
+>h Worked example: two seeds on three fields ~ Ví dụ tính tay: hai loại hạt trên ba thửa ruộng
 | Field | S1 | S2 | Difference |
 | dry | 10 | 13 | 3 |
 | normal | 15 | 17 | 2 |
@@ -602,8 +602,8 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 = in total ~ tổng cộng | 128 | 4*32
 ! $\sqrt{2\sigma^2/n}=1.5$ gives $n=2\cdot36/2.25=32$ per group and $4\cdot32=128$ units.
 ~ $\sqrt{2\sigma^2/n}=1.5$ cho $n=2\cdot36/2.25=32$ mỗi nhóm và $4\cdot32=128$ đơn vị.
-?? Six units: treatment 9, 11, 13 and control 3, 5, 7. Compute the exact one-sided permutation p-value.
-~ Sáu đơn vị: nhóm thử 9, 11, 13 và đối chứng 3, 5, 7. Tính chính xác p-value hoán vị một phía.
+?? Six units take part in an experiment. The treatment group has the values 9, 11 and 13, and the control group has 3, 5 and 7. What is the exact one-sided p-value of the permutation test?
+~ Một thí nghiệm có sáu đơn vị. Nhóm thử có các giá trị 9, 11 và 13, còn nhóm đối chứng có 3, 5 và 7. p-value chính xác một phía của kiểm định hoán vị là bao nhiêu?
 = $p=$ | 1/20 | sum(1 for c in itertools.combinations([9,11,13,3,5,7],3) if sum(c)>=33)/20
 ! There are $\binom63=20$ possible assignments. In the real one, the treatment group already has the three largest values, so it's the most extreme of all and $p=1/20=0.05$.
 ~ Có $\binom63=20$ cách gán. Trong cách gán thật, nhóm thử đã có ba giá trị lớn nhất, nên đây là trường hợp cực đoan nhất và $p=1/20=0.05$.
@@ -667,14 +667,14 @@ If the treatments have no effect, the numerator and the denominator of $F$ both 
 $$E(\text{MSE})=\sigma^2,\qquad E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{k-1}$$
 - That's why the test only uses the right tail of the curve.
 ~ Vì vậy kiểm định này chỉ dùng đuôi bên phải của đường phân phối.
->h Worked example: the pulp data, 4 operators with 5 sheets each ~ Ví dụ tính tay: dữ liệu pulp, 4 operator, mỗi người 5 tờ
-- $F=\dfrac{1.34/3}{1.70/16}=4.20$, $p=0.023$
-~ $F=\dfrac{1.34/3}{1.70/16}=4.20$, $p=0.023$
+>h Worked example: the pulp data, where 4 operators make 5 sheets each ~ Ví dụ tính tay: dữ liệu pulp, có 4 operator, mỗi người làm 5 tờ
+- The table gives $F=\dfrac{1.34/3}{1.70/16}=4.20$ with $p=0.023$, so the operators don't all have the same mean.
+~ Từ bảng ta có $F=\dfrac{1.34/3}{1.70/16}=4.20$ với $p=0.023$, nên không phải operator nào cũng có cùng trung bình.
 ```
 > anova(lm(y ~ factor(operator)))
-#>           Df Sum Sq Mean Sq F value Pr(>F)
-#> op         3   1.34   0.447     4.2  0.023
-#> Residuals 16   1.70   0.106
+#>       Df Sum Sq Mean Sq F value Pr(>F)
+#> op     3   1.34   0.447     4.2  0.023
+#> Resid 16   1.70   0.106
 ```
 - The same table also gives $R^2=\frac{1.34}{3.04}=0.44$ and the variance of all 20 values, which is $\frac{3.04}{19}=0.16$.
 ~ Cũng từ bảng này, ta tính được $R^2=\frac{1.34}{3.04}=0.44$ và phương sai của cả 20 giá trị là $\frac{3.04}{19}=0.16$.
@@ -716,9 +716,9 @@ $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}}$$
 ~|  |  | muốn so tất cả các cặp |
 - The value $q$ comes from the **studentized range** table. Look it up with $k$ groups and $N-k$ df.
 ~ Giá trị $q$ tra trong bảng **studentized range**, ứng với $k$ nhóm và $N-k$ df.
->h Worked example: means 5, 9, 7, MSE = 1, 6 df, $n=3$ ~ Ví dụ tính tay: trung bình 5, 9, 7, MSE = 1, 6 df, $n=3$
-#. The standard error part of $t$ is $\sqrt{\frac13+\frac13}=0.816$.
-~ Mẫu số của $t$ là $\sqrt{\frac13+\frac13}=0.816$.
+>h Worked example: comparing three groups with the means 5, 9 and 7 ~ Ví dụ tính tay: so sánh ba nhóm có trung bình 5, 9 và 7
+#. Each group has $n=3$ values, and MSE $=1$ with 6 df. So the denominator of $t$ is $\sqrt{1\cdot\left(\frac13+\frac13\right)}=0.816$.
+~ Mỗi nhóm có $n=3$ giá trị, và MSE $=1$ với 6 df. Vậy mẫu số của $t$ là $\sqrt{1\cdot\left(\frac13+\frac13\right)}=0.816$.
 #. For A and B this gives $t=4/0.816=4.90$. For the other two pairs $t$ is 2.45.
 ~ Với A và B, ta có $t=4/0.816=4.90$. Hai cặp còn lại có $t$ bằng 2.45.
 #. The Tukey cutoff is $4.34/\sqrt2=3.07$, so only A and B differ significantly.
@@ -739,7 +739,7 @@ $$t_{ij}=\frac{\bar y_{j\cdot}-\bar y_{i\cdot}}{\hat\sigma\sqrt{1/n_i+1/n_j}}$$
 ~ $q$ tính theo sai số chuẩn của **một** trung bình, còn $t$ dùng sai số chuẩn của **hiệu** hai trung bình. Hệ số $\sqrt2$ dùng để đổi từ thang này sang thang kia.
 >trap “Not significantly different” doesn't mean “equal”. Also remember to compare $t$ with $q/\sqrt2$, not with $q$.
 ~ “Khác biệt không có ý nghĩa thống kê” không đồng nghĩa với “bằng nhau”. Ngoài ra nhớ so $t$ với $q/\sqrt2$ chứ không so với $q$.
-@fig curve {v:{k:4},ctl:[['k','groups $k$',2,10,1]],o:{x:[1,46],y:[0,1],xl:R`\text{number of pairs}`,yl:R`P(\text{false alarm})`,f:[x=>1-Math.pow(.95,x),()=>.05],c:[1,0],d:['','5 5'],lab:[()=>[R`\bl{\text{Bonferroni, Tukey}}`,34,.05,'',0,-14],()=>[R`\og{\text{5\% per pair}}`,27,.6,'',0,0]],dots:v=>{const m=v.k*(v.k-1)/2;return[[m,1-.95**m,2,9,1]]}},eq:v=>{const k=Math.round(v.k),m=k*(k-1)/2;return R`k'=${m}\text{ pairs}:\quad 1-0.95^{${m}}=\gd{${n(1-.95**m)}}\text{ if independent}`}}
+@fig curve {v:{k:4},ctl:[['k','groups $k$',2,10,1]],o:{x:[1,46],y:[0,1],xl:R`\text{number of pairs}`,yl:R`P(\text{false alarm})`,f:[x=>1-Math.pow(.95,x),()=>.05],c:[1,0],d:['','5 5'],lab:[()=>[R`\bl{\text{Bonferroni, Tukey}}`,34,.05,'',0,-14],()=>[R`\og{\text{5\% per pair}}`,27,.6,'',0,0]],dots:v=>{const m=v.k*(v.k-1)/2;return[[m,1-.95**m,2,9,1]]}},eq:v=>{const k=Math.round(v.k),m=k*(k-1)/2;return R`k'=${m}\text{ pairs:}\quad 1-0.95^{${m}}=\gd{${n(1-.95**m)}}\text{ if independent}`}}
 
 ## s3-check | Checking the assumptions, and when to transform $y$ | Kiểm tra giả định, và khi nào cần biến đổi $y$
 The $F$ test makes three assumptions about the errors. A plot of the residuals against the group means shows you whether they look reasonable.
@@ -787,8 +787,8 @@ The $F$ test makes three assumptions about the errors. A plot of the residuals a
 @fig groups {o:{y:[[2.1,2.9,2.4,3.4],[6,9.4,7.2,11],[17,29,22,33]],nm:['A','B','C'],r:[0,40],max:[1,1],lg:1},v:{d:1,s:1,l:0},ctl:[['l','scale',0,1,1,['y','log y']]],eq:v=>v.l>.5?R`\text{sd of }\log y:\ 0.21,\ 0.27,\ 0.30\quad\text{similar}`:R`\text{sd of }y:\ 0.57,\ 2.23,\ 7.14\quad\og{\text{grows with the mean}}`}
 
 ## s3-prac | Practice | Luyện tập
-?? Three diets, 4 mice each. The group means are 20, 26 and 23, and the sample variances inside the groups are 5, 7 and 6. Compute the $F$ test.
-~ Ba chế độ ăn, mỗi chế độ 4 con chuột. Trung bình nhóm là 20, 26 và 23, phương sai mẫu trong nhóm là 5, 7 và 6. Tính kiểm định $F$.
+?? You compare three diets with 4 mice each. The group means are 20, 26 and 23, and the sample variances inside the groups are 5, 7 and 6. Carry out the $F$ test.
+~ Bạn so sánh ba chế độ ăn, mỗi chế độ có 4 con chuột. Trung bình các nhóm là 20, 26 và 23, còn phương sai mẫu trong từng nhóm là 5, 7 và 6. Hãy làm kiểm định $F$.
 = SSTr | 72 | 4*(9+9+0)
 = SSE | 54 | 3*(5+7+6)
 = $F$ | 6 | (72/2)/(54/9)
@@ -796,8 +796,8 @@ The $F$ test makes three assumptions about the errors. A plot of the residuals a
 ~ Trung bình chung là 23, nên SSTr $=4(9+9+0)=72$ với 2 df. Mỗi phương sai là tổng bình phương chia $n_i-1=3$, nên SSE $=3(5+7+6)=54$ với 9 df.
 ! $F=36/6=6$, above $F_{2,9,0.05}=4.26$: the diets differ.
 ~ $F=36/6=6$, vượt $F_{2,9,0.05}=4.26$: các chế độ ăn khác nhau.
-?? Use the same data. With $q_{3,9,0.05}=3.95$, find the Tukey HSD and count how many pairs of diets differ.
-~ Vẫn dùng dữ liệu trên. Với $q_{3,9,0.05}=3.95$, hãy tính HSD của Tukey và đếm xem có bao nhiêu cặp chế độ ăn khác nhau.
+?? Now use the same data to find Tukey's HSD, with $q_{3,9,0.05}=3.95$. How many pairs of diets differ?
+~ Vẫn với dữ liệu trên, hãy tính HSD của Tukey, biết $q_{3,9,0.05}=3.95$. Có bao nhiêu cặp chế độ ăn khác nhau?
 = HSD | 4.84 | 3.95*sqrt(6)/2
 = number of different pairs ~ số cặp khác nhau | 1 | sum(d>3.95*sqrt(6)/2 for d in (6,3,3))
 ! HSD $=q\,\hat\sigma/\sqrt n=3.95\cdot\sqrt6/\sqrt4=4.84$. The differences are 6, 3 and 3, so only diets 1 and 2 differ.
@@ -908,21 +908,21 @@ $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
 ~ Bằng 1. Khi đó các block chỉ khác nhau ngang mức nhiễu, và $RE=11/11=1$.
 
 ## s4-prac | Practice | Luyện tập
-?? Fill in the RCBD table: 5 batches, 4 methods, SSBlock $=40$, SSTotal $=130$, MSE $=2.5$.
-~ Điền bảng RCBD: 5 mẻ, 4 phương pháp, SSBlock $=40$, SSTotal $=130$, MSE $=2.5$.
+?? An RCBD has 5 batches as blocks and 4 methods. You know that SSBlock $=40$, SSTotal $=130$ and MSE $=2.5$. Fill in the rest of the table.
+~ Một RCBD có 5 mẻ làm block và 4 phương pháp. Bạn biết SSBlock $=40$, SSTotal $=130$ và MSE $=2.5$. Hãy điền phần còn lại của bảng.
 = residual df ~ df phần dư | 12 | 4*3
 = SSTr | 60 | 130-40-2.5*12
 = $F$ for methods ~ $F$ của phương pháp | 8 | (60/3)/2.5
 ! Residual df $=(5-1)(4-1)=12$, so SSE $=2.5\cdot12=30$ and SSTr $=130-40-30=60$ on 3 df. $F=20/2.5=8$.
 ~ df phần dư $=(5-1)(4-1)=12$, nên SSE $=2.5\cdot12=30$ và SSTr $=130-40-30=60$ với 3 df. $F=20/2.5=8$.
-?? Four people wear an old and a new shoe sole. Old: 12, 18, 11, 15. New: 15, 20, 15, 18. Compute the paired $t$, then the $F$ of the matching RCBD.
-~ Bốn người đi đế giày cũ và mới. Cũ: 12, 18, 11, 15. Mới: 15, 20, 15, 18. Tính $t$ bắt cặp, rồi $F$ của RCBD tương ứng.
+?? Four people test an old and a new kind of shoe sole. The wear is 12, 18, 11, 15 for the old one and 15, 20, 15, 18 for the new one, in the same order of people. What are the paired $t$ and the $F$ of the matching RCBD?
+~ Bốn người đi thử đế giày loại cũ và loại mới. Độ mòn là 12, 18, 11, 15 với loại cũ và 15, 20, 15, 18 với loại mới, theo cùng thứ tự người. Paired $t$ và $F$ của RCBD tương ứng bằng bao nhiêu?
 = $t=$ | 7.348 | 3/(np.std([3,2,4,3],ddof=1)/2)
 = $F=$ | 54 | rcbd([[12,15],[18,20],[11,15],[15,18]])[3]
 ! The differences are 3, 2, 4, 3 with mean 3 and sd $\sqrt{2/3}=0.816$. So $t=3/(0.816/\sqrt4)=7.35$ and $F=t^2=54$ on 1 and 3 df.
 ~ Các hiệu là 3, 2, 4, 3, trung bình 3 và độ lệch chuẩn $\sqrt{2/3}=0.816$. Vậy $t=3/(0.816/\sqrt4)=7.35$ và $F=t^2=54$ với 1 và 3 df.
-?? In an oven study, temperature (3 levels) is assigned at random to dough pieces, and the dough comes from 6 batches, one piece per temperature from each batch. A student writes a model with temperature as the block. What is right?
-~ Trong nghiên cứu lò nướng, nhiệt độ (3 mức) được gán ngẫu nhiên cho các miếng bột, bột lấy từ 6 mẻ, mỗi mẻ một miếng cho mỗi nhiệt độ. Một bạn viết mô hình với nhiệt độ là block. Đúng ra là gì?
+?? In a study about ovens, the dough comes from 6 batches. From each batch you take 3 pieces and assign the 3 temperatures to them at random. A student writes a model with temperature as the block. Which statement is right?
+~ Trong một nghiên cứu về lò nướng, bột được lấy từ 6 mẻ. Từ mỗi mẻ, người ta lấy 3 miếng rồi gán ngẫu nhiên 3 mức nhiệt độ cho chúng. Một bạn viết mô hình với nhiệt độ là block. Câu nào đúng?
 - Temperature is the block, because it was controlled. ~ Nhiệt độ là block vì nó được kiểm soát.
 + Batch is the block, because you couldn't assign the batches at random. ~ Mẻ là block, vì bạn không thể phân ngẫu nhiên các mẻ.
 - Both are treatments, so it's a two-way layout. ~ Cả hai đều là treatment, nên đây là bố trí hai yếu tố.
@@ -987,7 +987,7 @@ Suppose $A$ has $I$ levels, $B$ has $J$ levels, and there are $n$ values in each
 ~ **SS**: cộng bình phương các hiệu ứng, rồi nhân với số giá trị có chung mỗi hiệu ứng.
 - **F**: divide the mean square of the term by MSE.
 ~ **F**: lấy mean square của số hạng đó chia cho MSE.
->h Worked example: $I=3$, $J=2$, $n=2$ ~ Ví dụ tính tay: $I=3$, $J=2$, $n=2$
+>h Worked example: counting the df for $I=3$, $J=2$ and $n=2$ ~ Ví dụ tính tay: đếm df khi $I=3$, $J=2$ và $n=2$
 - There are 12 values, so there are 11 df in total: $2+1+2+6=11$ ✓
 ~ Có 12 giá trị nên tổng cộng có 11 df: $2+1+2+6=11$ ✓
 - Each mean of $A$ is based on $nJ=4$ values, and each mean of $B$ on $nI=6$.
@@ -1026,21 +1026,21 @@ sm.stats.anova_lm(g)
 ~ Hai đường phải song song. Khi đó đi từ $B^-$ sang $B^+$ làm trung bình thay đổi như nhau ở cả hai mức của $A$, nên mọi $\hat\omega_{ij}=0$ và dòng tương tác trong bảng bằng 0.
 
 ## s5-prac | Practice | Luyện tập
-?? Cell means of a $2\times2$ layout: $A_1B_1=10$, $A_1B_2=14$, $A_2B_1=12$, $A_2B_2=24$. Find the additive guess for $A_2B_2$, then $\hat\omega_{22}$.
-~ Trung bình ô của bố trí $2\times2$: $A_1B_1=10$, $A_1B_2=14$, $A_2B_1=12$, $A_2B_2=24$. Tìm dự đoán cộng tính cho $A_2B_2$, rồi $\hat\omega_{22}$.
+?? A $2\times2$ layout has the cell means $A_1B_1=10$, $A_1B_2=14$, $A_2B_1=12$ and $A_2B_2=24$. What would $A_2B_2$ be if the effects simply added up? And what is $\hat\omega_{22}$?
+~ Một bố trí $2\times2$ có trung bình các ô là $A_1B_1=10$, $A_1B_2=14$, $A_2B_1=12$ và $A_2B_2=24$. Nếu các hiệu ứng chỉ cộng vào nhau thì $A_2B_2$ sẽ là bao nhiêu? Và $\hat\omega_{22}$ bằng bao nhiêu?
 = additive guess ~ dự đoán cộng tính | 22 | 18+19-15
 = $\hat\omega_{22}=$ | 2 | 24-22
 ! Row mean $A_2=18$, column mean $B_2=19$, grand mean 15. Additive guess: $18+19-15=22$. The cell is 24, so $\hat\omega_{22}=2$, and the other three are $\pm2$.
 ~ Trung bình dòng $A_2=18$, cột $B_2=19$, trung bình chung 15. Dự đoán cộng tính: $18+19-15=22$. Ô thật là 24, nên $\hat\omega_{22}=2$, và ba ô kia là $\pm2$.
-?? Each cell above has $n=3$ values and MSE $=6$. Compute $F$ for the interaction, and decide what you should look at next.
-~ Mỗi ô ở trên có $n=3$ giá trị và MSE $=6$. Hãy tính $F$ của tương tác và cho biết tiếp theo nên xem xét điều gì.
+?? Each cell in the previous problem has $n=3$ values, and MSE $=6$. What is $F$ for the interaction, and what should you look at next?
+~ Mỗi ô trong bài trên có $n=3$ giá trị, và MSE $=6$. $F$ của tương tác bằng bao nhiêu, và tiếp theo bạn nên xem xét điều gì?
 = $F_{AB}=$ | 8 | 3*4*4/6
 ! SSAB $=n\sum\sum\hat\omega^2=3(4\cdot2^2)=48$ on 1 df, so $F=48/6=8$ on 1 and 8 df. The cutoff is 5.32, so the interaction is significant.
 ~ SSAB $=n\sum\sum\hat\omega^2=3(4\cdot2^2)=48$ với 1 df, nên $F=48/6=8$ với 1 và 8 df. Ngưỡng là 5.32, nên tương tác có ý nghĩa.
 ! Because of this, you shouldn't report one single effect of $A$. Report the effect of $A$ at $B_1$ ($+2$) and at $B_2$ ($+10$) separately.
 ~ Vì vậy bạn không nên báo cáo một hiệu ứng chung cho $A$. Hãy báo cáo riêng hiệu ứng của $A$ tại $B_1$ ($+2$) và tại $B_2$ ($+10$).
-?? A layout has factors with 2, 3 and 4 levels and $n=2$ values per cell. Give the df of the three-factor interaction and of the residual.
-~ Một bố trí có các yếu tố 2, 3 và 4 mức, mỗi ô $n=2$ giá trị. Cho df của tương tác ba yếu tố và của phần dư.
+?? A layout has three factors with 2, 3 and 4 levels, and $n=2$ values in each cell. How many df do the three-factor interaction and the residual have?
+~ Một bố trí có ba yếu tố với 2, 3 và 4 mức, mỗi ô có $n=2$ giá trị. Tương tác ba yếu tố và phần dư có bao nhiêu df?
 = df of $A\times B\times C$ ~ df của $A\times B\times C$ | 6 | 1*2*3
 = residual df ~ df phần dư | 24 | 24*(2-1)
 ! $(2-1)(3-1)(4-1)=6$. The residual has (cells)$\times(n-1)=24\cdot1=24$. Check: $1+2+3+2+3+6+6+24=47=48-1$.

@@ -53,7 +53,7 @@
 - No, take $A=\{1\}$, $B=\{2\}$ ~ Không, lấy $A=\{1\}$, $B=\{2\}$ :: Here both sides are $\{1\}$, so this isn't a counterexample. ~ Ở đây cả hai vế đều là $\{1\}$ nên đây không phải phản ví dụ.
 
 # d2-tele
-? $\displaystyle\sum_{k=1}^{10}\left(2^k-2^{k-1}\right)=$ ?
+? What is $\displaystyle\sum_{k=1}^{10}\left(2^k-2^{k-1}\right)$? ~ $\displaystyle\sum_{k=1}^{10}\left(2^k-2^{k-1}\right)$ bằng bao nhiêu?
 + $1023$ :: Everything in between cancels, so only the last and the first number are left: $2^{10}-2^0$. ~ Mọi số hạng ở giữa triệt tiêu, chỉ còn số cuối và số đầu: $2^{10}-2^0$.
 =! sum(2**k-2**(k-1) for k in range(1,11))==1023
 - $1024$ :: This is $2^{10}$. You still have to subtract $2^0=1$. ~ Đây là $2^{10}$. Còn phải trừ $2^0=1$.
@@ -221,7 +221,7 @@
 - $\binom72=21$ :: This also counts the ways in which some students get no pen. ~ Cách này đếm cả những trường hợp có sinh viên không được cây nào.
 
 # d9-comb
-? $R=\{(1,2),(3,1)\}$, $S=\{(2,5),(1,4)\}$. What is $S\circ R$? ~ $R=\{(1,2),(3,1)\}$, $S=\{(2,5),(1,4)\}$. $S\circ R$ là gì?
+? You have the relations $R=\{(1,2),(3,1)\}$ and $S=\{(2,5),(1,4)\}$. What is $S\circ R$? ~ Cho hai quan hệ $R=\{(1,2),(3,1)\}$ và $S=\{(2,5),(1,4)\}$. $S\circ R$ là gì?
 + $\{(1,5),(3,4)\}$ :: You use $R$ first and then $S$: $1\to2\to5$ and $3\to1\to4$. ~ Dùng $R$ trước rồi tới $S$: $1\to2\to5$ và $3\to1\to4$.
 - $\{(1,5)\}$ :: The path $3\to1\to4$ was forgotten here. ~ Ở đây đã quên đường $3\to1\to4$.
 - $\varnothing$ :: This is $R\circ S$, where $S$ is used first. ~ Đây là $R\circ S$, trong đó dùng $S$ trước.

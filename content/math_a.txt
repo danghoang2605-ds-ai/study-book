@@ -11,7 +11,7 @@ Every linear equation in $x$ and $y$ describes a line. Solving two equations tog
 ~| trùng nhau | vô số | $2x+2y=6$ chỉ là cùng phương trình đó nhân đôi |
 - A linear system always has one solution, none, or infinitely many. This stays true no matter how many unknowns there are.
 ~ Một hệ tuyến tính luôn có một nghiệm, vô nghiệm, hoặc vô số nghiệm. Có bao nhiêu ẩn thì điều này vẫn đúng.
->h Worked example: $x+y=3$, $2x+y=5$ ~ Ví dụ tính tay: $x+y=3$, $2x+y=5$
+>h Worked example: solving $x+y=3$ and $2x+y=5$ ~ Ví dụ tính tay: giải $x+y=3$ và $2x+y=5$
 #. Subtract the first equation from the second to get $x=2$.
 ~ Lấy phương trình thứ hai trừ phương trình thứ nhất, ta được $x=2$.
 #. Substitute this into the first equation: $2+y=3$, so $y=1$.
@@ -209,8 +209,8 @@ $$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatr
 ~ $R_2\to R_2+2R_1$ cho $[0\ 0\,|\,h+4]$. Nếu $h+4$ khác 0 thì dòng này có dạng $0=c$ với $c\ne0$ và hệ vô nghiệm. Vậy $h=-4$.
 ! Then only $x_1+3x_2=2$ is left. With $x_2=1$, $x_1=-1$.
 ~ Khi đó chỉ còn $x_1+3x_2=2$. Với $x_2=1$ thì $x_1=-1$.
-?? A system has 3 equations and 5 unknowns. Its reduced matrix has pivots in columns 1, 3 and 4. Which statement is true?
-~ Một hệ có 3 phương trình, 5 ẩn. Ma trận rút gọn có pivot ở cột 1, 3 và 4. Câu nào đúng?
+?? A system has 3 equations and 5 unknowns, and its reduced matrix has pivots in columns 1, 3 and 4. Which statement is true?
+~ Một hệ có 3 phương trình và 5 ẩn, và ma trận rút gọn của nó có pivot ở cột 1, 3 và 4. Câu nào đúng?
 - It may have no solution, depending on $\mathbf b$. ~ Hệ có thể vô nghiệm, tùy vào $\mathbf b$.
 + It has infinitely many solutions for every $\mathbf b$. ~ Hệ có vô số nghiệm với mọi $\mathbf b$.
 - It has exactly one solution for every $\mathbf b$. ~ Hệ có đúng một nghiệm với mọi $\mathbf b$.
@@ -219,8 +219,8 @@ $$\underbrace{\begin{bmatrix}2&1\\6&5\end{bmatrix}}_{A}=\underbrace{\begin{bmatr
 ~ Dòng nào cũng đã có pivot ở một cột ẩn, nên không bao giờ xuất hiện dòng dạng $0=c$. Hệ luôn có nghiệm.
 ! Columns 2 and 5 have no pivot, so there are two free variables and the solutions form a plane.
 ~ Cột 2 và cột 5 không có pivot, nên có hai ẩn tự do và tập nghiệm là một mặt phẳng.
-?? A parabola $y=a+bx+cx^2$ goes through $(1,6)$, $(2,11)$ and $(3,18)$. Find it by elimination.
-~ Parabol $y=a+bx+cx^2$ đi qua $(1,6)$, $(2,11)$, $(3,18)$. Tìm nó bằng phép khử.
+?? A parabola $y=a+bx+cx^2$ goes through $(1,6)$, $(2,11)$ and $(3,18)$. Use elimination to find $a$, $b$ and $c$.
+~ Parabol $y=a+bx+cx^2$ đi qua $(1,6)$, $(2,11)$ và $(3,18)$. Hãy dùng phép khử để tìm $a$, $b$ và $c$.
 = $a=$ | 3 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[0]
 = $b=$ | 2 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[1]
 = $c=$ | 1 | sv([[1,1,1],[1,2,4],[1,3,9]],[6,11,18])[2]
@@ -308,7 +308,7 @@ Put the vectors into the columns of a matrix and reduce it once. The pivots then
 ~| Có pivot ở mọi | Ý nghĩa |
 ~| **dòng** | các vector span $\mathbb R^m$, tức là tạo ra được mọi điểm |
 ~| **cột** | các vector độc lập |
->h Worked example: $(1,1,0)$, $(0,1,1)$, $(1,2,1)$ ~ Ví dụ tính tay: $(1,1,0)$, $(0,1,1)$, $(1,2,1)$
+>h Worked example: do $(1,1,0)$, $(0,1,1)$ and $(1,2,1)$ span $\mathbb R^3$? ~ Ví dụ tính tay: $(1,1,0)$, $(0,1,1)$ và $(1,2,1)$ có span $\mathbb R^3$ không?
 $$\begin{bmatrix}1&0&1\\1&1&2\\0&1&1\end{bmatrix}\to\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}$$
 - Row 3 has no pivot, so the vectors don't span $\mathbb R^3$.
 ~ Dòng 3 không có pivot, nên các vector không span được $\mathbb R^3$.
@@ -375,12 +375,12 @@ The orthogonal complement $W^\perp$ contains every vector that is perpendicular 
 $$\dim W+\dim W^\perp=n$$
 >h How to find $W^\perp$ ~ Cách tìm $W^\perp$
 >f write a basis of $W$ as the **rows** of a matrix ~ viết một cơ sở của $W$ thành các **dòng** của ma trận | solve the system $=\mathbf 0$ ~ giải hệ $=\mathbf 0$ | the free variables give a basis of $W^\perp$ ~ các ẩn tự do cho một cơ sở của $W^\perp$
->h Worked example: $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$ ~ Ví dụ tính tay: $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$
+>h Worked example: finding $W^\perp$ for the plane $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$ ~ Ví dụ tính tay: tìm $W^\perp$ của mặt phẳng $W=\operatorname{Span}\{(1,1,0),(0,1,1)\}$
 #. Both dot products have to be 0, so $x+y=0$ and $y+z=0$.
 ~ Cả hai dot product đều phải bằng 0, nên $x+y=0$ và $y+z=0$.
 #. This gives $W^\perp=\operatorname{Span}\{(1,-1,1)\}$. The dimensions add up correctly: $2+1=3$ ✓
 ~ Từ đó $W^\perp=\operatorname{Span}\{(1,-1,1)\}$. Tổng số chiều cũng khớp: $2+1=3$ ✓
->h Worked example with a line, $W=\operatorname{Span}\{(1,2,2)\}$ ~ Ví dụ tính tay với một đường thẳng, $W=\operatorname{Span}\{(1,2,2)\}$
+>h Worked example: finding $W^\perp$ for the line $W=\operatorname{Span}\{(1,2,2)\}$ ~ Ví dụ tính tay: tìm $W^\perp$ của đường thẳng $W=\operatorname{Span}\{(1,2,2)\}$
 #. There's only one equation, $x+2y+2z=0$, so $y$ and $z$ are free.
 ~ Chỉ có một phương trình $x+2y+2z=0$, nên $y$ và $z$ là ẩn tự do.
 #. This gives $W^\perp=\operatorname{Span}\{(-2,1,0),\,(-2,0,1)\}$, which is a plane, and $1+2=3$ ✓
@@ -436,7 +436,7 @@ You can think of a vector as a list of numbers or as an arrow. To add two vector
 ~|  | cùng hướng nhưng có độ dài 1, gọi là **vector đơn vị (unit vector)** |
 - The length comes from the Pythagorean theorem: $\|\va\|=\sqrt{a_1^2+\dots+a_n^2}$.
 ~ Độ dài tính theo định lý Pythagoras: $\|\va\|=\sqrt{a_1^2+\dots+a_n^2}$.
->h Worked example: $\va=(3,1)$, $\vb=(1,2)$ ~ Ví dụ tính tay: $\va=(3,1)$, $\vb=(1,2)$
+>h Worked example: the sum and the difference of $\va=(3,1)$ and $\vb=(1,2)$ ~ Ví dụ tính tay: tổng và hiệu của $\va=(3,1)$ và $\vb=(1,2)$
 - The sum is $(4,3)$. It has length 5, so its unit vector is $(0.8,\,0.6)$.
 ~ Tổng là $(4,3)$. Vector này có độ dài 5, nên vector đơn vị của nó là $(0.8,\,0.6)$.
 - The difference is $(2,-1)$ with length 2.24. This is the distance between the tips of the two arrows.
@@ -450,7 +450,7 @@ You can think of a vector as a list of numbers or as an arrow. To add two vector
 >w $\vb$ has to cancel $\va$ completely, so $\vb=-\va$. It has the same length and points in the opposite direction.
 ~ $\vb$ phải triệt tiêu hoàn toàn $\va$, nên $\vb=-\va$, tức là cùng độ dài nhưng ngược hướng.
 
-## la-dot | The dot product and the angle between two vectors | Tích vô hướng và góc giữa hai vector
+## la-dot | The dot product and the angle between two vectors | Dot product và góc giữa hai vector
 To compute the dot product, multiply the matching entries and add the results. You get a single number, and its sign tells you about the angle between the two vectors.
 ~ Muốn tính dot product, ta nhân từng cặp thành phần tương ứng rồi cộng lại. Kết quả là một con số, và dấu của nó cho biết góc giữa hai vector.
 $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
@@ -462,7 +462,7 @@ $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
 ~| **dương** | nhỏ hơn 90° |  |
 ~| **bằng 0** | đúng 90°, hai vector gọi là **vuông góc (orthogonal)** |  |
 ~| **âm** | lớn hơn 90° |  |
->h Worked example with three pairs ~ Ví dụ tính tay với ba cặp vector
+>h Worked example: what the dot product says about three pairs ~ Ví dụ tính tay: dot product cho biết gì về ba cặp vector
 - $(3,1)\cdot(1,2)=3+2=5$ is positive, so the angle is smaller than 90°.
 ~ $(3,1)\cdot(1,2)=3+2=5$ là số dương, nên góc nhỏ hơn 90°.
 - $(2,1)\cdot(-1,2)=-2+2=0$, so the two vectors are perpendicular.
@@ -496,7 +496,7 @@ $$\va\cdot\vb=a_1b_1+a_2b_2=\|\va\|\,\|\vb\|\cos\theta$$
 When you square the length of a sum, you get a middle term, just as in $(a+b)^2$. If the two vectors are perpendicular, their dot product is 0 and the middle term disappears.
 ~ Khi bình phương độ dài của một tổng, ta được thêm một số hạng ở giữa, giống như trong $(a+b)^2$. Nếu hai vector vuông góc thì dot product bằng 0 và số hạng giữa biến mất.
 $$\|\va+\vb\|^2=\|\va\|^2+2\,\va\cdot\vb+\|\vb\|^2$$
->h Worked example: two pairs of vectors ~ Ví dụ tính tay với hai cặp vector
+>h Worked example: checking two pairs of vectors ~ Ví dụ tính tay: kiểm tra hai cặp vector
 | Vectors | Sum | Check |
 | $(2,1)$, $(-1,2)$, perpendicular | $(1,3)$ | $10=5+5$ |
 | $(3,1)$, $(1,2)$, not | $(4,3)$ | $25=10+2\cdot5+5$ |
@@ -531,7 +531,7 @@ $$\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}\begin{bmatrix}\beta_0\\\beta_1\end{b
 ~ Tính theo dòng thì tiện hơn, còn nhìn theo cột giúp hiểu ý nghĩa của phép nhân.
 - For example, $A\mathbf x=\mathbf b$ has a solution exactly when $\mathbf b$ is a linear combination of the columns of $A$.
 ~ Chẳng hạn, $A\mathbf x=\mathbf b$ có nghiệm đúng khi $\mathbf b$ là một tổ hợp tuyến tính của các cột của $A$.
->h Worked example: $\beta_0=2$, $\beta_1=1$ ~ Ví dụ tính tay: $\beta_0=2$, $\beta_1=1$
+>h Worked example: calculating $\X\bb$ by rows and by columns, with $\beta_0=2$ and $\beta_1=1$ ~ Ví dụ tính tay: tính $\X\bb$ theo dòng và theo cột, với $\beta_0=2$ và $\beta_1=1$
 - rows: $2+1=3$, $2+2=4$, $2+3=5$
 ~ theo dòng: $2+1=3$, $2+2=4$, $2+3=5$
 - columns: $2(1,1,1)+(1,2,3)=(3,4,5)$
@@ -560,7 +560,7 @@ $$\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}\begin{bmatrix}\beta_0\\\beta_1\end{b
 ## la-warp | A matrix as a transformation of the plane | Ma trận là một phép biến đổi mặt phẳng
 A matrix moves every point of the plane to a new position. To know where all the points go, you only need to know where $(1,0)$ and $(0,1)$ go, because these two images are the columns of the matrix.
 ~ Ma trận đưa mỗi điểm của mặt phẳng tới một vị trí mới. Muốn biết mọi điểm đi đâu, chỉ cần biết $(1,0)$ và $(0,1)$ đi đâu, vì ảnh của hai điểm này chính là hai cột của ma trận.
->h Worked example: $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$ ~ Ví dụ tính tay: $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$
+>h Worked example: where does $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$ send the point $(3,2)$? ~ Ví dụ tính tay: $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$ đưa điểm $(3,2)$ tới đâu?
 - The point $(3,2)$ is 3 steps to the right and 2 steps up, so its image is $3(2,0)+2(1,1)=(8,2)$.
 ~ Điểm $(3,2)$ nằm bên phải 3 bước và lên trên 2 bước, nên ảnh của nó là $3(2,0)+2(1,1)=(8,2)$.
 >h The matrix of a rotation by $\theta$ ~ Ma trận của phép quay góc $\theta$
@@ -598,14 +598,14 @@ $$\text{rotation by }\theta:\ \begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&
 ~ Cặp thứ hai có $\theta=45^\circ$, nên $\cos^2\theta=\frac12$. Ta cần $\dfrac{(6+k)^2}{(4+k^2)\cdot10}=\dfrac12$.
 ! $36+12k+k^2=20+5k^2$ gives $k^2-3k-4=0$, so $k=4$ or $k=-1$.
 ~ $36+12k+k^2=20+5k^2$ cho $k^2-3k-4=0$, nên $k=4$ hoặc $k=-1$.
-?? A matrix $A$ has $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ and $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. Find $A\begin{bmatrix}3\\1\end{bmatrix}$ without computing $A$ first.
-~ Ma trận $A$ có $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ và $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. Tìm $A\begin{bmatrix}3\\1\end{bmatrix}$ mà không tính $A$ trước.
+?? You know that $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ and $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. What is $A\begin{bmatrix}3\\1\end{bmatrix}$? Try to answer without finding $A$ first.
+~ Bạn biết $A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}$ và $A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$. $A\begin{bmatrix}3\\1\end{bmatrix}$ bằng gì? Hãy thử trả lời mà không cần tìm $A$ trước.
 = first entry ~ phần tử đầu | 11 | 2*5+1
 = second entry ~ phần tử thứ hai | 5 | 2*1+3
 ! Write $(3,1)=2(1,1)+1(1,-1)$. A matrix keeps linear combinations, so $A(3,1)=2(5,1)+(1,3)=(11,5)$.
 ~ Viết $(3,1)=2(1,1)+1(1,-1)$. Ma trận giữ nguyên các tổ hợp tuyến tính, nên $A(3,1)=2(5,1)+(1,3)=(11,5)$.
-?? The line through $(2,1)$ has the normal vector $\mathbf n=(3,4)$. Give its equation $3x+4y=c$ and the distance from $(5,7)$ to the line.
-~ Đường thẳng qua $(2,1)$ có vector pháp tuyến $\mathbf n=(3,4)$. Viết phương trình $3x+4y=c$ và tính khoảng cách từ $(5,7)$ tới đường đó.
+?? A line goes through $(2,1)$ and has the normal vector $\mathbf n=(3,4)$, so its equation is $3x+4y=c$. What is $c$, and how far is $(5,7)$ from the line?
+~ Một đường thẳng đi qua $(2,1)$ và có vector pháp tuyến $\mathbf n=(3,4)$, nên phương trình của nó là $3x+4y=c$. $c$ bằng bao nhiêu, và điểm $(5,7)$ cách đường thẳng bao xa?
 = $c=$ | 10 | 3*2+4*1
 = distance ~ khoảng cách | 6.6 | abs(3*5+4*7-10)/5
 ! A point $\mathbf x$ on the line satisfies $\mathbf n\cdot(\mathbf x-\mathbf p)=0$, so $c=\mathbf n\cdot\mathbf p=6+4=10$.
@@ -621,7 +621,7 @@ $$(m\times n)(n\times q)=m\times q$$
 ~ Hai kích thước ở giữa phải bằng nhau, còn hai kích thước ở ngoài cho biết kích thước của kết quả.
 - Seen as a transformation, $AB$ applies $B$ first and then $A$, because the matrix closest to the vector acts first.
 ~ Nếu xem là phép biến đổi thì $AB$ thực hiện $B$ trước rồi mới tới $A$, vì ma trận đứng sát vector sẽ tác động trước.
->h Worked example: the first row of $AB$ ~ Ví dụ tính tay: dòng đầu tiên của $AB$
+>h Worked example: calculating the first row of $AB$ ~ Ví dụ tính tay: tính dòng đầu tiên của $AB$
 Take the row $(1,2)$ of $A$ with the columns $(5,7)$ and $(6,8)$ of $B$:
 ~ Lấy dòng $(1,2)$ của $A$ nhân với các cột $(5,7)$ và $(6,8)$ của $B$:
 - $1\cdot5+2\cdot7=19$ and $1\cdot6+2\cdot8=22$
@@ -665,7 +665,7 @@ $$X^TX=\begin{bmatrix}\one\cdot\one&\one\cdot\mathbf x\\\mathbf x\cdot\one&\math
 ~| ngoài đường chéo | dot product của hai cột khác nhau, bằng 0 khi chúng vuông góc |
 - In a designed experiment we try to get zeros off the diagonal. Then each effect can be estimated separately from the others.
 ~ Khi thiết kế thí nghiệm, ta cố làm cho các phần tử ngoài đường chéo bằng 0. Khi đó mỗi hiệu ứng được ước lượng riêng, không phụ thuộc các hiệu ứng khác.
->h Worked example: $x=1,\dots,5$ ~ Ví dụ tính tay: $x=1,\dots,5$
+>h Worked example: $X^TX$ for five plants with $x=1,\dots,5$ ~ Ví dụ tính tay: $X^TX$ của năm cái cây có $x=1,\dots,5$
 - $X^TX=\begin{bmatrix}5&15\\15&55\end{bmatrix}$. Its size only depends on the number of columns, so with 1000 plants it would still be $2\times2$.
 ~ $X^TX=\begin{bmatrix}5&15\\15&55\end{bmatrix}$. Kích thước của nó chỉ phụ thuộc vào số cột, nên dù có 1000 cây thì vẫn là $2\times2$.
 >h Rules for the transpose ~ Các quy tắc của phép chuyển vị
@@ -695,7 +695,7 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c
 ~ Với ma trận $2\times2$: đổi chỗ hai phần tử trên đường chéo, đổi dấu hai phần tử còn lại, rồi chia tất cả cho định thức.
 - If $ad-bc=0$, the matrix squashes the plane onto a line or a point, and this can't be reversed. Such a matrix has no inverse and is called **singular**.
 ~ Nếu $ad-bc=0$ thì ma trận ép cả mặt phẳng xuống một đường thẳng hoặc một điểm, và không có cách nào đảo ngược lại. Ma trận như vậy không có nghịch đảo và gọi là **suy biến (singular)**.
->h Worked example: $2x+y=5$, $x+2y=4$ ~ Ví dụ tính tay: $2x+y=5$, $x+2y=4$
+>h Worked example: solving $2x+y=5$ and $x+2y=4$ with the inverse ~ Ví dụ tính tay: giải $2x+y=5$ và $x+2y=4$ bằng nghịch đảo
 $$\mathbf x=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\4\end{bmatrix}=\frac13\begin{bmatrix}6\\3\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$$
 >h Rules for the inverse ~ Các quy tắc của nghịch đảo
 | Rule | How to think about it |
@@ -746,8 +746,8 @@ $$\left[\begin{array}{cc|cc}1&2&1&0\\2&4&0&1\end{array}\right]\to\left[\begin{ar
 @fig elim {o:{aug:2,s:[[[[2,1,1,0],[5,3,0,1]],R`[\,A\mid I\,]`,[[0,0]]],[[[1,.5,.5,0],[5,3,0,1]],R`R_1\to\tfrac12R_1`,[[0,0]]],[[[1,.5,.5,0],[0,.5,-2.5,1]],R`R_2\to R_2-5R_1`,[[0,0],[1,1]]],[[[1,.5,.5,0],[0,1,-5,2]],R`R_2\to2R_2`,[[0,0],[1,1]]],[[[1,0,3,-1],[0,1,-5,2]],R`R_1\to R_1-\tfrac12R_2:\quad\gd{A^{-1}}\text{ on the right}`,[[0,0],[1,1]]]]}}
 
 ## m4-prac | Practice | Luyện tập
-?? Solve $AXB=C$ for $X$, with $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $B=\begin{bmatrix}1&0\\3&1\end{bmatrix}$, $C=\begin{bmatrix}9&2\\4&1\end{bmatrix}$. Give the entries of $X$.
-~ Giải $AXB=C$ theo $X$, với $A,B,C$ ở trên. Nhập các phần tử của $X$.
+?? Solve $AXB=C$ for $X$, where $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $B=\begin{bmatrix}1&0\\3&1\end{bmatrix}$ and $C=\begin{bmatrix}9&2\\4&1\end{bmatrix}$. What are the entries of $X$?
+~ Giải $AXB=C$ để tìm $X$, với $A$, $B$ và $C$ cho ở trên. Các phần tử của $X$ là gì?
 = $x_{11}=$ | 1 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[0,0]
 = $x_{12}=$ | 0 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[0,1]
 = $x_{21}=$ | 1 | (L_.inv(A_([[1,2],[0,1.]]))@A_([[9,2],[4,1.]])@L_.inv(A_([[1,0],[3,1.]])))[1,0]
@@ -755,20 +755,20 @@ $$\left[\begin{array}{cc|cc}1&2&1&0\\2&4&0&1\end{array}\right]\to\left[\begin{ar
 ~ Khử từng thừa số ở đúng phía của nó: $X=A^{-1}CB^{-1}$. Trước hết, $A^{-1}C=\begin{bmatrix}1&-2\\0&1\end{bmatrix}\begin{bmatrix}9&2\\4&1\end{bmatrix}=\begin{bmatrix}1&0\\4&1\end{bmatrix}$.
 ! Then multiply by $B^{-1}=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$ on the right. First row: $(1,0)B^{-1}=(1,0)$. Second row: $(4,1)B^{-1}=(4-3,1)=(1,1)$.
 ~ Rồi nhân $B^{-1}$ bên phải. Dòng một: $(1,0)B^{-1}=(1,0)$. Dòng hai: $(4,1)B^{-1}=(4-3,1)=(1,1)$.
-?? $A$ is square with $A^2-3A+2I=0$. Which matrix is $A^{-1}$?
-~ $A$ vuông và thỏa $A^2-3A+2I=0$. $A^{-1}$ là ma trận nào?
+?? A square matrix $A$ satisfies $A^2-3A+2I=0$. Which matrix is $A^{-1}$?
+~ Ma trận vuông $A$ thỏa $A^2-3A+2I=0$. $A^{-1}$ là ma trận nào?
 - $3I-A$
 + $\tfrac12(3I-A)$
 - $\tfrac12(A-3I)$
 - You can't know this without the entries of $A$. ~ Không thể biết được nếu không có các phần tử của $A$.
 ! Isolate $2I$: $3A-A^2=2I$, so $A\cdot\tfrac12(3I-A)=I$. The matrix that gives $I$ when multiplied by $A$ is the inverse of $A$.
 ~ Tách riêng $2I$: $3A-A^2=2I$, nên $A\cdot\tfrac12(3I-A)=I$. Ma trận nào nhân với $A$ ra $I$ thì chính là nghịch đảo của $A$.
-?? $X$ is $6\times3$ with columns $\one,\mathbf u,\mathbf v$, where $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Find the diagonal of $(X^TX)^{-1}$.
-~ $X$ cỡ $6\times3$ có các cột $\one,\mathbf u,\mathbf v$, với $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Tìm đường chéo của $(X^TX)^{-1}$.
+?? A $6\times3$ matrix $X$ has the columns $\one,\mathbf u,\mathbf v$, where $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$ and $\sum v_i^2=12$. What is on the diagonal of $(X^TX)^{-1}$?
+~ Ma trận $X$ cỡ $6\times3$ có các cột $\one,\mathbf u,\mathbf v$, với $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$ và $\sum v_i^2=12$. Trên đường chéo của $(X^TX)^{-1}$ là những số nào?
 = entry 1 ~ số thứ nhất | 1/6 | 1/6
 = entry 2 ~ số thứ hai | 1/4 | 1/4
 = entry 3 ~ số thứ ba | 1/12 | 1/12
 ! Every entry of $X^TX$ is a dot product of two columns. All mixed ones are 0, so $X^TX=\operatorname{diag}(6,4,12)$.
-~ Mỗi phần tử của $X^TX$ là tích vô hướng của hai cột. Các tích chéo đều bằng 0, nên $X^TX=\operatorname{diag}(6,4,12)$.
+~ Mỗi phần tử của $X^TX$ là dot product của hai cột. Các tích chéo đều bằng 0, nên $X^TX=\operatorname{diag}(6,4,12)$.
 ! You can invert a diagonal matrix one entry at a time. In regression this means that each coefficient can be computed separately.
 ~ Với ma trận đường chéo, ta lấy nghịch đảo từng phần tử một. Trong hồi quy, điều này có nghĩa là mỗi hệ số tính riêng được.

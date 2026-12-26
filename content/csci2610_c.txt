@@ -10,7 +10,7 @@ A truth table with 5 variables has 32 rows, which is a lot of work. With the law
 | absorption | $p\lor(p\land q)\equiv p$ |
 ~| Luật | Công thức |
 ~| đồng nhất (identity) | $p\land T\equiv p$, $\ p\lor F\equiv p$ |
-~| nuốt | $p\lor T\equiv T$, $\ p\land F\equiv F$ |
+~| domination | $p\lor T\equiv T$, $\ p\land F\equiv F$ |
 ~| lũy đẳng (idempotent) | $p\lor p\equiv p$, $\ p\land p\equiv p$ |
 ~| phủ định (negation) | $p\lor\neg p\equiv T$, $\ p\land\neg p\equiv F$ |
 ~| phân phối (distributive) | $p\lor(q\land r)\equiv(p\lor q)\land(p\lor r)$ |
@@ -70,7 +70,7 @@ Every truth table can be written as a formula that only uses $\neg,\land,\lor$. 
 ~| dùng các dòng | mệnh đề **đúng** | mệnh đề **sai** |
 ~| mỗi cụm | đúng ở đúng một dòng | sai ở đúng một dòng |
 ~| nối các cụm bằng | “hoặc” | “và” |
->h Worked example: $p\oplus q$ ~ Ví dụ: $p\oplus q$
+>h Worked example: finding the DNF and the CNF of $p\oplus q$ ~ Ví dụ: tìm DNF và CNF của $p\oplus q$
 #. It's true in the rows TF and FT, so the DNF is $(p\land\neg q)\lor(\neg p\land q)$.
 ~ Mệnh đề đúng ở các dòng TF và FT, nên DNF là $(p\land\neg q)\lor(\neg p\land q)$.
 #. It's false in the rows TT and FF, so the CNF is $(\neg p\lor\neg q)\land(p\lor q)$.
@@ -100,8 +100,8 @@ An argument is **valid** if the conclusion is true whenever all of its premises 
 ~| Quy tắc | Đã biết | Suy ra |
 ~| modus ponens | $p$, $\ p\to q$ | $q$ |
 ~| modus tollens | $\neg q$, $\ p\to q$ | $\neg p$ |
-~| bắc cầu | $p\to q$, $\ q\to r$ | $p\to r$ |
-~| loại trừ | $p\lor q$, $\ \neg p$ | $q$ |
+~| hypothetical syllogism | $p\to q$, $\ q\to r$ | $p\to r$ |
+~| disjunctive syllogism | $p\lor q$, $\ \neg p$ | $q$ |
 >h Two arguments that look valid but aren't ~ Hai lập luận trông hợp lệ nhưng thật ra không
 | What you know | Wrong conclusion | Why it's wrong |
 | $q$, $\ p\to q$ | so $p$ | the street is wet, but maybe someone washed a car |
@@ -126,7 +126,7 @@ An argument is **valid** if the conclusion is true whenever all of its premises 
 ~ Nếu biết $\forall x\,P(x)$ thì bạn được dùng $P(c)$ với bất kỳ phần tử $c$ nào.
 >trap If you know $\exists x\,P(x)$, you may give **one** such element a name, but it has to be a **new** letter. The $c$ that satisfies $P$ and the $c$ that satisfies $Q$ may be two different elements.
 ~ Nếu biết $\exists x\,P(x)$ thì bạn được đặt tên cho **một** phần tử như vậy, nhưng phải dùng một chữ **mới**. Phần tử $c$ thỏa $P$ và phần tử $c$ thỏa $Q$ có thể là hai phần tử khác nhau.
-@fig truth {o:{v:['p','q'],c:[['p\\to q',(p,q)=>!p||q],['\\text{premise }q',(p,q)=>q,2.3],['\\text{conclusion }p',(p,q)=>p,2.7]]},eq:v=>['\\text{premises true, conclusion true: no objection}','\\text{the premise }q\\text{ is false: this row does not count}','\\og{\\text{premises true, conclusion false: the argument is invalid}}','\\text{the premise }q\\text{ is false: this row does not count}'][Math.round(v.r)]}
+@fig truth {o:{v:['p','q'],c:[['p\\to q',(p,q)=>!p||q],['\\text{premise }q',(p,q)=>q,2.3],['\\text{conclusion }p',(p,q)=>p,2.7]]},eq:v=>['\\text{premises true, conclusion true: this row is fine}','\\text{the premise }q\\text{ is false: this row does not count}','\\og{\\text{premises true, conclusion false: the argument is invalid}}','\\text{the premise }q\\text{ is false: this row does not count}'][Math.round(v.r)]}
 @ok v.r===2 ;; {r:2}
 >g The argument is “$p\to q$ and $q$, so $p$”. Tap the row that shows it isn't valid.
 ~ Lập luận là “$p\to q$ và $q$, vậy $p$”. Bấm vào dòng cho thấy nó không hợp lệ.
@@ -146,7 +146,7 @@ Before you start a proof, look at what kind of claim it is. Some claims need a c
 ~| “tồn tại $x$ …” là đúng | một ví dụ, hoặc chứng minh rằng phải có |
 ~| có “đúng một $x$” | chứng minh có ít nhất một, và nếu có hai thì chúng bằng nhau |
 ~| một điều mà lý do phụ thuộc vào $n$ | chia trường hợp sao cho phủ **hết** mọi khả năng |
->h Worked example: $n^2+n$ is always even ~ Ví dụ tính tay: $n^2+n$ luôn là số chẵn
+>h Worked example: proving that $n^2+n$ is always even ~ Ví dụ tính tay: chứng minh $n^2+n$ luôn là số chẵn
 #. Factor the expression: $n^2+n=n(n+1)$.
 ~ Phân tích thành nhân tử: $n^2+n=n(n+1)$.
 #. If $n$ is even, the first factor is even.
@@ -182,7 +182,7 @@ To build a subset, you decide for each element if it's in or out. With $n$ eleme
 - The set of all subsets of $S$ is called the **power set** $\mathcal P(S)$.
 ~ Tập gồm tất cả các tập con của $S$ gọi là **tập lũy thừa (power set)** $\mathcal P(S)$.
 $$\mathcal P(\{a,b\})=\{\varnothing,\ \{a\},\ \{b\},\ \{a,b\}\}$$
->h Worked example: $S=\{1,\{2\}\}$ ~ Ví dụ: $S=\{1,\{2\}\}$
+>h Worked example: the subsets of $S=\{1,\{2\}\}$ ~ Ví dụ: các tập con của $S=\{1,\{2\}\}$
 - This set has two elements, the number 1 and the **set** $\{2\}$. So it has $2^2=4$ subsets:
 ~ Tập này có hai phần tử: số 1 và **tập** $\{2\}$. Vì vậy nó có $2^2=4$ tập con:
 $$\varnothing,\quad\{1\},\quad\{\{2\}\},\quad\{1,\{2\}\}$$
@@ -223,7 +223,7 @@ $$(f\circ g)(x)=f(g(x))$$
 >f $x$ ~ $x$ | $g(x)$ ~ $g(x)$ | $f(g(x))$ ~ $f(g(x))$
 - This is only possible if every output of $g$ is an allowed input of $f$.
 ~ Điều này chỉ thực hiện được khi mọi đầu ra của $g$ đều là đầu vào hợp lệ của $f$.
->h Worked example: $f(x)=x^2$, $g(x)=x+1$ ~ Ví dụ: $f(x)=x^2$, $g(x)=x+1$
+>h Worked example: composing $f(x)=x^2$ and $g(x)=x+1$ in both orders ~ Ví dụ: lấy hàm hợp của $f(x)=x^2$ và $g(x)=x+1$ theo cả hai thứ tự
 - $(f\circ g)(x)=(x+1)^2$
 ~ $(f\circ g)(x)=(x+1)^2$
 - $(g\circ f)(x)=x^2+1$, which is a different function
@@ -301,7 +301,7 @@ Two kinds of sequences come up again and again. In 2, 5, 8, 11 you always add 3,
 ~| số hạng thứ $n$, bắt đầu từ $n=0$ |  |  |
 ~| tổng các số hạng từ 0 tới $n$ | $(n+1)\cdot\dfrac{\text{đầu}+\text{cuối}}2$ |  |
 ~| cách nhận biết | hiệu không đổi | tỉ số không đổi |
->h Worked example: $3,6,12,24$ ~ Ví dụ: $3,6,12,24$
+>h Worked example: is $3,6,12,24$ arithmetic or geometric? ~ Ví dụ: dãy $3,6,12,24$ là cấp số cộng hay cấp số nhân?
 - The differences are 3, 6 and 12, so it isn't arithmetic.
 ~ Các hiệu là 3, 6 và 12, nên đây không phải cấp số cộng.
 - The ratios are 2, 2 and 2, so it's geometric with $a=3$ and $r=2$. The sum is $3\cdot\frac{2^4-1}{2-1}=45$ ✓
@@ -386,7 +386,7 @@ Write the two bit strings one below the other and apply the logical operation to
 ~| AND | cả hai bit đều là 1 | chỉ giữ lại một số bit (dùng **mask**) |
 ~| OR | ít nhất một bit là 1 | bật bit |
 ~| XOR | hai bit khác nhau | đảo bit, so sánh |
->h Worked example: the numbers 12 and 10 ~ Ví dụ tính tay: hai số 12 và 10
+>h Worked example: combining the bits of 12 and 10 ~ Ví dụ tính tay: kết hợp các bit của 12 và 10
 | | 8 | 4 | 2 | 1 | value |
 | 12 | 1 | 1 | 0 | 0 | 12 |
 | 10 | 1 | 0 | 1 | 0 | 10 |
@@ -458,7 +458,7 @@ $$360=2^3\cdot3^2\cdot5$$
 ## d4-pow | Fast modular exponentiation | Tính nhanh lũy thừa theo modulo
 To find $3^{200}$ mod $m$, you don't have to calculate the huge number $3^{200}$. Instead, square repeatedly and replace each result by its remainder, so the numbers stay small.
 ~ Muốn tính $3^{200}$ mod $m$, không cần tính ra con số khổng lồ $3^{200}$. Thay vào đó, ta bình phương nhiều lần và sau mỗi lần chỉ giữ lại phần dư, nhờ vậy các con số luôn nhỏ.
->h Worked example: $3^{13}\bmod7$ ~ Ví dụ tính tay: $3^{13}\bmod7$
+>h Worked example: calculating $3^{13}\bmod7$ ~ Ví dụ tính tay: tính $3^{13}\bmod7$
 #. Write the exponent in binary: $13=8+4+1$, which is $(1101)_2$.
 ~ Viết số mũ ở hệ nhị phân: $13=8+4+1$, tức là $(1101)_2$.
 #. Square repeatedly and take the remainder each time:
@@ -491,7 +491,7 @@ $$x\equiv\bar a\,b\pmod m$$
 >h Several congruences at the same time ~ Nhiều phương trình đồng dư cùng lúc
 - The **Chinese remainder theorem** says that if no two of the moduli have a common factor, there's exactly one solution modulo their product.
 ~ **Định lý thặng dư Trung Hoa (Chinese remainder theorem)** nói rằng nếu không có hai modulo nào có thừa số chung thì có đúng một nghiệm theo modulo là tích của chúng.
->h Worked example: $x\equiv2\pmod5$ and $x\equiv3\pmod7$ ~ Ví dụ tính tay: $x\equiv2\pmod5$ và $x\equiv3\pmod7$
+>h Worked example: solving $x\equiv2\pmod5$ and $x\equiv3\pmod7$ together ~ Ví dụ tính tay: giải đồng thời $x\equiv2\pmod5$ và $x\equiv3\pmod7$
 #. The first congruence means that $x=5k+2$ for some integer $k$.
 ~ Phương trình đầu có nghĩa là $x=5k+2$ với $k$ nguyên.
 #. Substitute this into the second one. From $5k+2\equiv3$ you get $5k\equiv1$, so $k\equiv3$.
@@ -518,7 +518,7 @@ $$x\equiv\bar a\,b\pmod m$$
 A recursive algorithm solves a problem by calling itself on a smaller version of the same problem. It needs a **base case** that can be answered directly, and every call has to get closer to that base case.
 ~ Thuật toán đệ quy (recursive algorithm) giải một bài toán bằng cách gọi lại chính nó với một phiên bản nhỏ hơn. Nó cần một **trường hợp cơ sở (base case)** trả lời được ngay, và mỗi lời gọi phải tiến gần hơn tới trường hợp cơ sở đó.
 $$\text{fact}(0)=1,\qquad\text{fact}(n)=n\cdot\text{fact}(n-1)$$
->h Worked example: $\text{fact}(3)$ ~ Ví dụ tính tay: $\text{fact}(3)$
+>h Worked example: following the calls of $\text{fact}(3)$ ~ Ví dụ tính tay: theo dõi các lời gọi của $\text{fact}(3)$
 | Call | It waits for | It returns |
 | $\text{fact}(3)$ | $\text{fact}(2)$ | $3\cdot2=6$ |
 | $\text{fact}(2)$ | $\text{fact}(1)$ | $2\cdot1=2$ |
@@ -555,7 +555,7 @@ You don't need to follow every single call in your head. It's enough to answer t
 How many different words can you make from the letters B, O, O, K? If the two O's were different, there would be $4!=24$. But swapping the two O's doesn't change the word, so every word was counted twice, and there are only 12.
 ~ Từ các chữ B, O, O, K xếp được bao nhiêu từ khác nhau? Nếu hai chữ O khác nhau thì có $4!=24$ cách. Nhưng đổi chỗ hai chữ O không làm từ thay đổi, nên mỗi từ đã bị đếm hai lần, và chỉ có 12 từ.
 $$\frac{n!}{n_1!\,n_2!\cdots n_k!}\qquad\text{with }n_i\text{ copies of letter }i$$
->h Worked example: MISSISSIPPI ~ Ví dụ tính tay: MISSISSIPPI
+>h Worked example: arranging the letters of MISSISSIPPI ~ Ví dụ tính tay: sắp xếp các chữ cái của MISSISSIPPI
 | Letter | S | I | P | M |
 | copies | 4 | 4 | 2 | 1 |
 ~| Chữ |  |  |  |  |
@@ -627,7 +627,7 @@ $$V(X)=E\big[(X-E(X))^2\big]=E(X^2)-E(X)^2,\qquad \sigma=\sqrt{V(X)}$$
 ~ Với một lần thử có xác suất thành công $p$, phương sai là $V=p(1-p)$, vì $X$ chỉ nhận giá trị 0 hoặc 1 nên $X^2=X$.
 - For $n$ independent trials the variances add up, so $V=np(1-p)$.
 ~ Với $n$ lần thử độc lập, các phương sai cộng lại, nên $V=np(1-p)$.
->h Worked example: one die ~ Ví dụ tính tay: một xúc xắc
+>h Worked example: the variance of one die ~ Ví dụ tính tay: phương sai của một con xúc xắc
 #. $E(X)=3.5$
 ~ $E(X)=3.5$
 #. $E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6$. Here you square the values but keep the probabilities as they are.
@@ -661,7 +661,7 @@ If a relation doesn't have a certain property, you can add pairs until it does. 
 ~| bắc cầu | mũi tên thẳng tới mọi điểm **đi tới được** theo các mũi tên |
 - The transitive closure tells you what can be reached at all, for example which cities you can fly to with stopovers, or which courses you need before a course, including the prerequisites of its prerequisites.
 ~ Bao đóng bắc cầu cho biết từ một điểm có thể đi tới những đâu, chẳng hạn bay được tới thành phố nào nếu tính cả quá cảnh, hoặc phải học những môn nào trước một môn, kể cả môn tiên quyết của môn tiên quyết.
->h Worked example: $1\to2\to3\to4$ ~ Ví dụ tính tay: $1\to2\to3\to4$
+>h Worked example: the transitive closure of $1\to2\to3\to4$ ~ Ví dụ tính tay: bao đóng bắc cầu của $1\to2\to3\to4$
 #. In the first round you add $(1,3)$ and $(2,4)$.
 ~ Vòng thứ nhất thêm $(1,3)$ và $(2,4)$.
 #. In the second round you add $(1,4)$.

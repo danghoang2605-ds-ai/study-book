@@ -41,7 +41,7 @@ $$\mathbf n\cdot\mathbf x=c,\qquad\text{for example }3x+4y=10\text{ with }\mathb
 ~ Các thành phần của **vector pháp tuyến (normal vector)** chính là hệ số của phương trình. Nếu biết một điểm $\mathbf p$ nằm trên đó thì $c=\mathbf n\cdot\mathbf p$.
 >h The distance to a point $\mathbf q$ ~ Khoảng cách tới một điểm $\mathbf q$
 $$\text{distance}=\frac{|\mathbf n\cdot\mathbf q-c|}{\|\mathbf n\|}$$
->h Worked example with a plane in space ~ Ví dụ tính tay với một mặt phẳng trong không gian
+>h Worked example: the distance from a point to a plane ~ Ví dụ tính tay: khoảng cách từ một điểm tới một mặt phẳng
 The plane goes through $(1,0,2)$ with $\mathbf n=(2,-1,2)$, and the point is $\mathbf q=(3,1,5)$.
 ~ Mặt phẳng đi qua $(1,0,2)$ với $\mathbf n=(2,-1,2)$, và điểm cần xét là $\mathbf q=(3,1,5)$.
 #. First, $c=2+0+4=6$, so the plane is $2x-y+2z=6$.
@@ -77,7 +77,7 @@ To find the matrix of a linear transformation, work out where it sends $(1,0)$ a
 ~| phép trượt (shear) | $(1,0)$ | $(1,1)$ |
 ~| chiếu lên trục $x$ | $(1,0)$ | $(0,0)$ |
 ~| quay sang trái 90° | $(0,1)$ | $(-1,0)$ |
->h Worked example: $T(x,y)=(x+2y,\ 3x)$ ~ Ví dụ tính tay: $T(x,y)=(x+2y,\ 3x)$
+>h Worked example: finding the matrix of $T(x,y)=(x+2y,\ 3x)$ ~ Ví dụ tính tay: tìm ma trận của $T(x,y)=(x+2y,\ 3x)$
 #. The two images are $T(1,0)=(1,3)$ and $T(0,1)=(2,0)$.
 ~ Hai ảnh là $T(1,0)=(1,3)$ và $T(0,1)=(2,0)$.
 #. Written as columns, they give the matrix $\begin{bmatrix}1&2\\3&0\end{bmatrix}$.
@@ -211,7 +211,7 @@ To write $A=PDP^{-1}$ you need $n$ independent eigenvectors. There are two reaso
 ~| **hình học (geometric)** | số ẩn tự do của $A-\lambda I$ |
 - The matrix is diagonalizable exactly when the two multiplicities are equal for every $\lambda$.
 ~ Ma trận chéo hóa được đúng khi hai bội này bằng nhau với mọi $\lambda$.
->h Worked example: $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ ~ Ví dụ tính tay: $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$
+>h Worked example: why $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ can't be diagonalized ~ Ví dụ tính tay: vì sao $A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ không chéo hóa được
 #. The matrix is triangular and $\lambda=2$ appears twice, so the algebraic multiplicity is 2.
 ~ Ma trận có dạng tam giác và $\lambda=2$ xuất hiện hai lần, nên bội đại số là 2.
 #. $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has one free variable, so the geometric multiplicity is 1.
@@ -266,7 +266,7 @@ If the basis vectors are perpendicular to each other, you don't have to solve a 
 $$c_i=\frac{\mathbf x\cdot\mathbf b_i}{\mathbf b_i\cdot\mathbf b_i}$$
 - In this case, every vector is the sum of its projections onto the basis vectors.
 ~ Khi đó mỗi vector bằng tổng các hình chiếu của nó lên các vector cơ sở.
->h Worked example: $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$, $\mathbf x=(5,1)$ ~ Ví dụ tính tay: $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$, $\mathbf x=(5,1)$
+>h Worked example: writing $\mathbf x=(5,1)$ in the basis $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$ ~ Ví dụ tính tay: viết $\mathbf x=(5,1)$ theo cơ sở $\mathbf b_1=(1,1)$, $\mathbf b_2=(1,-1)$
 #. The coordinates are $c_1=\frac62=3$ and $c_2=\frac42=2$.
 ~ Các tọa độ là $c_1=\frac62=3$ và $c_2=\frac42=2$.
 #. Check the result: $3(1,1)+2(1,-1)=(5,1)$ ✓
@@ -302,7 +302,7 @@ $$P=A(A^TA)^{-1}A^T,\qquad\text{for a line: }P=\frac{\mathbf a\mathbf a^T}{\math
 ~|  | chiếu thêm lần nữa thì không có gì thay đổi |
 ~|  | phần dư vuông góc với không gian con |
 ~| các trị riêng là 1 và 0 | vector trong không gian con giữ nguyên, vector vuông góc với nó thành $\mathbf 0$ |
->h Worked example: $\mathbf a=(2,1)$ ~ Ví dụ tính tay: $\mathbf a=(2,1)$
+>h Worked example: the projection matrix for $\mathbf a=(2,1)$ ~ Ví dụ tính tay: ma trận chiếu của $\mathbf a=(2,1)$
 - $P=\frac15\begin{bmatrix}4&2\\2&1\end{bmatrix}$, so $P(3,4)=(4,2)=2\mathbf a$, which lies on the line of $\mathbf a$.
 ~ $P=\frac15\begin{bmatrix}4&2\\2&1\end{bmatrix}$, nên $P(3,4)=(4,2)=2\mathbf a$, nằm đúng trên đường thẳng của $\mathbf a$.
 >h What it means for regression ~ Ý nghĩa trong hồi quy
@@ -330,7 +330,7 @@ Least squares also works for curves. You only need to choose different columns f
 $$A=\begin{bmatrix}1&x_1&x_1^2\\1&x_2&x_2^2\\\vdots&\vdots&\vdots\end{bmatrix},\qquad A^TA\,\hat{\mathbf c}=A^T\mathbf y$$
 - The values $x_i^2$ are just known numbers. The unknowns $c_j$ are only multiplied by numbers and added, so this is still a linear problem.
 ~ Các giá trị $x_i^2$ chỉ là những con số đã biết. Các ẩn $c_j$ chỉ được nhân với số rồi cộng lại, nên đây vẫn là bài toán tuyến tính.
->h Worked example: a parabola through $(0,1)$, $(1,2)$, $(2,7)$ ~ Ví dụ tính tay: parabol qua $(0,1)$, $(1,2)$, $(2,7)$
+>h Worked example: fitting a parabola through $(0,1)$, $(1,2)$ and $(2,7)$ ~ Ví dụ tính tay: khớp parabol qua $(0,1)$, $(1,2)$ và $(2,7)$
 $$A=\begin{bmatrix}1&0&0\\1&1&1\\1&2&4\end{bmatrix}$$
 #. Row 1 gives $c_0=1$. The other two rows become $c_1+c_2=1$ and $2c_1+4c_2=6$.
 ~ Dòng 1 cho $c_0=1$. Hai dòng còn lại trở thành $c_1+c_2=1$ và $2c_1+4c_2=6$.
@@ -368,7 +368,7 @@ $$A=QR,\qquad R=Q^TA\ \text{ is upper triangular}$$
 ~| Phần tử của $R$ | Là gì |
 ~|  | độ dài còn lại sau khi trừ các hình chiếu |
 ~|  | độ dài hình chiếu lên $\mathbf q_i$ |
->h Worked example: $\mathbf a_1=(3,4)$, $\mathbf a_2=(5,10)$ ~ Ví dụ tính tay: $\mathbf a_1=(3,4)$, $\mathbf a_2=(5,10)$
+>h Worked example: finding $Q$ and $R$ for $\mathbf a_1=(3,4)$ and $\mathbf a_2=(5,10)$ ~ Ví dụ tính tay: tìm $Q$ và $R$ với $\mathbf a_1=(3,4)$ và $\mathbf a_2=(5,10)$
 #. The length of $\mathbf a_1$ is $r_{11}=5$, so $\mathbf q_1=(0.6,\,0.8)$.
 ~ Độ dài của $\mathbf a_1$ là $r_{11}=5$, nên $\mathbf q_1=(0.6,\,0.8)$.
 #. The projection of $\mathbf a_2$ onto $\mathbf q_1$ has length $r_{12}=3+8=11$.
@@ -404,7 +404,7 @@ $$P_{\mathcal C\leftarrow\mathcal B}=P_{\mathcal C}^{-1}P_{\mathcal B}$$
 $$[\,P_{\mathcal C}\mid P_{\mathcal B}\,]\sim[\,I\mid P_{\mathcal C\leftarrow\mathcal B}\,]$$
 - This is the same method as for finding an inverse, with $P_{\mathcal B}$ in place of $I$.
 ~ Cách làm giống hệt khi tìm nghịch đảo, chỉ thay $I$ bằng $P_{\mathcal B}$.
->h Worked example: $\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$ ~ Ví dụ tính tay: $\mathcal C=\{(1,1),(1,-1)\}$, $\mathcal B=\{(3,1),(0,2)\}$
+>h Worked example: from $\mathcal B=\{(3,1),(0,2)\}$ to $\mathcal C=\{(1,1),(1,-1)\}$ ~ Ví dụ tính tay: từ $\mathcal B=\{(3,1),(0,2)\}$ sang $\mathcal C=\{(1,1),(1,-1)\}$
 #. Write the new basis on the left: $\left[\begin{array}{cc|cc}1&1&3&0\\1&-1&1&2\end{array}\right]$.
 ~ Viết cơ sở mới ở bên trái: $\left[\begin{array}{cc|cc}1&1&3&0\\1&-1&1&2\end{array}\right]$.
 #. Compute $R_2-R_1$ and divide the result by $-2$ to get $(0,1\,|\,1,-1)$.
@@ -437,7 +437,7 @@ In the **adjacency matrix** of a graph, you write 1 if there's an arrow from $i$
 ~| phần tử $(i,j)$ của $A^2$ | có bao nhiêu đường đi 2 bước từ $i$ tới $j$ |
 ~| phần tử $(i,j)$ của $A^3$ | có bao nhiêu đường đi 3 bước |
 ~| $A$ đối xứng | đồ thị vô hướng |
->h Worked example with the arrows 1→2, 1→3, 2→3, 3→1 ~ Ví dụ tính tay với các mũi tên 1→2, 1→3, 2→3, 3→1
+>h Worked example: counting walks along the arrows 1→2, 1→3, 2→3, 3→1 ~ Ví dụ tính tay: đếm đường đi theo các mũi tên 1→2, 1→3, 2→3, 3→1
 $$A=\begin{bmatrix}0&1&1\\0&0&1\\1&0&0\end{bmatrix},\qquad A^2=\begin{bmatrix}1&0&1\\1&0&0\\0&1&1\end{bmatrix}$$
 - Row 1 of $A^2$ shows that in two steps you can go from 1 back to 1 (through 3) and from 1 to 3 (through 2).
 ~ Dòng 1 của $A^2$ cho thấy sau hai bước, từ 1 có thể quay về 1 (đi qua 3) và từ 1 tới được 3 (đi qua 2).
@@ -466,7 +466,7 @@ PageRank says that a page is important when important pages link to it. This may
 $$G=0.85\,P+0.15\cdot\tfrac1n\begin{bmatrix}1&\cdots&1\\\vdots&&\vdots\\1&\cdots&1\end{bmatrix}$$
 - Column $j$ of $P$ divides the visitors of page $j$ equally among all the links on that page.
 ~ Cột $j$ của $P$ chia đều những người đang ở trang $j$ cho tất cả các link trên trang đó.
->h Worked example with three pages ~ Ví dụ tính tay với ba trang
+>h Worked example: ranking three pages ~ Ví dụ tính tay: xếp hạng ba trang
 Page A links to B and C, page B links to C, and page C links to A.
 ~ Trang A có link tới B và C, trang B có link tới C, và trang C có link tới A.
 #. Without the random jumps, the equations are $b=\frac a2$, $c=\frac a2+b$ and $a=c$.

@@ -80,7 +80,7 @@
 
 # m2-sub
 ? Which set is a subspace of $\mathbb R^3$? ~ Tập nào là không gian con của $\mathbb R^3$?
-+ all $(x,y,z)$ with $x+y-2z=0$ ~ mọi $(x,y,z)$ với $x+y-2z=0$ :: This is a plane through the origin. It's the null space of a matrix, and every null space is a subspace. ~ Đây là mặt phẳng đi qua gốc tọa độ. Nó là không gian không của một ma trận, mà không gian không nào cũng là không gian con.
++ all $(x,y,z)$ with $x+y-2z=0$ ~ mọi $(x,y,z)$ với $x+y-2z=0$ :: This is a plane through the origin. It's the null space of a matrix, and every null space is a subspace. ~ Đây là mặt phẳng đi qua gốc tọa độ. Nó là null space của một ma trận, mà null space nào cũng là không gian con.
 - all $(x,y,z)$ with $x+y-2z=1$ ~ mọi $(x,y,z)$ với $x+y-2z=1$ :: This set doesn't contain $\mathbf 0$, because $0\ne1$. ~ Tập này không chứa $\mathbf 0$, vì $0\ne1$.
 - all $(x,y,z)$ with $xyz=0$ ~ mọi $(x,y,z)$ với $xyz=0$ :: For example, $(1,1,0)$ and $(0,0,1)$ are in the set, but their sum $(1,1,1)$ isn't. ~ Chẳng hạn $(1,1,0)$ và $(0,0,1)$ thuộc tập này, nhưng tổng $(1,1,1)$ thì không.
 ? The first quadrant ($x\ge0,y\ge0$) contains $\mathbf 0$ and the sum of any two of its vectors. Why isn't it a subspace? ~ Góc phần tư thứ nhất ($x\ge0,y\ge0$) chứa $\mathbf 0$ và tổng của hai vector bất kỳ thuộc nó. Vì sao nó không phải không gian con?
@@ -156,7 +156,7 @@
 =! 12/sqrt(9)==4
 
 # la-rows
-? $A=[\,\mathbf a_1\ \mathbf a_2\ \mathbf a_3\,]$. What is $A\,(2,0,-1)$? ~ $A=[\,\mathbf a_1\ \mathbf a_2\ \mathbf a_3\,]$. $A\,(2,0,-1)$ là gì?
+? A matrix $A$ has the columns $\mathbf a_1$, $\mathbf a_2$ and $\mathbf a_3$. What is $A\,(2,0,-1)$? ~ Ma trận $A$ có các cột $\mathbf a_1$, $\mathbf a_2$ và $\mathbf a_3$. $A\,(2,0,-1)$ là gì?
 + $2\mathbf a_1-\mathbf a_3$ :: The entries of the vector are the coefficients of the columns of $A$. ~ Các phần tử của vector là hệ số của các cột của $A$.
 - the second column of $A$ ~ cột thứ hai của $A$ :: You would get the second column with $A\,(0,1,0)$. ~ Muốn có cột thứ hai thì phải tính $A\,(0,1,0)$.
 - $(2\mathbf a_1,\ \mathbf 0,\ -\mathbf a_3)$ :: The three parts have to be **added**, so that the result is a single vector. ~ Ba phần phải được **cộng lại** để thành một vector duy nhất.
@@ -212,7 +212,7 @@
 - $\begin{bmatrix}-3&1\\5&-2\end{bmatrix}$ :: The diagonal entries should be swapped, and the signs of the **other** two should change. ~ Phải đổi chỗ hai phần tử trên đường chéo và đổi dấu hai phần tử **còn lại**.
 - $\begin{bmatrix}\frac13&1\\\frac15&\frac12\end{bmatrix}$ :: You can only invert the entries one by one if the matrix is diagonal. ~ Chỉ nghịch đảo từng phần tử được khi ma trận là ma trận chéo.
 =! abs(L_.inv(np.array([[3.,1],[5,2]]))-np.array([[2,-1],[-5,3]])).max()<1e-9
-? $(ABC)^{-1}=$ ?
+? $A$, $B$ and $C$ are invertible matrices of the same size. What is $(ABC)^{-1}$? ~ $A$, $B$ và $C$ là các ma trận khả nghịch cùng cỡ. $(ABC)^{-1}$ bằng gì?
 + $C^{-1}B^{-1}A^{-1}$ :: To undo several steps, you begin with the last one. So the order is reversed. ~ Muốn đảo ngược nhiều bước thì phải bắt đầu từ bước cuối cùng. Vì vậy thứ tự bị đảo lại.
 - $A^{-1}B^{-1}C^{-1}$ :: In the inverse of a product, the order has to be reversed. ~ Khi nghịch đảo một tích, thứ tự phải đảo ngược.
 - $\dfrac1{ABC}$ :: You can't divide by a matrix. You can only multiply by its inverse. ~ Không thể chia cho một ma trận. Chỉ có thể nhân với nghịch đảo của nó.
@@ -245,7 +245,7 @@
 ? A straight line fits all $n$ points exactly. Where does the data vector $\mathbf y$ lie? ~ Một đường thẳng đi qua đúng cả $n$ điểm. Vector dữ liệu $\mathbf y$ nằm ở đâu?
 + in the column space of $X$ ~ trong không gian cột của $X$ :: If the fit is exact, $\mathbf y=X\bb$ for some $\bb$, and all residuals are 0. ~ Nếu khớp chính xác thì $\mathbf y=X\bb$ với một $\bb$ nào đó, và mọi phần dư đều bằng 0.
 - perpendicular to the column space ~ vuông góc với không gian cột :: In this case, the best prediction would be 0 for every point. ~ Trong trường hợp này, dự đoán tốt nhất sẽ là 0 cho mọi điểm.
-- in the null space of $X$ ~ trong không gian không của $X$ :: The null space contains coefficient vectors $\bb$, not data vectors. ~ Không gian không chứa các vector hệ số $\bb$, không phải vector dữ liệu.
+- in the null space of $X$ ~ trong null space của $X$ :: The null space contains coefficient vectors $\bb$, not data vectors. ~ Null space chứa các vector hệ số $\bb$, không phải vector dữ liệu.
 
 # la-offsheet
 ? Why does $X\bb=\mathbf y$ usually have no solution for real data? ~ Vì sao $X\bb=\mathbf y$ thường vô nghiệm với dữ liệu thật?
@@ -258,32 +258,32 @@
 - towards the origin ~ về gốc tọa độ :: The position of the origin has nothing to do with the shortest distance. ~ Vị trí của gốc tọa độ không liên quan gì tới khoảng cách ngắn nhất.
 
 # m5-null
-? Which vector is in the null space of $\begin{bmatrix}1&-2&1\\0&1&-1\end{bmatrix}$? ~ Vector nào thuộc không gian không của $\begin{bmatrix}1&-2&1\\0&1&-1\end{bmatrix}$?
+? Which vector is in the null space of $\begin{bmatrix}1&-2&1\\0&1&-1\end{bmatrix}$? ~ Vector nào thuộc null space của $\begin{bmatrix}1&-2&1\\0&1&-1\end{bmatrix}$?
 + $(1,1,1)$ :: Both rows give 0: $1-2+1=0$ and $1-1=0$. ~ Cả hai dòng đều cho 0: $1-2+1=0$ và $1-1=0$.
 - $(2,1,0)$ :: The first row gives 0, but the second one gives 1. Both have to be 0. ~ Dòng đầu cho 0, nhưng dòng hai cho 1. Cả hai phải bằng 0.
 - $(1,-2,1)$ :: This is the first row itself, and its dot product with itself is 6. ~ Đây chính là dòng đầu, và dot product của nó với chính nó là 6.
 =! (np.array([[1,-2,1],[0,1,-1]])@np.array([1,1,1])==0).all()
 ? You know that $\operatorname{Nul}(A)=\{\mathbf 0\}$. What follows from this? ~ Bạn biết rằng $\operatorname{Nul}(A)=\{\mathbf 0\}$. Suy ra được điều gì?
 + Different inputs give different outputs ~ Đầu vào khác nhau cho đầu ra khác nhau :: If $A\mathbf u=A\mathbf v$, then $A(\mathbf u-\mathbf v)=\mathbf 0$, so $\mathbf u-\mathbf v=\mathbf 0$. ~ Nếu $A\mathbf u=A\mathbf v$ thì $A(\mathbf u-\mathbf v)=\mathbf 0$, nên $\mathbf u-\mathbf v=\mathbf 0$.
-- Every output can be reached ~ Mọi đầu ra đều tới được :: For this you would need a pivot in every row. The null space only tells you about the columns. ~ Muốn vậy thì dòng nào cũng phải có pivot. Không gian không chỉ cho biết về các cột.
-- $A$ is the zero matrix ~ $A$ là ma trận 0 :: For the zero matrix, every vector would be in the null space. ~ Với ma trận 0 thì mọi vector đều nằm trong không gian không.
+- Every output can be reached ~ Mọi đầu ra đều tới được :: For this you would need a pivot in every row. The null space only tells you about the columns. ~ Muốn vậy thì dòng nào cũng phải có pivot. Null space chỉ cho biết về các cột.
+- $A$ is the zero matrix ~ $A$ là ma trận 0 :: For the zero matrix, every vector would be in the null space. ~ Với ma trận 0 thì mọi vector đều nằm trong null space.
 
 # m5-four
 ? $A$ is a $6\times9$ matrix with $\dim\operatorname{Nul}(A)=5$. What is its rank? ~ $A$ là ma trận $6\times9$ với $\dim\operatorname{Nul}(A)=5$. Hạng của nó là bao nhiêu?
-+ $4$ :: The number of columns is the rank plus the dimension of the null space, so $9=r+5$. ~ Số cột bằng hạng cộng số chiều của không gian không, nên $9=r+5$.
++ $4$ :: The number of columns is the rank plus the dimension of the null space, so $9=r+5$. ~ Số cột bằng hạng cộng số chiều của null space, nên $9=r+5$.
 - $1$ :: Here the number of rows was used, $6-5$. You need the number of columns. ~ Ở đây đã dùng số dòng, $6-5$. Phải dùng số cột.
-- $5$ :: The rank and the dimension of the null space add up to 9, but they don't have to be equal. ~ Hạng và số chiều của không gian không cộng lại bằng 9, nhưng không cần bằng nhau.
+- $5$ :: The rank and the dimension of the null space add up to 9, but they don't have to be equal. ~ Hạng và số chiều của null space cộng lại bằng 9, nhưng không cần bằng nhau.
 ? Which two spaces are always perpendicular? ~ Hai không gian nào luôn vuông góc với nhau?
-+ row space and null space ~ không gian dòng và không gian không :: $A\mathbf x=\mathbf 0$ means that the dot product of every row with $\mathbf x$ is 0. ~ $A\mathbf x=\mathbf 0$ nghĩa là dot product của mọi dòng với $\mathbf x$ bằng 0.
-- column space and null space ~ không gian cột và không gian không :: For an $m\times n$ matrix, the column space is in $\mathbb R^m$ and the null space is in $\mathbb R^n$. ~ Với ma trận $m\times n$, không gian cột nằm trong $\mathbb R^m$ còn không gian không nằm trong $\mathbb R^n$.
++ row space and null space ~ không gian dòng và null space :: $A\mathbf x=\mathbf 0$ means that the dot product of every row with $\mathbf x$ is 0. ~ $A\mathbf x=\mathbf 0$ nghĩa là dot product của mọi dòng với $\mathbf x$ bằng 0.
+- column space and null space ~ không gian cột và null space :: For an $m\times n$ matrix, the column space is in $\mathbb R^m$ and the null space is in $\mathbb R^n$. ~ Với ma trận $m\times n$, không gian cột nằm trong $\mathbb R^m$ còn null space nằm trong $\mathbb R^n$.
 - row space and column space ~ không gian dòng và không gian cột :: These two spaces have the same dimension, but they aren't perpendicular in general. ~ Hai không gian này có cùng số chiều, nhưng nói chung không vuông góc.
 
 # la-toomany
-? A regression has an intercept and dummy columns for all 4 seasons. What is the problem? ~ Một hồi quy có hệ số chặn và cột giả cho cả 4 mùa. Vấn đề là gì?
-+ The four dummies add up to the intercept column ~ Bốn cột giả cộng lại thành cột hệ số chặn :: The matrix has 5 columns but only rank 4. That's why the coefficients aren't unique. ~ Ma trận có 5 cột nhưng hạng chỉ bằng 4. Vì vậy các hệ số không duy nhất.
+? A regression has an intercept and dummy columns for all 4 seasons. What is the problem? ~ Một hồi quy có hệ số chặn và cột dummy cho cả 4 mùa. Vấn đề là gì?
++ The four dummies add up to the intercept column ~ Bốn cột dummy cộng lại thành cột hệ số chặn :: The matrix has 5 columns but only rank 4. That's why the coefficients aren't unique. ~ Ma trận có 5 cột nhưng hạng chỉ bằng 4. Vì vậy các hệ số không duy nhất.
 - The predictions $\hat{\mathbf y}$ can't be computed ~ Không tính được dự đoán $\hat{\mathbf y}$ :: The predictions are still unique. Only the coefficients aren't. ~ Các dự đoán vẫn duy nhất. Chỉ các hệ số là không.
-- Seasons aren't numbers ~ Mùa không phải là số :: This is no problem, because the dummy columns contain the numbers 0 and 1. ~ Điều này không sao, vì các cột giả chứa số 0 và 1.
-? You leave out the dummy column for winter. What does the coefficient of summer mean now? ~ Bạn bỏ cột giả của mùa đông. Bây giờ hệ số của mùa hè có nghĩa gì?
+- Seasons aren't numbers ~ Mùa không phải là số :: This is no problem, because the dummy columns contain the numbers 0 and 1. ~ Điều này không sao, vì các cột dummy chứa số 0 và 1.
+? You leave out the dummy column for winter. What does the coefficient of summer mean now? ~ Bạn bỏ cột dummy của mùa đông. Bây giờ hệ số của mùa hè có nghĩa gì?
 + the mean of summer minus the mean of winter ~ trung bình mùa hè trừ trung bình mùa đông :: The group that was left out is the baseline. The intercept is its mean, and the other coefficients are differences from it. ~ Nhóm bị bỏ trở thành mốc so sánh. Hệ số chặn là trung bình của nó, còn các hệ số khác là chênh lệch so với nó.
 - the mean of summer ~ trung bình của mùa hè :: To get the mean of summer, you have to add the intercept and this coefficient. ~ Muốn có trung bình của mùa hè thì phải cộng hệ số chặn với hệ số này.
 - the mean of summer minus the overall mean ~ trung bình mùa hè trừ trung bình chung :: This would be the meaning if the effects were defined so that their sum is 0. ~ Đó là ý nghĩa khi các hiệu ứng được định nghĩa sao cho tổng bằng 0.
@@ -305,7 +305,7 @@
 - row 1, always ~ luôn luôn dòng 1 :: Every row and every column gives the same result. So choose the one with the most zeros. ~ Dòng nào, cột nào cũng cho cùng kết quả. Vì vậy hãy chọn dòng hoặc cột có nhiều số 0 nhất.
 - the diagonal ~ đường chéo :: You can expand along a row or a column, but not along the diagonal. ~ Có thể khai triển theo dòng hoặc cột, nhưng không theo đường chéo.
 =! abs(dt([[3,0,1],[2,5,4],[1,0,2]])-25)<1e-9
-? Which sign belongs to the position $(2,3)$ in a cofactor expansion? ~ Khi khai triển theo phần bù đại số, vị trí $(2,3)$ có dấu gì?
+? Which sign belongs to the position $(2,3)$ in a cofactor expansion? ~ Khi khai triển theo cofactor, vị trí $(2,3)$ có dấu gì?
 + minus, because $2+3$ is odd ~ trừ, vì $2+3$ lẻ :: The sign is $(-1)^{i+j}$, and $2+3=5$ is odd. ~ Dấu là $(-1)^{i+j}$, và $2+3=5$ là số lẻ.
 - plus, because $2\cdot3$ is even ~ cộng, vì $2\cdot3$ chẵn :: You have to add the row number and the column number, not multiply them. ~ Phải cộng số dòng với số cột, không phải nhân.
 - the sign of the entry ~ dấu của phần tử đó :: The sign in the formula only depends on the position. The sign of the entry itself is a separate factor. ~ Dấu trong công thức chỉ phụ thuộc vào vị trí. Dấu của bản thân phần tử là chuyện riêng.
