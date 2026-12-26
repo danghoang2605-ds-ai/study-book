@@ -28,6 +28,7 @@ pip install numpy scipy playwright            # once
 python3 build.py                              # builds index.html and checks every answer
 python3 test.py d && python3 test.py m vi     # every goal, question and problem in Chrome
 python3 test_tools.py                         # review, practice, test, search, saved progress
+python3 test_bugs.py                          # bugs that were fixed and must not come back
 ```
 
 | Folder | What is in it |

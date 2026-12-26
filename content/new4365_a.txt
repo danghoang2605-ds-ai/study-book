@@ -252,7 +252,7 @@ print(add(1), total)    #> 6 0
 def price(cups, each=3.5, tax=0):
     return cups * each * (1 + tax)
 price(2)                #> 7.0
-price(2, tax=0.1)       #> 7.7
+price(2, tax=0.2)       #> 8.4
 price(each=4, cups=2)   #> 8
 ```
 - If you pass arguments by position, their order matters. If you pass them by name, it doesn't. Parameters with a default value have to come last.

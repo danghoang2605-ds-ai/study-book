@@ -113,6 +113,8 @@ np.mean([1, 2, 6])    #> 3.0
 ```
 - `import` loads a library, and `as np` gives it a shorter name. The names `np`, `pd` and `plt` are used everywhere, and the code in this book assumes that you've already imported them.
 ~ `import` nạp một thư viện, còn `as np` đặt cho nó một tên ngắn hơn. Các tên `np`, `pd`, `plt` được dùng ở khắp nơi, và code trong sách này coi như bạn đã import sẵn.
+- If you run this in a notebook, a newer version of NumPy shows `np.float64(3.0)`. This is still the number 3.0.
+~ Nếu chạy đoạn này trong notebook, bản NumPy mới sẽ hiện `np.float64(3.0)`. Đó vẫn là số 3.0.
 - With `from sklearn.linear_model import Ridge` you import only this one name.
 ~ Với `from sklearn.linear_model import Ridge`, bạn chỉ import đúng một tên này.
 >trap Don't use a list as a default value. With `def add(x, seen=[])`, all calls share the **same** list, so values from earlier calls are still in it.

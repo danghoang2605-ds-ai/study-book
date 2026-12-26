@@ -1,8 +1,10 @@
 const lerp=(a,b,t)=>Array.isArray(b)?!Array.isArray(a)||a.length!==b.length?b:b.map((x,i)=>a[i]+(x-a[i])*t):typeof b==='number'&&typeof a==='number'?a+(b-a)*t:b;
 const $=i=>document.getElementById(i),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+/* closes the figure that fills the screen, if there is one */
+let shut=null;
 /* one independent live figure */
 const mount=(host,step,name,onWin)=>{
-const scene=SCENES[step.sc];if(!scene){host.textContent='missing scene '+step.sc;return{show(){},off(){},line(){}}}
+const scene=SCENES[step.sc];if(!scene){host.textContent='missing scene '+step.sc;return{show(){},off(){},line(){},paper(){}}}
 const O_={...scene.o,...step.o},home=structuredClone({...scene.base,...step.v}),drag=step.drag||scene.drag||[],ctl=typeof(step.ctl||scene.ctl)==='function'?(step.ctl||scene.ctl)(O_):(step.ctl||scene.ctl||[]),eqf=step.eq===null?null:step.eq||scene.eq,tap=step.tap||scene.tap;
 let V=structuredClone({...home,...step.from}),orb={y:-.55,p:.46,...scene.orb},W=0,H=0,P,labs=[],run=0,touched=false,settle=0,near_=false,played=!step.from;const pool=[];
 host.innerHTML='<div class="fig"><svg><g></g><g></g></svg><div class="lab" aria-hidden="true"></div></div>'+(eqf||ctl.length?'<div class="dock"><div class="eq"></div><div class="ctl"></div></div>':'');
@@ -51,9 +53,14 @@ const hit=d=>{touch();if(tap){const c=tap(V,d,O_);if(c){Object.assign(V,c);draw(
 fig.addEventListener('keydown',e=>{const c=e.target.closest('[data-c]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const d=c.dataset.c;hit(d);G.querySelector(`[data-c="${d}"]`)?.focus()}else if(scene.orbit&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();orb.y+=e.key==='ArrowLeft'?-.12:.12;draw()}});
 fig.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)hit(c.dataset.c)});
 /* the same figure on the whole screen */
-if(name!=='home'&&name!=='hero'){const z=el('button','big');z.type='button';const set=o=>{host.classList.toggle('full',o);root.classList.toggle('lock',o);z.setAttribute('aria-label',o?'Close the large figure':'Large figure');z.title=o?'Close (Esc)':'Large figure';z.innerHTML=ico(o?'M5 5l10 10M15 5L5 15':'M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6')};set(false);z.onclick=()=>set(!host.classList.contains('full'));host.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('full')){e.stopPropagation();set(false);z.focus()}});(host.querySelector('.dock')||host).append(z)}
+if(name!=='home'&&name!=='hero'){const z=el('button','big');z.type='button';const set=o=>{host.classList.toggle('full',o);root.classList.toggle('lock',o);z.setAttribute('aria-label',o?'Close the large figure':'Large figure');z.title=o?'Close (Esc)':'Large figure';z.innerHTML=ico(o?'M5 5l10 10M15 5L5 15':'M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6')};set(false);
+ /* on a phone, Back closes the large figure and the reader stays in the lesson */
+ let step_=false;const open=()=>{shut?.();set(true);shut=()=>{shut=null;set(false)};try{history.pushState(history.state,'');step_=true}catch{step_=false}},leave=()=>{shut?.();if(step_)history.back()};
+ z.onclick=()=>host.classList.contains('full')?leave():open();host.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('full')){e.stopPropagation();leave();z.focus()}});(host.querySelector('.dock')||host).append(z)}
 const size=()=>{W=fig.clientWidth;H=fig.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`)};
 const obs=[];const io=new IntersectionObserver(es=>{const on=es.at(-1).isIntersecting;if(on&&!near_){near_=true;size();draw();const ro=new ResizeObserver(()=>{size();draw()});ro.observe(fig);obs.push(ro);io.disconnect()}},{rootMargin:'700px'});io.observe(fig);obs.push(io);
 if(step.from){const o=new IntersectionObserver(es=>{if(es.at(-1).isIntersecting){o.disconnect();if(!played){played=true;go(home,1500)}}},{threshold:.5});o.observe(fig);obs.push(o)}
 FT.then(()=>{pool.forEach(d=>d.w=0);near_&&draw()});
-return{line,show(v){touched=played=true;go(v,1100)},off(){run++;clearTimeout(settle);obs.forEach(o=>o.disconnect())}}};
+/* on paper every figure is drawn, at a fixed size, also those the reader has not scrolled to */
+const paper=o=>{fig.style.cssText='';size();if(!W)return;draw();if(EQ){EQ.style.setProperty('--z',1);line()}if(o)fig.style.cssText=`width:${W}px;height:${H}px!important`};
+return{line,paper,show(v){touched=played=true;go(v,1100)},off(){run++;clearTimeout(settle);obs.forEach(o=>o.disconnect())}}};
