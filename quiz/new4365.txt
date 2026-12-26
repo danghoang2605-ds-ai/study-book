@@ -1,0 +1,224 @@
+# p1-note
+? You change `x = 10` to `x = 5` in a cell but don't run it. The next cell prints `x`. What appears? ~ Bạn đổi `x = 10` thành `x = 5` trong ô nhưng không chạy. Ô sau in `x`. Ra gì?
++ 10 :: The kernel only knows what ran. ~ Kernel chỉ biết những gì đã chạy.
+- 5 :: That's on the page, not in the kernel. ~ Đó là trên trang, chưa có trong kernel.
+- An error ~ Báo lỗi :: `x` exists, just with the old value. ~ `x` vẫn có, chỉ là giá trị cũ.
+? Your notebook works, but a friend gets `NameError` on the first try. What's likely? ~ Notebook chạy được ở máy bạn, nhưng bạn của bạn chạy lần đầu bị `NameError`. Khả năng là gì?
++ You deleted or moved a cell that had already run ~ Bạn đã xóa hoặc dời một ô từng chạy rồi :: Your kernel still has the name, a fresh one doesn't. ~ Kernel của bạn còn giữ cái tên, kernel mới thì không.
+- Your friend has another Python version ~ Bạn ấy dùng phiên bản Python khác :: Possible, but that rarely gives a missing name. ~ Có thể, nhưng hiếm khi làm mất một cái tên.
+- The random numbers are different ~ Số ngẫu nhiên khác nhau :: Then a value would differ, not a name be missing. ~ Khi đó giá trị khác chứ không mất tên.
+
+# py-types
+? What is `17 // 5` and `17 % 5`? ~ `17 // 5` và `17 % 5` là gì?
++ 3 and 2 ~ 3 và 2 :: $17=5\cdot3+2$. ~ = 
+- 3.4 and 2 ~ 3.4 và 2 :: `//` rounds down to a whole number. ~ `//` làm tròn xuống thành số nguyên.
+- 4 and 3 ~ 4 và 3 :: $5\cdot4=20$ is already too much. ~ $5\cdot4=20$ đã vượt quá.
+? `"3" * 2 + "1"` gives ~ `"3" * 2 + "1"` cho ra
++ `'331'` :: Text times 2 repeats it, then `+` glues. ~ Chữ nhân 2 là lặp lại, rồi `+` nối vào.
+- `7` :: Those aren't numbers. ~ Đây không phải là số.
+- `TypeError` :: Text times a whole number is allowed. ~ Chữ nhân với số nguyên thì được phép.
+? Why is `0.1 + 0.2 == 0.3` False? ~ Vì sao `0.1 + 0.2 == 0.3` là False?
++ 0.1 can't be stored exactly in base 2 ~ 0.1 không lưu chính xác được trong cơ số 2 :: Use `math.isclose` or compare a difference with a small number. ~ Dùng `math.isclose` hoặc so hiệu với một số nhỏ.
+- `==` compares types, not values ~ `==` so kiểu chứ không so giá trị :: `1 == 1.0` is True, so it does compare values. ~ `1 == 1.0` là True, vậy nó so giá trị.
+- Python rounds every sum to 2 digits ~ Python làm tròn mọi tổng còn 2 chữ số :: It keeps about 16 digits. ~ Nó giữ khoảng 16 chữ số.
+
+# py-text
+? `s = "coffee"`. What is `s[1:3]`? ~ `s = "coffee"`. `s[1:3]` là gì?
++ `'of'` :: Positions 1 and 2. Position 3 is left out. ~ Vị trí 1 và 2. Không lấy vị trí 3.
+- `'cof'` :: That's `s[:3]`. ~ Đó là `s[:3]`.
+- `'off'` :: That's `s[1:4]`. ~ Đó là `s[1:4]`.
+? `name = " Ana "`, then `name.strip()`, then `print(len(name))`. What's printed? ~ `name = " Ana "`, rồi `name.strip()`, rồi `print(len(name))`. In ra gì?
++ 5 :: The result of `strip()` was never stored. ~ Kết quả của `strip()` không được lưu.
+- 3 :: Only after `name = name.strip()`. ~ Chỉ khi viết `name = name.strip()`.
+- 4 :: `strip` takes spaces from both ends, or here none. ~ `strip` bỏ dấu cách ở cả hai đầu, còn ở đây thì không bỏ gì.
+? How do you print 0.0834 as 8.3%? ~ Muốn in 0.0834 thành 8.3% thì viết gì?
++ `f"{0.0834:.1%}"` :: `%` multiplies by 100 and adds the sign. ~ `%` nhân 100 rồi thêm dấu phần trăm.
+=! f"{0.0834:.1%}"=="8.3%"
+- `f"{0.0834:.1f}%"` :: That shows 0.1%. ~ Cái này ra 0.1%.
+- `f"{0.0834:.3}"` :: That shows 0.0834. ~ Cái này ra 0.0834.
+
+# p1-kinds
+? T-shirt sizes S, M, L are ~ Cỡ áo S, M, L là
++ ordinal ~ ordinal :: There's an order, but M minus S means nothing. ~ Có thứ tự, nhưng M trừ S không có nghĩa.
+- nominal ~ nominal :: Then the order would be lost. ~ Vậy là mất thứ tự.
+- numeric ~ numeric :: You can't average S and L. ~ Không lấy trung bình của S và L được.
+? A column holds phone area codes like 706. What should you do with it? ~ Một cột chứa mã vùng điện thoại như 706. Nên làm gì với nó?
++ Count how often each one occurs ~ Đếm mỗi mã xuất hiện bao nhiêu lần :: It's a name written with digits. ~ Nó là một cái tên viết bằng chữ số.
+- Report mean and sd ~ Báo cáo mean và sd :: The average of 706 and 404 is no place. ~ Trung bình của 706 và 404 chẳng là nơi nào.
+- Draw a histogram with 20 bins ~ Vẽ histogram 20 bin :: Neighboring codes aren't similar, so bins make no sense. ~ Hai mã gần nhau không có nghĩa là giống nhau, nên chia bin là vô nghĩa.
+
+# py-trace
+? What does this print? ~ Đoạn này in ra gì?
+```
+t = 1
+for k in [2, 3, 4]:
+    if k == 3:
+        continue
+    t = t * k
+print(t)
+```
++ 8 :: $1\cdot2\cdot4$. The 3 is skipped. ~ $1\cdot2\cdot4$. Bỏ qua số 3.
+- 24 :: That multiplies the 3 too. ~ Vậy là nhân cả số 3.
+- 2 :: That would be `break`: stop at 3. ~ Đó là `break`: dừng ở 3.
+? What does this print? ~ Đoạn này in ra gì?
+```
+def f(L):
+    L.append(0)
+a = [5]
+b = f(a)
+print(a, b)
+```
++ `[5, 0] None` :: The list outside is changed, and without `return` you get `None`. ~ List bên ngoài bị đổi, và không có `return` thì nhận `None`.
+- `[5] [5, 0]` :: `append` changes the list itself, no copy is made. ~ `append` sửa ngay list đó, không tạo bản sao.
+- `[5, 0] [5, 0]` :: Only with `return L`. ~ Chỉ khi có `return L`.
+
+# p2-scope
+? `x = 1`. A function contains `x = 2`. After the call, what's `x` outside? ~ `x = 1`. Trong một hàm có `x = 2`. Sau khi gọi, `x` bên ngoài là gì?
++ 1 :: The `=` inside makes a local name. ~ Dấu `=` bên trong tạo một tên local.
+- 2 :: Only if the value is returned and assigned. ~ Chỉ khi trả về rồi gán lại.
+- An error ~ Báo lỗi :: Two names in two places are fine. ~ Hai tên ở hai nơi thì không sao.
+? `def area(w, h=2): return w * h`. Which call fails? ~ `def area(w, h=2): return w * h`. Lời gọi nào báo lỗi?
++ `area(h=3)` :: `w` has no default, so it must be given. ~ `w` không có mặc định nên bắt buộc phải cho.
+- `area(4)` :: Fine: $4\cdot2=8$. ~ Được: $4\cdot2=8$.
+- `area(h=3, w=4)` :: Fine: by name, any order. ~ Được: gọi theo tên thì thứ tự nào cũng được.
+
+# p2-net
+? Which one is a function from students to values? ~ Cái nào là một hàm từ sinh viên?
++ student → year of birth ~ sinh viên → năm sinh :: Exactly one output for each student. ~ Mỗi sinh viên đúng một đầu ra.
+- student → courses taken ~ sinh viên → các lớp đã học :: One student has several courses. ~ Một sinh viên có nhiều lớp.
+- student → friends ~ sinh viên → bạn bè :: Several, or none. ~ Có nhiều, hoặc không có ai.
+? 5 people, everyone is connected with exactly 2 others. How many edges? ~ 5 người, ai cũng nối với đúng 2 người khác. Bao nhiêu cạnh?
++ 5 :: The degrees add up to 10, and every edge is counted twice. ~ Tổng bậc là 10, mà mỗi cạnh được đếm hai lần.
+- 10 :: Each edge has two ends. ~ Mỗi cạnh có hai đầu.
+- 4 :: Then some would have fewer than 2. ~ Khi đó có người ít hơn 2.
+
+# p3-sets
+? `set("banana")` has how many elements? ~ `set("banana")` có bao nhiêu phần tử?
++ 3 :: b, a, n. Each one is kept once. ~ b, a, n. Mỗi chữ giữ một lần.
+- 6 :: That's `len("banana")`. ~ Đó là `len("banana")`.
+- 1 :: The text is taken apart into letters. ~ Chuỗi được tách thành từng chữ.
+? You want the ids that are in table A but missing in table B. ~ Bạn muốn các id có trong bảng A mà thiếu trong bảng B.
++ `set(A.id) - set(B.id)` :: The order matters. ~ Thứ tự quan trọng.
+- `set(B.id) - set(A.id)` :: That's the other way round. ~ Vậy là ngược lại.
+- `set(A.id) & set(B.id)` :: Those are in both. ~ Đó là id có trong cả hai.
+
+# pd-new
+? `s` is 10, 13, 9. What is `s.diff()`? ~ `s` là 10, 13, 9. `s.diff()` là gì?
++ NaN, 3, −4 ~ = :: Each value minus the one before. The first has none. ~ Mỗi giá trị trừ giá trị trước. Số đầu tiên không có gì để trừ.
+- 3, −4, NaN ~ = :: That looks forward instead of back. ~ Vậy là nhìn tới trước thay vì nhìn lại.
+- 10, 23, 32 :: That's `cumsum()`. ~ Đó là `cumsum()`.
+? You add two Series and get only `NaN`. What's the likely reason? ~ Bạn cộng hai Series và chỉ nhận được `NaN`. Lý do có lẽ là gì?
++ Their labels don't match ~ Nhãn của chúng không khớp :: pandas adds by index, not by position. ~ pandas cộng theo index, không theo vị trí.
+- One of them has text ~ Một cái chứa chữ :: Then you'd get an error or glued text. ~ Khi đó báo lỗi hoặc bị nối chuỗi.
+- They have different lengths ~ Chúng dài khác nhau :: Then at least the shared labels would work. ~ Khi đó ít nhất các nhãn chung vẫn cộng được.
+
+# t-count
+? Review A has 200 words with 6 times “slow”, review B 50 words with 3 times “slow”. Who complains more about it? ~ Đánh giá A có 200 từ với 6 lần “slow”, B có 50 từ với 3 lần “slow”. Ai phàn nàn nhiều hơn?
++ B: 6% against 3% ~ B: 6% so với 3% :: Compare rates, not counts. ~ So tỉ lệ, đừng so số đếm.
+- A: 6 against 3 ~ A: 6 so với 3 :: A has four times as many words. ~ A dài gấp bốn lần.
+- Both the same ~ Như nhau :: $6/200=0.03$, $3/50=0.06$. ~ = 
+? What do you lose if you count single words only? ~ Chỉ đếm từng từ riêng lẻ thì mất gì?
++ The order of the words ~ Thứ tự các từ :: “not good” looks like “good”. Word pairs bring some of it back. ~ “not good” trông như “good”. Đếm cặp từ thì lấy lại được phần nào.
+- The length of the text ~ Độ dài văn bản :: The counts add up to it. ~ Cộng các số đếm là ra.
+- The rare words ~ Các từ hiếm :: They're counted too, with small numbers. ~ Chúng vẫn được đếm, chỉ là số nhỏ.
+
+# t-regex2
+? `re.sub(r"(\w+) (\w+)", r"\2 \1", "Ana Lee")` gives ~ `re.sub(r"(\w+) (\w+)", r"\2 \1", "Ana Lee")` cho ra
++ `'Lee Ana'` :: Group 2 first, then group 1. ~ Nhóm 2 trước rồi nhóm 1.
+- `'Ana Lee'` :: That would be `\1 \2`. ~ Đó là `\1 \2`.
+- `'Lee'` :: Both groups are put back. ~ Cả hai nhóm đều được đặt lại.
+? `s.str.extract(r"(\d+)")` on “no number here” gives ~ `s.str.extract(r"(\d+)")` với “no number here” cho ra
++ `NaN` :: No match, no value. Count these. ~ Không khớp thì không có giá trị. Nhớ đếm chúng.
+- `0` :: Missing isn't zero. ~ Thiếu không phải là 0.
+- an error ~ báo lỗi :: `re.search(…).group()` would crash, `extract` doesn't. ~ `re.search(…).group()` mới lỗi, `extract` thì không.
+
+# cl-out
+? Values 10, 11, 12, 13, 14 and then 90 is added. Which number changes most? ~ Các giá trị 10, 11, 12, 13, 14, rồi thêm 90. Số nào đổi nhiều nhất?
++ the standard deviation ~ độ lệch chuẩn :: From 1.6 to 32. The median goes from 12 to 12.5. ~ Từ 1.6 lên 32. Trung vị chỉ từ 12 lên 12.5.
+=! round(float(np.std([10,11,12,13,14,90],ddof=1)))==32
+- the median ~ trung vị :: It moves by half a cup. ~ Nó chỉ nhích nửa đơn vị.
+- the IQR ~ IQR :: It moves a little. That's why fences use it. ~ Nó chỉ đổi chút ít. Vì vậy hàng rào dùng nó.
+? A height of 1750 stands in a column of meters. What now? ~ Trong cột chiều cao tính bằng mét có số 1750. Làm gì?
++ It's a unit mistake: 1.750, and write it down ~ Lỗi đơn vị: 1.750, và ghi lại việc sửa :: The cause is clear, so repair it openly. ~ Nguyên nhân rõ ràng nên sửa công khai.
+- Delete the row, it's an outlier ~ Xóa dòng, vì là ngoại lai :: The rest of the row is fine and would be lost. ~ Phần còn lại của dòng vẫn tốt mà bị mất.
+- Keep it, never touch the data ~ Giữ nguyên, không bao giờ đụng vào dữ liệu :: Nobody is 1750 m tall. ~ Không ai cao 1750 m.
+
+# viz-mpl
+? What's the difference between `fig` and `ax`? ~ `fig` và `ax` khác nhau chỗ nào?
++ `fig` is the whole picture, `ax` one chart in it ~ `fig` là cả bức hình, `ax` là một biểu đồ trong đó :: A figure can hold several axes. ~ Một figure chứa được nhiều axes.
+- `fig` is the x axis, `ax` the y axis ~ `fig` là trục x, `ax` là trục y :: The two axes belong to one `ax`. ~ Cả hai trục thuộc về một `ax`.
+- They're two names for the same thing ~ Hai tên của một thứ :: `savefig` belongs to `fig`, `plot` to `ax`. ~ `savefig` thuộc `fig`, `plot` thuộc `ax`.
+? Two histograms side by side look equally high, but one group has twice the sales. What was forgotten? ~ Hai histogram cạnh nhau trông cao bằng nhau, nhưng một nhóm bán gấp đôi. Quên gì?
++ `sharey=True` :: Each chart picked its own scale. ~ Mỗi biểu đồ tự chọn thang đo.
+- `ax.legend()` :: A legend doesn't change the scale. ~ Chú thích không đổi thang đo.
+- `figsize` :: Size on paper isn't the scale. ~ Kích thước trên giấy không phải thang đo.
+
+# viz-cat
+? The means are 50 and 52, and the axis of the bar chart starts at 49. What does the reader see? ~ Hai trung bình là 50 và 52, trục của biểu đồ cột bắt đầu từ 49. Người đọc thấy gì?
++ One bar 3 times the other ~ Một cột dài gấp 3 cột kia :: $52-49=3$ against $50-49=1$. The true difference is 4%. ~ $52-49=3$ so với $50-49=1$. Chênh thật chỉ 4%.
+- A difference of 4% ~ Chênh lệch 4% :: Only with an axis from 0. ~ Chỉ khi trục bắt đầu từ 0.
+- Two bars of equal length ~ Hai cột dài bằng nhau :: On this axis the difference is blown up. ~ Trên trục này chênh lệch bị phóng to.
+? 100 days, sd 10 cups. How long is the error bar if it shows the standard error? ~ 100 ngày, sd 10 ly. Thanh sai số dài bao nhiêu nếu nó là sai số chuẩn?
++ 1 cup up and down ~ 1 ly lên và xuống :: $10/\sqrt{100}=1$. ~ = 
+- 10 cups up and down ~ 10 ly lên và xuống :: That's the sd, the spread of single days. ~ Đó là sd, độ phân tán của từng ngày.
+- 0.1 cups up and down ~ 0.1 ly lên và xuống :: Divide by the root of $n$, not by $n$. ~ Chia cho căn của $n$, không phải $n$.
+
+# ml-gd2
+? Point $(2,5)$ alone, start at $b_0=b_1=0$. What are the two slopes? ~ Chỉ một điểm $(2,5)$, bắt đầu ở $b_0=b_1=0$. Hai độ dốc là gì?
++ $-10$ and $-20$ ~ $-10$ và $-20$ :: Error $0-5=-5$: $2(-5)$ and $2(-5)\cdot2$. ~ Sai số $0-5=-5$: $2(-5)$ và $2(-5)\cdot2$.
+- $10$ and $20$ ~ $10$ và $20$ :: The sign matters: $\hat y-y$, prediction first. ~ Dấu quan trọng: $\hat y-y$, dự đoán đứng trước.
+- $-10$ and $-10$ ~ $-10$ và $-10$ :: For $b_1$ the error is multiplied by $x=2$. ~ Với $b_1$, sai số còn nhân với $x=2$.
+? Why do you compute both slopes before you change anything? ~ Vì sao tính cả hai độ dốc trước rồi mới đổi?
++ Both belong to the same point ~ Cả hai thuộc về cùng một điểm :: Otherwise the second slope is taken at a different place. ~ Không thì độ dốc thứ hai được đo ở chỗ khác.
+- It's faster ~ Như vậy nhanh hơn :: The number of steps is the same. ~ Số phép tính vẫn vậy.
+- Python requires it ~ Python bắt buộc :: Python runs the wrong order happily. ~ Python vẫn vui vẻ chạy sai thứ tự.
+
+# ml-pca2
+? The covariance matrix has eigenvalues 6, 3 and 1. How much do the first two components explain? ~ Ma trận hiệp phương sai có trị riêng 6, 3 và 1. Hai thành phần đầu giải thích bao nhiêu?
++ 90% :: $\frac{6+3}{10}$. ~ = 
+- 60% :: That's the first one alone. ~ Đó mới là thành phần đầu.
+- 67% :: $\frac{6}{9}$ leaves the third one out of the total. ~ $\frac{6}{9}$ bỏ quên thành phần thứ ba trong tổng.
+? The first component is $0.6\cdot\text{math}+0.6\cdot\text{physics}+0.5\cdot\text{art}$. A sensible name? ~ Thành phần đầu là $0.6\cdot\text{toán}+0.6\cdot\text{lý}+0.5\cdot\text{vẽ}$. Đặt tên gì hợp lý?
++ overall level ~ mức chung :: All signs are equal and the sizes similar: a kind of average. ~ Các dấu giống nhau, độ lớn gần nhau: một kiểu trung bình.
+- science against art ~ khoa học đối lập nghệ thuật :: That would need opposite signs. ~ Muốn vậy phải trái dấu.
+- math ~ toán :: The other two weigh almost as much. ~ Hai môn kia gần như nặng bằng.
+
+# pd-dates
+? `pd.to_datetime("05/08/2027")`, and you meant 5 August. What do you get? ~ `pd.to_datetime("05/08/2027")`, và bạn định nói 5 tháng 8. Bạn nhận được gì?
++ May 8, no warning ~ 8 tháng 5, không cảnh báo :: Write `format="%d/%m/%Y"`. ~ Hãy viết `format="%d/%m/%Y"`.
+- August 5 ~ 5 tháng 8 :: Only with `dayfirst=True` or a format. ~ Chỉ khi có `dayfirst=True` hoặc format.
+- An error message ~ Thông báo lỗi :: Both readings are real dates, so nothing looks wrong. ~ Cả hai cách đọc đều là ngày có thật nên không thấy gì sai.
+? Sales come once per order, with time. You want one number per day. ~ Mỗi đơn hàng một dòng, có giờ. Bạn muốn mỗi ngày một con số.
++ `s.resample("D").sum()` :: Groups by calendar day, also the empty ones. ~ Gom theo ngày trên lịch, kể cả ngày trống.
+- `s.rolling(24).sum()` :: That adds 24 orders, not 24 hours. ~ Cái này cộng 24 đơn, không phải 24 giờ.
+- `s.asfreq("D")` :: That picks single times and adds nothing up. ~ Cái này chỉ chọn từng thời điểm, không cộng gì.
+
+# ts-fore
+? Your model has MAE 5.2, the seasonal naive rule 4.8. What do you conclude? ~ Mô hình của bạn có MAE 5.2, quy tắc seasonal naive 4.8. Kết luận gì?
++ The model isn't worth it yet ~ Mô hình chưa đáng dùng :: A rule without any learning does better. ~ Một quy tắc không cần học gì còn tốt hơn.
+- 5.2 is small, the model is good ~ 5.2 là nhỏ, mô hình tốt :: Small compared with what? ~ Nhỏ so với cái gì?
+- Shuffle the days and test again ~ Xáo trộn các ngày rồi thử lại :: Then the model sees the future. ~ Khi đó mô hình thấy trước tương lai.
+? Monday to Sunday: 10, 11, 12, 13, 14, 30, 32. What does seasonal naive say for next Saturday? ~ Thứ Hai tới Chủ nhật: 10, 11, 12, 13, 14, 30, 32. Seasonal naive dự báo thứ Bảy tới là bao nhiêu?
++ 30 :: Like last Saturday. ~ Như thứ Bảy trước.
+- 32 :: That's the naive rule: like the last day. ~ Đó là quy tắc naive: như ngày cuối cùng.
+- 17.4 :: That's the mean. ~ Đó là trung bình.
+
+# sql-py
+? Why `con.execute("… WHERE day = ?", (d,))` and not an f-string? ~ Vì sao viết `con.execute("… WHERE day = ?", (d,))` mà không dùng f-string?
++ Input can't become a command ~ Thứ nhập vào không thể thành lệnh :: That blocks SQL injection, and quotes are handled too. ~ Chặn được SQL injection, và dấu nháy cũng tự xử lý.
+- It's shorter to write ~ Viết ngắn hơn :: It's about as long. ~ Dài gần như nhau.
+- f-strings don't work with SQL ~ f-string không chạy với SQL :: They do, and that's the danger. ~ Vẫn chạy, và đó mới nguy hiểm.
+? `UPDATE sales SET cups = 0` was run. What happened? ~ Đã chạy `UPDATE sales SET cups = 0`. Chuyện gì xảy ra?
++ Every row now has 0 cups ~ Mọi dòng giờ đều là 0 ly :: No `WHERE`, no limit. Without `commit` you can still roll back. ~ Không có `WHERE` thì không giới hạn. Chưa `commit` thì vẫn quay lại được.
+- Only the first row was changed ~ Chỉ dòng đầu bị đổi :: SQL works on whole sets of rows. ~ SQL làm việc trên cả tập các dòng.
+- SQL asks for confirmation first ~ SQL hỏi xác nhận trước :: It doesn't ask. ~ Nó không hỏi.
+
+# p10-story
+? Which title works best above a chart? ~ Tiêu đề nào hợp nhất cho một biểu đồ?
++ Rainy days sell a quarter less ~ Ngày mưa bán ít hơn một phần tư :: The reader knows what to look for. ~ Người đọc biết cần nhìn gì.
+- Bar chart of cups by weather ~ Biểu đồ cột số ly theo thời tiết :: One can see that already. ~ Nhìn là biết rồi.
+- Figure 3 ~ Hình 3 :: That says nothing at all. ~ Không nói lên gì cả.
+? You have a clear result and three known weaknesses. What do you do in the report? ~ Bạn có kết quả rõ ràng và ba điểm yếu đã biết. Trong báo cáo làm gì?
++ Name them and say how much they matter ~ Nêu ra và nói chúng ảnh hưởng cỡ nào :: Readers trust you more, not less. ~ Người đọc tin bạn hơn chứ không kém đi.
+- Leave them out, they weaken the message ~ Bỏ đi, vì làm yếu thông điệp :: Somebody will find them, and then doubts everything. ~ Sẽ có người tìm ra, rồi nghi ngờ mọi thứ.
+- Mention them only if somebody asks ~ Chỉ nói khi có người hỏi :: Then the reader decided without knowing. ~ Khi đó người đọc đã quyết định mà không biết.

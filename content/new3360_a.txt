@@ -1,0 +1,294 @@
+// CSCI 3360, units 1 to 11: lessons added on 26 Dec 2026 after comparing the book with the syllabus goals
+## c1-map | The six steps of a data project | Sáu bước của một dự án dữ liệu
+Every unit of this course is one of these steps. When a homework problem confuses you, ask first which step you're in.
+~ Mỗi unit của môn này là một trong các bước dưới đây. Bài tập nào làm bạn rối, hãy hỏi trước: mình đang ở bước nào?
+| Step | What comes out |
+| 1. question | one sentence that data can answer |
+| 2. collect | raw files, never changed again |
+| 3. clean | one tidy table |
+| 4. explore | charts, first ideas, surprises |
+| 5. model | a fitted model and an honest error |
+| 6. tell | a decision someone can make |
+~| Bước | Kết quả |
+~| 1. câu hỏi | một câu mà dữ liệu trả lời được |
+~| 2. thu thập | file gốc, không sửa nữa |
+~| 3. làm sạch | một bảng gọn gàng |
+~| 4. khám phá | biểu đồ, ý tưởng đầu tiên, điều bất ngờ |
+~| 5. mô hình | một mô hình đã fit và sai số trung thực |
+~| 6. kể lại | một quyết định mà ai đó đưa ra được |
+- You'll go back often. A strange chart in step 4 usually sends you back to step 3.
+~ Bạn sẽ quay lại nhiều lần. Một biểu đồ lạ ở bước 4 thường đưa bạn về bước 3.
+>h The table and its names ~ Cái bảng và tên gọi
+| Symbol | Means | In the picture |
+| $n$ | number of rows, one per case | 5 students |
+| $p$ | number of features | 2 |
+| $x_{ij}$ | row $i$, column $j$ | $x_{32}=6$ |
+| $y_i$ | what you want to predict | $y_3=61$ |
+~| Ký hiệu | Nghĩa | Trong hình |
+~|  | số dòng, mỗi trường hợp một dòng | 5 sinh viên |
+~|  | số đặc trưng |  |
+~|  | dòng $i$, cột $j$ |  |
+~|  | thứ cần dự đoán |  |
+>h Is your question a good one? ~ Câu hỏi của bạn có tốt không?
+| Weak | Better |
+| “Analyze the coffee data” | “How many cups should we bake for on a rainy Monday?” |
+| “Is AI useful in class?” | “Do students who used it score higher on test 2?” |
+~| Yếu | Tốt hơn |
+~| “Phân tích dữ liệu cà phê” | “Thứ Hai trời mưa thì nên chuẩn bị cho bao nhiêu ly?” |
+~| “AI có ích trong lớp không?” | “Sinh viên dùng AI có điểm test 2 cao hơn không?” |
+- A good question names the case (a day), the number (cups) and who will use the answer.
+~ Câu hỏi tốt nói rõ trường hợp (một ngày), con số (số ly) và ai sẽ dùng câu trả lời.
+>trap Don't put an ID column into $X$. It's a name, and some models will happily learn it by heart.
+~ Đừng đưa cột ID vào $X$. Nó là cái tên, và có mô hình sẽ vui vẻ học thuộc nó.
+@fig tables {o:{t:v=>{const R=[[1,8,52],[2,7,60],[3,6,61],[4,8,70],[5,7,77]],i=Math.round(v.i)-1,j=Math.round(v.j)-1;return[{title:'X',head:['i','hours','sleep'],rows:R.map((r,k)=>[k+1,r[0],r[1]]),w:[4,7,7],hl:(a,b)=>a===i&&b===j+1?'g':a===i||b===j+1?'b':null},{title:'y',head:['score'],rows:R.map(r=>[r[2]]),w:[7],hl:a=>a===i?'o':null}]}},v:{i:3,j:2},ctl:[['i','row $i$',1,5,1],['j','column $j$',1,2,1]],eq:v=>{const D=[[1,8,52],[2,7,60],[3,6,61],[4,8,70],[5,7,77]],i=Math.round(v.i),j=Math.round(v.j);return R`n=5\qquad p=2\qquad x_{${i}${j}}=\gd{${D[i-1][j-1]}}\qquad y_{${i}}=\og{${D[i-1][2]}}`}}
+
+## c5-eda | Explore first: five questions for every new table | Khám phá trước: năm câu hỏi cho mỗi bảng mới
+Exploring (**EDA**) means asking a table simple questions in a fixed order, so you don't get lost in 40 charts.
+~ Khám phá dữ liệu (**EDA**) là hỏi cái bảng những câu đơn giản theo thứ tự cố định, để không lạc giữa 40 biểu đồ.
+| Question | Tool |
+| 1. What is one row? How many? | `df.shape`, `df.head()` |
+| 2. What's missing or impossible? | `df.isna().sum()`, `df.describe()` |
+| 3. How is each column spread? | histogram, `value_counts()` |
+| 4. How does $y$ move with each $x$? | scatter plot, box plot |
+| 5. Does that hold in every group? | color, `groupby` |
+~| Câu hỏi | Công cụ |
+~| 1. Một dòng là gì? Có bao nhiêu? |  |
+~| 2. Thiếu gì, có gì vô lý? |  |
+~| 3. Mỗi cột phân bố ra sao? |  |
+~| 4. $y$ thay đổi thế nào theo từng $x$? |  |
+~| 5. Trong từng nhóm có còn đúng không? | tô màu, `groupby` |
+>h Worked example: question 5 changes the answer ~ Ví dụ: câu 5 làm đổi câu trả lời
+| | Class A | Class B | Together |
+| used the tutor | 90 | 60 | 66 |
+| didn't | 85 | 55 | 79 |
+~| | Lớp A | Lớp B | Gộp lại |
+~| có học tutor |  |  |  |
+~| không |  |  |  |
+#. In both classes the tutored students score 5 points **more**.
+~ Trong cả hai lớp, sinh viên có tutor cao hơn 5 điểm.
+#. Together they score 13 **less**, because most of them (4 of 5) come from the harder class B, and most of the others from A.
+~ Gộp lại thì lại thấp hơn 13, vì phần lớn họ (4 trên 5) học lớp B khó hơn, còn phần lớn số kia học lớp A.
+- That's **Simpson's paradox**. Always look inside the groups before you announce a trend.
+~ Đó là **nghịch lý Simpson**. Luôn nhìn vào từng nhóm trước khi công bố một xu hướng.
+>h From exploring to explaining ~ Từ khám phá tới giải thích
+| Exploring | Explaining |
+| 40 quick charts, for you | one chart, for others |
+| no titles needed | the title says the finding |
+| everything | only what the point needs |
+~| Khám phá | Giải thích |
+~| 40 biểu đồ nhanh, cho bạn | một biểu đồ, cho người khác |
+~| không cần tiêu đề | tiêu đề nói ra kết quả |
+~| mọi thứ | chỉ những gì cần cho ý chính |
+>trap Explore the **training** rows only. If you spot the pattern on all rows, your test set has already helped you.
+~ Chỉ khám phá trên các dòng **train**. Nếu bạn thấy quy luật từ mọi dòng thì tập test đã giúp bạn rồi.
+@fig bars {o:{y:[0,102],b:v=>[[['A, tutor',90,2],['A, none',85,0],['B, tutor',60,2],['B, none',55,0]],[['tutor',66,2],['none',79,0]]][Math.round(v.k)].map(q=>['\\text{'+q[0]+'}',q[1],q[2],String(q[1])]),yl:'\\text{mean score}'},v:{k:1},ctl:[['k','view',0,1,1,['by class','together']]],eq:v=>v.k>.5?R`\tfrac{1\cdot90+4\cdot60}5=\gd{66}\qquad\tfrac{4\cdot85+1\cdot55}5=\bl{79}`:R`\text{tutored students are 5 ahead in both classes}`}
+
+## c6-new | Build the column the model is missing | Tạo ra cột mà mô hình đang thiếu
+A line can't divide, can't multiply two columns, and doesn't know that 23:00 is close to 1:00. You can tell it by building a column.
+~ Một đường thẳng không biết chia, không biết nhân hai cột, và không biết 23 giờ gần 1 giờ. Bạn nói cho nó biết bằng cách tạo cột.
+| New column | When | Example |
+| ratio | size gets in the way | price per person |
+| product (interaction) | the effect of one depends on the other | rain × weekend |
+| square | a curve with a top | temperature and temperature² |
+| log | long tail, percent steps | log(income) |
+| bins | jumps at known limits | age 0–17, 18–64, 65+ |
+| from a date | rhythm | weekday, month, holiday |
+~| Cột mới | Khi nào | Ví dụ |
+~| tỉ số | độ lớn làm nhiễu | giá mỗi người |
+~| tích (interaction) | tác động cột này tùy vào cột kia | mưa × cuối tuần |
+~| bình phương | đường cong có đỉnh | nhiệt độ và nhiệt độ² |
+~| log | đuôi dài, thay đổi theo phần trăm | log(thu nhập) |
+~| chia khoảng | nhảy bậc ở mốc đã biết | tuổi 0–17, 18–64, 65+ |
+~| từ ngày tháng | nhịp lặp lại | thứ, tháng, ngày lễ |
+>h Worked example: hours on a clock ~ Ví dụ: giờ trên đồng hồ
+As numbers, 23 and 1 are 22 apart. Put the hour on a circle instead:
+~ Coi như số thì 23 và 1 cách nhau 22. Hãy đặt giờ lên một vòng tròn:
+$$x=\sin\frac{2\pi h}{24},\qquad y=\cos\frac{2\pi h}{24}$$
+| Pair | As numbers | On the circle |
+| 23 and 1 | 22 | **0.52** |
+| 1 and 12 | 11 | 1.98 |
+~| Cặp | Tính như số | Trên vòng tròn |
+~| 23 và 1 |  |  |
+~| 1 và 12 |  |  |
+- You need both sine and cosine. With sine alone, 1:00 and 11:00 look the same.
+~ Phải có cả sin và cos. Chỉ dùng sin thì 1 giờ và 11 giờ trông như nhau.
+>h In Python ~ Trong Python
+```
+df["per"] = df["price"] / df["people"]
+df["wknd"] = df["day"].dt.dayofweek >= 5
+df["rain_wknd"] = df["rain"] * df["wknd"]
+h = 2 * np.pi * df["hour"] / 24
+df["h_sin"], df["h_cos"] = np.sin(h), np.cos(h)
+```
+>h How many are too many? ~ Bao nhiêu là quá nhiều?
+- 10 columns have 45 products and 10 squares. Add columns because you have a reason, then let cross validation or lasso decide.
+~ 10 cột có 45 tích và 10 bình phương. Thêm cột vì có lý do, rồi để cross validation hoặc lasso quyết định.
+>trap Keep the parts beside the product. A model with rain × weekend but without rain and weekend forces strange lines.
+~ Có tích thì vẫn giữ từng phần. Mô hình có mưa × cuối tuần mà không có mưa và cuối tuần sẽ cho ra những đường kỳ lạ.
+@fig clock {o:{max:24},v:{m:24,a:1,k:23},ctl:[['k','hour',0,23,1]],eq:v=>{const k=Math.round(v.k);return R`\text{from }\gd{${k}{:}00}\text{ to }1{:}00\qquad\text{as numbers: }${Math.abs(k-1)}\qquad\text{on the circle: }\gd{${(2*Math.abs(Math.sin(Math.PI*(k-1)/24))).toFixed(2)}}`}}
+
+## c6-pipe | Put every step into one pipeline | Gói mọi bước vào một pipeline
+Fill gaps, scale, encode, then the model. As one object it can't mix up the order, and it can't leak.
+~ Điền ô trống, scale, mã hóa, rồi mô hình. Gói thành một vật thì không lẫn thứ tự, và không bị leakage.
+>h The code ~ Đoạn code
+```
+num = make_pipeline(
+    SimpleImputer(strategy="median"),
+    StandardScaler())
+cat = OneHotEncoder(handle_unknown="ignore")
+prep = make_column_transformer(
+    (num, ["hours"]), (cat, ["group"]))
+model = make_pipeline(prep, Ridge())
+model.fit(X_train, y_train)
+model.predict(X_test)
+```
+>h What happens inside? ~ Bên trong diễn ra gì?
+| Step | On `fit` | On `predict` |
+| imputer | learns the median | fills with that median |
+| scaler | learns mean and sd | uses them |
+| one-hot | learns the list of groups | 0/1 columns, unknown group: all 0 |
+| ridge | learns the coefficients | computes $\hat y$ |
+~| Bước | Khi `fit` | Khi `predict` |
+~| imputer | học trung vị | điền bằng trung vị đó |
+~| scaler | học mean và sd | dùng lại |
+~| one-hot | học danh sách các nhóm | cột 0/1, nhóm lạ: toàn 0 |
+~| ridge | học các hệ số | tính $\hat y$ |
+>h Worked example: what does the ridge see? ~ Ví dụ: ridge nhìn thấy gì?
+| hours | group | → | hours scaled | A | B | C |
+| 1 | A | | $-1.37$ | 1 | 0 | 0 |
+| missing | A | | $-0.20$ | 1 | 0 | 0 |
+| 6 | C | | $1.57$ | 0 | 0 | 1 |
+~| giờ | nhóm | → | giờ đã scale | A | B | C |
+~|  |  |  |  |  |  |  |
+~| thiếu |  |  |  |  |  |  |
+~|  |  |  |  |  |  |  |
+- Training hours: 1, 2, 3, missing, 5, 6. The gap got the median, 3.
+~ Giờ trong tập train: 1, 2, 3, thiếu, 5, 6. Chỗ trống được điền trung vị là 3.
+>h Tune through the pipeline ~ Chọn tham số ngay trong pipeline
+```
+grid = GridSearchCV(model,
+    {"ridge__alpha": [0.1, 1, 10]}, cv=5)
+grid.fit(X_train, y_train).best_params_
+```
+- Name of the step, two underscores, name of the setting. Every fold refits **all** steps, so nothing leaks.
+~ Tên bước, hai gạch dưới, tên tham số. Mỗi fold fit lại **tất cả** các bước nên không có gì bị lộ.
+>trap `StandardScaler().fit_transform(X)` before the split is the most common leak in homework. With a pipeline you never write that line.
+~ `StandardScaler().fit_transform(X)` trước khi chia là lỗi leakage hay gặp nhất trong bài tập. Có pipeline thì không bao giờ phải viết dòng đó.
+
+## c7-bv | Bias and variance from a small table | Tính bias và variance từ một bảng nhỏ
+Imagine five classmates. Each one collects their own data, fits the same kind of model, and predicts for the same student. The truth is 10.
+~ Tưởng tượng năm bạn cùng lớp. Mỗi người tự thu dữ liệu, fit cùng một loại mô hình, và dự đoán cho cùng một sinh viên. Giá trị thật là 10.
+>h Worked example ~ Ví dụ tính tay
+| | Predictions | Mean | Bias² | Var |
+| A | 8, 8.5, 7.5, 8.2, 7.8 | 8 | 4 | 0.12 |
+| B | 6, 14, 9, 12, 9 | 10 | 0 | 7.6 |
+~| | Dự đoán | Mean | Bias² | Var |
+~| A |  |  |  |  |
+~| B |  |  |  |  |
+#. Bias of A: $8-10=-2$. It's always too low, by the same amount.
+~ Bias của A: $8-10=-2$. Lúc nào cũng thấp, và thấp như nhau.
+#. Variance of B: $\frac{16+16+1+4+1}5=7.6$. Right on average, but each single one is a gamble.
+~ Variance của B: $\frac{16+16+1+4+1}5=7.6$. Trung bình thì đúng, nhưng từng lần thì hên xui.
+#. Error of A: $4+0.12=4.12$. Error of B: $0+7.6=7.6$. A is better, although it's biased.
+~ Sai số của A: $4+0.12=4.12$. Của B: $0+7.6=7.6$. A tốt hơn, dù bị lệch.
+>h Which models are which? ~ Mô hình nào thuộc loại nào?
+| High bias | High variance |
+| straight line, KNN with large $K$, small tree | high degree, KNN with $K=1$, deep tree |
+| more rows don't help | more rows help |
+| cure: a richer model, better features | cure: more data, ridge, averaging |
+~| Bias cao | Variance cao |
+~| đường thẳng, KNN với $K$ lớn, cây nhỏ | bậc cao, KNN với $K=1$, cây sâu |
+~| thêm dòng không giúp gì | thêm dòng thì tốt lên |
+~| chữa: mô hình phong phú hơn, đặc trưng tốt hơn | chữa: thêm dữ liệu, ridge, lấy trung bình |
+>v Why do the two just add up? ~ Vì sao hai phần cứ thế cộng lại?
+- Write $\hat f-f=(\hat f-\text{mean})+(\text{mean}-f)$, square it and average. The mixed term is $2\,(\text{mean}-f)$ times the average of $\hat f-\text{mean}$, and that average is 0.
+~ Viết $\hat f-f=(\hat f-\text{mean})+(\text{mean}-f)$, bình phương rồi lấy trung bình. Số hạng chéo là $2\,(\text{mean}-f)$ nhân với trung bình của $\hat f-\text{mean}$, mà trung bình đó bằng 0.
+>trap With real data you have one training set and no truth, so you can't compute either part. You see only their sum, in the cross validation error.
+~ Với dữ liệu thật bạn chỉ có một tập train và không biết giá trị thật, nên không tính riêng được phần nào. Bạn chỉ thấy tổng, qua sai số cross validation.
+@fig curve {v:{m:0},ctl:[['m','model',0,1,1,['A','B']]],o:{x:[4,16],y:[0,2],xl:'\\text{prediction}',noy:1,f:[()=>NaN],c:[0],dots:v=>{const D=[[8,8.5,7.5,8.2,7.8],[6,14,9,12,9.02]][Math.round(v.m)];return[...D.map((d,i)=>[d,.45+.22*i,0,9]),[10,1.75,2,12],[[8,10][Math.round(v.m)],.15,1,11]]}},eq:v=>v.m>.5?R`\gd{\text{truth }10}\quad\og{\text{mean }10}\qquad\text{bias}^2=0,\ \text{variance}=7.6`:R`\gd{\text{truth }10}\quad\og{\text{mean }8}\qquad\text{bias}^2=4,\ \text{variance}=0.12`}
+
+## c7-flow | Choose a model from start to finish | Chọn mô hình từ đầu tới cuối
+Homework and projects in this course follow the same path. Learn it once.
+~ Bài tập và đồ án của môn này đi cùng một con đường. Học một lần là đủ.
+>f lock away a test set ~ cất riêng tập test | baseline ~ mốc so sánh | compare models by cross validation ~ so các mô hình bằng cross validation | refit the winner on all training rows ~ fit lại mô hình thắng trên mọi dòng train | test once ~ test một lần
+>h Worked example: 442 patients, predict how a disease progresses ~ Ví dụ: 442 bệnh nhân, dự đoán diễn tiến bệnh
+| Model | RMSE, 5 folds |
+| always the mean | 78.3 |
+| KNN, $K=1$ | 76.8 ± 3.7 |
+| KNN, $K=5$ | 59.0 ± 2.3 |
+| KNN, $K=15$ | **55.9** ± 2.3 |
+| KNN, $K=60$ | 58.5 ± 1.8 |
+| ridge | **53.6** |
+~| Mô hình | RMSE, 5 fold |
+~| luôn đoán trung bình |  |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
+#. $K=1$ is as bad as no model at all: pure variance. $K=60$ is too stiff again.
+~ $K=1$ tệ ngang với không có mô hình: toàn variance. $K=60$ thì lại quá cứng.
+#. Ridge wins by a little. Refit it, open the test set: 58.6, against 71.7 for the mean.
+~ Ridge thắng một chút. Fit lại, mở tập test: 58.6, so với 71.7 của trung bình.
+#. The test error is higher than 53.6. With 89 test rows that's luck of the draw, so report it as it is.
+~ Sai số test cao hơn 53.6. Với 89 dòng test thì đó là chuyện may rủi, cứ báo cáo đúng như vậy.
+>h Read a learning curve ~ Đọc learning curve
+Plot both errors against the number of training rows.
+~ Vẽ cả hai sai số theo số dòng train.
+| You see | It means | Do |
+| both high, close together | bias | better features, richer model |
+| a wide gap | variance | more rows, more penalty |
+| the test line still falls | you're not done | collect more |
+~| Bạn thấy | Nghĩa là | Nên |
+~| cả hai cao, sát nhau | bias | đặc trưng tốt hơn, mô hình phong phú hơn |
+~| khoảng cách rộng | variance | thêm dòng, phạt mạnh hơn |
+~| đường test vẫn đang giảm | chưa xong | thu thêm dữ liệu |
+>trap Choosing the model by its test error turns the test set into a sixth fold. The number you report is then too good.
+~ Chọn mô hình theo sai số test là biến tập test thành fold thứ sáu. Con số bạn báo cáo khi đó đẹp hơn thực tế.
+@fig bars {o:{y:[0,88],b:()=>[['\\text{mean}',78.3,3,'78.3'],['K{=}1',76.8,0,'76.8'],['K{=}5',59,0,'59'],['K{=}15',55.9,2,'55.9'],['K{=}60',58.5,0,'58.5'],['\\text{ridge}',53.6,2,'53.6']],yl:'\\text{RMSE}'},eq:()=>R`\text{smaller is better, and a gap below }2\text{ can be luck}`}
+
+## c8-lev | One point can carry the whole line | Một điểm có thể kéo cả đường thẳng
+A point far out in $x$ pulls the line towards itself. Its residual then looks small, so a residual plot won't warn you.
+~ Một điểm nằm xa theo chiều $x$ kéo đường thẳng về phía nó. Khi đó phần dư của nó trông nhỏ, nên biểu đồ phần dư không cảnh báo bạn.
+$$h_i=\frac1n+\frac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2}$$
+- $h_i$ is the **leverage**: how much point $i$ decides about its own prediction. It depends only on $x$, lies between $\frac1n$ and 1, and all of them add up to $p+1$.
+~ $h_i$ là **leverage**: điểm $i$ quyết định bao nhiêu phần dự đoán của chính nó. Nó chỉ phụ thuộc vào $x$, nằm giữa $\frac1n$ và 1, và cộng tất cả lại bằng $p+1$.
+>h Worked example: hours 1 to 5 ~ Ví dụ: 1 tới 5 giờ học
+#. $\bar x=3$, $\sum(x_j-\bar x)^2=10$
+#. $h_1=\frac15+\frac4{10}=0.6$, $h_2=0.3$, $h_3=0.2$, $h_4=0.3$, $h_5=0.6$. Sum: 2 ✓
+~ $h_1=\frac15+\frac4{10}=0.6$, $h_2=0.3$, $h_3=0.2$, $h_4=0.3$, $h_5=0.6$. Tổng: 2 ✓
+#. Rule of thumb: look twice above $\frac{2(p+1)}n=0.8$.
+~ Quy tắc nhanh: trên $\frac{2(p+1)}n=0.8$ thì xem kỹ lại.
+>h Worked example: a sixth student, 10 hours, score 60 ~ Ví dụ: sinh viên thứ sáu, 10 giờ, 60 điểm
+| | Without | With |
+| slope | 6 | 0.72 |
+| leverage of the new point | | 0.84 |
+| its residual | | only $-7.5$ |
+| Cook's distance | | **9.8** |
+~| | Không có | Có |
+~| độ dốc |  |  |
+~| leverage của điểm mới |  |  |
+~| phần dư của nó |  | chỉ $-7.5$ |
+~| khoảng cách Cook |  |  |
+- **Cook's distance** puts both together: far out **and** off the pattern. Above 1 is a clear warning.
+~ **Khoảng cách Cook** gộp cả hai: vừa nằm xa **vừa** lệch khỏi quy luật. Trên 1 là cảnh báo rõ ràng.
+>h Two columns that say the same ~ Hai cột nói cùng một điều
+| VIF of a column | Meaning |
+| 1 | nothing to do with the others |
+| 5 | its standard error is $\sqrt5=2.2$ times as large as without the others |
+| above 10 | drop or combine columns |
+~| VIF của một cột | Nghĩa |
+~| 1 | không liên quan tới các cột khác |
+~| 5 | sai số chuẩn của nó lớn gấp $\sqrt5=2.2$ lần so với khi không có các cột kia |
+~| trên 10 | bỏ bớt hoặc gộp cột |
+$$\text{VIF}_j=\frac1{1-R_j^2}$$
+- $R_j^2$: predict column $j$ from the other columns. $R_j^2=0.8$ gives a VIF of 5.
+~ $R_j^2$: dự đoán cột $j$ từ các cột còn lại. $R_j^2=0.8$ cho VIF bằng 5.
+>trap High leverage isn't bad by itself. A far point that lies on the pattern makes the slope **more** certain.
+~ Leverage cao tự nó không xấu. Một điểm ở xa mà nằm đúng quy luật thì làm độ dốc **chắc chắn hơn**.
+@fig curve {v:{y:60},ctl:[['y','its score',55,110,1]],o:(()=>{const X=[1,2,3,4,5,10],Y=[52,60,61,70,77],fit=y=>{const q=[...Y,y],mx=25/6,my=q.reduce((a,b)=>a+b)/6,b=X.reduce((s,x,i)=>s+(x-mx)*(q[i]-my),0)/X.reduce((s,x)=>s+(x-mx)**2,0);return[my-b*mx,b]};return{fit,x:[0,11],y:[40,115],xl:'\\text{hours}',yl:'\\text{score}',f:[(x,v)=>{const[a,b]=fit(v.y);return a+b*x},x=>46+6*x],c:[0,3],w:[3,1.2],dots:v=>[...Y.map((y,i)=>[X[i],y,3,8]),[10,v.y,1,12]]}})(),eq:v=>{const X=[1,2,3,4,5,10],Y=[52,60,61,70,77,v.y],mx=25/6,my=Y.reduce((a,b)=>a+b)/6,S=X.reduce((s,x)=>s+(x-mx)**2,0),b=X.reduce((s,x,i)=>s+(x-mx)*(Y[i]-my),0)/S;return R`\text{slope with this point: }\bl{${n(b)}}\qquad\text{without it: }6`}}
+>g Give the sixth student a score that keeps the slope at 6.
+~ Cho sinh viên thứ sáu số điểm giữ nguyên độ dốc 6.
+>w 106, because $46+6\cdot10=106$. High leverage, but right on the pattern, so nothing moves.
+~ 106, vì $46+6\cdot10=106$. Leverage cao nhưng nằm đúng quy luật nên không gì thay đổi.
+@ok near(v.y,106,.6) ;; {y:106}

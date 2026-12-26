@@ -194,6 +194,11 @@ for w,(at,ch,t,u) in table('content/videos.list',4):
     if at not in SEC: err(w,'no such lesson',at);continue
     if not u.startswith('https://'): err(w,'bad link')
     SEC[at].setdefault('vid',[]).append([ch,t,u])
+for w,(c,ids,x) in table('content/refs.list',3):
+    for i in ids.split():
+        if i not in SEC: err(w,'no such lesson',i);continue
+        if c in SEC[i].setdefault('rf',{}): err(w,'twice',i)
+        SEC[i]['rf'][c]=x
 js='const SEC={\n'
 for id,s in SEC.items():
     d={k:v for k,v in s.items() if k not in('fig','okf','show')}

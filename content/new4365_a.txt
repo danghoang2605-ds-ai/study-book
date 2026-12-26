@@ -1,0 +1,491 @@
+// STAT 4365 (several shared with CSCI 3360), added on 26 Dec 2026 after comparing the book with the weekly plan
+## p1-note | A notebook remembers what you ran, not what you see | Notebook nhớ những gì bạn đã chạy, không phải những gì bạn thấy
+In a Jupyter notebook you run small cells. Behind them sits one Python process, the **kernel**, and it keeps every variable until you restart it.
+~ Trong Jupyter notebook bạn chạy từng ô nhỏ. Đằng sau là một tiến trình Python, gọi là **kernel**, và nó giữ mọi biến cho tới khi bạn khởi động lại.
+- The number `[7]` beside a cell is the order in which it ran. The order on the page doesn't count.
+~ Số `[7]` cạnh một ô là thứ tự chạy. Thứ tự trên trang không tính.
+>h Worked example: why is the answer 40? ~ Ví dụ: vì sao ra 40?
+| On the page | You ran it |
+| `x = 10` | first |
+| `x = x * 2` | second and third |
+| `print(x)` | last |
+~| Trên trang | Bạn đã chạy |
+~|  | đầu tiên |
+~|  | lần hai và lần ba |
+~|  | cuối cùng |
+>h The cure ~ Cách chữa
+>f Kernel: Restart and run all ~ Kernel: Restart and run all | does it still work? ~ còn chạy được không? | then others can run it too ~ vậy thì người khác cũng chạy được
+- Do this before you hand in a lab. A deleted cell may have left a variable behind that everything depends on.
+~ Làm việc này trước khi nộp lab. Có thể một ô đã xóa vẫn để lại một biến mà mọi thứ đang dựa vào.
+>h Good habits ~ Thói quen tốt
+| Do | Why |
+| all imports in the first cell | a fresh start works |
+| one step per cell | you see where it breaks |
+| a text cell above: what and why | in two weeks you'll have forgotten |
+| `rng = np.random.default_rng(1)` on top | the same random numbers every time |
+~| Nên làm | Vì sao |
+~| mọi import nằm ở ô đầu | mở mới là chạy được |
+~| mỗi ô một bước | thấy ngay hỏng ở đâu |
+~| một ô chữ ở trên: làm gì và vì sao | hai tuần sau là quên |
+~| `rng = np.random.default_rng(1)` ở đầu | lần nào cũng ra cùng số ngẫu nhiên |
+>h Keys worth learning ~ Phím tắt đáng học
+| Key | Does |
+| Shift + Enter | run the cell, go to the next |
+| Esc, then A or B | new cell above or below |
+| Esc, then M | turn it into a text cell |
+| Tab | complete a name |
+~| Phím | Làm gì |
+~| Shift + Enter | chạy ô, sang ô tiếp theo |
+~| Esc, rồi A hoặc B | thêm ô ở trên hoặc dưới |
+~| Esc, rồi M | đổi thành ô chữ |
+~| Tab | gợi ý tên |
+>trap Only the last line of a cell shows its value by itself. Everything above it needs `print()`.
+~ Chỉ dòng cuối của ô tự hiện giá trị. Các dòng trên phải dùng `print()`.
+@fig tables {o:{t:v=>{const s=Math.round(v.s),N=[['',''],['1',''],['1','2'],['1','3'],['1','3']][s],X=['?','10','20','40','40'][s];return[{title:'the page',head:['[ ]','code'],rows:[[N[0]?'['+N[0]+']':'[ ]','x = 10'],[N[1]?'['+N[1]+']':'[ ]','x = x * 2'],[s===4?'[4]':'[ ]','print(x)']],w:[5,11],hl:(i,j)=>s>0&&i===[0,0,1,1,2][s]?'g':null},{title:'the kernel',head:['name','value'],rows:[['x',X]],w:[6,7],hl:(i,j)=>j===1?'b':null}]}},v:{s:0},ctl:[['s','run',0,4,1,['start','1','2','3','4']]],eq:v=>['\\text{nothing has run yet}','\\text{cell 1: }x=10','\\text{cell 2: }x=20','\\text{cell 2 once more: }x=\\og{40}','\\text{prints }40\\text{, though the page looks like }20'][Math.round(v.s)]}
+
+## py-types | Four types, and what they do to a calculation | Bốn kiểu dữ liệu, và ảnh hưởng của chúng tới phép tính
+Every value has a type, and the type decides what `+` or `/` means.
+~ Giá trị nào cũng có kiểu, và kiểu quyết định `+` hay `/` nghĩa là gì.
+| Type | Example | Note |
+| `int` | `7` | whole, exact, as long as you like |
+| `float` | `3.5` | decimal, only about 16 digits |
+| `str` | `"7"` | text, `+` glues |
+| `bool` | `True` | counts as 1 in a sum |
+~| Kiểu | Ví dụ | Ghi chú |
+~|  |  | số nguyên, chính xác, dài bao nhiêu cũng được |
+~|  |  | số thập phân, chỉ khoảng 16 chữ số |
+~|  |  | chữ, `+` là nối lại |
+~|  |  | trong phép cộng tính là 1 |
+>h Three kinds of division ~ Ba kiểu chia
+| Write | Result | Meaning |
+| `7 / 2` | `3.5` | always a float, even `6 / 2` is `3.0` |
+| `7 // 2` | `3` | round down |
+| `7 % 2` | `1` | the remainder |
+| `-7 // 2` | `-4` | down, not towards 0 |
+| `2 ** 3` | `8` | power |
+~| Viết | Kết quả | Nghĩa |
+~|  |  | luôn là float, `6 / 2` cũng ra `3.0` |
+~|  |  | làm tròn xuống |
+~|  |  | số dư |
+~|  |  | xuống dưới, không phải về phía 0 |
+~|  |  | lũy thừa |
+>h Worked example: decimals aren't exact ~ Ví dụ: số thập phân không chính xác tuyệt đối
+```
+0.1 + 0.2 == 0.3         #> False
+0.1 + 0.2     #> 0.30000000000000004
+math.isclose(0.1 + 0.2, 0.3)      #> True
+```
+- The computer stores in base 2, and 0.1 has no finite form there, like $\frac13$ in base 10. Never compare floats with `==`.
+~ Máy lưu theo cơ số 2, và ở đó 0.1 viết mãi không hết, giống như $\frac13$ trong cơ số 10. Đừng so float bằng `==`.
+>h Change the type ~ Đổi kiểu
+| Write | Result |
+| `int("12")` | `12` |
+| `int(3.9)` | `3`, cuts off |
+| `round(3.9)` | `4` |
+| `round(2.5)` | `2`, ties go to the even number |
+| `float("12.5")` | `12.5` |
+| `int("12.5")` | `ValueError` |
+~| Viết | Kết quả |
+~|  |  |
+~|  | `3`, cắt bỏ phần sau |
+~|  |  |
+~|  | `2`, nửa thì về số chẵn |
+~|  |  |
+~|  |  |
+>trap `bool("False")` is `True`. Any text that isn't empty counts as true. The same goes for `"0"`.
+~ `bool("False")` là `True`. Chuỗi nào không rỗng cũng tính là đúng. `"0"` cũng vậy.
+@fig tables {o:{low:1,t:v=>{const E=[['7 / 2','3.5','float'],['7 // 2','3','int'],['7 % 2','1','int'],['"7" + "2"',"'72'",'str'],['"7" * 2',"'77'",'str'],['7 > 2','True','bool'],['True + True','2','int'],['"7" + 2','TypeError','']][Math.round(v.k)];return[{head:['you write','you get','type'],rows:[E],w:[12,10,6],hl:(i,j)=>j===1?(E[2]?'g':'o'):j===2&&E[2]?'b':null}]}},v:{k:0},ctl:[['k','example',0,7,1]],eq:v=>['\\text{a normal division gives a float}','\\text{rounded down}','7=2\\cdot3+\\gd1','\\text{text: glued together}','\\text{text: repeated}','\\text{a comparison gives True or False}','\\text{True counts as 1}','\\og{\\text{text and number don\'t mix: convert first}}'][Math.round(v.k)]}
+
+## py-text | Cut, clean and print text | Cắt, làm sạch và in chữ
+Text is a row of characters with positions, just like a list. Most cleaning is done with a handful of methods.
+~ Chữ là một dãy ký tự có vị trí, giống như list. Phần lớn việc làm sạch chỉ cần vài method.
+>h Positions ~ Vị trí
+| For `w = "stats"` | Result |
+| `w[0]`, `w[-1]` | `'s'`, `'s'` |
+| `w[1:4]` | `'tat'`, the end is left out |
+| `w[:3]` | `'sta'` |
+| `len(w)` | `5` |
+| `"at" in w` | `True` |
+~| Với `w = "stats"` | Kết quả |
+~|  |  |
+~|  | `'tat'`, không lấy vị trí cuối |
+~|  |  |
+~|  |  |
+~|  |  |
+>h Worked example: clean one messy entry ~ Ví dụ: làm sạch một ô lộn xộn
+```
+s = "  Latte, LARGE "
+s = s.strip().lower()   #> 'latte, large'
+parts = s.split(", ")
+#> ['latte', 'large']
+"-".join(parts)         #> 'latte-large'
+s.replace("large", "L") #> 'latte, L'
+```
+- Methods can be chained, and each one gives back a **new** text. The old one never changes, so store the result.
+~ Có thể gọi method nối nhau, và mỗi cái trả về một chuỗi **mới**. Chuỗi cũ không bao giờ đổi, nên phải lưu kết quả lại.
+>h Print numbers nicely with an f-string ~ In số cho đẹp bằng f-string
+| Write | You see |
+| `f"{14.666:.2f}"` | `14.67` |
+| `f"{0.1257:.1%}"` | `12.6%` |
+| `f"{1234567:,}"` | `1,234,567` |
+| `f"mean = {m:.1f} cups"` | `mean = 14.0 cups` |
+~| Viết | Bạn thấy |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
+- After the colon: `.2f` is two decimals, `%` percent, `,` thousands. The number itself isn't rounded, only what you see.
+~ Sau dấu hai chấm: `.2f` là hai chữ số thập phân, `%` là phần trăm, `,` là hàng nghìn. Bản thân con số không bị làm tròn, chỉ phần in ra thôi.
+>trap `s.strip()` on a line of its own does nothing. Write `s = s.strip()`.
+~ Viết `s.strip()` riêng một dòng thì không có tác dụng gì. Phải viết `s = s.strip()`.
+@fig tables {o:{low:1,t:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b)),W=[...'stats'];return[{title:'w = "stats"',head:W.map((_,i)=>i),rows:[W,W.map((_,i)=>'−'+(5-i))],w:Array(5).fill(6),hl:(i,j)=>i===0&&j>=a&&j<b?'g':null,dim:(i,j)=>i===1}]}},v:{a:1,b:4},ctl:[['a','from',0,5,1],['b','to',0,5,1]],eq:v=>{const a=Math.min(Math.round(v.a),Math.round(v.b)),b=Math.max(Math.round(v.a),Math.round(v.b));return `\\texttt{w[${a}:${b}]}=\\gd{\\texttt{'${'stats'.slice(a,b)}'}}\\qquad${b}-${a}=${b-a}\\text{ characters}`}}
+
+## p1-kinds | What kind of column is it? | Cột này thuộc loại nào?
+Before you compute anything, ask what the values in a column stand for. That decides which numbers and which charts make sense.
+~ Trước khi tính gì, hãy hỏi các giá trị trong cột đại diện cho cái gì. Điều đó quyết định con số nào và biểu đồ nào có nghĩa.
+>q Do differences between values mean something? ~ Hiệu của hai giá trị có nghĩa gì không? | yes ~ có :: **numeric**: cups, height, price ~ **số (numeric)**: số ly, chiều cao, giá | no, but there's an order ~ không, nhưng có thứ tự :: **ordinal**: small, medium, large ~ **thứ bậc (ordinal)**: nhỏ, vừa, lớn | no order either ~ cũng không có thứ tự :: **nominal**: color, stand, zip code ~ **định danh (nominal)**: màu, quầy, mã bưu chính
+| Kind | You may | Chart |
+| numeric | mean, sd, correlation | histogram, scatter |
+| ordinal | counts, median, order | bars in order |
+| nominal | counts, most common value | sorted bars |
+~| Loại | Được phép | Biểu đồ |
+~| numeric | mean, sd, correlation | histogram, scatter |
+~| ordinal | đếm, trung vị, thứ tự | cột theo đúng thứ tự |
+~| nominal | đếm, giá trị hay gặp nhất | cột xếp theo độ cao |
+>h Numeric comes in two sorts ~ Numeric có hai kiểu
+- **Discrete**: counted, like cups or children. **Continuous**: measured, like weight. A weight is always rounded.
+~ **Rời rạc (discrete)**: đếm được, như số ly, số con. **Liên tục (continuous)**: đo được, như cân nặng. Cân nặng lúc nào cũng đã làm tròn.
+>h Worked example: a survey with five columns ~ Ví dụ: khảo sát có năm cột
+| Column | Looks like | Is |
+| `student_id` | 81042 | nominal, a name made of digits |
+| `year` | 1, 2, 3, 4 | ordinal |
+| `rating` | 1 to 5 stars | ordinal, though many take the mean |
+| `sleep` | 6.5 | numeric, continuous |
+| `coffee` | 0, 1, 2 | numeric, discrete |
+~| Cột | Trông như | Thật ra là |
+~|  |  | nominal, một cái tên viết bằng chữ số |
+~|  |  | ordinal |
+~|  | 1 tới 5 sao | ordinal, dù nhiều người vẫn lấy mean |
+~|  |  | numeric, liên tục |
+~|  |  | numeric, rời rạc |
+>h “Variable” has two meanings ~ “Variable” có hai nghĩa
+- In Python: a name for a value. In statistics: a column, something that differs from row to row.
+~ Trong Python: tên của một giá trị. Trong thống kê: một cột, thứ thay đổi từ dòng này sang dòng khác.
+>trap pandas calls a zip code `int64` and happily averages it. The type in the computer isn't the kind of data.
+~ pandas coi mã bưu chính là `int64` và vui vẻ tính trung bình. Kiểu trong máy không phải là loại dữ liệu.
+
+## py-trace | Read code on paper: be the computer | Đọc code trên giấy: làm thay máy tính
+On a test there's no Run button. Draw a table with one column per variable and go line by line.
+~ Khi thi không có nút Run. Kẻ một bảng, mỗi biến một cột, và đi từng dòng.
+#. Write only what the current line changes.
+~ Chỉ ghi những gì dòng hiện tại làm thay đổi.
+#. At a loop, write a new row each time round.
+~ Gặp vòng lặp thì mỗi vòng ghi một dòng mới.
+#. At a function call, start a small new table for it. Keep only the returned value.
+~ Gặp lời gọi hàm thì kẻ một bảng nhỏ mới cho nó. Chỉ giữ lại giá trị trả về.
+>h Worked example: what's printed? ~ Ví dụ: in ra gì?
+```
+n = 0
+for i in range(3):
+    for j in range(i):
+        n += 1
+print(n)
+```
+| `i` | `j` runs through | `n` after |
+| 0 | nothing | 0 |
+| 1 | 0 | 1 |
+| 2 | 0, 1 | 3 |
+~| `i` | `j` chạy qua | `n` sau đó |
+~|  | không có gì |  |
+~|  |  |  |
+~|  |  |  |
+- Prints `3`.
+~ In ra `3`.
+>h Favorite traps on tests ~ Những bẫy hay ra thi
+| Code | Result | Watch out |
+| `range(1, 5)` | 1, 2, 3, 4 | 5 is out |
+| `y = x; x.append(9)` | `y` changes too | one list, two names |
+| `y = y + [4]` | a new list | `x` stays |
+| `[1, 2] * 2` | `[1, 2, 1, 2]` | repeats, no math |
+| `print(f(1))` where `f` only prints | also prints `None` | no `return` |
+| `if x > 2: … elif x > 1: …` | only the first match | order matters |
+~| Code | Kết quả | Để ý |
+~|  |  | không có 5 |
+~|  | `y` cũng đổi | một list, hai tên |
+~|  | một list mới | `x` giữ nguyên |
+~|  |  | lặp lại, không tính toán |
+~| `print(f(1))` mà `f` chỉ có print | in thêm `None` | thiếu `return` |
+~|  | chỉ nhánh đúng đầu tiên | thứ tự quan trọng |
+>h Writing code by hand ~ Viết code bằng tay
+- Start with the comments: `# read`, `# keep dry days`, `# mean per stand`. Then fill in one line for each.
+~ Bắt đầu bằng các dòng ghi chú: `# read`, `# keep dry days`, `# mean per stand`. Rồi điền mỗi ghi chú một dòng code.
+- Run it in your head on a tiny case with 2 or 3 values.
+~ Chạy thử trong đầu với một trường hợp nhỏ, 2 hay 3 giá trị.
+>trap Don't guess the output from what the code is **meant** to do. Do exactly what each line says.
+~ Đừng đoán kết quả từ việc code **định** làm gì. Hãy làm đúng từng dòng viết.
+@fig trace {o:{code:['x = [1, 2, 3]','y = x','y = y + [4]','x.append(9)','print(x, y)'],st:[[0,{x:'[1, 2, 3]'},'one list'],[1,{x:'[1, 2, 3]',y:'[1, 2, 3]'},'a second name for the same list'],[2,{x:'[1, 2, 3]',y:'[1, 2, 3, 4]'},'+ builds a new list, y moves there'],[3,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'append changes the list of x'],[4,{x:'[1, 2, 3, 9]',y:'[1, 2, 3, 4]'},'two different lists']]}}
+
+## p2-scope | Names inside a function stay inside | Tên bên trong hàm ở lại bên trong
+A function call opens its own little room for names. When it returns, the room is gone. Which names exist where is called **scope**.
+~ Mỗi lần gọi hàm là mở một căn phòng nhỏ riêng cho các tên. Khi hàm trả về, căn phòng biến mất. Tên nào tồn tại ở đâu gọi là **scope**.
+>h Worked example: which total? ~ Ví dụ: total nào?
+```
+total = 0
+def add(x):
+    total = 5
+    return total + x
+print(add(1), total)    #> 6 0
+```
+- Inside, `total = 5` makes a **local** name. The `total` outside is never touched.
+~ Bên trong, `total = 5` tạo một tên **cục bộ (local)**. `total` bên ngoài không hề bị đụng tới.
+>h The rules ~ Các quy tắc
+| In the function | What happens |
+| only read a name from outside | allowed, but hard to follow |
+| assign to it with `=` | it becomes local |
+| change a list with `.append` | the list **outside** changes |
+~| Trong hàm | Chuyện gì xảy ra |
+~| chỉ đọc một tên ở ngoài | được, nhưng khó theo dõi |
+~| gán bằng `=` | nó thành local |
+~| sửa list bằng `.append` | list **bên ngoài** cũng đổi |
+>h Parameters ~ Tham số
+```
+def price(cups, each=3.5, tax=0):
+    return cups * each * (1 + tax)
+price(2)                #> 7.0
+price(2, tax=0.1)       #> 7.7
+price(each=4, cups=2)   #> 8
+```
+- By position: in order. By name: any order. Those with a default come last.
+~ Theo vị trí: đúng thứ tự. Theo tên: thứ tự nào cũng được. Tham số có mặc định đứng sau.
+- `return a, b` gives back two values: `lo, hi = min_max(x)`.
+~ `return a, b` trả về hai giá trị: `lo, hi = min_max(x)`.
+>h Good functions ~ Hàm tốt
+- Everything it needs comes in through the brackets, the result goes out with `return`, nothing else changes. Then you can test it alone.
+~ Mọi thứ nó cần đi vào qua dấu ngoặc, kết quả đi ra bằng `return`, không đổi gì khác. Như vậy mới thử riêng được.
+>trap `print(n)` followed by `n = 1` in the same function crashes with `UnboundLocalError`. Because of the `=`, `n` is local everywhere in that function, also on the line before.
+~ `print(n)` rồi `n = 1` trong cùng một hàm sẽ báo `UnboundLocalError`. Vì có dấu `=`, `n` là local trong cả hàm, kể cả dòng phía trước.
+@fig trace {o:{code:['total = 0','def add(x):','    total = 5','    return total + x','r = add(1)','print(r, total)'],st:[[0,{total:0},'outside'],[4,{total:0},'the call starts, a new room opens'],[2,{'x (inside)':1,'total (inside)':5,total:0},'a local name'],[3,{'x (inside)':1,'total (inside)':5,total:0},'returns 6'],[4,{r:6,total:0},'the room is gone, only 6 comes out'],[5,{r:6,total:0},'total is still 0']]}}
+
+## p2-net | Relations and networks: who's connected? | Quan hệ và mạng lưới: ai nối với ai?
+A function gives one output per input. “Is a friend of” doesn't: one person can have many friends. That's a **relation**, and you draw it as a network.
+~ Hàm cho mỗi đầu vào một đầu ra. “Là bạn của” thì không: một người có nhiều bạn. Đó là một **quan hệ**, và ta vẽ nó thành mạng lưới.
+| In a program | Looks like |
+| list of pairs | `[("Ana","Ben"), ("Ana","Chi"), …]` |
+| dictionary of neighbors | `{"Ana": {"Ben","Chi"}, …}` |
+| table | 1 where two are connected |
+~| Trong chương trình | Trông như |
+~| danh sách các cặp |  |
+~| dictionary các hàng xóm |  |
+~| bảng | số 1 ở chỗ hai người nối nhau |
+>h Worked example: from pairs to neighbors ~ Ví dụ: từ các cặp tới hàng xóm
+```
+pairs = [("Ana", "Ben"), ("Ana", "Chi"),
+         ("Ben", "Chi"), ("Chi", "Dan")]
+nb = {}
+for a, b in pairs:
+    nb.setdefault(a, set()).add(b)
+    nb.setdefault(b, set()).add(a)
+{p: len(s) for p, s in nb.items()}
+#> {'Ana': 2, 'Ben': 2,
+#>  'Chi': 3, 'Dan': 1}
+```
+- Friendship goes both ways, so each pair is stored twice. For “follows” you'd store it once.
+~ Tình bạn đi cả hai chiều nên mỗi cặp lưu hai lần. Với “theo dõi” thì chỉ lưu một lần.
+>h Questions a network answers ~ Mạng lưới trả lời được gì
+| Question | Compute |
+| who knows the most people? | **degree**, the number of neighbors |
+| common friends of Ana and Ben | `nb["Ana"] & nb["Ben"]` |
+| who might Dan get to know? | neighbors of his neighbors |
+| how full is the network? | edges divided by $\frac{n(n-1)}2$ |
+~| Câu hỏi | Cách tính |
+~| ai quen nhiều người nhất? | **bậc (degree)**, số hàng xóm |
+~| bạn chung của Ana và Ben |  |
+~| Dan có thể quen thêm ai? | hàng xóm của hàng xóm |
+~| mạng lưới dày cỡ nào? | số cạnh chia cho $\frac{n(n-1)}2$ |
+- Here 4 of 6 possible edges exist: density 0.67. All degrees add up to $2\cdot4=8$ ✓
+~ Ở đây có 4 trong 6 cạnh có thể: mật độ 0.67. Tổng các bậc là $2\cdot4=8$ ✓
+>trap Is it one-way or both ways? Decide that before you store anything. It changes every count.
+~ Một chiều hay hai chiều? Quyết định trước khi lưu. Nó làm đổi mọi con số đếm.
+@fig graph {o:{mode:'pick',n:{Ana:[-2.6,1.4],Ben:[-2.6,-1.4],Chi:[0,0],Dan:[2.8,0]},e:[['Ana','Ben'],['Ana','Chi'],['Ben','Chi'],['Chi','Dan']]},v:{i:2}}
+
+## p3-sets | Sets: compare two groups in one line | Set: so hai nhóm trong một dòng
+A `set` keeps every value once, without order. It's made for questions like “who is in both lists?”.
+~ `set` giữ mỗi giá trị một lần, không thứ tự. Nó sinh ra cho những câu hỏi như “ai có trong cả hai danh sách?”.
+>h Worked example: Monday and Tuesday orders ~ Ví dụ: đơn thứ Hai và thứ Ba
+```
+mon = {"tea", "latte", "mocha"}
+tue = {"latte", "juice"}
+```
+| Write | In words | Result |
+| `mon & tue` | on both days | latte |
+| `mon.union(tue)` | on at least one day | tea, latte, mocha, juice |
+| `mon - tue` | only on Monday | tea, mocha |
+| `mon ^ tue` | on exactly one day | tea, mocha, juice |
+~| Viết | Bằng lời | Kết quả |
+~|  | cả hai ngày |  |
+~|  | ít nhất một ngày |  |
+~|  | chỉ thứ Hai |  |
+~|  | đúng một ngày |  |
+>h All combinations: the product ~ Mọi tổ hợp: tích Descartes
+```
+from itertools import product
+list(product(["S", "L"], ["tea", "mocha"]))
+#> [('S', 'tea'), ('S', 'mocha'),
+#>  ('L', 'tea'), ('L', 'mocha')]
+```
+- 2 sizes times 2 drinks are 4 pairs. That's the list of all runs in an experiment too.
+~ 2 cỡ nhân 2 loại là 4 cặp. Đó cũng là danh sách mọi lần chạy của một thí nghiệm.
+>h Everyday uses ~ Dùng hằng ngày
+| Task | Code |
+| how many different values? | `len(set(x))` |
+| do two tables have the same ids? | `set(a.id) == set(b.id)` |
+| ids that will be lost in a merge | `set(a.id) - set(b.id)` |
+~| Việc | Code |
+~| có bao nhiêu giá trị khác nhau? |  |
+~| hai bảng có cùng id không? |  |
+~| id nào sẽ mất khi merge |  |
+>trap `{}` is an empty **dictionary**. An empty set is `set()`. And `mon - tue` isn't `tue - mon`.
+~ `{}` là **dictionary** rỗng. Set rỗng là `set()`. Và `mon - tue` khác `tue - mon`.
+@fig venn {o:{k:2,e:[['\\text{both days: latte}',(a,b)=>a&&b],['\\text{at least one day: all four}',(a,b)=>a||b],['\\text{only Monday: tea, mocha}',(a,b)=>a&&!b],['\\text{exactly one day: tea, mocha, juice}',(a,b)=>a!==b]]}}
+
+## pd-new | New columns: whole columns at once | Cột mới: tính cả cột một lần
+You never need a loop over the rows. Write the formula once, with column names in it.
+~ Không cần vòng lặp qua các dòng. Viết công thức một lần, với tên cột ở trong.
+| You want | Code |
+| money | `df["cups"] * 3.5` |
+| yes or no | `np.where(df["cups"] >= 14, "yes", "no")` |
+| classes from a number | `pd.cut(df["age"], [0, 18, 65, 120])` |
+| translate values | `df["stand"].map({"A": "Broad"})` |
+| place in the order | `df["cups"].rank()` |
+| change since yesterday | `df["cups"].diff()` |
+| running total | `df["cups"].cumsum()` |
+~| Bạn muốn | Code |
+~| số tiền |  |
+~| có hay không |  |
+~| chia lớp từ một con số |  |
+~| đổi giá trị |  |
+~| thứ hạng |  |
+~| thay đổi so với hôm qua |  |
+~| tổng cộng dồn |  |
+>h Two columns, two tables: matched by label ~ Hai cột, hai bảng: ghép theo nhãn
+```
+a = pd.Series([1, 2, 3])
+b = pd.Series([10, 20, 30], index=[1, 2, 3])
+a + b
+#> 0     NaN
+#> 1    12.0
+#> 2    23.0
+#> 3     NaN
+```
+- Label 0 is only in `a`, label 3 only in `b`. No partner gives `NaN`, and the whole column turns into floats.
+~ Nhãn 0 chỉ có trong `a`, nhãn 3 chỉ có trong `b`. Không có cặp thì ra `NaN`, và cả cột biến thành float.
+>h When you really need your own rule ~ Khi thật sự cần quy tắc riêng
+```
+def price(r):
+    return r["cups"] * (4 if r["rain"] else 3)
+df["money"] = df.apply(price, axis=1)
+```
+- `axis=1` hands over one row at a time. Easy to read, but about 100 times slower than whole columns.
+~ `axis=1` đưa vào từng dòng một. Dễ đọc, nhưng chậm hơn tính cả cột khoảng 100 lần.
+>trap `np.where` treats `NaN >= 14` as False, so a missing day becomes “no”. Look after the gaps first.
+~ `np.where` coi `NaN >= 14` là False, nên ngày thiếu dữ liệu thành “no”. Xử lý ô trống trước đã.
+@fig tables {o:{t:v=>{const c=[12,15,9,20,14],k=Math.round(v.k),N=['money','busy','rank','diff','sum'][k],C=[[42,52.5,31.5,70,49],['no','yes','no','yes','yes'],[2,4,1,5,3],['NaN',3,'−6',11,'−6'],[12,27,36,56,70]][k];return[{head:['day','cups',N],rows:c.map((x,i)=>[['Mon','Tue','Wed','Thu','Fri'][i],x,C[i]]),w:[6,7,8],hl:(i,j)=>j===2?(C[i]==='NaN'?'x':'g'):null}]}},v:{k:0},ctl:[['k','column',0,4,1,['money','busy','rank','diff','sum']]],eq:v=>['\\text{cups}\\times3.5','\\text{cups}\\ge14\\text{ ?}','1=\\text{smallest}','\\text{today}-\\text{yesterday, the first day has none}','\\text{everything so far}'][Math.round(v.k)]}
+
+## t-count | Which words does a text use most? | Văn bản dùng từ nào nhiều nhất?
+Count the words, divide by the length, and compare. That's half of text analytics.
+~ Đếm từ, chia cho độ dài, rồi so sánh. Đó là một nửa của phân tích văn bản.
+>h Worked example ~ Ví dụ tính tay
+“Great latte. Great staff, but the latte was cold. The cold brew was great.”
+~ “Great latte. Great staff, but the latte was cold. The cold brew was great.”
+| Word | Count | Rate |
+| great | 3 | $3/14=0.21$ |
+| latte, the, was, cold | 2 each | 0.14 |
+| staff, but, brew | 1 each | 0.07 |
+~| Từ | Đếm | Tỉ lệ |
+~|  |  |  |
+~|  | mỗi từ 2 |  |
+~|  | mỗi từ 1 |  |
+- 14 words, 8 different ones. Different divided by all, $8/14=0.57$, tells you how varied the text is. It falls for long texts, so compare texts of similar length.
+~ 14 từ, 8 từ khác nhau. Lấy số từ khác nhau chia tổng, $8/14=0.57$, cho biết văn bản đa dạng cỡ nào. Văn bản càng dài thì số này càng giảm, nên chỉ so các văn bản dài gần bằng nhau.
+>h Words or word pairs? ~ Từng từ hay từng cặp từ?
+```
+w = re.findall(r"[a-z']+", text.lower())
+Counter(w).most_common(1)
+#> [('great', 3)]
+Counter(zip(w, w[1:])).most_common(1)
+#> [(('great', 'latte'), 1)]
+```
+- Pairs keep some of the order: “cold brew” is a drink, “cold latte” is a complaint.
+~ Cặp từ giữ được phần nào thứ tự: “cold brew” là một món, còn “cold latte” là lời phàn nàn.
+>h Numbers for each text ~ Mỗi văn bản thành vài con số
+| Feature | Code |
+| length in words | `s.str.split().str.len()` |
+| length in characters | `s.str.len()` |
+| exclamation marks | `s.str.count("!")` |
+| mentions “cold” | `s.str.contains(r"\bcold\b")` |
+~| Đặc trưng | Code |
+~| độ dài tính bằng từ |  |
+~| độ dài tính bằng ký tự |  |
+~| số dấu chấm than |  |
+~| có nhắc “cold” |  |
+- Now the texts are a table, and groups can be compared: do 1-star reviews use more exclamation marks?
+~ Giờ văn bản đã thành bảng, và so được các nhóm: đánh giá 1 sao có nhiều dấu chấm than hơn không?
+>h Word clouds ~ Word cloud
+- They look nice, but size is hard to compare, long words look more important, and positions mean nothing. A bar chart of the top 10 says more.
+~ Nhìn đẹp, nhưng khó so độ lớn, từ dài trông quan trọng hơn, còn vị trí thì chẳng có nghĩa gì. Biểu đồ cột cho 10 từ đầu nói được nhiều hơn.
+>trap In most languages a few words make up most of the text. The top of the list is always “the, and, a”. Drop stop words before you call a word typical.
+~ Ngôn ngữ nào cũng có vài từ chiếm phần lớn văn bản. Đầu danh sách luôn là “the, and, a”. Bỏ stop words trước rồi hẵng nói từ nào là đặc trưng.
+@fig bars {o:{y:[0,3.6],b:v=>(v.s>.5?[['great',3],['latte',2],['cold',2],['staff',1],['brew',1]]:[['great',3],['latte',2],['the',2],['was',2],['cold',2],['staff',1],['but',1],['brew',1]]).map((q,i)=>['\\text{'+q[0]+'}',q[1],i?0:2,String(q[1])]),yl:'\\text{count}'},v:{s:0},ctl:[['s','stop words',0,1,1,['keep','drop']]],eq:v=>v.s>.5?R`\text{9 of 14 words are left}`:R`14\text{ words, }8\text{ different}`}
+
+## t-regex2 | Take out, replace, and use it on a whole column | Lấy ra, thay thế, và dùng cho cả cột
+Finding is only the start. With **groups**, the round brackets, you take pieces out and put them back in another order.
+~ Tìm mới là bước đầu. Với **nhóm (group)**, tức dấu ngoặc tròn, bạn lấy từng mảnh ra rồi ghép lại theo thứ tự khác.
+| Function | Gives |
+| `re.search(p, s)` | the first match, or `None` |
+| `re.findall(p, s)` | a list of all |
+| `re.sub(p, new, s)` | the text with replacements |
+| `re.split(p, s)` | the pieces between matches |
+~| Hàm | Cho ra |
+~|  | chỗ khớp đầu tiên, hoặc `None` |
+~|  | danh sách tất cả |
+~|  | chuỗi đã thay |
+~|  | các mảnh giữa những chỗ khớp |
+>h Worked example: turn the date around ~ Ví dụ: đảo ngày tháng
+```
+p = r"(\d+)/(\d+)/(\d+)"
+re.sub(p, r"\3-\1-\2", "Paid 01/11/2027")
+#> 'Paid 2027-01-11'
+```
+- `\1`, `\2`, `\3` are the three groups, counted by their opening bracket.
+~ `\1`, `\2`, `\3` là ba nhóm, đếm theo dấu ngoặc mở.
+>h On a column in pandas ~ Trên một cột trong pandas
+For `"Room A-12"`, `"room B-7"`, `"kitchen"`:
+~ Với `"Room A-12"`, `"room B-7"`, `"kitchen"`:
+| Code | Result |
+| `s.str.contains("room", case=False)` | True, True, False |
+| `s.str.extract(r"([A-Z])-(\d+)")` | A 12, B 7, NaN |
+| `s.str.replace(r"-\d+", "", regex=True)` | Room A, room B, kitchen |
+~| Code | Kết quả |
+~|  |  |
+~|  |  |
+~|  |  |
+- `extract` makes one column per group, and `NaN` where nothing fits. Count those before you go on.
+~ `extract` tạo mỗi nhóm một cột, và `NaN` ở chỗ không khớp. Đếm chúng trước khi đi tiếp.
+>h Patterns to know by heart ~ Các mẫu nên thuộc
+| Pattern | Finds |
+| `\s+` | one or more spaces, tabs, line breaks |
+| `^…$` | the whole text, from start to end |
+| `\bcold\b` | the word cold, not “coldest” |
+| `#(\w+)` | hashtags, without the # |
+| `cats?` | cat or cats |
+| `gr[ae]y` | gray or grey |
+~| Mẫu | Tìm |
+~|  | một hay nhiều dấu cách, tab, xuống dòng |
+~|  | cả chuỗi, từ đầu tới cuối |
+~|  | từ cold, không phải “coldest” |
+~|  | hashtag, không kèm # |
+~|  | cat hoặc cats |
+~|  | gray hoặc grey |
+>trap `re.search` gives `None` if nothing matches, and `None.group()` crashes. Check first: `if m:`.
+~ `re.search` trả về `None` nếu không khớp, và `None.group()` sẽ báo lỗi. Kiểm tra trước: `if m:`.
+@fig tables {o:{low:1,t:v=>{const k=Math.round(v.k),P=['Paid ','01','/','11','/','2027'],G=[0,1,0,2,0,3];return[{title:'text',head:P.map((_,i)=>G[i]?'group '+G[i]:''),rows:[P],w:[6,7.6,3,7.6,3,7.6],hl:(i,j)=>k>=1&&G[j]?['','b','g','o'][G[j]]:null},...(k>1?[{title:'result',nohead:1,head:['','','','','',''],rows:[['Paid ','2027','-','01','-','11']],w:[6,7.6,3,7.6,3,7.6],hl:(i,j)=>[null,'o',null,'b',null,'g'][j]}]:[])]}},v:{k:0},ctl:[['k','step',0,2,1,['text','groups','replace']]],eq:v=>['\\texttt{(\\char`\\\\d+)/(\\char`\\\\d+)/(\\char`\\\\d+)}','\\text{each pair of brackets keeps one piece}','\\text{new order: }3\\text{-}1\\text{-}2'][Math.round(v.k)]}

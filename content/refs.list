@@ -1,0 +1,87 @@
+// course | lessons | where to read it in the course book
+csci2610 | d1-if | Rosen 1.1
+csci2610 | d1-demorgan | Rosen 1.3, 1.4
+csci2610 | d1-laws | Rosen 1.3
+csci2610 | d1-forms | Rosen 1.2, 1.3
+csci2610 | d1-min | Rosen 12.4
+csci2610 | d1-quant | Rosen 1.4
+csci2610 | d1-nest | Rosen 1.5
+csci2610 | d1-infer | Rosen 1.6
+csci2610 | d1-proofs d1-write d1-contra | Rosen 1.7
+csci2610 | d1-more | Rosen 1.8
+csci2610 | d2-sets | Rosen 2.1, 2.2
+csci2610 | d2-power | Rosen 2.1
+csci2610 | d2-ident | Rosen 2.2
+csci2610 | d2-func d2-comp d2-floor | Rosen 2.3
+csci2610 | d2-seq d2-sums d2-tele | Rosen 2.4
+csci2610 | d2-count | Rosen 2.5
+csci2610 | d3-sort d3-binary d3-halt | Rosen 3.1
+csci2610 | d3-bigo | Rosen 3.2
+csci2610 | d3-ladder | Rosen 3.2, 3.3
+csci2610 | d4-div d4-mod | Rosen 4.1
+csci2610 | d4-base d4-pow | Rosen 4.2
+csci2610 | d4-bit | Rosen 1.1, 4.2
+csci2610 | d4-prime d4-euclid | Rosen 4.3
+csci2610 | d4-crt | Rosen 4.4
+csci2610 | d4-fermat | Rosen 4.4, 4.6
+csci2610 | d4-app | Rosen 4.5, 4.6
+csci2610 | d5-idea d5-kinds d5-full | Rosen 5.1
+csci2610 | d5-strong | Rosen 5.2
+csci2610 | d5-def | Rosen 5.3
+csci2610 | d5-rec | Rosen 5.3, 5.4
+csci2610 | d5-prog | Rosen 5.4, 5.5
+csci2610 | d6-basic | Rosen 6.1
+csci2610 | d6-pigeon | Rosen 6.2
+csci2610 | d6-seat | Rosen 6.3
+csci2610 | d6-binom d6-story | Rosen 6.4
+csci2610 | d6-letters d6-stars | Rosen 6.5
+csci2610 | d7-laplace | Rosen 7.1
+csci2610 | d7-cond d7-binom d7-rv | Rosen 7.2
+csci2610 | d7-bayes | Rosen 7.3
+csci2610 | d7-expect d7-var | Rosen 7.4
+csci2610 | d8-rec | Rosen 8.1, 8.2
+csci2610 | d8-nonh | Rosen 8.2
+csci2610 | d8-master | Rosen 8.3
+csci2610 | d8-gen | Rosen 8.4
+csci2610 | d8-ie | Rosen 8.5
+csci2610 | d8-onto | Rosen 8.6
+csci2610 | d9-props | Rosen 9.1, 9.3
+csci2610 | d9-comb | Rosen 9.1, 9.3
+csci2610 | d9-closure | Rosen 9.4
+csci2610 | d9-equiv | Rosen 9.5
+csci2610 | d9-order | Rosen 9.6
+csci2610 | d10-deg d10-special | Rosen 10.2
+csci2610 | d10-iso | Rosen 10.3, 10.4
+csci2610 | d10-euler | Rosen 10.5
+csci2610 | d10-dij | Rosen 10.6
+csci2610 | d10-color | Rosen 10.8
+math3300 | m1-lines | Understanding Linear Algebra 1.1
+math3300 | m1-elim | Understanding Linear Algebra 1.2
+math3300 | m1-free | Understanding Linear Algebra 1.2, 1.4
+math3300 | m1-pivots | Understanding Linear Algebra 1.4
+math3300 | m1-lu m1-round | Understanding Linear Algebra 5.1
+math3300 | la-mix | Understanding Linear Algebra 2.1, 2.3
+math3300 | m2-reach | Understanding Linear Algebra 2.3
+math3300 | la-collapse m2-test la-toomany | Understanding Linear Algebra 2.4
+math3300 | m2-sub la-sheet la-offsheet m5-null m5-one | Understanding Linear Algebra 3.5
+math3300 | m2-basis m9-coords m9-between | Understanding Linear Algebra 3.2
+math3300 | m2-perp la-gram | Understanding Linear Algebra 6.2
+math3300 | m5-four | Understanding Linear Algebra 3.5, 6.2
+math3300 | la-sum | Understanding Linear Algebra 2.1
+math3300 | la-dot la-pyth m3-plane | Understanding Linear Algebra 6.1
+math3300 | la-rows la-mult | Understanding Linear Algebra 2.2
+math3300 | la-warp m3-map | Understanding Linear Algebra 2.5
+math3300 | m3-gallery m10-homog m10-3d | Understanding Linear Algebra 2.6
+math3300 | la-inv m4-gj m4-imt | Understanding Linear Algebra 3.1
+math3300 | la-det m6-cofactor m6-rowops m6-vol | Understanding Linear Algebra 3.4
+math3300 | m7-eig | Understanding Linear Algebra 4.1
+math3300 | m7-find | Understanding Linear Algebra 4.2
+math3300 | m7-diag m7-fail m7-three m9-similar | Understanding Linear Algebra 4.3
+math3300 | m7-long | Understanding Linear Algebra 4.4
+math3300 | m7-sym | Understanding Linear Algebra 7.1
+math3300 | m7-svd m7-svdhand | Understanding Linear Algebra 7.4
+math3300 | la-projline m8-ortho la-projsheet m8-pmat | Understanding Linear Algebra 6.3
+math3300 | m8-gs m8-qr | Understanding Linear Algebra 6.4
+math3300 | la-normaleq m8-fit | Understanding Linear Algebra 6.5
+math3300 | m10-markov m10-page | Understanding Linear Algebra 4.5
+math3300 | ml-pca | Understanding Linear Algebra 7.3

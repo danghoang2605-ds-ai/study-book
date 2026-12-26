@@ -1,0 +1,120 @@
+# m1-round
+? Which row does partial pivoting bring to the top of $\begin{bmatrix}2&1\\-5&3\end{bmatrix}$? ~ Partial pivoting đưa dòng nào lên đầu của $\begin{bmatrix}2&1\\-5&3\end{bmatrix}$?
++ Row 2, multiplier $-0.4$ ~ Dòng 2, hệ số nhân $-0.4$ :: $|-5|>|2|$. Then $2/(-5)=-0.4$. ~ $|-5|>|2|$. Khi đó $2/(-5)=-0.4$.
+- Row 1, multiplier $-2.5$ ~ Dòng 1, hệ số nhân $-2.5$ :: That multiplier is larger than 1 in size, and so is the error. ~ Hệ số nhân này lớn hơn 1 về độ lớn, sai số cũng vậy.
+- Row 1, because $2>-5$ ~ Dòng 1, vì $2>-5$ :: Compare absolute values, not signs. ~ So trị tuyệt đối chứ không so dấu.
+? Two lines are almost parallel. You change $\mathbf b$ a little. What happens? ~ Hai đường gần như song song. Bạn đổi $\mathbf b$ một chút. Chuyện gì xảy ra?
++ The solution can move a lot ~ Nghiệm có thể chạy đi rất xa :: The crossing point slides along both lines. That's the problem, not the method. ~ Giao điểm trượt dọc theo hai đường. Lỗi ở bài toán, không phải ở phương pháp.
+- The solution moves just as little ~ Nghiệm cũng chỉ đổi chút ít :: True for lines that cross at a wide angle. ~ Đúng khi hai đường cắt nhau ở góc rộng.
+- Pivoting repairs it ~ Pivoting sửa được :: It stops extra rounding errors. It can't make the lines less parallel. ~ Nó chặn sai số làm tròn thêm vào. Nó không làm hai đường bớt song song.
+
+# m2-reach
+? You reduce $[A\,|\,\mathbf b]$ and the last row is $[0\ 0\ |\ b_3-2b_1]$. Which $\mathbf b$ is reachable? ~ Bạn khử $[A\,|\,\mathbf b]$, dòng cuối là $[0\ 0\ |\ b_3-2b_1]$. $\mathbf b$ nào tới được?
++ $(3,0,6)$ :: $6-2\cdot3=0$. $b_2$ is free to be anything. ~ $6-2\cdot3=0$. $b_2$ là gì cũng được.
+- $(6,0,3)$ :: $3-12\ne0$. ~ = 
+- $(1,1,1)$ :: $1-2\ne0$. ~ = 
+? Three vectors in $\mathbb R^4$. Can they span $\mathbb R^4$? ~ Ba vector trong $\mathbb R^4$. Chúng có sinh ra $\mathbb R^4$ không?
++ Never: at most 3 pivots for 4 rows ~ Không bao giờ: nhiều nhất 3 pivot cho 4 dòng :: One row stays without a pivot, so some $\mathbf b$ is out of reach. ~ Có một dòng không có pivot nên có $\mathbf b$ không tới được.
+- Yes, if they're independent ~ Có, nếu chúng độc lập :: Then they span a 3-dimensional piece of it. ~ Khi đó chúng sinh ra một phần 3 chiều.
+- Yes, if none of them is zero ~ Có, nếu không vector nào bằng 0 :: That isn't enough even for independence. ~ Vậy còn chưa đủ để độc lập.
+
+# m3-map
+? $T$ is linear, $T(1,2)=(5,0)$ and $T(0,1)=(1,1)$. What is $T(1,0)$? ~ $T$ tuyến tính, $T(1,2)=(5,0)$ và $T(0,1)=(1,1)$. $T(1,0)$ là gì?
++ $(3,-2)$ :: $(1,0)=(1,2)-2(0,1)$, so $(5,0)-2(1,1)$. ~ $(1,0)=(1,2)-2(0,1)$, nên $(5,0)-2(1,1)$.
+- $(4,-1)$ :: $(0,1)$ has to be taken away twice. ~ Phải trừ $(0,1)$ hai lần.
+- It can't be determined ~ Không xác định được :: $(1,2)$ and $(0,1)$ are independent, so everything is fixed. ~ $(1,2)$ và $(0,1)$ độc lập nên mọi thứ đã xác định.
+? Which matrix is “quarter turn left, then reflect across the $x$ axis”? ~ Ma trận nào là “quay trái 90°, rồi đối xứng qua trục $x$”?
++ $\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$ :: $(1,0)\to(0,1)\to(0,-1)$ and $(0,1)\to(-1,0)\to(-1,0)$. ~ $(1,0)\to(0,1)\to(0,-1)$ và $(0,1)\to(-1,0)\to(-1,0)$.
+- $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ :: That's the other order, reflect first. ~ Đó là thứ tự ngược lại, đối xứng trước.
+- $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ :: That's only the turn. ~ Đó mới chỉ là phép quay.
+
+# m5-one
+? The RREF of $A$ has pivots in columns 1 and 4. Which vectors are a basis of $\operatorname{Col}(A)$? ~ RREF của $A$ có pivot ở cột 1 và 4. Vector nào là cơ sở của $\operatorname{Col}(A)$?
++ Columns 1 and 4 of $A$ ~ Cột 1 và 4 của $A$ :: The RREF tells you which, the original gives you the vectors. ~ RREF cho biết cột nào, ma trận gốc cho vector.
+- Columns 1 and 4 of the RREF ~ Cột 1 và 4 của RREF :: Those are $(1,0,\dots)$, $(0,1,\dots)$, usually in another space. ~ Đó là $(1,0,\dots)$, $(0,1,\dots)$, thường thuộc không gian khác.
+- Rows 1 and 2 of the RREF ~ Dòng 1 và 2 của RREF :: That's the row space. ~ Đó là row space.
+? $A$ is $4\times6$ with rank 3. How many vectors are in the four bases (Col, Row, Nul, Nul $A^T$)? ~ $A$ cỡ $4\times6$, rank 3. Bốn cơ sở (Col, Row, Nul, Nul $A^T$) có mấy vector?
++ 3, 3, 3, 1 :: $6-3=3$ and $4-3=1$. ~ $6-3=3$ và $4-3=1$.
+- 3, 3, 1, 3 :: The last two are swapped. Nul($A$) counts free **columns**. ~ Hai số cuối bị đổi chỗ. Nul($A$) đếm **cột** tự do.
+- 4, 6, 3, 1 :: Col and Row always have the same dimension, the rank. ~ Col và Row luôn cùng số chiều, là rank.
+
+# m5-true
+? “If the columns of $A$ are independent, then $A\mathbf x=\mathbf b$ is solvable for every $\mathbf b$.” ~ “Nếu các cột của $A$ độc lập thì $A\mathbf x=\mathbf b$ luôn có nghiệm với mọi $\mathbf b$.”
++ False, take a $3\times2$ matrix ~ Sai, lấy một ma trận $3\times2$ :: Two columns can be independent, but they reach only a plane. ~ Hai cột có thể độc lập nhưng chỉ tới được một mặt phẳng.
+- True, a pivot in every column ~ Đúng, cột nào cũng có pivot :: That gives uniqueness. For existence you need every row. ~ Cái đó cho tính duy nhất. Muốn có nghiệm thì cần mọi dòng.
+- False, take $A=I$ ~ Sai, lấy $A=I$ :: For $I$ the claim is true, so it's no counterexample. ~ Với $I$ câu này đúng nên không phải phản ví dụ.
+? “If $\{\mathbf u,\mathbf v,\mathbf w\}$ is dependent, then $\mathbf w$ is a mix of $\mathbf u$ and $\mathbf v$.” ~ “Nếu $\{\mathbf u,\mathbf v,\mathbf w\}$ phụ thuộc thì $\mathbf w$ là tổ hợp của $\mathbf u$ và $\mathbf v$.”
++ False: $\mathbf u=(1,0)$, $\mathbf v=(2,0)$, $\mathbf w=(0,1)$ ~ Sai: $\mathbf u=(1,0)$, $\mathbf v=(2,0)$, $\mathbf w=(0,1)$ :: Some vector is a mix of the others. It doesn't have to be $\mathbf w$. ~ Có một vector là tổ hợp của các vector kia. Không nhất thiết là $\mathbf w$.
+- True, that's what dependent means ~ Đúng, đó là nghĩa của phụ thuộc :: Dependent only says that at least one is a mix. ~ Phụ thuộc chỉ nói ít nhất một vector là tổ hợp.
+- False: $\mathbf u=(1,0)$, $\mathbf v=(0,1)$, $\mathbf w=(1,1)$ ~ Sai: $\mathbf u=(1,0)$, $\mathbf v=(0,1)$, $\mathbf w=(1,1)$ :: Here $\mathbf w=\mathbf u+\mathbf v$. The claim holds in this example. ~ Ở đây $\mathbf w=\mathbf u+\mathbf v$. Câu đó đúng trong ví dụ này.
+
+# m6-vol
+? Triangle with corners $(0,0)$, $(4,1)$, $(2,3)$. Its area is ~ Tam giác có đỉnh $(0,0)$, $(4,1)$, $(2,3)$. Diện tích là
++ $5$ :: $\frac12|4\cdot3-2\cdot1|$. ~ = 
+=! abs(4*3-2*1)/2==5
+- $10$ :: That's the parallelogram. ~ Đó là hình bình hành.
+- $7$ :: $4\cdot3+2\cdot1$ adds where you have to subtract. ~ $4\cdot3+2\cdot1$ cộng ở chỗ phải trừ.
+? $\mathbf u\times\mathbf v=(2,-1,4)$. Which plane through 0 contains $\mathbf u$ and $\mathbf v$? ~ $\mathbf u\times\mathbf v=(2,-1,4)$. Mặt phẳng nào qua 0 chứa $\mathbf u$ và $\mathbf v$?
++ $2x-y+4z=0$ :: The cross product is the normal, its entries are the coefficients. ~ Tích có hướng là pháp tuyến, các số của nó là hệ số.
+- $x+2y=0$ :: Its normal is $(1,2,0)$, which is perpendicular to the right one. ~ Pháp tuyến của nó là $(1,2,0)$, vuông góc với pháp tuyến đúng.
+- $2x-y+4z=1$ :: Right direction, but this one misses 0. ~ Đúng hướng nhưng không đi qua 0.
+
+# m7-three
+? $\begin{bmatrix}5&2&1\\0&3&4\\0&0&3\end{bmatrix}$ has which eigenvalues? ~ $\begin{bmatrix}5&2&1\\0&3&4\\0&0&3\end{bmatrix}$ có trị riêng nào?
++ $5,\ 3,\ 3$ :: A triangle shows them on the diagonal. ~ Ma trận tam giác để lộ chúng trên đường chéo.
+- $5,\ 3,\ 4$ :: 4 stands above the diagonal. ~ 4 nằm phía trên đường chéo.
+- $45$ :: That's the determinant. ~ Đó là định thức.
+? For that matrix, $A-3I$ has 2 pivots. Is $A$ diagonalizable? ~ Với ma trận đó, $A-3I$ có 2 pivot. $A$ có chéo hóa được không?
++ No, $\lambda=3$ gives only one eigenvector ~ Không, $\lambda=3$ chỉ cho một vector riêng :: $3-2=1$ free variable, but 3 is a double root. ~ $3-2=1$ ẩn tự do, mà 3 là nghiệm kép.
+- Yes, it has two different eigenvalues ~ Có, nó có hai trị riêng khác nhau :: You need three independent eigenvectors. ~ Cần ba vector riêng độc lập.
+- Yes, because it's invertible ~ Có, vì nó khả nghịch :: Invertible has nothing to do with it. ~ Khả nghịch không liên quan.
+
+# m7-long
+? Eigenvalues 1.2 and 0.5. In the long run, how much does the population grow per step? ~ Trị riêng 1.2 và 0.5. Về lâu dài mỗi bước quần thể tăng bao nhiêu?
++ by 20% ~ 20% :: The part with 0.5 dies out, 1.2 is left. ~ Phần có 0.5 tắt dần, chỉ còn 1.2.
+- by 70% ~ 70% :: Eigenvalues don't add up like that. ~ Trị riêng không cộng với nhau như vậy.
+- not at all ~ không tăng :: That would need 1 as the largest. ~ Muốn vậy thì lớn nhất phải là 1.
+? Eigenvalues 0.9 and $-0.8$. What does $A^k\mathbf x$ do? ~ Trị riêng 0.9 và $-0.8$. $A^k\mathbf x$ thế nào?
++ It goes to 0 ~ Nó về 0 :: Both are below 1 in size. The $-0.8$ part flips sides while it shrinks. ~ Cả hai nhỏ hơn 1 về độ lớn. Phần $-0.8$ vừa đổi bên vừa nhỏ lại.
+- It jumps back and forth for ever ~ Nó nhảy qua lại mãi :: Only with $\lambda=-1$. ~ Chỉ khi $\lambda=-1$.
+- It settles at a nonzero vector ~ Nó dừng ở một vector khác 0 :: That needs $\lambda=1$. ~ Muốn vậy cần $\lambda=1$.
+
+# m9-true
+? “If $A$ is $3\times3$ with $\lambda=1,2$ only, then $A$ isn't diagonalizable.” ~ “Nếu $A$ cỡ $3\times3$ chỉ có $\lambda=1,2$ thì $A$ không chéo hóa được.”
++ False, take the diagonal matrix with 1, 1, 2 ~ Sai, lấy ma trận đường chéo 1, 1, 2 :: A repeated eigenvalue may still have enough eigenvectors. ~ Trị riêng lặp vẫn có thể đủ vector riêng.
+- True, it needs three different eigenvalues ~ Đúng, phải có ba trị riêng khác nhau :: Three different ones are enough, but not necessary. ~ Ba trị riêng khác nhau là đủ, nhưng không bắt buộc.
+- False, take the diagonal matrix with 1, 2, 3 ~ Sai, lấy ma trận đường chéo 1, 2, 3 :: That one also has $\lambda=3$, so it doesn't fit the condition. ~ Ma trận đó còn có $\lambda=3$ nên không đúng giả thiết.
+? “If $\mathbf u\cdot\mathbf v=0$, then one of them is $\mathbf 0$.” ~ “Nếu $\mathbf u\cdot\mathbf v=0$ thì một trong hai là $\mathbf 0$.”
++ False: $(1,0)$ and $(0,1)$ ~ Sai: $(1,0)$ và $(0,1)$ :: Dot product 0 means a right angle. ~ Tích vô hướng 0 nghĩa là góc vuông.
+- True, as with numbers ~ Đúng, như với số :: The dot product is a sum, and sums can cancel. ~ Tích vô hướng là một tổng, mà tổng thì triệt tiêu được.
+- False: $(1,1)$ and $(2,2)$ ~ Sai: $(1,1)$ và $(2,2)$ :: Their dot product is 4, not 0. ~ Tích vô hướng của chúng là 4, không phải 0.
+
+# m10-inc
+? A connected graph has 6 nodes and 9 edges. How many independent loops? ~ Đồ thị liên thông có 6 đỉnh và 9 cạnh. Có bao nhiêu vòng độc lập?
++ 4 :: $9-(6-1)$. ~ = 
+- 3 :: $9-6$ forgets that the rank is only $6-1$. ~ $9-6$ quên rằng rank chỉ là $6-1$.
+- 5 :: That's the rank, a spanning tree. ~ Đó là rank, tức cây khung.
+? Why is $(1,1,\dots,1)$ always in $\operatorname{Nul}(A)$ of an incidence matrix? ~ Vì sao $(1,1,\dots,1)$ luôn thuộc $\operatorname{Nul}(A)$ của ma trận liên thuộc?
++ Every row has one $-1$ and one $+1$ ~ Dòng nào cũng có một $-1$ và một $+1$ :: So every row adds up to 0. ~ Nên tổng mỗi dòng bằng 0.
+- Every column adds up to 0 ~ Cột nào cũng có tổng 0 :: Not true: node 1 only has arrows leaving. ~ Không đúng: đỉnh 1 chỉ có mũi tên đi ra.
+- The graph has a loop ~ Đồ thị có vòng :: It also holds for a tree. ~ Với cây cũng đúng.
+
+# m10-simplex
+? $x$ enters. The limits give the ratios 8, 5 and 12. How far can $x$ grow? ~ Cho $x$ vào. Các giới hạn cho tỉ số 8, 5 và 12. $x$ tăng được tới đâu?
++ 5 :: At 5 the first limit is used up. ~ Tới 5 thì giới hạn đầu tiên đã hết.
+- 12 :: Then two limits are broken. ~ Khi đó vỡ hai giới hạn.
+- 25 :: Ratios aren't added. ~ Không cộng các tỉ số.
+? At the optimum a slack variable is $s=3$. What does that say? ~ Ở điểm tối ưu một biến bù bằng $s=3$. Điều đó nói gì?
++ 3 units of that limit are left over ~ Giới hạn đó còn dư 3 đơn vị :: So more of it wouldn't help. Its shadow price is 0. ~ Nên có thêm cũng không lợi gì. Shadow price của nó là 0.
+- That limit is exceeded by 3 ~ Giới hạn đó bị vượt 3 :: Then $s$ would be negative. ~ Khi đó $s$ phải âm.
+- The profit grows by 3 per unit ~ Lời tăng 3 mỗi đơn vị :: That's a number of the last row, not a slack value. ~ Đó là số ở dòng cuối, không phải giá trị biến bù.
+
+# m10-3d
+? The camera is at distance $d=4$. Where is $(3,1,2)$ drawn? ~ Máy quay ở khoảng cách $d=4$. $(3,1,2)$ được vẽ ở đâu?
++ $(6,2)$ :: $1-\frac24=\frac12$, dividing by it doubles. ~ $1-\frac24=\frac12$, chia cho nó là gấp đôi.
+- $(3,1)$ :: That's the far camera, $z$ just dropped. ~ Đó là khi máy ở rất xa, chỉ bỏ $z$.
+- $(1.5,\,0.5)$ :: Multiplied instead of divided. $z=2$ is closer to the camera, so it looks larger. ~ Nhân thay vì chia. $z=2$ gần máy hơn nên phải trông to hơn.
+? How do you undo a rotation $R$ in space? ~ Muốn quay ngược một phép quay $R$ trong không gian thì làm sao?
++ Multiply by $R^T$ ~ Nhân với $R^T$ :: The columns are perpendicular with length 1, so $R^TR=I$. ~ Các cột vuông góc và dài 1 nên $R^TR=I$.
+- Multiply by $-R$ ~ Nhân với $-R$ :: That also flips everything through the origin. ~ Vậy là còn lật mọi thứ qua gốc tọa độ.
+- Multiply by $R$ again ~ Nhân thêm lần nữa với $R$ :: That turns twice as far. ~ Vậy là quay xa gấp đôi.

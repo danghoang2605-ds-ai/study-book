@@ -1,0 +1,489 @@
+// CSCI 3360, units 12 and 13: neural networks and deep learning (added on 26 Dec 2026)
+## c12-act | One forward pass by hand, and counting weights | Một lượt forward làm tay, và đếm số trọng số
+A layer is a matrix times a vector, plus a bias, then a bend. If you can multiply matrices, you can run a network on paper.
+~ Một layer là ma trận nhân vector, cộng bias, rồi uốn. Nhân được ma trận là chạy được mạng nơ-ron trên giấy.
+$$\mathbf h=g(W_1\mathbf x+\mathbf b_1),\qquad \hat y=\mathbf w_2\cdot\mathbf h+b_2$$
+>h Worked example ~ Ví dụ tính tay
+$W_1=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$, $\mathbf b_1=(0,-1)$, $g$ is ReLU, $\mathbf w_2=(1,3)$, $b_2=0.5$
+~ $W_1=\begin{bmatrix}1&-1\\2&0\end{bmatrix}$, $\mathbf b_1=(0,-1)$, $g$ là ReLU, $\mathbf w_2=(1,3)$, $b_2=0.5$
+| | $\mathbf x=(2,1)$ | $\mathbf x=(1,2)$ |
+| $z_1=x_1-x_2$ | 1 | $-1$ |
+| $z_2=2x_1-1$ | 3 | 1 |
+| ReLU: negative becomes 0 | $(1,3)$ | $(\og0,1)$ |
+| $\hat y=h_1+3h_2+0.5$ | **10.5** | **3.5** |
+~| | $\mathbf x=(2,1)$ | $\mathbf x=(1,2)$ |
+~|  |  |  |
+~|  |  |  |
+~| ReLU: số âm thành 0 |  |  |
+~|  |  |  |
+- For the second input, neuron 1 is **switched off**. A ReLU network is a set of flat pieces, and the input decides which piece you're on.
+~ Với đầu vào thứ hai, nơ-ron 1 **bị tắt**. Mạng ReLU là nhiều mảnh phẳng ghép lại, và đầu vào quyết định bạn đang ở mảnh nào.
+>h Which bend? ~ Dùng hàm uốn nào?
+| Activation | Range | Where |
+| ReLU, $\max(0,z)$ | 0 and up | hidden layers, the default |
+| sigmoid | 0 to 1 | output for yes or no |
+| tanh | $-1$ to 1 | hidden layers in recurrent networks |
+| softmax | shares that add up to 1 | output for several classes |
+| none | any number | output for a number |
+~| Activation | Khoảng giá trị | Dùng ở đâu |
+~| ReLU, $\max(0,z)$ | từ 0 trở lên | layer ẩn, mặc định |
+~| sigmoid | 0 tới 1 | đầu ra yes hoặc no |
+~| tanh | $-1$ tới 1 | layer ẩn trong mạng hồi quy (RNN) |
+~| softmax | các phần cộng lại bằng 1 | đầu ra nhiều lớp |
+~| không có | số bất kỳ | đầu ra là một con số |
+>h Count the weights ~ Đếm trọng số
+$$(\text{inputs}+1)\times\text{neurons}\quad\text{per layer}$$
+- 64 inputs → 32 → 10: $\ 65\cdot32+33\cdot10=2080+330=2410$.
+~ 64 đầu vào → 32 → 10: $\ 65\cdot32+33\cdot10=2080+330=2410$.
+>trap The $+1$ is the bias, one per neuron, not one per layer.
+~ $+1$ là bias, mỗi nơ-ron một cái, không phải mỗi layer một cái.
+@fig tables {o:{t:v=>{const a=Math.round(v.a),b=Math.round(v.b),z=[a-b,2*a-1],h=z.map(x=>Math.max(0,x)),m=x=>String(x).replace('-','−');return[{title:'input',head:['x'],rows:[[a],[b]],w:[5],hl:()=>'b'},{title:'z = Wx + b',head:['z'],rows:z.map(x=>[m(x)]),w:[7],hl:i=>z[i]<0?'o':null},{title:'ReLU',head:['h'],rows:h.map(x=>[x]),w:[5],hl:i=>z[i]<0?'x':'b'},{title:'output',head:['y'],rows:[[h[0]+3*h[1]+.5]],w:[6],hl:()=>'g'}]}},v:{a:2,b:1},ctl:[['a','$x_1$',0,4,1],['b','$x_2$',0,4,1]],eq:v=>{const a=Math.round(v.a),b=Math.round(v.b),h=[Math.max(0,a-b),Math.max(0,2*a-1)];return R`\hat y=1\cdot${h[0]}+3\cdot${h[1]}+0.5=\gd{${h[0]+3*h[1]+.5}}${a<b?R`\qquad\og{\text{neuron 1 is off}}`:''}`}}
+
+## c12-train | Training: batches, epochs, and what to turn | Huấn luyện: batch, epoch, và chỉnh cái gì
+One training step uses a small handful of rows, a **batch**. When all rows have been used once, that's an **epoch**.
+~ Mỗi bước huấn luyện dùng một nhóm dòng nhỏ, gọi là **batch**. Khi mọi dòng đã được dùng một lần thì xong một **epoch**.
+>f take 32 rows ~ lấy 32 dòng | forward: predict ~ forward: dự đoán | loss ~ loss | backward: slopes ~ backward: độ dốc | step ~ bước | next 32 ~ 32 dòng tiếp
+$$\text{steps per epoch}=\left\lceil\frac{\text{rows}}{\text{batch size}}\right\rceil$$
+- 1,077 rows in batches of 32: 34 steps per epoch, 1,020 steps in 30 epochs.
+~ 1,077 dòng, batch 32: mỗi epoch 34 bước, 30 epoch là 1,020 bước.
+>h The loss fits the output ~ Loss đi với đầu ra
+| You predict | Last layer | Loss |
+| a number | none, 1 neuron | mean squared error |
+| yes or no | sigmoid, 1 neuron | binary cross-entropy |
+| one of 10 classes | softmax, 10 neurons | cross-entropy |
+~| Bạn dự đoán | Layer cuối | Loss |
+~| một con số | không uốn, 1 nơ-ron | mean squared error |
+~| yes hoặc no | sigmoid, 1 nơ-ron | binary cross-entropy |
+~| một trong 10 lớp | softmax, 10 nơ-ron | cross-entropy |
+- **Cross-entropy** is $-\ln$ of the probability given to the right class. 0.9 costs 0.11, 0.1 costs 2.30. It's the log loss you know.
+~ **Cross-entropy** là $-\ln$ của xác suất dành cho lớp đúng. 0.9 tốn 0.11, 0.1 tốn 2.30. Chính là log loss bạn đã biết.
+>h What to turn first ~ Chỉnh gì trước
+| Setting | Start with | If it's wrong |
+| **learning rate** | 0.001 with Adam | too large: loss jumps or explodes. Too small: it crawls |
+| batch size | 32 | small: noisy steps. Large: fewer, smoother steps |
+| epochs | many, with early stopping | too many: overfitting |
+| layers and neurons | one hidden layer, 32 to 128 | training error stays high: more |
+~| Cài đặt | Bắt đầu với | Nếu sai |
+~| **learning rate** | 0.001 với Adam | quá lớn: loss nhảy hoặc nổ tung. Quá nhỏ: đi rất chậm |
+~| batch size | 32 | nhỏ: bước nhiễu. Lớn: ít bước hơn, mượt hơn |
+~| epochs | nhiều, kèm early stopping | quá nhiều: overfitting |
+~| layer và nơ-ron | một layer ẩn, 32 tới 128 | sai số train vẫn cao: thêm |
+- **Adam** is gradient descent that gives every weight its own step size. It's the usual first choice.
+~ **Adam** là gradient descent mà mỗi trọng số có cỡ bước riêng. Thường chọn nó đầu tiên.
+>h Before you start ~ Trước khi bắt đầu
+- Scale the inputs. Start from small **random** weights.
+~ Scale đầu vào. Bắt đầu từ trọng số **ngẫu nhiên** nhỏ.
+- First check: can the network learn 20 rows by heart? If not, there's a bug.
+~ Kiểm tra đầu tiên: mạng có học thuộc được 20 dòng không? Không thì code có lỗi.
+>trap Loss is `nan` after a few steps? Learning rate too large, unscaled inputs, or a missing value in the data. Look in that order.
+~ Loss thành `nan` sau vài bước? Learning rate quá lớn, đầu vào chưa scale, hoặc dữ liệu có ô trống. Kiểm tra theo thứ tự đó.
+@fig gd {v:{a:.1}}
+
+## c12-reg | Keep a big network from memorizing | Giữ cho mạng lớn khỏi học thuộc lòng
+A network with more weights than rows can learn the training set by heart. Watch the validation loss and stop it in time.
+~ Mạng có nhiều trọng số hơn số dòng thì học thuộc được cả tập train. Hãy canh validation loss và dừng nó đúng lúc.
+>h Worked example: 300 rows, 15% wrong labels, 256 neurons ~ Ví dụ: 300 dòng, 15% nhãn sai, 256 nơ-ron
+| | Best val loss | Test accuracy |
+| nothing, 100 epochs | 0.446 at epoch 60, 0.476 at the end | 0.847 |
+| dropout 0.5 | 0.423 | 0.873 |
+| early stopping | stops at 46, keeps epoch 41 | **0.876** |
+~| | Val loss tốt nhất | Test accuracy |
+~| không làm gì, 100 epoch | 0.446 ở epoch 60, cuối cùng 0.476 |  |
+~|  |  |  |
+~| early stopping | dừng ở 46, giữ epoch 41 |  |
+- Training loss fell to 0.18 the whole time. It learned the wrong labels too.
+~ Training loss vẫn cứ giảm tới 0.18. Nó học luôn cả các nhãn sai.
+>h Four brakes ~ Bốn cái phanh
+| Brake | What it does |
+| **early stopping** | stop when the validation loss hasn't improved for 5 epochs, go back to the best weights |
+| **dropout** | in each step switch off a random half of the neurons, so none can rely on another |
+| **weight decay** ($L_2$) | large weights cost extra, like ridge |
+| more data | the best one. For pictures: turn, shift, crop |
+~| Phanh | Làm gì |
+~| **early stopping** | dừng khi validation loss 5 epoch không khá hơn, quay lại bộ trọng số tốt nhất |
+~| **dropout** | mỗi bước tắt ngẫu nhiên một nửa nơ-ron, để không cái nào dựa vào cái nào |
+~| **weight decay** ($L_2$) | trọng số lớn bị phạt thêm, như ridge |
+~| thêm dữ liệu | tốt nhất. Với ảnh: xoay, dời, cắt |
+>h Read the two curves ~ Đọc hai đường cong
+>q Is the training loss low? ~ Training loss có thấp không? | no ~ không :: too small, or not trained long enough ~ mạng quá nhỏ, hoặc huấn luyện chưa đủ | yes, validation too ~ có, validation cũng thấp :: good, stop here ~ tốt, dừng ở đây | yes, but validation rises ~ có, nhưng validation tăng :: overfitting: use the brakes ~ overfitting: dùng phanh
+>trap Dropout works only while training. At prediction time all neurons are on. Keras switches by itself, in PyTorch you write `model.eval()`.
+~ Dropout chỉ hoạt động lúc huấn luyện. Khi dự đoán thì mọi nơ-ron đều bật. Keras tự chuyển, còn PyTorch thì phải viết `model.eval()`.
+@fig curve {v:{k:60},ctl:[['k','epoch',1,100,1]],o:{x:[0,100],y:[0,.75],xl:'\\text{epoch}',yl:'\\text{loss}',f:[x=>.183+.507*Math.exp(-x/26)*1.02,x=>.446+.24*Math.exp(-x/13)+(x>60?.03*((x-60)/40)**2:0)],c:[0,1],w:[3,3],lab:[()=>[R`\bl{\text{training}}`,78,.215,'',0,16],()=>[R`\og{\text{validation}}`,78,.455,'',0,-16]],dots:v=>[[v.k,.183+.507*Math.exp(-v.k/26)*1.02,0,9],[v.k,.446+.24*Math.exp(-v.k/13)+(v.k>60?.03*((v.k-60)/40)**2:0),1,9]]},eq:v=>v.k>64?R`\text{training still falls, }\og{\text{validation rises: too late}}`:v.k<45?R`\text{both fall: keep going}`:R`\gd{\text{about here you want to stop}}`}
+
+## c12-code | A network in Keras, line by line | Một mạng nơ-ron trong Keras, từng dòng
+1,797 small pictures of handwritten digits, $8\times8$ pixels each. Can a network read them?
+~ 1,797 ảnh nhỏ chụp chữ số viết tay, mỗi ảnh $8\times8$ điểm ảnh. Mạng nơ-ron có đọc được không?
+>h The code ~ Đoạn code
+```
+from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input((64,)),
+    layers.Dense(32, activation="relu"),
+    layers.Dense(10, activation="softmax")])
+model.compile(optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"])
+h = model.fit(X_train, y_train, epochs=30,
+    batch_size=32, validation_split=0.2)
+model.evaluate(X_test, y_test)
+#> loss 0.17, accuracy 0.96
+p = model.predict(X_test[:1])   # 10 shares
+p.argmax()                      # the digit
+```
+>h Line by line ~ Từng dòng
+| Line | Meaning |
+| `Input((64,))` | 64 numbers per row, pixels divided by 16 |
+| `Dense(32)` | $65\cdot32=2080$ weights |
+| `Dense(10, "softmax")` | $33\cdot10=330$ weights, one share per digit |
+| `sparse_…` | $y$ is 0 to 9. With one-hot columns drop the `sparse_` |
+| `validation_split` | the last 20% of the training rows |
+| `h.history` | the losses, for a plot |
+~| Dòng | Nghĩa |
+~|  | mỗi dòng 64 số, điểm ảnh chia cho 16 |
+~|  | $65\cdot32=2080$ trọng số |
+~|  | $33\cdot10=330$ trọng số, mỗi chữ số một phần |
+~|  | $y$ là 0 tới 9. Nếu là cột one-hot thì bỏ `sparse_` |
+~|  | 20% dòng cuối của tập train |
+~|  | các giá trị loss, để vẽ |
+>h What came out ~ Kết quả
+| Epoch | Training loss | Validation loss |
+| 1 | 2.28 | 2.13 |
+| 5 | 1.13 | 1.01 |
+| 10 | 0.45 | 0.45 |
+| 30 | 0.13 | 0.20 |
+~| Epoch | Training loss | Validation loss |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+- First loss 2.28: guessing gives $-\ln\frac1{10}=2.30$. If your first number is far from that, something's wrong.
+~ Loss đầu tiên 2.28: đoán mò cho $-\ln\frac1{10}=2.30$. Con số đầu của bạn khác xa số này thì có gì đó sai.
+>h And the simple models? ~ Còn các mô hình đơn giản?
+| Model | Test accuracy |
+| logistic regression | 0.969 |
+| this network | 0.960 |
+| random forest | 0.984 |
+| KNN, $K=3$ | **0.987** |
+~| Mô hình | Test accuracy |
+~|  |  |
+~| mạng này |  |
+~|  |  |
+~|  |  |
+- On 1,347 small pictures the network loses. Always run a simple model first.
+~ Với 1,347 ảnh nhỏ thì mạng thua. Luôn chạy một mô hình đơn giản trước.
+>trap `accuracy` near 0.10 for ten classes and not moving? Look at the labels and the last layer before you add layers.
+~ `accuracy` cứ quanh 0.10 với mười lớp? Xem lại nhãn và layer cuối trước khi thêm layer.
+
+## c13-img | A picture is a table of numbers | Bức ảnh là một bảng số
+Black is 0, white is 255. A color photo is three such tables on top of each other: red, green, blue.
+~ Đen là 0, trắng là 255. Ảnh màu là ba bảng như vậy chồng lên nhau: đỏ, lục, lam.
+| Data | Shape |
+| one gray picture, $28\times28$ | `(28, 28, 1)` |
+| one color photo | `(224, 224, 3)` |
+| a batch of 32 photos | `(32, 224, 224, 3)` |
+~| Dữ liệu | Shape |
+~| một ảnh xám $28\times28$ |  |
+~| một ảnh màu |  |
+~| một batch 32 ảnh |  |
+- The order is always: how many, height, width, colors. Most errors in this unit are shape errors.
+~ Thứ tự luôn là: bao nhiêu ảnh, cao, rộng, màu. Phần lớn lỗi trong unit này là lỗi shape.
+>h Prepare it ~ Chuẩn bị
+```
+X = X.astype("float32") / 255  # 0 to 1
+X = X[..., None]               # 1 color
+X.shape    #> (60000, 28, 28, 1)
+```
+>h Worked example: what a dense layer throws away ~ Ví dụ: dense layer vứt đi điều gì
+- Flatten a $28\times28$ picture and you get 784 numbers in a row. Pixel 100 sits at row 3, column 16. The pixel right below it is number 128.
+~ Trải phẳng ảnh $28\times28$ thì được 784 số một hàng. Điểm ảnh 100 nằm ở dòng 3, cột 16. Điểm ngay bên dưới nó là số 128.
+- A dense layer doesn't know these two are neighbors. Shuffle all pixels in the same way for every picture and it learns equally well.
+~ Dense layer không biết hai điểm đó là hàng xóm. Xáo trộn mọi điểm ảnh theo cùng một cách cho mọi ảnh, nó vẫn học tốt y vậy.
+- And it's expensive: a color photo of $224\times224$ has 150,528 numbers. 100 neurons need 15 million weights.
+~ Và nó rất tốn: ảnh màu $224\times224$ có 150,528 số. 100 nơ-ron cần 15 triệu trọng số.
+>h More pictures for free: augmentation ~ Thêm ảnh miễn phí: augmentation
+| Change | Fine for | Not for |
+| flip left and right | cats, cars | letters, digits |
+| shift, zoom a little | almost everything | |
+| turn by 10° | photos | 6 and 9 turned by 180° |
+| brightness | photos | when color is the answer |
+~| Thay đổi | Dùng được cho | Không dùng cho |
+~| lật trái phải | mèo, xe | chữ cái, chữ số |
+~| dời, phóng to một chút | gần như mọi thứ |  |
+~| xoay 10° | ảnh chụp | 6 và 9 xoay 180° |
+~| độ sáng | ảnh chụp | khi màu chính là đáp án |
+- Only for the training pictures. The label must stay true after the change.
+~ Chỉ dùng cho ảnh train. Sau khi thay đổi, nhãn vẫn phải đúng.
+>trap Forgot to divide by 255? The network still runs, but the loss jumps or gets stuck. Print `X.min(), X.max()` once.
+~ Quên chia cho 255? Mạng vẫn chạy, nhưng loss nhảy lung tung hoặc đứng yên. In `X.min(), X.max()` một lần cho chắc.
+@fig pic
+
+## c13-size | Follow the sizes through a CNN | Theo dõi kích thước qua một CNN
+Exam questions love this: what comes out of each layer, and how many weights does it have?
+~ Đề thi rất hay hỏi: mỗi layer cho ra kích thước nào, và có bao nhiêu trọng số?
+$$\text{new size}=\left\lfloor\frac{n+2p-f}s\right\rfloor+1$$
+| Letter | Means |
+| $n$ | size before |
+| $f$ | size of the filter |
+| $p$ | **padding**: zeros added around the edge |
+| $s$ | **stride**: how far the filter jumps |
+~| Chữ | Nghĩa |
+~|  | kích thước trước đó |
+~|  | cỡ của filter |
+~|  | **padding**: số 0 thêm quanh mép |
+~|  | **stride**: filter nhảy bao xa |
+$$\text{weights}=(f\cdot f\cdot\text{colors in}+1)\cdot\text{number of filters}$$
+>h Worked example: digits, $28\times28\times1$ ~ Ví dụ: chữ số, $28\times28\times1$
+| Layer | Comes out | Weights |
+| 8 filters $3\times3$ | $26\times26\times8$ | $(9+1)\cdot8=80$ |
+| pooling $2\times2$ | $13\times13\times8$ | 0 |
+| 16 filters $3\times3$ | $11\times11\times16$ | $(9\cdot8+1)\cdot16=1168$ |
+| pooling $2\times2$ | $5\times5\times16$ | 0 |
+| flatten | 400 | 0 |
+| dense 10 | 10 | $401\cdot10=4010$ |
+~| Layer | Cho ra | Trọng số |
+~| 8 filter $3\times3$ |  |  |
+~| pooling $2\times2$ |  |  |
+~| 16 filter $3\times3$ |  |  |
+~| pooling $2\times2$ |  |  |
+~| flatten |  |  |
+~| dense 10 |  |  |
+- 5,258 weights in total, and most sit in the last dense layer.
+~ Tổng cộng 5,258 trọng số, và phần lớn nằm ở dense layer cuối.
+- $11/2=5.5$ is rounded down: the last row and column are dropped.
+~ $11/2=5.5$ làm tròn xuống: bỏ dòng và cột cuối.
+>h Two choices ~ Hai lựa chọn
+| `padding=` | Size |
+| `"valid"` | shrinks by $f-1$ |
+| `"same"` | stays, $p=\frac{f-1}2$ |
+~| `padding=` | Kích thước |
+~|  | nhỏ đi $f-1$ |
+~|  | giữ nguyên, $p=\frac{f-1}2$ |
+>trap A filter in the second layer is 8 deep, because 8 maps come in. So it has $3\cdot3\cdot8$ weights, not 9.
+~ Filter ở layer thứ hai dày 8, vì có 8 map đi vào. Nên nó có $3\cdot3\cdot8$ trọng số chứ không phải 9.
+@fig tables {o:{low:1,t:v=>{const N=Math.round(v.n),f=[3,5,7][Math.round(v.f)],p=Math.round(v.p),s=Math.round(v.s),k=Math.floor((N+2*p-f)/s)+1;return[{head:['n','f','p','s','new size'],rows:[[N,f,p,s,k]],w:[5,5,5,5,10],hl:(i,j)=>j===4?'g':'b'}]}},v:{n:28,f:0,p:0,s:1},ctl:[['n','size $n$',8,32,1],['f','filter $f$',0,2,1,['3','5','7']],['p','padding $p$',0,3,1],['s','stride $s$',1,3,1]],eq:v=>{const N=Math.round(v.n),f=[3,5,7][Math.round(v.f)],p=Math.round(v.p),s=Math.round(v.s),z=(N+2*p-f)/s;return R`\left\lfloor\tfrac{${N}+${2*p}-${f}}{${s}}\right\rfloor+1=${Number.isInteger(z)?z:'\\lfloor '+z.toFixed(1)+'\\rfloor'}+1=\gd{${Math.floor(z)+1}}`}}
+>g Take $n=28$ and $f=5$. Find the padding that keeps the size at 28.
+~ Lấy $n=28$ và $f=5$. Tìm padding để kích thước vẫn là 28.
+>w $p=\frac{5-1}2=2$ with stride 1. That's what `padding="same"` does.
+~ $p=\frac{5-1}2=2$ với stride 1. Đó là việc `padding="same"` làm.
+@ok near(v.n,28)&&near(v.f,1,.2)&&near(v.p,2)&&near(v.s,1) ;; {n:28,f:1,p:2,s:1}
+
+## c13-run | A CNN in Keras, and how to look inside | Một CNN trong Keras, và cách nhìn vào bên trong
+The same digits as before, but this time the network sees them as pictures.
+~ Vẫn những chữ số lúc trước, nhưng lần này mạng nhìn chúng như bức ảnh.
+>h The code ~ Đoạn code
+```
+cnn = keras.Sequential([
+    layers.Input((8, 8, 1)),
+    layers.Conv2D(16, 3, padding="same",
+                  activation="relu"),
+    layers.MaxPooling2D(),
+    layers.Conv2D(32, 3, padding="same",
+                  activation="relu"),
+    layers.MaxPooling2D(),
+    layers.Flatten(),
+    layers.Dense(10, activation="softmax")])
+cnn.summary()    #> 6,090 weights
+```
+>h Sizes and weights ~ Kích thước và trọng số
+| Layer | Size | Weights |
+| 16 filters | $8\times8\times16$ | 160 |
+| pooling | $4\times4\times16$ | 0 |
+| 32 filters | $4\times4\times32$ | 4,640 |
+| pooling | $2\times2\times32$ | 0 |
+| flatten, dense | 128, 10 | 1,290 |
+~| Layer | Kích thước | Trọng số |
+~| 16 filter |  |  |
+~| pooling |  |  |
+~| 32 filter |  |  |
+~| pooling |  |  |
+~| flatten, dense |  |  |
+>h Result: 0.969 on 450 test pictures ~ Kết quả: 0.969 trên 450 ảnh test
+- Better than the dense network (0.960), but the random forest had 0.984. The pictures are tiny and few. On 60,000 pictures of $28\times28$ (MNIST), a CNN like this gets about 99%.
+~ Tốt hơn mạng dense (0.960), nhưng random forest được 0.984. Ảnh quá nhỏ và quá ít. Với 60,000 ảnh $28\times28$ (MNIST), một CNN như vậy đạt khoảng 99%.
+>h Look at the mistakes ~ Xem những ảnh bị sai
+```
+p = cnn.predict(X_test).argmax(axis=1)
+wrong = np.where(p != y_test)[0]   # 14 of 450
+plt.imshow(X_test[wrong[0]], cmap="gray")
+```
+- 14 pictures are quickly looked at. Often you'll find that a person would hesitate too, or that a label is wrong.
+~ 14 ảnh thì xem một lúc là hết. Thường bạn sẽ thấy người thật cũng phân vân, hoặc nhãn bị sai.
+>h What do the layers learn? ~ Các layer học được gì?
+>f edges ~ cạnh | corners and curves ~ góc và đường cong | parts: a wheel, an eye ~ bộ phận: bánh xe, con mắt | whole things ~ cả vật thể
+- Early layers are useful for almost any picture. That's why you can borrow them.
+~ Các layer đầu có ích cho gần như mọi ảnh. Vì vậy mới mượn lại được.
+>h Transfer learning ~ Transfer learning
+>f take a network trained on a million photos ~ lấy một mạng đã học từ một triệu ảnh | freeze it ~ đóng băng nó | put your own last layer on top ~ gắn layer cuối của mình lên trên
+```
+base = keras.applications.MobileNetV2(
+    include_top=False, pooling="avg")
+base.trainable = False
+m = keras.Sequential([base,
+    layers.Dense(3, activation="softmax")])
+```
+- Works with a few hundred pictures of your own.
+~ Chỉ cần vài trăm ảnh của bạn là dùng được.
+>trap Compare on the **same** test pictures. A CNN with 0.97 on easy pictures says nothing against a forest with 0.95 on hard ones.
+~ So sánh trên **cùng** những ảnh test. CNN được 0.97 trên ảnh dễ không nói lên gì so với forest được 0.95 trên ảnh khó.
+
+## c13-rnn | Sequences: a network with a memory | Dữ liệu chuỗi: mạng có trí nhớ
+Words in a sentence, prices day by day, sound: the order matters. A **recurrent network** (RNN) reads one item at a time and keeps a short note of what came before.
+~ Chữ trong câu, giá theo từng ngày, âm thanh: thứ tự quan trọng. **Mạng hồi quy (RNN)** đọc từng phần tử một và giữ một ghi chú ngắn về những gì đã qua.
+$$h_t=g(w\,x_t+u\,h_{t-1}+b)$$
+- $h_t$ is the note, the **hidden state**. The same $w$ and $u$ are used at every step, so sentences may have any length.
+~ $h_t$ là tờ ghi chú, gọi là **hidden state**. Bước nào cũng dùng chung $w$ và $u$, nên câu dài bao nhiêu cũng được.
+>h Worked example: $w=1$, $u=0.5$, no bend ~ Ví dụ: $w=1$, $u=0.5$, không uốn
+| $t$ | 1 | 2 | 3 | 4 |
+| $x_t$ | 4 | 0 | 0 | 2 |
+| $h_t=x_t+0.5h_{t-1}$ | 4 | 2 | 1 | 2.5 |
+~| $t$ | 1 | 2 | 3 | 4 |
+~|  |  |  |  |  |
+~|  |  |  |  |  |
+- The 4 from the start is still there at step 4, but only as $4\cdot0.5^3=0.5$.
+~ Số 4 lúc đầu tới bước 4 vẫn còn, nhưng chỉ còn $4\cdot0.5^3=0.5$.
+>h The weak spot ~ Điểm yếu
+- After 20 steps $0.5^{20}$ is a millionth. A plain RNN forgets the start of a long sentence, and the slopes on the way back vanish the same way.
+~ Sau 20 bước, $0.5^{20}$ chỉ còn một phần triệu. RNN thường quên mất đầu câu khi câu dài, và độ dốc trên đường quay lại cũng biến mất y vậy.
+| Network | Idea |
+| **LSTM**, GRU | gates decide what to keep, what to forget |
+| **transformer** | every word looks directly at every other word (**attention**), no memory chain |
+~| Mạng | Ý tưởng |
+~| **LSTM**, GRU | có cổng quyết định giữ gì, quên gì |
+~| **transformer** | mỗi từ nhìn thẳng vào mọi từ khác (**attention**), không cần chuỗi trí nhớ |
+- Chatbots are very large transformers, trained to predict the next piece of text.
+~ Các chatbot là những transformer rất lớn, được huấn luyện để đoán mẩu chữ tiếp theo.
+>h From words to numbers ~ Từ chữ tới số
+>f “good cold coffee” ~ “good cold coffee” | word numbers: 12, 87, 5 ~ số của từ: 12, 87, 5 | **embedding**: a short vector for each ~ **embedding**: mỗi từ một vector ngắn | RNN or transformer ~ RNN hoặc transformer | sigmoid: positive? ~ sigmoid: tích cực?
+```
+keras.Sequential([
+    layers.Embedding(10000, 32),
+    layers.LSTM(32),
+    layers.Dense(1, activation="sigmoid")])
+```
+- The embedding alone has $10{,}000\cdot32=320{,}000$ weights.
+~ Riêng embedding đã có $10{,}000\cdot32=320{,}000$ trọng số.
+>trap For a time series, try seasonal naive and a regression on past values first. An RNN needs thousands of steps to beat them, and often doesn't.
+~ Với chuỗi thời gian, thử seasonal naive và regression trên các giá trị cũ trước. RNN cần hàng nghìn bước mới thắng nổi chúng, mà nhiều khi không thắng.
+@fig curve {v:{w:.5},ctl:[['w','$u$',0,1.1,.1]],o:{x:[1,12],y:[0,4.6],xl:'t',yl:'h_t',f:[(x,v)=>4*Math.pow(Math.max(v.w,1e-9),x-1)],c:[0],w:[2],dots:v=>[...Array(12)].map((_,i)=>[i+1,Math.min(4.6,4*(i?Math.pow(Math.max(v.w,1e-9),i):1)),i?0:2,8])},eq:v=>R`\text{one input }4\text{ at }t=1:\qquad h_{10}=4\cdot${n(v.w)}^9=\gd{${(4*v.w**9).toFixed(3)}}${v.w>1.04?R`\quad\og{\text{it explodes}}`:''}`}
+
+## c13-when | When is deep learning worth it? | Khi nào deep learning đáng dùng?
+Deep learning wins where the features are hard to write down. For an ordinary table, trees are usually as good and much less work.
+~ Deep learning thắng ở nơi đặc trưng khó viết ra. Với bảng dữ liệu bình thường, cây quyết định thường tốt ngang mà đỡ công hơn nhiều.
+>q What are your data? ~ Dữ liệu của bạn là gì? | a table with columns ~ một bảng có các cột :: regression, forest, boosting ~ regression, forest, boosting | pictures, sound, text ~ ảnh, âm thanh, chữ :: borrow a pretrained network ~ mượn mạng đã huấn luyện sẵn | a million labeled pictures ~ một triệu ảnh có nhãn :: train your own ~ tự huấn luyện
+| | Classic models | Deep networks |
+| rows needed | hundreds | tens of thousands, or a pretrained start |
+| features | you build them | they're learned |
+| time to train | seconds | minutes to days, often a GPU |
+| explain a result | coefficients, trees | hard |
+| to tune | one or two numbers | many |
+~| | Mô hình cổ điển | Mạng sâu |
+~| số dòng cần | vài trăm | vài chục nghìn, hoặc bắt đầu từ mạng có sẵn |
+~| đặc trưng | bạn tự tạo | tự học |
+~| thời gian huấn luyện | vài giây | vài phút tới vài ngày, thường cần GPU |
+~| giải thích kết quả | hệ số, cây | khó |
+~| phải chỉnh | một hai con số | nhiều |
+>h Worked example: which one? ~ Ví dụ: chọn cái nào?
+| Task | Take |
+| 400 students, predict the final score | ridge, forest |
+| 300 photos of 3 leaf diseases | transfer learning |
+| 50,000 reviews, positive or not | TF-IDF with logistic regression first, then a transformer |
+| daily sales for 2 years | seasonal naive, regression |
+~| Bài toán | Chọn |
+~| 400 sinh viên, đoán điểm cuối kỳ |  |
+~| 300 ảnh của 3 loại bệnh trên lá |  |
+~| 50,000 đánh giá, tích cực hay không | TF-IDF với logistic regression trước, rồi tới transformer |
+~| doanh số từng ngày trong 2 năm |  |
+>h Names you should be able to place ~ Những cái tên nên biết đặt vào đâu
+| Word | Means |
+| deep | more than one hidden layer |
+| parameters | weights and biases, learned |
+| hyperparameters | layers, learning rate, dropout: you choose them |
+| GPU | a chip that does many multiplications at once |
+~| Từ | Nghĩa |
+~| deep | hơn một layer ẩn |
+~| parameters | trọng số và bias, tự học |
+~| hyperparameters | số layer, learning rate, dropout: bạn chọn |
+~| GPU | con chip nhân được rất nhiều phép cùng lúc |
+>trap A large network is as biased as its data, and it sounds sure even when it's wrong. Report where it fails, and for whom.
+~ Mạng lớn thì cũng thiên lệch y như dữ liệu của nó, và nó nói chắc nịch cả khi sai. Hãy báo cáo nó sai ở đâu, và sai với ai.
+
+## c12-prac | Practice: neural networks | Luyện tập: mạng nơ-ron
+?? A neuron has weights $(2,-1)$, bias $1$ and ReLU. What does it give for $(1,4)$, and what for $(3,2)$?
+~ Một nơ-ron có trọng số $(2,-1)$, bias $1$ và ReLU. Nó cho ra gì với $(1,4)$, và với $(3,2)$?
+= for $(1,4)$ ~ với $(1,4)$ | 0 | max(0,2*1-4+1)
+= for $(3,2)$ ~ với $(3,2)$ | 5 | max(0,2*3-2+1)
+! $z=2-4+1=-1$, and ReLU makes it 0.
+~ $z=2-4+1=-1$, ReLU đưa về 0.
+! $z=6-2+1=5$, which stays.
+~ $z=6-2+1=5$, giữ nguyên.
+?? A dense network has 20 inputs, a hidden layer with 16 neurons and 3 outputs. How many weights, biases included?
+~ Một mạng dense có 20 đầu vào, một layer ẩn 16 nơ-ron và 3 đầu ra. Có bao nhiêu trọng số, tính cả bias?
+= weights ~ trọng số | 387 | 21*16+17*3
+! Hidden layer: $(20+1)\cdot16=336$.
+~ Layer ẩn: $(20+1)\cdot16=336$.
+! Output layer: $(16+1)\cdot3=51$. Together 387.
+~ Layer ra: $(16+1)\cdot3=51$. Tổng 387.
+?? $J=(wx-y)^2$ with $x=3$, $y=2$ and $w=1$. Do one step with learning rate $0.05$.
+~ $J=(wx-y)^2$ với $x=3$, $y=2$ và $w=1$. Đi một bước với learning rate $0.05$.
+= slope $\frac{dJ}{dw}$ ~ độ dốc $\frac{dJ}{dw}$ | 6 | 2*(1*3-2)*3
+= new $w$ ~ $w$ mới | 0.7 | 1-.05*6
+! Forward: $wx=3$, error $3-2=1$, $J=1$.
+~ Forward: $wx=3$, sai số $3-2=1$, $J=1$.
+! Backward: $2\cdot1\cdot3=6$. The error doubled, times $x$.
+~ Backward: $2\cdot1\cdot3=6$. Hai lần sai số, nhân $x$.
+! Step: $1-0.05\cdot6=0.7$. Now $J=(2.1-2)^2=0.01$.
+~ Bước: $1-0.05\cdot6=0.7$. Giờ $J=(2.1-2)^2=0.01$.
+?? You have 5,000 training rows, batch size 64, and train for 12 epochs. How many update steps are that?
+~ Có 5,000 dòng train, batch size 64, huấn luyện 12 epoch. Tổng cộng bao nhiêu bước cập nhật?
+= steps ~ số bước | 948 | 12*ceil(5000/64)
+! $5000/64=78.1$, so 79 batches per epoch. The last one is small.
+~ $5000/64=78.1$, nên mỗi epoch 79 batch. Batch cuối nhỏ hơn.
+! $12\cdot79=948$
+?? A network has training loss 0.02 and validation loss 0.61. After epoch 8 the validation loss was 0.38. What do you do first?
+~ Một mạng có training loss 0.02 và validation loss 0.61. Sau epoch 8, validation loss từng là 0.38. Bạn làm gì trước?
++ use early stopping and go back to the weights of epoch 8 ~ dùng early stopping và quay lại trọng số ở epoch 8
+- add two more layers, the network is too weak ~ thêm hai layer, vì mạng quá yếu
+- train longer until the validation loss falls again ~ huấn luyện lâu hơn tới khi validation loss giảm lại
+! Training loss near 0 means the network is strong enough. It's memorizing.
+~ Training loss gần 0 nghĩa là mạng đủ mạnh. Nó đang học thuộc.
+! The best version already existed, at epoch 8. Then try dropout or more data.
+~ Bản tốt nhất đã có rồi, ở epoch 8. Sau đó thử dropout hoặc thêm dữ liệu.
+
+## c13-prac | Practice: deep learning | Luyện tập: deep learning
+?? A $32\times32$ color picture goes through 10 filters of size $5\times5$, no padding, stride 1. Then $2\times2$ pooling.
+~ Ảnh màu $32\times32$ đi qua 10 filter cỡ $5\times5$, không padding, stride 1. Rồi pooling $2\times2$.
+= size after the filters ~ cạnh sau filter | 28 | 32-5+1
+= size after pooling ~ cạnh sau pooling | 14 | (32-5+1)//2
+= weights in the filters ~ số trọng số của filter | 760 | (5*5*3+1)*10
+! $32-5+1=28$, so $28\times28\times10$. Pooling halves it to $14\times14\times10$.
+~ $32-5+1=28$, nên là $28\times28\times10$. Pooling chia đôi còn $14\times14\times10$.
+! Each filter is 3 deep: $5\cdot5\cdot3+1=76$. Ten of them: 760.
+~ Mỗi filter dày 3: $5\cdot5\cdot3+1=76$. Mười cái: 760.
+?? A row of a picture is $0,0,0,9,9,9$. Slide the filter $(-1,0,1)$ along it. What are the 4 answers? Enter the largest one and their sum.
+~ Một dòng ảnh là $0,0,0,9,9,9$. Trượt filter $(-1,0,1)$ dọc theo nó. 4 kết quả là gì? Nhập số lớn nhất và tổng của chúng.
+= largest ~ lớn nhất | 9 | max(b-a for a,b in zip([0,0,0,9],[0,9,9,9]))
+= sum ~ tổng | 18 | sum(b-a for a,b in zip([0,0,0,9],[0,9,9,9]))
+! Right minus left in each window of 3: $0-0,\ 9-0,\ 9-0,\ 9-9$.
+~ Phải trừ trái trong mỗi cửa sổ 3 số: $0-0,\ 9-0,\ 9-0,\ 9-9$.
+! So $0,9,9,0$: large exactly at the edge.
+~ Vậy là $0,9,9,0$: lớn đúng ở chỗ có cạnh.
+?? An RNN without a bend has $h_t=2x_t+0.5h_{t-1}$, $h_0=0$. The inputs are 1, 3, 0. What is $h_3$?
+~ Một RNN không uốn có $h_t=2x_t+0.5h_{t-1}$, $h_0=0$. Đầu vào là 1, 3, 0. $h_3$ bằng bao nhiêu?
+= $h_3$ | 3.5 | .5*(2*3+.5*(2*1))
+! $h_1=2$, $h_2=6+1=7$, $h_3=0+3.5=3.5$
+?? Softmax: the network gives the scores $2,\ 0,\ 0$ for cat, dog, fox. What probability does it give to “cat”?
+~ Softmax: mạng cho điểm $2,\ 0,\ 0$ cho mèo, chó, cáo. Nó cho “mèo” xác suất bao nhiêu?
+= $P(\text{cat})$ | 0.787 | exp(2)/(exp(2)+2) | 0.01
+= loss if it's a cat ~ loss nếu đúng là mèo | 0.24 | -log(exp(2)/(exp(2)+2)) | 0.03
+! $e^2=7.39$ and $e^0=1$ twice: $\frac{7.39}{9.39}=0.787$
+~ $e^2=7.39$ và hai lần $e^0=1$: $\frac{7.39}{9.39}=0.787$
+! $-\ln0.787=0.24$
+?? You have 250 photos of 4 kinds of mushrooms. What gives the best chance of a useful model?
+~ Bạn có 250 ảnh của 4 loại nấm. Cách nào có cơ hội tốt nhất để ra mô hình dùng được?
++ a pretrained CNN, frozen, with a new last layer and augmentation ~ CNN đã huấn luyện sẵn, đóng băng, thêm layer cuối mới và augmentation
+- a deep CNN of your own, trained from random weights for 500 epochs ~ tự làm CNN sâu, huấn luyện từ trọng số ngẫu nhiên 500 epoch
+- a dense network on the flattened pixels, with dropout ~ mạng dense trên điểm ảnh trải phẳng, có dropout
+! 250 pictures are far too few for millions of weights. Borrow layers that already know edges and shapes, and learn only the last one.
+~ 250 ảnh quá ít cho hàng triệu trọng số. Mượn các layer đã biết cạnh và hình dạng, chỉ học layer cuối.

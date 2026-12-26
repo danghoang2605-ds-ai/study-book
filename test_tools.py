@@ -61,7 +61,7 @@ async def main():
         await pg.reload();await wait(900);ok('and stay closed',await ev("getComputedStyle(document.querySelector('#toc')).display")=='none');await ev("document.activeElement.blur()");await pg.keyboard.press('[');ok('a key opens them',await ev("getComputedStyle(document.querySelector('#toc')).display")!='none')
         await ev("document.querySelector('#py-names .stage').scrollIntoView({block:'center'})");await wait(500);await pg.click('#py-names .big');await wait(200);ok('a large figure',await ev(st+".getBoundingClientRect().width")>=1300);await pg.click('#py-names .nxt');await pg.keyboard.press('Escape');ok('Escape closes it',not await ev(st+".classList.contains('full')"))
         await pg.click('#py-names .star');await pg.click('#py-names .nb');await pg.keyboard.type('two labels <b>one</b> list');await go('csci3360/notes');ok('star and note are on My notes',await ev("document.querySelector('.nl textarea').value")=='two labels <b>one</b> list' and await ev("!!document.querySelector('.nl .on')"))
-        await go('csci3360/py-names');await ev("document.activeElement.blur()");await pg.keyboard.press('n');await wait(500);ok('n goes to the next lesson','py-control' in await ev("location.hash"))
+        await go('csci3360/py-names');await ev("document.activeElement.blur()");await pg.keyboard.press('n');await wait(500);ok('n goes to the next lesson',await ev("(L=>location.hash.endsWith(L[L.indexOf('py-names')+1]))(COURSES.find(c=>c.id==='csci3360').ch[0].s)"))
         # save, load, old progress
         await pg.click('#bvi');await pg.click('#bth');await pg.select_option('#pick','');await wait(500)
         async with pg.expect_download() as dl: await pg.click('#exp')

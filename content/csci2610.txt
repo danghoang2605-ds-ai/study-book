@@ -475,7 +475,7 @@ In the list 3, 8, 12, 17, 25, 31, 40, places 1 to 7:
 ~ Thuật toán **greedy** chọn bước tốt nhất ngay lúc này và không nhìn lại.
 - Coins 1, 3, 4, amount 6: greedy gives $4+1+1$, but $3+3$ is better.
 ~ Xu 1, 3, 4, cần 6: greedy cho $4+1+1$, nhưng $3+3$ tốt hơn.
-@fig tables {o:{t:v=>{const a=[2,5,7,11,14,18,23,27,31,36,40,45,52,58,63,70],S=[[0,15],[8,15],[8,10],[10,10]],[i,j]=S[Math.round(v.s)],m=Math.floor((i+j)/2);return[{title:'find 40',head:a.map((_,k)=>k),rows:[a],w:Array(16).fill(2.95),hl:(r,c)=>c===m?'g':c>=i&&c<=j?'b':null,dim:(r,c)=>c<i||c>j}]}},v:{s:0},ctl:[['s','look',0,3,1,['1st','2nd','3rd','4th']]],eq:v=>[R`\text{middle: }27<40,\text{ so go right}`,R`\text{middle: }45>40,\text{ so go left}`,R`\text{middle: }36<40,\text{ so go right}`,R`\gd{\text{found at index 10 after 4 looks}}`][Math.round(v.s)]}
+@fig tables {o:{low:1,t:v=>{const a=[2,5,7,11,14,18,23,27,31,36,40,45,52,58,63,70],S=[[0,15],[8,15],[8,10],[10,10]],[i,j]=S[Math.round(v.s)],m=Math.floor((i+j)/2);return[{title:'find 40',head:a.map((_,k)=>k),rows:[a],w:Array(16).fill(2.95),hl:(r,c)=>c===m?'g':c>=i&&c<=j?'b':null,dim:(r,c)=>c<i||c>j}]}},v:{s:0},ctl:[['s','look',0,3,1,['1st','2nd','3rd','4th']]],eq:v=>[R`\text{middle: }27<40,\text{ so go right}`,R`\text{middle: }45>40,\text{ so go left}`,R`\text{middle: }36<40,\text{ so go right}`,R`\gd{\text{found at index 10 after 4 looks}}`][Math.round(v.s)]}
 
 ## d3-prac | Practice | Luyện tập
 ?? Order these by growth, then give the position (1 = slowest) of $n^{1.5}$ among: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$.

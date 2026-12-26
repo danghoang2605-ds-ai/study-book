@@ -1,0 +1,537 @@
+## d5-full | One induction proof, written the way it's graded | Một chứng minh quy nạp, viết đúng kiểu được chấm điểm
+An induction proof has four fixed parts. Graders look for each of them, so give each its own line.
+~ Chứng minh quy nạp có bốn phần cố định. Người chấm tìm từng phần, nên cho mỗi phần một dòng riêng.
+| Part | Words you can copy |
+| **claim** | “Let $P(n)$ be the statement …” |
+| **base case** | “$P(b)$ is true because …” |
+| **inductive hypothesis** (IH) | “Assume $P(k)$ for some $k\ge b$, that is, …” |
+| **inductive step** | “We show $P(k+1)$, that is, …”, and say where the IH is used |
+~| Phần | Câu có thể dùng luôn |
+~| **mệnh đề** | “Let $P(n)$ be the statement …” |
+~| **bước cơ sở (base case)** | “$P(b)$ is true because …” |
+~| **giả thiết quy nạp (IH)** | “Assume $P(k)$ for some $k\ge b$, that is, …” |
+~| **bước quy nạp** | “We show $P(k+1)$, that is, …”, và nói rõ chỗ dùng IH |
+>h Worked example: $2^n<n!$ for all $n\ge4$ ~ Ví dụ: $2^n<n!$ với mọi $n\ge4$
+#. **Claim.** Let $P(n)$ be the statement $2^n<n!$. We show $P(n)$ for all $n\ge4$.
+~ **Mệnh đề.** Gọi $P(n)$ là $2^n<n!$. Ta chứng minh $P(n)$ với mọi $n\ge4$.
+#. **Base case.** $2^4=16<24=4!$, so $P(4)$ is true.
+~ **Cơ sở.** $2^4=16<24=4!$, nên $P(4)$ đúng.
+#. **IH.** Assume $2^k<k!$ for some $k\ge4$.
+~ **IH.** Giả sử $2^k<k!$ với một $k\ge4$ nào đó.
+#. **Step.** We show $2^{k+1}<(k+1)!$.
+~ **Bước quy nạp.** Ta chứng minh $2^{k+1}<(k+1)!$.
+$$\begin{aligned}2^{k+1}&=2\cdot2^k\\&<2\cdot k!&&\text{by the IH}\\&<(k+1)\,k!&&\text{since }2<k+1\\&=(k+1)!\end{aligned}$$
+#. So $P(k+1)$ is true. By induction $P(n)$ holds for all $n\ge4$. $\blacksquare$
+~ Vậy $P(k+1)$ đúng. Theo quy nạp, $P(n)$ đúng với mọi $n\ge4$. $\blacksquare$
+>h Worked example: $3\mid(n^3-n)$, only the step ~ Ví dụ: $3\mid(n^3-n)$, chỉ viết bước quy nạp
+#. IH: $k^3-k=3c$ for an integer $c$.
+~ IH: $k^3-k=3c$ với $c$ nguyên.
+#. $(k+1)^3-(k+1)=(k^3-k)+3k^2+3k=3(c+k^2+k)$ ✓
+- Expand until the IH shows up inside. Here it's the $(k^3-k)$.
+~ Khai triển cho tới khi IH hiện ra ở trong. Ở đây là phần $(k^3-k)$.
+>h Points are lost here ~ Chỗ hay mất điểm
+| Written | Problem |
+| “Assume $P(k)$ for all $k$” | that's the whole claim. Write “for some $k\ge b$” |
+| starting from $2^{k+1}<(k+1)!$ | that's the goal. Start from one side |
+| IH never used | then it isn't an induction |
+~| Đã viết | Sai ở đâu |
+~| “Assume $P(k)$ for all $k$” | đó là cả mệnh đề rồi. Viết “for some $k\ge b$” |
+~| bắt đầu từ $2^{k+1}<(k+1)!$ | đó là đích. Hãy bắt đầu từ một vế |
+~| không dùng IH ở đâu cả | thì không phải quy nạp |
+>trap Check that the base case fits. $2^n<n!$ is false for $n=1,2,3$, so a base case at 1 would be wrong.
+~ Kiểm tra xem bước cơ sở có đúng không. $2^n<n!$ sai với $n=1,2,3$, nên lấy cơ sở ở 1 là sai.
+@fig curve {v:{n:4},ctl:[['n','$n$',1,6,1]],o:{x:[.8,6.4],y:[0,130],xl:'n',f:[(x)=>2**x],c:[0],lab:[()=>[R`\bl{2^n}`,6.2,2**6.2,'',-16,-14]],dots:v=>[1,2,3,4,5].map(k=>[k,[1,2,6,24,120][k-1],k===Math.round(v.n)?2:1,8]).concat(Math.round(v.n)<6?[[v.n,2**v.n,0,8]]:[])},eq:v=>{const m=Math.round(v.n),f=[1,2,6,24,120,720][m-1];return R`2^{${m}}=\bl{${2**m}}\ ${2**m<f?'<':'\\not<'}\ \og{${f}}=${m}!${m<4?R`\qquad\text{not true yet}`:R`\qquad\gd{\text{true from here on}}`}`}}
+
+## d5-def | Define a thing by itself, then prove things about it | Định nghĩa một thứ bằng chính nó, rồi chứng minh về nó
+A **recursive definition** has two parts: a start, and a rule that builds the next one from what you have.
+~ **Định nghĩa đệ quy** có hai phần: chỗ bắt đầu, và một quy tắc dựng cái tiếp theo từ những gì đã có.
+| Object | Start | Rule |
+| powers | $a^0=1$ | $a^{n+1}=a\cdot a^n$ |
+| a set $S$ | $3\in S$ | if $x,y\in S$ then $x+y\in S$ |
+| bit strings | the empty string $\lambda$ | if $w$ is one, so are $w0$ and $w1$ |
+| length $\ell$ | $\ell(\lambda)=0$ | $\ell(wx)=\ell(w)+1$ for a symbol $x$ |
+~| Đối tượng | Bắt đầu | Quy tắc |
+~| lũy thừa |  |  |
+~| một tập $S$ |  | nếu $x,y\in S$ thì $x+y\in S$ |
+~| chuỗi bit | chuỗi rỗng $\lambda$ | nếu $w$ là chuỗi thì $w0$ và $w1$ cũng vậy |
+~| độ dài $\ell$ |  | $\ell(wx)=\ell(w)+1$ với một ký tự $x$ |
+- That $S$ is $\{3,6,9,12,\dots\}$. Nothing gets in unless the start or the rule puts it there.
+~ Tập $S$ đó là $\{3,6,9,12,\dots\}$. Không gì lọt vào được nếu không nhờ chỗ bắt đầu hoặc quy tắc.
+>h Structural induction ~ Quy nạp cấu trúc
+>f true for the start ~ đúng ở chỗ bắt đầu | if it's true for the parts, the rule keeps it true ~ đúng với các phần thì quy tắc giữ cho nó đúng | true for everything ~ đúng với tất cả
+>h Worked example: every element of $S$ is divisible by 3 ~ Ví dụ: mọi phần tử của $S$ chia hết cho 3
+#. **Start.** $3\mid3$ ✓
+~ **Bắt đầu.** $3\mid3$ ✓
+#. **Rule.** Let $x,y\in S$ with $3\mid x$ and $3\mid y$. Then $3\mid(x+y)$, so the new element is fine too.
+~ **Quy tắc.** Cho $x,y\in S$ với $3\mid x$ và $3\mid y$. Khi đó $3\mid(x+y)$, nên phần tử mới cũng ổn.
+#. So every element of $S$ is a multiple of 3. $\blacksquare$
+~ Vậy mọi phần tử của $S$ là bội của 3. $\blacksquare$
+- That shows $S\subseteq\{3,6,9,\dots\}$. The other direction is ordinary induction: $3n\in S$ gives $3n+3\in S$.
+~ Thế là có $S\subseteq\{3,6,9,\dots\}$. Chiều kia dùng quy nạp thường: $3n\in S$ cho $3n+3\in S$.
+>h Write your own definition ~ Tự viết một định nghĩa
+| Wanted | Start | Rule |
+| odd positive integers | $1$ | $x\to x+2$ |
+| $1,2,4,8,\dots$ | $1$ | $x\to2x$ |
+| palindromes over $\{0,1\}$ | $\lambda$, 0, 1 | $w\to0w0$ and $w\to1w1$ |
+~| Muốn có | Bắt đầu | Quy tắc |
+~| số lẻ dương |  |  |
+~|  |  |  |
+~| chuỗi đọc xuôi ngược như nhau trên $\{0,1\}$ | $\lambda$, 0, 1 | $w\to0w0$ và $w\to1w1$ |
+>trap Forget the start and the set is empty, since the rule has nothing to work with. For palindromes, forgetting 0 and 1 loses all odd lengths.
+~ Quên chỗ bắt đầu thì tập rỗng, vì quy tắc không có gì để dùng. Với palindrome, quên 0 và 1 thì mất hết các độ dài lẻ.
+@fig tables {o:{low:1,t:v=>{const L=[[3],[3,6],[3,6,9,12],[3,6,9,12,15,18,21,24]],k=Math.round(v.k),a=L[k],o=k?L[k-1].length:0;return[{nohead:1,head:Array(8).fill(''),rows:[[...a,...Array(8-a.length).fill('')]],w:Array(8).fill(4.4),hl:(i,j)=>j>=a.length?null:j>=o?'g':'b'}]}},v:{k:2},ctl:[['k','round',0,3,1,['start','1','2','3']]],eq:v=>[R`3\in S`,R`3+3=\gd{6}`,R`3+6=\gd{9},\quad6+6=\gd{12}`,R`\text{add any two of them: up to }12+12=\gd{24}`][Math.round(v.k)]}
+
+## d5-prog | Prove that a program is right | Chứng minh một chương trình chạy đúng
+Testing shows that a program worked on some inputs. A proof shows that it works on all of them, and the tool is induction.
+~ Chạy thử chỉ cho biết chương trình đúng với vài đầu vào. Chứng minh thì đúng với mọi đầu vào, và công cụ là quy nạp.
+| Program | Proof |
+| recursion | induction on the size of the input |
+| a loop | a **loop invariant**: a sentence that's true before every round |
+~| Chương trình | Chứng minh |
+~| đệ quy | quy nạp theo cỡ của đầu vào |
+~| vòng lặp | một **bất biến vòng lặp (loop invariant)**: một câu luôn đúng trước mỗi vòng |
+>h Worked example: a recursive power ~ Ví dụ: tính lũy thừa bằng đệ quy
+```
+def power(a, n):
+    if n == 0:
+        return 1
+    return a * power(a, n - 1)
+```
+#. Base: $n=0$ returns $1=a^0$ ✓
+~ Cơ sở: $n=0$ trả về $1=a^0$ ✓
+#. Step: if `power(a, k)` returns $a^k$, then `power(a, k+1)` returns $a\cdot a^k=a^{k+1}$ ✓
+~ Bước quy nạp: nếu `power(a, k)` trả về $a^k$ thì `power(a, k+1)` trả về $a\cdot a^k=a^{k+1}$ ✓
+>h Worked example: a loop ~ Ví dụ: một vòng lặp
+```
+i, f = 1, 1
+while i < n:
+    i = i + 1
+    f = f * i
+```
+Invariant: “$f=i!$ and $i\le n$”.
+~ Bất biến: “$f=i!$ và $i\le n$”.
+| Check | Why it holds |
+| before the loop | $f=1=1!$ |
+| one round | $i$ becomes $i+1$, $f$ becomes $i!\,(i+1)=(i+1)!$ |
+| at the end | the loop stops at $i=n$, so $f=n!$ |
+| it does stop | $i$ grows by 1 each round |
+~| Kiểm tra | Vì sao đúng |
+~| trước vòng lặp |  |
+~| một vòng | $i$ thành $i+1$, $f$ thành $i!\,(i+1)=(i+1)!$ |
+~| lúc kết thúc | vòng lặp dừng khi $i=n$, nên $f=n!$ |
+~| có dừng thật | mỗi vòng $i$ tăng 1 |
+>h Recursion can be wasteful ~ Đệ quy có thể rất phí
+- `fib(n) = fib(n-1) + fib(n-2)` computes the same values again and again: `fib(30)` makes about 2.7 million calls. A loop needs 29 additions.
+~ `fib(n) = fib(n-1) + fib(n-2)` tính đi tính lại cùng những giá trị: `fib(30)` gọi khoảng 2.7 triệu lần. Dùng vòng lặp chỉ cần 29 phép cộng.
+>h Merge sort in one line ~ Merge sort trong một dòng
+>f split in half ~ chia đôi | sort each half the same way ~ xếp từng nửa y như vậy | merge: take the smaller front number ~ trộn: lấy số nhỏ hơn ở đầu
+- $\log_2n$ levels with at most $n$ comparisons each: $O(n\log n)$.
+~ $\log_2n$ tầng, mỗi tầng nhiều nhất $n$ lần so: $O(n\log n)$.
+>trap An invariant that's true but useless, like “$i\ge1$”, proves nothing. At the end it must give you the result.
+~ Bất biến đúng mà vô dụng, như “$i\ge1$”, chẳng chứng minh được gì. Lúc kết thúc nó phải cho ra kết quả cần tìm.
+@fig trace {o:{code:['i, f = 1, 1','while i < n:','    i = i + 1','    f = f * i'],st:[[0,{n:4,i:1,f:1},'f = 1! holds before the loop'],[3,{n:4,i:2,f:2},'f = 2!'],[3,{n:4,i:3,f:6},'f = 3!'],[3,{n:4,i:4,f:24},'f = 4!'],[1,{n:4,i:4,f:24},'i = n, so stop: f = n!']]}}
+
+## d6-seat | Seating people: together, apart, in a circle | Xếp chỗ ngồi: ngồi cạnh nhau, ngồi tách ra, ngồi vòng tròn
+Most counting problems on exams are one of five moves. Learn to recognize the words.
+~ Phần lớn bài đếm trong đề thi là một trong năm nước đi. Học cách nhận ra chữ dùng trong đề.
+| Words in the problem | Move |
+| “sit **together**” | glue them into one block, then arrange inside the block |
+| “**not** together” | all minus together |
+| “**no two** next to each other” | place the others first, then use the gaps |
+| “**at least** one” | all minus none |
+| “around a **round table**” | fix one person, arrange the rest: $(n-1)!$ |
+~| Chữ trong đề | Nước đi |
+~| “sit **together**” | dán thành một khối, rồi xếp bên trong khối |
+~| “**not** together” | tất cả trừ ngồi cạnh nhau |
+~| “**no two** next to each other” | xếp những người khác trước, rồi dùng các khoảng trống |
+~| “**at least** one” | tất cả trừ không có ai |
+~| “around a **round table**” | cố định một người, xếp số còn lại: $(n-1)!$ |
+>h Worked example: 5 people in a row, among them Ana and Ben ~ Ví dụ: 5 người một hàng, trong đó có Ana và Ben
+| Condition | Count |
+| none | $5!=120$ |
+| Ana and Ben together | $4!\cdot2!=48$ |
+| Ana and Ben not together | $120-48=72$ |
+| Ana somewhere left of Ben | $120/2=60$ |
+| round table, no condition | $4!=24$ |
+~| Điều kiện | Số cách |
+~| không có |  |
+~| Ana và Ben cạnh nhau |  |
+~| Ana và Ben không cạnh nhau |  |
+~| Ana ở đâu đó bên trái Ben |  |
+~| bàn tròn, không điều kiện |  |
+>h Worked example: 4 women and 3 men, no two men adjacent ~ Ví dụ: 4 nữ và 3 nam, không hai nam nào cạnh nhau
+#. Seat the women: $4!=24$.
+~ Xếp nữ trước: $4!=24$.
+#. They leave 5 gaps, ends included. Put the men into 3 different gaps, in order: $5\cdot4\cdot3=60$.
+~ Có 5 khoảng trống, tính cả hai đầu. Đặt 3 nam vào 3 khoảng khác nhau, có thứ tự: $5\cdot4\cdot3=60$.
+#. $24\cdot60=1440$
+>h Worked example: a committee of 4 from 6 women and 5 men ~ Ví dụ: ban 4 người chọn từ 6 nữ và 5 nam
+| Condition | Count |
+| exactly 2 women | $\binom62\binom52=150$ |
+| at least one man | $\binom{11}4-\binom64=330-15=315$ |
+| Ana and Ben can't both be in | $\binom{11}4-\binom92=330-36=294$ |
+~| Điều kiện | Số cách |
+~| đúng 2 nữ |  |
+~| ít nhất một nam |  |
+~| Ana và Ben không được cùng có mặt |  |
+>trap “At least one man” isn't $5\cdot\binom{10}3=600$. That counts a committee with two men twice, once for each “first” man.
+~ “At least one man” không phải $5\cdot\binom{10}3=600$. Cách đó đếm một ban có hai nam tới hai lần, mỗi lần coi một người là “người đầu tiên”.
+@fig tables {o:{low:1,t:v=>{const S=[['A','B','C','D','E'],['A B','C','D','E',''],['C','A B','D','E',''],['C','D','A B','E',''],['C','D','E','A B','']],k=Math.round(v.k);return[{nohead:1,head:Array(5).fill(''),rows:[S[k]],w:Array(5).fill(6.4),hl:(i,j)=>/A|B/.test(S[k][j])?'g':S[k][j]?'b':null,dim:(i,j)=>!S[k][j]}]}},v:{k:0},ctl:[['k','view',0,4,1,['5 people','block first','2nd','3rd','last']]],eq:v=>Math.round(v.k)?R`\text{4 things to arrange: }4!=24\qquad\times\,2\text{ (AB or BA)}=\gd{48}`:R`5!=120\text{ ways without a condition}`}
+
+## d6-story | Prove a formula by telling a story | Chứng minh công thức bằng cách kể chuyện
+Count the same thing in two ways and the two answers must be equal. No algebra needed. That's a **combinatorial proof**.
+~ Đếm cùng một thứ bằng hai cách thì hai đáp số phải bằng nhau. Không cần biến đổi đại số. Đó là **chứng minh tổ hợp (combinatorial proof)**.
+>f choose a question ~ chọn một câu hỏi | answer it in the way of the left side ~ trả lời theo kiểu vế trái | answer it in the way of the right side ~ trả lời theo kiểu vế phải | so they're equal ~ nên chúng bằng nhau
+>h Worked example: $k\binom nk=n\binom{n-1}{k-1}$ ~ Ví dụ: $k\binom nk=n\binom{n-1}{k-1}$
+**Question**: from $n$ people, how many ways are there to pick a team of $k$ with a captain?
+~ **Câu hỏi**: từ $n$ người, có bao nhiêu cách chọn một đội $k$ người có đội trưởng?
+#. Left: pick the team, $\binom nk$ ways, then the captain in it, $k$ ways.
+~ Vế trái: chọn đội, $\binom nk$ cách, rồi chọn đội trưởng trong đội, $k$ cách.
+#. Right: pick the captain first, $n$ ways, then the other $k-1$ from the remaining $n-1$.
+~ Vế phải: chọn đội trưởng trước, $n$ cách, rồi chọn $k-1$ người còn lại từ $n-1$ người.
+#. Same teams, so both numbers are equal. $\blacksquare$
+~ Cùng đếm những đội đó, nên hai số bằng nhau. $\blacksquare$
+- Numbers: $n=5$, $k=3$ gives $3\cdot10=30$ and $5\cdot6=30$ ✓
+~ Thử số: $n=5$, $k=3$ cho $3\cdot10=30$ và $5\cdot6=30$ ✓
+>h Two more stories ~ Thêm hai câu chuyện
+| Formula | Question |
+| $\sum_{k=0}^n\binom nk=2^n$ | How many subsets? By size, or in/out for each element |
+| $\binom{m+n}r=\sum_{k=0}^r\binom mk\binom n{r-k}$ | Teams of $r$ from $m$ women and $n$ men, sorted by the number $k$ of women |
+~| Công thức | Câu hỏi |
+~|  | Có bao nhiêu tập con? Đếm theo cỡ, hoặc mỗi phần tử có/không |
+~|  | Đội $r$ người từ $m$ nữ và $n$ nam, chia theo số nữ $k$ |
+- The second is **Vandermonde's identity**. With $m=n=r=2$: $\binom42=6=1+4+1$ ✓
+~ Cái thứ hai là **đẳng thức Vandermonde**. Với $m=n=r=2$: $\binom42=6=1+4+1$ ✓
+>h Finding the story ~ Tìm ra câu chuyện
+| You see | Think |
+| a product | “and then”, two choices in a row |
+| a sum | “or”, sorted into cases |
+| $2^n$ | yes or no for each of $n$ things |
+| a factor $k$ or $n$ | someone gets a special role |
+~| Bạn thấy | Hãy nghĩ |
+~| tích | “rồi sau đó”, hai lựa chọn nối tiếp |
+~| tổng | “hoặc”, chia thành trường hợp |
+~| $2^n$ | có hay không cho từng thứ trong $n$ thứ |
+~| thừa số $k$ hoặc $n$ | có ai đó giữ vai trò đặc biệt |
+>trap Both sides have to answer the **same** question. State it first, in one sentence, and don't change it halfway.
+~ Hai vế phải trả lời **cùng một** câu hỏi. Nêu nó ra trước, bằng một câu, và đừng đổi giữa chừng.
+
+## d7-rv | A random variable turns outcomes into numbers | Biến ngẫu nhiên đổi kết quả thành con số
+Roll two dice: 36 outcomes. Often you only care about one number, like the sum. The rule that gives you this number is a **random variable**.
+~ Gieo hai xúc xắc: 36 kết quả. Thường bạn chỉ quan tâm một con số, như tổng. Quy tắc cho ra con số đó là **biến ngẫu nhiên**.
+- It's a function from outcomes to numbers. It isn't a variable, and there's nothing random about the rule.
+~ Nó là một hàm từ kết quả tới số. Nó chẳng phải “biến”, và bản thân quy tắc cũng không ngẫu nhiên.
+>h Worked example: three coin tosses, $X$ = number of heads ~ Ví dụ: tung ba đồng xu, $X$ = số mặt ngửa
+| Outcomes | $X$ | $P(X=r)$ |
+| TTT | 0 | $1/8$ |
+| HTT, THT, TTH | 1 | $3/8$ |
+| HHT, HTH, THH | 2 | $3/8$ |
+| HHH | 3 | $1/8$ |
+~| Kết quả | $X$ | $P(X=r)$ |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+- The last two columns are the **distribution** of $X$. The probabilities add up to 1. Always check that.
+~ Hai cột cuối là **phân phối (distribution)** của $X$. Các xác suất cộng lại bằng 1. Lúc nào cũng nên kiểm tra.
+#. $P(X\ge2)=\frac38+\frac18=\frac12$
+#. $E(X)=0\cdot\frac18+1\cdot\frac38+2\cdot\frac38+3\cdot\frac18=1.5$
+>h Distributions with a name ~ Những phân phối có tên
+| Name | Story | $P$ |
+| **uniform** | $n$ outcomes, all alike | $1/n$ each |
+| **Bernoulli** | one try, yes or no | $p$ and $1-p$ |
+| **binomial** | successes in $n$ tries | $\binom nkp^k(1-p)^{n-k}$ |
+| **geometric** | tries until the first success | $(1-p)^{k-1}p$, mean $\frac1p$ |
+~| Tên | Câu chuyện | $P$ |
+~| **đều (uniform)** | $n$ kết quả như nhau | mỗi cái $1/n$ |
+~| **Bernoulli** | thử một lần, được hoặc không |  |
+~| **nhị thức (binomial)** | số lần thành công trong $n$ lần |  |
+~| **hình học (geometric)** | thử tới lần thành công đầu tiên | $(1-p)^{k-1}p$, trung bình $\frac1p$ |
+- Rolling until the first six takes $\frac1{1/6}=6$ rolls on average.
+~ Gieo tới khi ra mặt sáu đầu tiên mất trung bình $\frac1{1/6}=6$ lần.
+>h A loaded die ~ Xúc xắc bị gian
+- 6 is twice as likely as each other face. Say the others have $x$: $5x+2x=1$, so $x=\frac17$ and $P(6)=\frac27$.
+~ Mặt 6 dễ ra gấp đôi mỗi mặt khác. Gọi mỗi mặt khác là $x$: $5x+2x=1$, nên $x=\frac17$ và $P(6)=\frac27$.
+- $P(\text{even})=\frac17+\frac17+\frac27=\frac47$. Add the outcomes, don't count them.
+~ $P(\text{chẵn})=\frac17+\frac17+\frac27=\frac47$. Cộng xác suất các kết quả, đừng đếm số kết quả.
+>trap $X$ and “$X=2$” are different things. $X$ is the rule, $X=2$ is an event, the set of outcomes HHT, HTH, THH.
+~ $X$ và “$X=2$” là hai thứ khác nhau. $X$ là quy tắc, còn $X=2$ là một biến cố, tức tập các kết quả HHT, HTH, THH.
+@fig bars {o:{y:[0,.45],b:v=>[1,3,3,1].map((c,i)=>[String(i),c/8,i>=v.r?2:0,c+'/8'])},v:{r:2},ctl:[['r','at least',0,3,1]],eq:v=>{const r=Math.round(v.r),s=[1,3,3,1].slice(r).reduce((a,b)=>a+b);return R`P(X\ge${r})=\gd{\frac{${s}}8}`}}
+
+## d7-binom | Exactly $k$ successes in $n$ tries | Đúng $k$ lần thành công trong $n$ lần thử
+Same experiment, again and again, each time yes or no. How likely are exactly $k$ yeses?
+~ Cùng một phép thử, lặp đi lặp lại, mỗi lần được hoặc không. Khả năng có đúng $k$ lần được là bao nhiêu?
+- The number of yeses then follows the **binomial distribution**:
+~ Số lần được khi đó theo **phân phối nhị thức (binomial)**:
+$$P(X=k)=\underbrace{\binom nk}_{\text{which tries}}\ \underbrace{p^k}_{\text{yes}}\ \underbrace{(1-p)^{n-k}}_{\text{no}}$$
+>h May I use it? ~ Có được dùng không?
+| Condition | Breaks when |
+| fixed number of tries $n$ | you stop at the first success |
+| the same $p$ every time | drawing cards without putting them back |
+| tries are independent | students who copy from each other |
+| only yes or no | you care which face shows |
+~| Điều kiện | Hỏng khi |
+~| số lần thử $n$ cố định | dừng ở lần thành công đầu tiên |
+~| $p$ lần nào cũng như nhau | rút bài mà không trả lại |
+~| các lần độc lập | sinh viên chép bài nhau |
+~| chỉ có được hoặc không | bạn quan tâm mặt nào hiện ra |
+>h Worked example: guessing on a quiz ~ Ví dụ: đoán mò bài quiz
+5 questions, 4 options each, so $p=\frac14$.
+~ 5 câu, mỗi câu 4 lựa chọn, nên $p=\frac14$.
+#. Exactly 2 right: $\binom52(0.25)^2(0.75)^3=10\cdot0.0625\cdot0.4219=0.264$
+~ Đúng 2 câu: $\binom52(0.25)^2(0.75)^3=10\cdot0.0625\cdot0.4219=0.264$
+#. At least 1 right: $1-0.75^5=0.763$
+~ Ít nhất 1 câu: $1-0.75^5=0.763$
+#. Expected: $np=1.25$ right, sd $\sqrt{np(1-p)}=0.97$
+~ Trung bình: đúng $np=1.25$ câu, độ lệch chuẩn $\sqrt{np(1-p)}=0.97$
+>h Which words, which sum? ~ Chữ nào, cộng gì?
+| Words | Compute |
+| exactly 2 | $P(2)$ |
+| at most 2 | $P(0)+P(1)+P(2)$ |
+| fewer than 2 | $P(0)+P(1)$ |
+| at least 2 | $1-P(0)-P(1)$ |
+~| Chữ | Tính |
+~| exactly 2 (đúng 2) |  |
+~| at most 2 (nhiều nhất 2) |  |
+~| fewer than 2 (ít hơn 2) |  |
+~| at least 2 (ít nhất 2) |  |
+```
+from scipy.stats import binom
+binom.pmf(2, 5, 0.25)    #> 0.2637
+binom.cdf(2, 5, 0.25)    #> 0.8965
+```
+- `pmf` is “exactly”, `cdf` is “at most”.
+~ `pmf` là “đúng bằng”, `cdf` là “nhiều nhất”.
+>trap Don't forget $\binom nk$. $p^2(1-p)^3$ alone is one fixed order like yes, yes, no, no, no.
+~ Đừng quên $\binom nk$. Riêng $p^2(1-p)^3$ chỉ là một thứ tự cố định như được, được, không, không, không.
+@fig binom {o:{nmax:20},v:{n:5,p:.25,k:2}}
+
+## d8-nonh | A recurrence with something extra | Công thức truy hồi có thêm phần dư
+$a_n=3a_{n-1}+2$ isn't just “times 3”. The $+2$ makes it **nonhomogeneous**. Solve it in two parts and add them.
+~ $a_n=3a_{n-1}+2$ không chỉ là “nhân 3”. Phần $+2$ làm nó **không thuần nhất (nonhomogeneous)**. Giải hai phần rồi cộng lại.
+$$a_n=\underbrace{a_n^{(h)}}_{\text{without the extra}}+\underbrace{a_n^{(p)}}_{\text{one special solution}}$$
+>h What to try ~ Thử dạng nào
+| Extra term $F(n)$ | Try |
+| a number | $c$ |
+| $n$ | $cn+d$ |
+| $s^n$, $s$ not a root | $c\,s^n$ |
+| $s^n$, $s$ is a root | $c\,n\,s^n$ |
+~| Phần thêm $F(n)$ | Thử |
+~| một số |  |
+~|  |  |
+~| $s^n$, $s$ không phải nghiệm |  |
+~| $s^n$, $s$ là nghiệm |  |
+>h Worked example: $a_n=3a_{n-1}+2$, $a_0=1$ ~ Ví dụ: $a_n=3a_{n-1}+2$, $a_0=1$
+#. Without the extra: $a_n=3a_{n-1}$, so $\alpha\,3^n$.
+~ Bỏ phần thêm: $a_n=3a_{n-1}$, nên là $\alpha\,3^n$.
+#. Try a constant: $c=3c+2$, so $c=-1$.
+~ Thử hằng số: $c=3c+2$, nên $c=-1$.
+#. Together $a_n=\alpha\,3^n-1$. Now the start: $1=\alpha-1$, so $\alpha=2$.
+~ Cộng lại $a_n=\alpha\,3^n-1$. Giờ mới dùng giá trị đầu: $1=\alpha-1$, nên $\alpha=2$.
+#. $a_n=2\cdot3^n-1$. Check: $a_1=5=3\cdot1+2$ ✓
+~ $a_n=2\cdot3^n-1$. Thử: $a_1=5=3\cdot1+2$ ✓
+>h Worked example: the extra term is a root ~ Ví dụ: phần thêm trùng với nghiệm
+$a_n=2a_{n-1}+2^n$, $a_0=1$. The root is 2 as well.
+~ $a_n=2a_{n-1}+2^n$, $a_0=1$. Nghiệm cũng là 2.
+#. Try $c\,n\,2^n$: $c\,n\,2^n=2c(n-1)2^{n-1}+2^n$. Divide by $2^n$: $cn=c(n-1)+1$, so $c=1$.
+~ Thử $c\,n\,2^n$: $c\,n\,2^n=2c(n-1)2^{n-1}+2^n$. Chia cho $2^n$: $cn=c(n-1)+1$, nên $c=1$.
+#. $a_n=\alpha2^n+n2^n$, and $a_0=1$ gives $\alpha=1$. So $a_n=(n+1)2^n$.
+~ $a_n=\alpha2^n+n2^n$, và $a_0=1$ cho $\alpha=1$. Vậy $a_n=(n+1)2^n$.
+#. Check: $a_1=4=2\cdot1+2$ ✓
+~ Thử: $a_1=4=2\cdot1+2$ ✓
+>h Worked example: a double root ~ Ví dụ: nghiệm kép
+$a_n=6a_{n-1}-9a_{n-2}$, $a_0=1$, $a_1=6$.
+#. $r^2-6r+9=(r-3)^2$, so $a_n=(\alpha+\beta n)3^n$.
+~ $r^2-6r+9=(r-3)^2$, nên $a_n=(\alpha+\beta n)3^n$.
+#. $\alpha=1$ and $3(1+\beta)=6$, so $\beta=1$: $a_n=(1+n)3^n$.
+~ $\alpha=1$ và $3(1+\beta)=6$, nên $\beta=1$: $a_n=(1+n)3^n$.
+>trap Use the starting values **last**. If you fix $\alpha$ before adding the special solution, the first term comes out wrong.
+~ Dùng giá trị đầu **sau cùng**. Tính $\alpha$ trước khi cộng nghiệm đặc biệt thì ngay số hạng đầu đã sai.
+
+## d8-gen | Generating functions: let a product do the counting | Hàm sinh: để phép nhân đếm giúp
+Write a sequence as the coefficients of a power series. Then multiplying polynomials does the counting for you.
+~ Viết một dãy số thành các hệ số của một chuỗi lũy thừa. Khi đó nhân đa thức chính là đếm.
+$$G(x)=a_0+a_1x+a_2x^2+a_3x^3+\dots$$
+- The exponent says **how many**, the coefficient says **in how many ways**. $x$ itself never gets a value.
+~ Số mũ nói **bao nhiêu**, hệ số nói **có mấy cách**. Bản thân $x$ không bao giờ nhận giá trị nào.
+>h Series to know ~ Các chuỗi nên thuộc
+| Series | Coefficient of $x^n$ |
+| $\dfrac1{1-x}=1+x+x^2+\dots$ | $1$ |
+| $\dfrac1{1-ax}$ | $a^n$ |
+| $(1+x)^m$ | $\binom mn$ |
+| $\dfrac1{(1-x)^k}$ | $\binom{n+k-1}{n}$ |
+~| Chuỗi | Hệ số của $x^n$ |
+~|  |  |
+~|  |  |
+~|  |  |
+~|  |  |
+- The last row is stars and bars.
+~ Dòng cuối chính là stars and bars.
+>h Worked example: 5 cookies for 3 children ~ Ví dụ: 5 cái bánh cho 3 đứa trẻ
+Everybody gets at least 1 and at most 3.
+~ Ai cũng được ít nhất 1 và nhiều nhất 3 cái.
+#. One child: $x+x^2+x^3$, that is “1 or 2 or 3 cookies”.
+~ Một đứa: $x+x^2+x^3$, nghĩa là “1 hoặc 2 hoặc 3 cái”.
+#. Three children: $(x+x^2+x^3)^3=x^3(1+x+x^2)^3$.
+~ Ba đứa: $(x+x^2+x^3)^3=x^3(1+x+x^2)^3$.
+#. We need $x^5$, so $x^2$ in $(1+x+x^2)^3=1+3x+6x^2+7x^3+\dots$ The answer is 6.
+~ Cần $x^5$, tức $x^2$ trong $(1+x+x^2)^3=1+3x+6x^2+7x^3+\dots$ Đáp số là 6.
+#. Check by listing: 3+1+1 in 3 orders, 2+2+1 in 3 orders ✓
+~ Thử bằng cách liệt kê: 3+1+1 có 3 thứ tự, 2+2+1 có 3 thứ tự ✓
+>h Why multiplying counts ~ Vì sao nhân lại là đếm
+- In a product you pick one term from every bracket. Exponents add up, like the cookies do. Every way to reach $x^5$ adds 1 to its coefficient.
+~ Khi nhân, bạn chọn một số hạng từ mỗi ngoặc. Số mũ cộng lại, y như số bánh. Mỗi cách tới được $x^5$ cộng thêm 1 vào hệ số.
+>h Worked example: solve $a_n=2a_{n-1}$, $a_0=3$ ~ Ví dụ: giải $a_n=2a_{n-1}$, $a_0=3$
+#. $G(x)-2x\,G(x)=a_0=3$, because all other terms cancel.
+~ $G(x)-2x\,G(x)=a_0=3$, vì các số hạng khác triệt tiêu.
+#. $G(x)=\dfrac3{1-2x}$, so $a_n=3\cdot2^n$.
+~ $G(x)=\dfrac3{1-2x}$, nên $a_n=3\cdot2^n$.
+>tip Each condition becomes one bracket. “An even number” is $1+x^2+x^4+\dots$, “coins of 5” is $1+x^5+x^{10}+\dots$
+~ Mỗi điều kiện thành một ngoặc. “Số chẵn” là $1+x^2+x^4+\dots$, “đồng 5 xu” là $1+x^5+x^{10}+\dots$
+@fig bars {o:{y:v=>[0,[1.25,3.6,8,22][Math.round(v.c)-1]],b:v=>{let q=[1];const c=Math.round(v.c);for(let i=0;i<c;i++){const r=Array(q.length+3).fill(0);q.forEach((a,k)=>[1,2,3].forEach(d=>r[k+d]+=a));q=r}return q.map((a,k)=>[String(k),a,k===5?2:0,a?String(a):'']).slice(c)},yl:'ways'},v:{c:3},ctl:[['c','children',1,4,1]],eq:v=>{const c=Math.round(v.c);return R`(x+x^2+x^3)^{${c}}:\ \text{the }x^5\text{ bar is }\gd{${[0,2,6,4][c-1]}}`}}
+
+## d8-onto | Count the onto functions | Đếm số hàm onto
+6 different jobs, 3 workers, and nobody may stay idle. How many ways to hand out the jobs?
+~ 6 việc khác nhau, 3 người làm, không ai được ngồi không. Có bao nhiêu cách chia việc?
+- That's an **onto** function from jobs to workers. Count all functions, then remove those that miss somebody.
+~ Đó là một hàm **onto** từ việc tới người. Đếm mọi hàm, rồi bỏ những hàm sót ai đó.
+$$n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\dots$$
+>h Worked example: $m=6$ jobs, $n=3$ workers ~ Ví dụ: $m=6$ việc, $n=3$ người
+#. All: each job has 3 choices, $3^6=729$.
+~ Tất cả: mỗi việc có 3 lựa chọn, $3^6=729$.
+#. One worker is left out: 3 ways to pick, $2^6=64$ each: $-192$.
+~ Bỏ sót một người: 3 cách chọn, mỗi cách $2^6=64$: $-192$.
+#. Two are left out: subtracted twice, so give back $3\cdot1^6=3$.
+~ Bỏ sót hai người: đã trừ hai lần, nên trả lại $3\cdot1^6=3$.
+#. $729-192+3=540$
+>h Boxes: which formula? ~ Chia vào hộp: dùng công thức nào?
+| Objects | Boxes | Condition | Count |
+| different | different | none | $n^m$ |
+| different | different | none empty | onto formula |
+| same | different | none | $\binom{m+n-1}{n-1}$ |
+| same | different | none empty | $\binom{m-1}{n-1}$ |
+~| Vật | Hộp | Điều kiện | Số cách |
+~| khác nhau | khác nhau | không có |  |
+~| khác nhau | khác nhau | không hộp nào trống | công thức onto |
+~| giống nhau | khác nhau | không có |  |
+~| giống nhau | khác nhau | không hộp nào trống |  |
+- 6 **equal** cookies for 3 children, nobody without: $\binom52=10$, far fewer than 540.
+~ 6 cái bánh **giống nhau** cho 3 đứa, không đứa nào thiếu: $\binom52=10$, ít hơn 540 rất nhiều.
+>trap $\binom63\cdot3!\cdot3^3$ (“give everyone one job, then the rest freely”) counts too much. A worker with jobs 1 and 4 got counted once with job 1 as the first and once with job 4.
+~ $\binom63\cdot3!\cdot3^3$ (“mỗi người một việc trước, còn lại chia tùy ý”) đếm dư. Người nhận việc 1 và 4 được đếm một lần với việc 1 là việc đầu, một lần với việc 4.
+@fig venn {o:{k:3,e:[['3^6=729\\text{: all functions}',(a,b,c)=>0],['\\text{minus those that miss one}',(a,b,c)=>a||b||c],['\\text{miss two: removed twice, give back}',(a,b,c)=>a+b+c>=2]]},v:{e:1},eq:v=>[R`\text{all functions: }729`,R`\text{in circle A: worker A gets nothing}\\729-3\cdot64=\og{537}`,R`\text{the overlaps were removed twice}\\537+3=\gd{540}`][Math.round(v.e)]}
+
+## d9-comb | Turn relations around and chain them | Lật quan hệ và nối chúng lại
+A relation is a set of pairs, so every set operation works on it. Two more are new: turn it around, and follow one after another.
+~ Quan hệ là một tập các cặp, nên mọi phép toán tập hợp đều dùng được. Có thêm hai phép mới: lật ngược, và nối cái này sau cái kia.
+| Write | Contains $(a,c)$ if | With $R$ = “parent of” |
+| $R\cup S$, $R\cap S$ | in one of them, in both | |
+| $R^{-1}$ | $(c,a)\in R$ | child of |
+| $S\circ R$ | $aRb$ and $bSc$ for some $b$ | first $R$, then $S$ |
+| $R^2=R\circ R$ | two steps of $R$ | grandparent of |
+~| Viết | Chứa $(a,c)$ nếu | Với $R$ = “là cha/mẹ của” |
+~|  | thuộc một trong hai, thuộc cả hai |  |
+~|  |  | là con của |
+~|  | $aRb$ và $bSc$ với một $b$ nào đó | $R$ trước, rồi $S$ |
+~|  | hai bước theo $R$ | là ông bà của |
+>h Worked example ~ Ví dụ tính tay
+$R=\{(1,2),(2,3),(2,4)\}$ and $S=\{(2,1),(3,3),(4,1)\}$
+~ $R=\{(1,2),(2,3),(2,4)\}$ và $S=\{(2,1),(3,3),(4,1)\}$
+#. $R^{-1}=\{(2,1),(3,2),(4,2)\}$
+#. $S\circ R$: $1\to2\to1$, $2\to3\to3$, $2\to4\to1$. So $\{(1,1),(2,3),(2,1)\}$.
+~ $S\circ R$: $1\to2\to1$, $2\to3\to3$, $2\to4\to1$. Vậy là $\{(1,1),(2,3),(2,1)\}$.
+#. $R^2$: $1\to2\to3$ and $1\to2\to4$. So $\{(1,3),(1,4)\}$.
+~ $R^2$: $1\to2\to3$ và $1\to2\to4$. Vậy là $\{(1,3),(1,4)\}$.
+>h The same with matrices ~ Cũng vậy với ma trận
+| Relation | Matrix |
+| $R\cup S$ | entry by entry “or” |
+| $R\cap S$ | entry by entry “and” |
+| $R^{-1}$ | transpose |
+| $S\circ R$ | Boolean product $M_R\odot M_S$ |
+~| Quan hệ | Ma trận |
+~|  | “or” từng ô |
+~|  | “and” từng ô |
+~|  | chuyển vị |
+~|  | tích Boolean $M_R\odot M_S$ |
+- Boolean product: like the usual one, but $1+1=1$.
+~ Tích Boolean: như tích thường, nhưng $1+1=1$.
+>h A fact worth knowing ~ Một điều nên biết
+- $R$ is transitive exactly when $R^2\subseteq R$: every two-step trip has its shortcut in $R$.
+~ $R$ bắc cầu đúng khi $R^2\subseteq R$: chuyến đi hai bước nào cũng có lối tắt trong $R$.
+>trap $S\circ R$ means $R$ **first**, as with functions. In the matrix product the order looks turned around: $M_R\odot M_S$.
+~ $S\circ R$ nghĩa là $R$ **trước**, giống như hàm số. Trong tích ma trận thứ tự trông như bị đảo: $M_R\odot M_S$.
+@fig rel {v:{m:[0,1,0,0, 0,0,1,1, 0,0,0,0, 0,0,0,0]}}
+
+## d10-special | Famous graphs, and the two-color test | Những đồ thị nổi tiếng, và phép thử hai màu
+A handful of graphs come up all the time. Know their picture, their edges and whether they're bipartite.
+~ Có vài đồ thị xuất hiện suốt. Hãy biết hình của chúng, số cạnh, và chúng có phải bipartite không.
+| Graph | Picture | Vertices | Edges | 2 colors? |
+| $K_n$ | everybody with everybody | $n$ | $\binom n2$ | only $n\le2$ |
+| $C_n$ | a ring | $n$ | $n$ | $n$ even |
+| $W_n$ | a ring plus a hub | $n+1$ | $2n$ | never |
+| $Q_n$ | bit strings, neighbors differ in one bit | $2^n$ | $n2^{n-1}$ | always |
+| $K_{m,n}$ | two teams, all pairs across | $m+n$ | $mn$ | always |
+~| Đồ thị | Hình | Đỉnh | Cạnh | 2 màu? |
+~|  | ai cũng nối với ai |  |  | chỉ khi $n\le2$ |
+~|  | một vòng |  |  | $n$ chẵn |
+~|  | một vòng thêm một tâm |  |  | không bao giờ |
+~|  | chuỗi bit, hàng xóm khác nhau một bit |  |  | luôn luôn |
+~|  | hai đội, nối mọi cặp khác đội |  |  | luôn luôn |
+>h Bipartite: can two colors do it? ~ Bipartite: hai màu có đủ không?
+#. Color any vertex blue.
+~ Tô một đỉnh bất kỳ màu xanh.
+#. All its neighbors become orange, their neighbors blue, and so on.
+~ Mọi hàng xóm của nó thành cam, hàng xóm của chúng thành xanh, cứ thế.
+#. Two neighbors with the same color? Then no, it isn't bipartite. Otherwise the colors are the two groups.
+~ Có hai hàng xóm cùng màu? Vậy là không, nó không bipartite. Nếu không có thì hai màu chính là hai nhóm.
+- A graph is bipartite exactly when it has no cycle of odd length.
+~ Đồ thị là bipartite đúng khi nó không có chu trình độ dài lẻ.
+>h Worked example: edges of $Q_3$ ~ Ví dụ: số cạnh của $Q_3$
+- 8 vertices, each with 3 neighbors (flip one of 3 bits). $\frac{8\cdot3}2=12$ ✓ That's the cube.
+~ 8 đỉnh, mỗi đỉnh 3 hàng xóm (lật một trong 3 bit). $\frac{8\cdot3}2=12$ ✓ Chính là khối lập phương.
+- Color by the number of 1s, even or odd. Each edge changes one bit, so it always joins the two colors.
+~ Tô màu theo số chữ số 1, chẵn hay lẻ. Mỗi cạnh đổi một bit nên luôn nối hai màu khác nhau.
+>h What bipartite graphs are for ~ Đồ thị bipartite dùng làm gì
+- Students and courses, jobs and workers: edges only run between the two groups. Giving everybody a different job is a **matching**.
+~ Sinh viên và lớp học, việc và người làm: cạnh chỉ chạy giữa hai nhóm. Cho mỗi người một việc khác nhau là một **matching**.
+>trap $W_n$ has $n+1$ vertices, because the hub isn't counted in $n$.
+~ $W_n$ có $n+1$ đỉnh, vì tâm không được tính trong $n$.
+@fig graph {o:{mode:'color',n:{A:[-3,2],B:[0,2],C:[3,2],D:[-3,-2],E:[0,-2],F:[3,-2]},e:[['A','D'],['A','E'],['B','D'],['B','F'],['C','E'],['C','F']]}}
+
+## d10-iso | Is it the same graph drawn differently? | Có phải cùng một đồ thị vẽ kiểu khác?
+Two graphs are **isomorphic** if you can rename the vertices of one and get the other. The drawing doesn't matter.
+~ Hai đồ thị **đẳng cấu (isomorphic)** nếu đổi tên đỉnh của cái này thì được cái kia. Cách vẽ không quan trọng.
+>q Do these numbers agree: vertices, edges, list of degrees, cycles of each length? ~ Những số này có khớp không: số đỉnh, số cạnh, danh sách bậc, số chu trình mỗi độ dài? | no ~ không :: not isomorphic, done ~ không đẳng cấu, xong | yes ~ có :: look for a renaming, and check every edge ~ đi tìm cách đổi tên, và kiểm tra từng cạnh
+- Agreeing numbers don't prove anything yet. Only a renaming does.
+~ Các số khớp nhau thì vẫn chưa chứng minh gì. Phải đưa ra được cách đổi tên.
+>h Worked example: same degrees, different graphs ~ Ví dụ: cùng bậc, khác đồ thị
+- A ring of 6, and two triangles: both have 6 vertices, 6 edges, all degrees 2. But only one of them contains a triangle. Not isomorphic.
+~ Một vòng 6 đỉnh, và hai tam giác: đều có 6 đỉnh, 6 cạnh, bậc nào cũng 2. Nhưng chỉ một cái có tam giác. Không đẳng cấu.
+>h Storing a graph ~ Lưu một đồ thị
+| | Adjacency list | Adjacency matrix |
+| holds | the neighbors of each vertex | 1 in row $i$, column $j$ for an edge |
+| good for | few edges | many edges, or quick “is there an edge?” |
+~| | Danh sách kề | Ma trận kề |
+~| chứa | hàng xóm của từng đỉnh | số 1 ở dòng $i$, cột $j$ nếu có cạnh |
+~| hợp khi | ít cạnh | nhiều cạnh, hoặc cần hỏi nhanh “có cạnh không?” |
+- Without directions the matrix is symmetric, and a row adds up to the degree.
+~ Không có hướng thì ma trận đối xứng, và tổng một dòng là bậc của đỉnh.
+>h Counting walks ~ Đếm số đường đi
+- Entry $(i,j)$ of $A^r$ is the number of walks of length $r$ from $i$ to $j$.
+~ Ô $(i,j)$ của $A^r$ là số đường đi dài $r$ từ $i$ tới $j$.
+- For a triangle $A^2$ has 2 on the diagonal: go to either neighbor and back.
+~ Với tam giác, $A^2$ có số 2 trên đường chéo: đi sang một trong hai hàng xóm rồi quay lại.
+>h Connected pieces ~ Các mảnh liên thông
+| Word | Means |
+| **component** | a connected piece that's as large as possible |
+| **bridge** (cut edge) | without it the graph falls apart |
+| **cut vertex** | the same for a vertex |
+~| Từ | Nghĩa |
+~| **component** (thành phần liên thông) | một mảnh liên thông lớn hết mức |
+~| **bridge** (cạnh cầu) | bỏ nó đi thì đồ thị rời ra |
+~| **cut vertex** (đỉnh khớp) | cũng vậy nhưng là đỉnh |
+- An edge is a bridge exactly when it lies on no cycle.
+~ Một cạnh là cầu đúng khi nó không nằm trên chu trình nào.
+>trap “The drawings look different” isn't an argument. $K_4$ can be drawn with or without crossing edges, and it's the same graph.
+~ “Hình vẽ trông khác nhau” không phải là lập luận. $K_4$ vẽ được cả khi cạnh cắt nhau lẫn không cắt, mà vẫn là một đồ thị.
+@fig graph {o:{mode:'none',n:{'1':[-2.62,1.72],'2':[-1.34,0.86],'3':[-1.34,-0.86],'4':[-2.62,-1.72],'5':[-3.9,-0.86],'6':[-3.9,0.86],'a':[0.79,1.63],'b':[0.79,-1.63],'c':[1.9,0.0],'d':[3.9,1.63],'e':[3.9,-1.63],'f':[2.79,0.0]},e:[['1','2'],['2','3'],['3','4'],['4','5'],['5','6'],['6','1'],['a','b'],['b','c'],['c','a'],['d','e'],['e','f'],['f','d']]},eq:v=>R`\text{both: 6 vertices, 6 edges, all degrees 2}\\\text{triangles: }\bl{0}\text{ on the left, }\og{2}\text{ on the right}`}

@@ -1,0 +1,244 @@
+## c9-fit | Fit and read a logistic regression | Fit và đọc một logistic regression
+There's no formula for the best weights, so you walk downhill. The slope is as simple as it gets: predicted minus true.
+~ Không có công thức cho hệ số tốt nhất, nên ta đi xuống dốc. Độ dốc thì rất đơn giản: dự đoán trừ sự thật.
+$$\frac{\partial J}{\partial b_0}=\frac1n\sum(p_i-y_i),\qquad\frac{\partial J}{\partial b_1}=\frac1n\sum(p_i-y_i)\,x_i$$
+>h Worked example: $x=1,2,3,4$ and $y=0,1,0,1$, $\alpha=1$ ~ Ví dụ: $x=1,2,3,4$ và $y=0,1,0,1$, $\alpha=1$
+#. Start at $b_0=b_1=0$: every $p=0.5$, log loss $\ln2=0.693$.
+~ Bắt đầu ở $b_0=b_1=0$: mọi $p=0.5$, log loss $\ln2=0.693$.
+#. $p-y$ is $0.5,\ -0.5,\ 0.5,\ -0.5$. Mean: 0.
+~ $p-y$ là $0.5,\ -0.5,\ 0.5,\ -0.5$. Trung bình: 0.
+#. Times $x$: $\frac{0.5-1+1.5-2}4=-0.25$.
+~ Nhân với $x$: $\frac{0.5-1+1.5-2}4=-0.25$.
+#. Step: $b_0=0$, $b_1=0.25$. Log loss 0.688. A small gain, then many more steps.
+~ Bước: $b_0=0$, $b_1=0.25$. Log loss 0.688. Giảm được một chút, rồi còn nhiều bước nữa.
+- In the end $b_0=-2.27$, $b_1=0.91$, log loss 0.587.
+~ Cuối cùng $b_0=-2.27$, $b_1=0.91$, log loss 0.587.
+>h Say it in a sentence ~ Nói thành một câu
+- $e^{0.91}=2.5$: one more hour multiplies the odds of passing by 2.5, everything else equal.
+~ $e^{0.91}=2.5$: thêm một giờ học thì odds đậu nhân 2.5, các thứ khác giữ nguyên.
+- $e^{b}<1$ means the odds go down. $e^{-0.7}=0.5$ cuts them in half.
+~ $e^{b}<1$ nghĩa là odds giảm. $e^{-0.7}=0.5$ là còn một nửa.
+>h With two features: the boundary ~ Có hai đặc trưng: đường ranh giới
+$$b_0+b_1x_1+b_2x_2=0$$
+- On this line $p=0.5$. With $-6+x_1+2x_2=0$: $(2,2)$ is right on it, $(4,2)$ is on the “yes” side with $p=\sigma(2)=0.88$.
+~ Trên đường này $p=0.5$. Với $-6+x_1+2x_2=0$: $(2,2)$ nằm ngay trên đường, $(4,2)$ ở phía “yes” với $p=\sigma(2)=0.88$.
+>trap If one line separates the classes perfectly, $b_1$ grows for ever and the curve becomes a step. sklearn's `LogisticRegression` avoids that with a ridge penalty, switched on by default.
+~ Nếu một đường tách hoàn hảo hai lớp thì $b_1$ lớn mãi và đường cong thành bậc thang. `LogisticRegression` của sklearn tránh điều đó bằng một mức phạt ridge, mặc định đã bật.
+@fig curve {v:{k:0},ctl:[['k','step',0,5,1,['0','1','2','3','20','end']]],o:(()=>{const X=[1,2,3,4],Y=[0,1,0,1],B=[[0,0]],g=([a,b])=>{let s=0,t=0;X.forEach((x,i)=>{const e=1/(1+Math.exp(-a-b*x))-Y[i];s+=e/4;t+=e*x/4});return[a-s,b-t]};for(let i=0;i<4000;i++)B.push(g(B[i]));const Q=[0,1,2,3,20,4000].map(i=>B[i]);return{Q,x:[0,5],y:[-.08,1.08],xl:'x',yl:'p',f:[(x,v)=>{const q=Q[Math.round(v.k)];return 1/(1+Math.exp(-q[0]-q[1]*x))},()=>.5],c:[0,3],w:[3,1],dots:()=>X.map((x,i)=>[x,Y[i],Y[i]?2:1,10])}})(),eq:(v,o)=>{const q=o.Q[Math.round(v.k)],J=[1,2,3,4].reduce((s,x,i)=>{const p=1/(1+Math.exp(-q[0]-q[1]*x));return s-Math.log([0,1,0,1][i]?p:1-p)/4},0);return R`b_0=${q[0].toFixed(2)}\qquad b_1=${q[1].toFixed(2)}\qquad\text{log loss}=\gd{${J.toFixed(3)}}`}}
+
+## c9-multi | Three classes or more: read the big confusion matrix | Ba lớp trở lên: đọc confusion matrix lớn
+With three classes, “accuracy 77%” hides which ones get mixed up. The matrix shows it.
+~ Có ba lớp thì “accuracy 77%” giấu mất chuyện lớp nào bị nhầm với lớp nào. Ma trận cho thấy điều đó.
+| true ↓ said → | cat | dog | fox | recall |
+| cat | **8** | 2 | 0 | $8/10=0.8$ |
+| dog | 1 | **6** | 3 | $6/10=0.6$ |
+| fox | 1 | 0 | **9** | $9/10=0.9$ |
+| precision | $8/10$ | $6/8$ | $9/12$ | |
+~| thật ↓ đoán → | mèo | chó | cáo | recall |
+~| mèo |  |  |  |  |
+~| chó |  |  |  |  |
+~| cáo |  |  |  |  |
+~| precision |  |  |  |  |
+>h Worked example: read it ~ Ví dụ: đọc bảng
+#. Accuracy: the diagonal, $\frac{8+6+9}{30}=0.77$.
+~ Accuracy: đường chéo, $\frac{8+6+9}{30}=0.77$.
+#. Along a **row**: what became of the 10 dogs? 3 were called foxes.
+~ Đọc theo **dòng**: 10 con chó thật ra sao? 3 con bị gọi là cáo.
+#. Down a **column**: can I trust the word “fox”? 9 of 12 times.
+~ Đọc theo **cột**: tin được chữ “cáo” không? 9 trên 12 lần.
+#. The biggest number off the diagonal, dog → fox, tells you where to work.
+~ Số lớn nhất ngoài đường chéo, chó → cáo, cho biết cần cải thiện ở đâu.
+>h One number from three ~ Gộp ba số thành một
+| Average | How | Use when |
+| **macro** | plain mean of the classes: $\frac{0.8+0.6+0.9}3=0.77$ | rare classes matter too |
+| **weighted** | classes count by size | you care about the typical row |
+~| Trung bình | Cách tính | Dùng khi |
+~| **macro** | trung bình thường của các lớp: $\frac{0.8+0.6+0.9}3=0.77$ | lớp hiếm cũng quan trọng |
+~| **weighted** | mỗi lớp tính theo cỡ | bạn quan tâm dòng dữ liệu điển hình |
+- They differ when classes have different sizes. 95 cats, 5 foxes, always say cat: weighted recall 0.95, macro recall 0.5.
+~ Chúng khác nhau khi các lớp to nhỏ khác nhau. 95 mèo, 5 cáo, lúc nào cũng nói mèo: weighted recall 0.95, macro recall 0.5.
+>h Two ways to build it ~ Hai cách xây
+| Way | Models |
+| softmax | one model, all scores together, probabilities add up to 1 |
+| one against the rest | one yes/no model per class, the most certain wins |
+~| Cách | Mô hình |
+~| softmax | một mô hình, mọi điểm cùng lúc, xác suất cộng lại bằng 1 |
+~| one against the rest | mỗi lớp một mô hình yes/no, cái chắc nhất thắng |
+>trap Rows or columns? sklearn puts the truth in the rows, some books in the columns. Check before you name a number recall.
+~ Dòng hay cột? sklearn để sự thật ở dòng, có sách để ở cột. Kiểm tra trước khi gọi một con số là recall.
+@fig tables {o:{t:v=>{const M=[[8,2,0],[1,6,3],[1,0,9]],k=Math.round(v.k);return[{head:['','cat','dog','fox'],rows:M.map((r,i)=>[['cat','dog','fox'][i],...r]),w:[6,6,6,6],hl:(i,j)=>j===0?null:k===0?(i===j-1?'g':null):k===1?(i===1?(j===2?'g':'b'):null):j===3?(i===2?'g':'b'):null}]}},v:{k:0},ctl:[['k','look at',0,2,1,['diagonal','row dog','column fox']]],eq:v=>[R`\text{accuracy}=\tfrac{8+6+9}{30}=\gd{0.77}`,R`\text{recall of dog}=\tfrac6{1+6+3}=\gd{0.6}`,R`\text{precision of fox}=\tfrac9{0+3+9}=\gd{0.75}`][Math.round(v.k)]}
+
+## c9-prune | Trees for numbers, and when to stop growing | Cây dự đoán số, và khi nào ngừng mọc
+To predict a number, a leaf answers with the mean of its rows. The best cut is the one that leaves the smallest squared error.
+~ Để dự đoán một con số, mỗi lá trả lời bằng trung bình các dòng của nó. Nhát cắt tốt nhất là nhát để lại sai số bình phương nhỏ nhất.
+>h Worked example: hours 1 to 5, scores 52, 60, 61, 70, 77 ~ Ví dụ: 1 tới 5 giờ, điểm 52, 60, 61, 70, 77
+| Cut at | Left mean | Right mean | RSS |
+| none | 64 | | 374 |
+| 1.5 | 52 | 67 | 194 |
+| 2.5 | 56 | 69.3 | 160.7 |
+| 3.5 | 57.7 | 73.5 | **73.2** |
+| 4.5 | 60.8 | 77 | 162.8 |
+~| Cắt ở | Trung bình trái | Trung bình phải | RSS |
+~| không cắt |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+#. Take 3.5. The tree says 57.7 for little work and 73.5 for a lot.
+~ Chọn 3.5. Cây nói 57.7 cho học ít và 73.5 cho học nhiều.
+#. Then cut each side again the same way, and so on.
+~ Rồi cắt tiếp mỗi bên y như vậy, cứ thế.
+- A tree can't predict above 77 or below 52. Outside the data it just repeats the last leaf.
+~ Cây không thể dự đoán trên 77 hay dưới 52. Ra ngoài vùng dữ liệu nó chỉ lặp lại lá cuối.
+>h When to stop ~ Khi nào dừng
+| Setting | Effect |
+| `max_depth=3` | at most 3 questions in a row |
+| `min_samples_leaf=20` | no leaf with fewer than 20 rows |
+| `ccp_alpha` | a price per leaf: grow fully, then cut back (**pruning**) |
+~| Tham số | Tác dụng |
+~|  | nhiều nhất 3 câu hỏi nối tiếp |
+~|  | không có lá nào dưới 20 dòng |
+~|  | mỗi lá có giá: cho mọc hết rồi tỉa bớt (**pruning**) |
+$$\text{RSS}+\alpha\cdot(\text{number of leaves})$$
+- With $\alpha=100$: one cut costs $73.2+200=273$, no cut $374+100=474$. The cut stays. Choose $\alpha$ by cross validation.
+~ Với $\alpha=100$: một nhát cắt tốn $73.2+200=273$, không cắt $374+100=474$. Giữ nhát cắt. Chọn $\alpha$ bằng cross validation.
+>h Tree or logistic regression? ~ Cây hay logistic regression?
+| Tree | Logistic |
+| steps, corners, interactions | a smooth trend |
+| answers “if … then …” | answers with odds ratios |
+| jumpy | stable |
+~| Cây | Logistic |
+~| bậc thang, góc cạnh, interaction | xu hướng trơn |
+~| trả lời kiểu “nếu … thì …” | trả lời bằng odds ratio |
+~| hay thay đổi | ổn định |
+>trap “Stop when a cut gains little” can stop too early: a useless-looking cut may make a great one possible below it. That's why people grow first and prune afterwards.
+~ “Dừng khi nhát cắt ít lợi” có thể dừng quá sớm: một nhát cắt trông vô ích có khi mở đường cho nhát rất tốt bên dưới. Vì vậy người ta cho mọc trước rồi tỉa sau.
+@fig curve {v:{c:1},ctl:[['c','cut at',0,3,1,['1.5','2.5','3.5','4.5']]],o:{x:[.4,5.6],y:[45,82],xl:'\\text{hours}',yl:'\\text{score}',f:[(x,v)=>{const c=1.5+Math.round(v.c),k=Math.round(v.c)+1,Y=[52,60,61,70,77],m=a=>a.reduce((s,z)=>s+z,0)/a.length;return x<c?m(Y.slice(0,k)):m(Y.slice(k))}],c:[0],dots:()=>[52,60,61,70,77].map((y,i)=>[i+1,y,1,9])},eq:v=>R`\text{RSS}=\gd{${['194','160.7','73.2','162.8'][Math.round(v.c)]}}\qquad\text{without a cut: }374`}
+>g Find the cut with the smallest RSS.
+~ Tìm nhát cắt có RSS nhỏ nhất.
+>w Between 3 and 4 hours. RSS falls from 374 to 73.2, and both sides are now close to their own mean.
+~ Giữa 3 và 4 giờ. RSS giảm từ 374 xuống 73.2, và cả hai bên giờ đều sát trung bình của mình.
+@ok near(v.c,2,.2) ;; {c:2}
+
+## c10-ada | AdaBoost: give the mistakes a louder voice | AdaBoost: cho những chỗ sai tiếng nói lớn hơn
+After each small tree, rows it got wrong become heavier. The next tree has to look at them.
+~ Sau mỗi cây nhỏ, những dòng bị sai trở nên nặng hơn. Cây tiếp theo buộc phải chú ý tới chúng.
+>f all rows weigh the same ~ mọi dòng nặng như nhau | fit a small tree ~ fit một cây nhỏ | weigh its error $\varepsilon$ ~ tính sai số có trọng số $\varepsilon$ | wrong rows up, right rows down ~ dòng sai tăng, dòng đúng giảm | repeat ~ lặp lại
+$$\alpha=\tfrac12\ln\frac{1-\varepsilon}\varepsilon$$
+- $\alpha$ is the tree's say in the final vote.
+~ $\alpha$ là tiếng nói của cây trong lần bỏ phiếu cuối.
+| Error $\varepsilon$ | Say $\alpha$ |
+| 0.1 | 1.10 |
+| 0.2 | 0.69 |
+| 0.5, a coin flip | 0 |
+| above 0.5 | negative: do the opposite |
+~| Sai số $\varepsilon$ | Tiếng nói $\alpha$ |
+~|  |  |
+~|  |  |
+~| 0.5, như tung đồng xu |  |
+~| trên 0.5 | âm: làm ngược lại |
+>h Worked example: 10 rows, the first tree gets 2 wrong ~ Ví dụ: 10 dòng, cây đầu tiên sai 2
+#. Every weight is 0.1, so $\varepsilon=0.2$ and $\alpha=\frac12\ln4=0.69$.
+~ Mỗi trọng số là 0.1, nên $\varepsilon=0.2$ và $\alpha=\frac12\ln4=0.69$.
+#. Wrong rows times $e^{0.69}=2$: 0.2 each. Right rows times $\frac12$: 0.05 each.
+~ Dòng sai nhân $e^{0.69}=2$: mỗi dòng 0.2. Dòng đúng nhân $\frac12$: mỗi dòng 0.05.
+#. Together $2\cdot0.2+8\cdot0.05=0.8$. Divide by it: 0.25 and 0.0625.
+~ Tổng $2\cdot0.2+8\cdot0.05=0.8$. Chia cho nó: 0.25 và 0.0625.
+- The two wrong rows now hold exactly **half** of all the weight. That's true after every round.
+~ Hai dòng sai giờ chiếm đúng **một nửa** tổng trọng số. Vòng nào cũng vậy.
+>h The final vote ~ Lần bỏ phiếu cuối
+- Three trees say $+1,\,-1,\,+1$ with $\alpha=0.42,\ 0.65,\ 0.92$. Sum: $0.42-0.65+0.92=0.69>0$, so $+1$.
+~ Ba cây nói $+1,\,-1,\,+1$ với $\alpha=0.42,\ 0.65,\ 0.92$. Tổng: $0.42-0.65+0.92=0.69>0$, nên là $+1$.
+>h AdaBoost or gradient boosting? ~ AdaBoost hay gradient boosting?
+| AdaBoost | Gradient boosting |
+| changes the **weights** of rows | fits the **residuals** |
+| each tree has its own $\alpha$ | one learning rate $\eta$ for all |
+| mostly yes/no problems | numbers and classes |
+~| AdaBoost | Gradient boosting |
+~| đổi **trọng số** của các dòng | fit **phần dư** |
+~| mỗi cây một $\alpha$ riêng | một learning rate $\eta$ chung |
+~| chủ yếu bài toán yes/no | cả số lẫn phân lớp |
+>trap Wrong labels are poison here. A mislabeled row is wrong every round, gets heavier and heavier, and ends up steering the model.
+~ Nhãn sai là thuốc độc ở đây. Dòng bị gán nhãn sai thì vòng nào cũng sai, nặng dần lên, và cuối cùng lái cả mô hình.
+@fig bars {o:{y:[0,.3],b:v=>[...Array(10)].map((_,i)=>{const w=i===3||i===7,k=Math.round(v.k);return[String(i+1),k===0?.1:k===1?(w?.2:.05):(w?.25:.0625),w?1:0,i===3||i===0?(k===0?'0.1':k===1?(w?'0.2':'0.05'):(w?'0.25':'.0625')):'']}),yl:'\\text{weight}'},v:{k:0},ctl:[['k','step',0,2,1,['start','change','rescale']]],eq:v=>[R`\text{rows 4 and 8 are wrong: }\varepsilon=0.2`,R`\og{\times2}\text{ for wrong},\quad\bl{\times\tfrac12}\text{ for right}`,R`2\cdot0.25=\og{0.5}\qquad8\cdot0.0625=\bl{0.5}`][Math.round(v.k)]}
+
+## c10-pdp | What did the forest learn? | Khu rừng đã học được gì?
+A forest has no slope you could read. But you can ask it: “what if everybody had studied 4 hours?”
+~ Khu rừng không có độ dốc nào để đọc. Nhưng bạn có thể hỏi nó: “nếu ai cũng học 4 giờ thì sao?”
+>f take the whole table ~ lấy cả bảng | set one column to 4 in every row ~ cho một cột bằng 4 ở mọi dòng | predict, average ~ dự đoán, lấy trung bình | repeat for 1, 2, 3, … ~ lặp lại với 1, 2, 3, …
+- The curve you get is a **partial dependence plot**. It works for any model.
+~ Đường cong nhận được gọi là **partial dependence plot**. Mô hình nào cũng dùng được.
+>h Worked example: a model with an interaction ~ Ví dụ: mô hình có interaction
+$\hat y=40+8x+12D-3xD$, and three students with $D=0,0,1$.
+~ $\hat y=40+8x+12D-3xD$, và ba sinh viên có $D=0,0,1$.
+| Set $x$ to | Predictions | Average |
+| 2 | 56, 56, 62 | 58 |
+| 4 | 72, 72, 72 | 72 |
+| 6 | 88, 88, 82 | 86 |
+~| Cho $x$ bằng | Dự đoán | Trung bình |
+~|  |  |  |
+~|  |  |  |
+~|  |  |  |
+- The average rises by 7 per hour. Nobody has slope 7: two have 8, one has 5. Averages hide interactions.
+~ Trung bình tăng 7 mỗi giờ. Chẳng ai có độ dốc 7: hai người 8, một người 5. Trung bình giấu mất interaction.
+>h Two kinds of importance ~ Hai kiểu độ quan trọng
+| | Built in | Permutation |
+| asks | how much did cuts on it clean up? | how much worse without it? |
+| measured on | training rows | validation rows |
+| weak spot | likes columns with many values, even random ones | twin columns hide each other |
+~| | Có sẵn | Permutation |
+~| hỏi | các nhát cắt trên nó làm sạch được bao nhiêu? | thiếu nó thì tệ đi bao nhiêu? |
+~| đo trên | dòng train | dòng validation |
+~| điểm yếu | thiên vị cột có nhiều giá trị, kể cả cột ngẫu nhiên | hai cột giống nhau che nhau |
+- Built in is `forest.feature_importances_`, permutation is `permutation_importance` from sklearn.
+~ Có sẵn là `forest.feature_importances_`, permutation là `permutation_importance` của sklearn.
+- Add a column of random numbers. Anything that ranks below it isn't worth explaining.
+~ Thêm một cột số ngẫu nhiên. Cột nào xếp dưới nó thì không đáng giải thích.
+>trap “What if everybody were 2 m tall and weighed 40 kg?” Setting one column can create rows that don't exist, and the model guesses wildly there. Careful with columns that move together.
+~ “Nếu ai cũng cao 2 m và nặng 40 kg?” Đặt một cột cố định có thể tạo ra những dòng không có thật, và ở đó mô hình đoán bừa. Cẩn thận với các cột đi cùng nhau.
+@fig curve {v:{x0:2},ctl:[['x0','everybody at',1,7,1]],o:{x:[.5,7.5],y:[40,105],xl:'\\text{hours}',yl:'\\text{prediction}',f:[x=>44+7*x,x=>40+8*x,x=>52+5*x],c:[2,0,1],w:[3.4,1.6,1.6],lab:[()=>[R`\gd{\text{average}}`,6.6,96,'',-40,-4],()=>[R`\bl{D=0}`,6.6,93,'',30,24],()=>[R`\og{D=1}`,1.4,62,'',6,-14]],dots:v=>[[v.x0,40+8*v.x0,0,8],[v.x0,52+5*v.x0,1,8],[v.x0,44+7*v.x0,2,11]]},eq:v=>{const x=Math.round(v.x0);return R`\tfrac{${40+8*x}+${40+8*x}+${52+5*x}}3=\gd{${44+7*x}}`}}
+
+## t-tfidf | Text for a model: rare words count more | Đưa văn bản vào mô hình: từ hiếm nặng hơn
+A word that's in every text tells you nothing about any of them. **TF-IDF** multiplies the count by a weight for rarity.
+~ Một từ có trong mọi văn bản thì không nói lên gì về văn bản nào. **TF-IDF** nhân số đếm với một trọng số cho độ hiếm.
+$$\text{tf-idf}=\underbrace{\text{count in this text}}_{\text{TF}}\times\underbrace{\ln\frac N{\text{texts with the word}}}_{\text{IDF}}$$
+>h Worked example ~ Ví dụ tính tay
+Three texts: “good coffee”, “good tea”, “good cold coffee”.
+~ Ba văn bản: “good coffee”, “good tea”, “good cold coffee”.
+| Word | In how many | IDF |
+| good | 3 of 3 | $\ln1=0$ |
+| coffee | 2 of 3 | $\ln1.5=0.41$ |
+| tea, cold | 1 of 3 | $\ln3=1.10$ |
+~| Từ | Có trong mấy văn bản | IDF |
+~| good | 3 trên 3 |  |
+~| coffee | 2 trên 3 |  |
+~| tea, cold | 1 trên 3 |  |
+- “good” disappears by itself, without a stop word list.
+~ “good” tự biến mất, không cần danh sách stop words.
+>h In Python ~ Trong Python
+```
+tv = TfidfVectorizer(min_df=2,
+                     ngram_range=(1, 2))
+A = tv.fit_transform(train_texts)
+B = tv.transform(test_texts)
+model = LogisticRegression().fit(A, y_train)
+```
+- Words are learned from the training texts only. A new word in a test text is ignored.
+~ Danh sách từ chỉ học từ văn bản train. Từ mới trong văn bản test bị bỏ qua.
+- `min_df=2` drops words that occur in one text only, mostly typing errors.
+~ `min_df=2` bỏ những từ chỉ có trong một văn bản, phần lớn là gõ sai.
+>h Which texts are alike? ~ Văn bản nào giống nhau?
+- Compare the angle between two rows (cosine), so length doesn't matter. sklearn gives 0.69 for the two coffee texts, 0.31 for “good coffee” and “good tea”.
+~ So góc giữa hai dòng (cosine), để độ dài không ảnh hưởng. sklearn cho 0.69 với hai văn bản có coffee, 0.31 với “good coffee” và “good tea”.
+>h Beyond counting ~ Hơn cả đếm
+| | Counts, TF-IDF | Embeddings |
+| a word is | its own column | a short list of numbers, learned |
+| “tea” and “coffee” | as different as “tea” and “car” | close together |
+| needs | nothing | a pretrained model |
+~| | Đếm, TF-IDF | Embedding |
+~| một từ là | một cột riêng | một dãy số ngắn, học được |
+~| “tea” và “coffee” | khác nhau như “tea” và “car” | nằm gần nhau |
+~| cần | không cần gì | mô hình đã huấn luyện sẵn |
+>trap sklearn's numbers differ from the formula: it uses $\ln\frac{1+N}{1+\text{df}}+1$ and scales each row to length 1. Same idea, so “good” gets a small weight there, not 0.
+~ Con số của sklearn khác công thức trên: nó dùng $\ln\frac{1+N}{1+\text{df}}+1$ rồi đưa mỗi dòng về độ dài 1. Cùng ý tưởng, nên ở đó “good” có trọng số nhỏ chứ không bằng 0.
+@fig tables {o:{t:v=>{const k=Math.round(v.k),W=['coffee','cold','good','tea'],C=[[1,0,1,0],[0,0,1,1],[1,1,1,0]],I=[.41,1.1,0,1.1];return[{title:['counts','count x IDF'][k],head:['text',...W],rows:C.map((r,i)=>[i+1,...r.map((c,j)=>k?(c?I[j]||'0':'0'):c)]),w:[5,7,6,6,6],hl:(i,j)=>j===0?null:C[i][j-1]?(k&&!I[j-1]?'x':I[j-1]>1&&k?'g':'b'):null}]}},v:{k:0},ctl:[['k','view',0,1,1,['counts','tf-idf']]],eq:v=>v.k>.5?R`\text{“good” is everywhere, so it weighs }0`:R`\text{one row per text, one column per word}`}

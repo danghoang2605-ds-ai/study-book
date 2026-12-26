@@ -1,0 +1,251 @@
+# d1-nest
+? $C(s,c)$: student $s$ takes class $c$. “There is a class that every student takes” is ~ $C(s,c)$: sinh viên $s$ học lớp $c$. “Có một lớp mà sinh viên nào cũng học” là
++ $\exists c\,\forall s\,C(s,c)$ :: One class is chosen first, then it has to work for all students. ~ Chọn một lớp trước, rồi lớp đó phải đúng với mọi sinh viên.
+- $\forall s\,\exists c\,C(s,c)$ :: Here every student may take a different class. ~ Ở đây mỗi sinh viên có thể học một lớp khác nhau.
+- $\exists s\,\forall c\,C(s,c)$ :: That's one student who takes all classes. ~ Đó là một sinh viên học tất cả các lớp.
+? Which one is true for the integers? ~ Câu nào đúng với các số nguyên?
++ $\forall x\,\exists y\,(x+y=0)$ :: Take $y=-x$. It may depend on $x$, because $x$ comes first. ~ Lấy $y=-x$. Nó được phụ thuộc vào $x$, vì $x$ đứng trước.
+- $\exists y\,\forall x\,(x+y=0)$ :: One fixed $y$ can't cancel every $x$. ~ Một $y$ cố định không thể triệt tiêu mọi $x$.
+- $\forall x\,\forall y\,(x+y=0)$ :: $1+1$ already breaks it. ~ $1+1$ đã làm nó sai.
+? The negation of “every program has a bug” (for every program there is a bug in it) is ~ Phủ định của “chương trình nào cũng có lỗi” là
++ some program has no bug ~ có một chương trình không có lỗi nào :: $\neg\forall p\,\exists b$ becomes $\exists p\,\forall b\,\neg$. ~ $\neg\forall p\,\exists b$ thành $\exists p\,\forall b\,\neg$.
+- no program has a bug ~ không chương trình nào có lỗi :: That's much stronger. One clean program is enough. ~ Mạnh hơn nhiều. Chỉ cần một chương trình sạch là đủ.
+- some program has a bug ~ có một chương trình có lỗi :: That can be true together with the original sentence. ~ Câu này có thể đúng cùng lúc với câu gốc.
+
+# d1-write
+? A proof that the sum of two odd numbers is even starts “Let $m=2k+1$ and $n=2k+1$.” What's wrong? ~ Một chứng minh tổng hai số lẻ là chẵn bắt đầu bằng “Let $m=2k+1$ and $n=2k+1$.” Sai ở đâu?
++ It only covers $m=n$ ~ Chỉ đúng khi $m=n$ :: Two numbers need two letters: $2k+1$ and $2j+1$. ~ Hai số thì cần hai chữ: $2k+1$ và $2j+1$.
+- $k$ should be positive ~ $k$ phải dương :: No, $k$ is any integer. ~ Không, $k$ là số nguyên bất kỳ.
+- It should be tried with numbers first ~ Phải thử số trước đã :: Trying helps you believe it, but it isn't part of the proof. ~ Thử số giúp bạn tin, nhưng nó không thuộc về chứng minh.
+? You got $m\cdot n=2(2kj+k)$. Which last line is complete? ~ Bạn ra được $m\cdot n=2(2kj+k)$. Dòng cuối nào là đủ?
++ $2kj+k$ is an integer, so $mn$ is even ~ $2kj+k$ là số nguyên nên $mn$ chẵn :: This matches the definition: 2 times an integer. ~ Khớp đúng định nghĩa: 2 nhân với một số nguyên.
+- There's a 2 in front, done ~ Có số 2 ở trước, xong :: $2\cdot\frac32$ has a 2 in front too, and it's odd. ~ $2\cdot\frac32$ cũng có số 2 ở trước, mà nó lẻ.
+- For example $2\cdot3=6$, so $mn$ is even ~ Ví dụ $2\cdot3=6$ nên $mn$ chẵn :: One example says nothing about the others. ~ Một ví dụ không nói gì về các số khác.
+
+# d1-contra
+? You prove “if $n^2$ is odd, then $n$ is odd” by contraposition. How does it start? ~ Bạn chứng minh “nếu $n^2$ lẻ thì $n$ lẻ” bằng phản đảo. Bắt đầu thế nào?
++ Assume $n$ is even ~ Giả sử $n$ chẵn :: Then show that $n^2$ is even. ~ Rồi chứng minh $n^2$ chẵn.
+- Assume $n^2$ is even ~ Giả sử $n^2$ chẵn :: That gives the inverse, a different statement. ~ Cách này cho mệnh đề phản, là một câu khác.
+- Assume $n^2$ is odd and $n$ is even ~ Giả sử $n^2$ lẻ và $n$ chẵn :: That's how a contradiction starts. ~ Đó là cách bắt đầu của phản chứng.
+? “There is no smallest positive rational number.” Which method fits? ~ “Không có số hữu tỉ dương nhỏ nhất.” Cách nào hợp?
++ Contradiction: suppose $r$ is the smallest, look at $r/2$ ~ Phản chứng: giả sử $r$ nhỏ nhất, xét $r/2$ :: $r/2$ is positive, rational and smaller. Impossible. ~ $r/2$ dương, hữu tỉ và nhỏ hơn. Vô lý.
+- Direct: test $1,\frac12,\frac14$ and see that they get smaller ~ Trực tiếp: thử $1,\frac12,\frac14$ và thấy chúng nhỏ dần :: Examples don't cover every candidate. ~ Ví dụ không bao hết mọi ứng viên.
+- Contraposition: assume that there is a largest one ~ Phản đảo: giả sử có số lớn nhất :: Not the negation of anything here. ~ Đây không phải là phủ định của điều gì trong bài.
+
+# d1-min
+? What does $x\overline yz+x\overline y\,\overline z$ simplify to? ~ $x\overline yz+x\overline y\,\overline z$ rút gọn thành gì?
++ $x\overline y$ :: They differ only in $z$, so $z$ drops out. ~ Chỉ khác nhau ở $z$, nên $z$ biến mất.
+- $x\overline yz$ :: Then the case $z=0$ would be lost. ~ Như vậy mất trường hợp $z=0$.
+- $\overline y$ :: $x$ is 1 in both terms, so it must stay. ~ $x$ bằng 1 ở cả hai số hạng nên phải giữ lại.
+? In a Karnaugh map you find a block of three 1s in a row. What do you do? ~ Trong bản đồ Karnaugh bạn thấy ba số 1 liền nhau. Làm gì?
++ Use two blocks of two that overlap ~ Dùng hai khối hai ô chồng lên nhau :: Blocks have 1, 2, 4 or 8 cells. Overlapping costs nothing. ~ Khối chỉ có 1, 2, 4 hoặc 8 ô. Chồng nhau không mất gì.
+- Use it as one block of three ~ Dùng luôn khối ba ô :: Three cells don't make a letter drop out. ~ Ba ô thì không bỏ được chữ nào cho trọn.
+- Use three blocks with one cell each ~ Dùng ba khối, mỗi khối một ô :: Correct, but not simplified at all. ~ Đúng nhưng chưa rút gọn gì.
+
+# d2-ident
+? To prove $S=T$ with elements, you have to show ~ Muốn chứng minh $S=T$ bằng phần tử, bạn phải chỉ ra
++ $S\subseteq T$ and $T\subseteq S$ ~ $S\subseteq T$ và $T\subseteq S$ :: One direction alone only gives “is inside”. ~ Một chiều thì mới chỉ là “nằm trong”.
+- $S\subseteq T$, that's enough ~ $S\subseteq T$, vậy là đủ :: $T$ could still have more elements. ~ $T$ vẫn có thể có thêm phần tử.
+- one element that is in both ~ một phần tử nằm trong cả hai :: That only shows they aren't disjoint. ~ Như vậy chỉ cho biết chúng không rời nhau.
+? Is $(A\cup B)-B=A$ for all sets? ~ $(A\cup B)-B=A$ có đúng với mọi tập không?
++ No, take $A=B=\{1\}$ ~ Không, lấy $A=B=\{1\}$ :: Left $\varnothing$, right $\{1\}$. It's true only when $A\cap B=\varnothing$. ~ Vế trái $\varnothing$, vế phải $\{1\}$. Chỉ đúng khi $A\cap B=\varnothing$.
+- Yes, adding and removing cancel ~ Có, thêm rồi bỏ thì triệt tiêu :: Elements that were in both are lost. ~ Phần tử thuộc cả hai bị mất.
+- No, take $A=\{1\}$, $B=\{2\}$ ~ Không, lấy $A=\{1\}$, $B=\{2\}$ :: Here both sides are $\{1\}$. That's no counterexample. ~ Ở đây hai vế đều là $\{1\}$. Không phải phản ví dụ.
+
+# d2-tele
+? $\displaystyle\sum_{k=1}^{10}\left(2^k-2^{k-1}\right)=$ ?
++ $1023$ :: Last minus first: $2^{10}-2^0$. ~ Cuối trừ đầu: $2^{10}-2^0$.
+=! sum(2**k-2**(k-1) for k in range(1,11))==1023
+- $1024$ :: The $-2^0$ at the start is still there. ~ Phần $-2^0$ ở đầu vẫn còn.
+- $512$ :: That's only the last bracket, $2^{10}-2^9$. ~ Đó chỉ là ngoặc cuối, $2^{10}-2^9$.
+? With $j=k-2$, the sum $\displaystyle\sum_{k=2}^{9}a_k$ becomes ~ Đặt $j=k-2$, tổng $\displaystyle\sum_{k=2}^{9}a_k$ thành
++ $\displaystyle\sum_{j=0}^{7}a_{j+2}$ :: Start, end and index all change. Still 8 terms. ~ Đầu, cuối và chỉ số đều đổi. Vẫn 8 số hạng.
+- $\displaystyle\sum_{j=0}^{7}a_{j}$ :: This starts with $a_0$, not $a_2$. ~ Tổng này bắt đầu từ $a_0$ chứ không phải $a_2$.
+- $\displaystyle\sum_{j=0}^{9}a_{j+2}$ :: The end has to move too: $9-2=7$. ~ Cận trên cũng phải dời: $9-2=7$.
+
+# d3-sort
+? Bubble sort on 4, 1, 3, 2. What's the list after the first pass? ~ Bubble sort với 4, 1, 3, 2. Dãy sau lượt đầu là gì?
++ 1, 3, 2, 4 :: 4 is swapped past 1, 3 and 2 and lands at the end. ~ Số 4 đổi chỗ qua 1, 3 và 2 rồi nằm ở cuối.
+- 1, 4, 3, 2 :: That's after the first comparison only. ~ Đó mới là sau lần so đầu tiên.
+- 1, 2, 3, 4 :: 3 and 2 aren't in order yet. That takes a second pass. ~ 3 và 2 chưa đúng chỗ. Phải thêm lượt hai.
+? Insertion sort on 4, 1, 3, 2. What's the list after two passes? ~ Insertion sort với 4, 1, 3, 2. Dãy sau hai lượt là gì?
++ 1, 3, 4, 2 :: The first three are sorted among themselves. The 2 hasn't been touched. ~ Ba số đầu đã xếp với nhau. Số 2 chưa đụng tới.
+- 1, 4, 3, 2 :: That's after one pass. ~ Đó là sau một lượt.
+- 1, 2, 3, 4 :: The 2 comes in the third pass. ~ Số 2 tới lượt thứ ba mới xếp.
+? A list of 100 numbers is already sorted. How many comparisons does insertion sort need (from the end)? ~ Dãy 100 số đã xếp sẵn. Insertion sort (so từ cuối) cần bao nhiêu lần so?
++ 99 :: One look per new number, and it stays where it is. ~ Mỗi số mới so một lần rồi đứng yên.
+- 4950 :: That's $\frac{100\cdot99}2$, the reversed list. ~ Đó là $\frac{100\cdot99}2$, khi dãy ngược.
+- 100 :: The first number needs no comparison. ~ Số đầu tiên không cần so.
+
+# d3-halt
+? What did Turing prove? ~ Turing đã chứng minh điều gì?
++ No single program decides halting for all programs ~ Không có một chương trình nào quyết định việc dừng cho mọi chương trình :: For many single programs you can still tell. ~ Với nhiều chương trình riêng lẻ thì vẫn biết được.
+- You can never tell whether a given program stops ~ Không bao giờ biết được một chương trình có dừng không :: `print(1)` stops. That's easy to see. ~ `print(1)` dừng. Nhìn là biết.
+- Checking takes exponential time, so it's too slow ~ Kiểm tra mất thời gian lũy thừa nên quá chậm :: It isn't about speed. Even unlimited time doesn't help. ~ Đây không phải chuyện nhanh chậm. Có vô hạn thời gian cũng vô ích.
+? In the proof, `K` is run on ~ Trong chứng minh, `K` được chạy trên
++ its own code ~ chính mã của nó :: That's where the two answers collide. ~ Đó là chỗ hai câu trả lời đụng nhau.
+- the code of `H` ~ mã của `H` :: `H` is what `K` uses inside. ~ `H` là thứ `K` dùng ở bên trong.
+- an empty input ~ một đầu vào rỗng :: Then nothing contradicts itself. ~ Khi đó chẳng có gì mâu thuẫn.
+
+# d4-div
+? $-17=5q+r$ with $0\le r<5$. What are $q$ and $r$? ~ $-17=5q+r$ với $0\le r<5$. $q$ và $r$ là gì?
++ $q=-4$, $r=3$ :: $-20$ is the multiple below, and $-20+3=-17$. ~ $-20$ là bội số bên dưới, và $-20+3=-17$.
+=! -17//5==-4 and -17%5==3
+- $q=-3$, $r=-2$ :: A remainder is never negative. ~ Số dư không bao giờ âm.
+- $q=-3$, $r=2$ :: That gives $-15+2=-13$. ~ Ra $-15+2=-13$.
+? $a\mid b$ and $b\mid c$. What does $b=as$, $c=bt$ give? ~ $a\mid b$ và $b\mid c$. Từ $b=as$, $c=bt$ suy ra gì?
++ $c=a(st)$, so $a\mid c$ ~ $c=a(st)$ nên $a\mid c$ :: $st$ is an integer, and that's all the definition asks for. ~ $st$ là số nguyên, định nghĩa chỉ cần thế.
+- $a=c(st)$, so $c\mid a$ ~ $a=c(st)$ nên $c\mid a$ :: Upside down. Try 2, 4, 8. ~ Ngược rồi. Thử 2, 4, 8.
+- $a=b=c$ ~ $a=b=c$ :: Only if $s=t=1$. ~ Chỉ khi $s=t=1$.
+
+# d4-app
+? Places 0 to 6, $h(k)=k\bmod7$, linear probing. 10 is stored, then 24. Where does 24 go? ~ Các chỗ 0 tới 6, $h(k)=k\bmod7$, linear probing. Đã cất 10, giờ tới 24. 24 vào chỗ nào?
++ 4 :: $24\bmod7=3$, but 10 sits at 3 already. The next place is free. ~ $24\bmod7=3$, nhưng 10 đã ở chỗ 3. Chỗ kế tiếp trống.
+- 3 :: 10 is there: $10\bmod7=3$. ~ 10 đang ở đó: $10\bmod7=3$.
+- 2 :: Probing goes forward, not back. ~ Dò tới trước chứ không lùi.
+? You shift by $k=5$ to encrypt. The code letter is C = 2. What was the original? ~ Bạn mã hóa bằng cách dịch $k=5$. Chữ mã là C = 2. Chữ gốc là gì?
++ X = 23 :: $(2-5)\bmod26=-3\bmod26=23$.
+=! (2-5)%26==23
+- H = 7 :: That encrypts a second time. ~ Vậy là mã hóa thêm lần nữa.
+- D = 3 :: The sign got lost: $-3$ isn't $3$ mod 26. ~ Mất dấu rồi: $-3$ không phải là $3$ mod 26.
+
+# d5-full
+? Which inductive hypothesis is written correctly? ~ Giả thiết quy nạp nào viết đúng?
++ Assume $P(k)$ is true for some $k\ge1$ ~ Giả sử $P(k)$ đúng với một $k\ge1$ nào đó :: One arbitrary $k$, and from it you get $k+1$. ~ Một $k$ bất kỳ, rồi từ đó đi tới $k+1$.
+- Assume $P(k)$ is true for all $k\ge1$ ~ Giả sử $P(k)$ đúng với mọi $k\ge1$ :: That's what you want to prove. ~ Đó là điều cần chứng minh.
+- Assume $P(k+1)$ is true ~ Giả sử $P(k+1)$ đúng :: That's the goal of the step. ~ Đó là đích của bước quy nạp.
+? You want $n^2<2^n$ for all large $n$. Where can the base case be? ~ Bạn muốn $n^2<2^n$ với mọi $n$ đủ lớn. Bước cơ sở lấy ở đâu?
++ $n=5$ :: $25<32$, and it stays true from there. ~ $25<32$, và từ đó trở đi vẫn đúng.
+=! 25<32 and not 16<16 and not 9<8
+- $n=1$ :: $1<2$ is true, but $2$, $3$ and $4$ fail, so the step can't work. ~ $1<2$ đúng, nhưng $2$, $3$ và $4$ sai nên bước quy nạp không chạy được.
+- $n=4$ :: $16<16$ is false. ~ $16<16$ sai.
+
+# d5-def
+? $S$: $5\in S$, and if $x\in S$ then $x+10\in S$. What is $S$? ~ $S$: $5\in S$, và nếu $x\in S$ thì $x+10\in S$. $S$ là gì?
++ $\{5,15,25,35,\dots\}$ :: Start with 5, and only jumps of 10 are allowed. ~ Bắt đầu từ 5, và chỉ được nhảy 10.
+- $\{5,10,15,20,\dots\}$ :: 10 isn't reachable: $5+10=15$. ~ Không tới được 10: $5+10=15$.
+- $\{10,20,30,\dots\}$ :: The start is 5, not 10. ~ Chỗ bắt đầu là 5, không phải 10.
+? In a structural induction, what do you assume? ~ Trong quy nạp cấu trúc, bạn giả sử điều gì?
++ The claim holds for the parts the rule uses ~ Mệnh đề đúng với các phần mà quy tắc dùng :: Then you show it for the new, bigger object. ~ Rồi chứng minh cho đối tượng mới, lớn hơn.
+- The claim holds for every element ~ Mệnh đề đúng với mọi phần tử :: That's the result, not the assumption. ~ Đó là kết quả, chưa phải giả thiết.
+- The claim holds for the start only ~ Mệnh đề chỉ đúng ở chỗ bắt đầu :: The start is checked, not assumed. ~ Chỗ bắt đầu thì phải kiểm tra, không phải giả sử.
+
+# d5-prog
+? `s = 0`, then `for i in range(1, n+1): s = s + i`. Which sentence is true after each round? ~ `s = 0`, rồi `for i in range(1, n+1): s = s + i`. Câu nào đúng sau mỗi vòng?
++ $s=\frac{i(i+1)}2$ :: The sum so far. At the end $i=n$. ~ Là tổng tính tới lúc đó. Cuối cùng $i=n$.
+- $s=\frac{n(n+1)}2$ :: True only after the last round. ~ Chỉ đúng sau vòng cuối.
+- $s\ge0$ :: True, but it doesn't tell you what $s$ is. ~ Đúng, nhưng không cho biết $s$ là bao nhiêu.
+? You prove a recursive function correct by induction. What plays the role of the base case? ~ Bạn chứng minh một hàm đệ quy đúng bằng quy nạp. Cái gì đóng vai bước cơ sở?
++ The `if` that returns without a new call ~ Câu `if` trả về mà không gọi tiếp :: There the answer is checked directly. ~ Ở đó đáp số được kiểm tra trực tiếp.
+- The line with the recursive call ~ Dòng có lời gọi đệ quy :: That's the inductive step. ~ Đó là bước quy nạp.
+- The first call made by the user ~ Lần gọi đầu tiên của người dùng :: That's the largest case, not the smallest. ~ Đó là trường hợp lớn nhất, không phải nhỏ nhất.
+
+# d6-seat
+? 6 friends in a row, 3 of them (Ana, Ben, Chi) want to sit together. How many ways? ~ 6 người bạn một hàng, 3 người (Ana, Ben, Chi) muốn ngồi cạnh nhau. Bao nhiêu cách?
++ $4!\cdot3!=144$ :: The block and 3 others are 4 things. Inside the block $3!$. ~ Khối và 3 người khác là 4 thứ. Trong khối có $3!$.
+- $3!\cdot3!=36$ :: That forgets to place the block among the others. ~ Quên đặt khối vào giữa những người khác.
+- $4!=24$ :: Inside the block the three can still change seats. ~ Trong khối ba người vẫn đổi chỗ được.
+? A code has 4 digits, each 0 to 9. How many codes have at least one 7? ~ Mã gồm 4 chữ số, mỗi số từ 0 tới 9. Bao nhiêu mã có ít nhất một số 7?
++ $10^4-9^4=3439$ :: All minus the codes without any 7. ~ Tất cả trừ những mã không có số 7.
+=! 10**4-9**4==3439
+- $4\cdot10^3=4000$ :: Codes with two 7s are counted more than once. ~ Mã có hai số 7 bị đếm hơn một lần.
+- $4\cdot9^3=2916$ :: That's **exactly** one 7. ~ Đó là **đúng** một số 7.
+? 7 people sit around a round table. How many ways, if turning the table changes nothing? ~ 7 người ngồi quanh bàn tròn. Bao nhiêu cách, nếu xoay bàn thì coi như một?
++ $6!$ :: Fix one person. The other six are in a row from there. ~ Cố định một người. Sáu người kia xếp như một hàng.
+- $7!$ :: Every seating would be counted 7 times, once per rotation. ~ Mỗi cách bị đếm 7 lần, mỗi lần một góc xoay.
+- $7!/2$ :: Dividing by 2 removes mirror images, not rotations. ~ Chia 2 là bỏ hình đối xứng gương, không phải bỏ phép xoay.
+
+# d6-story
+? Which question proves $\binom n2=\binom{n-1}2+(n-1)$? ~ Câu hỏi nào chứng minh $\binom n2=\binom{n-1}2+(n-1)$?
++ Pairs from $n$ people: is Ana in the pair or not? ~ Chọn cặp từ $n$ người: cặp có Ana hay không? :: Without her $\binom{n-1}2$, with her $n-1$ partners. ~ Không có Ana: $\binom{n-1}2$, có Ana: $n-1$ người ghép cùng.
+- Subsets of $n$ people of any size ~ Mọi tập con của $n$ người :: That counts to $2^n$. ~ Cái đó đếm ra $2^n$.
+- Pairs in which the order matters ~ Các cặp có kể thứ tự :: That's $n(n-1)$. ~ Đó là $n(n-1)$.
+? Teams from 5 women and 4 men, 3 people in all. $\sum_{k=0}^3\binom5k\binom4{3-k}$ equals ~ Chọn đội 3 người từ 5 nữ và 4 nam. $\sum_{k=0}^3\binom5k\binom4{3-k}$ bằng
++ $\binom93=84$ :: Forget the split and pick 3 of 9. That's Vandermonde. ~ Bỏ qua việc chia nhóm, chọn 3 trong 9. Đó là Vandermonde.
+=! sum(comb(5,k)*comb(4,3-k) for k in range(4))==84
+- $\binom53\binom43=40$ :: That would be 3 women **and** 3 men. ~ Đó là 3 nữ **và** 3 nam.
+- $2^9=512$ :: That's teams of any size. ~ Đó là đội với số người bất kỳ.
+
+# d7-rv
+? You roll two dice, $X$ is the larger number (or the common one). $P(X=2)=$ ? ~ Gieo hai xúc xắc, $X$ là số lớn hơn (hoặc bằng nhau). $P(X=2)=$ ?
++ $3/36$ :: The outcomes (1,2), (2,1), (2,2). ~ Các kết quả (1,2), (2,1), (2,2).
+=! sum(1 for a in range(1,7) for b in range(1,7) if max(a,b)==2)==3
+- $1/6$ :: The six values aren't equally likely. ~ Sáu giá trị không đồng khả năng.
+- $2/36$ :: (2,2) belongs to it as well. ~ (2,2) cũng tính vào.
+? $X$ takes the values 1, 2, 3 with $P=0.5,\ 0.3,\ c$. What is $E(X)$? ~ $X$ nhận 1, 2, 3 với $P=0.5,\ 0.3,\ c$. $E(X)$ bằng bao nhiêu?
++ $1.7$ :: First $c=0.2$, because everything adds up to 1. Then $0.5+0.6+0.6$. ~ Trước hết $c=0.2$ vì tổng bằng 1. Rồi $0.5+0.6+0.6$.
+=! abs(.5+.6+.6-1.7)<1e-9
+- $2$ :: That's the plain average of 1, 2, 3. ~ Đó là trung bình thường của 1, 2, 3.
+- $1.1$ :: The value 3 was left out. ~ Bỏ quên giá trị 3.
+
+# d7-binom
+? A basketball player hits 80%. $P(\text{exactly 3 of 4})=$ ? ~ Một cầu thủ ném trúng 80%. $P(\text{đúng 3 trong 4})=$ ?
++ $4\cdot0.8^3\cdot0.2=0.41$ :: Four choices for the miss. ~ Có bốn chỗ cho quả trượt.
+=! abs(4*.8**3*.2-.4096)<1e-9
+- $0.8^3\cdot0.2=0.10$ :: That's one fixed order, for example hit, hit, hit, miss. ~ Đó chỉ là một thứ tự, ví dụ trúng, trúng, trúng, trượt.
+- $0.8^3=0.51$ :: That's three hits in three throws. ~ Đó là trúng cả ba trong ba quả.
+? Which one is **not** binomial? ~ Cái nào **không** phải nhị thức?
++ Hearts among 5 cards drawn from one deck ~ Số lá cơ trong 5 lá rút từ một bộ :: Without putting back, the chance changes from card to card. ~ Không trả lại nên xác suất đổi theo từng lá.
+- Sixes in 10 rolls of a die ~ Số mặt sáu trong 10 lần gieo :: Fixed $n$, same $p$, independent. ~ $n$ cố định, $p$ không đổi, độc lập.
+- Heads in 20 tosses of a bent coin ~ Số mặt ngửa trong 20 lần tung đồng xu bị cong :: $p$ needn't be $\frac12$, it only has to stay the same. ~ $p$ không cần bằng $\frac12$, chỉ cần không đổi.
+
+# d8-nonh
+? $a_n=2a_{n-1}+3$. What constant solution do you find? ~ $a_n=2a_{n-1}+3$. Nghiệm hằng số là gì?
++ $-3$ :: $c=2c+3$. ~ = 
+- $3$ :: $3=2\cdot3+3$ is false. ~ $3=2\cdot3+3$ sai.
+- $0$ :: $0=0+3$ is false. ~ $0=0+3$ sai.
+? $a_n=5a_{n-1}+5^n$. What do you try for the special solution? ~ $a_n=5a_{n-1}+5^n$. Thử dạng nào cho nghiệm đặc biệt?
++ $c\,n\,5^n$ :: 5 is the root already, so put in one $n$. ~ 5 đã là nghiệm nên nhân thêm một $n$.
+- $c\,5^n$ :: Put it in: the $c\,5^n$ cancel and $0=5^n$ is left. ~ Thế vào: $c\,5^n$ triệt tiêu, còn lại $0=5^n$.
+- $c\,n+d$ :: That fits an extra term like $n$, not $5^n$. ~ Dạng này hợp với phần thêm là $n$, không phải $5^n$.
+
+# d8-gen
+? Which coefficient counts the ways to get 7 cents from 1-cent and 5-cent coins? ~ Hệ số nào đếm số cách có 7 xu từ đồng 1 xu và 5 xu?
++ $x^7$ in $(1+x+x^2+\dots)(1+x^5+x^{10}+\dots)$ ~ $x^7$ trong $(1+x+x^2+\dots)(1+x^5+x^{10}+\dots)$ :: One bracket per kind of coin. It's 2: seven ones, or 5+1+1. ~ Mỗi loại xu một ngoặc. Kết quả là 2: bảy đồng 1, hoặc 5+1+1.
+- $x^7$ in $(1+x+x^5)^7$ ~ $x^7$ trong $(1+x+x^5)^7$ :: That counts ordered lists of 7 coins or gaps. ~ Cái đó đếm dãy có thứ tự gồm 7 chỗ.
+- $x^2$ in $(1+x)(1+x^5)$ ~ $x^2$ trong $(1+x)(1+x^5)$ :: The exponent is the amount, so it has to be 7. ~ Số mũ là số tiền nên phải là 7.
+? $G(x)=\dfrac4{1-3x}$. What is $a_2$? ~ $G(x)=\dfrac4{1-3x}$. $a_2$ bằng bao nhiêu?
++ $36$ :: $a_n=4\cdot3^n$.
+- $12$ :: That's $a_1$. ~ Đó là $a_1$.
+- $144$ :: $(4\cdot3)^2$ squares the 4 as well. ~ $(4\cdot3)^2$ bình phương luôn cả số 4.
+
+# d8-onto
+? How many onto functions go from 4 elements to 2? ~ Có bao nhiêu hàm onto từ 4 phần tử tới 2 phần tử?
++ $2^4-2=14$ :: Only the two constant functions miss somebody. ~ Chỉ hai hàm hằng là sót một phần tử.
+=! sum(1 for f in itertools.product(range(2),repeat=4) if len(set(f))==2)==14
+- $2^4=16$ :: The constant functions are still in there. ~ Hai hàm hằng vẫn còn trong đó.
+- $\binom42=6$ :: That's functions with two elements to each side. ~ Đó là số hàm chia đều mỗi bên hai phần tử.
+? 5 identical pens go to 3 students, everybody gets at least one. How many ways? ~ 5 cây bút giống nhau cho 3 sinh viên, ai cũng có ít nhất một. Bao nhiêu cách?
++ $\binom42=6$ :: Identical pens: stars and bars, hand out one each first. ~ Bút giống nhau: stars and bars, phát trước mỗi người một cây.
+- $3^5-3\cdot2^5+3=150$ :: That's for five **different** pens. ~ Đó là khi năm cây bút **khác nhau**.
+- $\binom72=21$ :: That allows students without a pen. ~ Cách này cho phép có người không có bút.
+
+# d9-comb
+? $R=\{(1,2),(3,1)\}$, $S=\{(2,5),(1,4)\}$. What is $S\circ R$? ~ $R=\{(1,2),(3,1)\}$, $S=\{(2,5),(1,4)\}$. $S\circ R$ là gì?
++ $\{(1,5),(3,4)\}$ :: $1\to2\to5$ and $3\to1\to4$. ~ $1\to2\to5$ và $3\to1\to4$.
+- $\{(1,5)\}$ :: The way $3\to1\to4$ is missing. ~ Thiếu đường $3\to1\to4$.
+- $\varnothing$ :: That's $R\circ S$, first $S$ and then $R$. ~ Đó là $R\circ S$, $S$ trước rồi $R$.
+? $R$ is transitive. What do you know about $R^2$? ~ $R$ bắc cầu. Biết gì về $R^2$?
++ $R^2\subseteq R$ :: Every two-step trip has a direct pair. ~ Chuyến đi hai bước nào cũng có cặp đi thẳng.
+- $R\subseteq R^2$ :: False for $R=\{(1,2)\}$: there $R^2=\varnothing$. ~ Sai với $R=\{(1,2)\}$: khi đó $R^2=\varnothing$.
+- $R^2=R^{-1}$ :: Turning around has nothing to do with it. ~ Lật ngược không liên quan ở đây.
+
+# d10-special
+? How many edges does $K_{3,4}$ have? ~ $K_{3,4}$ có bao nhiêu cạnh?
++ $12$ :: Each of the 3 is joined to each of the 4. ~ Mỗi đỉnh trong 3 nối với mỗi đỉnh trong 4.
+- $21$ :: That's $\binom72$, the edges of $K_7$. ~ Đó là $\binom72$, số cạnh của $K_7$.
+- $7$ :: That's the number of vertices. ~ Đó là số đỉnh.
+? Why isn't $C_5$ bipartite? ~ Vì sao $C_5$ không phải bipartite?
++ Alternating two colors fails after 5 steps ~ Tô xen kẽ hai màu thì hỏng sau 5 bước :: You come back to the start with the wrong color. Odd cycle. ~ Quay lại điểm đầu với màu sai. Chu trình lẻ.
+- It has more edges than two groups allow ~ Nó có nhiều cạnh hơn mức hai nhóm cho phép :: 5 edges aren't too many: $K_{2,3}$ has 6. ~ 5 cạnh không nhiều: $K_{2,3}$ có 6.
+- Every vertex has degree 2 ~ Đỉnh nào cũng có bậc 2 :: That's true for $C_6$ too, and it's bipartite. ~ $C_6$ cũng vậy, mà nó là bipartite.
+
+# d10-iso
+? Two graphs have the same degrees 3, 3, 2, 2, 2. What follows? ~ Hai đồ thị có cùng dãy bậc 3, 3, 2, 2, 2. Suy ra được gì?
++ They may or may not be isomorphic ~ Có thể đẳng cấu, có thể không :: In one the two degree-3 vertices may be joined, in the other not. ~ Ở cái này hai đỉnh bậc 3 có thể nối nhau, ở cái kia thì không.
+- They're isomorphic for sure ~ Chắc chắn đẳng cấu :: Equal numbers never prove it. ~ Số bằng nhau không bao giờ chứng minh được.
+- They're surely not isomorphic ~ Chắc chắn không đẳng cấu :: Only different numbers would show that. ~ Phải khác số mới kết luận được vậy.
+? $A$ is the adjacency matrix. $(A^2)_{13}=2$ tells you ~ $A$ là ma trận kề. $(A^2)_{13}=2$ cho biết
++ two walks of length 2 go from 1 to 3 ~ có hai đường đi dài 2 từ 1 tới 3 :: One for every common neighbor of 1 and 3. ~ Mỗi hàng xóm chung của 1 và 3 cho một đường.
+- 1 and 3 are joined by two edges ~ 1 và 3 nối nhau bằng hai cạnh :: That would be $A_{13}=2$. ~ Đó phải là $A_{13}=2$.
+- the shortest way from 1 to 3 has length 2 ~ đường ngắn nhất từ 1 tới 3 dài 2 :: They could also be joined directly. ~ Chúng cũng có thể nối trực tiếp với nhau.

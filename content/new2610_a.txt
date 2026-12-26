@@ -1,0 +1,376 @@
+// CSCI 2610, lessons added on 26 Dec 2026 after comparing the book with the goals of the course (Rosen, 8th edition)
+## d1-nest | Two quantifiers: read from left to right, negate from left to right | Hai lượng từ: đọc từ trái sang phải, phủ định cũng từ trái sang phải
+With two quantifiers, the order decides who gets to choose first.
+~ Có hai lượng từ thì thứ tự quyết định ai được chọn trước.
+| $L(x,y)$: $x$ likes $y$ | In English |
+| $\forall x\,\forall y\,L(x,y)$ | everybody likes everybody |
+| $\exists x\,\forall y\,L(x,y)$ | somebody likes everybody |
+| $\exists y\,\forall x\,L(x,y)$ | there's one person everybody likes |
+| $\forall x\,\exists y\,L(x,y)$ | everybody likes somebody |
+| $\exists x\,\exists y\,L(x,y)$ | somebody likes somebody |
+~| $L(x,y)$: $x$ thích $y$ | Nói bằng lời |
+~|  | ai cũng thích tất cả mọi người |
+~|  | có một người thích tất cả mọi người |
+~|  | có một người mà ai cũng thích |
+~|  | ai cũng có một người mình thích |
+~|  | có người thích một ai đó |
+- In a table with $x$ as rows and $y$ as columns: $\exists x\,\forall y$ is a **full row**, $\exists y\,\forall x$ a **full column**, $\forall x\,\exists y$ a T in **every row**.
+~ Trong bảng có $x$ là dòng, $y$ là cột: $\exists x\,\forall y$ là một **dòng đầy**, $\exists y\,\forall x$ là một **cột đầy**, $\forall x\,\exists y$ là **dòng nào cũng có** T.
+>h Negating: push “not” through, flip each sign ~ Phủ định: đẩy “not” vào trong, lật từng dấu
+$$\neg\forall x\,\exists y\,P\ \equiv\ \exists x\,\forall y\,\neg P$$
+>h Worked example: “Every student has taken some math class” ~ Ví dụ: “Sinh viên nào cũng đã học một lớp toán”
+#. Symbols: $\forall x\,\exists y\,T(x,y)$, with $x$ a student and $y$ a math class.
+~ Viết ký hiệu: $\forall x\,\exists y\,T(x,y)$, $x$ là sinh viên, $y$ là lớp toán.
+#. Negate: $\exists x\,\forall y\,\neg T(x,y)$.
+~ Phủ định: $\exists x\,\forall y\,\neg T(x,y)$.
+#. Read it back: some student hasn't taken any math class.
+~ Đọc lại: có một sinh viên chưa học lớp toán nào.
+>h Worked example: true or false for real numbers? ~ Ví dụ: đúng hay sai với số thực?
+| Statement |  | Because |
+| $\forall x\,\exists y\,(xy=1)$ | false | $x=0$ has no partner |
+| $\forall x\,\exists y\,(y>x)$ | true | take $y=x+1$ |
+| $\exists y\,\forall x\,(y>x)$ | false | no largest number |
+| $\exists y\,\forall x\,(xy=0)$ | true | $y=0$ works for all |
+~| Mệnh đề |  | Vì |
+~|  | sai | $x=0$ không có cặp |
+~|  | đúng | lấy $y=x+1$ |
+~|  | sai | không có số lớn nhất |
+~|  | đúng | $y=0$ hợp với mọi $x$ |
+>trap $\exists y\,\forall x$ is the stronger claim. It gives you $\forall x\,\exists y$, but never the other way round.
+~ $\exists y\,\forall x$ mạnh hơn. Từ nó suy ra được $\forall x\,\exists y$, chiều ngược lại thì không.
+@fig quant
+
+## d1-write | A proof is written in sentences | Chứng minh được viết thành câu
+On homework the reasoning is what gets graded. A correct computation without words isn't a proof yet.
+~ Trong bài tập, phần lập luận mới là thứ được chấm. Tính đúng mà không có lời thì chưa phải là chứng minh.
+>h The parts of a proof ~ Các phần của một chứng minh
+| Part | What you write |
+| start | “Let …” or “Assume …”: name the objects |
+| unpack | “By definition there is an integer $k$ with …” |
+| work | one step per line, each with a reason |
+| pack | “which has the form …, so … is even” |
+| end | say what you've proved |
+~| Phần | Viết gì |
+~| mở đầu | “Let …” hoặc “Assume …”: đặt tên các đối tượng |
+~| mở định nghĩa | “By definition there is an integer $k$ with …” |
+~| làm việc | mỗi dòng một bước, bước nào cũng có lý do |
+~| gói lại | “which has the form …, so … is even” |
+~| kết | nói rõ đã chứng minh được gì |
+>h Worked example: if $m$ is even and $n$ is odd, then $m+n$ is odd ~ Ví dụ: nếu $m$ chẵn và $n$ lẻ thì $m+n$ lẻ
+#. Let $m$ be an even integer and $n$ an odd integer.
+~ Cho $m$ là số nguyên chẵn, $n$ là số nguyên lẻ.
+#. By definition there are integers $k$ and $j$ with $m=2k$ and $n=2j+1$.
+~ Theo định nghĩa, có các số nguyên $k$ và $j$ sao cho $m=2k$ và $n=2j+1$.
+#. Then $m+n=2k+2j+1=2(k+j)+1$.
+~ Khi đó $m+n=2k+2j+1=2(k+j)+1$.
+#. Since $k+j$ is an integer, $m+n$ has the form $2t+1$. So $m+n$ is odd. $\blacksquare$
+~ Vì $k+j$ là số nguyên nên $m+n$ có dạng $2t+1$. Vậy $m+n$ lẻ. $\blacksquare$
+>h The same proof, losing points ~ Cũng chứng minh đó, nhưng bị trừ điểm
+| What was written | What's missing |
+| “$2+3=5$, odd ✓” | one example, not all numbers |
+| “$2k+2k+1=4k+1$” | the same $k$ twice: only covers $n=m+1$ |
+| “$=2(k+j)+1$, done” | why is that odd? $k+j$ must be an integer |
+| “Assume $m+n$ is odd …” | that's what you want to show |
+~| Đã viết | Thiếu gì |
+~| “$2+3=5$, lẻ ✓” | mới một ví dụ, chưa phải mọi số |
+~| “$2k+2k+1=4k+1$” | dùng $k$ hai lần: chỉ đúng cho $n=m+1$ |
+~| “$=2(k+j)+1$, xong” | sao lại lẻ? phải nói $k+j$ là số nguyên |
+~| “Assume $m+n$ is odd …” | đó là điều đang cần chứng minh |
+>h Scratch paper first ~ Nháp trước
+>f What do I know? ~ Biết gì? | What do I want? ~ Cần gì? | What do the definitions say? ~ Định nghĩa nói gì? | Write it cleanly ~ Viết lại cho sạch
+>tip After every line ask “why?”. If the answer isn't on the page, add it.
+~ Sau mỗi dòng tự hỏi “vì sao?”. Câu trả lời chưa có trên giấy thì viết thêm vào.
+
+## d1-contra | Contraposition or contradiction? | Phản đảo hay phản chứng?
+Both start from a “not”. The difference is what you're allowed to assume and where you want to arrive.
+~ Cả hai đều bắt đầu từ một chữ “not”. Khác nhau ở chỗ được giả sử gì và muốn đi tới đâu.
+>h Three ways to start ~ Ba cách bắt đầu
+| To prove $p\to q$ | Assume | Arrive at |
+| **direct** | $p$ | $q$ |
+| **contraposition** | $\neg q$ | $\neg p$ |
+| **contradiction** | $p$ and $\neg q$ | anything impossible |
+~| Để chứng minh $p\to q$ | Giả sử | Đi tới |
+~| **trực tiếp** | $p$ | $q$ |
+~| **phản đảo (contraposition)** | $\neg q$ | $\neg p$ |
+~| **phản chứng (contradiction)** | $p$ và $\neg q$ | bất cứ điều gì vô lý |
+>h Which one? ~ Chọn cái nào?
+>q What does the conclusion look like? ~ Kết luận trông thế nào? | easy to negate: odd, even, $\ge$ ~ dễ phủ định: lẻ, chẵn, $\ge$ :: contraposition ~ phản đảo | “irrational”, “no …”, “infinitely many” ~ “vô tỉ”, “không có …”, “vô số” :: contradiction ~ phản chứng | anything else ~ còn lại :: try direct first ~ thử trực tiếp trước
+>h Contraposition: if $3n+2$ is odd, then $n$ is odd ~ Phản đảo: nếu $3n+2$ lẻ thì $n$ lẻ
+#. We prove the contrapositive: if $n$ is even, then $3n+2$ is even.
+~ Ta chứng minh mệnh đề phản đảo: nếu $n$ chẵn thì $3n+2$ chẵn.
+#. Let $n=2k$ for an integer $k$. Then $3n+2=6k+2=2(3k+1)$.
+~ Cho $n=2k$ với $k$ nguyên. Khi đó $3n+2=6k+2=2(3k+1)$.
+#. $3k+1$ is an integer, so $3n+2$ is even. $\blacksquare$
+~ $3k+1$ là số nguyên nên $3n+2$ chẵn. $\blacksquare$
+- Directly you'd start with $3n+2=2k+1$, so $n=\frac{2k-1}3$, and that says nothing about odd or even.
+~ Làm trực tiếp thì bắt đầu từ $3n+2=2k+1$, ra $n=\frac{2k-1}3$, chẳng nói gì về chẵn lẻ.
+>h Contradiction: rational plus irrational is irrational ~ Phản chứng: hữu tỉ cộng vô tỉ là vô tỉ
+#. Let $r$ be rational and $x$ irrational. Suppose, for contradiction, that $r+x$ is rational.
+~ Cho $r$ hữu tỉ và $x$ vô tỉ. Giả sử ngược lại rằng $r+x$ hữu tỉ.
+#. Then $x=(r+x)-r$ is a difference of two rational numbers, so $x$ is rational.
+~ Khi đó $x=(r+x)-r$ là hiệu của hai số hữu tỉ, nên $x$ hữu tỉ.
+#. That contradicts the choice of $x$. So $r+x$ is irrational. $\blacksquare$
+~ Điều này trái với cách chọn $x$. Vậy $r+x$ vô tỉ. $\blacksquare$
+>trap The negation has to be right. The opposite of “all are” is “at least one isn't”, not “none are”.
+~ Phủ định phải cho đúng. Ngược của “tất cả đều” là “có ít nhất một cái không”, chứ không phải “không cái nào”.
+
+## d1-min | Fewer gates: the Karnaugh map | Ít cổng hơn: bản đồ Karnaugh
+Two terms that differ in one variable melt into one, because that variable doesn't matter: $xy+x\overline y=x$.
+~ Hai số hạng chỉ khác nhau một biến thì gộp được thành một, vì biến đó không còn quan trọng: $xy+x\overline y=x$.
+- A **Karnaugh map** puts such terms next to each other, so you can see them.
+~ **Bản đồ Karnaugh** đặt các số hạng như vậy cạnh nhau, nên nhìn là thấy.
+| Block of 1s | Saves |
+| 1 cell | nothing, all three letters stay |
+| 2 cells | one letter goes |
+| 4 cells | two letters go |
+~| Khối số 1 | Bớt được |
+~| 1 ô | không bớt, còn đủ ba chữ |
+~| 2 ô | bỏ một chữ |
+~| 4 ô | bỏ hai chữ |
+- Blocks have 1, 2, 4 or 8 cells, are as large as possible, may overlap, and may run over the edge.
+~ Khối có 1, 2, 4 hoặc 8 ô, càng to càng tốt, được chồng lên nhau, và được vòng qua mép.
+>h Worked example ~ Ví dụ tính tay
+$$xyz+xy\overline z+x\overline yz+\overline xyz$$
+#. Four 1s in the map. No block of four, but three pairs.
+~ Bốn số 1 trong bản đồ. Không có khối bốn, nhưng có ba cặp.
+#. $xyz$ with $xy\overline z$: $z$ drops out, $xy$ is left.
+~ $xyz$ với $xy\overline z$: $z$ biến mất, còn $xy$.
+#. $xyz$ with $x\overline yz$: $xz$. $xyz$ with $\overline xyz$: $yz$.
+~ $xyz$ với $x\overline yz$: $xz$. $xyz$ với $\overline xyz$: $yz$.
+#. Result: $xy+xz+yz$. It's 1 when at least two inputs are 1.
+~ Kết quả: $xy+xz+yz$. Nó bằng 1 khi ít nhất hai đầu vào bằng 1.
+>h Or with the laws ~ Hoặc dùng luật
+$$xy+x\overline yz=x(y+\overline yz)=x(y+z)$$
+- $y+\overline yz=(y+\overline y)(y+z)=y+z$, the distributive law that only works in logic.
+~ $y+\overline yz=(y+\overline y)(y+z)=y+z$, luật phân phối chỉ có trong logic.
+>trap The columns go $yz,\ y\overline z,\ \overline y\,\overline z,\ \overline yz$. Neighbors must differ in one letter only, so don't write them in counting order.
+~ Các cột xếp theo thứ tự $yz,\ y\overline z,\ \overline y\,\overline z,\ \overline yz$. Hai ô cạnh nhau chỉ được khác một chữ, nên đừng xếp theo thứ tự đếm.
+@fig tables {o:{low:1,t:v=>{const S=[[],[[0,0],[0,1]],[[0,0],[0,3]],[[0,0],[1,0]]][Math.round(v.s)];return[{head:['','yz',"yz'","y'z'","y'z"],rows:[['x',1,1,'',1],["x'",1,'','','']],w:[5,6,6,6,6],hl:(i,j)=>S.some(q=>q[0]===i&&q[1]===j-1)?'g':[['',1,1,'',1],['',1,'','','']][i][j]?'b':null}]}},v:{s:0},ctl:[['s','block',0,3,1,['all 1s','xy','xz','yz']]],eq:v=>[R`\text{four 1s, three pairs}`,R`z\text{ drops out: }\gd{xy}`,R`y\text{ drops out: }\gd{xz}\text{, over the edge}`,R`x\text{ drops out: }\gd{yz}`][Math.round(v.s)]}
+
+## d2-ident | Three ways to prove that two sets are equal | Ba cách chứng minh hai tập bằng nhau
+You already know set rules are logic rules. So a set identity can be proved in the same three ways as a logical one.
+~ Bạn đã biết luật của tập hợp chính là luật logic. Nên một đẳng thức tập hợp cũng chứng minh được bằng ba cách như bên logic.
+| Way | You do | Good when |
+| **two directions** | $S\subseteq T$, then $T\subseteq S$ | the general tool |
+| **membership table** | 1 = in, 0 = out, compare columns | two or three sets |
+| **laws** | rewrite step by step | short expressions |
+~| Cách | Làm gì | Hợp khi |
+~| **hai chiều** | $S\subseteq T$, rồi $T\subseteq S$ | dùng được cho mọi bài |
+~| **bảng thành viên (membership table)** | 1 = thuộc, 0 = không, so các cột | có hai hay ba tập |
+~| **dùng luật** | biến đổi từng bước | biểu thức ngắn |
+>h Worked example, two directions: $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ ~ Ví dụ hai chiều: $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$
+#. ($\subseteq$) Let $x\in A\cap(B\cup C)$. Then $x\in A$, and $x\in B$ or $x\in C$.
+~ ($\subseteq$) Cho $x\in A\cap(B\cup C)$. Khi đó $x\in A$, và $x\in B$ hoặc $x\in C$.
+#. If $x\in B$, then $x\in A\cap B$. If $x\in C$, then $x\in A\cap C$. Either way $x$ is on the right side.
+~ Nếu $x\in B$ thì $x\in A\cap B$. Nếu $x\in C$ thì $x\in A\cap C$. Cách nào $x$ cũng nằm ở vế phải.
+#. ($\supseteq$) Let $x$ be in $A\cap B$ or in $A\cap C$. In both cases $x\in A$, and $x$ is in $B$ or $C$. So it's on the left side. $\blacksquare$
+~ ($\supseteq$) Cho $x$ thuộc $A\cap B$ hoặc $A\cap C$. Cả hai trường hợp $x\in A$, và $x$ thuộc $B$ hoặc $C$. Vậy nó ở vế trái. $\blacksquare$
+>h With laws: $A-(A\cap B)=A-B$ ~ Dùng luật: $A-(A\cap B)=A-B$
+$$\begin{aligned}A\cap\overline{A\cap B}&=A\cap(\overline A\cup\overline B)\\&=(A\cap\overline A)\cup(A\cap\overline B)\\&=\varnothing\cup(A-B)=A-B\end{aligned}$$
+- De Morgan, then distributive, then complement. Write $S-T$ as $S\cap\overline T$ first, or no law fits.
+~ De Morgan, rồi phân phối, rồi phần bù. Viết $S-T$ thành $S\cap\overline T$ trước, nếu không thì chẳng luật nào dùng được.
+>h Is it false? One small example ~ Nó sai? Một ví dụ nhỏ là đủ
+- $A-(B-C)=(A-B)-C$? Take $A=C=\{1\}$, $B=\varnothing$. Left $\{1\}$, right $\varnothing$. False.
+~ $A-(B-C)=(A-B)-C$? Lấy $A=C=\{1\}$, $B=\varnothing$. Vế trái $\{1\}$, vế phải $\varnothing$. Sai.
+>trap A Venn diagram shows you what to believe. In a proof it's a hint, not the argument.
+~ Biểu đồ Venn cho bạn biết nên tin điều gì. Trong chứng minh nó chỉ là gợi ý, chưa phải lập luận.
+@fig truth {o:{v:['A','B','C'],c:[['B\\cup C',(a,b,c)=>b||c],['\\bl{\\text{left}}',(a,b,c)=>a&&(b||c)],['A\\cap B',(a,b,c)=>a&&b],['A\\cap C',(a,b,c)=>a&&c],['\\bl{\\text{right}}',(a,b,c)=>(a&&b)||(a&&c)]]}}
+
+## d2-tele | Sums that collapse, and double sums | Tổng tự triệt tiêu, và tổng kép
+Some sums cancel almost completely. Look for a term that is a difference of neighbors.
+~ Có những tổng gần như tự triệt tiêu. Hãy tìm số hạng viết được thành hiệu của hai cái đứng cạnh nhau.
+$$\sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0$$
+- That's a **telescoping** sum. Everything in the middle shows up once with plus and once with minus.
+~ Đó là tổng **telescoping**. Mọi thứ ở giữa xuất hiện một lần dấu cộng, một lần dấu trừ.
+>h Worked example: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$ ~ Ví dụ: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{n(n+1)}$
+#. Split: $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$
+~ Tách: $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$
+#. Write it out: $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1n-\frac1{n+1}\right)$
+~ Viết ra: $\left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1n-\frac1{n+1}\right)$
+#. Only the ends survive: $1-\frac1{n+1}=\frac n{n+1}$. Check $n=2$: $\frac12+\frac16=\frac23$ ✓
+~ Chỉ còn hai đầu: $1-\frac1{n+1}=\frac n{n+1}$. Thử $n=2$: $\frac12+\frac16=\frac23$ ✓
+>h Shift the index ~ Dời chỉ số
+$$\sum_{k=1}^{n}r^{k-1}=\sum_{j=0}^{n-1}r^{j}\qquad(j=k-1)$$
+- Change three places together: the start, the end and the term.
+~ Đổi cả ba chỗ cùng lúc: chỗ bắt đầu, chỗ kết thúc và số hạng.
+>h Worked example: a double sum ~ Ví dụ: tổng kép
+$$\sum_{i=1}^{3}\sum_{j=1}^{4}(2i+j)$$
+#. Inner sum, $i$ is a constant: $4\cdot2i+(1+2+3+4)=8i+10$
+~ Tổng trong, coi $i$ là hằng số: $4\cdot2i+(1+2+3+4)=8i+10$
+#. Outer sum: $8(1+2+3)+3\cdot10=78$
+~ Tổng ngoài: $8(1+2+3)+3\cdot10=78$
+>h From a recurrence to a formula ~ Từ công thức truy hồi tới công thức đóng
+- $a_n=a_{n-1}+2n$, $a_0=1$. Unroll: $a_n=1+2(1+2+\dots+n)=1+n(n+1)$.
+~ $a_n=a_{n-1}+2n$, $a_0=1$. Trải ra: $a_n=1+2(1+2+\dots+n)=1+n(n+1)$.
+- Check: $a_1=3$, $a_2=7$, $a_3=13$ ✓
+~ Thử: $a_1=3$, $a_2=7$, $a_3=13$ ✓
+>trap $\sum a_kb_k$ isn't $\sum a_k\cdot\sum b_k$. Try $1\cdot1+1\cdot1=2$ against $2\cdot2=4$.
+~ $\sum a_kb_k$ không bằng $\sum a_k\cdot\sum b_k$. Thử $1\cdot1+1\cdot1=2$ so với $2\cdot2=4$.
+@fig bars {o:{y:[0,1.15],b:v=>{const m=Math.round(v.n);return[...Array(6)].map((_,i)=>{const k=i+1;return k<=m?[String(k),k/(k+1),k===m?2:0,k+'/'+(k+1)]:[String(k),0,3,'']})}},v:{n:3},ctl:[['n','$n$',1,6,1]],eq:v=>{const m=Math.round(v.n);return R`\text{sum of the first ${m}}=1-\frac1{${m+1}}=\gd{\frac{${m}}{${m+1}}}`}}
+
+## d3-sort | Bubble sort and insertion sort by hand | Bubble sort và insertion sort làm tay
+Both sort a list by comparing neighbors. On an exam you write down the list after every pass, and count.
+~ Cả hai đều sắp xếp bằng cách so các số đứng cạnh nhau. Khi thi, bạn viết ra dãy số sau mỗi lượt, và đếm.
+| Method | One pass does |
+| **bubble sort** | compares all neighbors, swaps wrong pairs, the largest ends up last |
+| **insertion sort** | takes the next number and slides it into the sorted front part |
+~| Cách | Một lượt làm gì |
+~| **bubble sort** | so mọi cặp cạnh nhau, đổi chỗ cặp sai, số lớn nhất trôi về cuối |
+~| **insertion sort** | lấy số tiếp theo, chèn vào đúng chỗ trong phần đầu đã xếp |
+>h Worked example: sort 3, 2, 4, 1, 5 ~ Ví dụ: sắp xếp 3, 2, 4, 1, 5
+| After | Bubble sort | Insertion sort |
+| start | 3 2 4 1 5 | 3 2 4 1 5 |
+| pass 1 | 2 3 1 4 **5** | **2 3** 4 1 5 |
+| pass 2 | 2 1 3 **4 5** | **2 3 4** 1 5 |
+| pass 3 | 1 2 **3 4 5** | **1 2 3 4** 5 |
+| pass 4 | **1 2 3 4 5** | **1 2 3 4 5** |
+~| Sau | Bubble sort | Insertion sort |
+~| lúc đầu |  |  |
+~| lượt 1 |  |  |
+~| lượt 2 |  |  |
+~| lượt 3 |  |  |
+~| lượt 4 |  |  |
+- Bold is the part that's surely finished. In insertion sort it's only sorted among itself.
+~ Phần in đậm là phần chắc chắn đã xong. Với insertion sort thì nó mới chỉ đúng thứ tự giữa các số với nhau.
+>h How many comparisons? ~ Bao nhiêu lần so sánh?
+| $n$ numbers | Bubble | Insertion |
+| worst case | $\frac{n(n-1)}2$ | $\frac{n(n-1)}2$, reversed list |
+| already sorted | $\frac{n(n-1)}2$ | $n-1$ |
+~| $n$ số | Bubble | Insertion |
+~| xấu nhất |  | $\frac{n(n-1)}2$, dãy ngược |
+~| đã xếp sẵn |  |  |
+- Bubble: passes compare $(n-1)+(n-2)+\dots+1$ pairs. For $n=5$ that's 10.
+~ Bubble: các lượt so $(n-1)+(n-2)+\dots+1$ cặp. Với $n=5$ là 10.
+- Twice as many numbers, about four times the work. That's what the next lessons call $\Theta(n^2)$.
+~ Gấp đôi số phần tử thì tốn khoảng gấp bốn. Các bài sau gọi đó là $\Theta(n^2)$.
+>h Linear search ~ Tìm tuần tự
+- Look at the elements one after another. Worst case: $n$ looks, when the number is last or missing.
+~ Xem từng phần tử một. Xấu nhất: $n$ lần, khi số cần tìm nằm cuối hoặc không có.
+>trap Rosen's insertion sort compares from the **front** of the sorted part, many programs from its end. The lists after each pass are the same, the counts aren't. Use your instructor's version.
+~ Insertion sort trong sách Rosen so từ **đầu** phần đã xếp, nhiều chương trình lại so từ cuối. Dãy sau mỗi lượt thì giống nhau, số lần so thì khác. Dùng đúng bản của thầy.
+@fig bars {o:{y:[0,5.6],b:v=>{const S=[[3,2,4,1,5,0,1],[2,3,4,1,5,1,2],[2,3,4,1,5,2,3],[2,3,1,4,5,3,4],[2,3,1,4,5,0,1],[2,3,1,4,5,1,2],[2,1,3,4,5,2,3],[2,1,3,4,5,0,1],[1,2,3,4,5,1,2],[1,2,3,4,5,0,1],[1,2,3,4,5,-1,-1]],k=Math.round(v.s),q=S[k],d=[5,5,5,5,4,4,4,3,3,2,0][k];return q.slice(0,5).map((x,j)=>[['','','','',''][j]+(j+1),x,j===q[5]||j===q[6]?2:j>=d?1:0,String(x)])},yl:'number'},v:{s:0},ctl:[['s','comparison',0,10,1,['1','2','3','4','5','6','7','8','9','10','done']]],eq:v=>['3>2\\text{: swap}','3<4\\text{: leave it}','4>1\\text{: swap}','4<5\\text{: leave it. Pass 1 is over, 5 is in place}','2<3\\text{: leave it}','3>1\\text{: swap}','3<4\\text{: leave it. Pass 2 is over}','2>1\\text{: swap}','2<3\\text{: leave it. Pass 3 is over}','1<2\\text{: leave it. Pass 4 is over}','\\gd{\\text{sorted after }4+3+2+1=10\\text{ comparisons}}'][Math.round(v.s)]}
+
+## d3-halt | One question no program can answer | Một câu hỏi không chương trình nào trả lời được
+Will this program ever stop, or run forever? It would be nice to have a program that checks. There can't be one.
+~ Chương trình này có dừng không, hay chạy mãi? Giá mà có một chương trình kiểm tra được điều đó. Không thể có.
+- This is the **halting problem**. Turing proved it in 1936, by contradiction.
+~ Đây là **bài toán dừng (halting problem)**. Turing chứng minh năm 1936, bằng phản chứng.
+>h The proof ~ Chứng minh
+#. Suppose somebody has `H(P, I)`. It always answers: “halts” or “loops forever” for program `P` with input `I`.
+~ Giả sử ai đó có `H(P, I)`. Nó luôn trả lời “halts” hoặc “loops forever” cho chương trình `P` với đầu vào `I`.
+#. Use it to build a contrary program `K`:
+~ Dùng nó để viết một chương trình ngang bướng `K`:
+```
+def K(P):
+    if H(P, P) == "halts":
+        while True:      # run forever
+            pass
+    # otherwise stop at once
+```
+#. Now ask what `K(K)` does.
+~ Giờ hỏi xem `K(K)` làm gì.
+| If `H(K, K)` says | then `K(K)` | so `H` was |
+| “halts” | runs forever | wrong |
+| “loops forever” | stops | wrong |
+~| Nếu `H(K, K)` nói | thì `K(K)` | nên `H` đã |
+~| “halts” | chạy mãi | sai |
+~| “loops forever” | dừng | sai |
+#. Either way `H` is wrong about one program. So no such `H` exists. $\blacksquare$
+~ Cách nào `H` cũng sai với một chương trình. Vậy không có `H` nào như thế. $\blacksquare$
+>h What it doesn't say ~ Điều nó không nói
+- For many single programs you can tell. `for i in range(10)` stops, no doubt.
+~ Với nhiều chương trình cụ thể thì vẫn biết được. `for i in range(10)` chắc chắn dừng.
+- What's impossible is **one** method that is right for **all** programs.
+~ Điều không thể là **một** cách đúng cho **mọi** chương trình.
+>h Three kinds of problems ~ Ba loại bài toán
+| Problem | Example |
+| **tractable** | sorting, $n\log n$ steps |
+| solvable, but slow | trying all $2^n$ subsets |
+| **unsolvable** | the halting problem |
+~| Bài toán | Ví dụ |
+~| **tractable** (giải được nhanh) | sắp xếp, $n\log n$ bước |
+~| giải được nhưng chậm | thử hết $2^n$ tập con |
+~| **unsolvable** (không giải được) | bài toán dừng |
+>tip Same trick as the diagonal argument for real numbers: build something that disagrees with everyone on the list, including with itself.
+~ Cùng một mẹo với lập luận đường chéo cho số thực: dựng một thứ cãi lại tất cả những ai trong danh sách, kể cả chính nó.
+
+## d4-div | Divisibility proofs, div and mod | Chứng minh chia hết, div và mod
+$a\mid b$ is a sentence, not a number: “there is an integer $c$ with $b=ac$”. Every proof starts by writing that $c$ down.
+~ $a\mid b$ là một câu, không phải một số: “có số nguyên $c$ sao cho $b=ac$”. Chứng minh nào cũng bắt đầu bằng việc viết $c$ ra.
+| Write | Means | Example |
+| $3\mid12$ | 3 divides 12 | true, $12=3\cdot4$ |
+| $5\nmid12$ | 5 doesn't divide 12 | true |
+| $12/3$ | a number | 4 |
+~| Viết | Nghĩa | Ví dụ |
+~|  | 3 chia hết 12 | đúng, $12=3\cdot4$ |
+~|  | 5 không chia hết 12 | đúng |
+~|  | một con số | 4 |
+>h Worked example: if $a\mid b$ and $a\mid c$, then $a\mid(b+c)$ ~ Ví dụ: nếu $a\mid b$ và $a\mid c$ thì $a\mid(b+c)$
+#. By definition $b=as$ and $c=at$ for integers $s$ and $t$.
+~ Theo định nghĩa $b=as$ và $c=at$ với $s$, $t$ nguyên.
+#. So $b+c=as+at=a(s+t)$, and $s+t$ is an integer.
+~ Nên $b+c=as+at=a(s+t)$, và $s+t$ là số nguyên.
+#. That's exactly $a\mid(b+c)$. $\blacksquare$
+~ Đó chính là $a\mid(b+c)$. $\blacksquare$
+>h Division with remainder ~ Phép chia có dư
+$$a=dq+r,\qquad 0\le r<d$$
+| $a$ | $d$ | $q=a\ \textbf{div}\ d$ | $r=a\ \textbf{mod}\ d$ |
+| 101 | 11 | 9 | 2 |
+| $-11$ | 3 | $-4$ | 1 |
+| $-20$ | 6 | $-4$ | 4 |
+~|  |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+~|  |  |  |  |
+- Negative $a$: go to the multiple **below**. $-11$ lies above $-12=3\cdot(-4)$, and the rest is 1.
+~ $a$ âm: đi tới bội số **bên dưới**. $-11$ nằm trên $-12=3\cdot(-4)$, phần dư là 1.
+>h Worked example: congruences add up ~ Ví dụ: đồng dư cộng được với nhau
+If $a\equiv b$ and $c\equiv d\pmod m$, then $a+c\equiv b+d$ and $ac\equiv bd\pmod m$.
+~ Nếu $a\equiv b$ và $c\equiv d\pmod m$ thì $a+c\equiv b+d$ và $ac\equiv bd\pmod m$.
+#. $a=b+sm$ and $c=d+tm$ for integers $s$, $t$.
+~ $a=b+sm$ và $c=d+tm$ với $s$, $t$ nguyên.
+#. Sum: $a+c=(b+d)+(s+t)m$ ✓
+~ Tổng: $a+c=(b+d)+(s+t)m$ ✓
+#. Product: $ac=bd+(bt+sd+stm)m$ ✓ $\blacksquare$
+~ Tích: $ac=bd+(bt+sd+stm)m$ ✓ $\blacksquare$
+>trap $6\mid ab$ doesn't give $6\mid a$ or $6\mid b$: take $2\cdot3$. That step needs a **prime**.
+~ $6\mid ab$ không suy ra $6\mid a$ hay $6\mid b$: lấy $2\cdot3$. Bước đó cần một số **nguyên tố**.
+@fig tables {o:{t:v=>{const a=Math.round(v.a),d=Math.round(v.d),q=Math.floor(a/d),r=a-d*q;return[{head:['a','d','q','r'],rows:[[a,d,q,r]],w:[7,5,6,5],hl:(i,j)=>j===3?'g':j===2?'b':null},{head:['multiples of '+d],rows:[[d*(q-1)],[d*q],[d*(q+1)]],w:[14],hl:i=>i===1?'b':null}]}},v:{a:-11,d:3},ctl:[['a','$a$',-30,30,1],['d','$d$',2,12,1]],eq:v=>{const a=Math.round(v.a),d=Math.round(v.d),q=Math.floor(a/d),r=a-d*q;return R`${a}=${d}\cdot\bl{${q<0?'('+q+')':q}}+\gd{${r}}`}}
+
+## d4-app | Hashing, check digits, secret codes | Hashing, số kiểm tra, mật mã
+Remainders do real work: they pick a storage place, catch typing errors, and hide messages.
+~ Số dư làm được nhiều việc thật: chọn chỗ lưu, bắt lỗi gõ nhầm, và giấu tin nhắn.
+>h Hashing: where do I store it? ~ Hashing: cất ở đâu?
+$$h(k)=k\bmod m$$
+- With $m=11$ places, record 107 goes to $107\bmod11=8$.
+~ Có $m=11$ chỗ, hồ sơ 107 vào chỗ $107\bmod11=8$.
+- 30 wants place 8 as well. That's a **collision**. Simplest cure: take the next free place, 9 (**linear probing**).
+~ Số 30 cũng muốn chỗ 8. Đó là **va chạm (collision)**. Cách đơn giản nhất: lấy chỗ trống tiếp theo, chỗ 9 (**linear probing**).
+>h Check digits: did somebody mistype? ~ Số kiểm tra: có gõ nhầm không?
+A 12-digit product code (UPC) must satisfy
+~ Mã sản phẩm 12 chữ số (UPC) phải thỏa
+$$3x_1+x_2+3x_3+x_4+\dots+3x_{11}+x_{12}\equiv0\pmod{10}$$
+#. First 11 digits 7 9 3 5 7 3 4 3 1 0 4. Threes go to places 1, 3, 5, …: $3(7+3+7+4+1+4)=78$
+~ 11 chữ số đầu 7 9 3 5 7 3 4 3 1 0 4. Nhân 3 ở vị trí 1, 3, 5, …: $3(7+3+7+4+1+4)=78$
+#. The others: $9+5+3+3+0=20$. Together 98.
+~ Các số còn lại: $9+5+3+3+0=20$. Cộng lại 98.
+#. $98+x_{12}\equiv0\pmod{10}$, so the check digit is 2.
+~ $98+x_{12}\equiv0\pmod{10}$, nên số kiểm tra là 2.
+- One wrong digit always changes the sum mod 10, because 1 and 3 both have an inverse mod 10.
+~ Sai một chữ số thì tổng mod 10 luôn đổi, vì 1 và 3 đều có nghịch đảo mod 10.
+>h Shift cipher ~ Mã dịch chuyển
+| Step | How |
+| letters as numbers | A = 0, B = 1, …, Z = 25 |
+| encrypt | $f(p)=(p+k)\bmod26$ |
+| decrypt | $f^{-1}(c)=(c-k)\bmod26$ |
+~| Bước | Cách làm |
+~| chữ đổi thành số | A = 0, B = 1, …, Z = 25 |
+~| mã hóa |  |
+~| giải mã |  |
+- $k=3$: UGA is 20, 6, 0, becomes 23, 9, 3, which is XJD.
+~ $k=3$: UGA là 20, 6, 0, thành 23, 9, 3, tức XJD.
+- Only 26 keys, so anybody can try them all. RSA, in the lesson on Fermat, is the serious version.
+~ Chỉ có 26 khóa nên ai cũng thử hết được. RSA, ở bài về Fermat, mới là bản nghiêm túc.
+>trap Swapping two neighbors like 5 and 0 can slip through the UPC check, since $3\cdot5+0\equiv3\cdot0+5\pmod{10}$.
+~ Đổi chỗ hai số cạnh nhau như 5 và 0 có thể lọt qua kiểm tra UPC, vì $3\cdot5+0\equiv3\cdot0+5\pmod{10}$.
+@fig tables {o:{low:1,t:v=>{const K=[107,30,64,19,42],m=11,T=Array(m).fill('');let s=Math.round(v.s),last=-1,home=-1;for(let i=0;i<s;i++){home=K[i]%m;let p=home;while(T[p]!=='')p=(p+1)%m;T[p]=K[i];last=p}return[{title:'11 places',head:T.map((_,i)=>i),rows:[T],w:Array(11).fill(4),hl:(i,j)=>j===last?'g':T[j]!==''?'b':null}]}},v:{s:2},ctl:[['s','stored',0,5,1]],eq:v=>['\\text{keys: }107,\\ 30,\\ 64,\\ 19,\\ 42','107\\bmod11=\\gd{8}','30\\bmod11=8\\text{ is taken, next free: }\\gd{9}','64\\bmod11=9\\text{ is taken, next free: }\\gd{10}','19\\bmod11=8\\text{, then 9, 10 are taken: }\\gd{0}','42\\bmod11=9\\text{, then 10, 0 are taken: }\\gd{1}'][Math.round(v.s)]}

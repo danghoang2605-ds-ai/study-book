@@ -170,3 +170,57 @@ Hidden layer | lớp ẩn | Neurons between the input and the output. | Các nơ
 Chain rule | quy tắc chuỗi | Multiply the slopes along the path. | Nhân các độ dốc dọc theo đường đi. | c12-bp | chain rule
 Filter | bộ lọc | A small table of weights that slides over the picture. | Một bảng trọng số nhỏ trượt trên bức ảnh. | c12-cnn | filters?
 Feature map | bản đồ đặc trưng | The picture that a filter produces: bright where the pattern was found. | Bức ảnh do bộ lọc tạo ra: sáng ở nơi tìm thấy mẫu. | c12-cnn | feature maps?
+// added on 26 Dec 2026
+Karnaugh map | bản đồ Karnaugh | A table of 0s and 1s arranged so that terms which can be merged are neighbors. | Bảng 0 và 1 xếp sao cho các số hạng gộp được nằm cạnh nhau. | d1-min | -
+Contradiction | phản chứng | Assume the claim is false and arrive at something impossible. | Giả sử mệnh đề sai rồi đi tới điều vô lý. | d1-contra | contradictions?
+Telescoping sum | tổng telescoping | A sum in which everything in the middle cancels. | Tổng mà mọi thứ ở giữa triệt tiêu. | d2-tele | telescoping
+Halting problem | bài toán dừng | Does a given program ever stop? No program can answer that for all programs. | Một chương trình có dừng không? Không chương trình nào trả lời được cho mọi chương trình. | d3-halt | -
+Hashing | hashing (băm) | Computing the storage place from the key, often with mod. | Tính chỗ lưu từ khóa, thường bằng mod. | d4-app | hashing
+Structural induction | quy nạp cấu trúc | Prove it for the starting objects, then show that every building rule keeps it true. | Chứng minh cho đối tượng ban đầu, rồi chỉ ra quy tắc dựng nào cũng giữ cho nó đúng. | d5-def | -
+Loop invariant | bất biến vòng lặp | A sentence that's true before every round of a loop. | Câu luôn đúng trước mỗi vòng lặp. | d5-prog | loop invariants?
+Combinatorial proof | chứng minh tổ hợp | Count one thing in two ways, so the two answers are equal. | Đếm một thứ bằng hai cách, nên hai đáp số bằng nhau. | d6-story | combinatorial proofs?
+Random variable | biến ngẫu nhiên | A rule that gives a number to every outcome. | Quy tắc gán một con số cho mỗi kết quả. | d7-rv | random variables?
+Distribution | phân phối | All possible values together with their probabilities. | Mọi giá trị có thể cùng xác suất của chúng. | d7-rv | -
+Binomial distribution | phân phối nhị thức | The number of successes in a fixed number of independent tries. | Số lần thành công trong một số lần thử độc lập cố định. | d7-binom | binomial distribution
+Nonhomogeneous | không thuần nhất | A recurrence with an extra term that isn't a multiple of earlier values. | Công thức truy hồi có số hạng thêm, không phải bội của các giá trị trước. | d8-nonh | -
+Generating function | hàm sinh | A power series whose coefficients are the sequence. | Chuỗi lũy thừa có hệ số chính là dãy số. | d8-gen | generating functions?
+Bipartite | hai phía (bipartite) | The vertices split into two groups, and edges only run between them. | Đỉnh chia hai nhóm, cạnh chỉ nối giữa hai nhóm. | d10-special | -
+Isomorphic | đẳng cấu | The same graph with other names for the vertices. | Cùng một đồ thị, chỉ khác tên đỉnh. | d10-iso | -
+Partial pivoting | partial pivoting | Before clearing a column, move the entry with the largest absolute value to the top. | Trước khi khử một cột, đưa số có trị tuyệt đối lớn nhất lên trên. | m1-round | -
+Ill-conditioned | ill-conditioned | A tiny change in the input changes the solution a lot. | Đầu vào đổi rất ít mà nghiệm đổi rất nhiều. | m1-round | -
+Cross product | tích có hướng | A vector perpendicular to two others, as long as the area they span. | Vector vuông góc với hai vector kia, dài bằng diện tích hình bình hành chúng tạo ra. | m6-vol | -
+Trace | vết (trace) | The sum of the diagonal. It equals the sum of the eigenvalues. | Tổng đường chéo. Nó bằng tổng các trị riêng. | m7-three | -
+Incidence matrix | ma trận liên thuộc | One row per edge, with −1 where it starts and +1 where it ends. | Mỗi cạnh một dòng, −1 ở chỗ bắt đầu và +1 ở chỗ kết thúc. | m10-inc | -
+Slack variable | biến bù | How much of a limit is left over. | Giới hạn còn dư bao nhiêu. | m10-simplex | slack variables?
+Kernel | kernel | The Python process behind a notebook. It remembers every variable until you restart it. | Tiến trình Python phía sau notebook. Nó nhớ mọi biến tới khi khởi động lại. | p1-note | -
+Float | float | A number with a decimal point, stored with about 16 digits. | Số có dấu thập phân, lưu khoảng 16 chữ số. | py-types | floats?
+f-string | f-string | Text with values filled in: `f"{x:.2f}"`. | Chuỗi có chèn giá trị: `f"{x:.2f}"`. | py-text | -
+Ordinal | thứ bậc (ordinal) | Categories with an order, such as small, medium, large. | Các loại có thứ tự, như nhỏ, vừa, lớn. | p1-kinds | -
+Nominal | định danh (nominal) | Categories without an order, such as colors. | Các loại không có thứ tự, như màu sắc. | p1-kinds | -
+Scope | scope | The part of a program in which a name exists. | Phần chương trình mà một cái tên tồn tại. | p2-scope | -
+Bigram | cặp từ (bigram) | Two words in a row, counted as one item. | Hai từ liền nhau, đếm như một. | t-tokens | bigrams?
+Masking | masking | An outlier makes the spread so large that it hides itself. | Ngoại lai làm độ phân tán lớn tới mức tự che mình. | cl-out | -
+Robust | robust | Hardly changed by a few extreme values. | Gần như không đổi khi có vài giá trị cực đoan. | cl-out | -
+Axes | axes | One chart inside a Matplotlib figure. | Một biểu đồ trong figure của Matplotlib. | viz-mpl | -
+Seasonal naive | seasonal naive | Forecast that repeats the value from one season ago. | Dự báo lặp lại giá trị của chu kỳ trước. | ts-fore | -
+SQL injection | SQL injection | Input that becomes part of a database command. | Dữ liệu nhập vào trở thành một phần của lệnh. | sql-py | -
+Pipeline | pipeline | All preparation steps and the model packed into one object. | Mọi bước chuẩn bị và mô hình gói thành một vật. | c6-pipe | pipelines?
+Simpson's paradox | nghịch lý Simpson | A trend in every group turns around when the groups are put together. | Xu hướng trong từng nhóm đảo chiều khi gộp các nhóm lại. | c5-eda | -
+Learning curve | learning curve | Training and validation error against the number of rows. | Sai số train và validation theo số dòng. | c7-flow | learning curves?
+Leverage | leverage | How far out a point lies in $x$, and so how much it can pull the line. | Điểm nằm xa cỡ nào theo $x$, tức nó kéo đường thẳng được bao nhiêu. | c8-lev | -
+VIF | VIF | How much the variance of a coefficient grows because its column repeats others. | Phương sai của hệ số tăng bao nhiêu lần vì cột đó lặp lại các cột khác. | c8-lev | -
+Pruning | tỉa cây (pruning) | Growing a tree fully and then cutting back branches that pay too little. | Cho cây mọc hết rồi tỉa những nhánh ít lợi. | c9-prune | -
+Partial dependence | partial dependence | The average prediction when one feature is set to the same value in every row. | Dự đoán trung bình khi cho một đặc trưng cùng giá trị ở mọi dòng. | c10-pdp | -
+TF-IDF | TF-IDF | Count of a word times a weight that's large for rare words. | Số đếm của từ nhân với trọng số, từ hiếm thì nặng. | t-tfidf | -
+ReLU | ReLU | The bend $\max(0,z)$: negative values become 0. | Hàm uốn $\max(0,z)$: số âm thành 0. | c12-act | -
+Epoch | epoch | One pass through all training rows. | Một lượt đi qua mọi dòng train. | c12-train | epochs?
+Batch | batch | The small group of rows used for one training step. | Nhóm dòng nhỏ dùng cho một bước huấn luyện. | c12-train | batch(?:es)?
+Cross-entropy | cross-entropy | $-\ln$ of the probability given to the right class. | $-\ln$ của xác suất dành cho lớp đúng. | c12-train | -
+Dropout | dropout | Switching off random neurons during training. | Tắt ngẫu nhiên các nơ-ron lúc huấn luyện. | c12-reg | -
+Early stopping | early stopping | Stopping when the validation loss no longer improves. | Dừng khi validation loss không khá hơn nữa. | c12-reg | -
+Augmentation | augmentation | Making new training pictures by shifting, turning or cropping. | Tạo thêm ảnh train bằng cách dời, xoay hoặc cắt. | c13-img | -
+Padding | padding | Zeros added around a picture so the size doesn't shrink. | Số 0 thêm quanh ảnh để kích thước không nhỏ đi. | c13-size | -
+Stride | stride | How many cells a filter moves at a time. | Mỗi lần filter dời bao nhiêu ô. | c13-size | -
+Transfer learning | transfer learning | Reusing a network trained on other data and learning only its last layer. | Dùng lại mạng đã học từ dữ liệu khác, chỉ học layer cuối. | c13-run | -
+Hidden state | hidden state | What a recurrent network remembers from the steps before. | Điều mạng hồi quy nhớ từ các bước trước. | c13-rnn | -
+Embedding | embedding | A short vector for a word, learned so that similar words lie close together. | Vector ngắn cho một từ, học sao cho từ gần nghĩa nằm gần nhau. | c13-rnn | embeddings?

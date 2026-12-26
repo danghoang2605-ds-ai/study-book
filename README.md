@@ -36,6 +36,7 @@ python3 test_tools.py                         # review, practice, test, search, 
 | `content/courses.js` | which lesson sits in which chapter |
 | `quiz/*.txt` | quick-check questions (`# lesson id`, `? question`, `+ right :: reason`, `- wrong :: reason`) |
 | `content/words.list`, `formulas.list`, `videos.list` | glossary, cheat sheet, links, one line each |
+| `content/refs.list` | the section of the course book that belongs to a lesson |
 | `src/drills.js` | the generators behind Endless practice |
 | `src/scenes*.js` | the figures |
 

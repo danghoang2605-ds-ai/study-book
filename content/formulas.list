@@ -180,3 +180,51 @@ c1-fit | `m = LinearRegression().fit(X_train, y_train)⏎m.predict(X_test)⏎m.s
 cl-leak | `pipe = make_pipeline(StandardScaler(), Ridge())⏎cross_val_score(pipe, X_train, y_train, cv=5)` | Scaling is learned inside every fold, so nothing leaks. | Việc chuẩn hóa được học trong từng fold nên không bị rò rỉ.
 sql-query | `SELECT city, AVG(rent) AS m⏎FROM flats⏎WHERE rooms = 2⏎GROUP BY city⏎HAVING COUNT(*) > 10⏎ORDER BY m DESC` | `WHERE` filters rows, `HAVING` filters groups. | `WHERE` lọc dòng, `HAVING` lọc nhóm.
 sql-join | `SELECT c.name, COUNT(o.id)⏎FROM customers AS c⏎LEFT JOIN orders AS o ON o.customer_id = c.id⏎GROUP BY c.name` | Keep customers without orders. Count a column of the right table. | Giữ cả khách không có đơn. Đếm một cột của bảng bên phải.
+// added on 26 Dec 2026
+m1-round | \lvert\ell\rvert\le1 | Partial pivoting: put the largest $\lvert\text{entry}\rvert$ on top, so no multiplier is larger than 1. | Partial pivoting: đưa $\lvert\text{số}\rvert$ lớn nhất lên trên, nên không hệ số nhân nào vượt 1.
+m2-reach | [A\mid\mathbf b]\to[0\ \cdots\ 0\mid\text{condition}] | Set the last entry to 0: these $\mathbf b$ can be reached. | Cho số cuối bằng 0: đó là những $\mathbf b$ tới được.
+m3-map | A=[\,T\mathbf u\ \ T\mathbf v\,]\,[\,\mathbf u\ \ \mathbf v\,]^{-1} | The matrix from two input and output pairs. | Tìm ma trận từ hai cặp đầu vào và đầu ra.
+m6-vol | \text{triangle}=\tfrac12\lvert\det[\mathbf u\ \mathbf v]\rvert,\qquad \text{box}=\lvert\det[\mathbf u\ \mathbf v\ \mathbf w]\rvert | $\mathbf u,\mathbf v,\mathbf w$ are edges from one corner. | $\mathbf u,\mathbf v,\mathbf w$ là các cạnh từ một đỉnh.
+m6-vol | \mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1) | Cross product, perpendicular to both. | Tích có hướng, vuông góc với cả hai.
+m7-three | \operatorname{tr}A=\textstyle\sum\lambda_i,\qquad \det A=\prod\lambda_i | Two quick checks of your eigenvalues. | Hai phép thử nhanh cho trị riêng.
+m7-long | \mathbf x_k=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2 | Long run: the largest $\lvert\lambda\rvert$ wins. | Về lâu dài: $\lvert\lambda\rvert$ lớn nhất thắng.
+m10-inc | \text{nodes}-\text{edges}+\text{loops}=1 | Connected graph. The incidence matrix has rank $n-1$. | Đồ thị liên thông. Ma trận liên thuộc có rank $n-1$.
+m10-3d | (x,y,z)\to\left(\tfrac{x}{1-z/d},\ \tfrac{y}{1-z/d}\right) | Perspective with the camera at distance $d$. | Phối cảnh với máy quay ở khoảng cách $d$.
+d1-nest | \neg\forall x\,\exists y\,P\equiv\exists x\,\forall y\,\neg P | Flip every quantifier, keep the order. | Lật mọi lượng từ, giữ thứ tự.
+d1-min | xy+x\overline y=x,\qquad x+\overline xy=x+y | Merge two terms that differ in one variable. | Gộp hai số hạng khác nhau một biến.
+d2-tele | \sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0 | Telescoping sum. | Tổng telescoping.
+d3-sort | \frac{n(n-1)}2 | Comparisons of bubble sort, and of insertion sort in the worst case. | Số lần so của bubble sort, và của insertion sort khi xấu nhất.
+d4-div | a=dq+r,\quad 0\le r<d | Division with remainder. $q=a\ \textbf{div}\ d$, $r=a\ \textbf{mod}\ d$. | Phép chia có dư. $q=a\ \textbf{div}\ d$, $r=a\ \textbf{mod}\ d$.
+d4-app | f(p)=(p+k)\bmod26,\qquad f^{-1}(c)=(c-k)\bmod26 | Shift cipher. | Mã dịch chuyển.
+d6-seat | \text{round table: }(n-1)!,\qquad\text{at least one}=\text{all}-\text{none} | Two moves you need all the time. | Hai nước đi lúc nào cũng cần.
+d6-story | k\binom nk=n\binom{n-1}{k-1},\qquad\binom{m+n}r=\sum_k\binom mk\binom n{r-k} | Team with a captain, and Vandermonde. | Đội có đội trưởng, và Vandermonde.
+d7-binom | P(X=k)=\binom nkp^k(1-p)^{n-k} | Exactly $k$ successes in $n$ tries. Mean $np$, variance $np(1-p)$. | Đúng $k$ lần thành công trong $n$ lần. Trung bình $np$, phương sai $np(1-p)$.
+d7-rv | P(X=k)=(1-p)^{k-1}p,\qquad E(X)=\frac1p | Geometric: tries until the first success. | Hình học: số lần thử tới khi thành công.
+d8-nonh | a_n=a_n^{(h)}+a_n^{(p)} | Homogeneous part plus one special solution. Starting values come last. | Phần thuần nhất cộng một nghiệm đặc biệt. Giá trị đầu dùng sau cùng.
+d8-gen | \frac1{1-ax}=\sum a^nx^n,\qquad\frac1{(1-x)^k}=\sum\binom{n+k-1}nx^n | Two series to know. | Hai chuỗi nên thuộc.
+d8-onto | n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\cdots | Onto functions from $m$ to $n$ elements. | Số hàm onto từ $m$ tới $n$ phần tử.
+d9-comb | R\text{ transitive}\iff R^2\subseteq R | $S\circ R$ means first $R$, then $S$. | $S\circ R$ nghĩa là $R$ trước, rồi $S$.
+d10-special | \lvert E(K_n)\rvert=\binom n2,\quad\lvert E(K_{m,n})\rvert=mn,\quad\lvert E(Q_n)\rvert=n2^{n-1} | Edges of the famous graphs. | Số cạnh của các đồ thị nổi tiếng.
+d10-iso | (A^r)_{ij}=\text{walks of length }r | $A$ is the adjacency matrix. | $A$ là ma trận kề.
+py-types | `7 / 2     # 3.5⏎7 // 2    # 3⏎7 % 2     # 1⏎2 ** 3    # 8` | Four operators. | Bốn phép toán.
+py-text | `s = s.strip().lower()⏎parts = s.split(",")⏎f"{x:.2f}"    # two decimals` | Clean, cut, print. | Làm sạch, cắt, in.
+p3-sets | `a & b    # in both⏎a - b    # only in a⏎a ^ b    # in exactly one` | Compare two sets. | So hai tập.
+pd-new | `df["big"] = np.where(df["x"] > 3, 1, 0)⏎df["d"] = df["x"].diff()` | New columns without a loop. | Cột mới không cần vòng lặp.
+t-regex2 | `re.sub(r"(\d+)/(\d+)", r"\2/\1", s)⏎s.str.extract(r"(\d+)")` | Groups: take pieces out, put them back in another order. | Nhóm: lấy từng mảnh ra, ghép lại theo thứ tự khác.
+cl-out | [\,Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}\,] | Outside these fences: look at the value. | Ngoài hàng rào này: xem lại giá trị đó.
+viz-mpl | `fig, ax = plt.subplots()⏎ax.plot(x, y)⏎ax.set_title("the finding")⏎fig.savefig("a.png", dpi=200)` | The skeleton of every chart. | Bộ khung của mọi biểu đồ.
+ml-gd2 | \frac{\partial J}{\partial b_0}=\frac2n\sum e_i,\qquad\frac{\partial J}{\partial b_1}=\frac2n\sum e_ix_i | $e_i=\hat y_i-y_i$. Compute both, then change both. | $e_i=\hat y_i-y_i$. Tính cả hai rồi mới đổi cả hai.
+pd-dates | `d = pd.to_datetime(s, format="%m/%d/%Y")⏎x.resample("W").sum()` | Text to dates, then one number per week. | Đổi chữ thành ngày, rồi mỗi tuần một số.
+ts-fore | \text{MAE}=\text{mean}\lvert y-\hat y\rvert | Compare with the seasonal naive forecast. | So với dự báo seasonal naive.
+sql-py | `pd.read_sql(q, con)⏎con.execute("... WHERE x > ?", (3,))` | Query into pandas, values through a question mark. | Đưa kết quả về pandas, giá trị đi qua dấu hỏi.
+c6-new | \left(\sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\right) | Hours on a circle, so 23 is close to 1. | Đặt giờ lên vòng tròn, để 23 gần 1.
+c6-pipe | `model = make_pipeline(prep, Ridge())⏎GridSearchCV(model, {"ridge__alpha": a}, cv=5)` | All steps in one object, tuned without leakage. | Mọi bước trong một vật, chọn tham số mà không bị leakage.
+c8-lev | h_i=\frac1n+\frac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2},\qquad\text{VIF}_j=\frac1{1-R_j^2} | Leverage of a point, and how much a column repeats the others. | Leverage của một điểm, và mức một cột lặp lại các cột khác.
+c9-fit | \frac{\partial J}{\partial b_1}=\frac1n\sum(p_i-y_i)\,x_i | Log loss: predicted minus true, times $x$. | Log loss: dự đoán trừ sự thật, nhân $x$.
+c9-prune | \text{RSS}+\alpha\cdot(\text{leaves}) | A price for every leaf. | Mỗi lá có một cái giá.
+c10-ada | \alpha=\tfrac12\ln\frac{1-\varepsilon}\varepsilon | Say of a tree with weighted error $\varepsilon$. Wrong rows times $e^\alpha$, right ones times $e^{-\alpha}$. | Tiếng nói của cây có sai số $\varepsilon$. Dòng sai nhân $e^\alpha$, dòng đúng nhân $e^{-\alpha}$.
+t-tfidf | \text{count}\times\ln\frac N{\text{texts with the word}} | TF-IDF. In all texts means weight 0. | TF-IDF. Văn bản nào cũng có thì trọng số 0.
+c12-act | (\text{inputs}+1)\times\text{neurons} | Weights of a dense layer, bias included. | Số trọng số của dense layer, tính cả bias.
+c12-train | \text{steps per epoch}=\left\lceil\frac{\text{rows}}{\text{batch size}}\right\rceil | Cross-entropy pays $-\ln p$ of the right class. | Cross-entropy trả $-\ln p$ của lớp đúng.
+c13-size | \left\lfloor\frac{n+2p-f}s\right\rfloor+1,\qquad(f^2\cdot c+1)\cdot k | Size after a filter, and weights of $k$ filters on $c$ maps. | Kích thước sau filter, và số trọng số của $k$ filter trên $c$ map.
+c13-rnn | h_t=g(w\,x_t+u\,h_{t-1}+b) | Recurrent network: the same weights at every step. | Mạng hồi quy: bước nào cũng dùng chung trọng số.

@@ -7,7 +7,7 @@ const O_={...scene.o,...step.o},home=structuredClone({...scene.base,...step.v}),
 let V=structuredClone({...home,...step.from}),orb={y:-.55,p:.46,...scene.orb},W=0,H=0,P,labs=[],run=0,touched=false,settle=0,near_=false,played=!step.from;const pool=[];
 host.innerHTML='<div class="fig"><svg><g></g><g></g></svg><div class="lab" aria-hidden="true"></div></div>'+(eqf||ctl.length?'<div class="dock"><div class="eq"></div><div class="ctl"></div></div>':'');
 const fig=host.querySelector('.fig'),svg=fig.firstChild,[G,HS]=svg.children,lab=host.querySelector('.lab'),EQ=host.querySelector('.eq'),CT=host.querySelector('.ctl');
-if(scene.tall)fig.classList.add('tall');
+if(scene.tall)fig.classList.add('tall');if(O_.low)fig.classList.add('low');
 fig.setAttribute('role','group');fig.setAttribute('aria-label',(step.alt||scene.alt||'Interactive figure.')+(scene.orbit?' Left and right arrow keys turn it.':''));if(scene.orbit){fig.classList.add('orbit');fig.tabIndex=0}
 const go=(to,ms=750)=>{const id=++run,from={};for(const k in to)from[k]=k in V?V[k]:to[k];const end=()=>{Object.assign(V,structuredClone(to));draw()};if(calm.matches)return end();const t0=performance.now(),f=t=>{if(id!==run)return;const q=Math.min(1,(t-t0)/ms);if(q>=1)return end();const e=1-(1-q)**3.2;for(const k in to)V[k]=lerp(from[k],to[k],e);draw();requestAnimationFrame(f)};requestAnimationFrame(f)};
 /*KIT*/
