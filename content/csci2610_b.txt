@@ -273,8 +273,8 @@ $$\begin{aligned}E(X+Y)&=\sum_s\big(X(s)+Y(s)\big)p(s)\\&=\sum_sX(s)p(s)+\sum_sY
 = expected number ~ kỳ vọng | 5.327 | 6*(1-(5/6)**12)
 ! Let $X_i=1$ if face $i$ appears at least once, which has probability $P=1-(\frac56)^{12}=0.888$. Adding the six expected values gives $5.33$. The $X_i$ aren't independent, but the expected values can still be added.
 ~ Đặt $X_i=1$ nếu mặt $i$ xuất hiện ít nhất một lần, xác suất là $P=1-(\frac56)^{12}=0.888$. Cộng sáu giá trị kỳ vọng được $5.33$. Các $X_i$ không độc lập, nhưng vẫn cộng kỳ vọng được.
-?? A fair coin is flipped 3 times. $E$: the first flip is heads. $F$: exactly two heads. Are they independent? Give $P(E\cap F)$ and $P(E)P(F)$.
-~ Tung đồng xu công bằng 3 lần. $E$: lần đầu ngửa. $F$: có đúng hai lần ngửa. Chúng độc lập không? Cho $P(E\cap F)$ và $P(E)P(F)$.
+?? A fair coin is flipped 3 times. $E$ is the event that the first flip is heads, and $F$ is the event that there are exactly two heads. Are the two events independent? Calculate $P(E\cap F)$ and $P(E)P(F)$.
+~ Tung một đồng xu công bằng 3 lần. $E$ là biến cố lần đầu ngửa, còn $F$ là biến cố có đúng hai lần ngửa. Hai biến cố này có độc lập không? Hãy tính $P(E\cap F)$ và $P(E)P(F)$.
 = $P(E\cap F)=$ | 1/4 | 2/8
 = $P(E)P(F)=$ | 3/16 | 1/2*3/8
 ! $E\cap F=\{HHT,HTH\}$, so its probability is $\frac28$. On the other hand, $P(E)P(F)=\frac12\cdot\frac38=\frac3{16}$. The two numbers are different, so the events are dependent. If you know that there are two heads, a head on the first flip is more likely.
@@ -329,16 +329,16 @@ $$f(n)=a\,f(n/b)+c\,n^d$$
 - $a$ is the number of recursive calls that are really made, $b$ tells you how many times smaller the input becomes, and $n^d$ is the work outside the calls, such as merging.
 ~ $a$ là số lời gọi đệ quy thật sự được thực hiện, $b$ cho biết đầu vào nhỏ đi bao nhiêu lần, còn $n^d$ là công việc nằm ngoài các lời gọi, chẳng hạn bước merge.
 >h Worked example with four algorithms ~ Ví dụ tính tay với bốn thuật toán
-| Algorithm | $a,\,b,\,d$ | Comparison | Result |
-| merge sort | $2,\,2,\,1$ | $2=2^1$ | $O(n\log n)$ |
-| binary search | $1,\,2,\,0$ | $1=2^0$ | $O(\log n)$ |
-| three calls of half the size, plus linear work | $3,\,2,\,1$ | $3>2^1$ | $O(n^{\log_23})$, about $n^{1.58}$ |
-| one call of half the size, plus linear work | $1,\,2,\,1$ | $1<2^1$ | $O(n)$ |
-~| Thuật toán | $a,\,b,\,d$ | So sánh | Kết quả |
-~| merge sort |  |  |  |
-~| binary search |  |  |  |
-~| ba lời gọi cỡ một nửa, cộng công việc tuyến tính |  |  | $O(n^{\log_23})$, khoảng $n^{1.58}$ |
-~| một lời gọi cỡ một nửa, cộng công việc tuyến tính |  |  |  |
+| Algorithm | $a$ and $b^d$ | Result |
+| merge sort | $2=2^1$ | $O(n\log n)$ |
+| binary search | $1=2^0$ | $O(\log n)$ |
+| three calls of half the size, plus linear work | $3>2^1$ | $O(n^{\log_23})$, about $n^{1.58}$ |
+| one call of half the size, plus linear work | $1<2^1$ | $O(n)$ |
+~| Thuật toán | $a$ và $b^d$ | Kết quả |
+~| merge sort |  |  |
+~| binary search |  |  |
+~| ba lời gọi cỡ một nửa, cộng công việc tuyến tính |  | $O(n^{\log_23})$, khoảng $n^{1.58}$ |
+~| một lời gọi cỡ một nửa, cộng công việc tuyến tính |  |  |
 >v Why do we compare $a$ with $b^d$? ~ Vì sao so sánh $a$ với $b^d$?
 - Level $i$ of the recursion tree has $a^i$ calls of size $n/b^i$, so the work on that level is $c\,n^d\left(\frac a{b^d}\right)^i$. From one level to the next, the work is multiplied by $\frac a{b^d}$.
 ~ Tầng $i$ của cây đệ quy có $a^i$ lời gọi cỡ $n/b^i$, nên công việc ở tầng đó là $c\,n^d\left(\frac a{b^d}\right)^i$. Từ tầng này sang tầng kế tiếp, công việc được nhân với $\frac a{b^d}$.

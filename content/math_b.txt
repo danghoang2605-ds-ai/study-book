@@ -185,7 +185,7 @@ Suppose a model has an intercept and also a 0/1 column for each of three brands.
 ~ Vậy $x_1=-2x_2-x_4$ và $x_3=-2x_4$. Cơ sở là $(-2,1,0,0)$ và $(-1,0,-2,1)$.
 ?? A regression uses an intercept, temperature in °C and temperature in °F. What happens?
 ~ Một hồi quy dùng hệ số chặn, nhiệt độ theo °C và nhiệt độ theo °F. Điều gì xảy ra?
-- The fit is wrong, because the units are mixed. ~ Mô hình sai vì trộn đơn vị.
+- The fit is wrong, because the units are mixed. ~ Mô hình sai vì các đơn vị bị trộn lẫn.
 + The predictions are fine, but the coefficients aren't unique. ~ Dự đoán vẫn tốt, nhưng các hệ số không duy nhất.
 - Both the predictions and the coefficients are unique. ~ Cả dự đoán lẫn hệ số đều duy nhất.
 - There's no best fit. ~ Không có mô hình khớp tốt nhất.
@@ -199,7 +199,7 @@ $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$$
 | $\det A$ | What the matrix does to the plane |
 | absolute value | every area is multiplied by $\vert\det A\vert$ |
 | negative sign | the plane is flipped over, which you can see from the letter F |
-| 0 | the plane is squashed onto a line or a point, so there's no inverse |
+| 0 | the plane is sent onto a line or a point, so there's no inverse |
 ~| $\det A$ | Ma trận làm gì với mặt phẳng |
 ~| giá trị tuyệt đối | mọi diện tích được nhân với $\vert\det A\vert$ |
 ~| dấu âm | mặt phẳng bị lật ngược, nhìn chữ F sẽ thấy |
@@ -222,7 +222,7 @@ $$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$$
 $$(a+b)(c+d)-2bc-ac-bd=ad-bc$$
 @fig warp {drag:['p','q'],eq:v=>R`\det A=${par(v.p[0])}(${n(v.q[1])})-${par(v.q[0])}(${n(v.p[1])})=\gd{${n(det(v.p,v.q))}}`}
 @ok near(det(v.p,v.q),0)&&len(v.p)>.4&&len(v.q)>.4 ;; {p:[2,1],q:[3,1.5]}
->g Make the determinant 0, so that the plane is squashed flat.
+>g Make the determinant 0, so that the whole plane is sent onto a line.
 ~ Làm cho định thức bằng 0, tức là mặt phẳng bị ép dẹp.
 >w One column is now a multiple of the other. Many different points land on the same spot, so you can't tell where they came from.
 ~ Bây giờ một cột là bội của cột kia. Nhiều điểm khác nhau rơi vào cùng một chỗ, nên không thể biết ban đầu chúng ở đâu.
@@ -649,7 +649,7 @@ $$\mathbf w_3=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf w_1}{\mathbf w_1\cdot\ma
 ~ Cách này đỡ tính hơn nhiều so với chiếu lên không gian $W$ hai chiều. Khi $W^\perp$ có số chiều nhỏ thì nên chiếu lên $W^\perp$.
 ?? A student projects $\mathbf b=(2,3)$ onto the plane $\mathbb R^2$ with the basis $(1,0),(1,1)$ by adding two projections and gets $(2,0)+(2.5,2.5)=(4.5,2.5)$. What went wrong?
 ~ Một bạn chiếu $\mathbf b=(2,3)$ lên $\mathbb R^2$ với cơ sở $(1,0),(1,1)$ bằng cách cộng hai hình chiếu và được $(4.5,2.5)$. Sai ở đâu?
-- One of the two projections is computed wrongly. ~ Một trong hai hình chiếu tính sai.
+- One of the two projections was calculated wrongly. ~ Một trong hai hình chiếu đã bị tính sai.
 + The basis vectors aren't perpendicular, so a shared part is counted twice. ~ Các vector cơ sở không vuông góc, nên có phần chung bị tính hai lần.
 - You can't project onto the whole plane. ~ Không thể chiếu lên cả mặt phẳng.
 - The vectors must have length 1. ~ Các vector phải có độ dài 1.

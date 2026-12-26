@@ -1,227 +1,227 @@
 # c1-map
-? 200 houses, columns: size, rooms, year, price. You predict the price. What are $n$ and $p$? ~ 200 căn nhà, các cột: diện tích, số phòng, năm, giá. Bạn dự đoán giá. $n$ và $p$ là gì?
-+ $n=200$, $p=3$ :: The price is $y$ and isn't counted as a feature. ~ Giá là $y$, không tính là đặc trưng.
-- $n=200$, $p=4$ :: Then the answer would be one of the inputs. ~ Vậy thì đáp án lại nằm trong đầu vào.
-- $n=3$, $p=200$ :: Rows are cases, columns are features. ~ Dòng là trường hợp, cột là đặc trưng.
-? Which question can data answer best? ~ Câu hỏi nào dữ liệu trả lời tốt nhất?
-+ How many umbrellas did we sell on days with over 5 mm rain? ~ Những ngày mưa trên 5 mm ta bán được bao nhiêu ô? :: Clear cases, a clear number, a clear condition. ~ Trường hợp rõ, con số rõ, điều kiện rõ.
-- What does our customer data tell us about the business? ~ Dữ liệu khách hàng nói gì về việc kinh doanh? :: No case, no number. You'd never know when you're done. ~ Không có trường hợp, không có con số. Không biết khi nào là xong.
-- Should we care more about our customers than before? ~ Ta có nên quan tâm khách hàng hơn trước không? :: That's about values, not about data. ~ Đó là chuyện quan điểm, không phải dữ liệu.
+? A table has 200 houses and the columns size, rooms, year and price. You want to predict the price. What are $n$ and $p$? ~ Một bảng có 200 căn nhà và các cột diện tích, số phòng, năm, giá. Bạn muốn dự đoán giá. $n$ và $p$ bằng bao nhiêu?
++ $n=200$, $p=3$ :: The price is the target $y$, so only the other three columns are features. ~ Giá là biến mục tiêu $y$ nên chỉ ba cột còn lại là đặc trưng.
+- $n=200$, $p=4$ :: Here the price was counted as a feature, but it's what you want to predict. ~ Ở đây giá cũng bị tính là đặc trưng, trong khi đó là thứ cần dự đoán.
+- $n=3$, $p=200$ :: $n$ is the number of rows and $p$ is the number of features. Here they were swapped. ~ $n$ là số dòng và $p$ là số đặc trưng. Ở đây hai số bị đổi chỗ.
+? Which of these questions can be answered best with data? ~ Câu hỏi nào sau đây có thể trả lời tốt nhất bằng dữ liệu?
++ How many umbrellas did we sell on days with over 5 mm rain? ~ Những ngày mưa trên 5 mm ta bán được bao nhiêu ô? :: It's clear which days are meant and what has to be counted. ~ Câu hỏi nói rõ xét những ngày nào và phải đếm cái gì.
+- What does our customer data tell us about the business? ~ Dữ liệu khách hàng nói gì về việc kinh doanh? :: This question is too general. It doesn't say what should be measured. ~ Câu hỏi này quá chung chung. Nó không nói phải đo cái gì.
+- Should we care more about our customers than before? ~ Ta có nên quan tâm khách hàng hơn trước không? :: This is a question about priorities, and data alone can't answer it. ~ Đây là câu hỏi về mức ưu tiên, và chỉ dữ liệu thì không trả lời được.
 
 # c5-eda
-? Overall, treated patients do worse. In mild cases and in severe cases separately, they do better. How can that be? ~ Tính chung, bệnh nhân được điều trị có kết quả kém hơn. Xét riêng ca nhẹ và ca nặng thì lại tốt hơn. Sao lại thế?
-+ Severe cases get the treatment more often ~ Ca nặng được điều trị nhiều hơn :: The groups being compared aren't alike. Simpson's paradox. ~ Hai nhóm đem so không giống nhau. Đó là nghịch lý Simpson.
-- One of the tables must be wrong ~ Một trong các bảng bị sai :: Both can be right at the same time. ~ Cả hai có thể cùng đúng.
-- The sample is too small ~ Mẫu quá nhỏ :: It happens with millions of rows too. ~ Có hàng triệu dòng vẫn xảy ra.
-? What do you do first with a new table? ~ Có bảng mới, làm gì trước?
-+ Find out what one row stands for ~ Tìm hiểu một dòng là gì :: A person, a visit, a day? Every count depends on it. ~ Một người, một lượt, hay một ngày? Mọi con số đếm phụ thuộc vào đó.
-- Compute all correlations ~ Tính mọi correlation :: Before that you must know what's in the columns. ~ Trước đó phải biết trong cột có gì.
-- Fit a random forest ~ Fit một random forest :: It will find something, but you couldn't judge it. ~ Nó sẽ tìm ra gì đó, nhưng bạn không đánh giá được.
+? Overall, treated patients have worse results. But within the mild cases and within the severe cases, they have better results. How is this possible? ~ Tính chung, bệnh nhân được điều trị có kết quả kém hơn. Nhưng xét riêng ca nhẹ và riêng ca nặng thì họ có kết quả tốt hơn. Vì sao lại như vậy?
++ Severe cases get the treatment more often ~ Ca nặng được điều trị nhiều hơn :: So the treated group contains more severe cases, and the two groups can't be compared directly. This is called Simpson's paradox. ~ Vì vậy nhóm được điều trị có nhiều ca nặng hơn, và không thể so trực tiếp hai nhóm. Đây gọi là nghịch lý Simpson.
+- One of the tables must be wrong ~ Một trong các bảng bị sai :: Both tables can be correct. They just answer different questions. ~ Cả hai bảng đều có thể đúng. Chúng chỉ trả lời hai câu hỏi khác nhau.
+- The sample is too small ~ Mẫu quá nhỏ :: This can also happen with millions of rows. ~ Điều này vẫn có thể xảy ra khi có hàng triệu dòng.
+? You get a new table. What should you do first? ~ Bạn nhận được một bảng mới. Nên làm gì trước tiên?
++ Find out what one row stands for ~ Tìm hiểu một dòng là gì :: A row can be a person, a visit or a day, and this decides what your counts mean. ~ Một dòng có thể là một người, một lượt khám hay một ngày, và điều này quyết định các số đếm có ý nghĩa gì.
+- Calculate all the correlations ~ Tính mọi hệ số tương quan :: Before you do this, you have to know what the columns contain. ~ Trước khi làm việc này phải biết các cột chứa gì.
+- Fit a random forest ~ Fit một random forest :: The model will give some result, but you can't judge yet whether it makes sense. ~ Mô hình sẽ cho kết quả nào đó, nhưng bạn chưa thể đánh giá nó có hợp lý hay không.
 
 # c6-new
-? Sales are high on hot days and low on cold **and** very hot days. Which column helps a linear model? ~ Doanh số cao vào ngày nóng, thấp vào ngày lạnh **và** ngày rất nóng. Cột nào giúp mô hình tuyến tính?
-+ temperature squared ~ bình phương nhiệt độ :: Together with temperature it can form a hill. ~ Đi cùng nhiệt độ, nó tạo được hình ngọn đồi.
-- log of temperature ~ log của nhiệt độ :: A log bends, but it never comes down again. ~ Log có cong, nhưng không bao giờ đi xuống lại.
-- temperature in Fahrenheit ~ nhiệt độ theo độ F :: Same line, other units. ~ Vẫn đường đó, chỉ khác đơn vị.
-? Why both sine **and** cosine of the hour? ~ Vì sao phải có cả sin **và** cos của giờ?
-+ One alone gives two hours the same value ~ Chỉ một cái thì hai giờ khác nhau có cùng giá trị :: $\sin$ is the same at 1:00 and 11:00. ~ $\sin$ lúc 1 giờ và 11 giờ bằng nhau.
-- Models need an even number of columns ~ Mô hình cần số cột chẵn :: There's no such rule. ~ Không có quy tắc nào như vậy.
-- Cosine corrects the error of sine ~ Cos sửa sai số của sin :: They're the two coordinates of a point on the circle. ~ Chúng là hai tọa độ của một điểm trên vòng tròn.
+? Sales are high on hot days, but low on cold days **and** on very hot days. Which new column helps a linear model? ~ Doanh số cao vào ngày nóng, nhưng thấp vào ngày lạnh **và** vào ngày rất nóng. Thêm cột nào thì giúp được mô hình tuyến tính?
++ temperature squared ~ bình phương nhiệt độ :: With the temperature and its square, the model can describe a curve that goes up and then down. ~ Khi có nhiệt độ và bình phương của nó, mô hình mô tả được đường cong đi lên rồi đi xuống.
+- log of temperature ~ log của nhiệt độ :: The logarithm is curved, but it always increases, so it can't describe the decrease. ~ Hàm log có cong, nhưng luôn tăng nên không mô tả được đoạn giảm.
+- temperature in Fahrenheit ~ nhiệt độ theo độ F :: This only changes the unit. The relation is still a straight line. ~ Cách này chỉ đổi đơn vị. Quan hệ vẫn là một đường thẳng.
+? For the hour of the day, why do you need both the sine **and** the cosine? ~ Với giờ trong ngày, vì sao cần cả sin **và** cos?
++ One alone gives two different hours the same value ~ Chỉ một cái thì hai giờ khác nhau có thể có cùng giá trị :: For example, $\sin$ is the same at 1:00 and at 11:00. The cosine is different for these two hours. ~ Chẳng hạn $\sin$ lúc 1 giờ và 11 giờ bằng nhau. Còn cos ở hai giờ này thì khác nhau.
+- Models need an even number of columns ~ Mô hình cần số cột chẵn :: There's no such rule. A model can have any number of columns. ~ Không có quy tắc nào như vậy. Mô hình có bao nhiêu cột cũng được.
+- Cosine corrects the error of sine ~ Cos sửa sai số của sin :: The sine has no error. The two values are the coordinates of a point on a circle. ~ Sin không có sai số gì cả. Hai giá trị này là tọa độ của một điểm trên vòng tròn.
 
 # c6-pipe
-? What does the scaler in a pipeline do when you call `predict` on test rows? ~ Scaler trong pipeline làm gì khi bạn gọi `predict` trên các dòng test?
-+ It uses mean and sd from the training rows ~ Nó dùng mean và sd của các dòng train :: `predict` only transforms, it never learns. ~ `predict` chỉ biến đổi, không bao giờ học.
-- It learns mean and sd from the test rows ~ Nó học mean và sd từ các dòng test :: That would be leakage. ~ Vậy là leakage.
-- Nothing, test rows stay unscaled ~ Không làm gì, dòng test giữ nguyên :: Then the model gets numbers in the wrong unit. ~ Khi đó mô hình nhận số sai đơn vị.
-? How do you tune `C` of the step named `logisticregression`? ~ Muốn chọn `C` của bước tên `logisticregression` thì viết gì?
-+ `{"logisticregression__C": [0.1, 1, 10]}` :: Name of the step, two underscores, name of the setting. ~ Tên bước, hai gạch dưới, tên tham số.
-- `{"C": [0.1, 1, 10], "step": "logistic"}` :: The pipeline doesn't know which step is meant. ~ Pipeline không biết bạn nói tới bước nào.
-- `{"logisticregression.C": [0.1, 1, 10]}` :: No dot, two underscores. ~ Không dùng dấu chấm mà dùng hai gạch dưới.
+? A pipeline contains a scaler. What does this scaler do when you call `predict` for the test rows? ~ Một pipeline có chứa scaler. Scaler này làm gì khi bạn gọi `predict` cho các dòng test?
++ It uses the mean and sd of the training rows ~ Nó dùng trung bình và sd của các dòng huấn luyện :: With `predict`, the data are only transformed. Nothing new is learned. ~ Với `predict`, dữ liệu chỉ được biến đổi. Không có gì mới được học thêm.
+- It calculates the mean and sd of the test rows ~ Nó tính trung bình và sd của các dòng test :: Then the prediction would use information from the test data, which is leakage. ~ Khi đó dự đoán sẽ dùng thông tin từ dữ liệu test, tức là rò rỉ dữ liệu (leakage).
+- Nothing, so the test rows aren't scaled ~ Không làm gì, nên các dòng test không được chuẩn hóa :: Then the model would get values on a different scale from the one it learned with. ~ Khi đó mô hình nhận các giá trị ở thang đo khác với lúc học.
+? In a pipeline there's a step called `logisticregression`. How do you write the grid for its setting `C`? ~ Trong pipeline có một bước tên là `logisticregression`. Viết lưới giá trị cho thiết lập `C` của nó thế nào?
++ `{"logisticregression__C": [0.1, 1, 10]}` :: You write the name of the step, two underscores and the name of the setting. ~ Viết tên của bước, hai dấu gạch dưới rồi tên của thiết lập.
+- `{"C": [0.1, 1, 10], "step": "logistic"}` :: This format doesn't exist. The step and the setting have to be in the same name. ~ Không có cách viết này. Tên bước và tên thiết lập phải nằm trong cùng một tên.
+- `{"logisticregression.C": [0.1, 1, 10]}` :: You need two underscores here and not a dot. ~ Ở đây phải dùng hai dấu gạch dưới chứ không phải dấu chấm.
 
 # c7-bv
-? Truth 20. A model predicts 17, 23, 20, 16, 24 on five training sets. What's its problem? ~ Giá trị thật 20. Một mô hình dự đoán 17, 23, 20, 16, 24 trên năm tập train. Vấn đề là gì?
-+ variance ~ variance :: The mean is 20, so there's no bias. The single ones jump around. ~ Trung bình là 20 nên không có bias. Từng lần thì nhảy lung tung.
-- bias ~ bias :: On average it's exactly right. ~ Tính trung bình thì đúng hoàn toàn.
-- noise in $y$ ~ nhiễu trong $y$ :: The differences come from the training sets. ~ Khác biệt là do các tập train khác nhau.
-? You average 100 deep trees. What changes mostly? ~ Bạn lấy trung bình 100 cây sâu. Thứ gì thay đổi nhiều nhất?
-+ the variance goes down ~ variance giảm :: The mean of the predictions stays where it was. ~ Trung bình của các dự đoán vẫn ở chỗ cũ.
-- the bias goes down ~ bias giảm :: Averaging can't repair a common mistake. ~ Lấy trung bình không sửa được lỗi mà cây nào cũng mắc.
-- the noise goes down ~ nhiễu giảm :: The noise belongs to the data. ~ Nhiễu thuộc về dữ liệu.
+? The true value is 20. A model is trained on five different samples and predicts 17, 23, 20, 16 and 24. What is its main problem? ~ Giá trị thật là 20. Một mô hình được huấn luyện trên năm mẫu khác nhau và dự đoán 17, 23, 20, 16 và 24. Vấn đề chính của nó là gì?
++ variance ~ variance :: The mean of the predictions is 20, so there's no bias. But the single predictions are very different. ~ Trung bình các dự đoán là 20 nên không có bias. Nhưng từng dự đoán lại rất khác nhau.
+- bias ~ bias :: On average, the predictions are exactly right, so there's no bias. ~ Tính trung bình thì các dự đoán hoàn toàn đúng nên không có bias.
+- noise in $y$ ~ nhiễu trong $y$ :: The predictions are different because the training samples are different, not because of the noise at this point. ~ Các dự đoán khác nhau vì các mẫu huấn luyện khác nhau, không phải vì nhiễu tại điểm này.
+? You take the average of 100 deep trees. What changes the most? ~ Bạn lấy trung bình của 100 cây sâu. Điều gì thay đổi nhiều nhất?
++ the variance decreases ~ variance giảm :: The average prediction is about the same as before, but it varies much less. ~ Dự đoán trung bình gần như vẫn như trước, nhưng dao động ít hơn nhiều.
+- the bias decreases ~ bias giảm :: If all the trees make the same mistake, the average makes it too. ~ Nếu mọi cây đều mắc cùng một lỗi thì trung bình cũng mắc lỗi đó.
+- the noise decreases ~ nhiễu giảm :: The noise is part of the data, and no model can change it. ~ Nhiễu là một phần của dữ liệu, và không mô hình nào thay đổi được nó.
 
 # c7-flow
-? You tried 30 models and chose the one with the best **test** error. What's wrong with that number? ~ Bạn thử 30 mô hình rồi chọn mô hình có sai số **test** nhỏ nhất. Con số đó có vấn đề gì?
-+ It's too optimistic ~ Nó quá lạc quan :: The winner was partly just lucky on these rows. ~ Mô hình thắng một phần nhờ may với những dòng này.
-- It's too pessimistic ~ Nó quá bi quan :: Choosing the smallest of 30 pulls the number down. ~ Chọn số nhỏ nhất trong 30 kéo con số xuống.
-- Nothing, that's the purpose of a test set ~ Không sao, tập test là để làm vậy :: A test set judges once. Choosing is for cross validation. ~ Tập test chỉ chấm một lần. Chọn là việc của cross validation.
-? Training error 5, validation error 5.3, both far above what you need. More rows? ~ Sai số train 5, validation 5.3, cả hai cao hơn nhiều so với mức cần. Có nên thêm dòng không?
-+ Hardly helps, the model is too simple ~ Gần như vô ích, mô hình quá đơn giản :: Both errors already met: that's bias. ~ Hai sai số đã gặp nhau: đó là bias.
-- Yes, more data always helps ~ Có, thêm dữ liệu lúc nào cũng tốt :: It closes a gap between the two. Here there's no gap. ~ Nó thu hẹp khoảng cách giữa hai số. Ở đây không có khoảng cách.
-- Yes, because of overfitting ~ Có, vì đang overfitting :: Then the training error would be much lower. ~ Khi đó sai số train phải thấp hơn nhiều.
+? You try 30 models and choose the one with the smallest **test** error. What is wrong with this error as an estimate? ~ Bạn thử 30 mô hình rồi chọn mô hình có sai số **test** nhỏ nhất. Dùng sai số này làm ước lượng thì có vấn đề gì?
++ It's usually too small ~ Nó thường quá nhỏ :: One of 30 models can have a small error on these rows just by chance. ~ Trong 30 mô hình, có thể có mô hình có sai số nhỏ trên những dòng này chỉ do ngẫu nhiên.
+- It's usually too large ~ Nó thường quá lớn :: You chose the smallest of 30 errors, so it's more likely to be too small. ~ Bạn đã chọn số nhỏ nhất trong 30 sai số, nên nó dễ bị nhỏ hơn thực tế.
+- Nothing, because this is what a test set is for ~ Không sao, vì tập test dùng để làm việc này :: You use the test set once, for the final model. To choose a model, you use cross validation. ~ Tập test chỉ dùng một lần, cho mô hình cuối cùng. Để chọn mô hình thì dùng cross validation.
+? The training error is 5 and the validation error is 5.3, but you need a much smaller error. Should you collect more rows? ~ Sai số huấn luyện là 5 và sai số validation là 5.3, nhưng bạn cần sai số nhỏ hơn nhiều. Có nên thu thập thêm dòng không?
++ This hardly helps, because the model is too simple ~ Gần như không giúp được, vì mô hình quá đơn giản :: Both errors are almost equal and both are large, so the problem is the bias. ~ Hai sai số gần bằng nhau và đều lớn, nên vấn đề nằm ở bias.
+- Yes, because more data always helps ~ Có, vì thêm dữ liệu lúc nào cũng tốt :: More data make the difference between the two errors smaller. Here this difference is already small. ~ Thêm dữ liệu làm chênh lệch giữa hai sai số nhỏ đi. Ở đây chênh lệch này vốn đã nhỏ.
+- Yes, because the model overfits ~ Có, vì mô hình bị overfit :: If the model overfitted, the training error would be much smaller than the validation error. ~ Nếu mô hình bị overfit thì sai số huấn luyện phải nhỏ hơn nhiều so với sai số validation.
 
 # c8-lev
-? A point has leverage 0.9 and lies exactly on the line of the others. What does it do? ~ Một điểm có leverage 0.9 và nằm đúng trên đường của các điểm khác. Nó làm gì?
-+ It makes the slope more certain ~ Nó làm độ dốc chắc chắn hơn :: Far out and on the pattern: a good point. ~ Ở xa mà đúng quy luật: điểm tốt.
-- It ruins the slope ~ Nó làm hỏng độ dốc :: That needs a point that is off the pattern as well. ~ Muốn vậy nó còn phải lệch khỏi quy luật.
-- It has a large residual ~ Nó có phần dư lớn :: On the line means residual 0. ~ Nằm trên đường thì phần dư bằng 0.
-? $R_j^2=0.9$ when column $j$ is predicted from the others. What's its VIF? ~ $R_j^2=0.9$ khi dự đoán cột $j$ từ các cột khác. VIF của nó là bao nhiêu?
-+ 10 :: $\frac1{1-0.9}$. Time to drop or combine something. ~ $\frac1{1-0.9}$. Nên bỏ bớt hoặc gộp cột.
-- 0.1 :: That's $1-R^2$. ~ Đó là $1-R^2$.
-- 1.11 :: That's $\frac1{0.9}$. ~ Đó là $\frac1{0.9}$.
+? A point has a leverage of 0.9, and it lies exactly on the line through the other points. What is its effect on the slope? ~ Một điểm có leverage là 0.9 và nằm đúng trên đường thẳng của các điểm khác. Nó ảnh hưởng tới độ dốc thế nào?
++ The slope is estimated more precisely ~ Độ dốc được ước lượng chính xác hơn :: The point is far from the others, but it has the same pattern. So it helps to estimate the slope. ~ Điểm này ở xa các điểm khác nhưng có cùng quy luật. Vì vậy nó giúp ước lượng độ dốc.
+- The slope becomes completely wrong ~ Độ dốc trở nên sai hoàn toàn :: This would only happen if the point were also far away from the line. ~ Điều này chỉ xảy ra khi điểm đó còn nằm xa đường thẳng.
+- The slope can't be estimated anymore ~ Không ước lượng được độ dốc nữa :: The point lies on the line, so its residual is 0 and the line stays the same. ~ Điểm này nằm trên đường thẳng nên phần dư bằng 0 và đường thẳng vẫn như cũ.
+? If you predict column $j$ from the other columns, you get $R_j^2=0.9$. What is its VIF? ~ Khi dự đoán cột $j$ từ các cột khác, bạn được $R_j^2=0.9$. VIF của nó là bao nhiêu?
++ 10 :: The VIF is $\frac1{1-0.9}=10$. This is large, so you should remove or combine some columns. ~ VIF bằng $\frac1{1-0.9}=10$. Giá trị này lớn nên cần bỏ hoặc gộp bớt cột.
+- 0.1 :: This is only $1-R_j^2$. You still have to take the reciprocal. ~ Đây mới chỉ là $1-R_j^2$. Còn phải lấy nghịch đảo.
+- 1.11 :: This is $\frac1{0.9}$. The denominator has to be $1-0.9$. ~ Đây là $\frac1{0.9}$. Mẫu số phải là $1-0.9$.
 
 # c9-fit
-? In a logistic regression, $b_1=0.7$ for “hours”. What does one more hour do? ~ Trong logistic regression, $b_1=0.7$ cho “giờ học”. Thêm một giờ thì sao?
-+ doubles the odds ~ odds tăng gấp đôi :: $e^{0.7}\approx2$.
-- adds 70% to the probability ~ xác suất tăng thêm 70% :: The effect on $p$ depends on where you start. ~ Tác động lên $p$ tùy vào điểm xuất phát.
-- adds 0.7 to the odds ~ odds tăng thêm 0.7 :: 0.7 is added to the **log**-odds. ~ 0.7 được cộng vào **log**-odds.
-? One row: $x=2$, $y=1$, now $p=0.4$. What does it add to the slope for $b_1$? ~ Một dòng: $x=2$, $y=1$, hiện $p=0.4$. Nó góp bao nhiêu vào độ dốc của $b_1$?
-+ $-1.2$ :: $(0.4-1)\cdot2$. So $b_1$ goes up. ~ $(0.4-1)\cdot2$. Vậy $b_1$ sẽ tăng.
-- $1.2$ :: Predicted minus true, not the other way round. ~ Dự đoán trừ sự thật, không phải ngược lại.
-- $-0.6$ :: That's the part for $b_0$. ~ Đó là phần của $b_0$.
+? In a logistic regression, the coefficient of “hours” is $b_1=0.7$. What is the effect of one more hour? ~ Trong một hồi quy logistic, hệ số của “giờ học” là $b_1=0.7$. Học thêm một giờ thì có tác dụng gì?
++ The odds are doubled ~ Odds tăng gấp đôi :: The odds are multiplied by $e^{0.7}\approx2$. ~ Odds được nhân với $e^{0.7}\approx2$.
+- The probability increases by 70% ~ Xác suất tăng thêm 70% :: How much $p$ increases depends on its value before. It isn't a fixed number. ~ $p$ tăng bao nhiêu còn tùy vào giá trị trước đó. Đây không phải một con số cố định.
+- The odds increase by 0.7 ~ Odds tăng thêm 0.7 :: The 0.7 is added to the **log**-odds. The odds are multiplied by a factor. ~ Số 0.7 được cộng vào **log**-odds. Còn odds thì được nhân với một hệ số.
+? For one row $x=2$ and $y=1$, and at the moment $p=0.4$. What does this row contribute to the slope for $b_1$? ~ Một dòng có $x=2$, $y=1$, và hiện tại $p=0.4$. Dòng này góp bao nhiêu vào độ dốc theo $b_1$?
++ $-1.2$ :: It contributes $(p-y)x=(0.4-1)\cdot2=-1.2$. The slope is negative, so $b_1$ increases. ~ Nó góp $(p-y)x=(0.4-1)\cdot2=-1.2$. Độ dốc âm nên $b_1$ tăng.
+- $1.2$ :: This is $(y-p)x$. You have to subtract the true value from the prediction. ~ Đây là $(y-p)x$. Phải lấy dự đoán trừ giá trị thật.
+- $-0.6$ :: This is $0.4-1$, the contribution to the slope for $b_0$. ~ Đây là $0.4-1$, phần góp vào độ dốc theo $b_0$.
 
 # c9-multi
-? True class C: 2 said A, 3 said B, 15 said C. What's the recall of C? ~ Lớp thật là C: 2 đoán A, 3 đoán B, 15 đoán C. Recall của C là bao nhiêu?
-+ 0.75 :: 15 of the 20 real C's were found. ~ Tìm được 15 trong 20 C thật.
+? 20 rows belong to class C. The model predicts A for 2 of them, B for 3 and C for 15. What is the recall of C? ~ Có 20 dòng thuộc lớp C. Mô hình dự đoán A cho 2 dòng, B cho 3 dòng và C cho 15 dòng. Recall của C là bao nhiêu?
++ 0.75 :: The model finds 15 of the 20 rows that really belong to C. ~ Mô hình tìm được 15 trong 20 dòng thật sự thuộc lớp C.
 =! 15/20==.75
-- 0.15 :: Divide by the real C's, not by 100. ~ Chia cho số C thật, không phải 100.
-- can't be said without the other rows ~ thiếu các dòng khác thì không tính được :: That's true for the **precision** of C. ~ Điều đó đúng với **precision** của C.
-? 98% of the mails are normal, 1% spam, 1% fraud. The model always says “normal”. Which number reveals it? ~ 98% thư bình thường, 1% spam, 1% lừa đảo. Mô hình lúc nào cũng nói “bình thường”. Con số nào vạch trần nó?
-+ macro recall, 0.33 ~ macro recall, 0.33 :: $\frac{1+0+0}3$. Rare classes count as much as common ones. ~ $\frac{1+0+0}3$. Lớp hiếm tính ngang lớp phổ biến.
-- accuracy, 0.98 ~ accuracy, 0.98 :: It looks great and hides everything. ~ Trông rất đẹp và giấu hết mọi thứ.
-- weighted recall, 0.98 ~ weighted recall, 0.98 :: Weighted recall is the same as accuracy. ~ Weighted recall chính là accuracy.
+- 0.15 :: This is $15/100$. You only divide by the 20 rows that really belong to C. ~ Đây là $15/100$. Chỉ chia cho 20 dòng thật sự thuộc lớp C.
+- You can't calculate it without the other classes ~ Không tính được nếu thiếu các lớp khác :: For the **precision** of C this would be true, because you need to know how often C was predicted for the other classes. ~ Với **precision** của C thì đúng như vậy, vì phải biết C được dự đoán bao nhiêu lần ở các lớp khác.
+? 98% of the emails are normal, 1% are spam and 1% are fraud. A model always predicts “normal”. Which number shows that the model is bad? ~ 98% email là bình thường, 1% là spam và 1% là lừa đảo. Một mô hình lúc nào cũng dự đoán “bình thường”. Con số nào cho thấy mô hình này kém?
++ macro recall, 0.33 ~ macro recall, 0.33 :: It's $\frac{1+0+0}3=0.33$. Every class has the same weight, even if it's rare. ~ Nó bằng $\frac{1+0+0}3=0.33$. Mọi lớp có trọng số như nhau, kể cả lớp hiếm.
+- accuracy, 0.98 ~ accuracy, 0.98 :: This number is high only because almost all emails are normal. ~ Con số này cao chỉ vì hầu hết email là bình thường.
+- weighted recall, 0.98 ~ weighted recall, 0.98 :: With these weights, the recall is always equal to the accuracy. ~ Với cách lấy trọng số này, recall luôn bằng accuracy.
 
 # c9-prune
-? A leaf contains the scores 60, 64 and 74. What does the tree predict there? ~ Một lá chứa các điểm 60, 64 và 74. Ở đó cây dự đoán bao nhiêu?
-+ 66 :: The mean, because it makes the squared error smallest. ~ Trung bình, vì nó làm sai số bình phương nhỏ nhất.
-- 64 :: That's the median. ~ Đó là trung vị.
-- 74 :: That's the largest value. ~ Đó là giá trị lớn nhất.
-? Trained on houses up to 250 m², the tree gets one with 600 m². What does it say? ~ Huấn luyện với nhà tới 250 m², cây gặp căn 600 m². Nó nói gì?
-+ the same as for a 250 m² house ~ y như căn 250 m² :: It lands in the last leaf. Trees can't extend a trend. ~ Nó rơi vào lá cuối. Cây không kéo dài được xu hướng.
-- a much higher price ~ giá cao hơn nhiều :: A line would do that. ~ Đường thẳng mới làm vậy.
-- an error message ~ báo lỗi :: Every number lands in some leaf. ~ Số nào cũng rơi vào một lá.
+? A leaf of a regression tree contains the scores 60, 64 and 74. What does the tree predict in this leaf? ~ Một lá của cây hồi quy chứa các điểm 60, 64 và 74. Cây dự đoán bao nhiêu ở lá này?
++ 66 :: The tree predicts the mean, because the mean gives the smallest squared error. ~ Cây dự đoán bằng trung bình, vì trung bình cho sai số bình phương nhỏ nhất.
+- 64 :: 64 is the median, but the tree uses the mean. ~ 64 là trung vị, còn cây dùng trung bình.
+- 74 :: 74 is only the largest value in the leaf. ~ 74 chỉ là giá trị lớn nhất trong lá.
+? A tree was trained with houses up to 250 m². Now it gets a house with 600 m². What does it predict? ~ Một cây được huấn luyện với các căn nhà tới 250 m². Bây giờ nó gặp căn nhà 600 m². Nó dự đoán gì?
++ the same price as for a house with 250 m² ~ cùng giá như một căn nhà 250 m² :: The house falls into the last leaf. A tree can't continue a trend beyond the training data. ~ Căn nhà này rơi vào lá cuối cùng. Cây không thể kéo dài một xu hướng ra ngoài dữ liệu huấn luyện.
+- a much higher price than for 250 m² ~ giá cao hơn nhiều so với căn 250 m² :: A linear model would do this, but a tree doesn't. ~ Mô hình tuyến tính sẽ làm như vậy, còn cây thì không.
+- nothing, because it stops with an error ~ không gì cả, vì nó dừng lại và báo lỗi :: Every possible value belongs to one of the leaves, so there's always a prediction. ~ Giá trị nào cũng thuộc về một lá nên lúc nào cũng có dự đoán.
 
 # c10-ada
-? A tree has weighted error 0.5. What's its say $\alpha$? ~ Một cây có sai số có trọng số 0.5. Tiếng nói $\alpha$ của nó là bao nhiêu?
-+ 0 :: $\ln1=0$. It's no better than a coin. ~ $\ln1=0$. Nó không hơn gì đồng xu.
-- 0.5 :: Put it into $\frac12\ln\frac{1-\varepsilon}\varepsilon$. ~ Thế vào $\frac12\ln\frac{1-\varepsilon}\varepsilon$.
-- 0.69 :: That belongs to $\varepsilon=0.2$. ~ Số đó ứng với $\varepsilon=0.2$.
-? What happens to a row with a wrong label during AdaBoost? ~ Trong AdaBoost, một dòng bị gán nhãn sai thì sao?
-+ Its weight keeps growing ~ Trọng số của nó cứ tăng :: Every sensible tree gets it “wrong”. ~ Cây nào hợp lý cũng đoán nó “sai”.
-- It's ignored after a while ~ Một lúc sau nó bị bỏ qua :: The opposite: it gets all the attention. ~ Ngược lại: nó được chú ý nhiều nhất.
-- Its label is corrected ~ Nhãn của nó được sửa lại :: AdaBoost never changes labels. ~ AdaBoost không bao giờ đổi nhãn.
+? A tree in AdaBoost has a weighted error of 0.5. What is its weight $\alpha$? ~ Một cây trong AdaBoost có sai số có trọng số là 0.5. Trọng số $\alpha$ của nó là bao nhiêu?
++ 0 :: The formula gives $\frac12\ln1=0$. This tree isn't better than guessing, so it doesn't count. ~ Công thức cho $\frac12\ln1=0$. Cây này không hơn gì đoán ngẫu nhiên nên không được tính.
+- 0.5 :: 0.5 is the error. You have to put it into the formula $\frac12\ln\frac{1-\varepsilon}\varepsilon$. ~ 0.5 là sai số. Phải thế nó vào công thức $\frac12\ln\frac{1-\varepsilon}\varepsilon$.
+- 0.69 :: This would be the weight for an error of $\varepsilon=0.2$. ~ Đây là trọng số khi sai số là $\varepsilon=0.2$.
+? One row in the training data has a wrong label. What happens to it in AdaBoost? ~ Một dòng trong dữ liệu huấn luyện bị gán nhãn sai. Chuyện gì xảy ra với nó trong AdaBoost?
++ Its weight increases again and again ~ Trọng số của nó tăng lên liên tục :: The good trees don't predict this wrong label, so the row counts as an error each time. ~ Các cây tốt không dự đoán theo nhãn sai này nên lần nào dòng đó cũng bị tính là lỗi.
+- It's ignored after some rounds ~ Nó bị bỏ qua sau vài vòng :: The opposite is true. The later trees pay more and more attention to it. ~ Ngược lại mới đúng. Các cây sau ngày càng chú ý tới nó nhiều hơn.
+- Its label is corrected automatically ~ Nhãn của nó được tự động sửa lại :: AdaBoost only changes the weights and never the labels. ~ AdaBoost chỉ thay đổi trọng số chứ không bao giờ thay đổi nhãn.
 
 # c10-pdp
-? How do you get the partial dependence at “age = 30”? ~ Làm sao có partial dependence tại “tuổi = 30”?
-+ Set age to 30 in all rows, average the predictions ~ Cho tuổi bằng 30 ở mọi dòng, lấy trung bình dự đoán :: All other columns stay as they are. ~ Các cột khác giữ nguyên.
-- Average the predictions of all people aged 30 ~ Lấy trung bình dự đoán của những người 30 tuổi :: They differ from others in more than age. ~ Họ khác người khác không chỉ ở tuổi.
-- Fit a new model with age only ~ Fit mô hình mới chỉ có tuổi :: The question is about **this** model. ~ Câu hỏi là về **mô hình này**.
-? The partial dependence curve is flat. Does the feature do nothing? ~ Đường partial dependence nằm ngang. Đặc trưng đó có vô dụng không?
-+ Not for sure, two opposite effects can cancel ~ Chưa chắc, hai tác động ngược nhau có thể triệt tiêu :: Up for one group, down for the other: the average is flat. ~ Nhóm này tăng, nhóm kia giảm: trung bình nằm ngang.
-- Yes, flat means no effect on anybody ~ Đúng, nằm ngang là không tác động tới ai :: It's an average over all rows. ~ Đó là trung bình của mọi dòng.
-- Yes, and it can be dropped safely ~ Đúng, và bỏ đi được :: Check the permutation importance first. ~ Xem permutation importance trước đã.
+? How do you calculate the partial dependence for “age = 30”? ~ Partial dependence tại “tuổi = 30” được tính thế nào?
++ Set the age to 30 in all rows and average the predictions ~ Đặt tuổi bằng 30 ở mọi dòng rồi lấy trung bình các dự đoán :: The values in all other columns stay the same. ~ Giá trị ở mọi cột khác giữ nguyên.
+- Take only the people aged 30 and average their predictions ~ Chỉ lấy những người 30 tuổi rồi tính trung bình dự đoán của họ :: These people may also differ from the others in other columns, not only in their age. ~ Những người này có thể còn khác những người khác ở các cột khác, không chỉ ở tuổi.
+- Fit a new model that only uses the age ~ Khớp một mô hình mới chỉ dùng tuổi :: You want to understand **this** model, so you don't fit a new one. ~ Ta muốn hiểu **mô hình này** nên không khớp mô hình mới.
+? The partial dependence curve of a feature is flat. Does this mean that the feature has no effect? ~ Đường partial dependence của một đặc trưng nằm ngang. Có phải đặc trưng đó không có tác dụng?
++ Not necessarily, because opposite effects can cancel each other ~ Chưa chắc, vì hai tác dụng ngược nhau có thể triệt tiêu :: If the prediction increases for one group and decreases for another, the average can be flat. ~ Nếu dự đoán tăng ở nhóm này và giảm ở nhóm kia thì trung bình có thể nằm ngang.
+- Yes, a flat curve means that nobody is affected ~ Đúng, đường nằm ngang nghĩa là không ai bị ảnh hưởng :: The curve only shows an average over all rows, so single rows can still be affected. ~ Đường này chỉ cho thấy trung bình của mọi dòng, nên từng dòng vẫn có thể bị ảnh hưởng.
+- Yes, and you can remove the feature from the model ~ Đúng, và có thể bỏ đặc trưng này khỏi mô hình :: Before you remove it, you should at least check its permutation importance. ~ Trước khi bỏ, ít nhất nên kiểm tra permutation importance của nó.
 
 # t-tfidf
-? 1,000 texts. “the” is in all of them, “refund” in 10. Which has the larger IDF? ~ 1,000 văn bản. “the” có trong tất cả, “refund” có trong 10. Từ nào có IDF lớn hơn?
-+ refund, $\ln100=4.6$ ~ refund, $\ln100=4.6$ :: And “the” gets $\ln1=0$. ~ Còn “the” được $\ln1=0$.
-- the, because it's more frequent ~ the, vì nó hay gặp hơn :: Frequent in all texts means useless for telling them apart. ~ Văn bản nào cũng có thì không giúp phân biệt.
-- both the same ~ như nhau :: IDF depends on how many texts contain the word. ~ IDF phụ thuộc vào số văn bản chứa từ đó.
-? Why `transform` and not `fit_transform` on the test texts? ~ Vì sao với văn bản test dùng `transform` chứ không `fit_transform`?
-+ The columns must be the same words as in training ~ Các cột phải đúng là những từ lúc train :: A new fit gives other columns, and the model can't use them. ~ Fit lại sẽ ra các cột khác, mô hình không dùng được.
-- `fit_transform` is slower ~ `fit_transform` chậm hơn :: That's not the point. ~ Đó không phải lý do.
-- `transform` removes stop words ~ `transform` bỏ stop words :: Both treat them the same way. ~ Cả hai xử lý chúng như nhau.
+? There are 1,000 texts. The word “the” appears in all of them, and “refund” appears in 10. Which word has the larger IDF? ~ Có 1,000 văn bản. Từ “the” có trong tất cả, còn “refund” có trong 10 văn bản. Từ nào có IDF lớn hơn?
++ refund, $\ln100=4.6$ ~ refund, $\ln100=4.6$ :: The IDF is $\ln\frac{1000}{10}$ for “refund”, but only $\ln1=0$ for “the”. ~ IDF của “refund” là $\ln\frac{1000}{10}$, còn của “the” chỉ là $\ln1=0$.
+- the, because it's more frequent ~ the, vì nó xuất hiện nhiều hơn :: A word that appears in every text doesn't help you to tell the texts apart, so its IDF is 0. ~ Một từ có trong mọi văn bản thì không giúp phân biệt các văn bản, nên IDF của nó bằng 0.
+- both are the same ~ hai từ bằng nhau :: The IDF depends on the number of texts that contain the word, and this is different here. ~ IDF phụ thuộc vào số văn bản chứa từ đó, mà ở đây hai số này khác nhau.
+? Why do you use `transform` and not `fit_transform` for the test texts? ~ Vì sao với các văn bản test phải dùng `transform` chứ không dùng `fit_transform`?
++ The columns have to be the same words as in the training ~ Các cột phải là đúng những từ như lúc huấn luyện :: With a new fit, you would get different columns, and the model couldn't use them. ~ Nếu fit lại thì các cột sẽ khác, và mô hình không dùng được.
+- `fit_transform` needs much more time for the test texts ~ `fit_transform` cần nhiều thời gian hơn hẳn cho văn bản test :: The running time isn't the reason. ~ Thời gian chạy không phải là lý do.
+- Only `transform` removes the stop words from the texts ~ Chỉ `transform` mới loại bỏ stop word khỏi văn bản :: Both of them treat stop words in the same way. ~ Cả hai xử lý stop word như nhau.
 
 # c12-act
-? How many weights (with biases) has a dense layer from 10 inputs to 5 neurons? ~ Dense layer từ 10 đầu vào tới 5 nơ-ron có bao nhiêu trọng số (tính cả bias)?
-+ 55 :: $(10+1)\cdot5$. ~ = 
-- 50 :: One bias per neuron is missing. ~ Thiếu mỗi nơ-ron một bias.
-- 51 :: That's only one bias for the whole layer. ~ Như vậy chỉ có một bias cho cả layer.
-? The last layer predicts a house price. Which activation? ~ Layer cuối dự đoán giá nhà. Dùng activation nào?
-+ none ~ không dùng :: The output must be free to become any number. ~ Đầu ra phải được tự do nhận mọi giá trị.
-- sigmoid ~ sigmoid :: Then every price lies between 0 and 1. ~ Khi đó giá nào cũng nằm giữa 0 và 1.
-- softmax ~ softmax :: That's for shares of several classes. ~ Cái đó dùng cho nhiều lớp.
+? A dense layer has 10 inputs and 5 neurons. How many weights does it have, including the biases? ~ Một dense layer có 10 đầu vào và 5 nơ-ron. Nó có bao nhiêu trọng số, tính cả bias?
++ 55 :: Each neuron has 10 weights and one bias, so there are $(10+1)\cdot5=55$. ~ Mỗi nơ-ron có 10 trọng số và một bias, nên có $(10+1)\cdot5=55$.
+- 50 :: This is $10\cdot5$. The five biases are missing. ~ Đây là $10\cdot5$. Còn thiếu năm bias.
+- 51 :: Here only one bias was counted, but each of the 5 neurons has its own. ~ Ở đây chỉ tính một bias, nhưng mỗi nơ-ron trong 5 nơ-ron có bias riêng.
+? The last layer of a network predicts the price of a house. Which activation function does it need? ~ Lớp cuối của một mạng dự đoán giá nhà. Nó cần hàm kích hoạt nào?
++ none ~ không dùng :: The price can be any number, so the output shouldn't be limited. ~ Giá có thể là số bất kỳ nên không được giới hạn đầu ra.
+- sigmoid ~ sigmoid :: With a sigmoid, every prediction would be between 0 and 1. ~ Với sigmoid, mọi dự đoán đều nằm giữa 0 và 1.
+- softmax ~ softmax :: Softmax gives the probabilities of several classes, but here you need one number. ~ Softmax cho xác suất của nhiều lớp, còn ở đây cần một con số.
 
 # c12-train
-? The loss goes 0.9, 1.4, 3.8, nan. What do you change first? ~ Loss là 0.9, 1.4, 3.8, nan. Đổi gì trước?
-+ a smaller learning rate ~ learning rate nhỏ hơn :: The steps jump over the valley and climb. ~ Các bước nhảy qua thung lũng rồi leo lên.
-- more epochs ~ nhiều epoch hơn :: It gets worse with every step. ~ Càng bước càng tệ.
-- more neurons ~ nhiều nơ-ron hơn :: The network isn't too small, it's running away. ~ Mạng không quá nhỏ, nó đang chạy mất.
-? 2,000 rows, batch size 50. How many steps are in one epoch? ~ 2,000 dòng, batch size 50. Một epoch có bao nhiêu bước?
-+ 40 :: $2000/50$. ~ = 
-- 50 :: That's the number of rows per step. ~ Đó là số dòng mỗi bước.
-- 2000 :: That would be batch size 1. ~ Đó là khi batch size bằng 1.
-? For 10 classes with softmax, the very first loss should be about ~ Với 10 lớp dùng softmax, loss đầu tiên nên vào khoảng
-+ 2.3 :: Guessing gives each class 0.1, and $-\ln0.1=2.3$. ~ Đoán mò cho mỗi lớp 0.1, và $-\ln0.1=2.3$.
-- 0.1 :: That's the probability, not its $-\ln$. ~ Đó là xác suất, chưa lấy $-\ln$.
-- 0 :: That would be a perfect network. ~ Đó là mạng hoàn hảo.
+? The loss in the first epochs is 0.9, 1.4, 3.8 and nan. What do you change first? ~ Loss ở các epoch đầu là 0.9, 1.4, 3.8 rồi nan. Nên thay đổi gì trước?
++ a smaller learning rate ~ learning rate nhỏ hơn :: The steps are too large, so they jump over the minimum and the loss increases. ~ Các bước quá lớn nên nhảy qua điểm cực tiểu và loss tăng lên.
+- more epochs ~ nhiều epoch hơn :: With the same learning rate, more epochs only make the loss larger. ~ Với cùng learning rate, thêm epoch chỉ làm loss lớn hơn.
+- more neurons ~ nhiều nơ-ron hơn :: The size of the network isn't the problem. The training itself is unstable. ~ Kích thước mạng không phải vấn đề. Chính quá trình huấn luyện không ổn định.
+? You have 2,000 rows and a batch size of 50. How many steps are there in one epoch? ~ Bạn có 2,000 dòng và batch size là 50. Một epoch có bao nhiêu bước?
++ 40 :: Each step uses 50 rows, so you need $2000/50=40$ steps for all of them. ~ Mỗi bước dùng 50 dòng, nên cần $2000/50=40$ bước cho tất cả.
+- 50 :: 50 is the number of rows in each step. ~ 50 là số dòng trong mỗi bước.
+- 2000 :: This would be the number of steps with a batch size of 1. ~ Đây là số bước khi batch size bằng 1.
+? A network has 10 classes and a softmax output. About how large should the loss be at the very beginning? ~ Một mạng có 10 lớp và đầu ra softmax. Lúc mới bắt đầu, loss nên vào khoảng bao nhiêu?
++ 2.3 :: At the beginning the network only guesses, so each class has probability 0.1, and $-\ln0.1=2.3$. ~ Lúc đầu mạng chỉ đoán ngẫu nhiên nên mỗi lớp có xác suất 0.1, và $-\ln0.1=2.3$.
+- 0.1 :: 0.1 is the probability of each class. The loss is $-\ln$ of it. ~ 0.1 là xác suất của mỗi lớp. Loss là $-\ln$ của số này.
+- 0 :: The loss would only be 0 if every prediction were perfect. ~ Loss chỉ bằng 0 khi mọi dự đoán đều hoàn hảo.
 
 # c12-reg
-? What does dropout do at prediction time? ~ Dropout làm gì lúc dự đoán?
-+ Nothing, all neurons are on ~ Không gì cả, mọi nơ-ron đều bật :: It's only used while training. ~ Nó chỉ dùng lúc huấn luyện.
-- It switches off a random half ~ Tắt ngẫu nhiên một nửa :: Then the same picture would get different answers. ~ Khi đó cùng một ảnh lại ra đáp án khác nhau.
-- It removes the weakest neurons ~ Bỏ các nơ-ron yếu nhất :: Dropout never looks at which one is weak. ~ Dropout không xét nơ-ron nào yếu.
-? Training loss 0.9, validation loss 0.92, both hardly move. Which brake do you need? ~ Training loss 0.9, validation loss 0.92, cả hai gần như đứng yên. Cần phanh nào?
-+ None: it isn't learning enough yet ~ Không cần: nó còn chưa học đủ :: Larger network, larger learning rate, or better inputs. ~ Mạng lớn hơn, learning rate lớn hơn, hoặc đầu vào tốt hơn.
-- Dropout, because the loss is high ~ Dropout, vì loss cao :: Brakes help against a gap, and there's none. ~ Phanh giúp khi có khoảng cách, mà ở đây không có.
-- Early stopping, because nothing moves ~ Early stopping, vì không gì thay đổi :: It would stop a network that hasn't learned anything. ~ Như vậy là dừng một mạng chưa học được gì.
+? What does dropout do when the network makes a prediction? ~ Dropout làm gì khi mạng đưa ra dự đoán?
++ Nothing, because all neurons are used ~ Không làm gì, vì mọi nơ-ron đều được dùng :: Dropout is only active during the training. ~ Dropout chỉ hoạt động trong lúc huấn luyện.
+- It switches off half of the neurons at random ~ Nó tắt ngẫu nhiên một nửa số nơ-ron :: Then the same picture would get a different result each time. ~ Khi đó cùng một ảnh sẽ cho kết quả khác nhau ở mỗi lần.
+- It removes the neurons with small weights ~ Nó loại bỏ các nơ-ron có trọng số nhỏ :: Dropout chooses the neurons at random and doesn't look at their weights. ~ Dropout chọn nơ-ron ngẫu nhiên chứ không xét tới trọng số.
+? The training loss is 0.9 and the validation loss is 0.92, and both hardly change. Which method against overfitting do you need? ~ Training loss là 0.9 và validation loss là 0.92, cả hai hầu như không thay đổi. Cần phương pháp chống overfitting nào?
++ None, because the network hasn't learned enough yet ~ Không cần, vì mạng còn chưa học đủ :: Try a larger network, a larger learning rate or better features instead. ~ Thay vào đó, hãy thử mạng lớn hơn, learning rate lớn hơn hoặc đặc trưng tốt hơn.
+- Dropout, because the loss is still high ~ Dropout, vì loss vẫn còn cao :: Dropout helps if the validation loss is much larger than the training loss, and this isn't the case here. ~ Dropout có ích khi validation loss lớn hơn nhiều so với training loss, mà ở đây không như vậy.
+- Early stopping, because the loss doesn't change ~ Early stopping, vì loss không thay đổi :: Then you would stop a network that hasn't learned much yet. ~ Như vậy là dừng một mạng chưa học được bao nhiêu.
 
 # c12-code
-? $y$ holds the labels 0, 1, 2 as numbers. Which loss do you take? ~ $y$ chứa nhãn 0, 1, 2 dạng số. Chọn loss nào?
-+ `sparse_categorical_crossentropy` :: Without `sparse_` Keras expects one-hot columns. ~ Không có `sparse_` thì Keras chờ các cột one-hot.
-- `mean_squared_error` :: That treats class 2 as twice class 1. ~ Vậy là coi lớp 2 gấp đôi lớp 1.
-- `binary_crossentropy` :: That's for two classes. ~ Cái đó cho hai lớp.
-? `model.predict(X[:1])` gives `[[0.1, 0.7, 0.2]]`. What's the predicted class? ~ `model.predict(X[:1])` cho `[[0.1, 0.7, 0.2]]`. Lớp dự đoán là gì?
-+ 1, the position of 0.7 ~ 1, vị trí của 0.7 :: `argmax` gives the position, counting from 0. ~ `argmax` cho vị trí, đếm từ 0.
-- 0.7, the largest number ~ 0.7, số lớn nhất :: That's how sure the network is. ~ Đó là mức chắc chắn của mạng.
-- 2, the second column ~ 2, cột thứ hai :: Python counts 0, 1, 2. ~ Python đếm 0, 1, 2.
+? $y$ contains the labels 0, 1 and 2 as numbers. Which loss do you use in Keras? ~ $y$ chứa các nhãn 0, 1 và 2 dưới dạng số. Dùng loss nào trong Keras?
++ `sparse_categorical_crossentropy` :: Without `sparse_`, Keras expects the labels as one-hot columns. ~ Nếu không có `sparse_` thì Keras cần nhãn ở dạng các cột one-hot.
+- `mean_squared_error` :: With this loss, the labels would be treated as quantities, as if class 2 were twice as large as class 1. ~ Với loss này, các nhãn bị coi như số lượng, như thể lớp 2 lớn gấp đôi lớp 1.
+- `binary_crossentropy` :: This loss is for problems with only two classes. ~ Loss này dùng cho bài toán chỉ có hai lớp.
+? `model.predict(X[:1])` returns `[[0.1, 0.7, 0.2]]`. Which class is predicted? ~ `model.predict(X[:1])` trả về `[[0.1, 0.7, 0.2]]`. Lớp nào được dự đoán?
++ 1, because 0.7 is at this position ~ 1, vì 0.7 nằm ở vị trí này :: `argmax` returns the position of the largest value, and counting starts at 0. ~ `argmax` trả về vị trí của giá trị lớn nhất, và vị trí đếm từ 0.
+- 0.7, because it's the largest number ~ 0.7, vì đó là số lớn nhất :: 0.7 is the probability of this class and not the class itself. ~ 0.7 là xác suất của lớp này chứ không phải bản thân lớp.
+- 2, because it's the second column ~ 2, vì đó là cột thứ hai :: In Python the positions are 0, 1 and 2, so the second column has the number 1. ~ Trong Python, các vị trí là 0, 1 và 2, nên cột thứ hai mang số 1.
 
 # c13-img
-? 500 color photos of $64\times64$. What's the shape? ~ 500 ảnh màu $64\times64$. Shape là gì?
-+ `(500, 64, 64, 3)` :: How many, height, width, colors. ~ Bao nhiêu ảnh, cao, rộng, màu.
-- `(64, 64, 3, 500)` :: The number of pictures comes first. ~ Số ảnh đứng đầu.
-- `(500, 4096, 3)` :: That's flattened, the neighbors are lost. ~ Đã trải phẳng, mất hàng xóm.
-? Which augmentation is wrong for handwritten digits? ~ Augmentation nào sai với chữ số viết tay?
-+ flipping left and right ~ lật trái phải :: A mirrored 2 isn't a 2 any more. ~ Số 2 soi gương thì không còn là số 2.
-- shifting by 2 pixels ~ dời 2 điểm ảnh :: Still the same digit. ~ Vẫn là chữ số đó.
-- turning by 5° ~ xoay 5° :: Still the same digit. ~ Vẫn là chữ số đó.
+? You have 500 color photos of size $64\times64$. What is the shape of the array? ~ Bạn có 500 ảnh màu kích thước $64\times64$. Shape của mảng là gì?
++ `(500, 64, 64, 3)` :: The order is the number of pictures, the height, the width and the colors. ~ Thứ tự là số ảnh, chiều cao, chiều rộng rồi tới màu.
+- `(64, 64, 3, 500)` :: The number of pictures has to come first. ~ Số ảnh phải đứng đầu tiên.
+- `(500, 4096, 3)` :: Here each picture was turned into one long row, so you don't know anymore which pixels are next to each other. ~ Ở đây mỗi ảnh bị trải thành một dòng dài nên không còn biết pixel nào nằm cạnh nhau.
+? Which kind of augmentation is wrong for handwritten digits? ~ Kiểu augmentation nào không phù hợp với chữ số viết tay?
++ flipping left and right ~ lật trái phải :: If you mirror a 2, the result isn't a 2 anymore, but the label stays the same. ~ Lật gương số 2 thì không còn là số 2, trong khi nhãn vẫn giữ nguyên.
+- shifting by 2 pixels ~ dời 2 điểm ảnh :: A digit that is shifted a little is still the same digit. ~ Chữ số bị dời một chút vẫn là chữ số đó.
+- turning by 5° ~ xoay 5° :: A digit that is rotated a little is still the same digit. ~ Chữ số bị xoay một chút vẫn là chữ số đó.
 
 # c13-size
-? $10\times10$ picture, $3\times3$ filter, stride 2, no padding. How large is the map? ~ Ảnh $10\times10$, filter $3\times3$, stride 2, không padding. Map lớn bao nhiêu?
-+ $4\times4$ :: $\lfloor7/2\rfloor+1=4$. ~ = 
+? A picture has $10\times10$ pixels. You use a $3\times3$ filter with stride 2 and no padding. How large is the feature map? ~ Một ảnh có $10\times10$ pixel. Bạn dùng filter $3\times3$ với stride 2 và không padding. Feature map lớn bao nhiêu?
++ $4\times4$ :: The formula gives $\lfloor(10-3)/2\rfloor+1=4$ in each direction. ~ Theo công thức, mỗi chiều có $\lfloor(10-3)/2\rfloor+1=4$.
 =! (10-3)//2+1==4
-- $8\times8$ :: That's with stride 1. ~ Đó là khi stride bằng 1.
-- $5\times5$ :: Half of 10, but the filter has to fit in. ~ Nửa của 10, nhưng filter còn phải nằm lọt.
-? 32 maps go into a layer with 64 filters of size $3\times3$. How many weights? ~ 32 map đi vào layer có 64 filter cỡ $3\times3$. Bao nhiêu trọng số?
-+ 18,496 :: $(3\cdot3\cdot32+1)\cdot64$. ~ = 
+- $8\times8$ :: This would be the size with stride 1. ~ Đây là kích thước khi stride bằng 1.
+- $5\times5$ :: This is $10/2$. But the filter has to fit completely into the picture. ~ Đây là $10/2$. Nhưng filter phải nằm trọn trong ảnh.
+? A layer has 64 filters of size $3\times3$, and its input consists of 32 maps. How many weights does it have? ~ Một lớp có 64 filter cỡ $3\times3$, và đầu vào của nó gồm 32 map. Nó có bao nhiêu trọng số?
++ 18,496 :: Each filter covers all 32 maps and has one bias: $(3\cdot3\cdot32+1)\cdot64=18496$. ~ Mỗi filter phủ cả 32 map và có một bias: $(3\cdot3\cdot32+1)\cdot64=18496$.
 =! (9*32+1)*64==18496
-- 640 :: $(9+1)\cdot64$ forgets that each filter is 32 deep. ~ $(9+1)\cdot64$ quên rằng mỗi filter dày 32.
-- 576 :: $9\cdot64$ forgets depth and bias. ~ $9\cdot64$ quên cả độ dày lẫn bias.
+- 640 :: This is $(9+1)\cdot64$. But each filter has 9 weights for every one of the 32 maps. ~ Đây là $(9+1)\cdot64$. Nhưng mỗi filter có 9 trọng số cho từng map trong 32 map.
+- 576 :: This is $9\cdot64$. The 32 input maps and the biases are missing. ~ Đây là $9\cdot64$. Còn thiếu 32 map đầu vào và các bias.
 
 # c13-run
-? Why do you freeze the layers of a borrowed network at first? ~ Vì sao lúc đầu phải đóng băng các layer của mạng đi mượn?
-+ Your few pictures would spoil them ~ Vài ảnh của bạn sẽ làm hỏng chúng :: They were learned from a million photos. ~ Chúng được học từ một triệu ảnh.
-- Frozen layers predict faster ~ Layer đóng băng dự đoán nhanh hơn :: They compute exactly the same. ~ Chúng vẫn tính y như vậy.
-- Keras requires it ~ Keras bắt buộc :: You can also train all of them, with enough data. ~ Đủ dữ liệu thì huấn luyện tất cả cũng được.
-? A pooling layer $2\times2$ after 32 maps of $16\times16$. What comes out, and how many weights? ~ Pooling $2\times2$ sau 32 map $16\times16$. Ra gì, và bao nhiêu trọng số?
-+ $8\times8\times32$, no weights ~ $8\times8\times32$, không có trọng số :: It only takes maxima, nothing is learned. ~ Nó chỉ lấy số lớn nhất, không học gì.
-- $8\times8\times16$, no weights ~ $8\times8\times16$, không có trọng số :: The number of maps stays. ~ Số map giữ nguyên.
-- $8\times8\times32$, 4 weights ~ $8\times8\times32$, 4 trọng số :: There's nothing to multiply with. ~ Không có gì để nhân.
+? You use a pretrained network for your own pictures. Why do you freeze its layers at first? ~ Bạn dùng một mạng đã huấn luyện sẵn cho ảnh của mình. Vì sao lúc đầu phải đóng băng các lớp của nó?
++ With only a few pictures, good weights would be changed for the worse ~ Khi chỉ có ít ảnh, các trọng số tốt sẽ bị thay đổi xấu đi :: These weights were learned from about a million photos, which is much more than you have. ~ Các trọng số này được học từ khoảng một triệu ảnh, nhiều hơn hẳn số ảnh bạn có.
+- Frozen layers calculate their outputs faster in a prediction ~ Các lớp bị đóng băng tính đầu ra nhanh hơn khi dự đoán :: For a prediction, frozen layers calculate exactly the same as before. ~ Khi dự đoán, các lớp bị đóng băng vẫn tính đúng như trước.
+- Keras doesn't allow you to train all the layers of such a network ~ Keras không cho phép huấn luyện mọi lớp của một mạng như vậy :: If you have enough data, you can also train all the layers. ~ Nếu có đủ dữ liệu thì vẫn có thể huấn luyện mọi lớp.
+? A $2\times2$ pooling layer gets 32 maps of size $16\times16$. What is the output, and how many weights are there? ~ Một lớp pooling $2\times2$ nhận 32 map cỡ $16\times16$. Đầu ra là gì, và có bao nhiêu trọng số?
++ $8\times8\times32$, no weights ~ $8\times8\times32$, không có trọng số :: The layer only takes the maximum of each $2\times2$ block, so there's nothing to learn. ~ Lớp này chỉ lấy giá trị lớn nhất của mỗi khối $2\times2$ nên không có gì để học.
+- $8\times8\times16$, no weights ~ $8\times8\times16$, không có trọng số :: Pooling makes each map smaller, but the number of maps doesn't change. ~ Pooling làm mỗi map nhỏ lại nhưng không thay đổi số map.
+- $8\times8\times32$, 4 weights ~ $8\times8\times32$, 4 trọng số :: A maximum doesn't need any weights. ~ Lấy giá trị lớn nhất thì không cần trọng số nào.
 
 # c13-rnn
-? $h_t=x_t+0.9h_{t-1}$. How much of the first input is left after 20 more steps? ~ $h_t=x_t+0.9h_{t-1}$. Sau 20 bước nữa còn lại bao nhiêu của đầu vào đầu tiên?
-+ about 12% ~ khoảng 12% :: $0.9^{20}=0.12$. ~ = 
+? In $h_t=x_t+0.9h_{t-1}$, how much of the first input is left after 20 more steps? ~ Trong $h_t=x_t+0.9h_{t-1}$, sau 20 bước nữa còn lại bao nhiêu phần của đầu vào đầu tiên?
++ about 12% ~ khoảng 12% :: In each step it's multiplied by 0.9, so after 20 steps $0.9^{20}=0.12$ is left. ~ Ở mỗi bước nó được nhân với 0.9, nên sau 20 bước còn lại $0.9^{20}=0.12$.
 =! round(.9**20,2)==.12
-- 90% :: That's after one step. ~ Đó là sau một bước.
-- nothing at all ~ không còn gì :: Little, but not nothing. ~ Còn ít, nhưng không phải là không.
-? What does an RNN share across all time steps? ~ RNN dùng chung thứ gì ở mọi bước?
-+ the weights ~ các trọng số :: That's why it can read sentences of any length. ~ Vì vậy nó đọc được câu dài bất kỳ.
-- the hidden state ~ hidden state :: That one changes at every step. ~ Cái đó mỗi bước một khác.
-- the inputs ~ đầu vào :: Each step gets a new item. ~ Mỗi bước nhận một phần tử mới.
+- 90% :: This is what is left after a single step. ~ Đây là phần còn lại sau một bước.
+- nothing at all ~ không còn gì :: The value becomes small, but it never becomes exactly 0. ~ Giá trị này trở nên nhỏ nhưng không bao giờ đúng bằng 0.
+? What is the same in every time step of an RNN? ~ Trong RNN, cái gì giống nhau ở mọi bước thời gian?
++ the weights ~ các trọng số :: That's why an RNN can read sentences of any length. ~ Nhờ vậy RNN đọc được câu có độ dài bất kỳ.
+- the hidden state ~ hidden state :: The hidden state is calculated again in every step. ~ Hidden state được tính lại ở mỗi bước.
+- the inputs ~ đầu vào :: In each step, the network gets the next element of the sequence. ~ Ở mỗi bước, mạng nhận phần tử tiếp theo của chuỗi.
 
 # c13-when
-? A table with 800 rows and 12 columns, a yes/no target. What do you try first? ~ Một bảng 800 dòng, 12 cột, mục tiêu yes/no. Thử gì trước?
-+ logistic regression and a random forest ~ logistic regression và random forest :: Fast, strong on small tables, easy to explain. ~ Nhanh, mạnh với bảng nhỏ, dễ giải thích.
-- a network with five hidden layers ~ mạng năm layer ẩn :: Too many weights for 800 rows. ~ Quá nhiều trọng số cho 800 dòng.
-- a pretrained image network ~ mạng ảnh đã huấn luyện sẵn :: There are no pictures here. ~ Ở đây không có ảnh.
-? Which one is a **hyper**parameter? ~ Cái nào là **hyper**parameter?
-+ the learning rate ~ learning rate :: You choose it before training. ~ Bạn chọn trước khi huấn luyện.
-- the bias of a neuron ~ bias của một nơ-ron :: Learned, so it's a parameter. ~ Được học nên là parameter.
-- the numbers in a filter ~ các số trong filter :: Learned as well. ~ Cũng được học.
+? You have a table with 800 rows and 12 columns, and you want to predict yes or no. Which models do you try first? ~ Bạn có một bảng 800 dòng, 12 cột và muốn dự đoán có hoặc không. Nên thử mô hình nào trước?
++ logistic regression and a random forest ~ logistic regression và random forest :: These models are fast, they work well with small tables, and you can explain the results. ~ Các mô hình này nhanh, hoạt động tốt với bảng nhỏ, và giải thích được kết quả.
+- a network with five hidden layers ~ mạng năm layer ẩn :: A network like this has far too many weights for only 800 rows. ~ Một mạng như vậy có quá nhiều trọng số so với chỉ 800 dòng.
+- a pretrained image network ~ mạng ảnh đã huấn luyện sẵn :: The data are a table and not pictures, so this network doesn't help. ~ Dữ liệu là một bảng chứ không phải ảnh nên mạng này không giúp được.
+? Which of these is a **hyper**parameter? ~ Cái nào sau đây là một **hyper**parameter?
++ the learning rate ~ learning rate :: You choose the learning rate yourself, before the training begins. ~ Bạn tự chọn learning rate trước khi bắt đầu huấn luyện.
+- the bias of a neuron ~ bias của một nơ-ron :: The bias is learned during the training, so it's an ordinary parameter. ~ Bias được học trong lúc huấn luyện nên là parameter thông thường.
+- the numbers in a filter ~ các số trong filter :: These numbers are learned during the training as well. ~ Các số này cũng được học trong lúc huấn luyện.

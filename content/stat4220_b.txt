@@ -272,10 +272,10 @@ sm.stats.anova_lm(g, typ=1)
 ~ Trung bình thô của A là 15 còn B là 11.5, nên A có vẻ tốt hơn. Nhưng trong block mà hai treatment được so trực tiếp, A lại thấp hơn B.
 ?? Why must $\sum_jQ_j=0$?
 ~ Vì sao luôn có $\sum_jQ_j=0$?
-- Because $\sum\tau_j=0$ is an assumption about the truth. ~ Vì $\sum\tau_j=0$ là giả định về giá trị thật.
-+ All treatment totals add up to $\sum y$, and all block means, each used $k$ times, also add up to $\sum y$. ~ Tổng mọi treatment cộng lại là $\sum y$, và các trung bình block, mỗi cái dùng $k$ lần, cũng cộng lại là $\sum y$.
-- Because the design is balanced. ~ Vì thiết kế cân bằng.
-- It's only approximately 0. ~ Nó chỉ xấp xỉ 0.
+- We assume that $\sum\tau_j=0$ for the true effects. ~ Ta giả định $\sum\tau_j=0$ với các hiệu ứng thật.
++ The treatment totals add up to $\sum y$, and so do the block means if each one is used $k$ times. ~ Các tổng của treatment cộng lại bằng $\sum y$, và các trung bình block cũng vậy nếu mỗi cái được dùng $k$ lần.
+- The design is balanced, so it has to be 0. ~ Thiết kế cân bằng nên nó phải bằng 0.
+- It's only approximately 0. ~ Nó chỉ xấp xỉ bằng 0.
 ! Each block mean is subtracted once for every treatment in the block, so $k$ times, and $k\cdot\bar y_{\text{block}}$ is the block total. So the sum is $\sum y-\sum y=0$, whether the design is balanced or not.
 ~ Mỗi trung bình block bị trừ một lần cho mỗi treatment trong block, tức $k$ lần, và $k\cdot\bar y_{\text{block}}$ chính là tổng block. Vậy tổng là $\sum y-\sum y=0$, dù thiết kế có cân bằng hay không.
 
@@ -818,9 +818,9 @@ The most expensive mistake on a problem is choosing the wrong analysis at the st
 ~ $\operatorname{Var}=\sigma_\epsilon^2/r+\sigma_\eta^2/(rn)$. Số hạng thứ hai đều bằng $5/20$ ở cả hai kế hoạch. Chỉ số hạng đầu thay đổi: $2/4$ với 4 chậu và $2/10$ với 10 chậu.
 ?? “Six ovens bake at once. Each of 3 recipes is baked in 2 ovens, chosen at random. From every oven 4 cakes are measured.” Which analysis fits?
 ~ “Sáu lò nướng cùng lúc. Mỗi công thức trong 3 công thức được nướng ở 2 lò chọn ngẫu nhiên. Mỗi lò đo 4 bánh.” Phân tích nào phù hợp?
-- RCBD with ovens as blocks ~ RCBD với lò là block
-- Two-way layout: recipe and oven ~ Bố trí hai yếu tố: công thức và lò
-+ Subsampling: ovens are the units, cakes are repetitions ~ Subsampling: lò là đơn vị, bánh là lần đo lặp
-- One-way layout with $N=24$ ~ Bố trí một yếu tố với $N=24$
+- It's an RCBD with the ovens as blocks. ~ Đây là RCBD với các lò là block.
+- It's a two-way layout with recipe and oven. ~ Đây là bố trí hai yếu tố gồm công thức và lò.
++ It's subsampling: the ovens are the units, and the cakes are repeated measurements. ~ Đây là subsampling: các lò là đơn vị, còn các bánh là những lần đo lặp lại.
+- It's a one-way layout with $N=24$. ~ Đây là bố trí một yếu tố với $N=24$.
 ! Each oven is used for only **one** recipe, so the ovens are nested in the recipes. An oven isn't a block, because a block would contain all the recipes. Since the recipes were assigned to ovens, the test uses $3(2-1)=3$ residual df.
 ~ Mỗi lò chỉ nướng **một** công thức, nên lò nằm lồng (nested) trong công thức. Lò không phải là block, vì block phải chứa đủ các công thức. Công thức được gán cho lò, nên kiểm định dùng $3(2-1)=3$ df của phần dư.

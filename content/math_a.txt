@@ -414,7 +414,7 @@ $$\dim W+\dim W^\perp=n$$
 ~ Mọi $\mathbf w\in W$ đều vuông góc với hai dòng $(1,1,-1,0)$ và $(0,1,0,1)$, nên hai dòng này là một cơ sở của $W^\perp$. Kiểm tra lại: $2+2=4$.
 ?? A classmate says: “Four vectors in $\mathbb R^3$ always span $\mathbb R^3$, because four is more than three.” What is wrong with this?
 ~ Một bạn nói: “Bốn vector trong $\mathbb R^3$ luôn span $\mathbb R^3$, vì bốn nhiều hơn ba.” Câu này sai ở đâu?
-- Nothing, the statement is true. ~ Không sai, câu này đúng.
+- Nothing is wrong, the statement is true. ~ Không sai chỗ nào, câu này đúng.
 - Four vectors can never span $\mathbb R^3$. ~ Bốn vector không bao giờ span được $\mathbb R^3$.
 + They are certainly dependent, but they may all lie in one plane. ~ Chúng chắc chắn phụ thuộc, nhưng có thể cùng nằm trên một mặt phẳng.
 - They span $\mathbb R^3$ only if they are independent. ~ Chúng chỉ span $\mathbb R^3$ khi độc lập.
@@ -760,7 +760,7 @@ $$\left[\begin{array}{cc|cc}1&2&1&0\\2&4&0&1\end{array}\right]\to\left[\begin{ar
 - $3I-A$
 + $\tfrac12(3I-A)$
 - $\tfrac12(A-3I)$
-- It can't be known without the entries of $A$. ~ Không biết được nếu không có các phần tử của $A$.
+- You can't know this without the entries of $A$. ~ Không thể biết được nếu không có các phần tử của $A$.
 ! Isolate $2I$: $3A-A^2=2I$, so $A\cdot\tfrac12(3I-A)=I$. The matrix that gives $I$ when multiplied by $A$ is the inverse of $A$.
 ~ Tách riêng $2I$: $3A-A^2=2I$, nên $A\cdot\tfrac12(3I-A)=I$. Ma trận nào nhân với $A$ ra $I$ thì chính là nghịch đảo của $A$.
 ?? $X$ is $6\times3$ with columns $\one,\mathbf u,\mathbf v$, where $\sum u_i=0$, $\sum v_i=0$, $\sum u_iv_i=0$, $\sum u_i^2=4$, $\sum v_i^2=12$. Find the diagonal of $(X^TX)^{-1}$.

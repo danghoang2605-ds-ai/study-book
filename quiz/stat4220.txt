@@ -1,541 +1,541 @@
 # s1-model
-? Which model is **linear** in the sense of this course? ~ Mô hình nào **tuyến tính** theo nghĩa của môn này?
-+ $y=\beta_0+\beta_1\ln x+\varepsilon$ :: The $\beta$'s are only multiplied and added. $\ln x$ is a known number. ~ Các $\beta$ chỉ được nhân và cộng. $\ln x$ là một số đã biết.
-- $y=\beta_0+x^{\beta_1}+\varepsilon$ :: $\beta_1$ stands in the exponent. ~ $\beta_1$ nằm ở số mũ.
-- $y=\beta_0+\beta_1\beta_2x+\varepsilon$ :: A product of two parameters isn't linear. ~ Tích của hai tham số thì không tuyến tính.
-? What is different if you repeat the whole experiment? ~ Nếu lặp lại cả thí nghiệm thì cái gì khác đi?
-+ $\hat\beta_1$, but not $\beta_1$ ~ $\hat\beta_1$, nhưng không phải $\beta_1$ :: The estimate is computed from new noise. The truth stays. ~ Ước lượng được tính từ nhiễu mới. Sự thật giữ nguyên.
-- $\beta_1$, but not $\hat\beta_1$ ~ $\beta_1$, nhưng không phải $\hat\beta_1$ :: It's the other way round. The hat means: from data. ~ Ngược lại mới đúng. Dấu mũ nghĩa là: từ dữ liệu.
-- neither of the two ~ không cái nào :: New data give new $y$, so a new $\hat\beta_1$. ~ Dữ liệu mới cho $y$ mới, nên $\hat\beta_1$ mới.
+? Which of these models is **linear** in the sense of this course? ~ Mô hình nào sau đây là **tuyến tính** theo nghĩa của môn này?
++ $y=\beta_0+\beta_1\ln x+\varepsilon$ :: The parameters $\beta_0$ and $\beta_1$ are only multiplied by known numbers and added, and $\ln x$ is a known number. ~ Các tham số $\beta_0$, $\beta_1$ chỉ được nhân với số đã biết rồi cộng lại, và $\ln x$ là một số đã biết.
+- $y=\beta_0+x^{\beta_1}+\varepsilon$ :: This isn't linear, because $\beta_1$ is in the exponent. ~ Mô hình này không tuyến tính vì $\beta_1$ nằm ở số mũ.
+- $y=\beta_0+\beta_1\beta_2x+\varepsilon$ :: The product $\beta_1\beta_2$ of two parameters isn't linear in the parameters. ~ Tích $\beta_1\beta_2$ của hai tham số thì không tuyến tính theo các tham số.
+? You repeat the whole experiment. Which of the two values will be different? ~ Bạn lặp lại toàn bộ thí nghiệm. Giá trị nào trong hai giá trị sẽ khác đi?
++ $\hat\beta_1$, but not $\beta_1$ ~ $\hat\beta_1$, nhưng không phải $\beta_1$ :: The estimate is calculated from the data, and the new experiment has different noise. The true value $\beta_1$ doesn't change. ~ Ước lượng được tính từ dữ liệu, mà thí nghiệm mới có nhiễu khác. Còn giá trị thật $\beta_1$ thì không đổi.
+- $\beta_1$, but not $\hat\beta_1$ ~ $\beta_1$, nhưng không phải $\hat\beta_1$ :: It's the other way round. The hat shows that a value was calculated from the data. ~ Ngược lại mới đúng. Dấu mũ cho biết giá trị đó được tính từ dữ liệu.
+- neither of the two ~ không cái nào :: New data have different values of $y$, so $\hat\beta_1$ changes as well. ~ Dữ liệu mới có các giá trị $y$ khác, nên $\hat\beta_1$ cũng thay đổi.
 
 # reg-ls
-? $S_{xx}=20$, $S_{xy}=30$, $\bar x=4$, $\bar y=10$. The fitted line is ~ $S_{xx}=20$, $S_{xy}=30$, $\bar x=4$, $\bar y=10$. Đường khớp là
-+ $\hat y=4+1.5x$ :: $\hat\beta_1=\frac{30}{20}$ and $\hat\beta_0=10-1.5\cdot4$. ~ $\hat\beta_1=\frac{30}{20}$ và $\hat\beta_0=10-1.5\cdot4$.
-- $\hat y=10+1.5x$ :: 10 is the height at $\bar x=4$, not at $x=0$. ~ 10 là độ cao tại $\bar x=4$, không phải tại $x=0$.
-- $\hat y=4+0.67x$ :: The fraction is upside down: $S_{xy}$ goes on top. ~ Phân số bị ngược: $S_{xy}$ phải ở trên.
+? You have $S_{xx}=20$, $S_{xy}=30$, $\bar x=4$ and $\bar y=10$. What is the fitted line? ~ Bạn có $S_{xx}=20$, $S_{xy}=30$, $\bar x=4$ và $\bar y=10$. Đường hồi quy là gì?
++ $\hat y=4+1.5x$ :: The slope is $\hat\beta_1=\frac{30}{20}=1.5$, and the intercept is $\hat\beta_0=10-1.5\cdot4=4$. ~ Độ dốc là $\hat\beta_1=\frac{30}{20}=1.5$, và hệ số chặn là $\hat\beta_0=10-1.5\cdot4=4$.
+- $\hat y=10+1.5x$ :: 10 is the height of the line at $\bar x=4$. The intercept is its height at $x=0$. ~ 10 là độ cao của đường tại $\bar x=4$. Hệ số chặn là độ cao tại $x=0$.
+- $\hat y=4+0.67x$ :: This is $S_{xx}/S_{xy}$. For the slope, $S_{xy}$ has to be in the numerator. ~ Đây là $S_{xx}/S_{xy}$. Với độ dốc, $S_{xy}$ phải nằm ở tử số.
 =! 30/20==1.5 and 10-1.5*4==4
-? A point lies exactly at $\bar x$ but far above the line. You move it even higher. The **slope** ~ Một điểm nằm đúng tại $\bar x$ nhưng xa phía trên đường thẳng. Bạn kéo nó lên cao nữa. **Độ dốc**
-+ doesn't change ~ không đổi :: Its weight in $S_{xy}$ is $x_i-\bar x=0$. Only the height of the line moves. ~ Trọng số của nó trong $S_{xy}$ là $x_i-\bar x=0$. Chỉ độ cao của đường thay đổi.
-- becomes steeper ~ dốc hơn :: Only points away from $\bar x$ can turn the line. ~ Chỉ các điểm xa $\bar x$ mới xoay được đường.
-- becomes flatter ~ phẳng hơn :: A pull in the middle lifts the line, it doesn't turn it. ~ Kéo ở giữa thì nâng đường lên chứ không xoay nó.
+? A point lies exactly at $\bar x$, far above the line. You move it even higher. What happens to the **slope**? ~ Một điểm nằm đúng tại $\bar x$ và ở xa phía trên đường thẳng. Bạn kéo nó lên cao hơn nữa. **Độ dốc** thay đổi thế nào?
++ It doesn't change ~ Nó không đổi :: In $S_{xy}$ this point is multiplied by $x_i-\bar x=0$, so it has no influence on the slope. Only the height of the line changes. ~ Trong $S_{xy}$, điểm này được nhân với $x_i-\bar x=0$ nên không ảnh hưởng tới độ dốc. Chỉ độ cao của đường thay đổi.
+- It becomes steeper ~ Đường dốc hơn :: Only points whose $x$ is different from $\bar x$ can change the slope. ~ Chỉ những điểm có $x$ khác $\bar x$ mới làm thay đổi được độ dốc.
+- It becomes flatter ~ Đường thoải hơn :: A point in the middle moves the whole line up, but it doesn't change the slope. ~ Điểm nằm ở giữa làm cả đường dịch lên, nhưng không làm đổi độ dốc.
 
 # st-df
-? 20 observations, a model with an intercept and 4 predictors. The residual df are ~ 20 quan sát, mô hình có hệ số chặn và 4 biến. Bậc tự do phần dư là
-+ $15$ :: $20-4-1$. The intercept costs one, too. ~ $20-4-1$. Hệ số chặn cũng tốn một.
-- $16$ :: The intercept was forgotten. ~ Đã quên hệ số chặn.
-- $19$ :: That's the total df. ~ Đó là df tổng.
+? You have 20 observations and a model with an intercept and 4 predictors. How many residual df are there? ~ Bạn có 20 quan sát và một mô hình có hệ số chặn cùng 4 biến. Có bao nhiêu bậc tự do phần dư?
++ $15$ :: The df are $20-4-1=15$, because the intercept is also a parameter. ~ Bậc tự do là $20-4-1=15$, vì hệ số chặn cũng là một tham số.
+- $16$ :: Here the intercept wasn't counted. It uses one degree of freedom too. ~ Ở đây chưa tính hệ số chặn. Nó cũng dùng mất một bậc tự do.
+- $19$ :: 19 is the total df. The df of the 4 predictors still have to be subtracted. ~ 19 là df tổng. Vẫn phải trừ thêm df của 4 biến.
 =! 20-4-1==15
-? Why do we divide by $N-1$ and not by $N$ for a variance? ~ Vì sao chia cho $N-1$ mà không chia cho $N$ khi tính phương sai?
-+ $\bar y$ was chosen to be close to these data ~ $\bar y$ được chọn để gần chính dữ liệu này :: So the squared distances are a little too small. Dividing by less repairs that. ~ Nên tổng bình phương khoảng cách hơi nhỏ. Chia cho số nhỏ hơn sẽ sửa điều đó.
-- One observation is always lost ~ Luôn mất đi một quan sát :: No value is thrown away. One **freedom** is used up. ~ Không giá trị nào bị bỏ. Chỉ một **bậc tự do** bị dùng hết.
-- It makes the numbers easier ~ Nó làm phép tính dễ hơn :: It's about bias, not about comfort. ~ Đó là chuyện độ chệch, không phải sự tiện lợi.
+? To calculate a variance, why do we divide by $N-1$ and not by $N$? ~ Khi tính phương sai, vì sao ta chia cho $N-1$ chứ không chia cho $N$?
++ $\bar y$ was calculated from the same data ~ $\bar y$ được tính từ chính dữ liệu này :: That's why the sum of the squared distances is a little too small. Dividing by $N-1$ instead of $N$ corrects this. ~ Vì vậy tổng bình phương khoảng cách hơi nhỏ. Chia cho $N-1$ thay vì $N$ sẽ bù lại điều đó.
+- One observation is always lost ~ Luôn mất đi một quan sát :: All observations are used. What is lost is one **degree of freedom**, because $\bar y$ is calculated from the same data. ~ Mọi quan sát đều được dùng. Cái mất đi là một **bậc tự do**, vì $\bar y$ được tính từ chính dữ liệu đó.
+- It makes the numbers easier ~ Nó làm phép tính dễ hơn :: The calculation isn't easier with $N-1$. We do it because the estimate would be biased otherwise. ~ Chia cho $N-1$ không làm phép tính dễ hơn. Ta làm vậy vì nếu không thì ước lượng sẽ bị chệch.
 
 # reg-se
-? You want to halve $\operatorname{se}(\hat\beta_1)$ without changing the $x$ range. You need about ~ Muốn giảm $\operatorname{se}(\hat\beta_1)$ còn một nửa mà không đổi khoảng của $x$. Bạn cần khoảng
-+ 4 times as many points ~ số điểm gấp 4 lần :: The se contains $\sqrt{S_{xx}}$, and $S_{xx}$ grows like $n$. ~ se chứa $\sqrt{S_{xx}}$, mà $S_{xx}$ tăng theo $n$.
-- twice as many points ~ số điểm gấp đôi :: That gives only a factor $\sqrt2$. ~ Chỉ được hệ số $\sqrt2$.
-- half as many points ~ số điểm bằng một nửa :: Fewer points make the slope shakier. ~ Ít điểm hơn thì độ dốc càng lung lay.
+? You want $\operatorname{se}(\hat\beta_1)$ to be half as large, but the range of $x$ should stay the same. About how many points do you need? ~ Bạn muốn $\operatorname{se}(\hat\beta_1)$ giảm còn một nửa nhưng giữ nguyên khoảng của $x$. Cần khoảng bao nhiêu điểm?
++ 4 times as many points ~ số điểm gấp 4 lần :: The standard error is $\sigma/\sqrt{S_{xx}}$, and $S_{xx}$ increases in proportion to $n$. So with 4 times as many points, it's halved. ~ Sai số chuẩn là $\sigma/\sqrt{S_{xx}}$, mà $S_{xx}$ tăng tỉ lệ với $n$. Vì vậy số điểm gấp 4 thì nó giảm còn một nửa.
+- twice as many points ~ số điểm gấp đôi :: Twice as many points only reduce the standard error by the factor $\sqrt2$. ~ Gấp đôi số điểm chỉ làm sai số chuẩn giảm $\sqrt2$ lần.
+- half as many points ~ số điểm bằng một nửa :: With fewer points, the standard error of the slope gets larger. ~ Có ít điểm hơn thì sai số chuẩn của độ dốc lớn hơn.
 ? Which change does **not** reduce the standard error of the slope? ~ Thay đổi nào **không** làm giảm sai số chuẩn của độ dốc?
-+ shifting all $x$ values by 100 ~ dời mọi giá trị $x$ đi 100 :: $S_{xx}$ uses distances from $\bar x$, and they stay the same. ~ $S_{xx}$ dùng khoảng cách tới $\bar x$, và chúng không đổi.
-- measuring $y$ more precisely ~ đo $y$ chính xác hơn :: A smaller $\sigma$ goes directly into the se. ~ $\sigma$ nhỏ hơn đi thẳng vào se.
-- spreading the $x$ values farther ~ trải các giá trị $x$ rộng hơn :: That makes $S_{xx}$ larger. ~ Điều đó làm $S_{xx}$ lớn hơn.
++ shifting all $x$ values by 100 ~ dời mọi giá trị $x$ đi 100 :: $S_{xx}$ only depends on the distances from $\bar x$, and these don't change when all $x$ values are shifted. ~ $S_{xx}$ chỉ phụ thuộc vào khoảng cách tới $\bar x$, mà khi dời mọi giá trị $x$ thì các khoảng cách này không đổi.
+- measuring $y$ more precisely ~ đo $y$ chính xác hơn :: This does help, because the standard error is proportional to $\sigma$. ~ Cách này có tác dụng, vì sai số chuẩn tỉ lệ với $\sigma$.
+- spreading the $x$ values farther ~ trải các giá trị $x$ rộng hơn :: This does help, because it makes $S_{xx}$ larger, and $S_{xx}$ is in the denominator. ~ Cách này có tác dụng, vì nó làm $S_{xx}$ lớn hơn, mà $S_{xx}$ nằm ở mẫu số.
 
 # reg-t
-? $\hat\beta_1=1.2$, se $=0.4$, 30 df. The best conclusion is ~ $\hat\beta_1=1.2$, se $=0.4$, 30 df. Kết luận đúng nhất là
-+ $t=3$, luck is a poor explanation ~ $t=3$, may rủi khó giải thích được :: Three standard errors from 0, far beyond about 2. ~ Cách 0 ba sai số chuẩn, vượt xa mốc khoảng 2.
-- $t=0.48$, nothing was found ~ $t=0.48$, không tìm thấy gì :: Divide, don't multiply: $1.2/0.4$. ~ Phải chia, không nhân: $1.2/0.4$.
-- $t=3$, so $\beta_1=1.2$ exactly ~ $t=3$, nên $\beta_1$ đúng bằng $1.2$ :: The interval is about $1.2\pm0.8$. ~ Khoảng tin cậy là khoảng $1.2\pm0.8$.
+? In a regression, $\hat\beta_1=1.2$ with standard error $0.4$ and 30 df. What do you conclude? ~ Trong một hồi quy, $\hat\beta_1=1.2$ với sai số chuẩn $0.4$ và 30 df. Bạn kết luận gì?
++ $t=3$, so the slope is significant ~ $t=3$, nên độ dốc có ý nghĩa thống kê :: The estimate is 3 standard errors away from 0. This is clearly more than the critical value, which is about 2. ~ Ước lượng cách 0 tới 3 sai số chuẩn. Con số này lớn hơn hẳn giá trị tới hạn, vào khoảng 2.
+- $t=0.48$, so it isn't significant ~ $t=0.48$, nên không có ý nghĩa thống kê :: You have to divide the estimate by its standard error, $1.2/0.4$, and not multiply them. ~ Phải lấy ước lượng chia cho sai số chuẩn, $1.2/0.4$, chứ không phải nhân.
+- $t=3$, so $\beta_1=1.2$ exactly ~ $t=3$, nên $\beta_1$ đúng bằng $1.2$ :: We never know the exact value. The 95% interval is about $1.2\pm0.8$. ~ Ta không bao giờ biết giá trị chính xác. Khoảng tin cậy 95% là khoảng $1.2\pm0.8$.
 =! abs(1.2/.4-3)<1e-9
-? A 95% interval for $\beta_1$ is $(-0.3,\ 2.1)$. The p-value of the test $\beta_1=0$ is ~ Khoảng 95% cho $\beta_1$ là $(-0.3,\ 2.1)$. p-value của kiểm định $\beta_1=0$ là
-+ larger than 0.05 ~ lớn hơn 0.05 :: 0 lies inside, so 0 is still believable. ~ 0 nằm bên trong nên 0 vẫn còn đáng tin.
-- smaller than 0.05 ~ nhỏ hơn 0.05 :: Then 0 would lie outside. ~ Khi đó 0 phải nằm bên ngoài.
-- exactly 0.95 ~ đúng 0.95 :: 95% belongs to the method, it isn't the p-value. ~ 95% thuộc về phương pháp, không phải p-value.
-? $p=0.03$. Which sentence is correct? ~ $p=0.03$. Câu nào đúng?
-+ If $H_0$ were true, such data would be rare (3%) ~ Nếu $H_0$ đúng thì dữ liệu như vậy hiếm gặp (3%) :: The probability is computed **under** $H_0$. ~ Xác suất được tính **với giả thiết** $H_0$.
-- $H_0$ is true with probability 3% ~ $H_0$ đúng với xác suất 3% :: The test never gives a probability of $H_0$. ~ Kiểm định không bao giờ cho xác suất của $H_0$.
-- The effect is large ~ Hiệu ứng lớn :: A tiny effect can have a small $p$ if $n$ is huge. ~ Hiệu ứng rất nhỏ vẫn có $p$ nhỏ nếu $n$ rất lớn.
+? The 95% confidence interval for $\beta_1$ is $(-0.3,\ 2.1)$. What do you know about the p-value for $\beta_1=0$? ~ Khoảng tin cậy 95% cho $\beta_1$ là $(-0.3,\ 2.1)$. Bạn biết gì về p-value của $\beta_1=0$?
++ It's larger than 0.05 ~ Nó lớn hơn 0.05 :: The value 0 lies inside the interval, so the test at the 5% level doesn't reject $\beta_1=0$. ~ Giá trị 0 nằm trong khoảng, nên kiểm định ở mức 5% không bác bỏ $\beta_1=0$.
+- It's smaller than 0.05 ~ Nó nhỏ hơn 0.05 :: In this case, 0 would have to lie outside the interval. ~ Trong trường hợp này, 0 phải nằm ngoài khoảng.
+- It's exactly 0.95 ~ Nó đúng bằng 0.95 :: 95% is the confidence level of the method. It isn't the p-value. ~ 95% là độ tin cậy của phương pháp, không phải p-value.
+? A test gives $p=0.03$. Which sentence is correct? ~ Một kiểm định cho $p=0.03$. Câu nào đúng?
++ If $H_0$ were true, data like these would be rare (3%) ~ Nếu $H_0$ đúng thì dữ liệu như thế này rất hiếm gặp (3%) :: The p-value is always calculated **under the assumption** that $H_0$ is true. ~ p-value luôn được tính **với giả định** rằng $H_0$ đúng.
+- $H_0$ is true with probability 3% ~ $H_0$ đúng với xác suất 3% :: A test never tells you how likely $H_0$ itself is. ~ Kiểm định không bao giờ cho biết bản thân $H_0$ có khả năng đúng bao nhiêu.
+- The effect is large ~ Hiệu ứng lớn :: Even a very small effect can give a small $p$ if $n$ is large enough. ~ Ngay cả hiệu ứng rất nhỏ cũng có thể cho $p$ nhỏ nếu $n$ đủ lớn.
 
 # reg-anova
-? SST $=80$, SSE $=20$, $p=3$, $N=24$. What is $F$? ~ SST $=80$, SSE $=20$, $p=3$, $N=24$. $F$ bằng bao nhiêu?
-+ $20$ :: MSR $=60/3$, MSE $=20/20=1$. ~ MSR $=60/3$, MSE $=20/20=1$.
-- $3$ :: That is $60/20$ without dividing by the df. ~ Đó là $60/20$ mà chưa chia cho df.
-- $26.7$ :: The top must be SSR $=60$, not SST $=80$. ~ Tử số phải là SSR $=60$, không phải SST $=80$.
+? A regression has SST $=80$, SSE $=20$, $p=3$ and $N=24$. What is $F$? ~ Một hồi quy có SST $=80$, SSE $=20$, $p=3$ và $N=24$. $F$ bằng bao nhiêu?
++ $20$ :: The mean squares are MSR $=60/3=20$ and MSE $=20/20=1$, so $F=20$. ~ Các trung bình bình phương là MSR $=60/3=20$ và MSE $=20/20=1$, nên $F=20$.
+- $3$ :: This is $60/20$. Both sums of squares have to be divided by their df first. ~ Đây là $60/20$. Trước đó phải chia mỗi tổng bình phương cho df của nó.
+- $26.7$ :: The numerator has to be calculated from SSR $=60$, not from SST $=80$. ~ Tử số phải tính từ SSR $=60$, không phải từ SST $=80$.
 =! (60/3)/(20/20)==20 and round(80/3,1)==26.7
-? You add a column of random numbers to a regression. What happens to $R^2$? ~ Bạn thêm một cột số ngẫu nhiên vào hồi quy. $R^2$ sẽ thế nào?
-+ It rises a little or stays the same ~ Tăng một chút hoặc giữ nguyên :: The sheet gets one more direction, so the distance to $\mathbf y$ can't grow. ~ Tấm phẳng có thêm một hướng nên khoảng cách tới $\mathbf y$ không thể tăng.
-- It falls, because the column is useless ~ Giảm, vì cột đó vô dụng :: $R^2$ can't fall. The **adjusted** $R^2$ can. ~ $R^2$ không thể giảm. $R^2$ **hiệu chỉnh** thì có thể.
-- It becomes 0 ~ Thành 0 :: The other predictors still explain their part. ~ Các biến khác vẫn giải thích phần của chúng.
+? You add a column of random numbers to a regression. What happens to $R^2$? ~ Bạn thêm một cột số ngẫu nhiên vào hồi quy. $R^2$ thay đổi thế nào?
++ It rises a little or stays the same ~ Tăng một chút hoặc giữ nguyên :: With one more column, least squares has more possible combinations to choose from. So the distance to $\mathbf y$ can't become larger. ~ Có thêm một cột thì bình phương tối thiểu có nhiều tổ hợp để chọn hơn. Vì vậy khoảng cách tới $\mathbf y$ không thể tăng.
+- It falls, because the column is useless ~ Giảm, vì cột đó vô dụng :: $R^2$ never decreases when you add a column. Only the **adjusted** $R^2$ can decrease. ~ $R^2$ không bao giờ giảm khi thêm cột. Chỉ $R^2$ **hiệu chỉnh** mới có thể giảm.
+- It becomes 0 ~ Thành 0 :: The other predictors are still in the model and explain as much as before. ~ Các biến khác vẫn còn trong mô hình và vẫn giải thích được như trước.
 
 # reg-read
-? An R row shows Estimate 2.50 and t value 4.00. What is the standard error? ~ Một dòng trong R cho Estimate 2.50 và t value 4.00. Sai số chuẩn là bao nhiêu?
-+ $0.625$ :: $t=\text{estimate}/\text{se}$, so se $=2.5/4$. ~ $t=\text{ước lượng}/\text{se}$ nên se $=2.5/4$.
-- $10$ :: That multiplies. ~ Đó là phép nhân.
-- $1.6$ :: That is $4/2.5$, upside down. ~ Đó là $4/2.5$, bị ngược.
+? In the output of R, one row has the estimate 2.50 and the t value 4.00. What is the standard error? ~ Trong kết quả của R, một dòng có Estimate là 2.50 và t value là 4.00. Sai số chuẩn bằng bao nhiêu?
++ $0.625$ :: Since $t=\text{estimate}/\text{se}$, the standard error is $2.5/4=0.625$. ~ Vì $t=\text{ước lượng}/\text{se}$ nên sai số chuẩn là $2.5/4=0.625$.
+- $10$ :: Here the two numbers were multiplied. You have to divide them. ~ Ở đây hai số bị nhân với nhau. Phải chia mới đúng.
+- $1.6$ :: This is $4/2.5$. The numerator and the denominator were swapped. ~ Đây là $4/2.5$. Tử số và mẫu số bị đổi chỗ.
 =! 2.5/4==.625
-? “Residual standard error: 3 on 25 degrees of freedom.” What is SSE? ~ “Residual standard error: 3 on 25 degrees of freedom.” SSE bằng bao nhiêu?
-+ $225$ :: $\hat\sigma^2\cdot\text{df}=9\cdot25$. ~ $\hat\sigma^2\cdot\text{df}=9\cdot25$.
-- $75$ :: Square the 3 first. ~ Phải bình phương số 3 trước.
-- $9$ :: That's MSE. SSE is MSE times the df. ~ Đó là MSE. SSE bằng MSE nhân df.
+? R prints “Residual standard error: 3 on 25 degrees of freedom.” What is SSE? ~ R in ra “Residual standard error: 3 on 25 degrees of freedom.” SSE bằng bao nhiêu?
++ $225$ :: SSE is $\hat\sigma^2\cdot\text{df}=9\cdot25=225$. ~ SSE bằng $\hat\sigma^2\cdot\text{df}=9\cdot25=225$.
+- $75$ :: The residual standard error 3 has to be squared before you multiply by 25. ~ Phải bình phương residual standard error 3 trước khi nhân với 25.
+- $9$ :: 9 is the MSE. To get SSE, multiply it by the df. ~ 9 là MSE. Muốn có SSE thì nhân nó với df.
 =! 9*25==225
-? In a model with 5 predictors, $F$ is significant but no single $t$ is. A likely reason is ~ Trong mô hình 5 biến, $F$ có ý nghĩa nhưng không $t$ nào có. Lý do thường gặp là
-+ predictors that carry the same information ~ các biến mang cùng thông tin :: Together they explain a lot, but each one can be replaced by the others. ~ Cùng nhau thì giải thích nhiều, nhưng mỗi biến có thể được các biến khác thay thế.
-- a mistake in the software ~ phần mềm bị lỗi :: The two tests ask different questions. ~ Hai kiểm định hỏi hai câu khác nhau.
-- too many observations ~ quá nhiều quan sát :: More data make single $t$ values larger. ~ Nhiều dữ liệu hơn làm các $t$ riêng lẻ lớn hơn.
+? In a model with 5 predictors, $F$ is significant, but none of the $t$ tests is. What is a likely reason? ~ Trong một mô hình 5 biến, $F$ có ý nghĩa nhưng không kiểm định $t$ nào có ý nghĩa. Lý do thường gặp là gì?
++ The predictors contain similar information ~ Các biến chứa thông tin giống nhau :: Together the predictors explain a lot. But each one can be replaced by the others, so none of them is significant on its own. ~ Cùng nhau các biến giải thích được nhiều. Nhưng mỗi biến đều có thể được các biến khác thay thế, nên riêng từng biến thì không có ý nghĩa.
+- There's a mistake in the software ~ Phần mềm bị lỗi :: The result isn't a contradiction, because the two tests answer different questions. ~ Kết quả này không mâu thuẫn, vì hai kiểm định trả lời hai câu hỏi khác nhau.
+- There are too many observations ~ Có quá nhiều quan sát :: With more data, the single $t$ values usually get larger, not smaller. ~ Khi có nhiều dữ liệu hơn, các giá trị $t$ riêng lẻ thường lớn lên chứ không nhỏ đi.
 
 # reg-pi
-? Which interval is wider at the same $x_0$? ~ Tại cùng $x_0$, khoảng nào rộng hơn?
-+ the interval for one new observation ~ khoảng cho một quan sát mới :: The noise of that single case comes on top: the extra 1 under the root. ~ Nhiễu của riêng trường hợp đó cộng thêm vào: số 1 thêm dưới căn.
-- the interval for the mean ~ khoảng cho trung bình :: A mean is easier to pin down than one case. ~ Trung bình dễ xác định hơn một trường hợp.
-- they are the same with large $n$ ~ bằng nhau khi $n$ lớn :: With large $n$ they differ even more: one shrinks to 0, the other doesn't. ~ Với $n$ lớn chúng càng khác nhau: một cái co về 0, cái kia thì không.
-? The data have $x$ between 1 and 5. You predict at $x=12$. What is the main danger? ~ Dữ liệu có $x$ từ 1 tới 5. Bạn dự đoán tại $x=12$. Nguy hiểm chính là gì?
-+ The line may not hold there at all ~ Đường thẳng có thể không còn đúng ở đó :: The interval gets wider, but it still **assumes** a straight line. ~ Khoảng rộng ra, nhưng vẫn **giả định** đường thẳng.
-- The formula can't be computed ~ Không tính được công thức :: It can. That's why the mistake is so easy. ~ Tính được. Vì thế mới dễ mắc lỗi.
-- $\hat\sigma$ becomes 0 ~ $\hat\sigma$ thành 0 :: $\hat\sigma$ comes from the data and doesn't depend on $x_0$. ~ $\hat\sigma$ đến từ dữ liệu, không phụ thuộc $x_0$.
+? You calculate both intervals at the same $x_0$. Which one is wider? ~ Bạn tính cả hai khoảng tại cùng $x_0$. Khoảng nào rộng hơn?
++ the interval for one new observation ~ khoảng cho một quan sát mới :: The random deviation of the single observation is added. This is the additional 1 under the square root. ~ Phải cộng thêm độ lệch ngẫu nhiên của riêng quan sát đó. Đây chính là số 1 thêm vào dưới dấu căn.
+- the interval for the mean ~ khoảng cho trung bình :: A mean can be estimated more precisely than the value of a single observation. ~ Trung bình ước lượng được chính xác hơn giá trị của một quan sát riêng lẻ.
+- they are the same with large $n$ ~ bằng nhau khi $n$ lớn :: For large $n$ the difference is even clearer. The interval for the mean shrinks to 0, but the other one doesn't. ~ Với $n$ lớn, chênh lệch càng rõ hơn. Khoảng cho trung bình co về 0, còn khoảng kia thì không.
+? In your data, $x$ lies between 1 and 5. You use the line for a prediction at $x=12$. What is the main problem? ~ Trong dữ liệu, $x$ nằm giữa 1 và 5. Bạn dùng đường thẳng để dự đoán tại $x=12$. Vấn đề chính là gì?
++ The relation may not be linear there ~ Ở đó quan hệ có thể không còn tuyến tính :: The interval does get wider, but the formula still **assumes** that the line is correct at $x=12$. ~ Khoảng có rộng ra, nhưng công thức vẫn **giả định** rằng đường thẳng còn đúng tại $x=12$.
+- The formula can't be computed ~ Không tính được công thức :: You can calculate it without any problem. That's why this mistake is easy to make. ~ Vẫn tính được bình thường. Chính vì vậy rất dễ mắc lỗi này.
+- $\hat\sigma$ becomes 0 ~ $\hat\sigma$ thành 0 :: $\hat\sigma$ is calculated from the data and doesn't depend on $x_0$. ~ $\hat\sigma$ được tính từ dữ liệu và không phụ thuộc vào $x_0$.
 
 # reg-resid
-? The residual plot opens like a funnel to the right. What do you try first? ~ Đồ thị phần dư loe ra như cái phễu về bên phải. Thử gì trước?
-+ analyze $\log y$ ~ phân tích $\log y$ :: The spread grows with the mean. The logarithm makes it even. ~ Độ phân tán tăng theo trung bình. Logarit làm nó đều lại.
-- add $x^2$ ~ thêm $x^2$ :: That's the answer to a **curve**. ~ Đó là cách chữa **đường cong**.
-- delete the largest values ~ xóa các giá trị lớn nhất :: They aren't mistakes, they show how the noise behaves. ~ Chúng không phải lỗi, chúng cho thấy nhiễu hoạt động ra sao.
-? The residuals form a U. What does that mean? ~ Phần dư tạo thành hình chữ U. Nghĩa là gì?
-+ The model misses a bend ~ Mô hình bỏ sót một chỗ cong :: Too low in the middle, too high at the ends: add $x^2$. ~ Giữa thì thấp, hai đầu thì cao: thêm $x^2$.
-- The variance isn't constant ~ Phương sai không đều :: That would be a funnel. ~ Đó là hình phễu.
-- The errors aren't normal ~ Sai số không chuẩn :: A normal quantile plot shows that. Here the **shape** is wrong. ~ Đồ thị phân vị chuẩn cho thấy điều đó. Ở đây **dạng** mô hình sai.
+? In the residual plot, the points have the shape of a funnel that opens to the right. What do you try first? ~ Trên đồ thị phần dư, các điểm có hình cái phễu mở về bên phải. Nên thử gì trước?
++ Analyze $\log y$ ~ Phân tích $\log y$ :: The spread of the residuals increases with the mean. The logarithm often makes it constant. ~ Độ phân tán của phần dư tăng theo trung bình. Lấy logarit thường làm cho nó đều lại.
+- Add $x^2$ to the model ~ Thêm $x^2$ vào mô hình :: You would add $x^2$ if the residuals showed a **curve**. ~ Chỉ thêm $x^2$ khi phần dư có dạng **đường cong**.
+- Delete the largest values ~ Xóa các giá trị lớn nhất :: The large values aren't mistakes. They show that the variance isn't constant. ~ Các giá trị lớn không phải là lỗi. Chúng cho thấy phương sai không đều.
+? The residuals have the shape of a U. What does this mean? ~ Các phần dư có hình chữ U. Điều này nghĩa là gì?
++ The model doesn't describe a curve in the data ~ Mô hình chưa mô tả được đường cong trong dữ liệu :: The points lie below the line in the middle and above it at both ends. Adding $x^2$ to the model usually helps. ~ Các điểm nằm dưới đường ở đoạn giữa và nằm trên đường ở hai đầu. Thêm $x^2$ vào mô hình thường có tác dụng.
+- The variance isn't constant ~ Phương sai không đều :: If the variance weren't constant, you would see the shape of a funnel. ~ Nếu phương sai không đều thì sẽ thấy hình cái phễu.
+- The errors aren't normal ~ Sai số không chuẩn :: You would check this with a normal quantile plot. A U shape means that the **form** of the model is wrong. ~ Điều này phải kiểm tra bằng đồ thị phân vị chuẩn. Hình chữ U cho biết **dạng** của mô hình chưa đúng.
 
 # reg-mult
-? “$\hat\beta_{\text{area}}=0.12$” in a model for the price with area and number of rooms. Correct reading? ~ “$\hat\beta_{\text{area}}=0.12$” trong mô hình giá theo diện tích và số phòng. Đọc thế nào cho đúng?
-+ $0.12$ more per unit area, **for the same number of rooms** ~ tăng $0.12$ mỗi đơn vị diện tích, **với cùng số phòng** :: “Others fixed” belongs to every slope. ~ Hệ số nào cũng đi kèm “các biến khác giữ nguyên”.
-- $0.12$ more per unit area in general ~ tăng $0.12$ mỗi đơn vị diện tích nói chung :: Without rooms in the model the slope would be another one. ~ Không có số phòng trong mô hình thì hệ số sẽ khác.
-- area explains 12% of the price ~ diện tích giải thích 12% giá :: Shares are $R^2$, not slopes. ~ Tỷ lệ giải thích là $R^2$, không phải hệ số.
-? Two predictors have correlation 0.98. What happens to their coefficients? ~ Hai biến có tương quan 0.98. Các hệ số của chúng sẽ thế nào?
-+ large standard errors, unstable signs ~ sai số chuẩn lớn, dấu không ổn định :: The data can hardly say which of the two does the work. ~ Dữ liệu khó nói được biến nào thật sự có tác dụng.
-- both become exactly 0 ~ cả hai đúng bằng 0 :: Only Lasso sets coefficients to 0. ~ Chỉ Lasso mới đưa hệ số về 0.
-- the predictions $\hat y$ become useless ~ dự đoán $\hat y$ thành vô dụng :: The predictions stay fine. Only the split between the two is unclear. ~ Dự đoán vẫn ổn. Chỉ cách chia phần giữa hai biến là không rõ.
+? A model for the price of a house contains the area and the number of rooms, and $\hat\beta_{\text{area}}=0.12$. What does this mean? ~ Một mô hình cho giá nhà có diện tích và số phòng, với $\hat\beta_{\text{area}}=0.12$. Điều này nghĩa là gì?
++ $0.12$ more per unit area, **for the same number of rooms** ~ tăng $0.12$ mỗi đơn vị diện tích, **với cùng số phòng** :: In a model with several predictors, each coefficient describes the effect when all other predictors stay the same. ~ Trong mô hình nhiều biến, mỗi hệ số mô tả ảnh hưởng khi mọi biến khác giữ nguyên.
+- $0.12$ more per unit area in general ~ tăng $0.12$ mỗi đơn vị diện tích nói chung :: If the number of rooms weren't in the model, the coefficient of the area would be different. ~ Nếu trong mô hình không có số phòng thì hệ số của diện tích sẽ khác.
+- area explains 12% of the price ~ diện tích giải thích 12% giá :: The proportion that is explained is given by $R^2$ and not by a coefficient. ~ Tỉ lệ giải thích được là do $R^2$ cho biết, không phải hệ số.
+? The correlation between two predictors is 0.98. What happens to their coefficients? ~ Tương quan giữa hai biến là 0.98. Các hệ số của chúng thế nào?
++ They have large standard errors ~ Chúng có sai số chuẩn lớn :: The two predictors contain almost the same information, so the data can't show which of them has the effect. ~ Hai biến chứa gần như cùng một thông tin, nên dữ liệu không cho biết được biến nào thật sự có ảnh hưởng.
+- They both become exactly 0 ~ Cả hai trở thành đúng 0 :: Least squares doesn't set coefficients to exactly 0. Only Lasso can do that. ~ Bình phương tối thiểu không đưa hệ số về đúng 0. Chỉ Lasso làm được điều đó.
+- They make the predictions useless ~ Chúng làm các dự đoán vô ích :: The predictions are still good. Only the coefficients of the two predictors are uncertain. ~ Các dự đoán vẫn tốt. Chỉ có hệ số của hai biến này là không chắc chắn.
 
 # s2-words
-? Four ovens are set to 180° or 200°. In each oven stand 12 cookies. The experimental unit is ~ Bốn lò đặt 180° hoặc 200°. Mỗi lò có 12 cái bánh. Đơn vị thí nghiệm là
-+ one oven ~ một lò :: The temperature is given to an oven, not to a cookie. ~ Nhiệt độ được gán cho lò, không phải cho từng bánh.
-- one cookie ~ một cái bánh :: A cookie is what you **measure**. ~ Bánh là thứ được **đo**.
-- the temperature ~ nhiệt độ :: That's the factor. ~ Đó là yếu tố.
-? Two factors: seed (3 kinds) and water (2 amounts). How many treatments? ~ Hai yếu tố: hạt giống (3 loại) và nước (2 mức). Có bao nhiêu treatment?
-+ $6$ :: A treatment is a combination of levels: $3\cdot2$. ~ Treatment là một tổ hợp các mức: $3\cdot2$.
-- $5$ :: Levels aren't added. ~ Không cộng các mức.
-- $2$ :: That's the number of factors. ~ Đó là số yếu tố.
+? Four ovens are set to 180° or 200°, and there are 12 cookies in each oven. What is the experimental unit? ~ Bốn lò được đặt ở 180° hoặc 200°, và mỗi lò có 12 cái bánh. Đơn vị thí nghiệm là gì?
++ one oven ~ một lò :: The temperature is assigned to a whole oven, not to each single cookie. ~ Nhiệt độ được gán cho cả lò, không phải cho từng cái bánh.
+- one cookie ~ một cái bánh :: A cookie is only what you **measure**. All 12 cookies in an oven get the same temperature. ~ Bánh chỉ là thứ được **đo**. Cả 12 cái bánh trong một lò nhận cùng một nhiệt độ.
+- the temperature ~ nhiệt độ :: The temperature is the factor. ~ Nhiệt độ là yếu tố.
+? An experiment has two factors, the seed (3 kinds) and the water (2 amounts). How many treatments are there? ~ Một thí nghiệm có hai yếu tố là hạt giống (3 loại) và lượng nước (2 mức). Có bao nhiêu treatment?
++ $6$ :: A treatment is a combination of the levels of both factors, so there are $3\cdot2=6$. ~ Treatment là một tổ hợp mức của cả hai yếu tố, nên có $3\cdot2=6$.
+- $5$ :: The numbers of levels have to be multiplied, not added. ~ Số mức phải nhân với nhau chứ không cộng.
+- $2$ :: 2 is the number of factors. ~ 2 là số yếu tố.
 
 # s2-why
-? All of treatment A was measured in the morning, all of B in the afternoon. What helps? ~ Toàn bộ treatment A đo buổi sáng, B đo buổi chiều. Cách nào có ích?
-+ a new plan that mixes A and B over the day ~ kế hoạch mới trộn A và B trong ngày :: Time and treatment are confounded. No calculation can separate them afterwards. ~ Thời gian và treatment bị trộn lẫn. Không phép tính nào tách được về sau.
-- twice as many measurements of each ~ đo mỗi loại gấp đôi số lần :: That repeats the same bias more precisely. ~ Như vậy chỉ lặp lại cùng một độ chệch chính xác hơn.
-- a stricter significance level ~ mức ý nghĩa nghiêm hơn :: The difference may be real, but it may come from the time of day. ~ Chênh lệch có thể có thật, nhưng có thể do thời điểm trong ngày.
-? What does randomization protect you from? ~ Ngẫu nhiên hóa bảo vệ bạn khỏi điều gì?
-+ causes that you didn't think of ~ những nguyên nhân bạn chưa nghĩ tới :: Known causes are better handled by blocks. ~ Nguyên nhân đã biết thì nên xử lý bằng block.
-- large measurement noise ~ nhiễu đo lường lớn :: That needs replication. ~ Cái đó cần lặp lại.
-- too few experimental units ~ quá ít đơn vị thí nghiệm :: Shuffling doesn't create units. ~ Xáo trộn không tạo thêm đơn vị.
+? Treatment A was always measured in the morning and treatment B in the afternoon. What can you do about this? ~ Treatment A luôn được đo vào buổi sáng, còn treatment B vào buổi chiều. Có thể làm gì?
++ Do a new experiment with A and B in random order ~ Làm thí nghiệm mới, đo A và B theo thứ tự ngẫu nhiên :: Here the time of day and the treatment are confounded, and no calculation can separate them afterwards. ~ Ở đây thời điểm trong ngày và treatment bị trộn lẫn, và sau đó không có phép tính nào tách được chúng.
+- Measure each of them twice as often ~ Đo mỗi treatment nhiều gấp đôi :: More measurements don't remove the bias, because A would still always be measured in the morning. ~ Đo nhiều lần hơn không loại bỏ được độ chệch, vì A vẫn luôn được đo vào buổi sáng.
+- Use a stricter significance level ~ Dùng mức ý nghĩa chặt hơn :: Even a clearly significant difference could come from the time of day. ~ Ngay cả một chênh lệch có ý nghĩa rõ ràng cũng có thể là do thời điểm trong ngày.
+? What does randomization protect you against? ~ Ngẫu nhiên hóa bảo vệ bạn trước điều gì?
++ causes that you didn't think of ~ những nguyên nhân bạn chưa nghĩ tới :: If you already know a cause, it's better to use blocks. Randomization also protects you against causes you don't know. ~ Nếu đã biết trước một nguyên nhân thì nên dùng block. Ngẫu nhiên hóa bảo vệ bạn trước cả những nguyên nhân chưa biết.
+- large measurement noise ~ nhiễu đo lường lớn :: To reduce the noise, you need more replicates. ~ Muốn giảm nhiễu thì cần thêm lần lặp lại.
+- too few experimental units ~ quá ít đơn vị thí nghiệm :: Randomization doesn't give you more experimental units. ~ Ngẫu nhiên hóa không tạo thêm đơn vị thí nghiệm.
 
 # s2-rep
-? A drug is given to 6 rats, a placebo to 6 rats. Each rat is weighed 5 times. What is $n$ per group? ~ Thuốc cho 6 con chuột, giả dược cho 6 con. Mỗi con cân 5 lần. $n$ mỗi nhóm là bao nhiêu?
-+ $6$ :: The rat received the drug. Weighing again is a repetition. ~ Con chuột nhận thuốc. Cân lại chỉ là lần đo lặp.
-- $30$ :: The 30 values aren't independent. The noise would look too small. ~ 30 giá trị không độc lập. Nhiễu sẽ trông quá nhỏ.
-- $5$ :: That's the number of measurements per rat. ~ Đó là số lần đo mỗi con.
-? $\sigma=8$ and $n=16$ units per group. The standard error of $\bar y_1-\bar y_2$ is ~ $\sigma=8$ và $n=16$ đơn vị mỗi nhóm. Sai số chuẩn của $\bar y_1-\bar y_2$ là
-+ $2.83$ :: $\sqrt{2\cdot64/16}=\sqrt8$. ~ $\sqrt{2\cdot64/16}=\sqrt8$.
-- $2$ :: That's the se of **one** mean. A difference has two noisy parts. ~ Đó là se của **một** trung bình. Hiệu có hai phần nhiễu.
-- $4$ :: Variances add, standard errors don't: $2+2$. ~ Phương sai mới cộng, sai số chuẩn thì không: $2+2$.
+? 6 rats get a drug and 6 other rats get a placebo. Each rat is weighed 5 times. What is $n$ for each group? ~ 6 con chuột được cho thuốc và 6 con khác được cho giả dược. Mỗi con được cân 5 lần. $n$ của mỗi nhóm là bao nhiêu?
++ $6$ :: The drug was given to 6 different rats. Weighing the same rat several times is only a repeated measurement. ~ Thuốc được cho 6 con chuột khác nhau. Cân cùng một con chuột nhiều lần chỉ là đo lặp lại.
+- $30$ :: The 30 values aren't independent, because 5 of them always come from the same rat. The noise would look smaller than it is. ~ 30 giá trị không độc lập, vì cứ 5 giá trị lại đến từ cùng một con chuột. Khi đó nhiễu trông nhỏ hơn thực tế.
+- $5$ :: 5 is the number of measurements for each rat. ~ 5 là số lần đo của mỗi con chuột.
+? There are $n=16$ units in each group, and $\sigma=8$. What is the standard error of $\bar y_1-\bar y_2$? ~ Mỗi nhóm có $n=16$ đơn vị, và $\sigma=8$. Sai số chuẩn của $\bar y_1-\bar y_2$ bằng bao nhiêu?
++ $2.83$ :: The standard error is $\sqrt{2\cdot64/16}=\sqrt8=2.83$. ~ Sai số chuẩn là $\sqrt{2\cdot64/16}=\sqrt8=2.83$.
+- $2$ :: This is the standard error of **one** mean. For a difference, the variances of both means are added. ~ Đây là sai số chuẩn của **một** trung bình. Với một hiệu, phải cộng phương sai của cả hai trung bình.
+- $4$ :: This is $2+2$. You have to add the variances, not the standard errors. ~ Đây là $2+2$. Phải cộng các phương sai chứ không cộng các sai số chuẩn.
 =! abs(sqrt(2*64/16)-2.83)<.01
 
 # stat-perm
-? In 5000 shuffles, 40 differences are at least as large as the real one. The p-value is about ~ Trong 5000 lần xáo, 40 chênh lệch lớn ít nhất bằng chênh lệch thật. p-value khoảng
-+ $0.008$ :: $40/5000$. Luck alone rarely does this. ~ $40/5000$. May rủi hiếm khi làm được vậy.
-- $0.992$ :: That's the share of smaller differences. ~ Đó là tỷ lệ các chênh lệch nhỏ hơn.
-- $0.04$ :: Divide by the number of shuffles, 5000. ~ Phải chia cho số lần xáo, 5000.
+? You shuffle the labels 5000 times. In 40 cases, the difference is at least as large as the real one. What is the p-value? ~ Bạn xáo nhãn 5000 lần. Trong 40 lần, chênh lệch lớn ít nhất bằng chênh lệch thật. p-value bằng bao nhiêu?
++ $0.008$ :: The p-value is $40/5000=0.008$. So a difference this large would rarely occur by chance. ~ p-value là $40/5000=0.008$. Như vậy chênh lệch lớn cỡ này hiếm khi xảy ra do ngẫu nhiên.
+- $0.992$ :: This is the proportion of shuffles with a smaller difference. ~ Đây là tỉ lệ những lần xáo có chênh lệch nhỏ hơn.
+- $0.04$ :: 40 has to be divided by the number of shuffles, which is 5000. ~ 40 phải chia cho số lần xáo, tức là 5000.
 =! 40/5000==.008
-? Why may we shuffle the labels? ~ Vì sao được phép xáo nhãn?
-+ If the treatment does nothing, every label would give the same $y$ ~ Nếu treatment không có tác dụng thì nhãn nào cũng cho cùng $y$ :: So all assignments were equally likely, thanks to randomization. ~ Nên mọi cách gán đều đồng khả năng, nhờ ngẫu nhiên hóa.
-- Because the data are normally distributed ~ Vì dữ liệu có phân phối chuẩn :: No normal distribution is needed. ~ Không cần phân phối chuẩn.
-- Because both groups have the same size ~ Vì hai nhóm có cùng cỡ :: It works for unequal sizes, too. ~ Cỡ khác nhau vẫn dùng được.
+? In a permutation test, why are you allowed to shuffle the labels? ~ Trong kiểm định hoán vị, vì sao được phép xáo nhãn?
++ Under $H_0$, each unit has the same $y$ with any label ~ Khi $H_0$ đúng, mỗi đơn vị có cùng $y$ với mọi nhãn :: $H_0$ says that the treatment has no effect. Because the treatments were randomized, all assignments were equally likely. ~ $H_0$ nói rằng treatment không có tác dụng. Vì các treatment đã được phân ngẫu nhiên nên mọi cách gán đều có khả năng như nhau.
+- Because the data are always normally distributed ~ Vì dữ liệu luôn có phân phối chuẩn :: A permutation test doesn't need the normal distribution. ~ Kiểm định hoán vị không cần giả định phân phối chuẩn.
+- Because both groups have the same size ~ Vì hai nhóm có cùng cỡ :: The method also works for groups of different size. ~ Phương pháp này vẫn dùng được khi hai nhóm khác cỡ.
 
 # s2-block
-? What makes a **good** block? ~ Thế nào là một block **tốt**?
-+ alike inside, different from other blocks ~ giống nhau bên trong, khác các block khác :: Then the block removes much variation from the comparison. ~ Khi đó block loại bỏ được nhiều biến động khỏi phép so sánh.
-- different inside, alike between blocks ~ khác nhau bên trong, các block giống nhau :: Then the noise stays inside, where you compare. ~ Khi đó nhiễu nằm lại bên trong, đúng chỗ bạn so sánh.
-- as large as possible ~ càng lớn càng tốt :: Large blocks are usually less alike inside. ~ Block lớn thường kém đồng nhất.
-? Three recipes are tasted by 10 people. Which plan uses blocks? ~ Ba công thức được 10 người nếm. Kế hoạch nào dùng block?
-+ Everybody tastes all three, in random order ~ Ai cũng nếm cả ba, theo thứ tự ngẫu nhiên :: Each person is a block. Strict tasters cancel out. ~ Mỗi người là một block. Người khó tính bị triệt tiêu.
-- 30 people, 10 for each recipe ~ 30 người, mỗi công thức 10 người :: That's a one-way layout. People's taste is part of the noise. ~ Đó là bố trí một yếu tố. Khẩu vị mỗi người nằm trong nhiễu.
-- Everybody tastes A first, then B, then C ~ Ai cũng nếm A trước, rồi B, rồi C :: Blocks, but without randomization: order and recipe are mixed up. ~ Có block nhưng không ngẫu nhiên hóa: thứ tự và công thức bị trộn lẫn.
+? What are the properties of a **good** block? ~ Một block **tốt** có đặc điểm gì?
++ the units are similar within a block and different between blocks ~ các đơn vị trong cùng block giống nhau, còn giữa các block thì khác nhau :: Then the differences between the blocks can be removed from the comparison of the treatments. ~ Khi đó khác biệt giữa các block có thể được loại khỏi phép so sánh các treatment.
+- the units are different within a block and similar between blocks ~ các đơn vị trong cùng block khác nhau, còn các block thì giống nhau :: The treatments are compared within the blocks. If the units there are different, the noise stays in the comparison. ~ Các treatment được so sánh trong từng block. Nếu các đơn vị ở đó khác nhau thì nhiễu vẫn nằm trong phép so sánh.
+- as large as possible ~ càng lớn càng tốt :: In a large block, the units are usually less similar to each other. ~ Trong một block lớn, các đơn vị thường kém giống nhau hơn.
+? 10 people taste three recipes. Which plan uses blocks? ~ 10 người nếm ba công thức. Kế hoạch nào có dùng block?
++ Each person tastes all three in random order ~ Mỗi người nếm cả ba theo thứ tự ngẫu nhiên :: Each person is a block. If someone always gives low ratings, this affects all three recipes in the same way. ~ Mỗi người là một block. Nếu ai đó luôn cho điểm thấp thì điều đó ảnh hưởng như nhau tới cả ba công thức.
+- 30 people are asked, 10 for each recipe ~ Mời 30 người, mỗi công thức 10 người :: This is a one-way layout. The differences between the people are then part of the noise. ~ Đây là bố trí một yếu tố. Khi đó khác biệt giữa mọi người nằm trong nhiễu.
+- Everybody tastes A first, then B and then C ~ Ai cũng nếm A trước, rồi B, rồi C :: There are blocks here, but no randomization. You can't tell the effect of the recipe from the effect of the order. ~ Ở đây có block nhưng không có ngẫu nhiên hóa. Vì vậy không phân biệt được tác dụng của công thức với tác dụng của thứ tự nếm.
 
 # s2-plan
-? Which response is best for “how good is the glue?” ~ Biến đáp ứng nào tốt nhất cho câu “keo tốt tới đâu?”
-+ the force at which it breaks, in newtons ~ lực làm nó bong, tính bằng newton :: A continuous number carries the most information. ~ Con số liên tục mang nhiều thông tin nhất.
-- whether it held: yes or no ~ có giữ được không: có hay không :: Many more runs are needed to see a difference. ~ Cần nhiều lần chạy hơn hẳn mới thấy khác biệt.
-- a grade from the engineer ~ điểm do kỹ sư chấm :: It depends on the person who gives it. ~ Nó phụ thuộc vào người chấm.
-? Two levels, 20° apart, show no difference. The noise is about as large as the effect you expected. What is the best next step? ~ Hai mức cách nhau 20° không cho thấy khác biệt. Nhiễu lớn cỡ hiệu ứng bạn mong đợi. Bước tiếp theo nên là gì?
-+ Put the levels farther apart ~ Đặt các mức xa nhau hơn :: A larger effect is the cheapest way out of the noise. ~ Hiệu ứng lớn hơn là cách rẻ nhất để thoát khỏi nhiễu.
-- Report that temperature has no effect ~ Báo cáo rằng nhiệt độ không có tác dụng :: The experiment couldn't have seen the effect. ~ Thí nghiệm này không đủ sức thấy hiệu ứng.
-- Repeat only the runs with bad results ~ Chỉ chạy lại các lần có kết quả xấu :: That chooses the data by the result. ~ Như vậy là chọn dữ liệu theo kết quả.
+? You want to know how good a glue is. Which response is best? ~ Bạn muốn biết một loại keo tốt tới đâu. Nên chọn biến đáp ứng nào?
++ the force at which it breaks, in newtons ~ lực làm nó bong, tính bằng newton :: A number on a continuous scale contains more information than a grade or a yes–no answer. ~ Một con số trên thang đo liên tục chứa nhiều thông tin hơn điểm đánh giá hay câu trả lời có–không.
+- whether it held: yes or no ~ có giữ được không: có hay không :: With yes–no answers, you need many more runs to detect a difference. ~ Với câu trả lời có–không, cần nhiều lần chạy hơn hẳn mới phát hiện được khác biệt.
+- a grade from the engineer ~ điểm do kỹ sư chấm :: The result would depend on the person who gives the grade. ~ Kết quả sẽ phụ thuộc vào người chấm.
+? You compare two temperatures that are 20° apart and find no difference. The noise is about as large as the effect you expected. What is the best next step? ~ Bạn so hai nhiệt độ cách nhau 20° và không thấy khác biệt. Nhiễu lớn gần bằng hiệu ứng bạn mong đợi. Bước tiếp theo tốt nhất là gì?
++ Put the levels farther apart ~ Đặt các mức xa nhau hơn :: If the levels are farther apart, the effect is usually larger. Then you can detect it without making more runs. ~ Các mức cách xa nhau hơn thì hiệu ứng thường lớn hơn. Khi đó có thể phát hiện nó mà không cần thêm lần chạy.
+- Report that temperature has no effect ~ Báo cáo rằng nhiệt độ không có tác dụng :: With so much noise, this experiment couldn't have detected the effect, even if it exists. ~ Với nhiễu lớn như vậy, thí nghiệm này không thể phát hiện hiệu ứng, kể cả khi nó có thật.
+- Repeat only the runs with bad results ~ Chỉ chạy lại các lần có kết quả xấu :: Then the result would decide which data you keep, and your conclusions would be biased. ~ Như vậy là để kết quả quyết định giữ dữ liệu nào, và kết luận sẽ bị chệch.
 
 # s3-model
-? Group means 8, 11, 14 with equal sizes. What are the $\hat\tau_i$? ~ Trung bình nhóm 8, 11, 14 với cỡ bằng nhau. Các $\hat\tau_i$ là gì?
-+ $-3,\ 0,\ 3$ :: Distance to the overall mean 11. They add up to 0. ~ Khoảng cách tới trung bình chung 11. Tổng bằng 0.
-- $8,\ 11,\ 14$ :: Those are $\hat\eta+\hat\tau_i$. ~ Đó là $\hat\eta+\hat\tau_i$.
-- $0,\ 3,\ 6$ :: That's the baseline version that R uses by default. ~ Đó là phiên bản lấy mốc mà R dùng mặc định.
-? The means stay the same and the noise doubles. $F$ becomes about ~ Các trung bình giữ nguyên và nhiễu tăng gấp đôi. $F$ còn khoảng
-+ a quarter ~ một phần tư :: MSE contains the **squared** noise. ~ MSE chứa **bình phương** của nhiễu.
-- half ~ một nửa :: The noise enters squared. ~ Nhiễu đi vào dưới dạng bình phương.
-- twice as large ~ gấp đôi :: Noise stands in the denominator. ~ Nhiễu nằm ở mẫu số.
+? Three groups of equal size have the means 8, 11 and 14. What are the values $\hat\tau_i$? ~ Ba nhóm cùng cỡ có trung bình là 8, 11 và 14. Các giá trị $\hat\tau_i$ là gì?
++ $-3,\ 0,\ 3$ :: Each $\hat\tau_i$ is the group mean minus the overall mean 11. They always add up to 0. ~ Mỗi $\hat\tau_i$ bằng trung bình nhóm trừ trung bình chung 11. Tổng của chúng luôn bằng 0.
+- $8,\ 11,\ 14$ :: These are the group means, $\hat\eta+\hat\tau_i$. ~ Đây là các trung bình nhóm, tức là $\hat\eta+\hat\tau_i$.
+- $0,\ 3,\ 6$ :: These are the differences from the first group. R uses this version by default. ~ Đây là chênh lệch so với nhóm đầu tiên. R mặc định dùng cách này.
+? The group means stay the same, but the noise doubles. How large is $F$ now, compared with before? ~ Các trung bình nhóm giữ nguyên nhưng nhiễu tăng gấp đôi. So với trước, $F$ bây giờ lớn bao nhiêu?
++ about a quarter ~ khoảng một phần tư :: The MSE is in the denominator of $F$ and contains the **square** of the noise, so it becomes 4 times as large. ~ MSE nằm ở mẫu số của $F$ và chứa **bình phương** của nhiễu, nên nó lớn gấp 4 lần.
+- about half ~ khoảng một nửa :: The noise is squared in the MSE, so the factor isn't one half. ~ Trong MSE, nhiễu được bình phương nên hệ số không phải là một nửa.
+- about twice as large ~ khoảng gấp đôi :: The noise is in the denominator, so $F$ decreases. ~ Nhiễu nằm ở mẫu số nên $F$ giảm.
 
 # s3-f
-? 5 groups with 4 values each. The df of the $F$ test are ~ 5 nhóm, mỗi nhóm 4 giá trị. Bậc tự do của kiểm định $F$ là
-+ $4$ and $15$ ~ $4$ và $15$ :: $k-1$ and $N-k=20-5$. ~ $k-1$ và $N-k=20-5$.
-- $4$ and $19$ ~ $4$ và $19$ :: 19 is the total df. ~ 19 là df tổng.
-- $5$ and $15$ ~ $5$ và $15$ :: Five means, but one is tied to the grand mean. ~ Năm trung bình, nhưng một cái bị ràng buộc bởi trung bình chung.
-? Why does only a **large** $F$ speak against $H_0$? ~ Vì sao chỉ $F$ **lớn** mới chống lại $H_0$?
-+ Real effects can only raise the numerator ~ Hiệu ứng thật chỉ có thể làm tử số lớn hơn :: $E(\text{MSTr})=\sigma^2+$ something that is never negative. ~ $E(\text{MSTr})=\sigma^2+$ một lượng không bao giờ âm.
-- Small values of $F$ are impossible ~ Không thể có $F$ nhỏ :: They happen often, simply by luck. ~ Chúng xảy ra thường xuyên, chỉ do may rủi.
-- Because $F$ is a squared $t$ ~ Vì $F$ là bình phương của $t$ :: True for two groups only. The reason is the expected mean square. ~ Chỉ đúng với hai nhóm. Lý do là kỳ vọng của trung bình bình phương.
-? R shows 1 df for the factor `operator` with 4 operators. What went wrong? ~ R cho 1 df cho yếu tố `operator` có 4 người. Sai ở đâu?
-+ `factor()` is missing ~ thiếu `factor()` :: R fitted a straight line through the operator numbers 1 to 4. ~ R đã khớp một đường thẳng qua các số 1 tới 4 của người vận hành.
-- one operator has missing data ~ một người bị thiếu dữ liệu :: Then you would see 2 df. ~ Khi đó sẽ thấy 2 df.
-- the design isn't balanced ~ thiết kế không cân bằng :: Balance doesn't change $k-1=3$. ~ Cân bằng hay không cũng không đổi $k-1=3$.
+? There are 5 groups with 4 values each. What are the df of the $F$ test? ~ Có 5 nhóm, mỗi nhóm 4 giá trị. Kiểm định $F$ có các bậc tự do nào?
++ $4$ and $15$ ~ $4$ và $15$ :: The df are $k-1=4$ and $N-k=20-5=15$. ~ Các bậc tự do là $k-1=4$ và $N-k=20-5=15$.
+- $4$ and $19$ ~ $4$ và $19$ :: 19 is the total df, $N-1$. ~ 19 là df tổng, $N-1$.
+- $5$ and $15$ ~ $5$ và $15$ :: There are five means, but one df is used for the overall mean. ~ Có năm trung bình, nhưng trung bình chung đã dùng một bậc tự do.
+? Why is only a **large** $F$ evidence against $H_0$? ~ Vì sao chỉ $F$ **lớn** mới là bằng chứng chống lại $H_0$?
++ Real effects can only make the numerator larger ~ Hiệu ứng thật chỉ có thể làm tử số lớn lên :: $E(\text{MSTr})$ is $\sigma^2$ plus a term that can't be negative. ~ $E(\text{MSTr})$ bằng $\sigma^2$ cộng một lượng không thể âm.
+- Small values of $F$ are impossible ~ Không thể có $F$ nhỏ :: Small values of $F$ occur quite often, simply by chance. ~ Giá trị $F$ nhỏ xảy ra khá thường xuyên, chỉ do ngẫu nhiên.
+- Because $F$ is a squared $t$ ~ Vì $F$ là bình phương của $t$ :: This is only true for two groups. The real reason is the expected value of the mean square. ~ Điều này chỉ đúng với hai nhóm. Lý do thật sự nằm ở kỳ vọng của trung bình bình phương.
+? The factor `operator` has 4 levels, but R shows only 1 df for it. What went wrong? ~ Yếu tố `operator` có 4 mức, nhưng R chỉ cho 1 df. Lỗi nằm ở đâu?
++ `factor()` is missing ~ thiếu `factor()` :: R treated the numbers 1 to 4 as a numeric variable and fitted a straight line, which has only 1 df. ~ R coi các số 1 tới 4 là biến số và khớp một đường thẳng, chỉ có 1 df.
+- one operator has missing data ~ một người bị thiếu dữ liệu :: Without one operator there would be 2 df. ~ Nếu thiếu một người thì sẽ có 2 df.
+- the design isn't balanced ~ thiết kế không cân bằng :: The df are $k-1=3$, whether the design is balanced or not. ~ Bậc tự do là $k-1=3$, dù thiết kế cân bằng hay không.
 
 # s3-multi
-? 6 groups, all pairs. How many comparisons does Bonferroni divide $\alpha$ by? ~ 6 nhóm, so mọi cặp. Bonferroni chia $\alpha$ cho bao nhiêu phép so sánh?
-+ $15$ :: $\binom62$. ~ $\binom62$.
-- $6$ :: That's the number of groups. ~ Đó là số nhóm.
-- $30$ :: A–B and B–A are the same comparison. ~ A–B và B–A là cùng một phép so sánh.
+? You compare all pairs of 6 groups. By which number does Bonferroni divide $\alpha$? ~ Bạn so mọi cặp trong 6 nhóm. Bonferroni chia $\alpha$ cho số nào?
++ $15$ :: The number of pairs is $\binom62=15$. ~ Số cặp là $\binom62=15$.
+- $6$ :: 6 is the number of groups, not the number of pairs. ~ 6 là số nhóm, không phải số cặp.
+- $30$ :: Here every pair was counted twice. Comparing A with B is the same as comparing B with A. ~ Ở đây mỗi cặp bị đếm hai lần. So A với B cũng chính là so B với A.
 =! comb(6,2)==15
-? When is Bonferroni better than Tukey? ~ Khi nào Bonferroni tốt hơn Tukey?
-+ for a few comparisons planned in advance ~ khi chỉ có vài phép so sánh định trước :: It pays only for the tests you do. Tukey always pays for all pairs. ~ Nó chỉ trả giá cho các kiểm định bạn làm. Tukey luôn trả giá cho mọi cặp.
-- for all pairs of many groups ~ khi so mọi cặp của nhiều nhóm :: There Tukey has the smaller cutoff. ~ Trường hợp đó Tukey có ngưỡng nhỏ hơn.
-- after looking at which means differ most ~ sau khi nhìn xem trung bình nào khác nhất :: Then you have secretly compared all pairs. ~ Khi đó bạn đã ngầm so sánh mọi cặp.
-? $\hat\sigma^2=4$, $n=8$ per group, $q=4$. Two means must differ by at least ~ $\hat\sigma^2=4$, mỗi nhóm $n=8$, $q=4$. Hai trung bình phải chênh nhau ít nhất
-+ $2.83$ :: HSD $=q\,\hat\sigma/\sqrt n=4\cdot2/\sqrt8$. ~ HSD $=q\,\hat\sigma/\sqrt n=4\cdot2/\sqrt8$.
-- $4$ :: $q$ isn't yet in the unit of $y$. ~ $q$ chưa có đơn vị của $y$.
-- $5.66$ :: That uses $\hat\sigma^2=4$ instead of $\hat\sigma=2$. ~ Đó là dùng $\hat\sigma^2=4$ thay vì $\hat\sigma=2$.
+? In which case is Bonferroni better than Tukey? ~ Trường hợp nào Bonferroni tốt hơn Tukey?
++ A few comparisons were planned before the experiment ~ Có vài phép so sánh được lên kế hoạch trước thí nghiệm :: Bonferroni only corrects for the comparisons you really make, while Tukey always corrects for all pairs. ~ Bonferroni chỉ hiệu chỉnh cho những phép so sánh bạn thật sự làm, còn Tukey luôn hiệu chỉnh cho mọi cặp.
+- You want to compare all pairs of many groups ~ Bạn muốn so mọi cặp của nhiều nhóm :: If you compare all pairs, Tukey has the smaller critical value. ~ Khi so mọi cặp, Tukey có giá trị tới hạn nhỏ hơn.
+- You choose the comparison after looking at the means ~ Bạn chọn phép so sánh sau khi đã nhìn các trung bình :: If you choose the comparison after looking at the means, you've actually compared all pairs. ~ Nếu chọn phép so sánh sau khi đã nhìn các trung bình thì thực chất bạn đã so mọi cặp.
+? There are $n=8$ values per group, $\hat\sigma^2=4$ and $q=4$. How large must the difference between two means be to be significant? ~ Mỗi nhóm có $n=8$ giá trị, $\hat\sigma^2=4$ và $q=4$. Hai trung bình phải chênh lệch ít nhất bao nhiêu thì mới có ý nghĩa thống kê?
++ $2.83$ :: The smallest significant difference is HSD $=q\,\hat\sigma/\sqrt n=4\cdot2/\sqrt8=2.83$. ~ Chênh lệch nhỏ nhất có ý nghĩa là HSD $=q\,\hat\sigma/\sqrt n=4\cdot2/\sqrt8=2.83$.
+- $4$ :: 4 is only the value of $q$. It still has to be multiplied by $\hat\sigma/\sqrt n$. ~ 4 mới chỉ là giá trị của $q$. Còn phải nhân nó với $\hat\sigma/\sqrt n$.
+- $5.66$ :: Here the variance $\hat\sigma^2=4$ was used instead of $\hat\sigma=2$. ~ Ở đây đã dùng phương sai $\hat\sigma^2=4$ thay vì $\hat\sigma=2$.
 =! abs(4*2/sqrt(8)-2.83)<.01 and abs(4*4/sqrt(8)-5.66)<.01
 
 # s3-check
-? Group means 10, 20, 40 with sds 2, 4, 8. What do you do? ~ Trung bình nhóm 10, 20, 40 với sd 2, 4, 8. Làm gì?
-+ analyze $\log y$ ~ phân tích $\log y$ :: The sd is always 20% of the mean. The logarithm makes the spread equal. ~ sd luôn bằng 20% trung bình. Logarit làm độ phân tán bằng nhau.
-- analyze $\sqrt y$ ~ phân tích $\sqrt y$ :: That's right if the **variance** is proportional to the mean. ~ Đúng khi **phương sai** tỷ lệ với trung bình.
-- nothing, the means are clearly different ~ không làm gì, trung bình rõ ràng khác nhau :: The $F$ test pools the variances, and they aren't equal. ~ Kiểm định $F$ gộp các phương sai, mà chúng không bằng nhau.
-? Which violated assumption hurts the $F$ test most? ~ Vi phạm giả định nào gây hại nhất cho kiểm định $F$?
-+ errors that aren't independent ~ sai số không độc lập :: For example repeated measurements counted as units. No transformation repairs that. ~ Ví dụ coi lần đo lặp là đơn vị. Không phép biến đổi nào sửa được.
-- errors that are slightly skewed ~ sai số hơi lệch :: Averages make this mostly harmless. ~ Việc lấy trung bình làm điều này gần như vô hại.
-- groups of unequal size ~ các nhóm khác cỡ :: That's no assumption at all. ~ Đó không phải là giả định.
+? The group means are 10, 20 and 40, and the sds are 2, 4 and 8. What should you do? ~ Các trung bình nhóm là 10, 20 và 40, còn các sd là 2, 4 và 8. Nên làm gì?
++ Analyze $\log y$ ~ Phân tích $\log y$ :: In every group, the sd is 20% of the mean. After taking logs, the sds are about equal. ~ Ở nhóm nào sd cũng bằng 20% trung bình. Sau khi lấy log, các sd gần bằng nhau.
+- Analyze $\sqrt y$ ~ Phân tích $\sqrt y$ :: The square root is suitable if the **variance** is proportional to the mean. ~ Căn bậc hai phù hợp khi **phương sai** tỉ lệ với trung bình.
+- Nothing, because the means are clearly different ~ Không cần làm gì, vì các trung bình khác nhau rõ ràng :: The $F$ test assumes equal variances in all groups, and this isn't the case here. ~ Kiểm định $F$ giả định phương sai các nhóm bằng nhau, mà ở đây không như vậy.
+? Which violated assumption is the most serious problem for the $F$ test? ~ Vi phạm giả định nào là vấn đề nghiêm trọng nhất với kiểm định $F$?
++ errors that aren't independent ~ sai số không độc lập :: This happens, for example, if repeated measurements are counted as experimental units. No transformation can correct it. ~ Điều này xảy ra chẳng hạn khi coi các lần đo lặp là đơn vị thí nghiệm. Không phép biến đổi nào sửa được.
+- errors that are slightly skewed ~ sai số hơi lệch :: The test compares means, and means are nearly normal even if the errors are a little skewed. ~ Kiểm định so các trung bình, mà trung bình thì gần chuẩn ngay cả khi sai số hơi lệch.
+- groups of unequal size ~ các nhóm khác cỡ :: The $F$ test doesn't assume that the groups have the same size. ~ Kiểm định $F$ không giả định các nhóm có cùng cỡ.
 
 # s4-table
-? 6 blocks, 4 treatments, one value per cell. The residual df are ~ 6 block, 4 treatment, mỗi ô một giá trị. df phần dư là
-+ $15$ :: $(6-1)(4-1)$. ~ $(6-1)(4-1)$.
-- $20$ :: That is $N-k=24-4$, without the blocks. ~ Đó là $N-k=24-4$, chưa có block.
-- $18$ :: That is $24-6$: the treatments are missing. ~ Đó là $24-6$: thiếu treatment.
+? An RCBD has 6 blocks and 4 treatments, with one value in each cell. How many residual df are there? ~ Một RCBD có 6 block và 4 treatment, mỗi ô một giá trị. Có bao nhiêu df phần dư?
++ $15$ :: The residual df are $(6-1)(4-1)=15$. ~ df phần dư là $(6-1)(4-1)=15$.
+- $20$ :: This is $N-k=24-4$. The df of the blocks still have to be subtracted. ~ Đây là $N-k=24-4$. Còn phải trừ df của các block.
+- $18$ :: This is $24-6$. The df of the treatments are missing. ~ Đây là $24-6$. Còn thiếu df của treatment.
 =! 5*3==15
-? In an RCBD each treatment mean is an average over ~ Trong RCBD, mỗi trung bình treatment là trung bình của
-+ $b$ values, one from each block ~ $b$ giá trị, mỗi block một giá trị :: So SSTr $=b\sum\hat\tau_j^2$. ~ Nên SSTr $=b\sum\hat\tau_j^2$.
-- $k$ values, one from each treatment ~ $k$ giá trị, mỗi treatment một giá trị :: That's a **block** mean. ~ Đó là trung bình của một **block**.
-- $bk$ values ~ $bk$ giá trị :: That's the grand mean. ~ Đó là trung bình chung.
+? Which values are averaged in the mean of a treatment in an RCBD? ~ Trong RCBD, trung bình của một treatment được tính từ những giá trị nào?
++ $b$ values, one from each block ~ $b$ giá trị, mỗi block một giá trị :: Each treatment appears once in every block. That's why SSTr $=b\sum\hat\tau_j^2$. ~ Mỗi treatment xuất hiện một lần trong mỗi block. Vì vậy SSTr $=b\sum\hat\tau_j^2$.
+- $k$ values, one from each treatment ~ $k$ giá trị, mỗi treatment một giá trị :: This would be the mean of a **block**. ~ Đó là trung bình của một **block**.
+- $bk$ values ~ $bk$ giá trị :: The mean of all $bk$ values is the overall mean. ~ Trung bình của tất cả $bk$ giá trị là trung bình chung.
 ? You analyze an RCBD as a one-way layout and forget the blocks. What happens to $F$? ~ Bạn phân tích RCBD như bố trí một yếu tố và quên block. $F$ sẽ thế nào?
-+ usually smaller: SSBlock lands in SSE ~ thường nhỏ hơn: SSBlock rơi vào SSE :: Differences between blocks then count as noise. ~ Khi đó khác biệt giữa các block bị tính là nhiễu.
-- always larger: more residual df ~ luôn lớn hơn: nhiều df phần dư hơn :: More df help a little, but the extra sum of squares usually costs more. ~ Thêm df giúp một chút, nhưng tổng bình phương thêm vào thường thiệt nhiều hơn.
-- the same, treatments are balanced ~ như cũ, vì treatment cân bằng :: SSTr stays the same, but MSE doesn't. ~ SSTr giữ nguyên, nhưng MSE thì không.
++ it's usually smaller, because SSBlock becomes part of SSE ~ thường nhỏ hơn, vì SSBlock trở thành một phần của SSE :: The differences between the blocks are then counted as noise, and the MSE gets larger. ~ Khi đó khác biệt giữa các block bị tính là nhiễu, và MSE lớn hơn.
+- it's always larger, because there are more residual df ~ luôn lớn hơn, vì có nhiều df phần dư hơn :: The additional df help a little, but SSE usually increases by much more. ~ Có thêm df thì lợi một chút, nhưng SSE thường tăng nhiều hơn hẳn.
+- it stays the same, because the treatments are balanced ~ giữ nguyên, vì các treatment cân bằng :: SSTr stays the same, but the MSE changes. ~ SSTr giữ nguyên, nhưng MSE thay đổi.
 
 # s4-worth
-? The relative efficiency is 3. What does it mean? ~ Hiệu quả tương đối bằng 3. Nghĩa là gì?
-+ Without blocks you need 3 times the replicates ~ Không có block thì cần gấp 3 lần số lần lặp :: For the same precision of a treatment mean. ~ Để trung bình treatment chính xác như nhau.
-- The $F$ value is 3 times as large ~ Giá trị $F$ lớn gấp 3 :: Related, but not the same number. ~ Có liên quan nhưng không phải cùng con số.
-- You need 3 blocks ~ Bạn cần 3 block :: It says nothing about the number of blocks. ~ Nó không nói gì về số block.
-? The block $F$ is only 1.1. What do you do with the blocks? ~ $F$ của block chỉ là 1.1. Bạn làm gì với các block?
-+ Keep them in this analysis ~ Giữ chúng trong phân tích này :: You randomized inside blocks. For the **next** experiment you may drop them. ~ Bạn đã ngẫu nhiên hóa trong block. Lần thí nghiệm **sau** có thể bỏ.
-- Remove them to gain df ~ Bỏ đi để có thêm df :: Choosing the model by the result makes the p-value wrong. ~ Chọn mô hình theo kết quả làm p-value sai.
-- Test the blocks with Tukey ~ Kiểm định các block bằng Tukey :: Nobody is interested in comparing blocks. ~ Không ai quan tâm tới việc so các block.
+? The relative efficiency of the blocks is 3. What does this mean? ~ Hiệu quả tương đối của việc chia block là 3. Điều này nghĩa là gì?
++ Without blocks you need 3 times the replicates ~ Không có block thì cần gấp 3 lần số lần lặp :: Without blocks, you would need 3 times as many replicates to estimate the treatment means with the same precision. ~ Nếu không dùng block, cần số lần lặp gấp 3 để ước lượng trung bình treatment với cùng độ chính xác.
+- The $F$ value is 3 times as large ~ Giá trị $F$ lớn gấp 3 :: The two values are related, but they aren't the same. ~ Hai giá trị này có liên quan nhưng không bằng nhau.
+- You need 3 blocks ~ Bạn cần 3 block :: The relative efficiency doesn't tell you how many blocks to use. ~ Hiệu quả tương đối không cho biết nên dùng bao nhiêu block.
+? The $F$ value of the blocks is only 1.1. What should you do with the blocks? ~ Giá trị $F$ của block chỉ là 1.1. Nên làm gì với các block?
++ Keep them in this analysis ~ Giữ chúng trong phân tích này :: The treatments were randomized within the blocks, so the blocks belong in the model. For the **next** experiment, you may leave them out. ~ Các treatment được phân ngẫu nhiên trong từng block nên block phải có trong mô hình. Ở thí nghiệm **sau** thì có thể bỏ.
+- Remove them to gain df ~ Bỏ đi để có thêm df :: If you choose the model after seeing the result, the p-value is no longer correct. ~ Nếu chọn mô hình sau khi đã xem kết quả thì p-value không còn đúng nữa.
+- Test the blocks with Tukey ~ Kiểm định các block bằng Tukey :: The purpose of the experiment is to compare the treatments, not the blocks. ~ Mục đích của thí nghiệm là so các treatment chứ không phải so các block.
 
 # s5-ofat
-? In a full $2^3$ design with 8 runs, how many runs enter the estimate of the effect of $A$? ~ Trong thiết kế $2^3$ đầy đủ 8 lần chạy, bao nhiêu lần chạy tham gia ước lượng hiệu ứng $A$?
-+ all 8 ~ cả 8 :: Four with $A=+$ against four with $A=-$. The same holds for $B$ and $C$. ~ Bốn lần $A=+$ so với bốn lần $A=-$. $B$ và $C$ cũng vậy.
-- only 2 ~ chỉ 2 :: That would be one factor at a time with one run each. ~ Đó là thay từng yếu tố với mỗi mức một lần chạy.
-- only 4 ~ chỉ 4 :: Those are the runs of **one** level of $A$. ~ Đó là các lần chạy của **một** mức $A$.
-? One factor at a time finds “A does nothing, B does nothing”. What may be true? ~ Thay từng yếu tố cho kết quả “A không tác dụng, B không tác dụng”. Điều gì vẫn có thể đúng?
-+ A and B together have a strong effect ~ A và B cùng nhau có tác dụng mạnh :: The combination was never tried. ~ Tổ hợp này chưa từng được thử.
-- nothing, both are certainly useless ~ không gì cả, chắc chắn đều vô dụng :: Only at the fixed setting of the other factor. ~ Chỉ đúng tại mức cố định của yếu tố kia.
-- the noise was exactly 0 ~ nhiễu đúng bằng 0 :: The result says nothing like that. ~ Kết quả không nói điều đó.
+? A full $2^3$ design has 8 runs. How many of them are used to estimate the effect of $A$? ~ Một thiết kế $2^3$ đầy đủ có 8 lần chạy. Bao nhiêu lần chạy được dùng để ước lượng hiệu ứng của $A$?
++ all 8 ~ cả 8 :: The mean of the four runs with $A=+$ is compared with the mean of the four runs with $A=-$. It's the same for $B$ and $C$. ~ Trung bình của bốn lần chạy có $A=+$ được so với trung bình của bốn lần chạy có $A=-$. Với $B$ và $C$ cũng vậy.
+- only 2 ~ chỉ 2 :: This would be the case if you changed one factor at a time, with one run for each level. ~ Đây là trường hợp thay đổi từng yếu tố một, mỗi mức một lần chạy.
+- only 4 ~ chỉ 4 :: These are only the runs at **one** level of $A$. ~ Đó chỉ là các lần chạy ở **một** mức của $A$.
+? You change one factor at a time, and neither A nor B seems to have an effect. What can still be true? ~ Bạn thay đổi từng yếu tố một, và cả A lẫn B dường như không có tác dụng. Điều gì vẫn có thể đúng?
++ A and B together have a strong effect ~ A và B cùng nhau có tác dụng mạnh :: This combination was never tested, so the experiment can't show it. ~ Tổ hợp này chưa từng được thử, nên thí nghiệm không thể cho thấy điều đó.
+- nothing, both are certainly useless ~ không gì cả, chắc chắn đều vô dụng :: The result is only true for the fixed level of the other factor. ~ Kết quả chỉ đúng tại mức cố định của yếu tố còn lại.
+- the noise was exactly 0 ~ nhiễu đúng bằng 0 :: The experiment doesn't give any information like that. ~ Thí nghiệm không cho thông tin nào như vậy.
 
 # s5-inter
-? Cell means: $A_1B_1=5$, $A_1B_2=9$, $A_2B_1=7$, $A_2B_2=11$. Is there an interaction? ~ Trung bình ô: $A_1B_1=5$, $A_1B_2=9$, $A_2B_1=7$, $A_2B_2=11$. Có tương tác không?
-+ No, $B$ adds 4 at both levels of $A$ ~ Không, $B$ thêm 4 ở cả hai mức $A$ :: Parallel lines. ~ Hai đường song song.
-- Yes, all four means are different ~ Có, bốn trung bình đều khác nhau :: Two main effects are enough for that. ~ Hai hiệu ứng chính là đủ để có điều đó.
-- Yes, both factors have an effect ~ Có, cả hai yếu tố đều có tác dụng :: Interaction means that the effect of one **depends** on the other. ~ Tương tác nghĩa là tác dụng của cái này **phụ thuộc** cái kia.
+? The cell means are $A_1B_1=5$, $A_1B_2=9$, $A_2B_1=7$ and $A_2B_2=11$. Is there an interaction? ~ Trung bình các ô là $A_1B_1=5$, $A_1B_2=9$, $A_2B_1=7$ và $A_2B_2=11$. Có tương tác không?
++ No, $B$ adds 4 at both levels of $A$ ~ Không, $B$ thêm 4 ở cả hai mức $A$ :: The effect of $B$ is the same at both levels of $A$, so the lines in the plot are parallel. ~ Tác dụng của $B$ như nhau ở cả hai mức của $A$, nên hai đường trên đồ thị song song.
+- Yes, all four means are different ~ Có, bốn trung bình đều khác nhau :: Two main effects are enough to make all four means different. ~ Chỉ cần hai hiệu ứng chính là bốn trung bình đã khác nhau.
+- Yes, both factors have an effect ~ Có, cả hai yếu tố đều có tác dụng :: There's only an interaction if the effect of one factor **depends** on the level of the other. ~ Chỉ có tương tác khi tác dụng của yếu tố này **phụ thuộc** vào mức của yếu tố kia.
 =! 9-5==11-7
-? The interaction is strong. Which sentence is a safe report? ~ Tương tác mạnh. Câu báo cáo nào an toàn?
-+ “With low heat choose B1, with high heat B2” ~ “Nhiệt thấp chọn B1, nhiệt cao chọn B2” :: Compare cells, one level of the other factor at a time. ~ So các ô, mỗi lần một mức của yếu tố kia.
-- “On average B2 is better, choose B2” ~ “Trung bình thì B2 tốt hơn, chọn B2” :: The average hides that B2 can be worse in one case. ~ Trung bình che mất việc B2 có thể tệ hơn trong một trường hợp.
-- “Neither factor matters” ~ “Không yếu tố nào quan trọng” :: A strong interaction means that both matter. ~ Tương tác mạnh nghĩa là cả hai đều quan trọng.
+? There's a strong interaction between the heat (A) and factor B. Which recommendation is right? ~ Có tương tác mạnh giữa nhiệt (A) và yếu tố B. Lời khuyên nào đúng?
++ “With low heat choose B1, with high heat B2” ~ “Nhiệt thấp chọn B1, nhiệt cao chọn B2” :: With a strong interaction, you should compare the cells separately for each level of the other factor. ~ Khi tương tác mạnh, nên so các ô riêng cho từng mức của yếu tố kia.
+- “On average B2 is better, choose B2” ~ “Trung bình thì B2 tốt hơn, chọn B2” :: The average doesn't show that B2 can be worse at one of the heat levels. ~ Trung bình không cho thấy B2 có thể tệ hơn ở một mức nhiệt nào đó.
+- “Neither factor matters” ~ “Không yếu tố nào quan trọng” :: A strong interaction means that both factors are important. ~ Tương tác mạnh nghĩa là cả hai yếu tố đều quan trọng.
 
 # s5-table
-? A $3\times4$ layout with 2 values per cell. The df for $A\times B$ and residual are ~ Bố trí $3\times4$ với 2 giá trị mỗi ô. df của $A\times B$ và phần dư là
-+ $6$ and $12$ ~ $6$ và $12$ :: $(3-1)(4-1)$ and $12\cdot(2-1)$. ~ $(3-1)(4-1)$ và $12\cdot(2-1)$.
-- $12$ and $12$ ~ $12$ và $12$ :: 12 cells, but the levels minus 1 are multiplied. ~ Có 12 ô, nhưng phải nhân (số mức trừ 1).
+? A $3\times4$ layout has 2 values in each cell. What are the df for $A\times B$ and for the residual? ~ Một bố trí $3\times4$ có 2 giá trị trong mỗi ô. df của $A\times B$ và của phần dư là bao nhiêu?
++ $6$ and $12$ ~ $6$ và $12$ :: The df are $(3-1)(4-1)=6$ and $12\cdot(2-1)=12$. ~ Các bậc tự do là $(3-1)(4-1)=6$ và $12\cdot(2-1)=12$.
+- $12$ and $12$ ~ $12$ và $12$ :: There are 12 cells. But for the interaction, you multiply the numbers of levels minus 1. ~ Có 12 ô. Nhưng với tương tác thì phải nhân các số mức đã trừ 1.
 - $6$ and $23$ ~ $6$ và $23$ :: 23 is the total df. ~ 23 là df tổng.
 =! 2*3==6 and 12*(2-1)==12 and 24-1==23
-? With one value per cell ($n=1$), how can you still test $A$ and $B$? ~ Với một giá trị mỗi ô ($n=1$), làm sao vẫn kiểm định được $A$ và $B$?
-+ Assume no interaction and use $A\times B$ as residual ~ Giả sử không có tương tác và dùng $A\times B$ làm phần dư :: The price is an assumption that you can't check well. ~ Cái giá là một giả định khó kiểm tra.
-- Use the total mean square as residual ~ Dùng trung bình bình phương tổng làm phần dư :: That contains the effects themselves. ~ Nó chứa chính các hiệu ứng.
-- Copy every value once ~ Chép mỗi giá trị thêm một lần :: Copies are no new information. ~ Bản sao không phải thông tin mới.
+? There's only one value in each cell ($n=1$). How can you still test $A$ and $B$? ~ Mỗi ô chỉ có một giá trị ($n=1$). Làm thế nào vẫn kiểm định được $A$ và $B$?
++ Assume no interaction and use $A\times B$ as residual ~ Giả sử không có tương tác và dùng $A\times B$ làm phần dư :: The disadvantage is that you can hardly check this assumption. ~ Nhược điểm là giả định này rất khó kiểm tra.
+- Use the total mean square as residual ~ Dùng trung bình bình phương tổng làm phần dư :: The total mean square also contains the effects you want to test. ~ Trung bình bình phương tổng chứa cả những hiệu ứng mà bạn muốn kiểm định.
+- Copy every value once ~ Chép mỗi giá trị thêm một lần :: Copied values don't contain any new information. ~ Các giá trị chép lại không chứa thông tin mới nào.
 
 # s6-latin
-? A $5\times5$ Latin square needs how many runs, and how many would all combinations need? ~ Hình vuông Latin $5\times5$ cần bao nhiêu lần chạy, và mọi tổ hợp cần bao nhiêu?
-+ $25$ and $125$ ~ $25$ và $125$ :: $k^2$ instead of $k^3$. ~ $k^2$ thay vì $k^3$.
-- $15$ and $125$ ~ $15$ và $125$ :: Each of the 25 cells is a run. ~ Mỗi ô trong 25 ô là một lần chạy.
-- $25$ and $75$ ~ $25$ và $75$ :: Three factors with 5 levels: $5\cdot5\cdot5$. ~ Ba yếu tố 5 mức: $5\cdot5\cdot5$.
-? When is a Latin square **not** allowed? ~ Khi nào **không** được dùng hình vuông Latin?
-+ if row and treatment may interact ~ khi dòng và treatment có thể tương tác :: The square has no room to see an interaction. It would disturb the treatment effects. ~ Hình vuông không có chỗ để thấy tương tác. Nó sẽ làm nhiễu hiệu ứng treatment.
-- if there are two nuisance factors ~ khi có hai yếu tố gây nhiễu :: That's exactly its purpose. ~ Đó chính là mục đích của nó.
-- if the treatments are categories ~ khi treatment là loại :: Letters are categories by nature. ~ Các chữ cái vốn là loại.
+? How many runs does a $5\times5$ Latin square need, and how many would you need for all combinations? ~ Một hình vuông Latin $5\times5$ cần bao nhiêu lần chạy, và nếu chạy mọi tổ hợp thì cần bao nhiêu?
++ $25$ and $125$ ~ $25$ và $125$ :: A Latin square uses $k^2=25$ runs instead of all $k^3=125$ combinations. ~ Hình vuông Latin dùng $k^2=25$ lần chạy thay vì tất cả $k^3=125$ tổ hợp.
+- $15$ and $125$ ~ $15$ và $125$ :: Each of the 25 cells of the square is a run. ~ Mỗi ô trong 25 ô của hình vuông là một lần chạy.
+- $25$ and $75$ ~ $25$ và $75$ :: There are three factors with 5 levels each, so all combinations are $5\cdot5\cdot5=125$. ~ Có ba yếu tố, mỗi yếu tố 5 mức, nên tất cả tổ hợp là $5\cdot5\cdot5=125$.
+? In which case should you **not** use a Latin square? ~ Trường hợp nào **không** nên dùng hình vuông Latin?
++ Rows and treatments may interact ~ Dòng và treatment có thể tương tác với nhau :: The analysis assumes that there are no interactions. If there are any, they distort the estimates of the treatment effects. ~ Phân tích này giả định không có tương tác. Nếu có, chúng làm sai lệch ước lượng hiệu ứng của treatment.
+- There are two nuisance factors ~ Có hai yếu tố gây nhiễu :: This is exactly what a Latin square is used for. ~ Đây chính là trường hợp dùng hình vuông Latin.
+- The treatments are categories ~ Các treatment là các loại :: This is no problem, because the letters stand for categories anyway. ~ Điều này không sao, vì các chữ cái vốn đại diện cho các loại.
 
 # s6-table
-? The residual df of a $6\times6$ Latin square are ~ df phần dư của hình vuông Latin $6\times6$ là
-+ $20$ :: $(k-1)(k-2)=5\cdot4$. ~ $(k-1)(k-2)=5\cdot4$.
-- $25$ :: That is $(k-1)^2$, an RCBD. The third factor is missing. ~ Đó là $(k-1)^2$, của RCBD. Thiếu yếu tố thứ ba.
-- $30$ :: That is $k(k-1)$. ~ Đó là $k(k-1)$.
+? How many residual df does a $6\times6$ Latin square have? ~ Một hình vuông Latin $6\times6$ có bao nhiêu df phần dư?
++ $20$ :: The residual df are $(k-1)(k-2)=5\cdot4=20$. ~ df phần dư là $(k-1)(k-2)=5\cdot4=20$.
+- $25$ :: $(k-1)^2$ is the value for an RCBD. In a Latin square, the third factor uses another $k-1$ df. ~ $(k-1)^2$ là giá trị của RCBD. Trong hình vuông Latin, yếu tố thứ ba dùng thêm $k-1$ df nữa.
+- $30$ :: This is $k(k-1)$. The df of the other factors still have to be subtracted. ~ Đây là $k(k-1)$. Còn phải trừ df của các yếu tố khác.
 =! 35-3*5==20
-? In the residual of a Latin square, why is the grand mean added **twice**? ~ Trong phần dư của hình vuông Latin, vì sao cộng trung bình chung **hai lần**?
-+ Three means were subtracted, each contains it ~ Đã trừ ba trung bình, mỗi cái đều chứa nó :: It should be subtracted only once in total. ~ Tổng cộng chỉ nên trừ nó một lần.
-- There are two nuisance factors ~ Có hai yếu tố gây nhiễu :: The count comes from the three means: row, column, letter. ~ Con số đó đến từ ba trung bình: dòng, cột, chữ cái.
-- To make the residual positive ~ Để phần dư dương :: Residuals are negative about half of the time. ~ Phần dư âm khoảng một nửa số lần.
+? In the formula for the residual of a Latin square, why do we add the overall mean **twice**? ~ Trong công thức phần dư của hình vuông Latin, vì sao phải cộng trung bình chung **hai lần**?
++ It's part of all three means that are subtracted ~ Nó nằm trong cả ba trung bình bị trừ đi :: Altogether the overall mean should only be subtracted once, so it has to be added twice. ~ Tổng cộng chỉ được trừ trung bình chung một lần, nên phải cộng lại hai lần.
+- Because there are two nuisance factors ~ Vì có hai yếu tố gây nhiễu :: The number doesn't come from the nuisance factors but from the three means that are subtracted: row, column and letter. ~ Con số này không đến từ các yếu tố gây nhiễu mà từ ba trung bình bị trừ: dòng, cột và chữ cái.
+- To make the residual positive ~ Để phần dư dương :: Residuals don't have to be positive. About half of them are negative. ~ Phần dư không cần phải dương. Khoảng một nửa trong số chúng là số âm.
 
 # s6-graeco
-? What does “orthogonal” mean for two Latin squares? ~ “Trực giao” nghĩa là gì với hai hình vuông Latin?
-+ Every pair of letters appears exactly once ~ Mỗi cặp chữ xuất hiện đúng một lần :: So the Greek factor is balanced over the Latin letters. ~ Nên yếu tố Hy Lạp được cân bằng trên các chữ Latin.
-- One is the transpose of the other ~ Cái này là chuyển vị của cái kia :: Transposing doesn't guarantee that. ~ Chuyển vị không bảo đảm điều đó.
-- They have no letter in common ~ Chúng không có chữ chung :: The names of the letters don't matter. ~ Tên chữ không quan trọng.
-? A $5\times5$ Graeco-Latin square has how many residual df? ~ Hình vuông Graeco-Latin $5\times5$ có bao nhiêu df phần dư?
-+ $8$ :: $(k-1)(k-3)=4\cdot2$, or $24-4\cdot4$. ~ $(k-1)(k-3)=4\cdot2$, hay $24-4\cdot4$.
-- $12$ :: That's the plain Latin square. ~ Đó là hình vuông Latin thường.
-- $4$ :: Each factor takes 4 df, and there are four of them: $24-16$. ~ Mỗi yếu tố lấy 4 df, và có bốn yếu tố: $24-16$.
+? What does it mean that two Latin squares are orthogonal? ~ Hai hình vuông Latin trực giao nghĩa là gì?
++ Every pair of letters appears exactly once ~ Mỗi cặp chữ xuất hiện đúng một lần :: This means that each Greek letter appears once with every Latin letter, so their effects can be separated. ~ Nghĩa là mỗi chữ Hy Lạp xuất hiện đúng một lần với mỗi chữ Latin, nên tách được hiệu ứng của chúng.
+- One is the transpose of the other ~ Cái này là chuyển vị của cái kia :: If you transpose a square, the result isn't necessarily orthogonal to it. ~ Chuyển vị một hình vuông thì kết quả chưa chắc trực giao với nó.
+- They have no letter in common ~ Chúng không có chữ chung :: It doesn't matter which letters are used. ~ Dùng chữ nào cũng không quan trọng.
+? How many residual df does a $5\times5$ Graeco-Latin square have? ~ Một hình vuông Graeco-Latin $5\times5$ có bao nhiêu df phần dư?
++ $8$ :: The residual df are $(k-1)(k-3)=4\cdot2=8$. You can also calculate $24-4\cdot4=8$. ~ df phần dư là $(k-1)(k-3)=4\cdot2=8$. Cũng có thể tính $24-4\cdot4=8$.
+- $12$ :: This is the value for an ordinary Latin square. ~ Đây là giá trị của hình vuông Latin thông thường.
+- $4$ :: 4 is the df of a single factor. There are four factors, so $24-16=8$ df are left. ~ 4 là df của một yếu tố. Có bốn yếu tố nên còn lại $24-16=8$ df.
 =! 24-16==8
 
 # s7-balance
-? $t=5$ treatments in blocks of $k=3$, $b=10$ blocks. What are $r$ and $\lambda$? ~ $t=5$ treatment, block cỡ $k=3$, $b=10$ block. $r$ và $\lambda$ là gì?
-+ $r=6$, $\lambda=3$ :: $bk=30=5r$, then $\lambda=\frac{6\cdot2}4$. ~ $bk=30=5r$, rồi $\lambda=\frac{6\cdot2}4$.
-- $r=6$, $\lambda=2$ :: $r(k-1)=12$ partners are shared by $t-1=4$ others: 3 each. ~ $r(k-1)=12$ bạn cùng block chia cho $t-1=4$ treatment khác: mỗi cái 3.
-- $r=2$, $\lambda=1$ :: $r=bk/t$, not $b/t$. ~ $r=bk/t$, không phải $b/t$.
+? A BIBD has $t=5$ treatments and $b=10$ blocks of size $k=3$. What are $r$ and $\lambda$? ~ Một BIBD có $t=5$ treatment và $b=10$ block cỡ $k=3$. $r$ và $\lambda$ bằng bao nhiêu?
++ $r=6$, $\lambda=3$ :: From $bk=30=5r$ we get $r=6$, and then $\lambda=\frac{6\cdot2}4=3$. ~ Từ $bk=30=5r$ ta có $r=6$, rồi $\lambda=\frac{6\cdot2}4=3$.
+- $r=6$, $\lambda=2$ :: Each treatment has $r(k-1)=12$ partners in its blocks. They're divided among $t-1=4$ other treatments, which gives 3 for each. ~ Mỗi treatment có $r(k-1)=12$ bạn cùng block. Chia đều cho $t-1=4$ treatment khác thì mỗi treatment được 3.
+- $r=2$, $\lambda=1$ :: The formula is $r=bk/t$, not $b/t$. ~ Công thức là $r=bk/t$, không phải $b/t$.
 =! 10*3/5==6 and 6*2/4==3
-? What does $\lambda$ count? ~ $\lambda$ đếm cái gì?
-+ how often two treatments share a block ~ hai treatment chung block bao nhiêu lần :: The same number for every pair. That's the “balanced”. ~ Cặp nào cũng cùng số đó. Đó là chữ “cân bằng”.
-- how often a treatment is used ~ một treatment được dùng bao nhiêu lần :: That is $r$. ~ Đó là $r$.
-- how many treatments fit into a block ~ một block chứa được bao nhiêu treatment :: That is $k$. ~ Đó là $k$.
+? What does the number $\lambda$ of a BIBD tell you? ~ Số $\lambda$ của một BIBD cho biết điều gì?
++ how often two treatments are in the same block ~ hai treatment nằm chung một block bao nhiêu lần :: This number is the same for every pair of treatments. That's why the design is called balanced. ~ Con số này như nhau với mọi cặp treatment. Vì vậy thiết kế được gọi là cân bằng.
+- how often a treatment is used ~ một treatment được dùng bao nhiêu lần :: This number is called $r$. ~ Con số này gọi là $r$.
+- how many treatments fit into a block ~ một block chứa được bao nhiêu treatment :: This number is called $k$. ~ Con số này gọi là $k$.
 
 # s7-adj
-? Why are raw treatment means unfair in a BIBD? ~ Vì sao trung bình thô của treatment không công bằng trong BIBD?
-+ Treatments met different blocks ~ Các treatment gặp các block khác nhau :: One may have been in the generous blocks only. ~ Một treatment có thể toàn nằm trong các block “dễ tính”.
-- Treatments have different numbers of values ~ Các treatment có số giá trị khác nhau :: Every treatment has $r$ values. ~ Treatment nào cũng có $r$ giá trị.
-- The blocks have different sizes ~ Các block có cỡ khác nhau :: Every block has $k$ units. ~ Block nào cũng có $k$ đơn vị.
-? You compute $Q_A=3$, $Q_B=-5$, $Q_C=1$ for three treatments. What do you notice? ~ Bạn tính được $Q_A=3$, $Q_B=-5$, $Q_C=1$ cho ba treatment. Bạn nhận thấy gì?
-+ There's a mistake, the sum must be 0 ~ Có lỗi, tổng phải bằng 0 :: $3-5+1=-1$. The totals minus all block sums must cancel. ~ $3-5+1=-1$. Tổng các treatment trừ tổng các block phải triệt tiêu.
-- $B$ is significantly worse ~ $B$ tệ hơn có ý nghĩa :: Nothing can be tested before the sum is right. ~ Chưa thể kiểm định gì khi tổng còn sai.
-- The design isn't balanced ~ Thiết kế không cân bằng :: Balance is a property of the plan, not of the data. ~ Cân bằng là tính chất của kế hoạch, không phải của dữ liệu.
-? In R, which model gives the adjusted test for treatments? ~ Trong R, mô hình nào cho kiểm định treatment đã hiệu chỉnh?
-+ `lm(y ~ factor(block) + factor(trt))` :: `anova` adjusts each row for the rows above it, so blocks go first. ~ `anova` hiệu chỉnh mỗi dòng theo các dòng phía trên, nên block phải đứng trước.
-- `lm(y ~ factor(trt) + factor(block))` :: Here the treatment row isn't adjusted. ~ Ở đây dòng treatment chưa được hiệu chỉnh.
-- `lm(y ~ factor(trt))` :: This ignores the blocks completely. ~ Mô hình này bỏ qua hoàn toàn các block.
+? Why can't you compare the raw treatment means in a BIBD directly? ~ Vì sao trong BIBD không thể so trực tiếp trung bình thô của các treatment?
++ The treatments were used in different blocks ~ Các treatment nằm trong những block khác nhau :: For example, one treatment could have been in the blocks with the highest values. ~ Chẳng hạn, một treatment có thể rơi vào đúng những block có giá trị cao nhất.
+- Treatments have different numbers of values ~ Các treatment có số giá trị khác nhau :: In a BIBD, every treatment has the same number $r$ of values. ~ Trong BIBD, treatment nào cũng có cùng $r$ giá trị.
+- The blocks have different sizes ~ Các block có cỡ khác nhau :: In a BIBD, every block has the same number $k$ of units. ~ Trong BIBD, block nào cũng có cùng $k$ đơn vị.
+? For three treatments you calculate $Q_A=3$, $Q_B=-5$ and $Q_C=1$. What do you notice? ~ Với ba treatment, bạn tính được $Q_A=3$, $Q_B=-5$ và $Q_C=1$. Bạn nhận thấy điều gì?
++ There's a mistake, because the sum has to be 0 ~ Có lỗi tính toán, vì tổng phải bằng 0 :: Here $3-5+1=-1$. The adjusted totals $Q$ of all treatments always add up to 0. ~ Ở đây $3-5+1=-1$. Các tổng đã hiệu chỉnh $Q$ của mọi treatment luôn cộng lại bằng 0.
+- $B$ is significantly worse ~ $B$ tệ hơn có ý nghĩa :: You can't test anything until the calculation is correct. ~ Chưa thể kiểm định gì khi phép tính còn sai.
+- The design isn't balanced ~ Thiết kế không cân bằng :: Whether a design is balanced depends on the plan and not on the measured values. ~ Thiết kế có cân bằng hay không là do kế hoạch, không phụ thuộc vào giá trị đo được.
+? You analyze a BIBD in R. With which model does `anova` give the adjusted test for the treatments? ~ Bạn phân tích một BIBD trong R. Với mô hình nào thì `anova` cho kiểm định treatment đã hiệu chỉnh?
++ `lm(y ~ factor(block) + factor(trt))` :: `anova` adjusts each row for the rows above it. So the blocks have to come first. ~ `anova` hiệu chỉnh mỗi dòng theo các dòng phía trên. Vì vậy block phải đứng trước.
+- `lm(y ~ factor(trt) + factor(block))` :: In this order, the row of the treatments isn't adjusted for the blocks. ~ Với thứ tự này, dòng của treatment không được hiệu chỉnh theo block.
+- `lm(y ~ factor(trt))` :: This model ignores the blocks completely. ~ Mô hình này hoàn toàn bỏ qua các block.
 
 # s8-cube
-? $\bar y$ at $A=+$ is 34, at $A=-$ it is 26. What is the effect of $A$, and the regression coefficient? ~ $\bar y$ tại $A=+$ là 34, tại $A=-$ là 26. Hiệu ứng $A$ và hệ số hồi quy là bao nhiêu?
-+ $8$ and $4$ ~ $8$ và $4$ :: From $-1$ to $+1$ are **two** units of $x$. ~ Từ $-1$ tới $+1$ là **hai** đơn vị của $x$.
-- $8$ and $8$ ~ $8$ và $8$ :: The coefficient is per one unit: half. ~ Hệ số tính cho một đơn vị: bằng một nửa.
-- $4$ and $8$ ~ $4$ và $8$ :: The two were exchanged. ~ Hai số bị đổi chỗ.
-? A run has $A=-$, $B=+$, $C=-$. Its sign in the column $ABC$ is ~ Một lần chạy có $A=-$, $B=+$, $C=-$. Dấu của nó ở cột $ABC$ là
-+ $+$ :: $(-)(+)(-)=+$. ~ $(-)(+)(-)=+$.
-- $-$ :: Two minus signs cancel. ~ Hai dấu trừ triệt tiêu nhau.
-- $0$ :: At two levels there are only $+$ and $-$. ~ Với hai mức chỉ có $+$ và $-$.
-? $2^4$ design, one run per corner, $\sigma=6$. The standard error of an effect is ~ Thiết kế $2^4$, mỗi góc một lần chạy, $\sigma=6$. Sai số chuẩn của một hiệu ứng là
-+ $3$ :: $\sqrt{4\sigma^2/N}=2\cdot6/\sqrt{16}$. ~ $\sqrt{4\sigma^2/N}=2\cdot6/\sqrt{16}$.
-- $1.5$ :: That's the se of the **coefficient**, $\sigma/\sqrt N$. ~ Đó là se của **hệ số**, $\sigma/\sqrt N$.
-- $6$ :: Averaging over 8 runs on each side makes it smaller. ~ Lấy trung bình 8 lần chạy mỗi bên làm nó nhỏ đi.
+? The mean of $y$ is 34 at $A=+$ and 26 at $A=-$. What are the effect of $A$ and its regression coefficient? ~ Trung bình của $y$ là 34 khi $A=+$ và 26 khi $A=-$. Hiệu ứng của $A$ và hệ số hồi quy của nó là bao nhiêu?
++ $8$ and $4$ ~ $8$ và $4$ :: The effect is $34-26=8$. From $-1$ to $+1$, $x$ changes by **two** units, so the coefficient is half as large. ~ Hiệu ứng là $34-26=8$. Từ $-1$ tới $+1$, $x$ thay đổi **hai** đơn vị nên hệ số chỉ bằng một nửa.
+- $8$ and $8$ ~ $8$ và $8$ :: The coefficient is the change for one unit of $x$, which is only half of the effect. ~ Hệ số là mức thay đổi ứng với một đơn vị của $x$, chỉ bằng một nửa hiệu ứng.
+- $4$ and $8$ ~ $4$ và $8$ :: Here the effect and the coefficient were swapped. ~ Ở đây hiệu ứng và hệ số bị đổi chỗ cho nhau.
+? In one run, $A=-$, $B=+$ and $C=-$. Which sign does this run have in the column $ABC$? ~ Trong một lần chạy, $A=-$, $B=+$ và $C=-$. Lần chạy này có dấu gì ở cột $ABC$?
++ $+$ :: You multiply the three signs: $(-)(+)(-)=+$. ~ Nhân ba dấu với nhau: $(-)(+)(-)=+$.
+- $-$ :: There are two minus signs, and their product is plus. ~ Có hai dấu trừ, và tích của chúng là dấu cộng.
+- $0$ :: With two levels, a column only contains $+$ and $-$. ~ Với hai mức, một cột chỉ chứa $+$ và $-$.
+? A $2^4$ design has one run at each corner, and $\sigma=6$. What is the standard error of an effect? ~ Một thiết kế $2^4$ có một lần chạy ở mỗi góc, và $\sigma=6$. Sai số chuẩn của một hiệu ứng là bao nhiêu?
++ $3$ :: The formula is $\sqrt{4\sigma^2/N}=2\cdot6/\sqrt{16}=3$. ~ Công thức là $\sqrt{4\sigma^2/N}=2\cdot6/\sqrt{16}=3$.
+- $1.5$ :: This is the standard error of the **coefficient**, $\sigma/\sqrt N$. For the effect, it's twice as large. ~ Đây là sai số chuẩn của **hệ số**, $\sigma/\sqrt N$. Với hiệu ứng thì lớn gấp đôi.
+- $6$ :: The effect is the difference of two means of 8 runs each, so its standard error is smaller than $\sigma$. ~ Hiệu ứng là hiệu của hai trung bình, mỗi trung bình từ 8 lần chạy, nên sai số chuẩn của nó nhỏ hơn $\sigma$.
 =! 2*6/sqrt(16)==3
 
 # s8-int
 ? $\text{ME}(A)=6$ and $\text{INT}(A,B)=4$. What is the effect of $A$ when $B=-$? ~ $\text{ME}(A)=6$ và $\text{INT}(A,B)=4$. Tác dụng của $A$ khi $B=-$ là bao nhiêu?
-+ $2$ :: $6-4$. At $B=+$ it is $6+4=10$. ~ $6-4$. Khi $B=+$ thì là $6+4=10$.
-- $10$ :: That's the case $B=+$. ~ Đó là trường hợp $B=+$.
-- $6$ :: That's the average over both levels of $B$. ~ Đó là trung bình trên hai mức của $B$.
-? The interaction plot shows crossing lines with opposite slopes. Which word fits? ~ Đồ thị tương tác có hai đường cắt nhau với độ dốc ngược nhau. Từ nào đúng?
-+ antagonistic ~ đối kháng :: The best level of one factor depends on the other. ~ Mức tốt nhất của yếu tố này phụ thuộc yếu tố kia.
-- synergistic ~ hiệp đồng :: Then both slopes would have the same sign. ~ Khi đó hai độ dốc phải cùng dấu.
-- additive ~ cộng tính :: Then the lines would be parallel. ~ Khi đó hai đường phải song song.
++ $2$ :: At $B=-$ the effect of $A$ is $6-4=2$, and at $B=+$ it's $6+4=10$. ~ Khi $B=-$, tác dụng của $A$ là $6-4=2$, còn khi $B=+$ là $6+4=10$.
+- $10$ :: This is the effect of $A$ at $B=+$. ~ Đây là tác dụng của $A$ khi $B=+$.
+- $6$ :: 6 is the average effect of $A$ over both levels of $B$. ~ 6 là tác dụng trung bình của $A$ trên cả hai mức của $B$.
+? In an interaction plot, the two lines cross, and one goes up while the other goes down. What do you call this interaction? ~ Trên đồ thị tương tác, hai đường cắt nhau, một đường đi lên còn đường kia đi xuống. Tương tác này gọi là gì?
++ antagonistic ~ đối kháng :: The effect of one factor changes its sign, so the best level depends on the other factor. ~ Tác dụng của một yếu tố đổi dấu, nên mức tốt nhất phụ thuộc vào yếu tố còn lại.
+- synergistic ~ hiệp đồng :: For a synergistic interaction, both slopes have the same sign. ~ Với tương tác hiệp đồng, hai độ dốc cùng dấu.
+- additive ~ cộng tính :: If there were no interaction, the lines would be parallel. ~ Nếu không có tương tác thì hai đường song song.
 
 # s8-halfn
-? In a half-normal plot most points lie on a line through 0, two lie far above. The two are ~ Trên đồ thị half-normal, phần lớn điểm nằm trên đường qua 0, hai điểm nằm cao hẳn. Hai điểm đó là
-+ probably real effects ~ có lẽ là hiệu ứng thật :: Noise alone would follow the line of the small ones. ~ Chỉ có nhiễu thì các điểm sẽ theo đường của những điểm nhỏ.
-- outliers to be deleted ~ điểm ngoại lai cần xóa :: They are effects, not data points. ~ Chúng là hiệu ứng, không phải điểm dữ liệu.
-- proof of equal variances ~ bằng chứng phương sai bằng nhau :: The plot says nothing about that. ~ Đồ thị không nói gì về điều đó.
-? $A$, $AB$ and $BCD$ look equally large. Which one do you doubt first? ~ $A$, $AB$ và $BCD$ trông lớn như nhau. Bạn nghi ngờ cái nào trước?
-+ $BCD$ :: Low orders matter more (hierarchy), and none of its parents is active (heredity). ~ Bậc thấp quan trọng hơn (hierarchy), và không “cha mẹ” nào của nó có tác dụng (heredity).
-- $A$ :: Main effects are the most likely to be real. ~ Hiệu ứng chính dễ là thật nhất.
-- $AB$ :: Its parent $A$ is active, so it's believable. ~ “Cha” $A$ của nó có tác dụng nên nó đáng tin.
+? In a half-normal plot most of the points lie on a line through 0, but two lie far above it. What does this mean for the two effects? ~ Trên đồ thị half-normal, phần lớn điểm nằm trên một đường qua 0, nhưng có hai điểm nằm cao hơn hẳn. Hai hiệu ứng này là gì?
++ They're probably real effects ~ Có lẽ là hiệu ứng thật :: If there were only noise, all points would lie close to the line. ~ Nếu chỉ có nhiễu thì mọi điểm đều nằm gần đường thẳng.
+- They're outliers that you should delete ~ Là các ngoại lai nên xóa đi :: The points in this plot are effects and not observations, so you can't delete them. ~ Các điểm trên đồ thị này là hiệu ứng chứ không phải quan sát, nên không thể xóa.
+- They prove that the variances are equal ~ Là bằng chứng phương sai bằng nhau :: This plot doesn't give any information about the variances. ~ Đồ thị này không cho thông tin gì về phương sai.
+? In the plot, $A$, $AB$ and $BCD$ look equally large. Which of them is the least likely to be real? ~ Trên đồ thị, $A$, $AB$ và $BCD$ trông lớn như nhau. Hiệu ứng nào ít có khả năng là thật nhất?
++ $BCD$ :: Effects of low order are usually more important (hierarchy). Also, none of the factors in $BCD$ is active on its own (heredity). ~ Các hiệu ứng bậc thấp thường quan trọng hơn (hierarchy). Ngoài ra, không yếu tố nào trong $BCD$ có tác dụng riêng (heredity).
+- $A$ :: Main effects are the most likely ones to be real. ~ Hiệu ứng chính là loại có khả năng có thật cao nhất.
+- $AB$ :: The main effect $A$ is active, so an interaction that contains $A$ is plausible. ~ Hiệu ứng chính $A$ có tác dụng, nên một tương tác chứa $A$ là hợp lý.
 
 # s8-disp
-? Why is $\ln s^2$ analyzed and not $s^2$? ~ Vì sao phân tích $\ln s^2$ mà không phải $s^2$?
-+ Factors multiply variances, the log makes it adding ~ Các yếu tố nhân phương sai lên, log biến thành cộng :: And the skewed shape of $s^2$ gets closer to normal. ~ Và dạng lệch của $s^2$ trở nên gần chuẩn hơn.
-- $s^2$ can be negative ~ $s^2$ có thể âm :: A variance is never negative. $\ln s^2$ may be. ~ Phương sai không bao giờ âm. $\ln s^2$ thì có thể.
-- The log removes all interactions ~ Log loại bỏ mọi tương tác :: Some may disappear, but that isn't guaranteed. ~ Vài tương tác có thể biến mất nhưng không chắc.
-? Target 50. Factor $C$ changes only the spread, factor $E$ only the mean. What is the right order? ~ Đích là 50. Yếu tố $C$ chỉ đổi độ phân tán, $E$ chỉ đổi trung bình. Thứ tự đúng là gì?
-+ first set $C$, then use $E$ to reach 50 ~ đặt $C$ trước, rồi dùng $E$ để đạt 50 :: $E$ is the adjustment factor. It doesn't spoil the small spread. ~ $E$ là yếu tố điều chỉnh. Nó không làm hỏng độ phân tán nhỏ.
-- first set $E$, then $C$ isn't needed ~ đặt $E$ trước, rồi không cần $C$ :: On target on average, but single pieces still vary a lot. ~ Trung bình đúng đích nhưng từng sản phẩm vẫn dao động nhiều.
-- set both to the level with the largest mean ~ đặt cả hai ở mức có trung bình lớn nhất :: The goal is 50, not “as large as possible”. ~ Mục tiêu là 50, không phải “càng lớn càng tốt”.
+? Why do we analyze $\ln s^2$ and not $s^2$? ~ Vì sao ta phân tích $\ln s^2$ chứ không phải $s^2$?
++ The log turns multiplied effects into sums ~ Log biến các hiệu ứng nhân thành tổng :: Factors often multiply a variance by some number. In addition, $\ln s^2$ is closer to a normal distribution than $s^2$. ~ Các yếu tố thường làm phương sai nhân lên một số lần nào đó. Ngoài ra, $\ln s^2$ gần phân phối chuẩn hơn $s^2$.
+- $s^2$ can be negative ~ $s^2$ có thể âm :: A variance is never negative. Only $\ln s^2$ can be negative. ~ Phương sai không bao giờ âm. Chỉ $\ln s^2$ mới có thể âm.
+- The log removes all interactions ~ Log loại bỏ mọi tương tác :: Some interactions may disappear, but there's no guarantee. ~ Một số tương tác có thể biến mất, nhưng không có gì đảm bảo.
+? The mean should be 50. Factor $C$ only influences the spread, and factor $E$ only the mean. What is the right order? ~ Trung bình cần đạt là 50. Yếu tố $C$ chỉ ảnh hưởng tới độ phân tán, còn yếu tố $E$ chỉ ảnh hưởng tới trung bình. Thứ tự đúng là gì?
++ first set $C$, then use $E$ to reach 50 ~ đặt $C$ trước, rồi dùng $E$ để đạt 50 :: $E$ is the adjustment factor. It changes the mean without making the spread larger again. ~ $E$ là yếu tố điều chỉnh. Nó thay đổi trung bình mà không làm độ phân tán lớn trở lại.
+- first set $E$, then $C$ isn't needed ~ đặt $E$ trước, rồi không cần $C$ :: The mean would be 50, but the single products would still vary a lot. ~ Trung bình sẽ là 50, nhưng từng sản phẩm vẫn chênh lệch nhau nhiều.
+- set both to the level with the largest mean ~ đặt cả hai ở mức có trung bình lớn nhất :: The goal is a mean of 50, not the largest possible mean. ~ Mục tiêu là trung bình bằng 50, không phải trung bình lớn nhất có thể.
 
 # s8-block
-? A $2^4$ design in two blocks. Which effect do you confound with the block? ~ Thiết kế $2^4$ trong hai block. Bạn trộn hiệu ứng nào với block?
-+ $ABCD$ :: The highest order is the least likely to matter. ~ Bậc cao nhất ít có khả năng quan trọng nhất.
-- $AB$ :: Two-factor interactions are often real. ~ Tương tác hai yếu tố thường có thật.
-- $A$ :: You would lose a main effect. ~ Bạn sẽ mất một hiệu ứng chính.
-? $2^4$ in four blocks with $B_1=ABD$ and $B_2=BCD$. What else is lost? ~ $2^4$ trong bốn block với $B_1=ABD$ và $B_2=BCD$. Còn mất gì nữa?
-+ $AC$ :: $ABD\cdot BCD=AC$. The product always goes, too. ~ $ABD\cdot BCD=AC$. Tích của chúng cũng luôn mất theo.
-- nothing else ~ không mất gì nữa :: Four blocks have 3 df, so three effects are lost. ~ Bốn block có 3 df nên mất ba hiệu ứng.
-- $ABCD$ :: Letters that appear twice cancel: $B$ and $D$. ~ Chữ xuất hiện hai lần thì triệt tiêu: $B$ và $D$.
+? You run a $2^4$ design in two blocks. Which effect should be confounded with the blocks? ~ Bạn chạy một thiết kế $2^4$ trong hai block. Nên để hiệu ứng nào bị trộn với block?
++ $ABCD$ :: The interaction of the highest order is the one that is least likely to be important. ~ Tương tác bậc cao nhất là cái ít có khả năng quan trọng nhất.
+- $AB$ :: Interactions of two factors are often real, so you want to be able to estimate them. ~ Tương tác hai yếu tố thường có thật nên cần ước lượng được chúng.
+- $A$ :: Then you couldn't estimate the main effect of $A$ anymore. ~ Khi đó không còn ước lượng được hiệu ứng chính của $A$.
+? A $2^4$ design has four blocks, with $B_1=ABD$ and $B_2=BCD$. Which other effect is confounded with the blocks? ~ Một thiết kế $2^4$ có bốn block, với $B_1=ABD$ và $B_2=BCD$. Hiệu ứng nào nữa cũng bị trộn với block?
++ $AC$ :: The product of the two is also confounded with the blocks: $ABD\cdot BCD=AC$. ~ Tích của hai hiệu ứng này cũng bị trộn với block: $ABD\cdot BCD=AC$.
+- nothing else ~ không mất gì nữa :: Four blocks have 3 df, so three effects are confounded with them. ~ Bốn block có 3 df nên có ba hiệu ứng bị trộn với chúng.
+- $ABCD$ :: In the product, letters that appear twice cancel. Here these are $B$ and $D$. ~ Trong tích, những chữ xuất hiện hai lần thì triệt tiêu. Ở đây là $B$ và $D$.
 
 # s9-alias
-? In a $2^{4-1}$ with $D=ABC$ the estimate of $AC$ is large. What did you really estimate? ~ Trong $2^{4-1}$ với $D=ABC$, ước lượng của $AC$ lớn. Thật ra bạn đã ước lượng gì?
-+ $AC+BD$ :: The two columns are identical. ~ Hai cột giống hệt nhau.
-- $AC$ alone ~ chỉ $AC$ :: $BD$ has the same signs in all 8 runs. ~ $BD$ có cùng dấu ở cả 8 lần chạy.
-- $AC-BD$ :: That would come from the other half, $D=-ABC$. ~ Đó là của nửa còn lại, $D=-ABC$.
-? You run the same 8 runs of a half fraction three times. Can you now separate $AB$ from $CD$? ~ Bạn chạy cùng 8 lần chạy của nửa phân số ba lần. Giờ có tách được $AB$ khỏi $CD$ không?
-+ No, the columns are still identical ~ Không, các cột vẫn giống hệt nhau :: Replication shrinks noise, not aliasing. Different runs are needed. ~ Lặp lại làm nhỏ nhiễu, không xóa được alias. Cần các lần chạy khác.
-- Yes, the noise is smaller now ~ Có, vì giờ nhiễu nhỏ hơn :: You know the **sum** better, not its parts. ~ Bạn biết **tổng** chính xác hơn, không phải từng phần.
-- Yes, there are 24 runs, more than 16 ~ Có, vì có 24 lần chạy, nhiều hơn 16 :: Only 8 of them are different. ~ Chỉ có 8 lần khác nhau.
+? In a $2^{4-1}$ design with $D=ABC$, the estimate for $AC$ is large. What have you really estimated? ~ Trong thiết kế $2^{4-1}$ với $D=ABC$, ước lượng của $AC$ lớn. Thật ra bạn đã ước lượng cái gì?
++ $AC+BD$ :: $AC$ and $BD$ have exactly the same signs in all runs, so you can only estimate their sum. ~ $AC$ và $BD$ có dấu giống hệt nhau ở mọi lần chạy, nên chỉ ước lượng được tổng của chúng.
+- $AC$ alone ~ chỉ $AC$ :: $BD$ has the same signs as $AC$ in all 8 runs, so it's part of this estimate. ~ $BD$ có cùng dấu với $AC$ ở cả 8 lần chạy, nên nó nằm trong ước lượng này.
+- $AC-BD$ :: You would get this difference from the other half fraction with $D=-ABC$. ~ Hiệu này có được từ nửa còn lại, với $D=-ABC$.
+? You repeat the 8 runs of a half fraction three times. Can you now separate $AB$ from $CD$? ~ Bạn lặp lại 8 lần chạy của một nửa thiết kế ba lần. Bây giờ có tách được $AB$ khỏi $CD$ không?
++ No, the columns are still identical ~ Không, các cột vẫn giống hệt nhau :: More replicates reduce the noise, but the two effects are still aliased. To separate them, you need runs with other combinations. ~ Lặp lại nhiều hơn làm giảm nhiễu, nhưng hai hiệu ứng vẫn bị alias. Muốn tách chúng thì cần các lần chạy với tổ hợp khác.
+- Yes, the noise is smaller now ~ Có, vì giờ nhiễu nhỏ hơn :: You now know the **sum** more precisely, but not its two parts. ~ Giờ bạn biết **tổng** chính xác hơn, nhưng không biết từng phần.
+- Yes, there are 24 runs, more than 16 ~ Có, vì có 24 lần chạy, nhiều hơn 16 :: There are 24 runs, but only 8 different combinations. ~ Có 24 lần chạy, nhưng chỉ có 8 tổ hợp khác nhau.
 
 # s9-words
-? $I=ABCE=BCDF$. What is the third word? ~ $I=ABCE=BCDF$. Từ thứ ba là gì?
-+ $ADEF$ :: $ABCE\cdot BCDF$: $B$ and $C$ appear twice and cancel. ~ $ABCE\cdot BCDF$: $B$ và $C$ xuất hiện hai lần nên triệt tiêu.
-- $ABCDEF$ :: Letters that appear twice must be removed. ~ Chữ xuất hiện hai lần phải bỏ đi.
-- $BC$ :: That's what the words have in common. ~ Đó là phần chung của hai từ.
-? $I=ABCDE$. The alias of $BC$ is ~ $I=ABCDE$. Alias của $BC$ là
-+ $ADE$ :: $BC\cdot ABCDE$. ~ $BC\cdot ABCDE$.
-- $BCDE$ :: Multiply: letters that appear twice vanish. ~ Phải nhân: chữ xuất hiện hai lần biến mất.
-- $DE$ :: The $A$ got lost. ~ Bị mất chữ $A$.
-? How many words has the defining relation of a $2^{7-3}$ design (without $I$)? ~ Quan hệ định nghĩa của thiết kế $2^{7-3}$ có bao nhiêu từ (không kể $I$)?
-+ $7$ :: $2^3-1$: three generators and all their products. ~ $2^3-1$: ba phần tử sinh và mọi tích của chúng.
-- $3$ :: The products were forgotten. ~ Đã quên các tích.
-- $8$ :: $I$ itself isn't counted. ~ Không tính chính $I$.
+? The defining relation contains $I=ABCE=BCDF$. What is the third word? ~ Quan hệ định nghĩa có $I=ABCE=BCDF$. Từ thứ ba là gì?
++ $ADEF$ :: It's the product $ABCE\cdot BCDF$. The letters $B$ and $C$ appear twice, so they cancel. ~ Đó là tích $ABCE\cdot BCDF$. Chữ $B$ và $C$ xuất hiện hai lần nên triệt tiêu.
+- $ABCDEF$ :: In the product, letters that appear twice have to be removed. ~ Trong tích, những chữ xuất hiện hai lần phải bỏ đi.
+- $BC$ :: These are the letters that both words have in common. They're the ones that cancel. ~ Đây là các chữ chung của hai từ. Chính chúng bị triệt tiêu.
+? The defining relation is $I=ABCDE$. What is the alias of $BC$? ~ Quan hệ định nghĩa là $I=ABCDE$. Alias của $BC$ là gì?
++ $ADE$ :: Multiply $BC$ by the word: $BC\cdot ABCDE=ADE$. ~ Nhân $BC$ với từ đó: $BC\cdot ABCDE=ADE$.
+- $BCDE$ :: When you multiply, $B$ and $C$ appear twice, so both of them cancel. ~ Khi nhân, $B$ và $C$ xuất hiện hai lần nên cả hai đều triệt tiêu.
+- $DE$ :: The letter $A$ was forgotten. ~ Đã quên chữ $A$.
+? How many words does the defining relation of a $2^{7-3}$ design have (without $I$)? ~ Quan hệ định nghĩa của một thiết kế $2^{7-3}$ có bao nhiêu từ (không kể $I$)?
++ $7$ :: There are $2^3-1=7$ words, namely the three generators and all of their products. ~ Có $2^3-1=7$ từ, gồm ba phần tử sinh và mọi tích của chúng.
+- $3$ :: These are only the generators. Their products are words too. ~ Đây mới chỉ là các phần tử sinh. Tích của chúng cũng là từ.
+- $8$ :: The identity $I$ isn't counted. ~ Không tính $I$.
 =! 2**3-1==7
 
 # s9-res
-? $I=ABD=ACE=BCDE$. The resolution is ~ $I=ABD=ACE=BCDE$. Resolution là
-+ III ~ = :: The **shortest** word has 3 letters. ~ Từ **ngắn nhất** có 3 chữ.
-- IV :: That's the longest word. ~ Đó là từ dài nhất.
-- II :: No word has only 2 letters. ~ Không có từ nào chỉ có 2 chữ.
-? In a resolution IV design, a main effect is aliased with ~ Trong thiết kế resolution IV, hiệu ứng chính bị alias với
-+ three-factor interactions or higher ~ tương tác ba yếu tố trở lên :: $R-1=3$. ~ $R-1=3$.
-- two-factor interactions ~ tương tác hai yếu tố :: That's resolution III. ~ Đó là resolution III.
-- another main effect ~ một hiệu ứng chính khác :: That would be resolution II. ~ Đó là resolution II.
-? Two designs of resolution IV have $A_4=1$ and $A_4=3$. Which one is better? ~ Hai thiết kế resolution IV có $A_4=1$ và $A_4=3$. Cái nào tốt hơn?
-+ the one with $A_4=1$ ~ cái có $A_4=1$ :: Fewer short words, fewer mixed pairs: minimum aberration. ~ Ít từ ngắn hơn, ít cặp bị trộn hơn: minimum aberration.
-- the one with $A_4=3$ ~ cái có $A_4=3$ :: More words of length 4 mean more aliased pairs. ~ Nhiều từ độ dài 4 nghĩa là nhiều cặp bị alias hơn.
-- they are equally good ~ như nhau :: Resolution alone doesn't see the difference. ~ Chỉ nhìn resolution thì không thấy khác biệt.
+? The defining relation is $I=ABD=ACE=BCDE$. What is the resolution? ~ Quan hệ định nghĩa là $I=ABD=ACE=BCDE$. Resolution là bao nhiêu?
++ III ~ = :: The resolution is the length of the **shortest** word, and this has 3 letters. ~ Resolution là độ dài của từ **ngắn nhất**, ở đây có 3 chữ.
+- IV :: 4 is the length of the longest word. ~ 4 là độ dài của từ dài nhất.
+- II :: There's no word with only 2 letters. ~ Không có từ nào chỉ gồm 2 chữ.
+? With which effects is a main effect aliased in a resolution IV design? ~ Trong thiết kế resolution IV, một hiệu ứng chính bị alias với những hiệu ứng nào?
++ three-factor interactions or higher ~ tương tác ba yếu tố trở lên :: A main effect is aliased with interactions of at least $R-1=3$ factors. ~ Hiệu ứng chính bị alias với các tương tác của ít nhất $R-1=3$ yếu tố.
+- two-factor interactions ~ tương tác hai yếu tố :: This is the case for resolution III. ~ Đây là trường hợp resolution III.
+- another main effect ~ một hiệu ứng chính khác :: This would only happen with resolution II. ~ Điều này chỉ xảy ra với resolution II.
+? Two designs have resolution IV, one with $A_4=1$ and the other with $A_4=3$. Which one is better? ~ Hai thiết kế có resolution IV, một cái có $A_4=1$ và cái kia có $A_4=3$. Thiết kế nào tốt hơn?
++ the one with $A_4=1$ ~ cái có $A_4=1$ :: It has fewer words of length 4, so fewer pairs of two-factor interactions are aliased. This criterion is called minimum aberration. ~ Nó có ít từ độ dài 4 hơn nên ít cặp tương tác hai yếu tố bị alias hơn. Tiêu chí này gọi là minimum aberration.
+- the one with $A_4=3$ ~ cái có $A_4=3$ :: More words of length 4 mean that more pairs of two-factor interactions are aliased. ~ Nhiều từ độ dài 4 hơn nghĩa là nhiều cặp tương tác hai yếu tố bị alias hơn.
+- they are equally good ~ như nhau :: The resolution is the same, but the number of short words is different. ~ Resolution như nhau, nhưng số từ ngắn thì khác nhau.
 
 # s9-clear
-? The aliases of $D$ are $ABC$ and $ACEF$. $D$ is ~ Các alias của $D$ là $ABC$ và $ACEF$. $D$ là
-+ clear, but not strongly clear ~ clear nhưng không strongly clear :: The shortest alias has 3 letters. ~ Alias ngắn nhất có 3 chữ.
-- strongly clear ~ strongly clear :: That needs at least 4 letters in **every** alias. ~ Điều đó cần **mọi** alias có ít nhất 4 chữ.
-- not clear ~ không clear :: That would need an alias with 1 or 2 letters. ~ Điều đó cần một alias có 1 hoặc 2 chữ.
-? You expect that only the oven ($Q$) interacts with other factors. Which half of the $2^5$ do you choose? ~ Bạn đoán chỉ lò ($Q$) tương tác với các yếu tố khác. Chọn nửa nào của $2^5$?
-+ $I=BCDE$ :: $Q$ is in no word, so all $Q$ interactions are strongly clear. ~ $Q$ không nằm trong từ nào nên mọi tương tác với $Q$ đều strongly clear.
-- $I=BCQ$ :: Then $Q=BC$: even the main effect is mixed. ~ Khi đó $Q=BC$: ngay hiệu ứng chính cũng bị trộn.
-- $I=CDEQ$ :: Then $CQ=DE$ and similar pairs are mixed. ~ Khi đó $CQ=DE$ và các cặp tương tự bị trộn.
+? The aliases of $D$ are $ABC$ and $ACEF$. Is $D$ clear? ~ Các alias của $D$ là $ABC$ và $ACEF$. $D$ có clear không?
++ Yes, but it isn't strongly clear ~ Có, nhưng không strongly clear :: The shortest alias has 3 letters. For strongly clear it would need at least 4. ~ Alias ngắn nhất có 3 chữ. Muốn strongly clear thì phải có ít nhất 4.
+- Yes, it's even strongly clear ~ Có, thậm chí là strongly clear :: For this, **all** aliases would need at least 4 letters. ~ Muốn vậy, **mọi** alias phải có ít nhất 4 chữ.
+- No, it isn't clear ~ Không, nó không clear :: $D$ would only be not clear if it had an alias with 1 or 2 letters. ~ $D$ chỉ không clear khi nó có một alias gồm 1 hoặc 2 chữ.
+? You expect that only the oven ($Q$) interacts with other factors. Which half fraction of the $2^5$ do you choose? ~ Bạn nghĩ rằng chỉ có lò ($Q$) tương tác với các yếu tố khác. Nên chọn nửa nào của thiết kế $2^5$?
++ $I=BCDE$ :: $Q$ isn't part of the word, so all interactions with $Q$ are strongly clear. ~ $Q$ không nằm trong từ này nên mọi tương tác với $Q$ đều strongly clear.
+- $I=BCQ$ :: Then $Q=BC$, so even the main effect of $Q$ is aliased with an interaction. ~ Khi đó $Q=BC$, nên ngay cả hiệu ứng chính của $Q$ cũng bị alias với một tương tác.
+- $I=CDEQ$ :: Then $CQ=DE$, so the interactions with $Q$ are aliased with other two-factor interactions. ~ Khi đó $CQ=DE$, nên các tương tác với $Q$ bị alias với những tương tác hai yếu tố khác.
 
 # s9-more
-? You fold over **all** columns of a resolution III design. What do you gain? ~ Bạn gấp **mọi** cột của thiết kế resolution III. Được gì?
-+ Main effects are free of two-factor interactions ~ Hiệu ứng chính tách khỏi tương tác hai yếu tố :: All words of odd length vanish. ~ Mọi từ có độ dài lẻ biến mất.
-- All two-factor interactions are clear ~ Mọi tương tác hai yếu tố đều clear :: Words of length 4 stay, so pairs remain mixed. ~ Từ độ dài 4 vẫn còn nên các cặp vẫn trộn.
-- A full factorial design ~ Một full factorial :: It has only twice as many runs. ~ Nó chỉ có số lần chạy gấp đôi.
-? Only $D$ and its interactions are important to you. Which fold-over? ~ Bạn chỉ quan tâm $D$ và các tương tác của nó. Gấp kiểu nào?
-+ reverse only the column $D$ ~ chỉ đảo dấu cột $D$ :: Every word that contains $D$ vanishes. ~ Mọi từ chứa $D$ đều biến mất.
-- reverse all columns ~ đảo dấu mọi cột :: Words of even length with $D$ would stay. ~ Các từ độ dài chẵn có $D$ vẫn còn.
-- reverse all columns except $D$ ~ đảo dấu mọi cột trừ $D$ :: Then words with $D$ vanish only in some cases. ~ Khi đó từ có $D$ chỉ biến mất trong vài trường hợp.
+? You use a full fold-over of a resolution III design, so **all** columns are reversed. What is the advantage? ~ Bạn làm full fold-over cho một thiết kế resolution III, tức là đảo dấu **mọi** cột. Lợi ích là gì?
++ Main effects are no longer aliased with two-factor interactions ~ Hiệu ứng chính không còn bị alias với tương tác hai yếu tố :: In the combined design, all words with an odd number of letters disappear. ~ Trong thiết kế gộp lại, mọi từ có số chữ lẻ đều biến mất.
+- All two-factor interactions are clear ~ Mọi tương tác hai yếu tố đều clear :: Words of length 4 are still there, so some two-factor interactions are still aliased. ~ Các từ có 4 chữ vẫn còn, nên một số tương tác hai yếu tố vẫn bị alias.
+- A full factorial design ~ Một full factorial :: The combined design has only twice as many runs, which usually isn't enough for a full factorial. ~ Thiết kế gộp chỉ có số lần chạy gấp đôi, thường chưa đủ để thành full factorial.
+? Only $D$ and its interactions are important to you. Which fold-over do you use? ~ Bạn chỉ quan tâm tới $D$ và các tương tác của nó. Nên dùng kiểu fold-over nào?
++ reverse only the column $D$ ~ chỉ đảo dấu cột $D$ :: Then all words that contain $D$ disappear, so $D$ and its interactions are free of these aliases. ~ Khi đó mọi từ chứa $D$ biến mất, nên $D$ và các tương tác của nó không còn những alias này.
+- reverse all columns ~ đảo dấu mọi cột :: Then the words with an even number of letters stay, including those with $D$. ~ Khi đó các từ có số chữ chẵn vẫn còn, kể cả những từ chứa $D$.
+- reverse all columns except $D$ ~ đảo dấu mọi cột trừ $D$ :: Then only some of the words that contain $D$ disappear. ~ Khi đó chỉ một phần các từ chứa $D$ biến mất.
 
 # s10-model
-? Two plants in the same pot are ~ Hai cây trong cùng chậu thì
-+ positively correlated ~ tương quan dương :: They share the pot's luck $\epsilon_{ij}$. ~ Chúng chung may rủi của chậu $\epsilon_{ij}$.
-- independent, like all observations ~ độc lập, như mọi quan sát :: Only plants in **different** pots are. ~ Chỉ cây ở **khác** chậu mới độc lập.
-- negatively correlated ~ tương quan âm :: The model shares luck, it has no competition. ~ Mô hình chia sẻ may rủi, không có cạnh tranh.
-? Which factor is **random**? ~ Yếu tố nào là **ngẫu nhiên**?
-+ 8 batches of flour, taken from the store ~ 8 lô bột lấy từ kho :: Other batches would do as well. You care about their variance. ~ Lô khác cũng được. Bạn quan tâm phương sai của chúng.
-- 3 baking temperatures ~ 3 nhiệt độ nướng :: You want to compare exactly these three: fixed. ~ Bạn muốn so đúng ba mức này: cố định.
-- old recipe and new recipe ~ công thức cũ và mới :: Two chosen levels: fixed. ~ Hai mức đã chọn: cố định.
+? Two plants grow in the same pot. How are their values related? ~ Hai cây mọc trong cùng một chậu. Giá trị của chúng liên quan với nhau thế nào?
++ They're positively correlated ~ Chúng tương quan dương :: Both plants are influenced by the same random effect $\epsilon_{ij}$ of the pot. ~ Cả hai cây cùng chịu một hiệu ứng ngẫu nhiên $\epsilon_{ij}$ của chậu.
+- They're independent, like all observations ~ Chúng độc lập, như mọi quan sát :: Only plants in **different** pots are independent. ~ Chỉ những cây ở **khác** chậu mới độc lập.
+- They're negatively correlated ~ Chúng tương quan âm :: In this model, the plants share the effect of the pot. Competition between plants isn't part of the model. ~ Trong mô hình này, các cây cùng chung hiệu ứng của chậu. Sự cạnh tranh giữa các cây không có trong mô hình.
+? Which of these factors is **random**? ~ Yếu tố nào sau đây là **ngẫu nhiên**?
++ 8 batches of flour, taken from the store ~ 8 lô bột lấy từ kho :: You could just as well have used other batches. You're interested in how much the batches vary, not in these 8. ~ Dùng những lô khác cũng được. Điều cần quan tâm là các lô chênh lệch nhau bao nhiêu, không phải riêng 8 lô này.
+- 3 baking temperatures ~ 3 nhiệt độ nướng :: You want to compare exactly these three temperatures, so the factor is fixed. ~ Bạn muốn so đúng ba nhiệt độ này nên đây là yếu tố cố định.
+- old recipe and new recipe ~ công thức cũ và mới :: These two levels were chosen on purpose, so the factor is fixed. ~ Hai mức này được chọn có chủ ý nên đây là yếu tố cố định.
 
 # s10-f
-? 2 diets, 5 cages each, 6 mice per cage. The correct $F$ test for diet has the df ~ 2 chế độ ăn, mỗi loại 5 chuồng, mỗi chuồng 6 con chuột. Kiểm định $F$ đúng cho chế độ ăn có df
-+ $1$ and $8$ ~ $1$ và $8$ :: The diet was given to cages: $t(r-1)=2\cdot4$. ~ Chế độ ăn được gán cho chuồng: $t(r-1)=2\cdot4$.
-- $1$ and $50$ ~ $1$ và $50$ :: That's the mouse row, $tr(n-1)$. ~ Đó là dòng của chuột, $tr(n-1)$.
-- $1$ and $58$ ~ $1$ và $58$ :: That treats 60 mice as 60 independent units. ~ Đó là coi 60 con chuột như 60 đơn vị độc lập.
+? There are 2 diets with 5 cages each, and 6 mice in each cage. Which df does the correct $F$ test for the diet have? ~ Có 2 chế độ ăn, mỗi chế độ 5 chuồng, mỗi chuồng 6 con chuột. Kiểm định $F$ đúng cho chế độ ăn có các df nào?
++ $1$ and $8$ ~ $1$ và $8$ :: The diet was assigned to the cages, so the noise is estimated from the cages: $t(r-1)=2\cdot4=8$ df. ~ Chế độ ăn được gán cho chuồng nên nhiễu phải ước lượng từ các chuồng: $t(r-1)=2\cdot4=8$ df.
+- $1$ and $50$ ~ $1$ và $50$ :: 50 is the df for the mice, $tr(n-1)$. ~ 50 là df của các con chuột, $tr(n-1)$.
+- $1$ and $58$ ~ $1$ và $58$ :: This treats the 60 mice as 60 independent experimental units. ~ Như vậy là coi 60 con chuột như 60 đơn vị thí nghiệm độc lập.
 =! 2*4==8 and 10*5==50 and 60-2==58
-? Mean squares: treatment 60, pots 20, plants 4. The correct $F$ is ~ Trung bình bình phương: treatment 60, chậu 20, cây 4. $F$ đúng là
-+ $3$ :: $60/20$. Pots carry the treatment. ~ $60/20$. Chậu là nơi nhận treatment.
-- $15$ :: $60/4$ uses the plant row and makes the noise too small. ~ $60/4$ dùng dòng của cây và làm nhiễu quá nhỏ.
-- $5$ :: $20/4$ tests whether the pots differ. ~ $20/4$ kiểm định xem các chậu có khác nhau không.
-? What is the easy way to the same $F$ when all pots have the same $n$? ~ Khi mọi chậu có cùng $n$, cách dễ để ra cùng $F$ là gì?
-+ average each pot, then a one-way ANOVA ~ lấy trung bình mỗi chậu rồi làm ANOVA một yếu tố :: One value per experimental unit. ~ Mỗi đơn vị thí nghiệm một giá trị.
-- take one plant per pot at random ~ lấy ngẫu nhiên mỗi chậu một cây :: Valid, but you throw data away and get another $F$. ~ Hợp lệ nhưng bỏ phí dữ liệu và cho $F$ khác.
-- leave the pots out of the model ~ bỏ chậu ra khỏi mô hình :: Then plants are treated as units. ~ Khi đó cây bị coi là đơn vị.
+? The mean squares are 60 for the treatments, 20 for the pots and 4 for the plants. What is the correct $F$? ~ Trung bình bình phương là 60 cho treatment, 20 cho chậu và 4 cho cây. $F$ đúng bằng bao nhiêu?
++ $3$ :: The treatment was given to the pots, so you divide by the mean square of the pots: $60/20=3$. ~ Treatment được gán cho chậu nên phải chia cho trung bình bình phương của chậu: $60/20=3$.
+- $15$ :: Here $60/4$ uses the mean square of the plants. This is too small, so $F$ is too large. ~ Ở đây $60/4$ dùng trung bình bình phương của cây. Giá trị này quá nhỏ nên $F$ quá lớn.
+- $5$ :: $20/4$ tests whether the pots differ from each other, not whether the treatments do. ~ $20/4$ kiểm định xem các chậu có khác nhau không, chứ không phải các treatment.
+? All pots have the same number of plants. What is an easier way to get the same $F$? ~ Mọi chậu có cùng số cây. Cách nào dễ hơn mà vẫn cho cùng $F$?
++ Average each pot, and then do a one-way ANOVA ~ Lấy trung bình từng chậu, rồi làm ANOVA một yếu tố :: Then you have exactly one value for each experimental unit. ~ Khi đó mỗi đơn vị thí nghiệm có đúng một giá trị.
+- Choose one plant from each pot at random ~ Chọn ngẫu nhiên một cây từ mỗi chậu :: This is allowed, but you lose data and get a different $F$. ~ Cách này hợp lệ, nhưng bạn bỏ phí dữ liệu và được một $F$ khác.
+- Leave the pots out of the model ~ Bỏ chậu khỏi mô hình :: Then the plants are treated as experimental units, which is wrong here. ~ Khi đó các cây bị coi là đơn vị thí nghiệm, điều này sai ở đây.
 
 # s10-var
-? $\text{MS}_{\text{exp}}=27$, $\text{MS}_{\text{obs}}=3$, $n=6$. The pot variance is estimated as ~ $\text{MS}_{\text{exp}}=27$, $\text{MS}_{\text{obs}}=3$, $n=6$. Phương sai chậu được ước lượng là
-+ $4$ :: $\frac{27-3}6$. ~ $\frac{27-3}6$.
-- $24$ :: The division by $n$ is missing. ~ Thiếu phép chia cho $n$.
-- $4.5$ :: That is $27/6$. The plant part must be subtracted first. ~ Đó là $27/6$. Phải trừ phần của cây trước.
+? You have $\text{MS}_{\text{exp}}=27$, $\text{MS}_{\text{obs}}=3$ and $n=6$. What is the estimated variance of the pots? ~ Bạn có $\text{MS}_{\text{exp}}=27$, $\text{MS}_{\text{obs}}=3$ và $n=6$. Phương sai ước lượng của chậu là bao nhiêu?
++ $4$ :: The estimate is $\frac{27-3}6=4$. ~ Ước lượng là $\frac{27-3}6=4$.
+- $24$ :: The difference still has to be divided by $n=6$. ~ Hiệu này còn phải chia cho $n=6$.
+- $4.5$ :: This is $27/6$. You have to subtract the mean square of the plants first. ~ Đây là $27/6$. Phải trừ trung bình bình phương của cây trước.
 =! (27-3)/6==4
-? $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. You can afford 24 plants per treatment. Best plan? ~ $\sigma_\epsilon^2=6$, $\sigma_\eta^2=2$. Bạn đủ tiền cho 24 cây mỗi treatment. Kế hoạch tốt nhất?
-+ 12 pots with 2 plants ~ 12 chậu, mỗi chậu 2 cây :: $\frac6{12}+\frac2{24}=0.58$, the smallest variance here. ~ $\frac6{12}+\frac2{24}=0.58$, phương sai nhỏ nhất ở đây.
-- 6 pots with 4 plants ~ 6 chậu, mỗi chậu 4 cây :: $\frac66+\frac2{24}=1.08$. ~ $\frac66+\frac2{24}=1.08$.
-- 2 pots with 12 plants ~ 2 chậu, mỗi chậu 12 cây :: $\frac62+\frac2{24}=3.08$. ~ $\frac62+\frac2{24}=3.08$.
+? You know that $\sigma_\epsilon^2=6$ and $\sigma_\eta^2=2$, and you can use 24 plants for each treatment. Which plan is best? ~ Bạn biết $\sigma_\epsilon^2=6$ và $\sigma_\eta^2=2$, và có thể dùng 24 cây cho mỗi treatment. Kế hoạch nào tốt nhất?
++ 12 pots with 2 plants ~ 12 chậu, mỗi chậu 2 cây :: The variance of the treatment mean is $\frac6{12}+\frac2{24}=0.58$, the smallest of the three. ~ Phương sai của trung bình treatment là $\frac6{12}+\frac2{24}=0.58$, nhỏ nhất trong ba kế hoạch.
+- 6 pots with 4 plants ~ 6 chậu, mỗi chậu 4 cây :: The variance is $\frac66+\frac2{24}=1.08$, because there are fewer pots. ~ Phương sai là $\frac66+\frac2{24}=1.08$, vì có ít chậu hơn.
+- 2 pots with 12 plants ~ 2 chậu, mỗi chậu 12 cây :: The variance is $\frac62+\frac2{24}=3.08$, because there are only 2 pots. ~ Phương sai là $\frac62+\frac2{24}=3.08$, vì chỉ có 2 chậu.
 =! abs(6/12+2/24-.583)<.001 and abs(6/2+2/24-3.083)<.001
 
 # s10-map
-? Five chefs each cook all 4 recipes once, in random order. Which design? ~ Năm đầu bếp, mỗi người nấu cả 4 công thức một lần theo thứ tự ngẫu nhiên. Thiết kế nào?
-+ randomized blocks (RCBD) ~ block ngẫu nhiên (RCBD) :: The chef is the nuisance, every block holds all treatments. ~ Đầu bếp là yếu tố gây nhiễu, block nào cũng có mọi treatment.
-- one-way layout with $n=5$ ~ bố trí một yếu tố với $n=5$ :: The 5 values of a recipe come from 5 known people. Use that. ~ 5 giá trị của một công thức đến từ 5 người đã biết. Hãy dùng điều đó.
-- balanced incomplete blocks ~ block không đầy đủ cân bằng :: Nothing is incomplete here. ~ Ở đây không thiếu gì.
-? 6 factors at two levels, only 16 runs. Which design, and what do you check first? ~ 6 yếu tố hai mức, chỉ 16 lần chạy. Thiết kế nào, và kiểm tra gì trước?
-+ $2^{6-2}$, the defining relation ~ $2^{6-2}$, quan hệ định nghĩa :: Before looking at effects you must know what is aliased. ~ Trước khi nhìn hiệu ứng phải biết cái gì bị alias.
-- $2^6$, the residual df ~ $2^6$, df phần dư :: That needs 64 runs. ~ Cái đó cần 64 lần chạy.
-- Latin square, the row effects ~ hình vuông Latin, hiệu ứng dòng :: A Latin square is for one factor and two nuisances. ~ Hình vuông Latin dùng cho một yếu tố và hai yếu tố gây nhiễu.
+? Five chefs each cook all 4 recipes once, in random order. Which design is this? ~ Năm đầu bếp, mỗi người nấu cả 4 công thức một lần theo thứ tự ngẫu nhiên. Đây là thiết kế nào?
++ randomized blocks (RCBD) ~ block ngẫu nhiên (RCBD) :: The chef is a nuisance factor, and every chef cooks all of the recipes. So each chef is a complete block. ~ Đầu bếp là yếu tố gây nhiễu, và đầu bếp nào cũng nấu đủ các công thức. Vì vậy mỗi đầu bếp là một block đầy đủ.
+- one-way layout with $n=5$ ~ bố trí một yếu tố với $n=5$ :: The values of each recipe come from the same 5 chefs. A one-way layout doesn't use this information. ~ Các giá trị của mỗi công thức đến từ cùng 5 đầu bếp. Bố trí một yếu tố không dùng tới thông tin này.
+- balanced incomplete blocks ~ block không đầy đủ cân bằng :: Every chef cooks all 4 recipes, so the blocks are complete. ~ Đầu bếp nào cũng nấu cả 4 công thức nên các block đều đầy đủ.
+? You want to study 6 factors with two levels, but you only have 16 runs. Which design do you use, and what do you check first? ~ Bạn muốn nghiên cứu 6 yếu tố hai mức nhưng chỉ có 16 lần chạy. Nên dùng thiết kế nào, và kiểm tra điều gì trước?
++ $2^{6-2}$, the defining relation ~ $2^{6-2}$, quan hệ định nghĩa :: Before you interpret an effect, you have to know with which others it's aliased. ~ Trước khi diễn giải một hiệu ứng, phải biết nó bị alias với những hiệu ứng nào.
+- $2^6$, the residual df ~ $2^6$, df phần dư :: The full design would need 64 runs. ~ Thiết kế đầy đủ cần tới 64 lần chạy.
+- Latin square, the row effects ~ hình vuông Latin, hiệu ứng dòng :: A Latin square is used for one treatment factor and two nuisance factors. ~ Hình vuông Latin dùng cho một yếu tố treatment và hai yếu tố gây nhiễu.
 =! 2**(6-2)==16
 
 # reg-qq
-? In a Q–Q plot the left end lies below the line and the right end above it. What does that mean? ~ Trong Q–Q plot, đầu trái nằm dưới đường và đầu phải nằm trên. Nghĩa là gì?
-+ more far values than a normal curve has ~ nhiều giá trị xa hơn so với đường chuẩn :: Small values are too small and large ones too large: heavy tails. ~ Giá trị nhỏ thì quá nhỏ, giá trị lớn thì quá lớn: đuôi dày.
-- a variance that grows with the mean ~ phương sai tăng theo trung bình :: For that, plot the residuals against $\hat y$. ~ Muốn thấy điều đó thì vẽ phần dư theo $\hat y$.
-- a bend that the model missed ~ một chỗ cong mà mô hình bỏ sót :: That shows up in the plot against $\hat y$ too, not here. ~ Cái đó cũng hiện ở hình vẽ theo $\hat y$, không phải ở đây.
-? You check a regression with a Q–Q plot. Which numbers go into it? ~ Bạn kiểm tra một hồi quy bằng Q–Q plot. Đưa những số nào vào?
-+ the residuals ~ phần dư :: The assumption is about the errors, and the residuals are our view of them. ~ Giả định nói về sai số, và phần dư là thứ cho ta nhìn thấy chúng.
-- the values $y$ ~ các giá trị $y$ :: $y$ has another mean at every $x$, so it needn't look normal at all. ~ Ở mỗi $x$ thì $y$ có trung bình khác nhau, nên nó không cần trông giống chuẩn.
-- the values $x$ ~ các giá trị $x$ :: The model asks nothing about the shape of $x$. ~ Mô hình không đòi hỏi gì về hình dạng của $x$.
+? In a Q–Q plot, the points at the left end lie below the line, and those at the right end lie above it. What does this mean? ~ Trong một Q–Q plot, các điểm ở đầu trái nằm dưới đường thẳng, còn các điểm ở đầu phải nằm trên. Điều này nghĩa là gì?
++ There are more extreme values than in a normal distribution ~ Có nhiều giá trị cực đoan hơn so với phân phối chuẩn :: The small values are smaller and the large values are larger than you'd expect for a normal distribution. This is called heavy tails. ~ Các giá trị nhỏ thì nhỏ hơn, các giá trị lớn thì lớn hơn so với phân phối chuẩn. Hiện tượng này gọi là đuôi dày (heavy tails).
+- The variance increases when the mean gets larger ~ Phương sai tăng khi trung bình lớn hơn :: To see this, you would plot the residuals against $\hat y$. ~ Muốn thấy điều này thì phải vẽ phần dư theo $\hat y$.
+- The model doesn't describe a curve in the data ~ Mô hình chưa mô tả được đường cong trong dữ liệu :: This would also be visible in the plot of the residuals against $\hat y$, not in a Q–Q plot. ~ Điều này cũng nhìn thấy ở đồ thị phần dư theo $\hat y$, không phải ở Q–Q plot.
+? You want to check the assumptions of a regression with a Q–Q plot. Which numbers do you plot? ~ Bạn muốn kiểm tra giả định của hồi quy bằng Q–Q plot. Phải vẽ những số nào?
++ the residuals ~ phần dư :: The assumption is about the errors, and the residuals are our estimates of the errors. ~ Giả định nói về các sai số, và phần dư là ước lượng của các sai số đó.
+- the values $y$ ~ các giá trị $y$ :: The mean of $y$ is different at each $x$, so $y$ as a whole doesn't have to look normal. ~ Trung bình của $y$ khác nhau ở mỗi $x$, nên toàn bộ $y$ không cần phải có dạng chuẩn.
+- the values $x$ ~ các giá trị $x$ :: The model doesn't assume anything about the distribution of $x$. ~ Mô hình không giả định gì về phân phối của $x$.
 
 # s1-code
-? You swap the order: `y ~ b + a` instead of `y ~ a + b`. What can change in the output? ~ Bạn đổi thứ tự: `y ~ b + a` thay cho `y ~ a + b`. Kết quả có thể đổi ở đâu?
-+ the rows of `anova(g)` ~ các dòng của `anova(g)` :: Each row is judged after the rows above it. ~ Mỗi dòng được xét sau các dòng phía trên nó.
-- the slopes in `summary(g)` ~ độ dốc trong `summary(g)` :: Every slope there is judged with all others in the model. ~ Ở đó mỗi độ dốc được xét khi có đủ các biến khác.
-- the predictions ~ các dự đoán :: Same columns, same closest point. ~ Cùng các cột nên cùng điểm gần nhất.
-? `summary(lm(y ~ x - 1))` shows $R^2=0.998$. What do you make of it? ~ `summary(lm(y ~ x - 1))` cho $R^2=0.998$. Bạn hiểu sao?
-+ little, it is measured from 0 ~ chẳng nói lên mấy, nó được đo từ 0 :: Without an intercept the baseline is 0 and not $\bar y$. Large values of $y$ then give a large $R^2$ for free. ~ Không có hệ số chặn thì mốc so sánh là 0 chứ không phải $\bar y$. Khi đó $y$ lớn là tự nhiên $R^2$ lớn.
-- the model is nearly perfect ~ mô hình gần như hoàn hảo :: Compare the residual standard error with the spread of $y$ before you say that. ~ So sai số chuẩn phần dư với độ phân tán của $y$ đã rồi hãy nói.
-- 99.8% of the points lie on the line ~ 99.8% số điểm nằm trên đường :: $R^2$ never counts points. ~ $R^2$ không bao giờ đếm điểm.
+? You write `y ~ b + a` instead of `y ~ a + b`. Which part of the output can change? ~ Bạn viết `y ~ b + a` thay cho `y ~ a + b`. Phần nào của kết quả có thể thay đổi?
++ the rows of `anova(g)` ~ các dòng của `anova(g)` :: In `anova`, each row is only adjusted for the rows above it, so the order matters. ~ Trong `anova`, mỗi dòng chỉ được hiệu chỉnh theo các dòng phía trên, nên thứ tự có ảnh hưởng.
+- the slopes in `summary(g)` ~ độ dốc trong `summary(g)` :: In `summary`, each coefficient is adjusted for all other predictors, so the order doesn't matter. ~ Trong `summary`, mỗi hệ số được hiệu chỉnh theo mọi biến khác, nên thứ tự không ảnh hưởng.
+- the predictions ~ các dự đoán :: Both models contain the same columns, so the fitted values are the same. ~ Hai mô hình chứa cùng các cột nên giá trị khớp như nhau.
+? In R, `summary(lm(y ~ x - 1))` shows $R^2=0.998$. What does this tell you about the model? ~ Trong R, `summary(lm(y ~ x - 1))` cho $R^2=0.998$. Điều này cho biết gì về mô hình?
++ not much, because it's compared with 0 ~ không nhiều, vì nó được so với 0 :: Without an intercept, the baseline is 0 and not $\bar y$. If the values of $y$ are far from 0, $R^2$ is large even for a bad model. ~ Khi không có hệ số chặn, mốc so sánh là 0 chứ không phải $\bar y$. Nếu các giá trị $y$ nằm xa 0 thì $R^2$ lớn ngay cả với mô hình kém.
+- the model is nearly perfect ~ mô hình gần như hoàn hảo :: To judge this, you should compare the residual standard error with the spread of $y$. ~ Muốn đánh giá điều này, hãy so residual standard error với độ phân tán của $y$.
+- 99.8% of the points lie on the line ~ 99.8% số điểm nằm trên đường :: $R^2$ doesn't count points. It's a proportion of the variation. ~ $R^2$ không đếm số điểm. Nó là tỉ lệ của biến động.
 
 # s3-code
-? `TukeyHSD` prints for B-A the interval from 1.49 to 6.51. What do you conclude? ~ `TukeyHSD` in cho B-A khoảng từ 1.49 tới 6.51. Bạn kết luận gì?
-+ A and B differ ~ A và B khác nhau :: 0 isn't inside, so “no difference” is ruled out. ~ 0 không nằm trong đó, nên loại được khả năng “không khác”.
-- A and B don't differ ~ A và B không khác nhau :: That would need 0 inside the interval. ~ Vậy thì 0 phải nằm trong khoảng.
-- B is between 1.49 and 6.51 times as large ~ B lớn gấp từ 1.49 tới 6.51 lần :: The interval is for a difference, not for a ratio. ~ Khoảng này nói về hiệu, không phải tỉ số.
-? 4 groups, 6 pairs, 12 residual df, $\alpha=0.05$. Which line gives the Bonferroni cutoff? ~ 4 nhóm, 6 cặp, 12 df phần dư, $\alpha=0.05$. Dòng nào cho ngưỡng Bonferroni?
-+ `qt(1 - 0.05/12, 12)` ~ = :: Two sides times 6 pairs is 12, and 12 is also the df. ~ Hai phía nhân 6 cặp là 12, và df cũng là 12.
-- `qt(1 - 0.05/6, 12)` ~ = :: The second side is missing. ~ Thiếu mất một phía.
-- `qtukey(1 - 0.05/12, 4, 12)` ~ = :: Tukey needs no division, it already covers all pairs. ~ Tukey không cần chia, nó đã tính cho mọi cặp.
+? For B-A, `TukeyHSD` gives the interval from 1.49 to 6.51. What do you conclude? ~ Với B-A, `TukeyHSD` cho khoảng từ 1.49 tới 6.51. Bạn kết luận gì?
++ A and B differ ~ A và B khác nhau :: The interval doesn't contain 0, so the difference is significant. ~ Khoảng này không chứa 0 nên chênh lệch có ý nghĩa thống kê.
+- A and B don't differ ~ A và B không khác nhau :: For this, 0 would have to be inside the interval. ~ Muốn kết luận như vậy thì 0 phải nằm trong khoảng.
+- B is between 1.49 and 6.51 times as large ~ B lớn gấp từ 1.49 tới 6.51 lần :: The interval is for the difference between the means, not for their ratio. ~ Khoảng này là cho hiệu của hai trung bình, không phải tỉ số.
+? You compare 4 groups, which makes 6 pairs, with 12 residual df and $\alpha=0.05$. Which line gives the critical value for Bonferroni? ~ Bạn so 4 nhóm, tức là 6 cặp, với 12 df phần dư và $\alpha=0.05$. Dòng nào cho giá trị tới hạn của Bonferroni?
++ `qt(1 - 0.05/12, 12)` ~ = :: There are 6 pairs, and each test has two sides, so $0.05$ is divided by 12. The residual df happen to be 12 as well. ~ Có 6 cặp, và mỗi kiểm định có hai phía, nên $0.05$ được chia cho 12. df phần dư tình cờ cũng là 12.
+- `qt(1 - 0.05/6, 12)` ~ = :: Here the second side of the test was forgotten. ~ Ở đây đã quên phía thứ hai của kiểm định.
+- `qtukey(1 - 0.05/12, 4, 12)` ~ = :: With Tukey's method, you don't divide $\alpha$, because it already takes all pairs into account. ~ Với phương pháp Tukey thì không chia $\alpha$, vì nó đã tính tới mọi cặp.
 
 # s8-code
-? Why is the coefficient doubled in `2 * coef(g)[-1]`? ~ Vì sao phải nhân đôi hệ số trong `2 * coef(g)[-1]`?
-+ low to high is two units ~ từ thấp lên cao là hai đơn vị :: A coefficient is the change per unit, and from $-1$ to $+1$ there are two. ~ Hệ số là mức thay đổi mỗi đơn vị, mà từ $-1$ tới $+1$ có hai đơn vị.
-- every run was made twice ~ mỗi lần chạy được làm hai lần :: The 2 is there with or without replicates. ~ Có lặp lại hay không thì vẫn có số 2 đó.
-- a test has two sides ~ kiểm định có hai phía :: No test is involved here. ~ Ở đây chưa có kiểm định nào.
-? You enter the temperature as 160 and 180 instead of $-1$ and $1$. What is `2 * coef(g)` now? ~ Bạn nhập nhiệt độ là 160 và 180 thay cho $-1$ và $1$. Giờ `2 * coef(g)` là gì?
-+ no longer the effect ~ không còn là hiệu ứng nữa :: The coefficient is now per degree, and there are 20 of them between the levels. ~ Hệ số giờ tính theo từng độ, mà giữa hai mức có 20 độ.
-- still the same effects ~ vẫn là các hiệu ứng đó :: Only the coding $-1$, $1$ makes “twice the coefficient” right. ~ Chỉ khi ghi là $-1$, $1$ thì “hai lần hệ số” mới đúng.
-- an error message ~ một thông báo lỗi :: R fits it without any complaint. That's what makes it dangerous. ~ R vẫn fit bình thường, không báo gì. Vì vậy mới nguy hiểm.
+? To get the effects from a regression, you write `2 * coef(g)[-1]`. Why do you need the 2? ~ Để có các hiệu ứng từ một hồi quy, ta viết `2 * coef(g)[-1]`. Vì sao cần nhân 2?
++ the levels are two units apart ~ hai mức cách nhau hai đơn vị :: A coefficient is the change for one unit of $x$, and from $-1$ to $+1$ there are two units. ~ Hệ số là mức thay đổi ứng với một đơn vị của $x$, mà từ $-1$ tới $+1$ có hai đơn vị.
+- every run was made twice ~ mỗi lần chạy được làm hai lần :: You need the factor 2 with or without replicates. ~ Dù có lặp lại hay không thì vẫn cần nhân 2.
+- a test has two sides ~ kiểm định có hai phía :: This is only the calculation of the effect. No test is done here. ~ Đây chỉ là phép tính hiệu ứng, chưa có kiểm định nào.
+? You enter the temperature as 160 and 180 instead of $-1$ and $1$. What does `2 * coef(g)` give you now? ~ Bạn nhập nhiệt độ là 160 và 180 thay cho $-1$ và $1$. Bây giờ `2 * coef(g)` cho kết quả gì?
++ a number that isn't the effect ~ một số không phải là hiệu ứng :: Now the coefficient is the change for one degree, and the two levels differ by 20 degrees. ~ Bây giờ hệ số là mức thay đổi ứng với một độ, mà hai mức cách nhau 20 độ.
+- still the same effects ~ vẫn là các hiệu ứng đó :: Twice the coefficient is only equal to the effect if the levels are coded as $-1$ and $1$. ~ Hai lần hệ số chỉ bằng hiệu ứng khi các mức được mã hóa là $-1$ và $1$.
+- an error message ~ một thông báo lỗi :: R fits the model without a warning, so you have to notice this yourself. ~ R vẫn fit mô hình mà không cảnh báo gì, nên bạn phải tự nhận ra.

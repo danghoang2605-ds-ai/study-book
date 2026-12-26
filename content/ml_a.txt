@@ -252,10 +252,10 @@ The model gives 18 alarms, and 8 of them are correct.
 
 ## ml-cv | Cross validation | Cross validation
 If you split the data only once, the result depends on chance, because the difficult rows could all be in the test part. In cross validation, every row is used exactly once for testing.
-~ Nếu chỉ chia dữ liệu một lần thì kết quả phụ thuộc vào may rủi, vì có thể mọi dòng khó đều rơi vào phần test. Với cross validation, mỗi dòng được dùng để test đúng một lần.
+~ Nếu chỉ chia dữ liệu một lần thì kết quả phụ thuộc nhiều vào cách chia ngẫu nhiên, vì có thể mọi dòng khó đều rơi vào phần test. Với cross validation, mỗi dòng được dùng để test đúng một lần.
 >f divide the rows into 5 folds ~ chia các dòng thành 5 fold | train on 4 folds and test on the other one ~ train trên 4 fold, test trên fold còn lại | repeat until every fold has been the test part ~ lặp lại cho tới khi fold nào cũng đã được làm phần test | take the mean of the 5 errors ~ lấy trung bình 5 sai số
 - The mean is an estimate of the error on new data. The differences between the folds show how much this estimate depends on chance.
-~ Trung bình là ước lượng của sai số trên dữ liệu mới. Chênh lệch giữa các fold cho biết ước lượng này phụ thuộc vào may rủi nhiều hay ít.
+~ Trung bình là ước lượng của sai số trên dữ liệu mới. Chênh lệch giữa các fold cho biết ước lượng này phụ thuộc nhiều hay ít vào cách chia ngẫu nhiên.
 >h Worked example: which of the two models is better? ~ Ví dụ tính tay: mô hình nào tốt hơn?
 | Model | Errors in the 5 folds | Mean |
 | degree 6 | 2.9, 3.4, 2.5, 3.1, 3.6 | 3.10 |

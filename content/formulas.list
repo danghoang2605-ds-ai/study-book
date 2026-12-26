@@ -1,230 +1,230 @@
 // lesson | formula (TeX, no $) | when to use it | Vietnamese
 // ---- linear algebra
-la-sum | \|\va\|=\sqrt{a_1^2+\dots+a_n^2},\qquad \text{unit vector }\va/\|\va\| | Length of an arrow, and the same direction with length 1. | Độ dài mũi tên, và cùng hướng đó với độ dài 1.
-la-dot | \va\cdot\vb=a_1b_1+\dots+a_nb_n=\|\va\|\,\|\vb\|\cos\theta | Dot product. Zero means a right angle. | Tích vô hướng. Bằng 0 nghĩa là góc vuông.
-la-pyth | \|\va+\vb\|^2=\|\va\|^2+2\,\va\cdot\vb+\|\vb\|^2 | Squares add up only when the middle term is 0. | Các bình phương chỉ cộng lại được khi số hạng giữa bằng 0.
-la-rows | A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n | A matrix times a vector is a mix of the columns. | Ma trận nhân vector là trộn các cột.
-la-warp | \begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix} | Turn by the angle $\theta$. The columns are where the two unit arrows land. | Quay một góc $\theta$. Các cột là nơi hai mũi tên đơn vị rơi xuống.
-la-mult | (AB)_{ij}=\text{row }i\text{ of }A\cdot\text{column }j\text{ of }B | One cell of a product. The inner sizes must agree. | Một ô của tích. Hai cỡ ở giữa phải bằng nhau.
-la-gram | (AB)^T=B^TA^T | Transpose of a product: the order turns round. | Chuyển vị của tích: thứ tự đảo lại.
-la-inv | \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix} | Inverse of a 2 by 2 matrix. | Nghịch đảo của ma trận 2 x 2.
-la-inv | (AB)^{-1}=B^{-1}A^{-1} | Inverse of a product: the order turns round, too. | Nghịch đảo của tích: thứ tự cũng đảo lại.
-la-projsheet | \bh=(X^TX)^{-1}X^T\vy | Least squares, when the columns are independent. | Bình phương tối thiểu, khi các cột độc lập.
-la-normaleq | X^TX\,\bh=X^T\vy | Normal equations: the leftover is perpendicular to every column. | Phương trình chuẩn: phần dư vuông góc với mọi cột.
-la-projline | b=\frac{\va\cdot\vy}{\va\cdot\va},\qquad \hat{\vy}=b\,\va | Closest point on the line of $\va$. | Điểm gần nhất trên đường của $\va$.
-la-det | \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc | Area factor. Zero means no inverse. | Hệ số diện tích. Bằng 0 nghĩa là không có nghịch đảo.
+la-sum | \|\va\|=\sqrt{a_1^2+\dots+a_n^2},\qquad \text{unit vector }\va/\|\va\| | The length of a vector, and the vector with the same direction and length 1. | Độ dài của một vector, và vector cùng hướng có độ dài 1.
+la-dot | \va\cdot\vb=a_1b_1+\dots+a_nb_n=\|\va\|\,\|\vb\|\cos\theta | The dot product. If it's 0, the vectors are perpendicular. | Dot product. Nếu bằng 0 thì hai vector vuông góc.
+la-pyth | \|\va+\vb\|^2=\|\va\|^2+2\,\va\cdot\vb+\|\vb\|^2 | You can only add the two squared lengths if the term in the middle is 0. | Chỉ cộng được hai bình phương độ dài khi số hạng ở giữa bằng 0.
+la-rows | A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n | A matrix times a vector is a linear combination of the columns. | Ma trận nhân vector là một tổ hợp tuyến tính của các cột.
+la-warp | \begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix} | Rotation by the angle $\theta$. The columns are the images of the two unit vectors. | Phép quay một góc $\theta$. Các cột là ảnh của hai vector đơn vị.
+la-mult | (AB)_{ij}=\text{row }i\text{ of }A\cdot\text{column }j\text{ of }B | One entry of a product. The number of columns of $A$ has to be equal to the number of rows of $B$. | Một phần tử của tích. Số cột của $A$ phải bằng số dòng của $B$.
+la-gram | (AB)^T=B^TA^T | The transpose of a product. The order of the factors is reversed. | Chuyển vị của một tích. Thứ tự các thừa số bị đảo ngược.
+la-inv | \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix} | The inverse of a 2 by 2 matrix. | Nghịch đảo của ma trận 2 x 2.
+la-inv | (AB)^{-1}=B^{-1}A^{-1} | The inverse of a product. Here the order is reversed as well. | Nghịch đảo của một tích. Ở đây thứ tự cũng bị đảo ngược.
+la-projsheet | \bh=(X^TX)^{-1}X^T\vy | The least squares solution if the columns of $X$ are independent. | Nghiệm bình phương tối thiểu khi các cột của $X$ độc lập.
+la-normaleq | X^TX\,\bh=X^T\vy | The normal equations. They say that the residual is perpendicular to every column of $X$. | Hệ phương trình chuẩn. Hệ này nói rằng phần dư vuông góc với mọi cột của $X$.
+la-projline | b=\frac{\va\cdot\vy}{\va\cdot\va},\qquad \hat{\vy}=b\,\va | The point on the line through $\va$ that is closest to $\vy$. | Điểm trên đường thẳng của $\va$ gần $\vy$ nhất.
+la-det | \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc | It tells you how areas change. If it's 0, the matrix has no inverse. | Nó cho biết diện tích thay đổi thế nào. Nếu bằng 0 thì ma trận không có nghịch đảo.
 m1-elim | R_i\to R_i-\ell R_j,\qquad \ell=\frac{\text{entry to clear}}{\text{pivot}} | One elimination step. | Một bước khử.
-m1-pivots | \text{pivot in the last column}\ \Rightarrow\ \text{no solution} | In the augmented matrix. Otherwise: one solution without free variables, infinitely many with them. | Xét ma trận bổ sung. Ngược lại: không có ẩn tự do thì một nghiệm, có ẩn tự do thì vô số nghiệm.
-m1-lu | A=LU:\qquad L\mathbf y=\mathbf b,\quad\text{then }U\mathbf x=\mathbf y | Solve many systems with the same $A$. | Giải nhiều hệ có cùng $A$.
-m2-perp | \dim W+\dim W^\perp=n | A space and everything perpendicular to it. | Một không gian và mọi thứ vuông góc với nó.
-m3-plane | \mathbf n\cdot\mathbf x=c,\qquad \text{distance}=\frac{\lvert\mathbf n\cdot\mathbf q-c\rvert}{\|\mathbf n\|} | Plane with the perpendicular arrow $\mathbf n$, and the distance of a point $\mathbf q$. | Mặt phẳng có mũi tên vuông góc $\mathbf n$, và khoảng cách từ điểm $\mathbf q$.
-m4-gj | \left[A\;\middle\vert\;I\right]\ \to\ \left[I\;\middle\vert\;A^{-1}\right] | Inverse of any size by row reduction. | Nghịch đảo cỡ bất kỳ bằng khử dòng.
-m4-imt | A^{-1}\text{ exists}\iff\operatorname{rank}A=n\iff\det A\ne0\iff\operatorname{Nul}A=\{\mathbf 0\} | Square matrices: all of these are true together, or all false. | Ma trận vuông: tất cả cùng đúng hoặc cùng sai.
-m5-four | \operatorname{rank}A+\dim\operatorname{Nul}A=n | $n$ counts the columns. For $A^T$ count the rows: $m-r$. | $n$ là số cột. Với $A^T$ thì đếm số dòng: $m-r$.
-m6-cofactor | \det A=a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13} | Expand a 3 by 3 determinant along the first row. | Khai triển định thức 3 x 3 theo dòng đầu.
-m6-rowops | \det(AB)=\det A\,\det B,\qquad \det A^T=\det A | A row swap changes the sign. Adding a multiple of a row changes nothing. | Đổi chỗ hai dòng thì đổi dấu. Cộng bội của một dòng thì không đổi gì.
-m6-cramer | x_i=\frac{\det A_i(\mathbf b)}{\det A} | Put $\mathbf b$ into column $i$. Good for one unknown. | Đặt $\mathbf b$ vào cột $i$. Tiện khi chỉ cần một ẩn.
-m7-eig | A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0 | An eigenvector is only stretched. | Vector riêng chỉ bị kéo giãn.
-m7-find | \det(A-\lambda I)=0,\qquad \lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0 | Find eigenvalues. The second form is for 2 by 2. | Tìm trị riêng. Dạng thứ hai dành cho 2 x 2.
-m7-diag | A=PDP^{-1},\qquad A^k=PD^kP^{-1} | Large powers. Eigenvectors in $P$, eigenvalues in $D$. | Lũy thừa lớn. Vector riêng ở $P$, trị riêng ở $D$.
-m7-sym | S=QDQ^T,\qquad Q^TQ=I | A symmetric matrix always has perpendicular eigenvectors. | Ma trận đối xứng luôn có các vector riêng vuông góc.
-m7-svd | A=U\Sigma V^T,\qquad \sigma_i=\sqrt{\lambda_i(A^TA)} | SVD of any matrix. | SVD của ma trận bất kỳ.
-m8-ortho | c_i=\frac{\mathbf x\cdot\mathbf b_i}{\mathbf b_i\cdot\mathbf b_i} | Coordinates, if the basis vectors are perpendicular. | Tọa độ, khi các vector cơ sở vuông góc với nhau.
-m8-pmat | P=A(A^TA)^{-1}A^T,\qquad P^2=P=P^T | Project onto the column space of $A$. | Chiếu xuống không gian cột của $A$.
-m8-gs | \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\,\mathbf w_1 | Gram–Schmidt: subtract the shadow. | Gram–Schmidt: trừ đi cái bóng.
-m8-qr | A=QR,\qquad R=Q^TA,\qquad R\hat{\mathbf x}=Q^T\mathbf b | Least squares without computing $A^TA$. | Bình phương tối thiểu mà không cần tính $A^TA$.
+m1-pivots | \text{pivot in the last column}\ \Rightarrow\ \text{no solution} | This is for the augmented matrix. If there's no such pivot, the system has one solution without free variables, and infinitely many with free variables. | Dùng cho ma trận mở rộng. Nếu không có pivot như vậy thì hệ có một nghiệm khi không có ẩn tự do, và vô số nghiệm khi có ẩn tự do.
+m1-lu | A=LU:\qquad L\mathbf y=\mathbf b,\quad\text{then }U\mathbf x=\mathbf y | Useful if you have to solve many systems with the same $A$. | Có ích khi phải giải nhiều hệ có cùng $A$.
+m2-perp | \dim W+\dim W^\perp=n | The dimensions of a subspace and of its orthogonal complement add up to $n$. | Tổng số chiều của một không gian con và phần bù trực giao của nó bằng $n$.
+m3-plane | \mathbf n\cdot\mathbf x=c,\qquad \text{distance}=\frac{\lvert\mathbf n\cdot\mathbf q-c\rvert}{\|\mathbf n\|} | The plane with the normal vector $\mathbf n$, and the distance of a point $\mathbf q$ from it. | Mặt phẳng có vector pháp tuyến $\mathbf n$, và khoảng cách từ điểm $\mathbf q$ tới nó.
+m4-gj | \left[A\;\middle\vert\;I\right]\ \to\ \left[I\;\middle\vert\;A^{-1}\right] | How to find the inverse of a matrix of any size with row operations. | Cách tìm nghịch đảo của ma trận cỡ bất kỳ bằng các phép biến đổi dòng.
+m4-imt | A^{-1}\text{ exists}\iff\operatorname{rank}A=n\iff\det A\ne0\iff\operatorname{Nul}A=\{\mathbf 0\} | For a square matrix, these statements are either all true or all false. | Với ma trận vuông, các điều này hoặc cùng đúng hoặc cùng sai.
+m5-four | \operatorname{rank}A+\dim\operatorname{Nul}A=n | $n$ is the number of columns. For $A^T$ you use the number of rows, so you get $m-r$. | $n$ là số cột. Với $A^T$ thì dùng số dòng, nên được $m-r$.
+m6-cofactor | \det A=a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13} | Expansion of a 3 by 3 determinant along the first row. | Khai triển định thức 3 x 3 theo dòng đầu tiên.
+m6-rowops | \det(AB)=\det A\,\det B,\qquad \det A^T=\det A | If you swap two rows, the sign changes. If you add a multiple of one row to another, the determinant stays the same. | Đổi chỗ hai dòng thì định thức đổi dấu. Cộng bội của một dòng vào dòng khác thì định thức giữ nguyên.
+m6-cramer | x_i=\frac{\det A_i(\mathbf b)}{\det A} | You replace column $i$ by $\mathbf b$. This is useful if you need only one of the unknowns. | Thay cột $i$ bằng $\mathbf b$. Cách này tiện khi chỉ cần một trong các ẩn.
+m7-eig | A\mathbf v=\lambda\mathbf v,\qquad \mathbf v\ne\mathbf 0 | An eigenvector is only multiplied by a number when you apply $A$. | Khi nhân với $A$, vector riêng chỉ được nhân lên một số lần.
+m7-find | \det(A-\lambda I)=0,\qquad \lambda^2-(\operatorname{tr}A)\,\lambda+\det A=0 | How to find the eigenvalues. The second equation is for 2 by 2 matrices. | Cách tìm trị riêng. Phương trình thứ hai dành cho ma trận 2 x 2.
+m7-diag | A=PDP^{-1},\qquad A^k=PD^kP^{-1} | Useful for large powers. The eigenvectors are the columns of $P$, and the eigenvalues are in $D$. | Có ích khi tính lũy thừa lớn. Các vector riêng là cột của $P$, còn các trị riêng nằm trong $D$.
+m7-sym | S=QDQ^T,\qquad Q^TQ=I | For a symmetric matrix, you can always choose perpendicular eigenvectors. | Với ma trận đối xứng, luôn chọn được các vector riêng vuông góc với nhau.
+m7-svd | A=U\Sigma V^T,\qquad \sigma_i=\sqrt{\lambda_i(A^TA)} | The singular value decomposition. It exists for every matrix. | Phân tích giá trị suy biến (SVD). Ma trận nào cũng có.
+m8-ortho | c_i=\frac{\mathbf x\cdot\mathbf b_i}{\mathbf b_i\cdot\mathbf b_i} | The coordinates of $\mathbf x$ if the basis vectors are perpendicular to each other. | Tọa độ của $\mathbf x$ khi các vector cơ sở vuông góc với nhau.
+m8-pmat | P=A(A^TA)^{-1}A^T,\qquad P^2=P=P^T | The matrix that projects onto the column space of $A$. | Ma trận chiếu lên không gian cột của $A$.
+m8-gs | \mathbf w_2=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf w_1}{\mathbf w_1\cdot\mathbf w_1}\,\mathbf w_1 | Gram–Schmidt. You subtract the projection onto the vector before. | Gram–Schmidt. Ta trừ đi hình chiếu lên vector trước đó.
+m8-qr | A=QR,\qquad R=Q^TA,\qquad R\hat{\mathbf x}=Q^T\mathbf b | Least squares without calculating $A^TA$. | Bình phương tối thiểu mà không cần tính $A^TA$.
 m9-coords | \mathbf x=P_{\mathcal B}\{\mathbf x\}_{\mathcal B},\qquad \{\mathbf x\}_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x | The columns of $P_{\mathcal B}$ are the basis vectors. | Các cột của $P_{\mathcal B}$ là các vector cơ sở.
-m9-between | \left[C\;\middle\vert\;B\right]\ \to\ \left[I\;\middle\vert\;P_{\mathcal C\leftarrow\mathcal B}\right] | From basis $\mathcal B$ to basis $\mathcal C$ with one reduction. | Từ cơ sở $\mathcal B$ sang $\mathcal C$ bằng một lần khử.
-m9-similar | B=P^{-1}AP | The motion $A$, written in the basis $P$. Trace, determinant and eigenvalues stay the same. | Phép biến hình $A$ viết trong cơ sở $P$. Vết, định thức và trị riêng giữ nguyên.
+m9-between | \left[C\;\middle\vert\;B\right]\ \to\ \left[I\;\middle\vert\;P_{\mathcal C\leftarrow\mathcal B}\right] | How to get from the basis $\mathcal B$ to the basis $\mathcal C$ with one reduction. | Cách chuyển từ cơ sở $\mathcal B$ sang cơ sở $\mathcal C$ bằng một lần khử.
+m9-similar | B=P^{-1}AP | The same transformation as $A$, but in the basis of the columns of $P$. The trace, the determinant and the eigenvalues don't change. | Cùng phép biến đổi với $A$, nhưng viết trong cơ sở gồm các cột của $P$. Trace, định thức và trị riêng không đổi.
 m10-graph | (A^k)_{ij}=\text{walks of length }k\text{ from }i\text{ to }j | $A$ is the adjacency matrix. | $A$ là ma trận kề.
-m10-markov | P\mathbf q=\mathbf q,\qquad \textstyle\sum q_i=1 | Steady state of a Markov chain. | Trạng thái dừng của xích Markov.
-m10-homog | \begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix} | Shift by $(a,b)$. | Tịnh tiến theo $(a,b)$.
-ml-pca | \Sigma\mathbf v=\lambda\mathbf v,\qquad \text{share}_k=\frac{\lambda_k}{\sum\lambda} | Principal components and how much each one explains. | Các thành phần chính và phần mỗi thành phần giải thích.
+m10-markov | P\mathbf q=\mathbf q,\qquad \textstyle\sum q_i=1 | The steady state of a Markov chain. | Trạng thái dừng của một chuỗi Markov.
+m10-homog | \begin{bmatrix}1&0&a\\0&1&b\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\1\end{bmatrix}=\begin{bmatrix}x+a\\y+b\\1\end{bmatrix} | A translation by $(a,b)$, written as a matrix product. | Phép tịnh tiến theo $(a,b)$, viết dưới dạng tích ma trận.
+ml-pca | \Sigma\mathbf v=\lambda\mathbf v,\qquad \text{share}_k=\frac{\lambda_k}{\sum\lambda} | The principal components, and the proportion of the variance that each of them explains. | Các thành phần chính, và tỉ lệ phương sai mà mỗi thành phần giải thích được.
 // ---- regression and design of experiments
-s1-model | y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2) | The model: a line plus independent noise. | Mô hình: đường thẳng cộng nhiễu độc lập.
-reg-ls | \hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x | Slope and intercept. | Độ dốc và hệ số chặn.
-reg-se | \hat\sigma^2=\frac{\text{SSE}}{N-p-1},\qquad \operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}} | Noise, and how much the slope wobbles. | Nhiễu, và độ dốc dao động bao nhiêu.
-reg-t | t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j) | Test and interval for one slope. | Kiểm định và khoảng tin cậy cho một độ dốc.
-reg-anova | \text{SST}=\text{SSR}+\text{SSE},\qquad R^2=\frac{\text{SSR}}{\text{SST}} | Split of the variation, and the explained share. | Tách biến động, và phần giải thích được.
-reg-anova | F=\frac{\text{SSR}/p}{\text{SSE}/(N-p-1)} | Does any predictor help? | Có biến nào giúp ích không?
-reg-pi | \hat y_0\pm t^*\hat\sigma\sqrt{\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}} | Interval for the **mean** at $x_0$. | Khoảng cho **trung bình** tại $x_0$.
-reg-pi | \hat y_0\pm t^*\hat\sigma\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}} | Interval for **one new point** at $x_0$. | Khoảng cho **một điểm mới** tại $x_0$.
-reg-mult | \text{VIF}_j=\frac1{1-R_j^2} | Above 5 to 10: the predictors overlap too much. | Trên 5 đến 10: các biến trùng thông tin quá nhiều.
-s2-rep | \operatorname{Var}(\bar y)=\frac{\sigma^2}n,\qquad \operatorname{Var}(\bar y_1-\bar y_2)=\frac{2\sigma^2}n | What replicates buy. | Lần lặp thật mang lại điều gì.
-stat-perm | p=\frac{\text{shuffles at least as extreme as the data}}{\text{all shuffles}} | p-value without any formula for the noise. | p-value mà không cần công thức cho nhiễu.
-s3-model | F=\frac{\sum n_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2/(k-1)}{\sum\sum(y_{ij}-\bar y_{i\cdot})^2/(N-k)} | One-way layout: do the $k$ means differ? | Bố trí một yếu tố: $k$ trung bình có khác nhau không?
-s3-f | E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{k-1} | Why only a large $F$ speaks against $H_0$. | Vì sao chỉ $F$ lớn mới chống lại $H_0$.
-s3-multi | \text{Bonferroni: }\lvert t\rvert>t_{N-k,\,\alpha/(2k')},\qquad \text{Tukey: }\lvert t\rvert>\tfrac1{\sqrt2}\,q_{k,\,N-k,\,\alpha} | Compare many pairs. $k'$ is the number of pairs. | So nhiều cặp. $k'$ là số cặp.
-s4-table | \text{residual df}=(b-1)(k-1),\qquad F=\frac{\text{MSTr}}{\text{MSE}} | RCBD with $b$ blocks and $k$ treatments. | RCBD với $b$ khối và $k$ nghiệm thức.
-s4-worth | RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}} | Above 1: blocking was worth it. | Lớn hơn 1: tạo khối là đáng.
-s5-inter | \hat\omega_{ij}=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdots} | Interaction: cell mean minus additive guess. | Tương tác: trung bình ô trừ dự đoán cộng tính.
-s5-table | \text{df}_{AB}=(I-1)(J-1),\qquad \text{df}_E=IJ(n-1) | Two factors with $I$ and $J$ levels, $n$ replicates per cell. | Hai yếu tố có $I$ và $J$ mức, mỗi ô $n$ lần lặp.
-s6-table | \text{residual df}=(k-1)(k-2) | Latin square of size $k$. | Hình vuông Latin cỡ $k$.
-s6-graeco | \text{residual df}=(k-1)(k-3) | Graeco-Latin square of size $k$. | Hình vuông Graeco-Latin cỡ $k$.
-s7-balance | bk=rt,\qquad r(k-1)=\lambda(t-1) | BIBD: $b$ blocks of size $k$, $t$ treatments, $r$ replicates, each pair $\lambda$ times. | BIBD: $b$ khối cỡ $k$, $t$ nghiệm thức, $r$ lần lặp, mỗi cặp $\lambda$ lần.
-s7-adj | Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k}{\lambda t}\,Q_j | Treatment effect after the blocks are removed. | Hiệu ứng nghiệm thức sau khi loại bỏ khối.
-s8-cube | \text{effect}=\bar y_+-\bar y_-=\frac{\sum(\text{sign}\times y)}{N/2}=2\hat\beta | Any effect of a $2^k$ design. | Mọi hiệu ứng của thiết kế $2^k$.
-s8-int | \text{INT}(A,B)=\tfrac12\big[\text{ME}(B\mid A^+)-\text{ME}(B\mid A^-)\big] | How $A$ changes the effect of $B$. | $A$ làm thay đổi hiệu ứng của $B$ ra sao.
-s8-halfn | \Phi^{-1}\!\left(0.5+0.5\,\frac{i-0.5}I\right) | Where the $i$-th smallest of $I$ effects goes on the half-normal plot. | Vị trí của hiệu ứng nhỏ thứ $i$ trong $I$ hiệu ứng trên đồ thị nửa chuẩn.
-s9-words | \text{alias of }W=W\cdot(\text{defining word}),\qquad A^2=I | Multiply, then cancel letters that appear twice. | Nhân lại, rồi bỏ chữ xuất hiện hai lần.
-s9-res | \text{resolution}=\text{length of the shortest word} | III: main effects meet pairs. IV: main effects are clear. V: pairs are clear, too. | III: hiệu ứng chính dính với tương tác đôi. IV: hiệu ứng chính rõ. V: tương tác đôi cũng rõ.
-s10-f | F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\ \text{ on }t-1\text{ and }t(r-1)\text{ df} | Subsampling: divide by the row of the units that got the treatment. | Subsampling: chia cho dòng của đơn vị nhận nghiệm thức.
-s10-var | \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n,\qquad \operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn} | More pots or more plants? | Thêm chậu hay thêm cây?
-s10-map | \operatorname{se}(\text{difference})=\hat\sigma\sqrt{2/m},\qquad \text{HSD}=q\,\hat\sigma/\sqrt m | Every balanced design. $m$ is the number of values behind one mean. | Mọi thiết kế cân bằng. $m$ là số giá trị đứng sau một trung bình.
+s1-model | y_i=\beta_0+\beta_1x_i+\varepsilon_i,\qquad \varepsilon_i\sim N(0,\sigma^2) | The regression model: a straight line plus independent errors. | Mô hình hồi quy: một đường thẳng cộng với các sai số độc lập.
+reg-ls | \hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x | The slope and the intercept of the least squares line. | Độ dốc và hệ số chặn của đường bình phương tối thiểu.
+reg-se | \hat\sigma^2=\frac{\text{SSE}}{N-p-1},\qquad \operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}} | The estimated variance of the errors, and the standard error of the slope. | Phương sai ước lượng của sai số, và sai số chuẩn của độ dốc.
+reg-t | t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j) | The test and the confidence interval for a single slope. | Kiểm định và khoảng tin cậy cho một độ dốc.
+reg-anova | \text{SST}=\text{SSR}+\text{SSE},\qquad R^2=\frac{\text{SSR}}{\text{SST}} | The total variation is split into two parts. $R^2$ is the proportion that the model explains. | Tổng biến động được tách thành hai phần. $R^2$ là tỉ lệ mà mô hình giải thích được.
+reg-anova | F=\frac{\text{SSR}/p}{\text{SSE}/(N-p-1)} | The F test checks whether at least one of the predictors has an effect. | Kiểm định F xem có ít nhất một biến có ảnh hưởng hay không.
+reg-pi | \hat y_0\pm t^*\hat\sigma\sqrt{\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}} | The confidence interval for the **mean** of $y$ at $x_0$. | Khoảng tin cậy cho **trung bình** của $y$ tại $x_0$.
+reg-pi | \hat y_0\pm t^*\hat\sigma\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}} | The prediction interval for **one new observation** at $x_0$. | Khoảng dự đoán cho **một quan sát mới** tại $x_0$.
+reg-mult | \text{VIF}_j=\frac1{1-R_j^2} | If it's above 5 to 10, the predictors are too similar to each other. | Nếu lớn hơn khoảng 5 tới 10 thì các biến quá giống nhau.
+s2-rep | \operatorname{Var}(\bar y)=\frac{\sigma^2}n,\qquad \operatorname{Var}(\bar y_1-\bar y_2)=\frac{2\sigma^2}n | With more replicates, the variance of a mean and of a difference gets smaller. | Càng nhiều lần lặp thật thì phương sai của trung bình và của hiệu càng nhỏ.
+stat-perm | p=\frac{\text{shuffles at least as extreme as the data}}{\text{all shuffles}} | The p-value of a permutation test. You don't need the normal distribution for it. | p-value của kiểm định hoán vị. Cách này không cần phân phối chuẩn.
+s3-model | F=\frac{\sum n_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2/(k-1)}{\sum\sum(y_{ij}-\bar y_{i\cdot})^2/(N-k)} | The F test in a one-way layout. It checks whether the $k$ means are equal. | Kiểm định F trong bố trí một yếu tố. Nó xem $k$ trung bình có bằng nhau không.
+s3-f | E(\text{MSTr})=\sigma^2+\frac{\sum n_i\tau_i^2}{k-1} | The second term is never negative. That's why only large values of $F$ are evidence against $H_0$. | Số hạng thứ hai không bao giờ âm. Vì vậy chỉ giá trị $F$ lớn mới là bằng chứng chống lại $H_0$.
+s3-multi | \text{Bonferroni: }\lvert t\rvert>t_{N-k,\,\alpha/(2k')},\qquad \text{Tukey: }\lvert t\rvert>\tfrac1{\sqrt2}\,q_{k,\,N-k,\,\alpha} | How to compare many pairs of groups. $k'$ is the number of pairs. | Cách so sánh nhiều cặp nhóm. $k'$ là số cặp.
+s4-table | \text{residual df}=(b-1)(k-1),\qquad F=\frac{\text{MSTr}}{\text{MSE}} | The analysis of an RCBD with $b$ blocks and $k$ treatments. | Phân tích một RCBD có $b$ block và $k$ treatment.
+s4-worth | RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}} | The relative efficiency. If it's larger than 1, the blocks have made the comparison more precise. | Hiệu quả tương đối. Nếu lớn hơn 1 thì nhờ các block mà phép so sánh chính xác hơn.
+s5-inter | \hat\omega_{ij}=\bar y_{ij\cdot}-\bar y_{i\cdot\cdot}-\bar y_{\cdot j\cdot}+\bar y_{\cdots} | The interaction: the mean of the cell minus the value you expect without an interaction. | Tương tác: trung bình của ô trừ giá trị mong đợi khi không có tương tác.
+s5-table | \text{df}_{AB}=(I-1)(J-1),\qquad \text{df}_E=IJ(n-1) | The two factors have $I$ and $J$ levels, and there are $n$ replicates in each cell. | Hai yếu tố có $I$ và $J$ mức, và mỗi ô có $n$ lần lặp.
+s6-table | \text{residual df}=(k-1)(k-2) | The residual df of a Latin square of size $k$. | df phần dư của hình vuông Latin cỡ $k$.
+s6-graeco | \text{residual df}=(k-1)(k-3) | The residual df of a Graeco-Latin square of size $k$. | df phần dư của hình vuông Graeco-Latin cỡ $k$.
+s7-balance | bk=rt,\qquad r(k-1)=\lambda(t-1) | A BIBD has $b$ blocks of size $k$ and $t$ treatments with $r$ replicates each. Every pair of treatments is together in $\lambda$ blocks. | BIBD có $b$ block cỡ $k$ và $t$ treatment, mỗi treatment lặp $r$ lần. Mỗi cặp treatment nằm chung trong $\lambda$ block.
+s7-adj | Q_j=\text{total of }j-\sum\text{means of its blocks},\qquad \hat\tau_j=\frac{k}{\lambda t}\,Q_j | The treatment effect in a BIBD, adjusted for the blocks. | Hiệu ứng của treatment trong BIBD, đã hiệu chỉnh theo block.
+s8-cube | \text{effect}=\bar y_+-\bar y_-=\frac{\sum(\text{sign}\times y)}{N/2}=2\hat\beta | How to calculate any effect in a $2^k$ design. | Cách tính một hiệu ứng bất kỳ trong thiết kế $2^k$.
+s8-int | \text{INT}(A,B)=\tfrac12\big[\text{ME}(B\mid A^+)-\text{ME}(B\mid A^-)\big] | The interaction tells you how the effect of $B$ depends on the level of $A$. | Tương tác cho biết tác dụng của $B$ phụ thuộc vào mức của $A$ thế nào.
+s8-halfn | \Phi^{-1}\!\left(0.5+0.5\,\frac{i-0.5}I\right) | The position of the $i$-th smallest of $I$ absolute effects in the half-normal plot. | Vị trí của trị tuyệt đối nhỏ thứ $i$ trong $I$ hiệu ứng trên đồ thị nửa chuẩn.
+s9-words | \text{alias of }W=W\cdot(\text{defining word}),\qquad A^2=I | You multiply the two words. Letters that appear twice cancel. | Nhân hai từ với nhau. Những chữ xuất hiện hai lần thì triệt tiêu.
+s9-res | \text{resolution}=\text{length of the shortest word} | III: main effects can be aliased with two-factor interactions. IV: only two-factor interactions are aliased with each other. V: neither happens. | III: hiệu ứng chính có thể bị alias với tương tác hai yếu tố. IV: chỉ các tương tác hai yếu tố bị alias với nhau. V: không có cả hai trường hợp này.
+s10-f | F=\frac{\text{MS}_{\text{trt}}}{\text{MS}_{\text{exp}}}\ \text{ on }t-1\text{ and }t(r-1)\text{ df} | With subsampling, you divide by the mean square of the units to which the treatment was assigned. | Khi có subsampling, phải chia cho trung bình bình phương của các đơn vị được gán treatment.
+s10-var | \hat\sigma_\epsilon^2=\frac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n,\qquad \operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn} | The variance between the units, and the variance of a treatment mean. They help you decide whether you need more pots or more plants. | Phương sai giữa các đơn vị, và phương sai của trung bình treatment. Từ đó quyết định nên thêm chậu hay thêm cây.
+s10-map | \operatorname{se}(\text{difference})=\hat\sigma\sqrt{2/m},\qquad \text{HSD}=q\,\hat\sigma/\sqrt m | This works for every balanced design. $m$ is the number of values in each mean. | Dùng được cho mọi thiết kế cân bằng. $m$ là số giá trị trong mỗi trung bình.
 // ---- discrete mathematics
-d1-if | p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p | Implication, and its contrapositive. | Phép kéo theo và mệnh đề phản đảo.
-d1-if | \neg(p\to q)\equiv p\land\neg q | A broken promise. | Lời hứa bị phá.
-d1-demorgan | \neg(p\land q)\equiv\neg p\lor\neg q,\qquad \neg(p\lor q)\equiv\neg p\land\neg q | De Morgan. | De Morgan.
-d1-demorgan | \neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x) | Move “not” past a quantifier. | Đưa “không” qua lượng từ.
-d1-laws | p\lor(q\land r)\equiv(p\lor q)\land(p\lor r),\qquad p\lor(p\land q)\equiv p | Distributive law and absorption. | Luật phân phối và luật hấp thụ.
+d1-if | p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p | An implication and its contrapositive are equivalent. | Phép kéo theo tương đương với mệnh đề phản đảo của nó.
+d1-if | \neg(p\to q)\equiv p\land\neg q | The negation of an implication: $p$ is true, but $q$ is false. | Phủ định của phép kéo theo: $p$ đúng nhưng $q$ sai.
+d1-demorgan | \neg(p\land q)\equiv\neg p\lor\neg q,\qquad \neg(p\lor q)\equiv\neg p\land\neg q | De Morgan's laws for “and” and “or”. | Luật De Morgan cho “và” và “hoặc”.
+d1-demorgan | \neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x) | If you negate a quantifier, “for all” becomes “there exists”, and the other way round. | Khi phủ định một lượng từ, “với mọi” trở thành “tồn tại”, và ngược lại.
+d1-laws | p\lor(q\land r)\equiv(p\lor q)\land(p\lor r),\qquad p\lor(p\land q)\equiv p | The distributive law and the absorption law. | Luật phân phối và luật hấp thụ.
 d1-infer | p,\ p\to q\ \vdash\ q\qquad\qquad \neg q,\ p\to q\ \vdash\ \neg p | Modus ponens and modus tollens. | Modus ponens và modus tollens.
-d2-sets | \lvert A\times B\rvert=\lvert A\rvert\,\lvert B\rvert,\qquad A-B=A\cap\overline B | Pairs, and difference written as an intersection. | Số cặp, và phép hiệu viết thành phép giao.
-d2-power | \lvert\mathcal P(A)\rvert=2^{\lvert A\rvert} | Number of subsets. | Số tập con.
-d2-comp | (f\circ g)(x)=f(g(x)) | Inside first. | Làm phần bên trong trước.
-d2-floor | \lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lceil x\rceil-1<x\le\lceil x\rceil | Floor and ceiling as inequalities, for proofs. | Floor và ceiling viết thành bất đẳng thức, dùng khi chứng minh.
-d2-sums | \sum_{k=1}^nk=\frac{n(n+1)}2,\qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6 | Sums of numbers and of squares. | Tổng các số và tổng các bình phương.
-d2-sums | \sum_{k=0}^nr^k=\frac{r^{n+1}-1}{r-1}\qquad(r\ne1) | Geometric sum. | Tổng cấp số nhân.
-d3-bigo | \lvert f(x)\rvert\le C\,\lvert g(x)\rvert\ \text{ for all }x>k | $f$ is $O(g)$. Name $C$ and $k$. | $f$ là $O(g)$. Phải chỉ ra $C$ và $k$.
-d3-ladder | 1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n! | Order of growth. | Thứ tự tăng trưởng.
-d4-mod | a\equiv b\pmod m\iff m\mid(a-b) | Same remainder. | Cùng số dư.
-d4-prime | \gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab | For two positive numbers. | Với hai số dương.
-d4-euclid | \gcd(a,b)=\gcd(b,\ a\bmod b),\qquad \gcd(a,b)=sa+tb | Euclid forwards, Bézout backwards. | Euclid đi xuôi, Bézout đi ngược.
-d4-fermat | a^{p-1}\equiv1\pmod p\quad\text{if }p\nmid a | Fermat: reduce the exponent mod $p-1$. | Fermat: rút gọn số mũ theo mod $p-1$.
-d6-basic | \text{ordered: }\frac{n!}{(n-k)!},\qquad \text{not ordered: }\binom nk=\frac{n!}{k!\,(n-k)!} | Choose $k$ out of $n$ without repetition. | Chọn $k$ từ $n$, không lặp lại.
-d6-letters | \frac{n!}{n_1!\,n_2!\cdots n_k!} | Words with repeated letters. | Từ có chữ lặp lại.
-d6-stars | \binom{r+n-1}{n-1} | Share $r$ identical things among $n$ boxes. | Chia $r$ vật giống nhau vào $n$ hộp.
+d2-sets | \lvert A\times B\rvert=\lvert A\rvert\,\lvert B\rvert,\qquad A-B=A\cap\overline B | The number of pairs, and the difference of two sets written as an intersection. | Số cặp, và hiệu của hai tập viết dưới dạng phép giao.
+d2-power | \lvert\mathcal P(A)\rvert=2^{\lvert A\rvert} | The number of subsets of a set. | Số tập con của một tập.
+d2-comp | (f\circ g)(x)=f(g(x)) | You apply $g$ first and then $f$. | Áp dụng $g$ trước rồi mới tới $f$.
+d2-floor | \lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \lceil x\rceil-1<x\le\lceil x\rceil | Floor and ceiling written as inequalities. This is useful in proofs. | Floor và ceiling viết dưới dạng bất đẳng thức. Dạng này có ích khi chứng minh.
+d2-sums | \sum_{k=1}^nk=\frac{n(n+1)}2,\qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6 | The sum of the first $n$ numbers and the sum of their squares. | Tổng của $n$ số đầu tiên và tổng các bình phương của chúng.
+d2-sums | \sum_{k=0}^nr^k=\frac{r^{n+1}-1}{r-1}\qquad(r\ne1) | The sum of a geometric sequence. | Tổng của một cấp số nhân.
+d3-bigo | \lvert f(x)\rvert\le C\,\lvert g(x)\rvert\ \text{ for all }x>k | This means that $f$ is $O(g)$. In a proof, you have to give values for $C$ and $k$. | Điều này nghĩa là $f$ là $O(g)$. Khi chứng minh phải chỉ ra $C$ và $k$ cụ thể.
+d3-ladder | 1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n! | The common functions, sorted by how fast they grow. | Các hàm thường gặp, xếp theo tốc độ tăng.
+d4-mod | a\equiv b\pmod m\iff m\mid(a-b) | $a$ and $b$ have the same remainder when you divide them by $m$. | $a$ và $b$ có cùng số dư khi chia cho $m$.
+d4-prime | \gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab | This is true for any two positive integers. | Đúng với hai số nguyên dương bất kỳ.
+d4-euclid | \gcd(a,b)=\gcd(b,\ a\bmod b),\qquad \gcd(a,b)=sa+tb | The Euclidean algorithm, and Bézout's identity, which you get by going through the steps backwards. | Thuật toán Euclid, và đẳng thức Bézout có được khi đi ngược lại các bước.
+d4-fermat | a^{p-1}\equiv1\pmod p\quad\text{if }p\nmid a | Fermat's little theorem. You can reduce the exponent mod $p-1$. | Định lý Fermat nhỏ. Có thể rút gọn số mũ theo mod $p-1$.
+d6-basic | \text{ordered: }\frac{n!}{(n-k)!},\qquad \text{not ordered: }\binom nk=\frac{n!}{k!\,(n-k)!} | The number of ways to choose $k$ from $n$ elements without repetition. | Số cách chọn $k$ phần tử từ $n$ phần tử, không lặp lại.
+d6-letters | \frac{n!}{n_1!\,n_2!\cdots n_k!} | The number of words if some letters appear several times. | Số từ xếp được khi có những chữ xuất hiện nhiều lần.
+d6-stars | \binom{r+n-1}{n-1} | The number of ways to put $r$ identical objects into $n$ boxes. | Số cách bỏ $r$ vật giống nhau vào $n$ hộp.
 d6-binom | (x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k | Binomial theorem. | Định lý nhị thức.
-d6-binom | \binom nk=\binom{n-1}{k-1}+\binom{n-1}k | Pascal: element $n$ is in, or it is out. | Pascal: phần tử thứ $n$ được chọn hoặc không.
-d6-pigeon | \text{some box holds at least }\lceil N/k\rceil | $N$ things in $k$ boxes. | $N$ vật trong $k$ hộp.
-d7-laplace | P(E\cup F)=P(E)+P(F)-P(E\cap F) | At least one of two events. | Ít nhất một trong hai biến cố.
-d7-cond | P(E\mid F)=\frac{P(E\cap F)}{P(F)} | Conditional probability. | Xác suất có điều kiện.
-d7-bayes | P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)} | Bayes: turn the condition around. | Bayes: lật ngược điều kiện.
-d7-expect | E(X)=\sum_rr\,P(X=r),\qquad E(X+Y)=E(X)+E(Y) | Expected value. The second rule needs no independence. | Kỳ vọng. Quy tắc thứ hai không cần độc lập.
-d7-expect | P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np | Binomial: $n$ independent tries. | Nhị thức: $n$ lần thử độc lập.
-d7-var | V(X)=E(X^2)-E(X)^2,\qquad \text{binomial: }np(1-p) | Variance. | Phương sai.
-d8-rec | r^2=c_1r+c_2\ \Rightarrow\ a_n=\alpha r_1^n+\beta r_2^n | Solve $a_n=c_1a_{n-1}+c_2a_{n-2}$ with two different roots. A double root gives $(\alpha+\beta n)r^n$. | Giải $a_n=c_1a_{n-1}+c_2a_{n-2}$ khi có hai nghiệm khác nhau. Nghiệm kép cho $(\alpha+\beta n)r^n$.
-d8-master | f(n)=a\,f(n/b)+c\,n^d:\quad a<b^d\!:\ n^d,\quad a=b^d\!:\ n^d\log n,\quad a>b^d\!:\ n^{\log_ba} | Master theorem. | Định lý thợ.
-d8-ie | \lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert | Do not count the middle twice. For three sets add $\lvert A\cap B\cap C\rvert$ back. | Đừng đếm phần giữa hai lần. Với ba tập thì cộng lại $\lvert A\cap B\cap C\rvert$.
-d9-props | \text{equivalence: R, S, T}\qquad \text{partial order: R, antisymmetric, T} | R reflexive, S symmetric, T transitive. | R phản xạ, S đối xứng, T bắc cầu.
-d10-deg | \sum_v\deg(v)=2\lvert E\rvert | Handshakes. So the number of odd vertices is even. | Bắt tay. Vì vậy số đỉnh bậc lẻ luôn chẵn.
-d10-euler | \text{circuit: 0 odd vertices}\qquad \text{path: exactly 2} | Every edge once, in a connected graph. | Đi mỗi cạnh một lần, trong đồ thị liên thông.
-d10-color | v-e+r=2,\qquad e\le3v-6 | Connected planar graph. The second rule needs $v\ge3$ and no double edges. | Đồ thị phẳng liên thông. Quy tắc thứ hai cần $v\ge3$ và không có cạnh kép.
+d6-binom | \binom nk=\binom{n-1}{k-1}+\binom{n-1}k | Pascal's rule. Element $n$ is either chosen or not chosen. | Quy tắc Pascal. Phần tử thứ $n$ hoặc được chọn, hoặc không được chọn.
+d6-pigeon | \text{some box holds at least }\lceil N/k\rceil | The pigeonhole principle for $N$ objects in $k$ boxes. | Nguyên lý chuồng bồ câu cho $N$ vật trong $k$ hộp.
+d7-laplace | P(E\cup F)=P(E)+P(F)-P(E\cap F) | The probability that at least one of two events happens. | Xác suất để ít nhất một trong hai biến cố xảy ra.
+d7-cond | P(E\mid F)=\frac{P(E\cap F)}{P(F)} | The probability of $E$ if you know that $F$ has happened. | Xác suất của $E$ khi biết $F$ đã xảy ra.
+d7-bayes | P(F\mid E)=\frac{P(E\mid F)P(F)}{P(E\mid F)P(F)+P(E\mid\overline F)P(\overline F)} | Bayes' theorem. You use it to get $P(F\mid E)$ from $P(E\mid F)$. | Định lý Bayes. Dùng để tính $P(F\mid E)$ từ $P(E\mid F)$.
+d7-expect | E(X)=\sum_rr\,P(X=r),\qquad E(X+Y)=E(X)+E(Y) | The expected value. The second rule is also true if $X$ and $Y$ are dependent. | Kỳ vọng. Quy tắc thứ hai đúng cả khi $X$ và $Y$ phụ thuộc nhau.
+d7-expect | P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad E(X)=np | The binomial distribution for $n$ independent trials. | Phân phối nhị thức cho $n$ phép thử độc lập.
+d7-var | V(X)=E(X^2)-E(X)^2,\qquad \text{binomial: }np(1-p) | The variance, in general and for the binomial distribution. | Phương sai, trong trường hợp tổng quát và với phân phối nhị thức.
+d8-rec | r^2=c_1r+c_2\ \Rightarrow\ a_n=\alpha r_1^n+\beta r_2^n | The solution of $a_n=c_1a_{n-1}+c_2a_{n-2}$ if there are two different roots. For a double root, use $(\alpha+\beta n)r^n$. | Nghiệm của $a_n=c_1a_{n-1}+c_2a_{n-2}$ khi có hai nghiệm khác nhau. Với nghiệm kép thì dùng $(\alpha+\beta n)r^n$.
+d8-master | f(n)=a\,f(n/b)+c\,n^d:\quad a<b^d\!:\ n^d,\quad a=b^d\!:\ n^d\log n,\quad a>b^d\!:\ n^{\log_ba} | The master theorem. It gives the order for each of the three cases. | Định lý thợ (master theorem). Nó cho biết bậc trong từng trường hợp.
+d8-ie | \lvert A\cup B\rvert=\lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert | The common elements are counted twice, so you subtract them once. For three sets, you also add $\lvert A\cap B\cap C\rvert$ at the end. | Các phần tử chung bị đếm hai lần nên phải trừ đi một lần. Với ba tập, cuối cùng còn phải cộng $\lvert A\cap B\cap C\rvert$.
+d9-props | \text{equivalence: R, S, T}\qquad \text{partial order: R, antisymmetric, T} | R stands for reflexive, S for symmetric and T for transitive. | R là phản xạ, S là đối xứng, T là bắc cầu.
+d10-deg | \sum_v\deg(v)=2\lvert E\rvert | The handshake theorem. It follows that the number of vertices with odd degree is even. | Định lý bắt tay. Từ đó suy ra số đỉnh bậc lẻ luôn là số chẵn.
+d10-euler | \text{circuit: 0 odd vertices}\qquad \text{path: exactly 2} | When a connected graph has an Euler circuit or an Euler path. | Khi nào một đồ thị liên thông có chu trình Euler hoặc đường đi Euler.
+d10-color | v-e+r=2,\qquad e\le3v-6 | These are true for a connected planar graph. The second rule needs $v\ge3$ and no double edges. | Đúng với đồ thị phẳng liên thông. Quy tắc thứ hai cần $v\ge3$ và không có cạnh kép.
 // ---- data and machine learning
-st-center | \bar x=\frac1n\sum x_i,\qquad s^2=\frac1{n-1}\sum(x_i-\bar x)^2 | Mean and sample variance. | Trung bình và phương sai mẫu.
-st-center | Q_1-1.5\,\text{IQR},\qquad Q_3+1.5\,\text{IQR} | Fences: look closely at values outside. | Hàng rào: xem kỹ các giá trị nằm ngoài.
-st-corr | r=\frac{\operatorname{cov}(x,y)}{s_x\,s_y}=\cos\theta | Correlation: only for straight lines. | Tương quan: chỉ cho quan hệ đường thẳng.
-st-cov | S=\frac1{n-1}X_c^TX_c | Covariance matrix from centered columns. | Ma trận hiệp phương sai từ các cột đã trừ trung bình.
-st-dist | \cos\theta=\frac{\va\cdot\vb}{\|\va\|\,\|\vb\|} | Similar direction, for texts and tastes. | Cùng hướng, dùng cho văn bản và sở thích.
-c3-norm | z=\frac{x-\mu}\sigma | Inside 1, 2, 3 sds: about 68%, 95%, 99.7%. | Trong phạm vi 1, 2, 3 sd: khoảng 68%, 95%, 99.7%.
-st-clt | \text{SE}=\frac s{\sqrt n},\qquad \bar x\pm t^*\,\text{SE} | Four times the data, half the error. | Gấp bốn dữ liệu, sai số còn một nửa.
-p2-sim | \sqrt{\frac{\hat p(1-\hat p)}n} | Standard error of a simulated share. | Sai số chuẩn của một tỷ lệ mô phỏng.
-c6-scale | z=\frac{x-\bar x}s,\qquad x'=\frac{x-\min}{\max-\min} | Standardize, or squeeze into 0 to 1. | Chuẩn hóa, hoặc ép về khoảng 0 tới 1.
-ml-cost | \text{MSE}=\frac1n\sum(y_i-\hat y_i)^2,\qquad \text{MAE}=\frac1n\sum\lvert y_i-\hat y_i\rvert | MSE punishes large errors harder. | MSE phạt sai số lớn nặng hơn.
-c1-fit | R^2=1-\frac{\text{MSE of the model}}{\text{MSE of the baseline}} | 0 means: no better than the mean. | Bằng 0 nghĩa là không hơn gì đoán trung bình.
-ml-gd | \theta\leftarrow\theta-\alpha\,J'(\theta) | One step of gradient descent. | Một bước của gradient descent.
-c7-diff | J'(\theta)\approx\frac{J(\theta+h)-J(\theta-h)}{2h} | Slope without a formula. | Độ dốc khi không có công thức.
-ml-overfit | E(\text{test error})=\text{bias}^2+\text{variance}+\sigma^2 | Too stiff, too nervous, and noise. | Quá cứng, quá nhạy, và nhiễu.
-ml-ridge | \text{Ridge: SSE}+\lambda\sum b_j^2,\qquad \text{Lasso: SSE}+\lambda\sum\lvert b_j\rvert | Lasso can set coefficients to 0. | Lasso có thể đưa hệ số về đúng 0.
-c8-select | R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-p-1},\qquad \text{AIC}=n\ln\frac{\text{RSS}}n+2p | Compare models of different size. | So các mô hình khác cỡ.
-c8-cat | \hat y=b_0+b_1x+b_2D+b_3\,xD | $b_2$ shifts the group, $b_3$ changes its slope. | $b_2$ dời nhóm lên xuống, $b_3$ đổi độ dốc của nhóm.
-ml-logit | \ln\frac p{1-p}=b_0+b_1x,\qquad p=\frac1{1+e^{-(b_0+b_1x)}} | One more unit of $x$ multiplies the odds by $e^{b_1}$. | Thêm một đơn vị $x$ thì odds nhân với $e^{b_1}$.
-c9-like | -\frac1n\sum\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big] | Log-loss: the cost of logistic regression. | Log-loss: hàm mất mát của hồi quy logistic.
-ml-threshold | \text{recall}=\frac{TP}{TP+FN},\qquad \text{precision}=\frac{TP}{TP+FP} | Of the real ones; of my alarms. | Trong các ca thật; trong các báo động.
-c9-split | G=2p(1-p),\qquad \text{gain}=G_{\text{before}}-\sum\frac{n_j}n\,G_j | Gini and the gain of a cut. | Gini và gain của một lát cắt.
-c9-ent | H=-\sum_kp_k\log_2p_k | Entropy in bits. | Entropy tính bằng bit.
-c9-nb | P(\text{class}\mid\text{words})\propto P(\text{class})\prod_wP(w\mid\text{class}) | Naive Bayes. Divide by the sum of all classes at the end. | Naive Bayes. Cuối cùng chia cho tổng của mọi lớp.
-c10-bag | \operatorname{Var}(\text{mean})=\rho\sigma^2+\frac{1-\rho}B\,\sigma^2 | Why forests make their trees different. | Vì sao rừng cây phải làm các cây khác nhau.
-ml-km | W=\sum\|\mathbf x-\text{own center}\|^2 | What KMeans makes small. | Thứ mà KMeans làm nhỏ.
-ml-k | s=\frac{b-a}{\max(a,b)} | Silhouette: $a$ own cluster, $b$ nearest other one. | Silhouette: $a$ cụm của mình, $b$ cụm gần nhất khác.
-ts-trend | y_t=T_t+S_t+R_t | Trend, season, rest. | Xu hướng, mùa vụ, phần còn lại.
-ts-acf | r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2} | Autocorrelation at lag $k$. | Tự tương quan ở lag $k$.
-c12-nn | h=g(w_1x_1+w_2x_2+b),\qquad \operatorname{ReLU}(z)=\max(0,z) | One neuron. | Một nơ-ron.
-c12-bp | \frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw} | Chain rule: multiply the slopes. | Quy tắc chuỗi: nhân các độ dốc.
-c12-cnn | \text{output size}=n-f+1 | Filter of size $f$ without padding. | Bộ lọc cỡ $f$, không đệm.
-d5-idea | P(1)\ \land\ \forall k\,\big(P(k)\to P(k+1)\big)\ \Rightarrow\ \forall n\,P(n) | Induction: first domino, and each one knocks over the next. | Quy nạp: quân đầu tiên đổ, và quân nào cũng làm đổ quân kế tiếp.
-d5-strong | P(1),\dots,P(k)\ \Rightarrow\ P(k+1) | Strong induction: use all earlier cases. | Quy nạp mạnh: dùng mọi trường hợp trước đó.
+st-center | \bar x=\frac1n\sum x_i,\qquad s^2=\frac1{n-1}\sum(x_i-\bar x)^2 | The mean and the variance of a sample. | Trung bình và phương sai của một mẫu.
+st-center | Q_1-1.5\,\text{IQR},\qquad Q_3+1.5\,\text{IQR} | The fences. You should check the values that lie outside of them. | Hai hàng rào. Nên kiểm tra những giá trị nằm ngoài.
+st-corr | r=\frac{\operatorname{cov}(x,y)}{s_x\,s_y}=\cos\theta | The correlation. It only describes how close the points are to a straight line. | Tương quan. Nó chỉ mô tả các điểm nằm gần một đường thẳng tới đâu.
+st-cov | S=\frac1{n-1}X_c^TX_c | The covariance matrix. The mean was subtracted from each column of $X_c$. | Ma trận hiệp phương sai. Mỗi cột của $X_c$ đã được trừ trung bình.
+st-dist | \cos\theta=\frac{\va\cdot\vb}{\|\va\|\,\|\vb\|} | The cosine similarity. It compares the directions of two vectors, for example of two texts. | Độ tương tự cosine. Nó so sánh hướng của hai vector, chẳng hạn của hai văn bản.
+c3-norm | z=\frac{x-\mu}\sigma | About 68%, 95% and 99.7% of the values of a normal distribution lie within 1, 2 and 3 sds. | Với phân phối chuẩn, khoảng 68%, 95% và 99.7% giá trị nằm trong phạm vi 1, 2 và 3 sd.
+st-clt | \text{SE}=\frac s{\sqrt n},\qquad \bar x\pm t^*\,\text{SE} | The standard error of a mean. With four times as much data, it's half as large. | Sai số chuẩn của trung bình. Dữ liệu nhiều gấp bốn thì nó giảm còn một nửa.
+p2-sim | \sqrt{\frac{\hat p(1-\hat p)}n} | The standard error of a proportion that you got from a simulation. | Sai số chuẩn của một tỉ lệ có được từ mô phỏng.
+c6-scale | z=\frac{x-\bar x}s,\qquad x'=\frac{x-\min}{\max-\min} | Standardization, and scaling to the interval from 0 to 1. | Chuẩn hóa, và đưa về khoảng từ 0 tới 1.
+ml-cost | \text{MSE}=\frac1n\sum(y_i-\hat y_i)^2,\qquad \text{MAE}=\frac1n\sum\lvert y_i-\hat y_i\rvert | The MSE gives large errors more weight than the MAE does. | MSE cho các sai số lớn trọng số cao hơn so với MAE.
+c1-fit | R^2=1-\frac{\text{MSE of the model}}{\text{MSE of the baseline}} | If it's 0, the model isn't better than always predicting the mean. | Nếu bằng 0 thì mô hình không tốt hơn việc luôn dự đoán bằng trung bình.
+ml-gd | \theta\leftarrow\theta-\alpha\,J'(\theta) | One step of gradient descent with the learning rate $\alpha$. | Một bước của gradient descent với learning rate $\alpha$.
+c7-diff | J'(\theta)\approx\frac{J(\theta+h)-J(\theta-h)}{2h} | An approximation of the slope if you don't have a formula for the derivative. | Cách tính gần đúng độ dốc khi không có công thức đạo hàm.
+ml-overfit | E(\text{test error})=\text{bias}^2+\text{variance}+\sigma^2 | The test error consists of the bias, the variance and the noise. | Sai số test gồm bias, variance và nhiễu.
+ml-ridge | \text{Ridge: SSE}+\lambda\sum b_j^2,\qquad \text{Lasso: SSE}+\lambda\sum\lvert b_j\rvert | Only the lasso can set coefficients to exactly 0. | Chỉ lasso mới đưa được hệ số về đúng 0.
+c8-select | R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-p-1},\qquad \text{AIC}=n\ln\frac{\text{RSS}}n+2p | With these numbers, you can compare models with a different number of features. | Với các số này có thể so sánh các mô hình có số đặc trưng khác nhau.
+c8-cat | \hat y=b_0+b_1x+b_2D+b_3\,xD | $b_2$ is the difference in height between the groups at $x=0$, and $b_3$ is the difference in slope. | $b_2$ là chênh lệch độ cao giữa hai nhóm tại $x=0$, còn $b_3$ là chênh lệch độ dốc.
+ml-logit | \ln\frac p{1-p}=b_0+b_1x,\qquad p=\frac1{1+e^{-(b_0+b_1x)}} | If $x$ increases by one unit, the odds are multiplied by $e^{b_1}$. | Khi $x$ tăng một đơn vị, odds được nhân với $e^{b_1}$.
+c9-like | -\frac1n\sum\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big] | The log loss, which is the cost function of logistic regression. | Log loss, tức là hàm chi phí của hồi quy logistic.
+ml-threshold | \text{recall}=\frac{TP}{TP+FN},\qquad \text{precision}=\frac{TP}{TP+FP} | Recall: what proportion of the real cases do you find? Precision: what proportion of your alarms is right? | Recall: tìm được bao nhiêu phần các ca thật? Precision: bao nhiêu phần báo động là đúng?
+c9-split | G=2p(1-p),\qquad \text{gain}=G_{\text{before}}-\sum\frac{n_j}n\,G_j | The Gini impurity, and how much it decreases because of a split. | Gini impurity, và mức giảm của nó nhờ một lần tách.
+c9-ent | H=-\sum_kp_k\log_2p_k | The entropy, measured in bits. | Entropy, tính bằng bit.
+c9-nb | P(\text{class}\mid\text{words})\propto P(\text{class})\prod_wP(w\mid\text{class}) | Naive Bayes. At the end, you divide by the sum over all classes. | Naive Bayes. Cuối cùng chia cho tổng của mọi lớp.
+c10-bag | \operatorname{Var}(\text{mean})=\rho\sigma^2+\frac{1-\rho}B\,\sigma^2 | The variance of the average of $B$ trees. It's smaller if the trees are less correlated. | Phương sai của trung bình $B$ cây. Các cây càng ít tương quan thì nó càng nhỏ.
+ml-km | W=\sum\|\mathbf x-\text{own center}\|^2 | KMeans tries to make this sum as small as possible. | KMeans tìm cách làm cho tổng này nhỏ nhất.
+ml-k | s=\frac{b-a}{\max(a,b)} | The silhouette. $a$ is the mean distance to the points in the same cluster, and $b$ is the mean distance to the nearest other cluster. | Silhouette. $a$ là khoảng cách trung bình tới các điểm cùng cụm, còn $b$ là khoảng cách trung bình tới cụm khác gần nhất.
+ts-trend | y_t=T_t+S_t+R_t | A series consists of the trend, the seasonal pattern and the rest. | Một chuỗi gồm xu hướng, phần mùa vụ và phần còn lại.
+ts-acf | r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2} | The autocorrelation at lag $k$. | Tự tương quan ở lag $k$.
+c12-nn | h=g(w_1x_1+w_2x_2+b),\qquad \operatorname{ReLU}(z)=\max(0,z) | The output of a single neuron. | Đầu ra của một nơ-ron.
+c12-bp | \frac{dJ}{dw}=\frac{dJ}{dh}\cdot\frac{dh}{dz}\cdot\frac{dz}{dw} | The chain rule. You multiply the derivatives along the path. | Quy tắc chuỗi. Nhân các đạo hàm dọc theo đường đi.
+c12-cnn | \text{output size}=n-f+1 | The size after a filter of size $f$ without padding. | Kích thước sau một bộ lọc cỡ $f$, không padding.
+d5-idea | P(1)\ \land\ \forall k\,\big(P(k)\to P(k+1)\big)\ \Rightarrow\ \forall n\,P(n) | The principle of induction. You need the base case and the induction step. | Nguyên lý quy nạp. Cần có bước cơ sở và bước quy nạp.
+d5-strong | P(1),\dots,P(k)\ \Rightarrow\ P(k+1) | Strong induction. You may use all the earlier cases. | Quy nạp mạnh. Được phép dùng mọi trường hợp trước đó.
 // ---- code: between backticks, ⏎ starts a new line, no spaces around |
-s1-code | `g = smf.ols("y ~ x", d).fit()⏎print(g.summary())⏎sm.stats.anova_lm(g)` | Python: the same regression, and its ANOVA table. | Python: cũng hồi quy đó, kèm bảng ANOVA.
-reg-ls | `fit <- lm(y ~ x)⏎summary(fit)⏎confint(fit)` | R: slope table, $R^2$, F test, and intervals. | R: bảng độ dốc, $R^2$, kiểm định F và khoảng tin cậy.
-s3-f | `anova(lm(y ~ factor(trt)))` | R: one-way ANOVA. Without `factor` the numbers 1, 2, 3 become a slope. | R: ANOVA một yếu tố. Thiếu `factor` thì các số 1, 2, 3 bị hiểu là độ dốc.
-s3-code | `TukeyHSD(aov(y ~ factor(trt)))⏎pairwise_tukeyhsd(d["y"], d["trt"])` | Which groups differ? The first line is R, the second Python. | Nhóm nào khác nhau? Dòng đầu là R, dòng hai là Python.
-s4-table | `anova(lm(y ~ factor(block) + factor(trt)))` | R: randomized blocks. Block goes first. | R: khối ngẫu nhiên. Khối đứng trước.
-s5-table | `anova(lm(y ~ factor(A) * factor(B)))` | R: two factors with their interaction. | R: hai yếu tố kèm tương tác.
-s6-table | `anova(lm(y ~ factor(row) + factor(col) + trt))` | R: Latin square. In Python write `C(row)` for `factor(row)`. | R: hình vuông Latin. Trong Python viết `C(row)` thay cho `factor(row)`.
-s7-adj | `anova(lm(y ~ factor(block) + factor(trt)))` | R: BIBD. The block must stand first. | R: BIBD. Block bắt buộc đứng trước.
-s8-code | `g <- lm(y ~ A * B * C)⏎eff <- 2 * coef(g)[-1]` | R: all effects of a two-level design, factors coded $-1$ and $1$. | R: mọi hiệu ứng của thiết kế hai mức, yếu tố ghi là $-1$ và $1$.
-s8-code | `g = smf.ols("y ~ A * B * C", d).fit()⏎eff = 2 * g.params.iloc[1:]` | The same in Python. | Cũng vậy trong Python.
-s10-f | `m <- aggregate(y ~ trt + pot, d, mean)⏎anova(lm(y ~ trt, m))` | R: subsampling. First one mean per pot, then a one-way ANOVA. | R: subsampling. Lấy trung bình từng chậu trước, rồi ANOVA một yếu tố.
-py-names | `b = a.copy()` | An independent list. With `b = a` both names share one list. | Một danh sách độc lập. Với `b = a` thì hai tên dùng chung một danh sách.
-py-control | `total = 0⏎for v in values:⏎    total += v` | Start, update, use. The start stands **before** the loop. | Khởi tạo, cập nhật, dùng. Dòng khởi tạo đứng **trước** vòng lặp.
-c1-contain | `[f(x) for x in xs if x > 0]⏎{k: f(k) for k in keys}` | List and dictionary comprehension. | Viết gọn để tạo list và dictionary.
-c1-contain | `d.get("Mon", 0)` | Value with a default, no `KeyError`. | Lấy giá trị kèm mặc định, không bị `KeyError`.
-py-func | `def f(x, k=2):⏎    return k * x` | Give the result back with `return`. | Trả kết quả về bằng `return`.
-py-debug | `assert mean([1, 2, 6]) == 3` | Test with a case you can do by hand. | Thử với trường hợp tính tay được.
-p2-sim | `rng = np.random.default_rng(1)⏎dice = rng.integers(1, 7, size=(10000, 4))⏎(dice == 6).any(axis=1).mean()` | Simulate: one game per row, then the share of True. | Mô phỏng: mỗi dòng một ván, rồi lấy tỷ lệ True.
-np-axis | `A.mean(axis=0)⏎A - A.mean(axis=0)` | One value per column, and centered columns. | Mỗi cột một giá trị, và các cột đã trừ trung bình.
-np-mask | `x[(x > 2) & (x < 9)]⏎(x > 2).mean()` | Pick by condition, and the share that fulfils it. | Chọn theo điều kiện, và tỷ lệ thỏa điều kiện.
-pd-loc | `df.loc[df["x"] > 5, "y"] = 0⏎df.iloc[0:3]` | Change cells safely, and take rows by position. | Sửa ô an toàn, và lấy dòng theo vị trí.
-io-files | `df = pd.read_csv("a.csv", dtype={"zip": str},⏎                 parse_dates=["date"])⏎df.shape, df.dtypes, df.isna().sum()` | Load, then look before you calculate. | Đọc file, rồi nhìn trước khi tính.
-c2-code | `np.linalg.solve(X.T @ X, X.T @ y)⏎np.linalg.lstsq(X, y, rcond=None)[0]` | Least squares in NumPy, two ways. | Bình phương tối thiểu trong NumPy, hai cách.
-t-tokens | `words = re.findall(r"[a-z']+", text.lower())⏎Counter(words).most_common(5)` | Count words. | Đếm từ.
-t-regex | `s.str.extract(r"\$(\d+\.\d\d)")` | Take out the part in brackets. The result is text. | Lấy ra phần trong ngoặc. Kết quả là chữ.
-cl-repair | `s.str.strip().str.lower()⏎pd.to_numeric(s, errors="coerce")⏎df.drop_duplicates()` | Spelling, wrong types, doubles. | Chính tả, sai kiểu, dòng trùng.
-cl-missing | `med = df.groupby("g")["x"].transform("median")⏎df["x"] = df["x"].fillna(med)` | Fill gaps with the median of the own group. | Điền chỗ trống bằng trung vị của chính nhóm đó.
-pd-group | `df.groupby("g")["x"].agg(["size", "mean"])⏎df.groupby("g")["x"].transform("mean")` | One row per group, or one value per row. | Mỗi nhóm một dòng, hoặc mỗi dòng một giá trị.
-pd-cross | `pd.crosstab(df["a"], df["b"], normalize="index")` | Shares inside every row. | Tỷ lệ trong từng dòng.
-pd-merge | `a.merge(b, on="id", how="left", validate="m:1")` | Left join that stops if a key on the right is not unique. | Left join, tự dừng nếu khóa bên phải bị lặp.
-pd-reshape | `df.melt(id_vars="name")⏎df.pivot_table(index="name", columns="day",⏎               values="x")` | Wide to long, and long to wide. | Rộng sang dài, và dài sang rộng.
-viz-hist | `plt.hist(x, bins=20)` | Try several numbers of bins. | Thử nhiều số cột khác nhau.
-c1-fit | `m = LinearRegression().fit(X_train, y_train)⏎m.predict(X_test)⏎m.score(X_test, y_test)` | Learn on the training rows, judge on the test rows. | Học trên dòng huấn luyện, đánh giá trên dòng test.
-cl-leak | `pipe = make_pipeline(StandardScaler(), Ridge())⏎cross_val_score(pipe, X_train, y_train, cv=5)` | Scaling is learned inside every fold, so nothing leaks. | Việc chuẩn hóa được học trong từng fold nên không bị rò rỉ.
-sql-query | `SELECT city, AVG(rent) AS m⏎FROM flats⏎WHERE rooms = 2⏎GROUP BY city⏎HAVING COUNT(*) > 10⏎ORDER BY m DESC` | `WHERE` filters rows, `HAVING` filters groups. | `WHERE` lọc dòng, `HAVING` lọc nhóm.
-sql-join | `SELECT c.name, COUNT(o.id)⏎FROM customers AS c⏎LEFT JOIN orders AS o ON o.customer_id = c.id⏎GROUP BY c.name` | Keep customers without orders. Count a column of the right table. | Giữ cả khách không có đơn. Đếm một cột của bảng bên phải.
+s1-code | `g = smf.ols("y ~ x", d).fit()⏎print(g.summary())⏎sm.stats.anova_lm(g)` | The same regression in Python, with its ANOVA table. | Cùng hồi quy đó trong Python, kèm bảng ANOVA.
+reg-ls | `fit <- lm(y ~ x)⏎summary(fit)⏎confint(fit)` | Regression in R: the table of the coefficients, $R^2$, the F test and the confidence intervals. | Hồi quy trong R: bảng hệ số, $R^2$, kiểm định F và các khoảng tin cậy.
+s3-f | `anova(lm(y ~ factor(trt)))` | One-way ANOVA in R. Without `factor`, R would treat the numbers 1, 2, 3 as a numeric variable. | ANOVA một yếu tố trong R. Nếu thiếu `factor`, R coi các số 1, 2, 3 là biến số.
+s3-code | `TukeyHSD(aov(y ~ factor(trt)))⏎pairwise_tukeyhsd(d["y"], d["trt"])` | Tukey's method shows which groups differ. The first line is for R and the second one for Python. | Phương pháp Tukey cho biết những nhóm nào khác nhau. Dòng đầu dùng cho R, dòng thứ hai cho Python.
+s4-table | `anova(lm(y ~ factor(block) + factor(trt)))` | Randomized blocks in R. The block has to come first. | Khối ngẫu nhiên trong R. Block phải đứng trước.
+s5-table | `anova(lm(y ~ factor(A) * factor(B)))` | Two factors and their interaction in R. | Hai yếu tố và tương tác của chúng trong R.
+s6-table | `anova(lm(y ~ factor(row) + factor(col) + trt))` | A Latin square in R. In Python, you write `C(row)` instead of `factor(row)`. | Hình vuông Latin trong R. Trong Python thì viết `C(row)` thay cho `factor(row)`.
+s7-adj | `anova(lm(y ~ factor(block) + factor(trt)))` | A BIBD in R. The block has to come first, so that the treatments are adjusted for it. | BIBD trong R. Block phải đứng trước để các treatment được hiệu chỉnh theo block.
+s8-code | `g <- lm(y ~ A * B * C)⏎eff <- 2 * coef(g)[-1]` | All effects of a two-level design in R. The factors have to be coded as $-1$ and $1$. | Mọi hiệu ứng của thiết kế hai mức trong R. Các yếu tố phải được mã hóa là $-1$ và $1$.
+s8-code | `g = smf.ols("y ~ A * B * C", d).fit()⏎eff = 2 * g.params.iloc[1:]` | The same calculation in Python. | Phép tính tương tự trong Python.
+s10-f | `m <- aggregate(y ~ trt + pot, d, mean)⏎anova(lm(y ~ trt, m))` | Subsampling in R. First you calculate the mean of each pot, and then you do a one-way ANOVA. | Subsampling trong R. Trước hết tính trung bình của từng chậu, rồi làm ANOVA một yếu tố.
+py-names | `b = a.copy()` | This makes an independent copy. With `b = a`, both names would refer to the same list. | Dòng này tạo một bản sao độc lập. Với `b = a` thì hai tên cùng trỏ tới một danh sách.
+py-control | `total = 0⏎for v in values:⏎    total += v` | How to add up values in a loop. The line `total = 0` has to come **before** the loop. | Cách cộng dồn các giá trị trong vòng lặp. Dòng `total = 0` phải nằm **trước** vòng lặp.
+c1-contain | `[f(x) for x in xs if x > 0]⏎{k: f(k) for k in keys}` | A short way to create a list or a dictionary. | Cách viết ngắn để tạo list hoặc dictionary.
+c1-contain | `d.get("Mon", 0)` | It returns 0 if the key doesn't exist, so there's no `KeyError`. | Trả về 0 nếu khóa không tồn tại nên không bị `KeyError`.
+py-func | `def f(x, k=2):⏎    return k * x` | A function returns its result with `return`. | Hàm trả kết quả về bằng `return`.
+py-debug | `assert mean([1, 2, 6]) == 3` | Test a function with an example that you can calculate by hand. | Kiểm tra hàm bằng một ví dụ tính tay được.
+p2-sim | `rng = np.random.default_rng(1)⏎dice = rng.integers(1, 7, size=(10000, 4))⏎(dice == 6).any(axis=1).mean()` | A simulation with one game per row. The mean of True and False is the proportion of True. | Mô phỏng với mỗi dòng là một ván. Trung bình của True và False chính là tỉ lệ True.
+np-axis | `A.mean(axis=0)⏎A - A.mean(axis=0)` | The mean of each column, and the matrix after you subtract these means. | Trung bình của mỗi cột, và ma trận sau khi trừ các trung bình này.
+np-mask | `x[(x > 2) & (x < 9)]⏎(x > 2).mean()` | The first line selects values with a condition. The second one gives the proportion for which it's true. | Dòng đầu chọn các giá trị theo điều kiện. Dòng thứ hai cho tỉ lệ thỏa điều kiện.
+pd-loc | `df.loc[df["x"] > 5, "y"] = 0⏎df.iloc[0:3]` | The first line changes cells safely. The second one selects rows by their position. | Dòng đầu sửa ô một cách an toàn. Dòng thứ hai chọn dòng theo vị trí.
+io-files | `df = pd.read_csv("a.csv", dtype={"zip": str},⏎                 parse_dates=["date"])⏎df.shape, df.dtypes, df.isna().sum()` | Load the file, and check the size, the types and the missing values before you calculate anything. | Đọc file, rồi kiểm tra kích thước, kiểu dữ liệu và giá trị thiếu trước khi tính toán.
+c2-code | `np.linalg.solve(X.T @ X, X.T @ y)⏎np.linalg.lstsq(X, y, rcond=None)[0]` | Two ways to solve a least squares problem in NumPy. | Hai cách giải bài toán bình phương tối thiểu trong NumPy.
+t-tokens | `words = re.findall(r"[a-z']+", text.lower())⏎Counter(words).most_common(5)` | How to count the words of a text. | Cách đếm các từ trong một văn bản.
+t-regex | `s.str.extract(r"\$(\d+\.\d\d)")` | It extracts the part of the text that matches the brackets. The result is still text and not a number. | Lấy ra phần văn bản khớp với ngoặc. Kết quả vẫn là chữ chứ chưa phải số.
+cl-repair | `s.str.strip().str.lower()⏎pd.to_numeric(s, errors="coerce")⏎df.drop_duplicates()` | How to repair different spellings, wrong types and duplicate rows. | Cách sửa lỗi viết không thống nhất, sai kiểu dữ liệu và dòng trùng.
+cl-missing | `med = df.groupby("g")["x"].transform("median")⏎df["x"] = df["x"].fillna(med)` | Missing values are filled with the median of their own group. | Giá trị thiếu được điền bằng trung vị của chính nhóm đó.
+pd-group | `df.groupby("g")["x"].agg(["size", "mean"])⏎df.groupby("g")["x"].transform("mean")` | `agg` returns one row for each group, and `transform` returns one value for each original row. | `agg` trả về một dòng cho mỗi nhóm, còn `transform` trả về một giá trị cho mỗi dòng ban đầu.
+pd-cross | `pd.crosstab(df["a"], df["b"], normalize="index")` | The proportions within each row, so every row adds up to 1. | Tỉ lệ trong từng dòng, nên mỗi dòng có tổng bằng 1.
+pd-merge | `a.merge(b, on="id", how="left", validate="m:1")` | A left join that gives an error if a key appears more than once on the right. | Left join, báo lỗi nếu một khóa xuất hiện nhiều lần ở bên phải.
+pd-reshape | `df.melt(id_vars="name")⏎df.pivot_table(index="name", columns="day",⏎               values="x")` | The first line changes a wide table into a long one, and the second one does the opposite. | Dòng đầu đổi bảng rộng thành bảng dài, dòng thứ hai làm ngược lại.
+viz-hist | `plt.hist(x, bins=20)` | A histogram. You should try several numbers of bins. | Histogram. Nên thử nhiều số khoảng khác nhau.
+c1-fit | `m = LinearRegression().fit(X_train, y_train)⏎m.predict(X_test)⏎m.score(X_test, y_test)` | You fit the model with the training rows and evaluate it with the test rows. | Khớp mô hình bằng các dòng huấn luyện và đánh giá bằng các dòng test.
+cl-leak | `pipe = make_pipeline(StandardScaler(), Ridge())⏎cross_val_score(pipe, X_train, y_train, cv=5)` | In each fold, the scaling is only learned from the training part, so there's no leakage. | Trong mỗi fold, việc chuẩn hóa chỉ được học từ phần huấn luyện nên không bị rò rỉ dữ liệu.
+sql-query | `SELECT city, AVG(rent) AS m⏎FROM flats⏎WHERE rooms = 2⏎GROUP BY city⏎HAVING COUNT(*) > 10⏎ORDER BY m DESC` | `WHERE` filters rows before the grouping, and `HAVING` filters the groups. | `WHERE` lọc các dòng trước khi gom nhóm, còn `HAVING` lọc các nhóm.
+sql-join | `SELECT c.name, COUNT(o.id)⏎FROM customers AS c⏎LEFT JOIN orders AS o ON o.customer_id = c.id⏎GROUP BY c.name` | The customers without orders stay in the result. For them, `COUNT(o.id)` is 0. | Các khách không có đơn vẫn nằm trong kết quả. Với họ, `COUNT(o.id)` bằng 0.
 // added on 26 Dec 2026
-m1-round | \lvert\ell\rvert\le1 | Partial pivoting: put the largest $\lvert\text{entry}\rvert$ on top, so no multiplier is larger than 1. | Partial pivoting: đưa $\lvert\text{số}\rvert$ lớn nhất lên trên, nên không hệ số nhân nào vượt 1.
-m2-reach | [A\mid\mathbf b]\to[0\ \cdots\ 0\mid\text{condition}] | Set the last entry to 0: these $\mathbf b$ can be reached. | Cho số cuối bằng 0: đó là những $\mathbf b$ tới được.
-m3-map | A=[\,T\mathbf u\ \ T\mathbf v\,]\,[\,\mathbf u\ \ \mathbf v\,]^{-1} | The matrix from two input and output pairs. | Tìm ma trận từ hai cặp đầu vào và đầu ra.
-m6-vol | \text{triangle}=\tfrac12\lvert\det[\mathbf u\ \mathbf v]\rvert,\qquad \text{box}=\lvert\det[\mathbf u\ \mathbf v\ \mathbf w]\rvert | $\mathbf u,\mathbf v,\mathbf w$ are edges from one corner. | $\mathbf u,\mathbf v,\mathbf w$ là các cạnh từ một đỉnh.
-m6-vol | \mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1) | Cross product, perpendicular to both. | Tích có hướng, vuông góc với cả hai.
-m7-three | \operatorname{tr}A=\textstyle\sum\lambda_i,\qquad \det A=\prod\lambda_i | Two quick checks of your eigenvalues. | Hai phép thử nhanh cho trị riêng.
-m7-long | \mathbf x_k=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2 | Long run: the largest $\lvert\lambda\rvert$ wins. | Về lâu dài: $\lvert\lambda\rvert$ lớn nhất thắng.
-m10-inc | \text{nodes}-\text{edges}+\text{loops}=1 | Connected graph. The incidence matrix has rank $n-1$. | Đồ thị liên thông. Ma trận liên thuộc có rank $n-1$.
-m10-3d | (x,y,z)\to\left(\tfrac{x}{1-z/d},\ \tfrac{y}{1-z/d}\right) | Perspective with the camera at distance $d$. | Phối cảnh với máy quay ở khoảng cách $d$.
-d1-nest | \neg\forall x\,\exists y\,P\equiv\exists x\,\forall y\,\neg P | Flip every quantifier, keep the order. | Lật mọi lượng từ, giữ thứ tự.
-d1-min | xy+x\overline y=x,\qquad x+\overline xy=x+y | Merge two terms that differ in one variable. | Gộp hai số hạng khác nhau một biến.
-d2-tele | \sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0 | Telescoping sum. | Tổng telescoping.
-d3-sort | \frac{n(n-1)}2 | Comparisons of bubble sort, and of insertion sort in the worst case. | Số lần so của bubble sort, và của insertion sort khi xấu nhất.
-d4-div | a=dq+r,\quad 0\le r<d | Division with remainder. $q=a\ \textbf{div}\ d$, $r=a\ \textbf{mod}\ d$. | Phép chia có dư. $q=a\ \textbf{div}\ d$, $r=a\ \textbf{mod}\ d$.
-d4-app | f(p)=(p+k)\bmod26,\qquad f^{-1}(c)=(c-k)\bmod26 | Shift cipher. | Mã dịch chuyển.
-d6-seat | \text{round table: }(n-1)!,\qquad\text{at least one}=\text{all}-\text{none} | Two moves you need all the time. | Hai nước đi lúc nào cũng cần.
-d6-story | k\binom nk=n\binom{n-1}{k-1},\qquad\binom{m+n}r=\sum_k\binom mk\binom n{r-k} | Team with a captain, and Vandermonde. | Đội có đội trưởng, và Vandermonde.
-d7-binom | P(X=k)=\binom nkp^k(1-p)^{n-k} | Exactly $k$ successes in $n$ tries. Mean $np$, variance $np(1-p)$. | Đúng $k$ lần thành công trong $n$ lần. Trung bình $np$, phương sai $np(1-p)$.
-d7-rv | P(X=k)=(1-p)^{k-1}p,\qquad E(X)=\frac1p | Geometric: tries until the first success. | Hình học: số lần thử tới khi thành công.
-d8-nonh | a_n=a_n^{(h)}+a_n^{(p)} | Homogeneous part plus one special solution. Starting values come last. | Phần thuần nhất cộng một nghiệm đặc biệt. Giá trị đầu dùng sau cùng.
-d8-gen | \frac1{1-ax}=\sum a^nx^n,\qquad\frac1{(1-x)^k}=\sum\binom{n+k-1}nx^n | Two series to know. | Hai chuỗi nên thuộc.
-d8-onto | n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\cdots | Onto functions from $m$ to $n$ elements. | Số hàm onto từ $m$ tới $n$ phần tử.
-d9-comb | R\text{ transitive}\iff R^2\subseteq R | $S\circ R$ means first $R$, then $S$. | $S\circ R$ nghĩa là $R$ trước, rồi $S$.
-d10-special | \lvert E(K_n)\rvert=\binom n2,\quad\lvert E(K_{m,n})\rvert=mn,\quad\lvert E(Q_n)\rvert=n2^{n-1} | Edges of the famous graphs. | Số cạnh của các đồ thị nổi tiếng.
+m1-round | \lvert\ell\rvert\le1 | Partial pivoting. The entry with the largest absolute value goes to the top, so no multiplier is larger than 1. | Partial pivoting. Phần tử có trị tuyệt đối lớn nhất được đưa lên trên, nên không hệ số nhân nào lớn hơn 1.
+m2-reach | [A\mid\mathbf b]\to[0\ \cdots\ 0\mid\text{condition}] | The system has a solution for exactly those $\mathbf b$ for which the last entry is 0. | Hệ có nghiệm với đúng những $\mathbf b$ làm cho phần tử cuối bằng 0.
+m3-map | A=[\,T\mathbf u\ \ T\mathbf v\,]\,[\,\mathbf u\ \ \mathbf v\,]^{-1} | The matrix of $T$, calculated from two vectors and their images. | Ma trận của $T$, tính từ hai vector và ảnh của chúng.
+m6-vol | \text{triangle}=\tfrac12\lvert\det[\mathbf u\ \mathbf v]\rvert,\qquad \text{box}=\lvert\det[\mathbf u\ \mathbf v\ \mathbf w]\rvert | The area of a triangle and the volume of a parallelepiped. $\mathbf u,\mathbf v,\mathbf w$ are the edges from one corner. | Diện tích tam giác và thể tích hình hộp. $\mathbf u,\mathbf v,\mathbf w$ là các cạnh xuất phát từ một đỉnh.
+m6-vol | \mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1) | The cross product. It's perpendicular to both vectors. | Tích có hướng. Nó vuông góc với cả hai vector.
+m7-three | \operatorname{tr}A=\textstyle\sum\lambda_i,\qquad \det A=\prod\lambda_i | Two quick ways to check the eigenvalues you calculated. | Hai cách nhanh để kiểm tra các trị riêng vừa tính.
+m7-long | \mathbf x_k=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2 | For large $k$, the term with the largest $\lvert\lambda\rvert$ becomes the most important one. | Khi $k$ lớn, số hạng có $\lvert\lambda\rvert$ lớn nhất trở nên quan trọng nhất.
+m10-inc | \text{nodes}-\text{edges}+\text{loops}=1 | This is true for a connected graph. The incidence matrix has rank $n-1$. | Đúng với đồ thị liên thông. Ma trận liên thuộc có hạng $n-1$.
+m10-3d | (x,y,z)\to\left(\tfrac{x}{1-z/d},\ \tfrac{y}{1-z/d}\right) | The perspective projection if the camera is at distance $d$. | Phép chiếu phối cảnh khi máy quay ở khoảng cách $d$.
+d1-nest | \neg\forall x\,\exists y\,P\equiv\exists x\,\forall y\,\neg P | To negate the statement, you change every quantifier, but you keep their order. | Để phủ định, ta đổi mọi lượng từ nhưng giữ nguyên thứ tự.
+d1-min | xy+x\overline y=x,\qquad x+\overline xy=x+y | Two terms that differ in only one variable can be combined. | Hai số hạng chỉ khác nhau ở một biến thì gộp lại được.
+d2-tele | \sum_{k=1}^n(a_k-a_{k-1})=a_n-a_0 | In a telescoping sum, only the last and the first term are left. | Trong tổng telescoping chỉ còn lại số hạng cuối và số hạng đầu.
+d3-sort | \frac{n(n-1)}2 | The number of comparisons in bubble sort, and in insertion sort in the worst case. | Số lần so sánh của bubble sort, và của insertion sort trong trường hợp xấu nhất.
+d4-div | a=dq+r,\quad 0\le r<d | Division with remainder. $q=a\ \textbf{div}\ d$ and $r=a\ \textbf{mod}\ d$. | Phép chia có dư. $q=a\ \textbf{div}\ d$ và $r=a\ \textbf{mod}\ d$.
+d4-app | f(p)=(p+k)\bmod26,\qquad f^{-1}(c)=(c-k)\bmod26 | Encrypting and decrypting with a shift cipher. | Mã hóa và giải mã bằng cách dịch chữ cái.
+d6-seat | \text{round table: }(n-1)!,\qquad\text{at least one}=\text{all}-\text{none} | The number of ways to sit at a round table, and how to count “at least one”. | Số cách ngồi quanh bàn tròn, và cách đếm “ít nhất một”.
+d6-story | k\binom nk=n\binom{n-1}{k-1},\qquad\binom{m+n}r=\sum_k\binom mk\binom n{r-k} | Choosing a team with a captain, and Vandermonde's identity. | Chọn một đội có đội trưởng, và đẳng thức Vandermonde.
+d7-binom | P(X=k)=\binom nkp^k(1-p)^{n-k} | The probability of exactly $k$ successes in $n$ trials. The mean is $np$ and the variance is $np(1-p)$. | Xác suất có đúng $k$ lần thành công trong $n$ lần thử. Trung bình là $np$ và phương sai là $np(1-p)$.
+d7-rv | P(X=k)=(1-p)^{k-1}p,\qquad E(X)=\frac1p | The geometric distribution: the number of trials until the first success. | Phân phối hình học: số lần thử tới khi thành công lần đầu.
+d8-nonh | a_n=a_n^{(h)}+a_n^{(p)} | The solution of the homogeneous part plus one particular solution. You use the initial values at the end. | Nghiệm của phần thuần nhất cộng với một nghiệm riêng. Các giá trị ban đầu được dùng sau cùng.
+d8-gen | \frac1{1-ax}=\sum a^nx^n,\qquad\frac1{(1-x)^k}=\sum\binom{n+k-1}nx^n | Two series that you often need for generating functions. | Hai chuỗi hay dùng với hàm sinh.
+d8-onto | n^m-\binom n1(n-1)^m+\binom n2(n-2)^m-\cdots | The number of onto functions from a set with $m$ elements to a set with $n$ elements. | Số hàm toàn ánh từ tập $m$ phần tử tới tập $n$ phần tử.
+d9-comb | R\text{ transitive}\iff R^2\subseteq R | In $S\circ R$ you use $R$ first and then $S$. | Trong $S\circ R$, ta dùng $R$ trước rồi mới tới $S$.
+d10-special | \lvert E(K_n)\rvert=\binom n2,\quad\lvert E(K_{m,n})\rvert=mn,\quad\lvert E(Q_n)\rvert=n2^{n-1} | The number of edges in some special graphs. | Số cạnh của một số đồ thị đặc biệt.
 d10-iso | (A^r)_{ij}=\text{walks of length }r | $A$ is the adjacency matrix. | $A$ là ma trận kề.
-py-types | `7 / 2     # 3.5⏎7 // 2    # 3⏎7 % 2     # 1⏎2 ** 3    # 8` | Four operators. | Bốn phép toán.
-py-text | `s = s.strip().lower()⏎parts = s.split(",")⏎f"{x:.2f}"    # two decimals` | Clean, cut, print. | Làm sạch, cắt, in.
-p3-sets | `a & b    # in both⏎a - b    # only in a⏎a ^ b    # in exactly one` | Compare two sets. | So hai tập.
-pd-new | `df["big"] = np.where(df["x"] > 3, 1, 0)⏎df["d"] = df["x"].diff()` | New columns without a loop. | Cột mới không cần vòng lặp.
-t-regex2 | `re.sub(r"(\d+)/(\d+)", r"\2/\1", s)⏎s.str.extract(r"(\d+)")` | Groups: take pieces out, put them back in another order. | Nhóm: lấy từng mảnh ra, ghép lại theo thứ tự khác.
-cl-out | [\,Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}\,] | Outside these fences: look at the value. | Ngoài hàng rào này: xem lại giá trị đó.
-viz-mpl | `fig, ax = plt.subplots()⏎ax.plot(x, y)⏎ax.set_title("the finding")⏎fig.savefig("a.png", dpi=200)` | The skeleton of every chart. | Bộ khung của mọi biểu đồ.
-ml-gd2 | \frac{\partial J}{\partial b_0}=\frac2n\sum e_i,\qquad\frac{\partial J}{\partial b_1}=\frac2n\sum e_ix_i | $e_i=\hat y_i-y_i$. Compute both, then change both. | $e_i=\hat y_i-y_i$. Tính cả hai rồi mới đổi cả hai.
-pd-dates | `d = pd.to_datetime(s, format="%m/%d/%Y")⏎x.resample("W").sum()` | Text to dates, then one number per week. | Đổi chữ thành ngày, rồi mỗi tuần một số.
-ts-fore | \text{MAE}=\text{mean}\lvert y-\hat y\rvert | Compare with the seasonal naive forecast. | So với dự báo seasonal naive.
-sql-py | `pd.read_sql(q, con)⏎con.execute("... WHERE x > ?", (3,))` | Query into pandas, values through a question mark. | Đưa kết quả về pandas, giá trị đi qua dấu hỏi.
-c6-new | \left(\sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\right) | Hours on a circle, so 23 is close to 1. | Đặt giờ lên vòng tròn, để 23 gần 1.
-c6-pipe | `model = make_pipeline(prep, Ridge())⏎GridSearchCV(model, {"ridge__alpha": a}, cv=5)` | All steps in one object, tuned without leakage. | Mọi bước trong một vật, chọn tham số mà không bị leakage.
-c8-lev | h_i=\frac1n+\frac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2},\qquad\text{VIF}_j=\frac1{1-R_j^2} | Leverage of a point, and how much a column repeats the others. | Leverage của một điểm, và mức một cột lặp lại các cột khác.
-c9-fit | \frac{\partial J}{\partial b_1}=\frac1n\sum(p_i-y_i)\,x_i | Log loss: predicted minus true, times $x$. | Log loss: dự đoán trừ sự thật, nhân $x$.
-c9-prune | \text{RSS}+\alpha\cdot(\text{leaves}) | A price for every leaf. | Mỗi lá có một cái giá.
-c10-ada | \alpha=\tfrac12\ln\frac{1-\varepsilon}\varepsilon | Say of a tree with weighted error $\varepsilon$. Wrong rows times $e^\alpha$, right ones times $e^{-\alpha}$. | Tiếng nói của cây có sai số $\varepsilon$. Dòng sai nhân $e^\alpha$, dòng đúng nhân $e^{-\alpha}$.
-t-tfidf | \text{count}\times\ln\frac N{\text{texts with the word}} | TF-IDF. In all texts means weight 0. | TF-IDF. Văn bản nào cũng có thì trọng số 0.
-c12-act | (\text{inputs}+1)\times\text{neurons} | Weights of a dense layer, bias included. | Số trọng số của dense layer, tính cả bias.
-c12-train | \text{steps per epoch}=\left\lceil\frac{\text{rows}}{\text{batch size}}\right\rceil | Cross-entropy pays $-\ln p$ of the right class. | Cross-entropy trả $-\ln p$ của lớp đúng.
-c13-size | \left\lfloor\frac{n+2p-f}s\right\rfloor+1,\qquad(f^2\cdot c+1)\cdot k | Size after a filter, and weights of $k$ filters on $c$ maps. | Kích thước sau filter, và số trọng số của $k$ filter trên $c$ map.
-c13-rnn | h_t=g(w\,x_t+u\,h_{t-1}+b) | Recurrent network: the same weights at every step. | Mạng hồi quy: bước nào cũng dùng chung trọng số.
+py-types | `7 / 2     # 3.5⏎7 // 2    # 3⏎7 % 2     # 1⏎2 ** 3    # 8` | The four operators for division, whole-number division, remainder and power. | Bốn phép toán: chia, chia lấy phần nguyên, lấy số dư và lũy thừa.
+py-text | `s = s.strip().lower()⏎parts = s.split(",")⏎f"{x:.2f}"    # two decimals` | How to clean a string, split it, and print a number with two decimals. | Cách làm sạch chuỗi, tách chuỗi, và in một số với hai chữ số thập phân.
+p3-sets | `a & b    # in both⏎a - b    # only in a⏎a ^ b    # in exactly one` | Three ways to compare two sets. | Ba cách so sánh hai tập.
+pd-new | `df["big"] = np.where(df["x"] > 3, 1, 0)⏎df["d"] = df["x"].diff()` | How to create new columns without a loop. | Cách tạo cột mới mà không cần vòng lặp.
+t-regex2 | `re.sub(r"(\d+)/(\d+)", r"\2/\1", s)⏎s.str.extract(r"(\d+)")` | With groups in brackets, you can extract parts of a text or put them in a different order. | Dùng nhóm trong ngoặc, ta có thể lấy ra từng phần của văn bản hoặc đổi thứ tự của chúng.
+cl-out | [\,Q_1-1.5\,\text{IQR},\ Q_3+1.5\,\text{IQR}\,] | If a value lies outside of these fences, you should check it. | Nếu một giá trị nằm ngoài hai hàng rào này thì nên kiểm tra lại.
+viz-mpl | `fig, ax = plt.subplots()⏎ax.plot(x, y)⏎ax.set_title("the finding")⏎fig.savefig("a.png", dpi=200)` | The basic structure of every chart in Matplotlib. | Cấu trúc cơ bản của mọi biểu đồ trong Matplotlib.
+ml-gd2 | \frac{\partial J}{\partial b_0}=\frac2n\sum e_i,\qquad\frac{\partial J}{\partial b_1}=\frac2n\sum e_ix_i | The error is $e_i=\hat y_i-y_i$. You calculate both slopes first, and then you change $b_0$ and $b_1$. | Sai số là $e_i=\hat y_i-y_i$. Tính cả hai độ dốc trước, rồi mới thay đổi $b_0$ và $b_1$.
+pd-dates | `d = pd.to_datetime(s, format="%m/%d/%Y")⏎x.resample("W").sum()` | The first line converts text to dates, and the second one gives the sum for each week. | Dòng đầu đổi chữ thành ngày, dòng thứ hai cho tổng của mỗi tuần.
+ts-fore | \text{MAE}=\text{mean}\lvert y-\hat y\rvert | Compare this number with the MAE of the seasonal naive forecast. | Hãy so con số này với MAE của dự báo seasonal naive.
+sql-py | `pd.read_sql(q, con)⏎con.execute("... WHERE x > ?", (3,))` | The first line loads the result of a query into pandas. In the second one, the value for the question mark is passed separately. | Dòng đầu đưa kết quả truy vấn vào pandas. Ở dòng thứ hai, giá trị cho dấu hỏi được truyền riêng.
+c6-new | \left(\sin\tfrac{2\pi h}{24},\ \cos\tfrac{2\pi h}{24}\right) | The hours are placed on a circle, so 23:00 is close to 1:00. | Các giờ được đặt trên một vòng tròn, nên 23 giờ nằm gần 1 giờ.
+c6-pipe | `model = make_pipeline(prep, Ridge())⏎GridSearchCV(model, {"ridge__alpha": a}, cv=5)` | All steps are in one object, so you can tune the parameters without leakage. | Mọi bước nằm trong một đối tượng, nên chọn được tham số mà không bị rò rỉ dữ liệu.
+c8-lev | h_i=\frac1n+\frac{(x_i-\bar x)^2}{\sum(x_j-\bar x)^2},\qquad\text{VIF}_j=\frac1{1-R_j^2} | The leverage of a point, and the VIF, which tells you how similar a column is to the others. | Leverage của một điểm, và VIF cho biết một cột giống các cột khác tới đâu.
+c9-fit | \frac{\partial J}{\partial b_1}=\frac1n\sum(p_i-y_i)\,x_i | The slope of the log loss. You multiply the error $p_i-y_i$ by $x_i$ and take the mean. | Độ dốc của log loss. Nhân sai số $p_i-y_i$ với $x_i$ rồi lấy trung bình.
+c9-prune | \text{RSS}+\alpha\cdot(\text{leaves}) | A larger tree is only better if the RSS decreases by more than $\alpha$ for each additional leaf. | Cây lớn hơn chỉ tốt hơn khi mỗi lá thêm vào làm RSS giảm nhiều hơn $\alpha$.
+c10-ada | \alpha=\tfrac12\ln\frac{1-\varepsilon}\varepsilon | The weight of a tree with the weighted error $\varepsilon$. The rows that were wrong are multiplied by $e^\alpha$, and the others by $e^{-\alpha}$. | Trọng số của một cây có sai số có trọng số là $\varepsilon$. Các dòng bị đoán sai được nhân với $e^\alpha$, các dòng còn lại nhân với $e^{-\alpha}$.
+t-tfidf | \text{count}\times\ln\frac N{\text{texts with the word}} | TF-IDF. A word that appears in all texts gets the weight 0. | TF-IDF. Từ có trong mọi văn bản thì có trọng số 0.
+c12-act | (\text{inputs}+1)\times\text{neurons} | The number of weights in a dense layer, including the biases. | Số trọng số của một dense layer, tính cả bias.
+c12-train | \text{steps per epoch}=\left\lceil\frac{\text{rows}}{\text{batch size}}\right\rceil | The number of training steps in one epoch. | Số bước huấn luyện trong một epoch.
+c13-size | \left\lfloor\frac{n+2p-f}s\right\rfloor+1,\qquad(f^2\cdot c+1)\cdot k | The size after a filter with padding $p$ and stride $s$, and the number of weights of $k$ filters on $c$ maps. | Kích thước sau một filter có padding $p$ và stride $s$, và số trọng số của $k$ filter trên $c$ map.
+c13-rnn | h_t=g(w\,x_t+u\,h_{t-1}+b) | A recurrent network uses the same weights in every step. | Mạng hồi quy dùng cùng các trọng số ở mọi bước.

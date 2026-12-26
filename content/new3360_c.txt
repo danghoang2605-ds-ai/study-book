@@ -59,7 +59,7 @@ $$\text{steps per epoch}=\left\lceil\frac{\text{rows}}{\text{batch size}}\right\
 ~ **Cross-entropy** là $-\ln$ của xác suất mà mạng gán cho lớp đúng. Với 0.9 thì loss là 0.11, với 0.1 thì loss là 2.30. Khi có hai lớp, nó chính là log loss.
 >h Which settings should you try first? ~ Nên thử những tham số nào trước?
 | Setting | A good start | What happens if it isn't right |
-| **learning rate** | 0.001 with Adam | if it's too large, the loss goes up and down or explodes; if it's too small, training is very slow |
+| **learning rate** | 0.001 with Adam | if it's too large, the loss goes up and down or gets larger and larger; if it's too small, training is very slow |
 | batch size | 32 | small batches give irregular steps, and large batches give fewer but smoother steps |
 | epochs | many, together with early stopping | too many epochs lead to overfitting |
 | layers and neurons | one hidden layer with 32 to 128 neurons | if the training error stays high, use more |
@@ -370,7 +370,7 @@ keras.Sequential([
 
 ## c13-when | When should you use deep learning? | Khi nào nên dùng deep learning?
 Deep learning is most useful for data such as pictures, sound and text, because there it's hard to define good features by hand. For ordinary tables, tree-based models are usually just as good and need much less effort.
-~ Deep learning hữu ích nhất với dữ liệu như hình ảnh, âm thanh và văn bản, vì ở đó rất khó tự định nghĩa đặc trưng tốt. Với bảng dữ liệu thông thường, các mô hình dựa trên cây thường cũng tốt như vậy mà tốn ít công hơn nhiều.
+~ Deep learning hữu ích nhất với dữ liệu như hình ảnh, âm thanh và văn bản, vì ở đó rất khó tự định nghĩa đặc trưng tốt. Với bảng dữ liệu thông thường, các mô hình dựa trên cây thường cũng tốt như vậy mà dễ dùng hơn nhiều.
 >q What kind of data do you have? ~ Bạn có loại dữ liệu nào? | a table with columns ~ một bảng có các cột :: regression, random forest or boosting ~ hồi quy, random forest hoặc boosting | pictures, sound or text ~ ảnh, âm thanh hoặc văn bản :: use a pretrained network ~ dùng một mạng đã huấn luyện sẵn | a million labeled pictures ~ một triệu ảnh có nhãn :: train a network of your own ~ tự huấn luyện một mạng
 | | Classical models | Deep networks |
 | number of rows needed | hundreds | tens of thousands, or a pretrained network |
@@ -444,7 +444,7 @@ Deep learning is most useful for data such as pictures, sound and text, because 
 ?? At the end of the training, a network has a training loss of 0.02 and a validation loss of 0.61. After epoch 8, the validation loss was only 0.38. What should you do first?
 ~ Khi kết thúc huấn luyện, một mạng có training loss 0.02 và validation loss 0.61. Sau epoch 8, validation loss chỉ là 0.38. Bạn nên làm gì trước?
 + use early stopping and go back to the weights of epoch 8 ~ dùng early stopping và quay lại trọng số ở epoch 8
-- add two more layers, the network is too weak ~ thêm hai layer, vì mạng quá yếu
+- add two more layers, because the network is too weak ~ thêm hai layer, vì mạng còn quá yếu
 - train longer until the validation loss falls again ~ huấn luyện lâu hơn tới khi validation loss giảm lại
 ! A training loss close to 0 shows that the network is large enough. The problem is that it has learned the training data by heart.
 ~ Training loss gần 0 cho thấy mạng đã đủ lớn. Vấn đề là nó đã học thuộc dữ liệu train.

@@ -50,7 +50,7 @@ async def main():
         await go('stat4365/words');a=await ev("document.querySelectorAll('.wl>div').length");await pg.fill('#wf','đường');ok('words can be found in Vietnamese',0<await ev("[...document.querySelectorAll('.wl>div')].filter(e=>!e.hidden).length")<a)
         await ev("document.activeElement.blur()");await pg.keyboard.press('/');await pg.keyboard.type('hoi quy');await wait(200);ok('search without accents',await ev("document.querySelectorAll('#hits .hl li').length")>0)
         await pg.fill('#fq','bayes');await pg.keyboard.press('Enter');await wait(700);ok('Enter opens the first lesson','/' in await ev("location.hash") and not await ev("document.querySelector('#find').open"))
-        await pg.click('#look');await pg.fill('#fq','zzzz');ok('nothing found is said',"Nothing found" in await pg.inner_text('#hits'));await pg.keyboard.press('Escape');ok('one Escape closes the search',not await ev("document.querySelector('#find').open"))
+        await pg.click('#look');await pg.fill('#fq','zzzz');ok('nothing found is said',"Nothing was found" in await pg.inner_text('#hits'));await pg.keyboard.press('Escape');ok('one Escape closes the search',not await ev("document.querySelector('#find').open"))
         await go('stat4220/reg-t');await wait(1500);await pg.click('#reg-t .wd >> nth=0');ok('a dotted word opens its meaning',len(await pg.inner_text('#pop'))>30)
         # steps as buttons, contents, large figure, star and note
         await go('csci3360/py-names');await wait(700);st="document.querySelector('#py-names .stage')"

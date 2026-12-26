@@ -630,9 +630,9 @@ An analysis is only useful if other people can understand it, repeat it and trus
 ~ Dự báo cho mỗi ngày là giá trị của tuần trước, và ngày nào thực tế cũng cao hơn 2. Vì dự báo luôn thấp hơn 2 nên có một xu hướng mà mô hình tốt hơn cần tính tới.
 ?? You want to find all stands that sell more than 15 cups on average, **using only the weekend rows**. Where do the two conditions belong?
 ~ Bạn muốn tìm mọi quầy bán trung bình trên 15 ly, **chỉ tính các dòng cuối tuần**. Hai điều kiện này đặt ở đâu?
-- both in WHERE ~ cả hai trong WHERE
-- both in HAVING ~ cả hai trong HAVING
-+ weekend in WHERE, mean in HAVING ~ cuối tuần trong WHERE, trung bình trong HAVING
-- mean in WHERE, weekend in HAVING ~ trung bình trong WHERE, cuối tuần trong HAVING
+- both belong in WHERE ~ cả hai đặt trong WHERE
+- both belong in HAVING ~ cả hai đặt trong HAVING
++ the weekend belongs in WHERE, and the mean in HAVING ~ điều kiện cuối tuần đặt trong WHERE, còn trung bình đặt trong HAVING
+- the mean belongs in WHERE, and the weekend in HAVING ~ trung bình đặt trong WHERE, còn điều kiện cuối tuần đặt trong HAVING
 ! “Weekend” describes a single row, so you filter it with WHERE before the grouping. The mean only exists after the grouping, so this condition belongs in HAVING.
 ~ “Cuối tuần” là tính chất của từng dòng, nên lọc bằng WHERE trước khi gom nhóm. Trung bình chỉ có sau khi gom nhóm, nên điều kiện này đặt trong HAVING.

@@ -579,7 +579,7 @@ First decide which question your chart should answer. The question and the types
 ~| Hai con số liên quan thế nào? | scatter plot | nhiệt độ và số ly |
 ~| Một con số thay đổi thế nào theo thời gian? | biểu đồ đường | số ly mỗi ngày |
 ~| Cả một bảng số trông thế nào? | heat map | các hệ số tương quan |
->h How to make a chart honest and easy to read ~ Cách vẽ biểu đồ trung thực và dễ đọc
+>h How to make a chart that is correct and easy to read ~ Cách vẽ biểu đồ đúng và dễ đọc
 - Bar charts have to start at 0, because we compare the lengths of the bars. This isn't necessary for lines and points.
 ~ Biểu đồ cột phải bắt đầu từ 0, vì người xem so sánh độ dài các cột. Với đường và điểm thì không bắt buộc.
 - Write the result in the title, for example “Rain costs 4 cups a day”.
@@ -605,7 +605,7 @@ First decide which question your chart should answer. The question and the types
 ~ Mã bưu điện gồm các chữ số nhưng thật ra chỉ là tên của một khu vực. Vì vậy tính trung bình của mã bưu điện là vô nghĩa.
 @fig bars {o:{y:v=>[Math.round(v.z),17],b:v=>[['\\text{dry}',15.67,0,'15.7'],['\\text{rain}',11.5,1,'11.5']]},v:{z:11},ctl:[['z','axis starts at',0,11,1]],eq:v=>{const z=Math.round(v.z);return R`\text{true ratio }1.36\qquad\text{the bars show }\gd{${n((15.67-z)/(11.5-z))}}`}}
 @ok v.z<.5 ;; {z:0}
->g Change the axis so that the chart is honest.
+>g Change the axis so that the chart shows the difference correctly.
 ~ Chỉnh trục sao cho biểu đồ trung thực.
 >w If the axis starts at 11, the bar for dry days looks 9 times as tall as the other one. In reality, the two numbers differ by only 36%.
 ~ Nếu trục bắt đầu từ 11 thì cột của ngày khô trông cao gấp 9 lần cột kia. Thực ra hai con số chỉ chênh nhau 36%.

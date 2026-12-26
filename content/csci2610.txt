@@ -178,11 +178,11 @@ Claim: if $n^2$ is even, then $n$ is even.
 ! From $\neg r$ and $q\to r$ it follows that $q$ is false (modus tollens). Then $p\to q$ tells you that $p$ is false. Only the row FFF is left, so the three premises together prove $\neg p$.
 ~ Từ $\neg r$ và $q\to r$ suy ra $q$ sai (modus tollens). Sau đó $p\to q$ cho biết $p$ sai. Chỉ còn dòng FFF, nên ba tiền đề gộp lại chứng minh được $\neg p$.
 ?? “Theorem: if $n$ is odd then $n^2-1$ is divisible by 8.” A proof writes $n=2k+1$ and $n^2-1=4k^2+4k=4k(k+1)$. What is still missing?
-~ “Định lý: nếu $n$ lẻ thì $n^2-1$ chia hết cho 8.” Chứng minh viết $n=2k+1$ và $n^2-1=4k^2+4k=4k(k+1)$. Còn thiếu gì?
-- Nothing, 4 divides it. ~ Không thiếu gì, vì 4 chia hết nó.
-- A check of the cases $n=1,3,5,7$. ~ Kiểm tra các trường hợp $n=1,3,5,7$.
-+ The reason why $k(k+1)$ is even. ~ Lý do vì sao $k(k+1)$ là số chẵn.
-- The case where $n$ is even. ~ Trường hợp $n$ chẵn.
+~ “Định lý: nếu $n$ lẻ thì $n^2-1$ chia hết cho 8.” Một bài chứng minh viết $n=2k+1$ và $n^2-1=4k^2+4k=4k(k+1)$. Bài này còn thiếu gì?
+- Nothing is missing, because the result is divisible by 4. ~ Không thiếu gì, vì kết quả đã chia hết cho 4.
+- You still have to check the cases $n=1,3,5,7$. ~ Còn phải kiểm tra các trường hợp $n=1,3,5,7$.
++ You still have to explain why $k(k+1)$ is even. ~ Còn phải giải thích vì sao $k(k+1)$ là số chẵn.
+- You still have to look at the case where $n$ is even. ~ Còn phải xét trường hợp $n$ chẵn.
 ! One of the two consecutive numbers $k$ and $k+1$ is even, so $k(k+1)=2m$ and $n^2-1=8m$. You don't need to consider even $n$, because the theorem is only about odd numbers.
 ~ Trong hai số liên tiếp $k$ và $k+1$ luôn có một số chẵn, nên $k(k+1)=2m$ và $n^2-1=8m$. Không cần xét $n$ chẵn, vì định lý chỉ nói về số lẻ.
 
@@ -331,7 +331,7 @@ Two infinite sets have the same size if there's a bijection between them.
 - one-to-one and onto ~ đơn ánh và toàn ánh
 - one-to-one, not onto ~ đơn ánh, không toàn ánh
 + onto, not one-to-one ~ toàn ánh, không đơn ánh
-- neither ~ không cái nào
+- neither one-to-one nor onto ~ không đơn ánh cũng không toàn ánh
 ! It's onto, because for any $y$ the input $(0,-y)$ gives $f=y$. It isn't one-to-one, because $f(0,0)=0=f(1,2)$.
 ~ Hàm này toàn ánh, vì với mỗi $y$, đầu vào $(0,-y)$ cho $f=y$. Nó không đơn ánh, vì $f(0,0)=0=f(1,2)$.
 ?? Compute $\displaystyle\sum_{k=5}^{20}(3k-2)$.

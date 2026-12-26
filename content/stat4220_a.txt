@@ -188,7 +188,7 @@ $$\operatorname{se}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}},\qquad \hat\si
 ~ Thêm điểm hay trải rộng các giá trị $x$ đều làm $S_{xx}$ lớn lên. Trải rộng gấp đôi có tác dụng ngang với tăng số điểm lên gấp bốn.
 
 ## reg-t | Is the slope real? The $t$ test | Độ dốc có thật không? Kiểm định $t$
-Even when $x$ has no effect, the fitted slope is almost never exactly 0. To see if yours could just be luck, count how many standard errors it is away from 0.
+Even when $x$ has no effect, the fitted slope is almost never exactly 0. To see if yours could just be due to chance, count how many standard errors it is away from 0.
 ~ Kể cả khi $x$ không có tác dụng gì, độ dốc fit ra cũng hiếm khi đúng bằng 0. Để biết độ dốc của bạn có phải do ngẫu nhiên hay không, hãy xem nó cách 0 bao nhiêu lần sai số chuẩn.
 $$t=\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\ \text{ on }N-p-1\text{ df},\qquad \hat\beta_j\pm t_{N-p-1,\,\alpha/2}\,\operatorname{se}(\hat\beta_j)$$
 >h Steps of the test ~ Các bước kiểm định
@@ -521,7 +521,7 @@ A woman says she can taste if the milk was poured first. She gets 8 cups, 4 of t
 ~ Có $\binom84=70$ cách chọn ra 4 cốc.
 - The chance of getting all 4 right just by guessing is $\frac1{70}=0.014$, so a perfect answer is convincing.
 ~ Xác suất đoán bừa mà đúng cả 4 là $\frac1{70}=0.014$, nên nếu bà chọn đúng hết thì rất thuyết phục.
-- The chance of getting at least 3 right by guessing is $\frac{16+1}{70}=0.24$. With even one mistake, the result could easily be luck.
+- The chance of getting at least 3 right by guessing is $\frac{16+1}{70}=0.24$. With even one mistake, the result could easily be due to chance.
 ~ Xác suất đoán bừa mà đúng ít nhất 3 cốc là $\frac{16+1}{70}=0.24$. Vì vậy chỉ cần sai một cốc là kết quả hoàn toàn có thể do may mắn.
 >h Compared with the $t$ test ~ So với kiểm định $t$
 | | Permutation test | $t$ test |
@@ -588,9 +588,9 @@ $$(\text{seed}_2+\text{soil}_i)-(\text{seed}_1+\text{soil}_i)=\text{seed}_2-\tex
 ## s2-prac | Practice | Luyện tập
 ?? A teacher tests two apps. All 24 students of class 1 use app A, and all 26 students of class 2 use app B. She then analyzes the 50 scores. What is the main problem?
 ~ Một giáo viên thử hai app. Cả 24 học sinh lớp 1 dùng app A, còn cả 26 học sinh lớp 2 dùng app B. Sau đó cô phân tích 50 điểm số. Vấn đề chính là gì?
-- The groups have different sizes. ~ Hai nhóm có số lượng khác nhau.
+- The two groups have different sizes. ~ Hai nhóm có số lượng khác nhau.
 + Each treatment has only one unit, so the effect of the app is confounded with the class. ~ Mỗi treatment chỉ có một đơn vị, nên tác dụng của app bị trộn lẫn với khác biệt giữa hai lớp.
-- 50 scores are too few for a $t$ test. ~ 50 điểm số là quá ít cho kiểm định $t$.
+- There are too few scores for a $t$ test. ~ Số điểm thu được quá ít để làm kiểm định $t$.
 - The students weren't blocked by gender. ~ Học sinh chưa được chia block theo giới tính.
 ! The apps were assigned to classes, not to students. So $n=1$ per app, and there are 0 df to estimate the noise between classes. Any difference could just as well come from the teacher, the time of day or the mood in the class.
 ~ App được gán cho lớp chứ không phải cho từng học sinh. Vì vậy mỗi app chỉ có $n=1$, và có 0 df để ước lượng nhiễu giữa các lớp. Chênh lệch nào thấy được cũng có thể là do giáo viên, giờ học hay không khí trong lớp.
@@ -804,10 +804,10 @@ The $F$ test makes three assumptions about the errors. A plot of the residuals a
 ~ HSD $=q\,\hat\sigma/\sqrt n=3.95\cdot\sqrt6/\sqrt4=4.84$. Các hiệu là 6, 3 và 3, nên chỉ chế độ 1 và 2 khác nhau.
 ?? Somebody reports: “$F_{3,20}=0.31$. Such a tiny $F$ proves that the four treatments have the same mean.” What is the best answer?
 ~ Có người báo cáo: “$F_{3,20}=0.31$. $F$ nhỏ như vậy chứng minh bốn treatment có cùng trung bình.” Câu trả lời nào tốt nhất?
-- Correct, a small $F$ proves equality. ~ Đúng, $F$ nhỏ chứng minh bằng nhau.
-+ It only fails to show a difference. An $F$ this small may even mean that the noise was estimated wrongly. ~ Nó chỉ cho biết là chưa thấy khác biệt. $F$ nhỏ như vậy còn có thể là do nhiễu bị ước lượng sai.
-- $F$ can never be below 1, so there's a calculation error. ~ $F$ không bao giờ dưới 1, nên tính sai.
-- It proves a difference in the left tail. ~ Nó chứng minh khác biệt ở đuôi trái.
+- That's right, a small $F$ proves that the means are equal. ~ Đúng vậy, $F$ nhỏ chứng minh rằng các trung bình bằng nhau.
++ It only means that no difference was found. An $F$ this small may even be a sign that the noise was estimated wrongly. ~ Nó chỉ có nghĩa là chưa tìm thấy khác biệt. $F$ nhỏ như vậy thậm chí có thể là dấu hiệu nhiễu đã bị ước lượng sai.
+- $F$ can never be below 1, so there must be a calculation error. ~ $F$ không bao giờ nhỏ hơn 1, nên chắc chắn đã có chỗ tính sai.
+- It proves that there's a difference in the left tail. ~ Nó chứng minh rằng có khác biệt ở đuôi trái.
 ! Under $H_0$ the $F$ value is around 1 and sometimes below it. Not finding a difference isn't the same as proving there is none. If $F$ is suspiciously small, check if a large nuisance effect, such as a block, was left inside the residual.
 ~ Khi $H_0$ đúng, $F$ ở quanh mức 1 và đôi khi nhỏ hơn 1. Không tìm thấy khác biệt không có nghĩa là đã chứng minh không có khác biệt. Nếu $F$ nhỏ một cách đáng ngờ, hãy kiểm tra xem có yếu tố gây nhiễu lớn nào (chẳng hạn block) còn nằm trong phần dư không.
 
@@ -827,9 +827,9 @@ $$y_{ij}=\eta+\alpha_i+\tau_j+\varepsilon_{ij}$$
 ~ Nếu đề yêu cầu viết mô hình, bạn nhớ ghi cả các điều kiện: $\sum\alpha_i=\sum\tau_j=0$, và các $\varepsilon_{ij}$ độc lập, $N(0,\sigma^2)$.
 - $\alpha_i$ is the effect of block $i$ and $\tau_j$ is the effect of treatment $j$. You estimate each one by taking its own mean minus the grand mean.
 ~ $\alpha_i$ là hiệu ứng của block $i$, còn $\tau_j$ là hiệu ứng của treatment $j$. Mỗi hiệu ứng được ước lượng bằng trung bình của chính nó trừ đi trung bình chung.
->h Worked example: means 21.25, 25.5, 23, overall 23.25 ~ Ví dụ tính tay: trung bình 21.25, 25.5, 23, chung 23.25
-#. The treatment effects are $\hat\tau=-2,\ 2.25,\ -0.25$.
-~ Các hiệu ứng treatment là $\hat\tau=-2,\ 2.25,\ -0.25$.
+>h Worked example: three seeds with the means 21.25, 25.5 and 23 ~ Ví dụ tính tay: ba loại hạt có trung bình 21.25, 25.5 và 23
+#. The overall mean is 23.25, so the treatment effects are $\hat\tau=-2,\ 2.25,\ -0.25$.
+~ Trung bình chung là 23.25, nên các hiệu ứng treatment là $\hat\tau=-2,\ 2.25,\ -0.25$.
 #. Each mean is based on 4 fields, so the sum of squares is $4(4+5.0625+0.0625)=36.5$.
 ~ Mỗi trung bình được tính từ 4 thửa, nên tổng bình phương là $4(4+5.0625+0.0625)=36.5$.
 #. The residual for field 1 and seed S2 is $24-22-25.5+23.25=-0.25$.
@@ -902,7 +902,7 @@ $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
 ~ Đừng bỏ block ra khỏi mô hình chỉ vì $F$ của nó nhỏ. Treatment đã được phân ngẫu nhiên trong từng block, nên phân tích cũng phải có block.
 @fig curve {v:{m:4},ctl:[['m','MSB / MSE',0,50,.5]],o:{x:[0,50],y:[0,15],xl:R`\text{MSB}/\text{MSE}`,yl:'RE',f:[x=>(3*x+8)/11,()=>1],c:[0,3],d:['','5 5'],w:[2.6,1.4],dots:v=>[[v.m,(3*v.m+8)/11,2,9,1]]},eq:v=>R`RE=\dfrac{3(${n(v.m)})+8}{11}=\gd{${n((3*v.m+8)/11)}}\qquad(b=4,\ k=3)`}
 @ok near(v.m,1) ;; {m:1}
->g For which ratio MSB/MSE does blocking neither help nor hurt?
+>g For which ratio MSB/MSE does blocking make no difference?
 ~ Với tỉ số MSB/MSE bằng bao nhiêu thì chia block không lợi cũng không hại?
 >w A ratio of 1. In that case the blocks differ only as much as the noise does, and $RE=11/11=1$.
 ~ Bằng 1. Khi đó các block chỉ khác nhau ngang mức nhiễu, và $RE=11/11=1$.
@@ -925,8 +925,8 @@ $$RE=\frac{(b-1)\,\text{MSB}+b(k-1)\,\text{MSE}}{(bk-1)\,\text{MSE}}$$
 ~ Trong nghiên cứu lò nướng, nhiệt độ (3 mức) được gán ngẫu nhiên cho các miếng bột, bột lấy từ 6 mẻ, mỗi mẻ một miếng cho mỗi nhiệt độ. Một bạn viết mô hình với nhiệt độ là block. Đúng ra là gì?
 - Temperature is the block, because it was controlled. ~ Nhiệt độ là block vì nó được kiểm soát.
 + Batch is the block, because you couldn't assign the batches at random. ~ Mẻ là block, vì bạn không thể phân ngẫu nhiên các mẻ.
-- Both are treatments, so it's a two-way layout. ~ Cả hai là treatment, nên là bố trí hai yếu tố.
-- There's no block, use a one-way layout. ~ Không có block, dùng bố trí một yếu tố.
+- Both are treatments, so it's a two-way layout. ~ Cả hai đều là treatment, nên đây là bố trí hai yếu tố.
+- There's no block, so you use a one-way layout. ~ Không có block nào, nên ta dùng bố trí một yếu tố.
 ! Ask yourself what could have been assigned at random. The temperature could, so it's the treatment. The batches come as they are, so batch is a nuisance factor and becomes the block. The residual has $5\cdot2=10$ df.
 ~ Hãy tự hỏi cái gì có thể phân ngẫu nhiên được. Nhiệt độ thì được, nên nó là treatment. Các mẻ bột thì có sẵn như vậy, nên mẻ là yếu tố gây nhiễu và được dùng làm block. Phần dư có $5\cdot2=10$ df.
 

@@ -465,14 +465,14 @@ Let $R=\{(1,2),(2,3),(2,4)\}$ and $S=\{(2,1),(3,3),(4,1)\}$.
 ## d10-special | Special graphs and bipartite graphs | Các đồ thị đặc biệt và đồ thị hai phía
 Some graphs appear so often that they have their own names. You should know what they look like, how many edges they have and whether they're bipartite.
 ~ Có những đồ thị gặp thường xuyên tới mức có tên riêng. Bạn nên biết chúng trông như thế nào, có bao nhiêu cạnh và có phải bipartite (hai phía) không.
-| Graph | What it looks like | Vertices | Edges | Bipartite? |
-| $K_n$ | all vertices are joined to each other | $n$ | $\binom n2$ | only for $n\le2$ |
+| Graph | Shape | Vertices | Edges | Bipartite? |
+| $K_n$ | all vertices are joined to each other | $n$ | $\binom n2$ | if $n\le2$ |
 | $C_n$ | a ring | $n$ | $n$ | $n$ even |
-| $W_n$ | a ring with an additional vertex in the center | $n+1$ | $2n$ | never |
+| $W_n$ | a ring with an extra vertex in the center | $n+1$ | $2n$ | never |
 | $Q_n$ | bit strings, joined if they differ in one bit | $2^n$ | $n2^{n-1}$ | always |
 | $K_{m,n}$ | two groups, with all edges between them | $m+n$ | $mn$ | always |
-~| Đồ thị | Trông như thế nào | Đỉnh | Cạnh | Bipartite? |
-~|  | mọi đỉnh đều nối với nhau |  |  | chỉ khi $n\le2$ |
+~| Đồ thị | Hình dạng | Đỉnh | Cạnh | Bipartite? |
+~|  | mọi đỉnh đều nối với nhau |  |  | $n\le2$ |
 ~|  | một vòng |  |  | khi $n$ chẵn |
 ~|  | một vòng và thêm một đỉnh ở giữa |  |  | không bao giờ |
 ~|  | các chuỗi bit, nối nhau nếu khác đúng một bit |  |  | luôn luôn |

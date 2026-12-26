@@ -444,10 +444,10 @@ How can you find out if a model really uses a certain column? You shuffle the va
 ~ Trung bình là 5 và độ lệch chuẩn là $\sqrt{20/3}=2.58$, nên $z=2.32$. Min–max cho 1.5, nằm ngoài $[0,1]$. Điều này không sao, vì giá trị test có thể lớn hơn mọi giá trị train.
 ?? Which of these steps causes data leakage?
 ~ Bước nào sau đây gây rò rỉ dữ liệu?
-- Taking the logarithm of a price in all rows. ~ Lấy logarit của giá ở mọi dòng.
-- Splitting a date into weekday and month in all rows. ~ Tách ngày thành thứ và tháng ở mọi dòng.
-+ Filling missing ages with the median of all rows, then splitting. ~ Điền tuổi thiếu bằng trung vị của mọi dòng, rồi mới chia.
-- Filling missing ages with the training median in both parts. ~ Điền tuổi thiếu bằng trung vị của train ở cả hai phần.
+- You take the logarithm of a price in all rows. ~ Bạn lấy logarit của giá ở mọi dòng.
+- You split a date into weekday and month in all rows. ~ Bạn tách ngày thành thứ và tháng ở mọi dòng.
++ You fill missing ages with the median of all rows, and then you split the data. ~ Bạn điền tuổi bị thiếu bằng trung vị của mọi dòng, rồi mới chia dữ liệu.
+- You fill missing ages in both parts with the training median. ~ Bạn điền tuổi bị thiếu ở cả hai phần bằng trung vị của tập train.
 ! The logarithm and the weekday only depend on the row itself. A median, however, is calculated from many rows, and here the test rows were among them.
 ~ Logarit và thứ trong tuần chỉ phụ thuộc vào chính dòng đó. Còn trung vị thì tính từ nhiều dòng, và ở đây có cả các dòng test.
 ?? City has 5 categories, size has 3 ordered categories, and there are 4 numeric columns. The linear model has an intercept, a one-hot encoding of city without one category, and size coded as 0, 1, 2. How many columns does $X$ have?
@@ -463,11 +463,11 @@ $$Y=f(X)+\varepsilon$$
 | Symbol | Meaning |
 | $f$ | the true pattern, which we don't know |
 | $\hat f$ | the estimate of $f$ that our model gives |
-| $\varepsilon$ | noise, which means everything that isn't in $X$, such as sleep or luck |
+| $\varepsilon$ | noise, which means everything that isn't in $X$, such as sleep or chance |
 ~| Ký hiệu | Nghĩa |
 ~|  | quy luật thật, ta không biết |
 ~|  | ước lượng của $f$ do mô hình đưa ra |
-~|  | nhiễu, tức là mọi thứ không có trong $X$, như giấc ngủ hay may rủi |
+~|  | nhiễu, tức là mọi thứ không có trong $X$, như giấc ngủ hay yếu tố ngẫu nhiên |
 >h Two kinds of error ~ Hai loại sai số
 $$E(Y-\hat Y)^2=\underbrace{(f-\hat f)^2}_{\text{reducible}}+\underbrace{\operatorname{Var}(\varepsilon)}_{\text{irreducible}}$$
 - The **reducible** error becomes smaller with a better model or with more data.
@@ -937,7 +937,7 @@ $$\hat f\leftarrow\hat f+\eta\cdot\text{tree(residuals)}$$
 ?? A random forest with 500 trees has a training error of 0.02 and an out-of-bag error of 0.18. Which of these is most likely to help?
 ~ Một random forest có 500 cây, sai số train là 0.02 và sai số out-of-bag là 0.18. Cách nào có khả năng giúp ích nhất?
 - grow 5000 trees ~ trồng 5000 cây
-- report 0.02 as the result ~ báo cáo 0.02 là kết quả
+- report 0.02 as the result ~ báo cáo kết quả là 0.02
 + try fewer features per split or larger leaves ~ thử ít đặc trưng hơn ở mỗi lần chia hoặc lá lớn hơn
 - remove the bootstrap ~ bỏ bootstrap
 ! The training error of a forest is always very small, so judge it by the out-of-bag error. 500 trees are enough, because more trees only reduce the term with $1/B$. Fewer features per split make $\rho$ smaller, and larger leaves make the variance of each tree smaller.
