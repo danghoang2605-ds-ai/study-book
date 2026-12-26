@@ -1,6 +1,6 @@
 ## p1-prac | Practice | Luyện tập
-?? What does this print?
-~ Đoạn này in ra gì?
+?? What does this code print?
+~ Đoạn code này in ra gì?
 ```
 x = [3, 1, 4, 1, 5]
 y = x
@@ -11,8 +11,8 @@ print(x[1], sum(z))
 ```
 = first number ~ số thứ nhất | 1 | 1
 = second number ~ số thứ hai | 16 | 9+3+4
-! `y` is a second label for the same list, so `x` is sorted too: `[1, 1, 3, 4, 5]`. A slice is a **new** list: `z = [1, 3, 4]`, and changing it leaves `x` alone. So `x[1]` is 1 and `sum([9, 3, 4])` is 16.
-~ `y` là nhãn thứ hai của cùng danh sách, nên `x` cũng được sắp xếp: `[1, 1, 3, 4, 5]`. Lát cắt là danh sách **mới**: `z = [1, 3, 4]`, sửa nó không ảnh hưởng `x`. Vậy `x[1]` là 1 và `sum([9, 3, 4])` là 16.
+! `y` is another name for the same list, so `x` is sorted as well: `[1, 1, 3, 4, 5]`. A slice is a **new** list. So `z = [1, 3, 4]`, and changing `z` doesn't affect `x`. This means that `x[1]` is 1 and `sum([9, 3, 4])` is 16.
+~ `y` là một tên khác của cùng một list, nên `x` cũng được sắp xếp: `[1, 1, 3, 4, 5]`. Còn slice là một list **mới**. Vì vậy `z = [1, 3, 4]`, và sửa `z` không ảnh hưởng tới `x`. Do đó `x[1]` là 1 và `sum([9, 3, 4])` là 16.
 ?? The loop should compute the sample variance of `v = [12, 15, 9, 20, 14]`. Which line is wrong?
 ~ Vòng lặp này cần tính phương sai mẫu của `v = [12, 15, 9, 20, 14]`. Dòng nào sai?
 ```
@@ -26,98 +26,98 @@ var = s / (len(v) - 1)
 - `s = 0`
 + `s = (a - m) ** 2`
 - `var = s / (len(v) - 1)`
-! The update forgets the old value. It must be `s += (a - m) ** 2`. As written, `s` is only the last term: 0. Correct: $4+1+25+36+0=66$, so $66/4=16.5$.
-~ Bước cập nhật quên giá trị cũ. Phải là `s += (a - m) ** 2`. Viết như trên thì `s` chỉ là số hạng cuối: 0. Đúng ra: $4+1+25+36+0=66$, nên $66/4=16.5$.
+! This line overwrites the old value instead of adding to it. It should be `s += (a - m) ** 2`. As it is, `s` only contains the last term, which is 0. The correct sum is $4+1+25+36+0=66$, so the variance is $66/4=16.5$.
+~ Dòng này ghi đè giá trị cũ thay vì cộng thêm vào. Phải viết là `s += (a - m) ** 2`. Nếu để như trên thì `s` chỉ chứa số hạng cuối, bằng 0. Tổng đúng là $4+1+25+36+0=66$, nên phương sai là $66/4=16.5$.
 ?? How many values does `[k for k in range(2, 30, 3) if k % 2 == 0]` have, and what is the last one?
 ~ `[k for k in range(2, 30, 3) if k % 2 == 0]` có bao nhiêu giá trị, và giá trị cuối là gì?
 = length ~ độ dài | 5 | len([k for k in range(2,30,3) if k%2==0])
 = last ~ cuối | 26 | [k for k in range(2,30,3) if k%2==0][-1]
-! `range(2, 30, 3)` is 2, 5, 8, …, 29. The even ones are 2, 8, 14, 20, 26.
-~ `range(2, 30, 3)` là 2, 5, 8, …, 29. Các số chẵn là 2, 8, 14, 20, 26.
+! `range(2, 30, 3)` gives 2, 5, 8, …, 29. The even numbers among them are 2, 8, 14, 20 and 26.
+~ `range(2, 30, 3)` cho 2, 5, 8, …, 29. Các số chẵn trong đó là 2, 8, 14, 20 và 26.
 
-## p2-rel | A function gives one answer. Data often give many | Hàm số cho một câu trả lời. Dữ liệu thường cho nhiều
-A function gives **exactly one** output for each input. Real data don't: two days with 60 degrees can sell 12 and 17 cups.
-~ Hàm số cho **đúng một** đầu ra với mỗi đầu vào. Dữ liệu thật thì không: hai ngày cùng 60 độ có thể bán 12 và 17 ly.
-| Word | Means | Same $x$, several $y$? |
-| **relation** | any set of pairs $(x,y)$ | allowed |
-| **function** | each $x$ has one $y$ | no |
-| **model** | a function through the middle of a relation | the distances to it are errors |
-~| Từ | Nghĩa | Cùng $x$, nhiều $y$? |
-~| **quan hệ (relation)** | tập cặp $(x,y)$ bất kỳ | được |
-~| **hàm số (function)** | mỗi $x$ có một $y$ | không |
-~| **mô hình (model)** | một hàm chạy giữa quan hệ | khoảng cách tới nó là sai số |
+## p2-rel | Relations, functions and models | Quan hệ, hàm số và mô hình
+A function has **exactly one** output for each input. Real data usually aren't like this. On two days with 60 degrees, for example, a coffee stand may sell 12 and 17 cups.
+~ Hàm số có **đúng một** đầu ra cho mỗi đầu vào. Dữ liệu thực tế thường không như vậy. Chẳng hạn vào hai ngày cùng 60 độ, một quầy cà phê có thể bán 12 và 17 ly.
+| Term | Meaning | Can the same $x$ have several $y$? |
+| **relation** | any set of pairs $(x,y)$ | yes |
+| **function** | every $x$ has exactly one $y$ | no |
+| **model** | a function that describes the relation on average | no; the differences between data and model are the errors |
+~| Thuật ngữ | Nghĩa | Cùng một $x$ có thể có nhiều $y$ không? |
+~| **quan hệ (relation)** | tập các cặp $(x,y)$ bất kỳ | có |
+~| **hàm số (function)** | mỗi $x$ có đúng một $y$ | không |
+~| **mô hình (model)** | hàm mô tả quan hệ ở mức trung bình | không; chênh lệch giữa dữ liệu và mô hình là sai số |
 $$y=f(x)+\text{error}$$
-- In a plot of a function no vertical line hits two points.
-~ Trong đồ thị hàm số, không đường thẳng đứng nào chạm hai điểm.
->h Worked example: function or not? ~ Ví dụ: có phải hàm số không?
-| Pairs | | Because |
-| $(1,5),\ (2,5)$ | yes | two inputs may share an output |
-| $(1,5),\ (1,7)$ | no | 1 has two outputs |
+- In the graph of a function, a vertical line never passes through more than one point.
+~ Trên đồ thị của một hàm số, một đường thẳng đứng không bao giờ đi qua nhiều hơn một điểm.
+>h Worked example: are these functions? ~ Ví dụ: đây có phải là hàm số không?
+| Pairs | Function? | Reason |
+| $(1,5),\ (2,5)$ | yes | two inputs may have the same output |
+| $(1,5),\ (1,7)$ | no | the input 1 has two outputs |
 | $x^2+y^2=1$ | no | $x=0$ gives $y=1$ and $y=-1$ |
-~| Các cặp | | Vì |
-~|  | phải | hai đầu vào được chung một đầu ra |
-~|  | không | 1 có hai đầu ra |
-~|  | không | $x=0$ cho cả $y=1$ và $y=-1$ |
+~| Các cặp | Hàm số? | Lý do |
+~|  | có | hai đầu vào có thể có cùng một đầu ra |
+~|  | không | đầu vào 1 có hai đầu ra |
+~|  | không | $x=0$ cho cả $y=1$ lẫn $y=-1$ |
 >h Random numbers in Python ~ Số ngẫu nhiên trong Python
 ```
 rng = np.random.default_rng(4365)
 rng.normal(14, 4, 5)    # 5 random days
 ```
-- The **seed** (4365) starts a long list that only looks random. Same seed, same list.
-~ **Seed** (4365) bắt đầu một dãy dài chỉ trông như ngẫu nhiên. Cùng seed thì cùng dãy.
-- Set it once at the top, so others can check your result.
-~ Đặt một lần ở đầu để người khác kiểm tra được kết quả.
-- Don't try seeds until you like the answer. That's choosing your luck.
-~ Đừng thử seed tới khi ưng kết quả. Vậy là tự chọn may mắn.
->trap A seed inside a loop gives the same “random” numbers in every round.
-~ Đặt seed bên trong vòng lặp thì mỗi vòng đều cho cùng các số “ngẫu nhiên”.
+- The computer calculates a long list of numbers that only look random. The **seed** (here 4365) decides where the list begins, so the same seed always gives the same numbers.
+~ Máy tính ra một dãy số dài chỉ trông như ngẫu nhiên. **Seed** (ở đây là 4365) quyết định dãy bắt đầu từ đâu, nên cùng một seed luôn cho cùng các con số.
+- Set the seed once at the beginning of your program. Then other people can repeat your work and get the same result.
+~ Hãy đặt seed một lần ở đầu chương trình. Nhờ vậy người khác có thể chạy lại và ra cùng kết quả.
+- Don't try out different seeds until you get a result you like, because then the result isn't really random anymore.
+~ Đừng thử hết seed này tới seed khác cho tới khi có kết quả ưng ý, vì khi đó kết quả không còn thật sự ngẫu nhiên nữa.
+>trap If you set the seed inside a loop, you get the same “random” numbers in every round.
+~ Nếu đặt seed bên trong vòng lặp thì vòng nào cũng cho cùng những số “ngẫu nhiên”.
 @fig map {o:{a:['50','60','70'],b:['9','12','17','20'],}}
 @ok SCENES.map.is(v,o).i ;; {m:[0,2,3]}
->g Make this function one-to-one: no two temperatures with the same sales.
-~ Làm cho hàm này là đơn ánh: không có hai nhiệt độ cho cùng số ly.
->w Every input has exactly one arrow, so it's a function. A relation could start two arrows at the same 60.
-~ Mỗi đầu vào có đúng một mũi tên, nên đây là hàm số. Một quan hệ thì có thể có hai mũi tên xuất phát từ cùng số 60.
+>g Change the outputs so that the function is one-to-one, which means that no two temperatures have the same sales.
+~ Chỉnh các đầu ra sao cho hàm là đơn ánh, tức là không có hai nhiệt độ nào cho cùng số ly.
+>w Every input has exactly one arrow, so this is a function. In a relation, there could be two arrows starting at the same 60.
+~ Mỗi đầu vào có đúng một mũi tên, nên đây là hàm số. Với một quan hệ, có thể có hai mũi tên cùng xuất phát từ số 60.
 
-## p2-sim | Too hard to compute? Play the game many times | Khó tính quá? Chơi thử thật nhiều lần
-How likely is at least one six in four rolls? Let the computer play 10,000 games and count.
-~ Tung bốn lần, khả năng có ít nhất một mặt sáu là bao nhiêu? Cho máy chơi 10,000 ván rồi đếm.
+## p2-sim | Estimating probabilities by simulation | Ước lượng xác suất bằng mô phỏng
+How likely is it to get at least one six in four rolls of a die? Instead of calculating the probability, you can let the computer play the game 10,000 times and count how often it happens.
+~ Khi tung xúc xắc bốn lần, xác suất có ít nhất một mặt sáu là bao nhiêu? Thay vì tính bằng công thức, ta có thể cho máy chơi 10,000 ván rồi đếm xem điều đó xảy ra bao nhiêu lần.
 ```
 rng = np.random.default_rng(1)
 rolls = rng.integers(1, 7, size=(10000, 4))
 win = (rolls == 6).any(axis=1)
 win.mean()
 ```
-| Code | Does |
-| `size=(10000, 4)` | one row per game, four dice |
-| `any(axis=1)` | at least one 6 in the row? |
-| `win.mean()` | share of True |
+| Code | What it does |
+| `size=(10000, 4)` | makes one row for each game, with four dice |
+| `any(axis=1)` | checks if there's at least one 6 in the row |
+| `win.mean()` | calculates the proportion of True |
 ~| Code | Làm gì |
-~|  | mỗi dòng một ván, bốn viên xúc xắc |
-~|  | trong dòng có ít nhất một số 6? |
-~|  | tỉ lệ True |
->h Recipe for any simulation ~ Công thức cho mọi mô phỏng
->f write **one** game ~ viết **một** ván | repeat it many times ~ lặp lại thật nhiều | take the mean ~ lấy trung bình | state the standard error ~ ghi standard error
-- It works because of the **law of large numbers**: with more games the share gets closer to the true probability.
-~ Nó đúng nhờ **luật số lớn**: càng nhiều ván, tỉ lệ càng gần xác suất thật.
->h How exact is it? ~ Chính xác cỡ nào?
+~|  | tạo mỗi dòng một ván, mỗi ván bốn xúc xắc |
+~|  | kiểm tra trong dòng có ít nhất một số 6 không |
+~|  | tính tỉ lệ True |
+>h The steps of a simulation ~ Các bước của một mô phỏng
+>f write code for **one** game ~ viết code cho **một** ván | repeat it many times ~ lặp lại nhiều lần | calculate the mean ~ tính trung bình | report the standard error ~ ghi kèm sai số chuẩn
+- This works because of the **law of large numbers**. The more games you play, the closer the proportion gets to the true probability.
+~ Cách này đúng nhờ **luật số lớn (law of large numbers)**. Chơi càng nhiều ván thì tỉ lệ càng tiến gần tới xác suất thật.
+>h How accurate is the result? ~ Kết quả chính xác tới đâu?
 $$\text{SE}=\sqrt{\hat p(1-\hat p)/n}$$
-- $n=10\,000$ gives 0.005. One more digit costs 100 times as many games.
-~ $n=10\,000$ cho 0.005. Muốn thêm một chữ số thì cần gấp 100 lần số ván.
->h Worked example: the exact answer ~ Ví dụ: đáp án chính xác
-- No six: $(5/6)^4=0.482$. At least one: $0.518$. The simulation should land within about $\pm0.01$.
-~ Không có mặt sáu: $(5/6)^4=0.482$. Ít nhất một: $0.518$. Mô phỏng nên rơi trong khoảng $\pm0.01$.
->trap `rng.integers(1, 7)` gives 1 to 6. The end is never included.
-~ `rng.integers(1, 7)` cho 1 tới 6. Số cuối không bao giờ được lấy.
+- With $n=10\,000$ games, the standard error is about 0.005. To get one more correct digit, you would need 100 times as many games.
+~ Với $n=10\,000$ ván, sai số chuẩn khoảng 0.005. Muốn chính xác thêm một chữ số thì cần gấp 100 lần số ván.
+>h Comparison with the exact probability ~ So với xác suất chính xác
+- The probability of no six is $(5/6)^4=0.482$, so the probability of at least one six is $0.518$. The result of the simulation should differ from this by at most about $0.01$.
+~ Xác suất không có mặt sáu nào là $(5/6)^4=0.482$, nên xác suất có ít nhất một mặt sáu là $0.518$. Kết quả mô phỏng nên lệch so với số này nhiều nhất khoảng $0.01$.
+>trap `rng.integers(1, 7)` gives the numbers from 1 to 6, because the end of the range isn't included.
+~ `rng.integers(1, 7)` cho các số từ 1 tới 6, vì số cuối không được tính.
 @fig curve {v:{n:2},ctl:[['n','games $10^n$',1,4,.05]],o:(()=>{const u=rng(5),P=1-(5/6)**4,S=[];let w=0;for(let i=1;i<=10000;i++){let k=0;for(let j=0;j<4;j++)if(u()<1/6)k=1;w+=k;S.push(w/i)}return{S,P,x:[1,4],y:[.2,.85],xl:'\\log_{10}n',yl:'\\text{share}',q:500,f:[(x,v)=>x<=v.n+.001?S[Math.max(0,Math.round(10**x)-1)]:NaN,x=>P+2*Math.sqrt(P*(1-P)/10**x),x=>P-2*Math.sqrt(P*(1-P)/10**x),x=>P],c:[0,1,1,2],w:[2.4,1.5,1.5,1.4],d:['','5 5','5 5','2 4']}})(),eq:(v,o)=>{const m=Math.round(10**v.n);return R`n=${m}:\quad\hat p=\bl{${o.S[m-1].toFixed(3)}}\qquad\text{exact }\gd{${o.P.toFixed(3)}}`}}
 @ok v.n>3.9 ;; {n:4}
->g Play 10,000 games and watch the share settle down.
-~ Chơi 10,000 ván và xem tỉ lệ ổn định dần.
->w The orange lines are 2 standard errors: the funnel closes like $1/\sqrt n$. The exact value is $1-(5/6)^4=0.518$.
-~ Hai đường cam là 2 sai số chuẩn: cái phễu khép lại theo $1/\sqrt n$. Giá trị chính xác là $1-(5/6)^4=0.518$.
+>g Play 10,000 games and watch how the proportion changes.
+~ Chơi 10,000 ván và quan sát tỉ lệ thay đổi thế nào.
+>w The orange lines are 2 standard errors away from the exact value $1-(5/6)^4=0.518$. They get closer to each other in proportion to $1/\sqrt n$, so the result becomes more and more accurate.
+~ Hai đường cam cách giá trị chính xác $1-(5/6)^4=0.518$ một khoảng 2 sai số chuẩn. Chúng tiến lại gần nhau theo $1/\sqrt n$, nên kết quả ngày càng chính xác.
 
 ## p2-prac | Practice | Luyện tập
-?? What is printed?
-~ In ra gì?
+?? What does this code print?
+~ Đoạn code này in ra gì?
 ```
 def f(x, k=2):
     x = x + k
@@ -129,49 +129,49 @@ print(x, y)
 ```
 = `x` | 3 | 3
 = `y` | 22 | (3+2)*2+(1+3)*3
-! The `x` inside the function is local, so the outer `x` stays 3. $f(3)=(3+2)\cdot2=10$ and $f(1,k{=}3)=(1+3)\cdot3=12$.
-~ `x` trong hàm là cục bộ, nên `x` bên ngoài vẫn là 3. $f(3)=(3+2)\cdot2=10$ và $f(1,k{=}3)=(1+3)\cdot3=12$.
+! The `x` inside the function is a local variable, so the `x` outside is still 3. The two calls give $f(3)=(3+2)\cdot2=10$ and $f(1,k{=}3)=(1+3)\cdot3=12$.
+~ `x` trong hàm là biến cục bộ, nên `x` bên ngoài vẫn là 3. Hai lần gọi cho $f(3)=(3+2)\cdot2=10$ và $f(1,k{=}3)=(1+3)\cdot3=12$.
 ?? Dry days sold 12, 15, 20 cups, rainy days 9 and 14. Over **all** ways to put the 2 rain labels on the 5 days, what is the one-sided permutation $p$-value for “dry days sell more”?
 ~ Ngày khô bán 12, 15, 20 ly, ngày mưa bán 9 và 14. Xét **mọi** cách gán 2 nhãn mưa cho 5 ngày, $p$-value hoán vị một phía cho “ngày khô bán nhiều hơn” là bao nhiêu?
 = $p=$ | 0.2 | sum(sum(c)<=23 for c in itertools.combinations([12,15,20,9,14],2))/10
-! There are $\binom52=10$ ways. The gap is at least as large as the real one exactly when the rainy sum is at most 23: $\{9,12\}$ and $\{9,14\}$. So $p=2/10=0.2$.
-~ Có $\binom52=10$ cách. Chênh lệch ít nhất bằng chênh lệch thật đúng khi tổng ngày mưa không quá 23: $\{9,12\}$ và $\{9,14\}$. Vậy $p=2/10=0.2$.
-! With only 5 days even a perfect separation gives $p=0.1$. Small data can't prove much.
-~ Chỉ với 5 ngày thì dù tách biệt hoàn hảo cũng chỉ được $p=0.1$. Dữ liệu nhỏ không chứng minh được nhiều.
+! There are $\binom52=10$ ways to choose the rainy days. The difference is at least as large as the observed one if the sum of the rainy days is at most 23. This is true for $\{9,12\}$ and $\{9,14\}$, so $p=2/10=0.2$.
+~ Có $\binom52=10$ cách chọn các ngày mưa. Chênh lệch lớn ít nhất bằng chênh lệch quan sát được khi tổng của các ngày mưa không quá 23. Điều này đúng với $\{9,12\}$ và $\{9,14\}$, nên $p=2/10=0.2$.
+! With only 5 days, even perfectly separated groups would give $p=0.1$. So with so few data you can't get a significant result.
+~ Chỉ có 5 ngày thì dù hai nhóm tách biệt hoàn toàn cũng chỉ được $p=0.1$. Vì vậy với dữ liệu ít như thế, không thể có kết quả có ý nghĩa thống kê.
 ?? A simulation with 2,500 games gives a share of 0.20. How many games do you need for a standard error of 0.002?
 ~ Mô phỏng 2,500 ván cho tỉ lệ 0.20. Cần bao nhiêu ván để sai số chuẩn là 0.002?
 = SE now ~ SE hiện tại | 0.008 | sqrt(.2*.8/2500)
 = games ~ số ván | 40000 | .16/.002**2
-! Now $\sqrt{0.16/2500}=0.008$. Four times smaller needs $4^2=16$ times as many: $40\,000$.
-~ Hiện tại $\sqrt{0.16/2500}=0.008$. Nhỏ hơn 4 lần thì cần gấp $4^2=16$ lần: $40\,000$.
+! The standard error is now $\sqrt{0.16/2500}=0.008$. To make it four times smaller, you need $4^2=16$ times as many games, which is $40\,000$.
+~ Sai số chuẩn hiện tại là $\sqrt{0.16/2500}=0.008$. Muốn nó nhỏ đi 4 lần thì cần gấp $4^2=16$ lần số ván, tức là $40\,000$.
 
 ## p3-prac | Practice | Luyện tập
-?? `A` has shape `(4, 3)`. Which expression subtracts from every **row** its own mean?
-~ `A` có shape `(4, 3)`. Biểu thức nào trừ khỏi mỗi **dòng** trung bình của chính nó?
+?? `A` has shape `(4, 3)`. Which expression subtracts from each **row** the mean of this row?
+~ `A` có shape `(4, 3)`. Biểu thức nào trừ khỏi mỗi **dòng** trung bình của chính dòng đó?
 - `A - A.mean(axis=0)`
 - `A - A.mean(axis=1)`
 + `A - A.mean(axis=1, keepdims=True)`
 - `A - A.mean()`
-! Row means need `axis=1`, which gives shape `(4,)`. From the right, 3 against 4 doesn't fit: error. `keepdims=True` keeps `(4, 1)`, and the 1 is stretched over the columns.
-~ Trung bình dòng cần `axis=1`, cho shape `(4,)`. So từ bên phải, 3 với 4 không khớp: báo lỗi. `keepdims=True` giữ `(4, 1)`, và số 1 được kéo giãn qua các cột.
-?? `x = np.array([4, 8, 15, 16, 23, 42])`. Compute the three results.
-~ `x = np.array([4, 8, 15, 16, 23, 42])`. Tính ba kết quả.
+! For the row means you need `axis=1`, which gives the shape `(4,)`. Compared from the right, 3 and 4 don't fit together, so you get an error. With `keepdims=True` the shape is `(4, 1)`, and the 1 is repeated for all columns.
+~ Muốn có trung bình của dòng thì cần `axis=1`, cho shape `(4,)`. So từ bên phải, 3 và 4 không khớp nhau nên báo lỗi. Với `keepdims=True`, shape là `(4, 1)`, và số 1 được lặp lại cho mọi cột.
+?? Let `x = np.array([4, 8, 15, 16, 23, 42])`. Calculate the three results.
+~ Cho `x = np.array([4, 8, 15, 16, 23, 42])`. Hãy tính ba kết quả.
 = `(x % 2 == 0).sum()` | 4 | sum(a%2==0 for a in (4,8,15,16,23,42))
 = `x[(x > 10) & (x < 30)].mean()` | 18 | (15+16+23)/3
 = `x[~(x > 10)][-1]` | 8 | 8
-! Even: 4, 8, 16, 42. Between 10 and 30: 15, 16, 23 with mean 18. Not above 10: `[4, 8]`, the last one is 8.
-~ Số chẵn: 4, 8, 16, 42. Giữa 10 và 30: 15, 16, 23, trung bình 18. Không lớn hơn 10: `[4, 8]`, cái cuối là 8.
-?? A DataFrame has the index labels `[10, 20, 30, 40]` and the column `v = [1, 2, 3, 4]`. Compute both sums.
+! The even numbers are 4, 8, 16 and 42. Between 10 and 30 there are 15, 16 and 23, and their mean is 18. The values that aren't above 10 are `[4, 8]`, and the last of them is 8.
+~ Các số chẵn là 4, 8, 16 và 42. Giữa 10 và 30 có 15, 16 và 23, trung bình là 18. Những giá trị không lớn hơn 10 là `[4, 8]`, và số cuối cùng là 8.
+?? A DataFrame has the index labels `[10, 20, 30, 40]` and the column `v = [1, 2, 3, 4]`. Calculate both sums.
 ~ Một DataFrame có nhãn index `[10, 20, 30, 40]` và cột `v = [1, 2, 3, 4]`. Tính hai tổng.
 = `df.loc[20:40, "v"].sum()` | 9 | 2+3+4
 = `df.iloc[1:3]["v"].sum()` | 5 | 2+3
-! `loc` uses labels and includes the end: 20, 30, 40. `iloc` uses positions 1 and 2 only.
-~ `loc` dùng nhãn và lấy cả điểm cuối: 20, 30, 40. `iloc` chỉ dùng vị trí 1 và 2.
+! `loc` uses the labels and includes the last one, so it selects 20, 30 and 40. `iloc` uses the positions and only selects 1 and 2.
+~ `loc` dùng nhãn và lấy cả nhãn cuối, nên chọn 20, 30 và 40. `iloc` dùng vị trí và chỉ chọn vị trí 1 và 2.
 
-## t-tokens | Text becomes data in three steps | Văn bản thành dữ liệu qua ba bước
-A computer can't average a review. First turn the words into counts.
-~ Máy không lấy trung bình một bài review được. Trước hết đổi chữ thành số đếm.
->f **clean**: lower case, no strange signs ~ **làm sạch**: chữ thường, bỏ ký tự lạ | **tokenize**: cut into words ~ **tokenize**: cắt thành từ | **count**: one row per text ~ **đếm**: mỗi văn bản một dòng
+## t-tokens | From text to data: tokens and word counts | Từ văn bản tới dữ liệu: token và số đếm từ
+You can't calculate the average of a review. So the first step is always to turn the text into numbers, usually by counting words.
+~ Ta không thể tính trung bình của một bài review. Vì vậy bước đầu tiên luôn là đổi văn bản thành con số, thường là bằng cách đếm từ.
+>f **clean** the text: lower case, no special characters ~ **làm sạch**: đổi thành chữ thường, bỏ ký tự đặc biệt | **tokenize** it: split it into words ~ **tokenize**: tách thành từng từ | **count** the words: one row for each text ~ **đếm** từ: mỗi văn bản một dòng
 >h Worked example: “Great latte, GREAT staff!” ~ Ví dụ: “Great latte, GREAT staff!”
 ```
 t = text.lower()
@@ -180,10 +180,10 @@ words = re.findall(r"[a-z']+", t)
 Counter(words).most_common(2)
 #> [('great', 2), ('latte', 1)]
 ```
-- Without cleaning, “Great”, “great” and “great!” are three different words.
-~ Không làm sạch thì “Great”, “great” và “great!” là ba từ khác nhau.
-- Compare **rates**, not counts. A long review has more of every word.
-~ So **tỉ lệ**, đừng so số đếm. Review dài thì từ nào cũng nhiều hơn.
+- If you don't clean the text, “Great”, “great” and “great!” are counted as three different words.
+~ Nếu không làm sạch văn bản, “Great”, “great” và “great!” sẽ bị đếm thành ba từ khác nhau.
+- Compare **rates** rather than counts, because every word appears more often in a long review.
+~ Nên so sánh **tỉ lệ** thay vì số đếm, vì trong một bài review dài thì từ nào cũng xuất hiện nhiều hơn.
 >h Bag of words ~ Bag of words
 | | dog | bites | man |
 | “dog bites man” | 1 | 1 | 1 |
@@ -191,358 +191,358 @@ Counter(words).most_common(2)
 ~| |  |  |  |
 ~|  |  |  |  |
 ~|  |  |  |  |
-- That's a **document–term matrix**: a row per text, a column per word. Almost all cells are 0.
-~ Đó là **document–term matrix**: mỗi văn bản một dòng, mỗi từ một cột. Gần như ô nào cũng 0.
-- The order is lost. Word pairs (**bigrams**) like “not good” bring a little of it back.
-~ Thứ tự bị mất. Cặp từ (**bigram**) như “not good” lấy lại được một chút.
+- This table is called a **document–term matrix**. It has a row for each text and a column for each word, and almost all of its entries are 0.
+~ Bảng này gọi là **document–term matrix**. Nó có một dòng cho mỗi văn bản và một cột cho mỗi từ, và gần như mọi phần tử đều bằng 0.
+- The order of the words isn't stored. If you also count pairs of words (**bigrams**) such as “not good”, you keep a small part of this information.
+~ Thứ tự các từ không được lưu lại. Nếu đếm thêm cả cặp từ (**bigram**) như “not good” thì giữ lại được một phần nhỏ thông tin này.
 >h Stop words ~ Stop words
-- **Stop words** (the, a, is) carry little meaning and are often removed.
-~ **Stop words** (the, a, is) ít mang nghĩa nên thường bị bỏ.
->trap Many stop lists contain “not”. Remove it, and “not good” becomes “good”.
-~ Nhiều danh sách stop words có cả “not”. Bỏ nó đi thì “not good” thành “good”.
+- **Stop words** such as the, a, is appear in every text and don't say much about its content, so they're often removed.
+~ **Stop words** như the, a, is xuất hiện trong mọi văn bản và không nói lên nhiều về nội dung, nên thường được bỏ đi.
+>trap Many lists of stop words contain the word “not”. If you remove it, “not good” becomes “good”, which means the opposite.
+~ Nhiều danh sách stop words có cả từ “not”. Nếu bỏ nó đi thì “not good” thành “good”, nghĩa ngược hẳn lại.
 @fig tables {o:{t:v=>{const k=Math.round(v.k),W=['great','latte','great','price','not','good','service','latte'];if(k===0)return[{title:'raw text',nohead:1,head:[''],rows:[['Great latte, great price!'],['Not good service. LATTE $4.50']]}];if(k===1)return[{title:'after lower()',nohead:1,head:[''],rows:[['great latte, great price!'],['not good service. latte $4.50']]}];if(k===2)return[{title:'tokens',head:['0','1','2','3'],rows:[W.slice(0,4),['4','5','6','7'],W.slice(4)],w:[10,10,10,10],hl:(i,j)=>i!==1?'b':null}];const C=[['great',2],['latte',2],['price',1],['not',1],['good',1],['service',1]];return[{title:'counts and rates',head:['word','count','rate'],rows:C.map(c=>[...c,(c[1]/8).toFixed(3)]),hl:i=>i<2?'g':null}]}},v:{k:0},ctl:[['k','step',0,3,1,['raw','lower','tokenize','count']]]}
 
-## t-regex | A regular expression describes a shape | Biểu thức chính quy mô tả một hình dạng
-You don't search for one text but for a shape, like “three digits, a dash, four digits”.
-~ Bạn không tìm một chuỗi cụ thể mà tìm một hình dạng, như “ba chữ số, gạch ngang, bốn chữ số”.
-| Pattern | Means |
-| `\d` `\w` `\s` | a digit, a word character, a space |
-| `+` `*` `?` `{3}` | 1 or more, 0 or more, 0 or 1, exactly 3 |
-| `[abc]` `[^abc]` | one of these, none of these |
-| `^` `$` `\b` | start, end, border of a word |
-| `(...)` | the part you want to take out |
+## t-regex | Regular expressions | Biểu thức chính quy (regular expressions)
+A regular expression describes a pattern instead of one particular text. With it you can search for things like “three digits, a dash and four digits”.
+~ Biểu thức chính quy (regular expression) mô tả một dạng mẫu chứ không phải một chuỗi cụ thể. Nhờ nó, ta có thể tìm những thứ như “ba chữ số, dấu gạch ngang, bốn chữ số”.
+| Pattern | Meaning |
+| `\d` `\w` `\s` | a digit; a letter, digit or underscore; a space |
+| `+` `*` `?` `{3}` | once or more, any number of times, 0 or 1 times, exactly 3 times |
+| `[abc]` `[^abc]` | one of these characters, any character except these |
+| `^` `$` `\b` | the start, the end, the boundary of a word |
+| `(...)` | the part you want to extract |
 ~| Mẫu | Nghĩa |
-~|  | một chữ số, một ký tự của từ, một khoảng trắng |
-~|  | 1 trở lên, 0 trở lên, 0 hoặc 1, đúng 3 |
-~|  | một trong số này, không thuộc số này |
-~|  | đầu, cuối, ranh giới của từ |
-~|  | phần bạn muốn lấy ra |
+~|  | một chữ số; một chữ cái, chữ số hoặc dấu gạch dưới; một khoảng trắng |
+~|  | 1 lần trở lên, số lần bất kỳ, 0 hoặc 1 lần, đúng 3 lần |
+~|  | một trong các ký tự này, một ký tự bất kỳ trừ các ký tự này |
+~|  | đầu chuỗi, cuối chuỗi, ranh giới của từ |
+~|  | phần muốn trích ra |
 >h Worked example: the price `$12.50` ~ Ví dụ: giá `$12.50`
-| Piece | Matches |
-| `\$` | a real dollar sign |
+| Part of the pattern | What it matches |
+| `\$` | a dollar sign |
 | `\d+` | one or more digits |
-| `\.` | a real dot |
+| `\.` | a dot |
 | `\d\d` | exactly two digits |
-~| Mảnh | Khớp với |
-~|  | dấu đô la thật |
+~| Phần của mẫu | Khớp với |
+~|  | dấu đô la |
 ~|  | một hoặc nhiều chữ số |
-~|  | dấu chấm thật |
+~|  | dấu chấm |
 ~|  | đúng hai chữ số |
 ```
 price = s.str.extract(r"\$(\d+\.\d\d)")[0]
 price = price.astype(float)
 ```
-- Brackets mark the part you take out. The result is **text**, so convert it.
-~ Dấu ngoặc đánh dấu phần lấy ra. Kết quả là **chữ**, nên phải đổi sang số.
->h Greedy ~ Tham lam (greedy)
-| Pattern on `<b>a</b>` | Matches |
-| `<.+>` | all of it, as much as possible |
-| `<.+?>` | `<b>`, as little as possible |
-~| Mẫu trên `<b>a</b>` | Khớp với |
-~|  | tất cả, dài nhất có thể |
-~|  | `<b>`, ngắn nhất có thể |
->h Two habits ~ Hai thói quen
-- Write patterns as raw strings, `r"..."`. Otherwise Python reads the backslash first.
-~ Viết mẫu dạng raw string, `r"..."`. Không thì Python đọc dấu gạch chéo trước.
-- Test on texts that should match **and** on some that shouldn't.
-~ Thử trên chuỗi phải khớp **và** cả chuỗi không được khớp.
->trap A plain dot means “any character”. A real dot is `\.`, with a backslash in front. The dollar sign needs one too.
-~ Dấu chấm thường nghĩa là “ký tự bất kỳ”. Dấu chấm thật là `\.`, có gạch chéo ngược phía trước. Dấu đô la cũng cần như vậy.
+- The parentheses mark the part you want to extract. The result is a string, so you still have to convert it into a number.
+~ Dấu ngoặc đánh dấu phần muốn trích ra. Kết quả là một chuỗi, nên vẫn phải đổi nó sang số.
+>h Greedy and non-greedy patterns ~ Mẫu greedy và non-greedy
+| Pattern applied to `<b>a</b>` | What it matches |
+| `<.+>` | the whole text, because `+` takes as many characters as possible |
+| `<.+?>` | only `<b>`, because `+?` takes as few characters as possible |
+~| Mẫu áp dụng cho `<b>a</b>` | Khớp với |
+~|  | cả chuỗi, vì `+` lấy nhiều ký tự nhất có thể |
+~|  | chỉ `<b>`, vì `+?` lấy ít ký tự nhất có thể |
+>h Two pieces of advice ~ Hai lời khuyên
+- Write patterns as raw strings, that is, `r"..."`. Otherwise Python interprets the backslashes before the pattern is used.
+~ Hãy viết mẫu dưới dạng raw string, tức là `r"..."`. Nếu không, Python sẽ xử lý dấu gạch chéo ngược trước khi mẫu được dùng.
+- Test your pattern with texts that should match **and** with some that shouldn't.
+~ Hãy thử mẫu với những chuỗi phải khớp **và** cả những chuỗi không được khớp.
+>trap A dot without a backslash means “any character”. If you're looking for an actual dot, write `\.` with a backslash. The same is true for the dollar sign.
+~ Dấu chấm không có gạch chéo ngược nghĩa là “ký tự bất kỳ”. Nếu muốn tìm đúng dấu chấm thì viết `\.`. Dấu đô la cũng vậy.
 @fig tables {o:{low:1,t:v=>{const s='Tel 555-0142, $4.50',P=[/\d/g,/\d+/g,/\d{3}-\d{4}/g,/\$(\d+\.\d\d)/g,/[A-Z]\w+/g][Math.round(v.p)],m=Array(s.length).fill(null);let k=0;for(const q of s.matchAll(P)){for(let i=0;i<q[0].length;i++)m[q.index+i]=k%2?'o':'g';k++}return[{title:'text',nohead:1,head:[...s].map(()=>''),rows:[[...s]],w:Array(s.length).fill(2.6),hl:(i,j)=>m[j]}]}},v:{p:0},ctl:[['p','pattern',0,4,1,['1','2','3','4','5']]],eq:v=>[R`\texttt{\textbackslash d}\quad\text{one digit: 10 matches}`,R`\texttt{\textbackslash d+}\quad\text{runs of digits: 4 matches}`,R`\texttt{\textbackslash d\{3\}-\textbackslash d\{4\}}\quad\text{1 match}`,R`\texttt{\textbackslash \$(\textbackslash d+\textbackslash .\textbackslash d\textbackslash d)}\quad\text{takes out }4.50`,R`\texttt{[A-Z]\textbackslash w+}\quad\text{a capital, then word characters}`][Math.round(v.p)]}
 @ok Math.round(v.p)===2 ;; {p:2}
->g Which pattern finds the phone number as one piece?
-~ Mẫu nào tìm được số điện thoại nguyên một khối?
->w `\d{3}-\d{4}`. With `\d+` the dash cuts it in two.
-~ `\d{3}-\d{4}`. Với `\d+` thì dấu gạch cắt nó làm đôi.
+>g Which pattern finds the whole phone number at once?
+~ Mẫu nào tìm được cả số điện thoại trong một lần khớp?
+>w It's `\d{3}-\d{4}`. With `\d+` you get two separate matches, because the dash isn't a digit.
+~ Đó là `\d{3}-\d{4}`. Với `\d+` thì ra hai kết quả riêng, vì dấu gạch ngang không phải chữ số.
 
-## t-sent | Sentiment: add up the scores of the words | Cảm xúc: cộng điểm của các từ
-A **lexicon** gives each word a score: good $+1$, great $+2$, cold $-1$, awful $-2$. Add them up for a text.
-~ **Lexicon** cho mỗi từ một điểm: good $+1$, great $+2$, cold $-1$, awful $-2$. Cộng lại cho cả văn bản.
+## t-sent | Sentiment analysis with a lexicon | Phân tích cảm xúc bằng lexicon
+A **lexicon** is a list that gives a score to certain words, for example good $+1$, great $+2$, cold $-1$, awful $-2$. The sentiment of a text is the sum of the scores of its words.
+~ **Lexicon** là một danh sách gán điểm cho một số từ, chẳng hạn good $+1$, great $+2$, cold $-1$, awful $-2$. Điểm cảm xúc (sentiment) của một văn bản là tổng điểm các từ trong đó.
 >h Worked example: “great latte but cold” ~ Ví dụ: “great latte but cold”
 | great | latte | but | cold | Sum |
 | $+2$ | 0 | 0 | $-1$ | $+1$ |
 ~|  |  |  |  | Tổng |
 ~|  |  |  |  |  |
-- Divide by 4 words: 0.25, slightly positive. Without dividing, a long text would always win.
-~ Chia cho 4 từ: 0.25, hơi tích cực. Không chia thì bài dài luôn thắng.
->h What it can't do ~ Nó không làm được gì
+- Dividing by the 4 words gives 0.25, so the text is slightly positive. If you don't divide, long texts get higher scores just because they contain more words.
+~ Chia cho 4 từ ta được 0.25, tức là văn bản hơi tích cực. Nếu không chia thì văn bản dài sẽ có điểm lớn hơn chỉ vì có nhiều từ hơn.
+>h Where this method fails ~ Phương pháp này sai ở đâu?
 | Text | Problem |
-| “not good” | turn the sign after “not” |
-| irony | no fix |
-| “cold brew” | the word isn't negative here |
+| “not good” | the score of the word after “not” has to be reversed |
+| irony | this method can't recognize it |
+| “cold brew” | the word “cold” isn't negative here |
 ~| Văn bản | Vấn đề |
-~| “not good” | đảo dấu từ đứng sau “not” |
-~| mỉa mai | chịu |
-~| “cold brew” | từ này ở đây đâu có tiêu cực |
-- It's fine for the **average** of many texts, because errors cancel. It's bad for one single text.
-~ Dùng cho **trung bình** của nhiều văn bản thì ổn, vì sai số bù nhau. Với một văn bản riêng lẻ thì tệ.
->h Before you trust it ~ Trước khi tin nó
-- Read 20 texts yourself and compare.
-~ Tự đọc 20 bài rồi so.
-- Two groups? Compare means with a standard error or a permutation test.
-~ Hai nhóm? So trung bình kèm standard error hoặc permutation test.
->h Or learn the scores ~ Hoặc để máy học điểm
-- With labeled texts, a classifier like naive Bayes learns them itself: “cold” is bad for coffee, good for beer.
-~ Có văn bản gắn nhãn thì bộ phân loại như naive Bayes tự học: “cold” là xấu với cà phê, tốt với bia.
->trap A score of 0 has two meanings: neutral, or no word was in the lexicon. Count the hits as well.
-~ Điểm 0 có hai nghĩa: trung tính, hoặc không từ nào có trong từ điển. Nhớ đếm cả số từ khớp.
+~| “not good” | phải đảo dấu điểm của từ đứng sau “not” |
+~| câu mỉa mai | phương pháp này không nhận ra được |
+~| “cold brew” | từ “cold” ở đây không mang nghĩa tiêu cực |
+- The method works well for the **average** of many texts, because the errors partly cancel each other. For a single text it isn't reliable.
+~ Phương pháp này dùng tốt cho **trung bình** của nhiều văn bản, vì các sai số bù trừ nhau một phần. Với từng văn bản riêng lẻ thì không đáng tin.
+>h How to check the result ~ Cách kiểm tra kết quả
+- Read about 20 of the texts yourself and compare your opinion with the scores.
+~ Hãy tự đọc khoảng 20 văn bản rồi so ý kiến của mình với điểm số.
+- If you compare two groups, report the means with a standard error, or use a permutation test.
+~ Nếu so sánh hai nhóm, hãy báo cáo trung bình kèm sai số chuẩn, hoặc dùng permutation test.
+>h Learning the scores from data ~ Học điểm số từ dữ liệu
+- If you have texts with labels, a classifier such as naive Bayes can learn the scores itself. For example, it learns that “cold” is negative for coffee but positive for beer.
+~ Nếu có các văn bản đã gắn nhãn, một bộ phân loại như naive Bayes có thể tự học điểm số. Chẳng hạn nó học được rằng “cold” là tiêu cực với cà phê nhưng tích cực với bia.
+>trap A score of 0 can mean two things. Either the text is neutral, or none of its words are in the lexicon. So also count how many words were found.
+~ Điểm 0 có thể có hai nghĩa: văn bản trung tính, hoặc không có từ nào nằm trong lexicon. Vì vậy hãy đếm thêm có bao nhiêu từ được tìm thấy.
 @fig tables {o:{t:v=>{const n=v.n>.5;return[{title:'lexicon scores',head:['review','simple','negation'],rows:[['great latte','+2','+2'],['not good','+1','-1'],['cold and awful','-3','-3'],['not awful at all','-2','+2']],hl:(i,j)=>j===(n?2:1)?((i===1||i===3)?(n?'g':'o'):'b'):null}]}},v:{n:0},ctl:[['n','method',0,1,1,['simple','with negation']]],eq:v=>v.n>.5?R`\gd{\text{all four signs are right}}`:R`\og{\text{two of four signs are wrong}}`}
 
 ## p4-prac | Practice | Luyện tập
-?? Which pattern matches a date like `2027-01-14`, and nothing shorter?
-~ Mẫu nào khớp với ngày dạng `2027-01-14` và không khớp chuỗi ngắn hơn?
+?? Which pattern matches a date like `2027-01-14`, but not a shorter string?
+~ Mẫu nào khớp với ngày dạng `2027-01-14` nhưng không khớp với chuỗi ngắn hơn?
 - `\d+-\d+`
 + `\d{4}-\d{2}-\d{2}`
 - `\d*-\d*-\d*`
 - `[0-9]{4}.[0-9]{2}`
-! The first one stops after `2027-01`. The third also accepts `--`, because `*` allows zero digits. The last one has only two groups, and its dot is any character.
-~ Mẫu đầu dừng ở `2027-01`. Mẫu thứ ba chấp nhận cả `--`, vì `*` cho phép không có chữ số nào. Mẫu cuối chỉ có hai nhóm, và dấu chấm là ký tự bất kỳ.
+! The first pattern stops after `2027-01`. The third one also accepts `--`, because `*` allows no digits at all. The last one only has two groups of digits, and its dot stands for any character.
+~ Mẫu đầu tiên dừng ở `2027-01`. Mẫu thứ ba chấp nhận cả `--`, vì `*` cho phép không có chữ số nào. Mẫu cuối chỉ có hai nhóm chữ số, và dấu chấm trong đó là ký tự bất kỳ.
 ?? “coffee” appears 18 times in 600 words of store A, and 27 times in 1,500 words of store B. Give both rates per 100 words.
 ~ “coffee” xuất hiện 18 lần trong 600 từ của quán A, và 27 lần trong 1,500 từ của quán B. Tính tỉ lệ trên 100 từ.
 = A | 3 | 18/600*100
 = B | 1.8 | 27/1500*100
-! B has more mentions, but A talks about coffee more often. Different text lengths make raw counts useless.
-~ B nhắc nhiều lần hơn, nhưng A nói về cà phê thường xuyên hơn. Độ dài khác nhau làm số đếm thô vô dụng.
+! B mentions coffee more often in total, but A mentions it more often per 100 words. If texts have different lengths, you can't compare the raw counts.
+~ Tính tổng thì B nhắc tới cà phê nhiều hơn, nhưng tính trên 100 từ thì A nhắc nhiều hơn. Khi các văn bản dài ngắn khác nhau, không thể so sánh số đếm thô.
 ?? How many matches does `re.findall(r"\b\w{4}\b", "This café sells iced tea, 2027!")` give?
 ~ `re.findall(r"\b\w{4}\b", "This café sells iced tea, 2027!")` cho bao nhiêu kết quả?
 = matches ~ số kết quả | 4 | len(__import__('re').findall(r"\b\w{4}\b","This café sells iced tea, 2027!"))
-! Whole words with exactly 4 characters: This, café, iced, 2027. Digits are word characters too, and Python counts é as a letter.
-~ Các từ nguyên vẹn có đúng 4 ký tự: This, café, iced, 2027. Chữ số cũng là ký tự từ, và Python coi é là chữ cái.
+! The pattern finds whole words with exactly 4 characters: This, café, iced and 2027. Digits also match `\w`, and Python treats é as a letter.
+~ Mẫu này tìm các từ có đúng 4 ký tự: This, café, iced và 2027. Chữ số cũng khớp với `\w`, và Python coi é là một chữ cái.
 
 ## p5-prac | Practice | Luyện tập
-?? For 9, 11, 12, 13, 14, 15, 16, 20, 90 find the quartiles (position $p(n-1)$, counted from 0) and the upper fence.
-~ Với 9, 11, 12, 13, 14, 15, 16, 20, 90, tìm các tứ phân vị (vị trí $p(n-1)$, đếm từ 0) và hàng rào trên.
+?? Find the quartiles (position $p(n-1)$, counted from 0) and the upper fence for 9, 11, 12, 13, 14, 15, 16, 20, 90.
+~ Tìm các tứ phân vị (vị trí $p(n-1)$, đếm từ 0) và giới hạn trên (upper fence) của 9, 11, 12, 13, 14, 15, 16, 20, 90.
 = $Q_1=$ | 12 | float(np.quantile([9,11,12,13,14,15,16,20,90],.25))
 = $Q_3=$ | 16 | float(np.quantile([9,11,12,13,14,15,16,20,90],.75))
-= upper fence ~ hàng rào trên | 22 | 16+1.5*4
-! $n=9$: positions $0.25\cdot8=2$ and $0.75\cdot8=6$, so 12 and 16. The fence is $16+1.5\cdot4=22$. Only 90 is outside.
-~ $n=9$: vị trí $0.25\cdot8=2$ và $0.75\cdot8=6$, nên là 12 và 16. Hàng rào là $16+1.5\cdot4=22$. Chỉ có 90 nằm ngoài.
+= upper fence ~ giới hạn trên | 22 | 16+1.5*4
+! Since $n=9$, the positions are $0.25\cdot8=2$ and $0.75\cdot8=6$, which gives 12 and 16. The upper fence is $16+1.5\cdot4=22$, so only 90 is an outlier.
+~ Vì $n=9$ nên các vị trí là $0.25\cdot8=2$ và $0.75\cdot8=6$, cho 12 và 16. Giới hạn trên là $16+1.5\cdot4=22$, nên chỉ có 90 là outlier.
 ?? The same nine values have mean 22.2 and sd 25.6. What is the z-score of 90, and does the rule $|z|>3$ find it?
 ~ Chín giá trị đó có trung bình 22.2 và độ lệch chuẩn 25.6. z-score của 90 là bao nhiêu, và quy tắc $|z|>3$ có phát hiện nó không?
 = $z=$ | 2.65 | (90-np.mean([9,11,12,13,14,15,16,20,90]))/np.std([9,11,12,13,14,15,16,20,90],ddof=1) | .02
-! $z=2.65$: not found. The 90 blew up the sd that is used to judge it. This is **masking**. The fence rule works, because quartiles ignore the size of the 90.
-~ $z=2.65$: không phát hiện được. Số 90 đã thổi phồng chính độ lệch chuẩn dùng để đánh giá nó. Đó là **masking**. Quy tắc hàng rào vẫn hoạt động vì tứ phân vị không quan tâm 90 lớn cỡ nào.
-?? A column has values 10, 14, 18 and two missing ones. You fill both with the mean. What are the sample variances before and after?
-~ Một cột có 10, 14, 18 và hai giá trị thiếu. Bạn điền cả hai bằng trung bình. Phương sai mẫu trước và sau là bao nhiêu?
+! Since $z=2.65$ is below 3, the rule doesn't find it. The value 90 makes the sd so large that its own z-score looks normal, which is called **masking**. The rule with the fences does find it, because the quartiles don't depend on how large the 90 is.
+~ Vì $z=2.65$ nhỏ hơn 3 nên quy tắc này không phát hiện được. Chính số 90 làm độ lệch chuẩn lớn tới mức z-score của nó trông bình thường, hiện tượng này gọi là **masking**. Quy tắc dùng IQR thì phát hiện được, vì tứ phân vị không phụ thuộc vào việc 90 lớn cỡ nào.
+?? A column has the values 10, 14, 18 and two missing values. You fill in the mean for both of them. What is the sample variance before and after?
+~ Một cột có các giá trị 10, 14, 18 và hai giá trị bị thiếu. Bạn điền trung bình vào cả hai. Phương sai mẫu trước và sau là bao nhiêu?
 = before ~ trước | 16 | float(np.var([10,14,18],ddof=1))
 = after ~ sau | 8 | float(np.var([10,14,18,14,14],ddof=1))
-! The sum of squares stays $16+0+16=32$, but it's divided by 4 instead of 2. The filled column looks half as variable.
-~ Tổng bình phương vẫn là $16+0+16=32$, nhưng chia cho 4 thay vì 2. Cột đã điền trông chỉ biến động bằng một nửa.
+! The sum of squares is still $16+0+16=32$, but now it's divided by 4 instead of 2. So the variance is only half as large, although you haven't learned anything new.
+~ Tổng bình phương vẫn là $16+0+16=32$, nhưng giờ chia cho 4 thay vì 2. Vì vậy phương sai chỉ còn một nửa, dù ta không hề có thêm thông tin gì.
 
 ## p6-prac | Practice | Luyện tập
-?? Two stands sold: A 10, 20 and B 30, 30, 60. For the **last** row of B, what do `transform("mean")` and the difference to the group mean give?
-~ Hai quầy bán: A 10, 20 và B 30, 30, 60. Với dòng **cuối** của B, `transform("mean")` và chênh lệch so với trung bình nhóm là bao nhiêu?
+?? Two stands sold these numbers of cups: A 10, 20 and B 30, 30, 60. What do `transform("mean")` and the difference from the group mean give for the **last** row of B?
+~ Hai quầy bán được số ly như sau: A 10, 20 và B 30, 30, 60. Với dòng **cuối** của B, `transform("mean")` và chênh lệch so với trung bình nhóm là bao nhiêu?
 = `transform("mean")` | 40 | (30+30+60)/3
 = difference ~ chênh lệch | 20 | 60-40
-! `transform` writes the group mean 40 into every row of B, so the last row gets $60-40=20$. `agg` would give only two rows, and the subtraction wouldn't fit.
-~ `transform` ghi trung bình nhóm 40 vào mọi dòng của B, nên dòng cuối là $60-40=20$. `agg` chỉ cho hai dòng, phép trừ sẽ không khớp.
+! `transform` writes the group mean 40 into every row of B, so the last row gives $60-40=20$. `agg` would return only two rows, one for each stand, so you couldn't subtract them from the five original rows.
+~ `transform` ghi trung bình nhóm 40 vào mọi dòng của B, nên dòng cuối cho $60-40=20$. `agg` chỉ trả về hai dòng, mỗi quầy một dòng, nên không thể trừ khỏi năm dòng ban đầu.
 ?? `orders` has the customer keys a, a, b, c. `people` has a, b, b, d. How many rows do an inner and a left join (orders on the left) have?
 ~ `orders` có các khóa khách a, a, b, c. `people` có a, b, b, d. Inner join và left join (orders bên trái) có bao nhiêu dòng?
 = inner | 4 | 2*1+1*2
 = left | 5 | 2*1+1*2+1
-! Key a: $2\cdot1=2$ rows, key b: $1\cdot2=2$ rows. Inner: 4. Left also keeps c with `NaN`: 5. The person d appears in neither.
-~ Khóa a: $2\cdot1=2$ dòng, khóa b: $1\cdot2=2$ dòng. Inner: 4. Left giữ thêm c với `NaN`: 5. Người d không xuất hiện trong cả hai.
+! Key a gives $2\cdot1=2$ rows and key b gives $1\cdot2=2$ rows, so the inner join has 4 rows. The left join also keeps the order of customer c, with `NaN`, so it has 5. The person d isn't in either of them.
+~ Khóa a cho $2\cdot1=2$ dòng, khóa b cho $1\cdot2=2$ dòng, nên inner join có 4 dòng. Left join giữ thêm đơn hàng của khách c, với `NaN`, nên có 5 dòng. Người d không có trong cả hai.
 ?? Of 40 rainy days 10 were busy, of 60 dry days 30 were busy. “Of all busy days, how many percent were rainy?”
 ~ Trong 40 ngày mưa có 10 ngày đông khách, trong 60 ngày khô có 30 ngày đông. “Trong mọi ngày đông khách, bao nhiêu phần trăm là ngày mưa?”
 = percent ~ phần trăm | 25 | 10/40*100
-! “Of all busy days” names the denominator: $10+30=40$ busy days, so $10/40=25\%$. This needs `normalize="columns"` in a crosstab with rain in the rows.
-~ “Trong mọi ngày đông khách” cho biết mẫu số: $10+30=40$ ngày đông, nên $10/40=25\%$. Trong crosstab với mưa ở dòng, cần `normalize="columns"`.
+! “Of all busy days” tells you the denominator. There were $10+30=40$ busy days, so the answer is $10/40=25\%$. In a crosstab with rain in the rows, you would use `normalize="columns"`.
+~ “Trong mọi ngày đông khách” cho biết mẫu số. Có $10+30=40$ ngày đông khách, nên đáp số là $10/40=25\%$. Trong crosstab có mưa theo dòng, bạn sẽ dùng `normalize="columns"`.
 
-## st-dist | Correlation compares columns, distance compares rows | Tương quan so các cột, khoảng cách so các dòng
-Which two customers are alike? You need a number for how far apart two **rows** are.
-~ Hai khách nào giống nhau? Bạn cần một con số cho biết hai **dòng** cách nhau bao xa.
-| Name | Formula | Picture |
-| **Euclid** | $\sqrt{\sum(a_j-b_j)^2}$ | straight line |
-| **Manhattan** | $\sum\lvert a_j-b_j\rvert$ | along city streets |
-| **cosine similarity** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | the angle only |
-~| Tên | Công thức | Hình dung |
-~|  |  | đường thẳng |
-~|  |  | đi theo phố |
-~|  |  | chỉ nhìn góc |
->h Worked example: $\mathbf a=(1,2)$, $\mathbf b=(4,6)$ ~ Ví dụ tính tay: $\mathbf a=(1,2)$, $\mathbf b=(4,6)$
-- Euclid: $\sqrt{3^2+4^2}=5$
-~ Euclid: $\sqrt{3^2+4^2}=5$
-- Manhattan: $3+4=7$
-~ Manhattan: $3+4=7$
-- cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
-~ cosine: $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$
-- Far apart, but pointing almost the same way.
-~ Cách xa nhau, nhưng gần như cùng hướng.
->h Which one? ~ Chọn cái nào?
-| You want | Take |
-| large differences to count a lot | Euclid |
-| one odd column to matter less | Manhattan |
-| only the mix to count, not the length (texts, tastes) | cosine |
-~| Bạn muốn | Chọn |
-~| chênh lệch lớn được tính nặng |  |
-~| một cột lạ bớt ảnh hưởng |  |
-~| chỉ tính tỉ lệ pha trộn, không tính độ dài (văn bản, khẩu vị) |  |
-- Similarity runs the other way: cosine 1 is “same direction”. As a distance take $1-\cos$.
-~ Độ giống thì ngược lại: cosine 1 là “cùng hướng”. Muốn thành khoảng cách thì lấy $1-\cos$.
->v What must every distance obey? ~ Khoảng cách nào cũng phải thỏa gì?
-- Never negative, 0 only for equal points, same both ways, and a detour is never shorter: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
-~ Không âm, bằng 0 chỉ khi trùng nhau, hai chiều như nhau, và đi vòng không bao giờ ngắn hơn: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
->trap Scale first, $z=\frac{x-\bar x}s$. With income in dollars and age in years, the distance is only the income.
-~ Chuẩn hóa trước, $z=\frac{x-\bar x}s$. Thu nhập tính bằng đô còn tuổi tính bằng năm thì khoảng cách chỉ là thu nhập.
+## st-dist | Distances between observations | Khoảng cách giữa các quan sát
+If you want to know which two customers are similar, you need a number that describes how far apart two **rows** of the table are. A correlation, in contrast, compares two columns.
+~ Muốn biết hai khách hàng nào giống nhau, ta cần một con số cho biết hai **dòng** của bảng cách nhau bao xa. Còn hệ số tương quan thì so sánh hai cột.
+| Name | Formula | What it measures |
+| **Euclidean distance** | $\sqrt{\sum(a_j-b_j)^2}$ | the length of the straight line |
+| **Manhattan distance** | $\sum\lvert a_j-b_j\rvert$ | the way along streets in a grid |
+| **cosine similarity** | $\dfrac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$ | only the angle between the vectors |
+~| Tên | Công thức | Đo cái gì |
+~|  |  | độ dài đường thẳng nối hai điểm |
+~|  |  | quãng đường nếu chỉ đi theo các con phố vuông góc |
+~|  |  | chỉ góc giữa hai vector |
+>h Worked example: $\mathbf a=(1,2)$ and $\mathbf b=(4,6)$ ~ Ví dụ tính tay: $\mathbf a=(1,2)$ và $\mathbf b=(4,6)$
+- The Euclidean distance is $\sqrt{3^2+4^2}=5$.
+~ Khoảng cách Euclid là $\sqrt{3^2+4^2}=5$.
+- The Manhattan distance is $3+4=7$.
+~ Khoảng cách Manhattan là $3+4=7$.
+- The cosine similarity is $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$.
+~ Cosine similarity là $\dfrac{4+12}{\sqrt5\cdot\sqrt{52}}=0.99$.
+- So the two points are quite far apart, but the vectors point in almost the same direction.
+~ Vậy hai điểm cách nhau khá xa, nhưng hai vector gần như cùng hướng.
+>h Which one should you use? ~ Nên dùng loại nào?
+| If you want | use |
+| large differences to have a strong influence | Euclidean distance |
+| a single unusual column to have less influence | Manhattan distance |
+| to compare only the proportions, not the size (for texts or preferences) | cosine similarity |
+~| Nếu muốn | thì dùng |
+~| chênh lệch lớn có ảnh hưởng mạnh | khoảng cách Euclid |
+~| một cột bất thường ít ảnh hưởng hơn | khoảng cách Manhattan |
+~| chỉ so tỉ lệ, không xét độ lớn (văn bản, sở thích) |  |
+- For the cosine, a **large** value means that the rows are similar, and 1 means the same direction. If you need a distance, use $1-\cos$.
+~ Với cosine, giá trị **lớn** nghĩa là hai dòng giống nhau, và 1 nghĩa là cùng hướng. Nếu cần một khoảng cách thì dùng $1-\cos$.
+>v Which properties does every distance have? ~ Mọi khoảng cách đều có những tính chất nào?
+- A distance is never negative, it's 0 only if the two points are equal, and it's the same in both directions. Also, a detour is never shorter: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
+~ Khoảng cách không bao giờ âm, chỉ bằng 0 khi hai điểm trùng nhau, và đo theo chiều nào cũng như nhau. Ngoài ra, đi vòng không bao giờ ngắn hơn: $d(\mathbf a,\mathbf c)\le d(\mathbf a,\mathbf b)+d(\mathbf b,\mathbf c)$.
+>trap Standardize the columns first with $z=\frac{x-\bar x}s$. If income is in dollars and age is in years, the distance depends almost only on the income, because its numbers are much larger.
+~ Hãy chuẩn hóa các cột trước bằng $z=\frac{x-\bar x}s$. Nếu thu nhập tính bằng đô còn tuổi tính bằng năm thì khoảng cách gần như chỉ phụ thuộc vào thu nhập, vì con số của nó lớn hơn nhiều.
 @fig dist
 @ok (()=>{const c=dot(v.a,v.b)/(len(v.a)*len(v.b)||1);return c>.99&&len(sub(v.a,v.b))>2.4})() ;; {a:[4,2],b:[1.5,.75]}
->g Put the points far apart (more than 2.4) but with cosine 1.
-~ Đặt hai điểm cách xa nhau (hơn 2.4) nhưng cosin bằng 1.
->w Both must lie on one ray from the origin. Two texts with the same words, one twice as long, are the same for the cosine and far apart for Euclid.
-~ Cả hai phải nằm trên cùng một tia từ gốc. Hai văn bản cùng từ ngữ, một bài dài gấp đôi, là giống nhau theo cosin nhưng xa nhau theo Euclid.
+>g Move the points so that they're far apart (more than 2.4) but the cosine is still 1.
+~ Đặt hai điểm cách xa nhau (hơn 2.4) nhưng cosine vẫn bằng 1.
+>w Both points have to be on the same line from the origin and on the same side. An example are two texts with the same words, one of which is twice as long. The cosine treats them as equal, but the Euclidean distance between them is large.
+~ Hai điểm phải nằm trên cùng một tia xuất phát từ gốc tọa độ. Ví dụ là hai văn bản dùng cùng những từ, nhưng một bài dài gấp đôi. Cosine coi chúng như nhau, còn khoảng cách Euclid giữa chúng thì lớn.
 
 ## p7-prac | Practice | Luyện tập
-?? Compute covariance and correlation for $x=1,2,3,4$ and $y=2,1,4,5$.
-~ Tính hiệp phương sai và tương quan cho $x=1,2,3,4$ và $y=2,1,4,5$.
-= covariance ~ hiệp phương sai | 2 | float(np.cov([1,2,3,4],[2,1,4,5])[0,1])
+?? Calculate the covariance and the correlation of $x=1,2,3,4$ and $y=2,1,4,5$.
+~ Tính covariance và hệ số tương quan của $x=1,2,3,4$ và $y=2,1,4,5$.
+= covariance ~ covariance | 2 | float(np.cov([1,2,3,4],[2,1,4,5])[0,1])
 = $r=$ | 0.849 | float(np.corrcoef([1,2,3,4],[2,1,4,5])[0,1])
-! Deviations $(-1.5,-.5,.5,1.5)$ and $(-1,-2,1,2)$. Products: $1.5+1+0.5+3=6$, so cov $=6/3=2$. $S_{xx}=5$, $S_{yy}=10$: $r=6/\sqrt{50}=0.849$.
-~ Độ lệch $(-1.5,-.5,.5,1.5)$ và $(-1,-2,1,2)$. Tích: $1.5+1+0.5+3=6$, nên cov $=6/3=2$. $S_{xx}=5$, $S_{yy}=10$: $r=6/\sqrt{50}=0.849$.
+! The deviations are $(-1.5,-.5,.5,1.5)$ and $(-1,-2,1,2)$. Their products add up to $1.5+1+0.5+3=6$, so the covariance is $6/3=2$. With $S_{xx}=5$ and $S_{yy}=10$, we get $r=6/\sqrt{50}=0.849$.
+~ Các độ lệch là $(-1.5,-.5,.5,1.5)$ và $(-1,-2,1,2)$. Tổng các tích là $1.5+1+0.5+3=6$, nên covariance là $6/3=2$. Với $S_{xx}=5$ và $S_{yy}=10$, ta có $r=6/\sqrt{50}=0.849$.
 ?? Do two steps of gradient descent for $J(\theta)=\theta^2-4\theta+7$ from $\theta=6$ with $\alpha=0.25$.
 ~ Làm hai bước gradient descent cho $J(\theta)=\theta^2-4\theta+7$ từ $\theta=6$ với $\alpha=0.25$.
 = $\theta_1=$ | 4 | 6-.25*(2*6-4)
 = $\theta_2=$ | 3 | 4-.25*(2*4-4)
-! $J'=2\theta-4$. $6-0.25\cdot8=4$, then $4-0.25\cdot4=3$. The distance to the minimum at 2 halves in every step, because $1-2\alpha=0.5$.
-~ $J'=2\theta-4$. $6-0.25\cdot8=4$, rồi $4-0.25\cdot4=3$. Khoảng cách tới cực tiểu tại 2 giảm một nửa mỗi bước, vì $1-2\alpha=0.5$.
+! The derivative is $J'=2\theta-4$. The first step gives $6-0.25\cdot8=4$ and the second one $4-0.25\cdot4=3$. The minimum is at 2, and the distance to it is halved in every step, because $1-2\alpha=0.5$.
+~ Đạo hàm là $J'=2\theta-4$. Bước thứ nhất cho $6-0.25\cdot8=4$, bước thứ hai cho $4-0.25\cdot4=3$. Cực tiểu nằm ở 2, và khoảng cách tới đó giảm một nửa sau mỗi bước, vì $1-2\alpha=0.5$.
 ?? Customer A: age 30, income 50,000. B: age 60, income 50,500. C: age 31, income 52,000. The sds are 10 years and 5,000 dollars. Who is nearer to A after standardizing, and how far?
 ~ Khách A: 30 tuổi, thu nhập 50,000. B: 60 tuổi, 50,500. C: 31 tuổi, 52,000. Độ lệch chuẩn là 10 năm và 5,000 đô. Sau khi chuẩn hóa, ai gần A hơn và cách bao xa?
 = distance A–B ~ khoảng cách A–B | 3.002 | sqrt(3**2+.1**2)
 = distance A–C ~ khoảng cách A–C | 0.412 | sqrt(.1**2+.4**2)
-! In raw units B looks nearer (about 501 against 2000). In sds: B is $(3,0.1)$ away, C only $(0.1,0.4)$. C is the similar customer.
-~ Theo đơn vị gốc thì B trông gần hơn (khoảng 501 so với 2000). Theo độ lệch chuẩn: B cách $(3,0.1)$, C chỉ $(0.1,0.4)$. C mới là khách giống A.
+! In the original units, B seems to be closer (about 501 compared with 2000). After standardizing, B differs from A by $(3,0.1)$ and C only by $(0.1,0.4)$. So C is the customer who is more similar to A.
+~ Theo đơn vị gốc thì B có vẻ gần A hơn (khoảng 501 so với 2000). Sau khi chuẩn hóa, B lệch với A $(3,0.1)$, còn C chỉ lệch $(0.1,0.4)$. Vậy C mới là khách hàng giống A hơn.
 
 ## p8-prac | Practice | Luyện tập
 ?? For the five coffee days $b_1=0.435$ and its standard error is $0.160$, with 3 df and $t^*=3.18$. Give $t$ and the upper end of the 95% interval.
 ~ Với năm ngày bán cà phê, $b_1=0.435$ và sai số chuẩn $0.160$, 3 df và $t^*=3.18$. Tính $t$ và đầu trên của khoảng tin cậy 95%.
 = $t=$ | 2.72 | .435/.160 | .02
 = upper end ~ đầu trên | 0.944 | .435+3.18*.160
-! $t=2.72<3.18$, and the interval $(-0.07,\ 0.94)$ contains 0. With 5 days the effect of temperature isn't proved, although $r=0.84$ looks strong.
-~ $t=2.72<3.18$, và khoảng $(-0.07,\ 0.94)$ chứa 0. Với 5 ngày, ảnh hưởng của nhiệt độ chưa được chứng minh, dù $r=0.84$ trông rất mạnh.
+! Since $t=2.72<3.18$, the interval $(-0.07,\ 0.94)$ contains 0. So with only 5 days, the effect of the temperature isn't significant, even though $r=0.84$ is high.
+~ Vì $t=2.72<3.18$ nên khoảng $(-0.07,\ 0.94)$ có chứa 0. Như vậy chỉ với 5 ngày, ảnh hưởng của nhiệt độ chưa có ý nghĩa thống kê, dù $r=0.84$ khá cao.
 ?? A logistic model has $\ln\frac p{1-p}=-3+0.5x$. Find $p$ at $x=8$, and the factor on the odds for 2 more units of $x$.
 ~ Mô hình logistic có $\ln\frac p{1-p}=-3+0.5x$. Tìm $p$ tại $x=8$, và hệ số nhân của odds khi $x$ tăng 2 đơn vị.
 = $p=$ | 0.731 | 1/(1+exp(-1))
 = odds factor ~ hệ số nhân odds | 2.718 | exp(1)
-! $z=-3+4=1$, $p=1/(1+e^{-1})=0.731$. Two units multiply the odds by $e^{0.5\cdot2}=e$.
-~ $z=-3+4=1$, $p=1/(1+e^{-1})=0.731$. Hai đơn vị nhân odds với $e^{0.5\cdot2}=e$.
-?? A spam filter: $TP=40$, $FN=10$, $FP=20$, $TN=930$. Give accuracy, recall and precision.
-~ Bộ lọc spam: $TP=40$, $FN=10$, $FP=20$, $TN=930$. Tính accuracy, recall và precision.
+! At $x=8$ we have $z=-3+4=1$, so $p=1/(1+e^{-1})=0.731$. Two more units of $x$ multiply the odds by $e^{0.5\cdot2}=e$.
+~ Tại $x=8$ ta có $z=-3+4=1$, nên $p=1/(1+e^{-1})=0.731$. Khi $x$ tăng thêm 2 đơn vị, odds được nhân với $e^{0.5\cdot2}=e$.
+?? A spam filter has $TP=40$, $FN=10$, $FP=20$ and $TN=930$. Find the accuracy, the recall and the precision.
+~ Một bộ lọc spam có $TP=40$, $FN=10$, $FP=20$ và $TN=930$. Tính accuracy, recall và precision.
 = accuracy | 0.97 | 970/1000
 = recall | 0.8 | 40/50
 = precision | 0.667 | 40/60
-! Accuracy 97% sounds great, but “never spam” already has 95%. Recall and precision tell more: one spam mail in five gets through, and every third alarm is a good mail.
-~ Accuracy 97% nghe rất tốt, nhưng “không bao giờ là spam” đã được 95%. Recall và precision nói nhiều hơn: cứ năm thư spam thì lọt một, và cứ ba lần báo thì một lần là thư tốt.
+! An accuracy of 97% sounds very good, but a filter that never reports spam would already have 95%. The recall shows that one in five spam mails isn't detected, and the precision shows that one in three mails marked as spam is actually a normal mail.
+~ Accuracy 97% nghe rất tốt, nhưng một bộ lọc không bao giờ báo spam cũng đã đạt 95%. Recall cho biết cứ năm thư spam thì có một thư không bị phát hiện, còn precision cho biết cứ ba thư bị đánh dấu spam thì có một thư bình thường.
 
 ## p9-prac | Practice | Luyện tập
 ?? Two standardized columns have correlation 0.6. Which share of the variance does the first component explain? What is the score on PC1 of the row $(2,1)$?
 ~ Hai cột đã chuẩn hóa có tương quan 0.6. Thành phần thứ nhất giải thích bao nhiêu phần phương sai? Score trên PC1 của dòng $(2,1)$ là bao nhiêu?
 = share ~ tỉ lệ | 0.8 | 1.6/2
 = score | 2.121 | 3/sqrt(2)
-! $\lambda=1\pm0.6$, so the share is $1.6/2=0.8$. PC1 is $\frac1{\sqrt2}(1,1)$, and the score is the dot product $\frac{2+1}{\sqrt2}=2.12$.
-~ $\lambda=1\pm0.6$, nên tỉ lệ là $1.6/2=0.8$. PC1 là $\frac1{\sqrt2}(1,1)$, và score là tích vô hướng $\frac{2+1}{\sqrt2}=2.12$.
-?? One-dimensional KMeans with the points 1, 2, 6, 9 and the starting centers 1 and 2. Do two full rounds. Where are the centers?
-~ KMeans một chiều với các điểm 1, 2, 6, 9 và tâm ban đầu 1 và 2. Làm hai vòng đầy đủ. Các tâm ở đâu?
+! The eigenvalues are $\lambda=1\pm0.6$, so the proportion is $1.6/2=0.8$. PC1 is $\frac1{\sqrt2}(1,1)$, and the score is the dot product $\frac{2+1}{\sqrt2}=2.12$.
+~ Các trị riêng là $\lambda=1\pm0.6$, nên tỉ lệ là $1.6/2=0.8$. PC1 là $\frac1{\sqrt2}(1,1)$, và score là dot product $\frac{2+1}{\sqrt2}=2.12$.
+?? Use KMeans on the one-dimensional points 1, 2, 6, 9 with the starting centers 1 and 2. Where are the centers after two complete rounds?
+~ Dùng KMeans cho các điểm một chiều 1, 2, 6, 9 với tâm ban đầu là 1 và 2. Sau hai vòng đầy đủ, các tâm nằm ở đâu?
 = smaller center ~ tâm nhỏ | 1.5 | 1.5
 = larger center ~ tâm lớn | 7.5 | 7.5
-! Round 1: $\{1\}$ and $\{2,6,9\}$, centers 1 and $5.67$. Round 2: the point 2 is now nearer to 1 (distance 1 against 3.67), so $\{1,2\}$ and $\{6,9\}$: centers 1.5 and 7.5. After that nothing changes.
-~ Vòng 1: $\{1\}$ và $\{2,6,9\}$, tâm 1 và $5.67$. Vòng 2: điểm 2 giờ gần 1 hơn (cách 1 so với 3.67), nên $\{1,2\}$ và $\{6,9\}$: tâm 1.5 và 7.5. Sau đó không đổi nữa.
-?? A point has mean distance 2 to its own group and 5 to the next group. Another one has 4 and 3. Give both silhouettes.
-~ Một điểm có khoảng cách trung bình 2 tới nhóm mình và 5 tới nhóm kế bên. Điểm khác có 4 và 3. Tính silhouette của cả hai.
+! In round 1 the clusters are $\{1\}$ and $\{2,6,9\}$, so the centers are 1 and $5.67$. In round 2 the point 2 is closer to 1 (distance 1 compared with 3.67). The clusters are then $\{1,2\}$ and $\{6,9\}$ with the centers 1.5 and 7.5, and after that nothing changes.
+~ Ở vòng 1, các cụm là $\{1\}$ và $\{2,6,9\}$, nên các tâm là 1 và $5.67$. Ở vòng 2, điểm 2 gần tâm 1 hơn (khoảng cách 1 so với 3.67). Khi đó các cụm là $\{1,2\}$ và $\{6,9\}$ với tâm 1.5 và 7.5, và sau đó không còn gì thay đổi.
+?? A point has a mean distance of 2 to the points of its own cluster and 5 to those of the next cluster. For a second point the distances are 4 and 3. Find both silhouette values.
+~ Một điểm có khoảng cách trung bình 2 tới các điểm trong cụm của nó và 5 tới các điểm của cụm gần nhất kế bên. Với điểm thứ hai, hai khoảng cách là 4 và 3. Tính silhouette của cả hai.
 = first ~ điểm một | 0.6 | (5-2)/5
 = second ~ điểm hai | -0.25 | (3-4)/4
-! $(5-2)/5=0.6$: at home. $(3-4)/4=-0.25$: it would fit better into the other group.
-~ $(5-2)/5=0.6$: đúng nhóm. $(3-4)/4=-0.25$: hợp với nhóm kia hơn.
+! For the first point, $(5-2)/5=0.6$, so it fits well into its cluster. For the second one, $(3-4)/4=-0.25$, so it would fit better into the other cluster.
+~ Với điểm thứ nhất, $(5-2)/5=0.6$, nên nó hợp với cụm của mình. Với điểm thứ hai, $(3-4)/4=-0.25$, nên nó hợp với cụm kia hơn.
 
-## ts-trend | A series is trend plus season plus rest | Chuỗi thời gian là xu hướng cộng mùa vụ cộng phần còn lại
-Daily sales go up and down for several reasons at once. Take them apart.
-~ Doanh số mỗi ngày lên xuống vì nhiều lý do cùng lúc. Tách chúng ra.
+## ts-trend | Time series: trend, season and remainder | Chuỗi thời gian: trend, season và remainder
+Daily sales go up and down for several reasons at the same time. To understand them, you split the series into three parts.
+~ Doanh số hằng ngày lên xuống vì nhiều lý do cùng lúc. Để hiểu chúng, ta tách chuỗi thành ba phần.
 $$y_t=T_t+S_t+R_t$$
-| Part | Is | Example |
-| $T_t$ | **trend**, changes slowly | the business grows |
-| $S_t$ | **season**, repeats | every Friday is strong |
-| $R_t$ | **rest** | what neither explains |
-~| Phần | Là | Ví dụ |
-~|  | **xu hướng (trend)**, đổi chậm | việc kinh doanh đi lên |
-~|  | **mùa vụ (season)**, lặp lại | thứ Sáu nào cũng đông |
-~|  | **phần dư (rest)** | cái hai phần kia không giải thích |
->h How to split it ~ Cách tách
->f **moving average** over 7 days = trend ~ **trung bình trượt** 7 ngày = trend | subtract it ~ trừ nó đi | average the leftover per weekday = season ~ trung bình phần còn lại theo thứ = season
->h Worked example: a pattern of 3 days ~ Ví dụ tính tay: lặp lại mỗi 3 ngày
+| Part | What it is | Example |
+| $T_t$ | **trend**: slow changes over a long time | the business is growing |
+| $S_t$ | **season**: a pattern that repeats regularly | sales are high every Friday |
+| $R_t$ | **remainder**: what the other two parts don't explain | one unusually rainy day |
+~| Phần | Là gì | Ví dụ |
+~|  | **trend (xu hướng)**: thay đổi chậm trong thời gian dài | việc kinh doanh đang phát triển |
+~|  | **season (mùa vụ)**: mẫu lặp lại đều đặn | thứ Sáu nào cũng bán được nhiều |
+~|  | **remainder (phần còn lại)**: những gì hai phần kia không giải thích được | một ngày mưa bất thường |
+>h How to find the three parts ~ Cách tìm ba phần này
+>f the **moving average** over 7 days is the trend ~ **trung bình trượt (moving average)** 7 ngày là trend | subtract the trend from the series ~ lấy chuỗi trừ đi trend | the average of the result for each weekday is the season ~ trung bình của kết quả theo từng thứ trong tuần là season
+>h Worked example: a pattern that repeats every 3 days ~ Ví dụ tính tay: mẫu lặp lại sau mỗi 3 ngày
 | $y_t$ | 10 | 12 | 17 | 13 | 15 | 20 |
-| mean of 3 | | 13 | 14 | 15 | 16 | |
+| mean of 3 days | | 13 | 14 | 15 | 16 | |
 | leftover | | $-1$ | $+3$ | $-2$ | $-1$ | |
 ~|  | | | | | | |
 ~| trung bình 3 ngày | | | | | | |
-~| còn lại | | | | | | |
-- The trend grows by 1 a day. The season is $-2,-1,+3$, over and over.
-~ Trend tăng 1 mỗi ngày. Season là $-2,-1,+3$, cứ thế lặp lại.
->h In pandas ~ Trong pandas
+~| chuỗi trừ trend | | | | | | |
+- The trend increases by 1 every day. The season is $-2,-1,+3$, and this pattern repeats.
+~ Trend tăng thêm 1 mỗi ngày. Season là $-2,-1,+3$, và mẫu này cứ lặp lại.
+>h The same in pandas ~ Làm bằng pandas
 ```
 trend = ts.rolling(7, center=True).mean()
 rest = ts - trend
 day = rest.index.dayofweek
 season = rest.groupby(day).mean()
 ```
->h Why exactly 7 days? ~ Vì sao đúng 7 ngày?
-- Every window of 7 days has each weekday once, so the season cancels.
-~ Cửa sổ 7 ngày nào cũng có đủ mỗi thứ một lần, nên mùa vụ triệt tiêu.
-- With 5 days, sometimes the weekend is in and sometimes not. The “trend” would wobble.
-~ Với 5 ngày, lúc có cuối tuần lúc không. “Trend” sẽ lắc lư.
->h Swings grow with the level? ~ Mức càng cao dao động càng lớn?
-- Then the parts multiply: $y_t=T_t\cdot S_t\cdot R_t$. Take logs and it's a sum again.
-~ Vậy thì các phần nhân nhau: $y_t=T_t\cdot S_t\cdot R_t$. Lấy log là lại thành tổng.
->trap A centered window uses future days. That's fine for describing the past, but for a forecast it is leakage.
-~ Cửa sổ căn giữa dùng cả những ngày tương lai. Để mô tả quá khứ thì được, nhưng để dự báo thì là rò rỉ.
+>h Why do we average over exactly 7 days? ~ Vì sao lấy trung bình đúng 7 ngày?
+- Any 7 days in a row contain every weekday exactly once. So the effects of the weekdays cancel, and only the trend is left.
+~ 7 ngày liên tiếp bất kỳ luôn có đủ mỗi thứ trong tuần đúng một lần. Vì vậy ảnh hưởng của các ngày trong tuần triệt tiêu nhau, chỉ còn lại trend.
+- With 5 days, some averages include the weekend and others don't. Then the “trend” still goes up and down every week.
+~ Với 5 ngày, có trung bình bao gồm cuối tuần, có trung bình thì không. Khi đó “trend” vẫn lên xuống theo từng tuần.
+>h When the seasonal differences grow with the level ~ Khi dao động mùa vụ lớn dần theo mức chung
+- In this case the parts are multiplied: $y_t=T_t\cdot S_t\cdot R_t$. If you take logs, they become a sum again.
+~ Trường hợp này, các phần nhân với nhau: $y_t=T_t\cdot S_t\cdot R_t$. Lấy log thì chúng lại trở thành tổng.
+>trap A centered average also uses days in the future. That's fine if you want to describe the past, but in a forecast it would be data leakage.
+~ Trung bình căn giữa dùng cả những ngày trong tương lai. Nếu chỉ mô tả quá khứ thì được, nhưng trong dự báo thì đó là rò rỉ dữ liệu (data leakage).
 @fig ts
 @ok Math.round(v.w)===7 ;; {w:7}
->g Choose the window that makes the weekly pattern vanish.
-~ Chọn cửa sổ làm nhịp hằng tuần biến mất.
->w Exactly 7 (or 14, 21). With 5 or 9 a small wave remains, because some weekdays are counted more often than others.
-~ Đúng 7 (hoặc 14, 21). Với 5 hay 9 vẫn còn gợn sóng nhỏ, vì có thứ được đếm nhiều hơn thứ khác.
+>g Choose the number of days for which the weekly pattern disappears.
+~ Chọn số ngày sao cho mẫu lặp theo tuần biến mất.
+>w It has to be exactly 7, or a multiple such as 14 or 21. With 5 or 9 days a small wave is left, because some weekdays are counted more often than others.
+~ Phải là đúng 7, hoặc bội của 7 như 14, 21. Với 5 hoặc 9 ngày thì vẫn còn một gợn sóng nhỏ, vì có những thứ trong tuần được tính nhiều lần hơn.
 
-## ts-acf | Autocorrelation: does the series remember? | Tự tương quan: chuỗi có nhớ quá khứ không?
-Does the series remember? Compare it with itself, moved by $k$ days. $k$ is called the **lag**.
-~ Chuỗi có “nhớ” không? So nó với chính nó, dời đi $k$ ngày. $k$ gọi là **độ trễ (lag)**.
+## ts-acf | Autocorrelation | Tự tương quan (autocorrelation)
+Is today's value similar to the value of yesterday or of last week? To find out, you calculate the correlation of the series with itself, shifted by $k$ days. The number $k$ is called the **lag**.
+~ Giá trị hôm nay có giống giá trị hôm qua hay tuần trước không? Để biết điều đó, ta tính tương quan của chuỗi với chính nó sau khi dời đi $k$ ngày. Số $k$ gọi là **độ trễ (lag)**.
 $$r_k=\frac{\sum(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$$
-- A high bar at $k=7$: this Friday is like last Friday.
-~ Cột cao ở $k=7$: thứ Sáu này giống thứ Sáu trước.
-- Bars inside $\pm1.96/\sqrt n$ can be pure luck. Even then, 1 in 20 pokes out.
-~ Cột nằm trong $\pm1.96/\sqrt n$ có thể chỉ là may rủi. Mà ngay cả vậy, 20 cột cũng có 1 cột thò ra.
+- A high bar at $k=7$ means that each day is similar to the same weekday one week earlier.
+~ Cột cao ở $k=7$ nghĩa là mỗi ngày giống với cùng thứ đó của tuần trước.
+- Bars between $-1.96/\sqrt n$ and $1.96/\sqrt n$ could be due to chance. Even if there's no autocorrelation, about 1 in 20 bars lies outside these limits.
+~ Những cột nằm giữa $-1.96/\sqrt n$ và $1.96/\sqrt n$ có thể chỉ do ngẫu nhiên. Ngay cả khi không có tự tương quan, cứ khoảng 20 cột vẫn có 1 cột vượt ra ngoài giới hạn này.
 >h Worked example: 1, 3, 1, 3 ~ Ví dụ tính tay: 1, 3, 1, 3
-#. mean 2, distances $-1,1,-1,1$, squares add up to 4
-~ trung bình 2, khoảng cách $-1,1,-1,1$, tổng bình phương 4
-#. moved by 1: three products of $-1$, so $r_1=-\frac34$
-~ dời 1: ba tích bằng $-1$, nên $r_1=-\frac34$
-#. moved by 2: two products of $+1$, so $r_2=\frac24$
-~ dời 2: hai tích bằng $+1$, nên $r_2=\frac24$
-- It repeats every two days, and the numbers say so.
-~ Nó lặp lại mỗi hai ngày, và các con số nói đúng vậy.
->h Read the picture ~ Đọc hình
-| Bars | Means |
-| all near 0 | no memory (**white noise**), nothing left to predict |
-| shrink slowly | neighbors are alike, or a trend is still in |
-| peaks at 7, 14, 21 | weekly season |
-~| Các cột | Nghĩa là |
-~| đều gần 0 | không nhớ gì (**white noise**), hết cái để dự đoán |
-~| nhỏ dần từ từ | ngày kề nhau giống nhau, hoặc còn trend |
-~| nhô cao ở 7, 14, 21 | mùa vụ theo tuần |
->h So what? ~ Vậy thì sao?
-- Neighboring days aren't independent, so ordinary standard errors are too small.
-~ Các ngày kề nhau không độc lập, nên standard error thường bị quá nhỏ.
-- Beat “same as one week ago” (**seasonal naive**), and test on the **last** weeks. Never shuffle time.
-~ Phải thắng được “giống tuần trước” (**seasonal naive**), và kiểm tra trên các tuần **cuối**. Đừng bao giờ xáo thời gian.
->trap With a trend still in, every bar is high and the weekly peak drowns. Remove the trend first.
-~ Còn trend thì cột nào cũng cao và đỉnh theo tuần bị chìm mất. Hãy bỏ trend trước.
+#. The mean is 2 and the deviations are $-1,1,-1,1$. Their squares add up to 4.
+~ Trung bình là 2 và các độ lệch là $-1,1,-1,1$. Tổng bình phương của chúng là 4.
+#. If you shift the series by 1, you get three products of $-1$, so $r_1=-\frac34$.
+~ Khi dời chuỗi đi 1, ta có ba tích đều bằng $-1$, nên $r_1=-\frac34$.
+#. If you shift it by 2, you get two products of $+1$, so $r_2=\frac24$.
+~ Khi dời đi 2, ta có hai tích đều bằng $+1$, nên $r_2=\frac24$.
+- The value at lag 2 is positive, because the series repeats every two days.
+~ Giá trị ở độ trễ 2 là số dương, vì chuỗi lặp lại sau mỗi hai ngày.
+>h How to read the plot ~ Cách đọc biểu đồ
+| The bars | What it means |
+| are all close to 0 | the days have nothing to do with each other (**white noise**), so there's nothing left to predict |
+| get smaller slowly | neighboring days are similar, or there's still a trend in the series |
+| are high at 7, 14, 21 | there's a weekly season |
+~| Các cột | Ý nghĩa |
+~| đều gần 0 | các ngày không liên quan tới nhau (**white noise**), nên không còn gì để dự đoán |
+~| nhỏ dần một cách chậm rãi | các ngày kề nhau giống nhau, hoặc trong chuỗi vẫn còn trend |
+~| cao ở 7, 14, 21 | có mùa vụ theo tuần |
+>h Why is this important? ~ Vì sao điều này quan trọng?
+- Neighboring days aren't independent. If you ignore this, the standard errors you calculate are too small.
+~ Các ngày kề nhau không độc lập. Nếu bỏ qua điều này, sai số chuẩn tính ra sẽ quá nhỏ.
+- A good model should predict better than the value of one week ago (**seasonal naive** forecast). Test it on the **last** weeks of the data, and never shuffle a time series.
+~ Một mô hình tốt phải dự đoán chính xác hơn việc lấy luôn giá trị của tuần trước (dự báo **seasonal naive**). Hãy kiểm tra trên những tuần **cuối** của dữ liệu, và đừng bao giờ xáo trộn chuỗi thời gian.
+>trap If the series still has a trend, all bars are high and you can't see the weekly pattern. So remove the trend first.
+~ Nếu chuỗi vẫn còn trend thì mọi cột đều cao và không nhìn ra được mẫu theo tuần. Vì vậy hãy loại bỏ trend trước.
 @fig ts {o:{m:1},v:{k:1}}
 @ok Math.round(v.k)===7 ;; {k:7}
->g Which lag remembers best?
-~ Độ trễ nào nhớ tốt nhất?
->w Seven, and again 14 and 21. In between, weekdays are compared with weekends, so the bars turn negative.
-~ Bảy, rồi lại 14 và 21. Ở giữa thì ngày thường bị so với cuối tuần, nên cột chuyển sang âm.
+>g Which lag has the highest autocorrelation?
+~ Độ trễ nào có tự tương quan cao nhất?
+>w It's 7, followed by 14 and 21. For the lags in between, weekdays are compared with days of the weekend, so the bars are negative.
+~ Đó là 7, sau đó tới 14 và 21. Với các độ trễ ở giữa, ngày thường bị so với cuối tuần nên các cột mang giá trị âm.
 
-## sql-query | SQL: say what you want, in this order | SQL: nói điều bạn muốn, theo thứ tự này
-You describe the result you want. How to get it is the database's job.
-~ Bạn mô tả kết quả mình muốn. Lấy ra bằng cách nào là việc của cơ sở dữ liệu.
->h Worked example: which stands sell the most on dry days? ~ Ví dụ: quầy nào bán chạy nhất vào ngày khô?
+## sql-query | SQL queries | Truy vấn SQL
+In SQL you describe which result you want, and the database decides how to get it.
+~ Trong SQL, ta mô tả kết quả mình muốn, còn cơ sở dữ liệu sẽ quyết định cách lấy ra kết quả đó.
+>h Worked example: which stands sell the most on dry days? ~ Ví dụ: quầy nào bán được nhiều nhất vào ngày khô?
 ```
 SELECT stand, COUNT(*) AS n,
        AVG(cups) AS mean
@@ -554,85 +554,85 @@ ORDER BY mean DESC
 #> C   2   28.0
 #> A   2   13.5
 ```
-- Stand B has only one dry day, so `HAVING` drops it.
-~ Quầy B chỉ có một ngày khô nên bị `HAVING` loại.
->h The database works in another order than you write ~ Cơ sở dữ liệu chạy theo thứ tự khác với thứ tự bạn viết
->f FROM: take the table ~ FROM: lấy bảng | WHERE: keep dry days ~ WHERE: giữ ngày khô | GROUP BY: one pile per stand ~ GROUP BY: mỗi quầy một chồng | HAVING: drop small piles ~ HAVING: bỏ chồng nhỏ | SELECT: compute columns ~ SELECT: tính các cột | ORDER BY: sort ~ ORDER BY: sắp xếp
->h Two filters ~ Hai bộ lọc
-| | Filters | When |
-| **WHERE** | rows | before grouping |
-| **HAVING** | groups | after grouping |
-~| | Lọc | Khi nào |
-~|  | dòng | trước khi gom nhóm |
-~|  | nhóm | sau khi gom nhóm |
-- `AVG(cups)` can't stand in `WHERE`: there are no groups yet.
-~ `AVG(cups)` không đứng trong `WHERE` được: lúc đó chưa có nhóm nào.
->h What may stand in SELECT? ~ SELECT được chứa gì?
-- Only the grouping columns, or functions like `AVG`. A pile of many rows has no single value.
-~ Chỉ các cột đã gom nhóm, hoặc hàm như `AVG`. Một chồng nhiều dòng không có một giá trị duy nhất.
-- `DESC` means largest first, `LIMIT 3` keeps three rows.
-~ `DESC` là lớn trước, `LIMIT 3` giữ ba dòng.
->trap `= NULL` never finds anything, because NULL means “unknown”. Write `IS NULL`. And `AVG` skips NULLs.
-~ `= NULL` không bao giờ tìm ra gì, vì NULL nghĩa là “không biết”. Hãy viết `IS NULL`. Và `AVG` bỏ qua NULL.
+- Stand B isn't in the result, because it only has one dry day and `HAVING` removes it.
+~ Quầy B không có trong kết quả, vì nó chỉ có một ngày khô và bị `HAVING` loại ra.
+>h In which order does the database work? ~ Cơ sở dữ liệu xử lý theo thứ tự nào?
+>f FROM: read the table ~ FROM: đọc bảng | WHERE: keep only dry days ~ WHERE: chỉ giữ ngày khô | GROUP BY: make one group for each stand ~ GROUP BY: mỗi quầy một nhóm | HAVING: remove small groups ~ HAVING: bỏ các nhóm nhỏ | SELECT: calculate the columns ~ SELECT: tính các cột | ORDER BY: sort the result ~ ORDER BY: sắp xếp kết quả
+>h The difference between WHERE and HAVING ~ WHERE và HAVING khác nhau thế nào?
+| | What it filters | When |
+| **WHERE** | single rows | before the grouping |
+| **HAVING** | whole groups | after the grouping |
+~| | Lọc cái gì | Khi nào |
+~|  | từng dòng | trước khi gom nhóm |
+~|  | cả nhóm | sau khi gom nhóm |
+- You can't write `AVG(cups)` in `WHERE`, because at this point there are no groups yet.
+~ Không thể viết `AVG(cups)` trong `WHERE`, vì lúc đó chưa có nhóm nào.
+>h What can you write after SELECT? ~ Sau SELECT được viết những gì?
+- You can only use the columns you grouped by, and functions such as `AVG`. For any other column, a group contains many different values, so it isn't clear which one to show.
+~ Chỉ được dùng các cột đã gom nhóm và những hàm như `AVG`. Với các cột khác, trong một nhóm có nhiều giá trị khác nhau nên không biết phải hiển thị giá trị nào.
+- `DESC` puts the largest values first, and `LIMIT 3` shows only three rows.
+~ `DESC` xếp giá trị lớn nhất lên đầu, còn `LIMIT 3` chỉ lấy ba dòng.
+>trap A comparison with `= NULL` never finds anything, because NULL means that the value is unknown. Write `IS NULL` instead. Also remember that `AVG` ignores NULL values.
+~ So sánh bằng `= NULL` không bao giờ tìm ra gì, vì NULL nghĩa là giá trị không biết. Hãy viết `IS NULL`. Ngoài ra, nhớ rằng `AVG` bỏ qua các giá trị NULL.
 @fig tables {o:{t:v=>{const S=[['A',12,0],['A',15,0],['B',9,1],['B',20,0],['B',14,1],['C',30,0],['C',26,0],['C',22,1]],k=Math.round(v.k),W=S.filter(r=>!r[2]),h=['stand','cups','rain'];if(k<2)return[{title:k?'after WHERE rain = 0':'FROM sales',head:h,rows:S,dim:i=>k&&S[i][2],hl:(i,j)=>k&&j===2?(S[i][2]?'o':'g'):null}];const G=[['A',2,'13.5'],['B',1,'20.0'],['C',2,'28.0']];if(k<4)return[{title:k===2?'GROUP BY stand':'after HAVING COUNT(*) >= 2',head:['stand','n','mean'],rows:G,dim:i=>k===3&&G[i][1]<2,hl:(i,j)=>k===3&&j===1?(G[i][1]<2?'o':'g'):null}];return[{title:'ORDER BY mean DESC',head:['stand','n','mean'],rows:[G[2],G[0]],hl:(i,j)=>j===2?'g':null}]}},v:{k:0},ctl:[['k','clause',0,4,1,['FROM','WHERE','GROUP BY','HAVING','ORDER BY']]]}
 
-## p10-work | Code, a message, and people | Code, thông điệp, và con người
-A result is worth something if others can read it, repeat it and trust it.
-~ Kết quả chỉ có giá trị khi người khác đọc được, làm lại được và tin được.
-| Part | Do |
-| **code** | clear names, one function per job, a seed at the top, a test for the case you fear |
-| **chart** | one message, in the title, with the uncertainty |
-| **report** | answer first, then evidence, then limits |
-| **people** | who's missing, who could be harmed, did they agree? |
-~| Phần | Làm |
-~|  | tên rõ ràng, mỗi hàm một việc, seed ở đầu, một phép thử cho trường hợp bạn sợ nhất |
-~| **biểu đồ** | một thông điệp, ghi ở tiêu đề, kèm độ bất định |
-~| **báo cáo** | câu trả lời trước, rồi bằng chứng, rồi giới hạn |
-~| **con người** | thiếu ai, ai có thể bị hại, họ có đồng ý không? |
->h Worked example: a report in three lines ~ Ví dụ: báo cáo trong ba dòng
+## p10-work | Good code, clear reports and responsible use of data | Code tốt, báo cáo rõ ràng và dùng dữ liệu có trách nhiệm
+An analysis is only useful if other people can understand it, repeat it and trust it.
+~ Một phân tích chỉ hữu ích khi người khác hiểu được, làm lại được và tin được.
+| Area | What to pay attention to |
+| **code** | clear names, one task per function, a seed at the beginning, and a test for the most difficult cases |
+| **chart** | one message, stated in the title, together with the uncertainty |
+| **report** | first the answer, then the evidence, then the limitations |
+| **people** | Is a group missing? Could someone be harmed? Did the people agree? |
+~| Mảng | Cần chú ý gì |
+~|  | tên rõ ràng, mỗi hàm một việc, đặt seed ở đầu, và có test cho những trường hợp khó nhất |
+~| **biểu đồ** | một thông điệp, ghi ngay ở tiêu đề, kèm theo độ bất định |
+~| **báo cáo** | câu trả lời trước, rồi tới bằng chứng, rồi tới hạn chế |
+~| **con người** | Có nhóm nào bị bỏ sót không? Có ai có thể bị ảnh hưởng xấu không? Họ có đồng ý không? |
+>h Worked example: a report in three sentences ~ Ví dụ: một báo cáo gồm ba câu
 | Part | Text |
-| answer | Rain costs about 6 cups a day. |
-| evidence | 40 days, 95% interval from 3 to 9 cups. |
-| limits | One stand, spring only. |
+| answer | On rainy days we sell about 6 cups less. |
+| evidence | This is based on 40 days, with a 95% confidence interval from 3 to 9 cups. |
+| limitations | The data come from one stand and only from spring. |
 ~| Phần | Nội dung |
-~| câu trả lời | Trời mưa làm mất khoảng 6 ly mỗi ngày. |
-~| bằng chứng | 40 ngày, khoảng tin cậy 95% từ 3 tới 9 ly. |
-~| giới hạn | Chỉ một quầy, chỉ mùa xuân. |
->h Can somebody repeat it? ~ Người khác làm lại được không?
-- **Reproducible** means another person gets the same numbers from your files.
-~ **Reproducible** nghĩa là người khác ra đúng các con số từ file của bạn.
-- You need raw data untouched, code for every step, a seed, and the package versions.
-~ Cần dữ liệu gốc còn nguyên, code cho mọi bước, seed, và phiên bản các gói.
-- Best test: restart, run everything from top to bottom, compare.
-~ Cách thử tốt nhất: khởi động lại, chạy hết từ trên xuống, rồi so.
->h The more you test, the more you find ~ Càng thử nhiều càng “thấy” nhiều
-- 20 tests at 5% give about one “significant” result out of nothing. Reporting only that one is **p-hacking**.
-~ 20 kiểm định ở mức 5% cho khoảng một kết quả “có ý nghĩa” từ hư không. Chỉ báo cáo cái đó là **p-hacking**.
-- Fix the main question first, say how many things you tried, confirm surprises with new data.
-~ Chốt câu hỏi chính trước, nói rõ đã thử bao nhiêu thứ, xác nhận điều bất ngờ bằng dữ liệu mới.
->h Names aren't the only problem ~ Không chỉ có cái tên
-- Birth date, zip code and sex together identify many people. Removing names isn't enough.
-~ Ngày sinh, mã bưu điện và giới tính gộp lại đủ nhận ra nhiều người. Bỏ tên thôi chưa đủ.
->tip From Python, never glue user input into an SQL text. Use a placeholder: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
-~ Từ Python, đừng bao giờ ghép dữ liệu người dùng nhập vào câu SQL. Hãy dùng chỗ giữ: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
+~| câu trả lời | Vào ngày mưa, ta bán ít hơn khoảng 6 ly. |
+~| bằng chứng | Dựa trên 40 ngày, khoảng tin cậy 95% là từ 3 tới 9 ly. |
+~| hạn chế | Dữ liệu chỉ lấy từ một quầy và chỉ trong mùa xuân. |
+>h Can someone else repeat your analysis? ~ Người khác có làm lại được phân tích của bạn không?
+- An analysis is **reproducible** if another person gets exactly the same numbers from your files.
+~ Một phân tích gọi là **reproducible** nếu người khác dùng file của bạn và ra đúng những con số đó.
+- For this you need the unchanged raw data, the code for every step, the seed and the versions of the packages.
+~ Để được như vậy, cần giữ nguyên dữ liệu gốc, có code cho mọi bước, có seed và phiên bản các gói đã dùng.
+- The best way to test it is to restart Python, run everything from the beginning and compare the results.
+~ Cách kiểm tra tốt nhất là khởi động lại Python, chạy lại mọi thứ từ đầu rồi so kết quả.
+>h Testing many hypotheses ~ Kiểm định nhiều giả thuyết
+- If you do 20 tests at the 5% level, about one of them will be “significant” even if there are no real effects. Reporting only this one is called **p-hacking**.
+~ Nếu làm 20 kiểm định ở mức 5% thì khoảng một kiểm định sẽ “có ý nghĩa” dù không có hiệu ứng thật nào. Chỉ báo cáo kiểm định đó gọi là **p-hacking**.
+- Decide on your main question before you look at the data, and report how many tests you did. If you find something unexpected, check it with new data.
+~ Hãy chốt câu hỏi chính trước khi xem dữ liệu, và ghi rõ đã làm bao nhiêu kiểm định. Nếu phát hiện điều gì bất ngờ, hãy kiểm tra lại bằng dữ liệu mới.
+>h Protecting personal data ~ Bảo vệ dữ liệu cá nhân
+- It isn't enough to remove the names. Many people can be identified by their date of birth, zip code and sex together.
+~ Chỉ xóa tên thì chưa đủ. Nhiều người có thể bị nhận ra khi kết hợp ngày sinh, mã bưu điện và giới tính.
+>tip When you use SQL from Python, never insert user input directly into the query, because it could contain harmful code. Use a placeholder instead: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
+~ Khi dùng SQL từ Python, đừng bao giờ chèn thẳng dữ liệu người dùng nhập vào câu truy vấn, vì nó có thể chứa mã độc. Hãy dùng placeholder: `pd.read_sql("... WHERE rent < ?", con, params=(100,))`.
 
 ## p10-prac | Practice | Luyện tập
 ?? Two weeks of sales, Monday to Sunday: 10, 12, 11, 13, 20, 30, 16 and 12, 14, 13, 15, 22, 32, 18. What is the centered 7-day average at the first Thursday, and at the day after?
 ~ Doanh số hai tuần, thứ Hai tới Chủ nhật: 10, 12, 11, 13, 20, 30, 16 và 12, 14, 13, 15, 22, 32, 18. Trung bình trượt 7 ngày căn giữa tại thứ Năm đầu tiên và tại ngày kế tiếp là bao nhiêu?
 = Thursday ~ thứ Năm | 16 | (10+12+11+13+20+30+16)/7
 = Friday ~ thứ Sáu | 16.29 | (12+11+13+20+30+16+12)/7
-! $112/7=16$. One day later the first Monday (10) leaves and the second Monday (12) comes in: $114/7=16.29$. The weekend peak doesn't disturb the average.
-~ $112/7=16$. Ngày sau đó, thứ Hai đầu (10) rời đi và thứ Hai sau (12) vào: $114/7=16.29$. Đỉnh cuối tuần không làm nhiễu trung bình.
+! For Thursday, the average is $112/7=16$. One day later, the first Monday (10) is no longer included and the second Monday (12) is added, which gives $114/7=16.29$. The high weekend sales hardly change the average, because every window contains exactly one weekend.
+~ Với thứ Năm, trung bình là $112/7=16$. Ngày hôm sau, thứ Hai đầu tiên (10) không còn được tính và thứ Hai thứ hai (12) được thêm vào, cho $114/7=16.29$. Doanh số cao vào cuối tuần hầu như không làm trung bình thay đổi, vì cửa sổ nào cũng có đúng một cuối tuần.
 ?? For the second week above, what is the MAE of the seasonal naive forecast?
 ~ Với tuần thứ hai ở trên, MAE của dự báo seasonal naive là bao nhiêu?
 = MAE | 2 | 2
-! The forecast is last week’s value, and every day is 2 higher. Always 2 too low: that is a trend, and a better model should add it.
-~ Dự báo là giá trị tuần trước, và ngày nào cũng cao hơn 2. Luôn thấp hơn 2: đó là xu hướng, mô hình tốt hơn nên cộng thêm phần này.
-?? You want all stands with a mean above 15 cups, **counting only weekend rows**. Where do the two conditions belong?
-~ Bạn muốn mọi quầy có trung bình trên 15 ly, **chỉ tính các dòng cuối tuần**. Hai điều kiện đặt ở đâu?
+! The forecast for each day is the value of the week before, and every actual value is higher by 2. Since the forecast is always 2 too low, there's a trend that a better model should take into account.
+~ Dự báo cho mỗi ngày là giá trị của tuần trước, và ngày nào thực tế cũng cao hơn 2. Vì dự báo luôn thấp hơn 2 nên có một xu hướng mà mô hình tốt hơn cần tính tới.
+?? You want to find all stands that sell more than 15 cups on average, **using only the weekend rows**. Where do the two conditions belong?
+~ Bạn muốn tìm mọi quầy bán trung bình trên 15 ly, **chỉ tính các dòng cuối tuần**. Hai điều kiện này đặt ở đâu?
 - both in WHERE ~ cả hai trong WHERE
 - both in HAVING ~ cả hai trong HAVING
 + weekend in WHERE, mean in HAVING ~ cuối tuần trong WHERE, trung bình trong HAVING
 - mean in WHERE, weekend in HAVING ~ trung bình trong WHERE, cuối tuần trong HAVING
-! “Weekend” is a property of a row, so it's filtered before grouping. The mean exists only after grouping.
-~ “Cuối tuần” là tính chất của một dòng, nên lọc trước khi gom nhóm. Trung bình chỉ có sau khi gom nhóm.
+! “Weekend” describes a single row, so you filter it with WHERE before the grouping. The mean only exists after the grouping, so this condition belongs in HAVING.
+~ “Cuối tuần” là tính chất của từng dòng, nên lọc bằng WHERE trước khi gom nhóm. Trung bình chỉ có sau khi gom nhóm, nên điều kiện này đặt trong HAVING.

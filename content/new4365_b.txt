@@ -1,23 +1,23 @@
-## cl-out | Outliers: find them, then ask what they are | Ngoại lai: tìm ra, rồi hỏi chúng là gì
-An outlier is a value far from the rest. Rules help you find it. What to do with it depends on the story behind it.
-~ Ngoại lai (outlier) là giá trị nằm xa phần còn lại. Quy tắc giúp bạn tìm ra nó. Làm gì với nó thì tùy vào câu chuyện đằng sau.
+## cl-out | Finding and dealing with outliers | Tìm và xử lý ngoại lai (outlier)
+An outlier is a value that is far away from all the others. There are rules for finding outliers, but what you should do with them depends on why they occurred.
+~ Ngoại lai (outlier) là giá trị nằm rất xa các giá trị còn lại. Có những quy tắc để tìm ra outlier, nhưng nên làm gì với nó thì tùy vào lý do nó xuất hiện.
 $$\text{suspicious if below }Q_1-1.5\,\text{IQR}\ \text{ or above }Q_3+1.5\,\text{IQR}$$
->h Worked example: 9, 12, 14, 15, 20, 60 ~ Ví dụ: 9, 12, 14, 15, 20, 60
-#. $Q_1=12.5$, $Q_3=18.75$, so $\text{IQR}=6.25$.
-~ $Q_1=12.5$, $Q_3=18.75$, nên $\text{IQR}=6.25$.
-#. Fences: $12.5-9.4=3.1$ and $18.75+9.4=28.1$.
-~ Hàng rào: $12.5-9.4=3.1$ và $18.75+9.4=28.1$.
-#. 60 is outside, so look at it.
-~ 60 nằm ngoài, nên phải xem lại nó.
->h Why not “more than 3 sd from the mean”? ~ Sao không dùng “cách trung bình hơn 3 sd”?
-- Here $\bar x=21.7$ and $s=19.1$, so 60 has $z=2.0$. The outlier made $s$ so large that it hides itself. That's called **masking**.
-~ Ở đây $\bar x=21.7$ và $s=19.1$, nên 60 có $z=2.0$. Ngoại lai làm $s$ to tới mức tự che mình đi. Gọi là **masking**.
-- Median and IQR hardly move when one value goes wild. That's what **robust** means.
-~ Trung vị và IQR gần như không đổi khi một giá trị nhảy lung tung. Đó là nghĩa của **robust**.
->h Then decide ~ Rồi mới quyết định
->q Where does the value come from? ~ Giá trị này từ đâu ra? | a typing or measuring error ~ lỗi gõ hoặc lỗi đo :: repair it, or make it missing ~ sửa lại, hoặc cho thành thiếu | a different kind of case ~ một loại trường hợp khác :: study it separately ~ xem xét riêng | real, just rare ~ thật, chỉ là hiếm :: keep it, use median or logs ~ giữ lại, dùng trung vị hoặc log
-- Report the result with and without it. If the conclusion flips, say so.
-~ Báo cáo kết quả khi có và khi không có nó. Kết luận đổi chiều thì phải nói ra.
+>h Worked example: 9, 12, 14, 15, 20, 60 ~ Ví dụ tính tay: 9, 12, 14, 15, 20, 60
+#. The quartiles are $Q_1=12.5$ and $Q_3=18.75$, so $\text{IQR}=6.25$.
+~ Các tứ phân vị là $Q_1=12.5$ và $Q_3=18.75$, nên $\text{IQR}=6.25$.
+#. The limits are $12.5-9.4=3.1$ and $18.75+9.4=28.1$.
+~ Các giới hạn là $12.5-9.4=3.1$ và $18.75+9.4=28.1$.
+#. The value 60 is outside these limits, so you should take a closer look at it.
+~ Giá trị 60 nằm ngoài giới hạn, nên cần xem xét kỹ hơn.
+>h Why don't we use the rule “more than 3 sd from the mean”? ~ Vì sao không dùng quy tắc “cách trung bình hơn 3 sd”?
+- In this example $\bar x=21.7$ and $s=19.1$, so the z-score of 60 is only $z=2.0$. The outlier makes $s$ so large that the rule doesn't find it. This is called **masking**.
+~ Trong ví dụ này $\bar x=21.7$ và $s=19.1$, nên z-score của 60 chỉ là $z=2.0$. Chính outlier làm $s$ lớn tới mức quy tắc này không phát hiện được nó. Hiện tượng này gọi là **masking**.
+- The median and the IQR hardly change when a single value is extreme. Statistics with this property are called **robust**.
+~ Trung vị và IQR hầu như không thay đổi khi chỉ một giá trị quá lớn hoặc quá nhỏ. Những thống kê có tính chất này gọi là **robust**.
+>h What should you do with an outlier? ~ Nên làm gì với outlier?
+>q Why is the value so extreme? ~ Vì sao giá trị này khác thường như vậy? | it was typed or measured incorrectly ~ do gõ sai hoặc đo sai :: correct it, or treat it as missing ~ sửa lại, hoặc coi như giá trị thiếu | it belongs to a different kind of case ~ nó thuộc một loại trường hợp khác :: analyze it separately ~ phân tích riêng | it's correct but rare ~ nó đúng, chỉ là hiếm gặp :: keep it, and use the median or logs ~ giữ lại, và dùng trung vị hoặc log
+- Report your results both with and without the outlier. If the conclusion changes, you have to mention it.
+~ Hãy báo cáo kết quả cả khi có và khi không có outlier. Nếu kết luận thay đổi thì phải nêu rõ điều đó.
 >h In pandas ~ Trong pandas
 ```
 q1, q3 = s.quantile([0.25, 0.75])
@@ -25,13 +25,13 @@ iqr = q3 - q1
 out = ~s.between(q1 - 1.5*iqr, q3 + 1.5*iqr)
 s[out]
 ```
->trap Deleting outliers “because the plot looks better” makes the standard error too small, and your results look surer than they are.
-~ Xóa ngoại lai “cho hình đẹp hơn” làm sai số chuẩn quá nhỏ, và kết quả trông chắc chắn hơn thực tế.
+>trap If you delete outliers only because the plot looks better, the standard error becomes too small. Your results then look more certain than they really are.
+~ Nếu xóa outlier chỉ vì hình trông đẹp hơn thì sai số chuẩn sẽ quá nhỏ. Khi đó kết quả trông chắc chắn hơn thực tế.
 @fig box {o:{d:[9,12,14,15,20,60],x:[0,70]},v:{out:60}}
 
-## viz-mpl | The parts of a Matplotlib chart | Các bộ phận của một biểu đồ Matplotlib
-A chart is a stack of objects. The **figure** is the sheet of paper, the **axes** is one chart on it, and everything else belongs to an axes.
-~ Biểu đồ là nhiều vật xếp chồng. **Figure** là tờ giấy, **axes** là một biểu đồ trên đó, mọi thứ còn lại thuộc về một axes.
+## viz-mpl | Creating charts with Matplotlib | Vẽ biểu đồ bằng Matplotlib
+In Matplotlib, the **figure** is the whole image and an **axes** is one chart in it. Lines, titles and labels always belong to one particular axes.
+~ Trong Matplotlib, **figure** là toàn bộ hình, còn **axes** là một biểu đồ nằm trong đó. Đường, tiêu đề và nhãn luôn thuộc về một axes cụ thể.
 ```
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.plot(day, cups, marker="o",
@@ -42,100 +42,100 @@ ax.set_ylabel("cups sold")
 ax.legend()
 fig.savefig("cups.png", dpi=200)
 ```
->h Which method draws what? ~ Method nào vẽ gì?
-| Code | Draws |
-| `ax.plot(x, y)` | a line through points |
-| `ax.scatter(x, y, alpha=0.4)` | points, see-through |
+>h What do the different methods draw? ~ Mỗi method vẽ gì?
+| Code | What it draws |
+| `ax.plot(x, y)` | a line through the points |
+| `ax.scatter(x, y, alpha=0.4)` | single points, partly transparent |
 | `ax.bar(names, values)` | bars |
 | `ax.hist(x, bins=20)` | a histogram |
-| `ax.axhline(14, ls="--")` | a reference line |
+| `ax.axhline(14, ls="--")` | a horizontal reference line |
 | `ax.annotate(…)` | a note with an arrow |
-~| Code | Vẽ |
-~|  | đường nối các điểm |
-~|  | các điểm, trong mờ |
+~| Code | Vẽ gì |
+~|  | đường nối qua các điểm |
+~|  | từng điểm, hơi trong suốt |
 ~|  | các cột |
 ~|  | histogram |
-~|  | đường tham chiếu |
-~|  | ghi chú kèm mũi tên |
->h Several charts side by side ~ Nhiều biểu đồ cạnh nhau
+~|  | một đường ngang để tham chiếu |
+~|  | ghi chú có mũi tên |
+>h Several charts next to each other ~ Nhiều biểu đồ cạnh nhau
 ```
 fig, axs = plt.subplots(1, 2, sharey=True)
 axs[0].hist(dry)
 axs[1].hist(wet)
 ```
-- `sharey=True` gives both the same scale. Without it you compare pictures, not numbers.
-~ `sharey=True` cho cả hai cùng thang đo. Không có nó thì bạn so hình chứ không so số.
-- With 2 rows and 2 columns, `axs` is a table: `axs[0, 1]` is top right.
-~ Với 2 dòng 2 cột, `axs` là một bảng: `axs[0, 1]` là góc trên bên phải.
->h Before you hand it in ~ Trước khi nộp
-- Units on both axes, a title that says the finding, no legend for a single line, text large enough to read on a phone.
-~ Có đơn vị ở cả hai trục, tiêu đề nói ra kết quả, chỉ một đường thì bỏ chú thích, chữ đủ to để đọc trên điện thoại.
->trap Both `plt.title("…")` and `ax.set_title("…")` exist. `plt.` acts on whatever chart was used last, so with two charts it hits the wrong one. Stick to `ax.`
-~ Có cả `plt.title("…")` và `ax.set_title("…")`. `plt.` tác động lên biểu đồ dùng gần nhất, nên có hai biểu đồ là dễ nhầm. Cứ dùng `ax.`
+- With `sharey=True`, both charts have the same scale on the y-axis. Without it, you can't compare the heights directly.
+~ Với `sharey=True`, hai biểu đồ có cùng thang đo ở trục y. Nếu không có nó thì không so trực tiếp độ cao được.
+- If there are 2 rows and 2 columns, `axs` is a table, and `axs[0, 1]` is the chart at the top right.
+~ Nếu có 2 dòng và 2 cột thì `axs` là một bảng, và `axs[0, 1]` là biểu đồ ở góc trên bên phải.
+>h Checklist before you submit a chart ~ Cần kiểm tra gì trước khi nộp biểu đồ
+- Both axes need a label with units, and the title should state the result. The text should be large enough to read, and with only one line you don't need a legend.
+~ Cả hai trục cần có nhãn kèm đơn vị, và tiêu đề nên nêu kết quả. Chữ phải đủ to để đọc, và nếu chỉ có một đường thì không cần chú thích (legend).
+>trap You can write both `plt.title("…")` and `ax.set_title("…")`. But `plt.` always changes the chart that was used last, which is often the wrong one if you have several. So it's better to use `ax.`
+~ Có thể viết cả `plt.title("…")` và `ax.set_title("…")`. Nhưng `plt.` luôn tác động lên biểu đồ được dùng gần nhất, nên khi có nhiều biểu đồ thì dễ sửa nhầm. Vì vậy nên dùng `ax.`
 @fig anat
 
-## viz-cat | Bars, boxes, heat maps: comparing groups | Cột, hộp, heat map: so sánh các nhóm
-One number per group, all the numbers per group, or two groupings at once. Each has its chart.
-~ Mỗi nhóm một con số, mỗi nhóm tất cả các số, hay chia nhóm theo hai chiều cùng lúc. Mỗi kiểu có biểu đồ riêng.
-| Show | Chart | Code |
-| a count per group | bars | `sns.countplot(df, x="stand")` |
-| a mean per group | bars with error bars | `sns.barplot(df, x="stand", y="cups")` |
-| every value | box or strip plot | `sns.boxplot(df, x="stand", y="cups")` |
-| two groupings | heat map | `sns.heatmap(table, annot=True)` |
-~| Muốn cho thấy | Biểu đồ | Code |
-~| số lượng mỗi nhóm | cột |  |
-~| trung bình mỗi nhóm | cột có thanh sai số |  |
-~| mọi giá trị | box plot hoặc strip plot |  |
-~| hai cách chia nhóm | heat map |  |
->h Worked example: make a bar chart honest ~ Ví dụ: làm biểu đồ cột cho trung thực
-#. Start at 0. From 10 to 16, a bar of 15 looks five times as long as one of 11.
-~ Bắt đầu từ 0. Nếu trục chạy từ 10 tới 16, cột 15 trông dài gấp năm lần cột 11.
-#. Sort by height, unless the names have an order of their own (Mon, Tue, …).
-~ Xếp theo độ cao, trừ khi các tên có thứ tự riêng (Mon, Tue, …).
-#. Add error bars, and write below what they are: sd, standard error or 95% interval.
-~ Thêm thanh sai số, và ghi rõ nó là gì: sd, sai số chuẩn hay khoảng 95%.
-#. One color. Use a second one only for the bar you talk about.
-~ Một màu thôi. Màu thứ hai chỉ dành cho cột bạn đang nói tới.
->h Which error bar? ~ Thanh sai số nào?
-| Bar | Says |
-| sd | how different single days are |
-| standard error, $s/\sqrt n$ | how sure the mean is |
-| 95% interval, about $\pm2$ SE | where the true mean plausibly is |
-~| Thanh | Cho biết |
-~| sd | từng ngày khác nhau cỡ nào |
-~| sai số chuẩn, $s/\sqrt n$ | trung bình chắc chắn cỡ nào |
-~| khoảng 95%, khoảng $\pm2$ SE | trung bình thật có lẽ nằm ở đâu |
-- `sns.barplot` draws a 95% interval by default.
-~ `sns.barplot` mặc định vẽ khoảng 95%.
->h Heat map ~ Heat map
-- A table with colors. For correlations use a scale with white at 0: `cmap="coolwarm", vmin=-1, vmax=1`. For counts, from light to dark.
-~ Là một bảng có màu. Với correlation, dùng thang màu có trắng ở 0: `cmap="coolwarm", vmin=-1, vmax=1`. Với số đếm thì từ nhạt tới đậm.
->trap Two bars whose error bars overlap can still differ clearly. Test the difference, don't read it off the bars.
-~ Hai cột có thanh sai số chồng lên nhau vẫn có thể khác nhau rõ. Hãy kiểm định hiệu số, đừng nhìn thanh mà đoán.
+## viz-cat | Charts for comparing groups | Biểu đồ so sánh các nhóm
+To compare groups, you can show a single number for each group, all values of each group, or a table with two groupings. There's a suitable chart for each of these cases.
+~ Để so sánh các nhóm, ta có thể cho thấy một con số của mỗi nhóm, mọi giá trị của mỗi nhóm, hoặc một bảng chia theo hai cách. Mỗi trường hợp có một loại biểu đồ phù hợp.
+| What you want to show | Chart | Code |
+| the number of rows in each group | bar chart | `sns.countplot(df, x="stand")` |
+| the mean of each group | bar chart with error bars | `sns.barplot(df, x="stand", y="cups")` |
+| all values of each group | box plot or strip plot | `sns.boxplot(df, x="stand", y="cups")` |
+| a table with two groupings | heat map | `sns.heatmap(table, annot=True)` |
+~| Muốn thể hiện gì | Biểu đồ | Code |
+~| số dòng của mỗi nhóm | biểu đồ cột |  |
+~| trung bình của mỗi nhóm | biểu đồ cột có error bar |  |
+~| mọi giá trị của mỗi nhóm | box plot hoặc strip plot |  |
+~| một bảng chia theo hai cách | heat map |  |
+>h Worked example: improving a bar chart ~ Ví dụ: cải thiện một biểu đồ cột
+#. Let the axis start at 0. If it goes from 10 to 16, a bar of 15 looks five times as long as a bar of 11.
+~ Cho trục bắt đầu từ 0. Nếu trục chạy từ 10 tới 16, cột có giá trị 15 trông dài gấp năm lần cột có giá trị 11.
+#. Sort the bars by height, unless the groups have a natural order such as Mon, Tue, …
+~ Xếp các cột theo độ cao, trừ khi các nhóm có thứ tự tự nhiên như Mon, Tue, …
+#. Add error bars, and write in the caption what they show: the sd, the standard error or a 95% interval.
+~ Thêm error bar, và ghi rõ trong chú thích chúng thể hiện gì: sd, sai số chuẩn hay khoảng 95%.
+#. Use the same color for all bars, and a second color only for the bar you want to point out.
+~ Dùng cùng một màu cho mọi cột, và chỉ dùng màu thứ hai cho cột bạn muốn làm nổi bật.
+>h Which error bars should you use? ~ Nên dùng loại error bar nào?
+| Error bar | What it shows |
+| sd | how much the single days differ |
+| standard error, $s/\sqrt n$ | how precise the mean is |
+| 95% interval, about $\pm2$ SE | a range that probably contains the true mean |
+~| Error bar | Cho biết |
+~| sd | từng ngày khác nhau bao nhiêu |
+~| sai số chuẩn, $s/\sqrt n$ | trung bình chính xác tới đâu |
+~| khoảng 95%, khoảng $\pm2$ SE | khoảng có lẽ chứa trung bình thật |
+- By default, `sns.barplot` shows a 95% interval.
+~ Mặc định `sns.barplot` vẽ khoảng 95%.
+>h Heat maps ~ Heat map
+- A heat map is a table in which colors stand for the numbers. For correlations, choose a scale that is white at 0: `cmap="coolwarm", vmin=-1, vmax=1`. For counts, choose a scale from light to dark.
+~ Heat map là một bảng dùng màu để thể hiện con số. Với hệ số tương quan, hãy chọn thang có màu trắng ở 0: `cmap="coolwarm", vmin=-1, vmax=1`. Với số đếm, chọn thang từ nhạt tới đậm.
+>trap Two groups can differ significantly even if their error bars overlap. So test the difference instead of judging it from the error bars.
+~ Hai nhóm có thể khác nhau có ý nghĩa thống kê dù error bar của chúng chồng lên nhau. Vì vậy hãy kiểm định chênh lệch thay vì chỉ nhìn error bar mà kết luận.
 @fig bars {o:{y:v=>v.z>.5?[10,16]:[0,17],b:()=>[['A',15,2,'15'],['B',13,0,'13'],['C',11,0,'11']],yl:'\\text{mean cups}'},v:{z:0},ctl:[['z','axis starts at',0,1,1,['0','10']]],eq:v=>v.z>.5?R`\og{\text{A looks }5\text{ times as tall as C}}`:R`15\text{ is }36\%\text{ more than }11`}
 
-## ml-gd2 | Gradient descent for a line: two slopes at once | Gradient descent cho một đường thẳng: hai độ dốc cùng lúc
-A line has two numbers to find, $b_0$ and $b_1$. So there are two slopes, and every step changes both.
-~ Đường thẳng có hai số cần tìm, $b_0$ và $b_1$. Vậy có hai độ dốc, và mỗi bước đổi cả hai.
+## ml-gd2 | Gradient descent for a line with two parameters | Gradient descent cho đường thẳng có hai tham số
+A line has two parameters, $b_0$ and $b_1$. So the cost function has two partial derivatives, and in every step both parameters are updated.
+~ Đường thẳng có hai tham số, $b_0$ và $b_1$. Vì vậy hàm chi phí có hai đạo hàm riêng, và ở mỗi bước cả hai tham số đều được cập nhật.
 $$J(b_0,b_1)=\frac1n\sum(b_0+b_1x_i-y_i)^2$$
-| Slope for | Formula, with $e_i=\hat y_i-y_i$ |
+| Derivative with respect to | Formula, with $e_i=\hat y_i-y_i$ |
 | $b_0$ | $\frac2n\sum e_i$ |
 | $b_1$ | $\frac2n\sum e_ix_i$ |
-~| Độ dốc theo | Công thức, với $e_i=\hat y_i-y_i$ |
+~| Đạo hàm theo | Công thức, với $e_i=\hat y_i-y_i$ |
 ~|  |  |
 ~|  |  |
->h Worked example: points $(0,1)$ and $(1,3)$, $\alpha=0.1$ ~ Ví dụ: hai điểm $(0,1)$ và $(1,3)$, $\alpha=0.1$
-#. Start at $(0,0)$. Predictions 0, 0, errors $-1,\,-3$, so $J=\frac{1+9}2=5$.
-~ Bắt đầu ở $(0,0)$. Dự đoán 0, 0, sai số $-1,\,-3$, nên $J=\frac{1+9}2=5$.
-#. Slopes: $\frac22(-1-3)=-4$ and $\frac22(-1\cdot0-3\cdot1)=-3$.
-~ Độ dốc: $\frac22(-1-3)=-4$ và $\frac22(-1\cdot0-3\cdot1)=-3$.
-#. Step: $b_0=0+0.4$, $b_1=0+0.3$. Now $J=2.83$.
-~ Bước: $b_0=0+0.4$, $b_1=0+0.3$. Giờ $J=2.83$.
-#. Again: slopes $-2.9$ and $-2.3$, go to $(0.69,\,0.53)$, $J=1.63$.
-~ Lại lần nữa: độ dốc $-2.9$ và $-2.3$, tới $(0.69,\,0.53)$, $J=1.63$.
-- It creeps towards $(1,2)$, the line through both points.
-~ Nó nhích dần về $(1,2)$, đường thẳng đi qua cả hai điểm.
->h As a program ~ Viết thành chương trình
+>h Worked example: the points $(0,1)$ and $(1,3)$ with $\alpha=0.1$ ~ Ví dụ tính tay: hai điểm $(0,1)$ và $(1,3)$ với $\alpha=0.1$
+#. Start at $(0,0)$. Both predictions are 0, so the errors are $-1$ and $-3$, and $J=\frac{1+9}2=5$.
+~ Bắt đầu ở $(0,0)$. Cả hai dự đoán đều bằng 0, nên các sai số là $-1$ và $-3$, và $J=\frac{1+9}2=5$.
+#. The derivatives are $\frac22(-1-3)=-4$ and $\frac22(-1\cdot0-3\cdot1)=-3$.
+~ Các đạo hàm là $\frac22(-1-3)=-4$ và $\frac22(-1\cdot0-3\cdot1)=-3$.
+#. The first step gives $b_0=0+0.4$ and $b_1=0+0.3$. The cost is now $J=2.83$.
+~ Bước thứ nhất cho $b_0=0+0.4$ và $b_1=0+0.3$. Chi phí bây giờ là $J=2.83$.
+#. For the second step the derivatives are $-2.9$ and $-2.3$, which leads to $(0.69,\,0.53)$ with $J=1.63$.
+~ Ở bước thứ hai, các đạo hàm là $-2.9$ và $-2.3$, ta tới $(0.69,\,0.53)$ với $J=1.63$.
+- With more steps, the values get closer and closer to $(1,2)$, which is the line through both points.
+~ Càng thêm bước, các giá trị càng tiến gần tới $(1,2)$, tức là đường thẳng đi qua cả hai điểm.
+>h The same calculation in Python ~ Phép tính này trong Python
 ```
 b0 = b1 = 0
 for step in range(1000):
@@ -143,31 +143,31 @@ for step in range(1000):
     g0, g1 = 2*e.mean(), 2*(e*x).mean()
     b0, b1 = b0 - 0.1*g0, b1 - 0.1*g1
 ```
-- Compute **both** slopes first, then change both numbers. Otherwise the second slope already uses the new $b_0$.
-~ Tính **cả hai** độ dốc trước, rồi mới đổi cả hai số. Không thì độ dốc thứ hai đã dùng $b_0$ mới.
->h No formula for the slope? ~ Không có công thức độ dốc?
-- Nudge one number a little and see how $J$ changes: $\dfrac{J(b+h)-J(b-h)}{2h}$ with $h=10^{-5}$. Good for checking your formula too.
-~ Nhích một số một chút rồi xem $J$ đổi thế nào: $\dfrac{J(b+h)-J(b-h)}{2h}$ với $h=10^{-5}$. Cũng tiện để kiểm tra công thức của bạn.
->trap Is $J$ rising? Look at $\alpha$ before you look for a bug. Is it still falling after 1000 steps? Then stop on the change, not on a fixed number of steps.
-~ $J$ tăng lên? Xem lại $\alpha$ trước khi đi tìm lỗi code. Sau 1000 bước vẫn còn giảm? Vậy hãy dừng theo độ thay đổi, đừng theo số bước cố định.
+- Calculate **both** derivatives before you change the parameters. Otherwise the second derivative would already use the new value of $b_0$.
+~ Hãy tính **cả hai** đạo hàm trước rồi mới thay đổi tham số. Nếu không, đạo hàm thứ hai sẽ dùng giá trị mới của $b_0$.
+>h What if you don't have a formula for the derivative? ~ Nếu không có công thức đạo hàm thì sao?
+- You can estimate the derivative by changing the parameter by a small amount $h$: $\dfrac{J(b+h)-J(b-h)}{2h}$ with $h=10^{-5}$. This is also a good way to check your own formula.
+~ Có thể ước lượng đạo hàm bằng cách thay đổi tham số một lượng nhỏ $h$: $\dfrac{J(b+h)-J(b-h)}{2h}$ với $h=10^{-5}$. Đây cũng là cách tốt để kiểm tra công thức của bạn.
+>trap If $J$ increases, $\alpha$ is probably too large. Check this before you look for a mistake in the code. Also, don't stop after a fixed number of steps such as 1000, but when $J$ hardly changes anymore.
+~ Nếu $J$ tăng lên thì có lẽ $\alpha$ quá lớn. Hãy kiểm tra điều này trước khi đi tìm lỗi trong code. Ngoài ra, đừng dừng sau một số bước cố định như 1000, mà dừng khi $J$ hầu như không thay đổi nữa.
 @fig curve {v:{k:0},ctl:[['k','step',0,8,1,['0','1','2','3','4','5','6','7','8']]],o:(()=>{const S=[[0,0]];for(let i=0;i<8;i++){const[a,b]=S[i],e=[a-1,a+b-3];S.push([a-.1*(e[0]+e[1]),b-.1*e[1]])}return{S,x:[-.3,1.6],y:[-.4,3.6],xl:'x',yl:'y',f:[(x,v)=>{const q=S[Math.round(v.k)];return q[0]+q[1]*x},x=>1+2*x],c:[0,3],w:[3,1.2],dots:()=>[[0,1,1,10],[1,3,1,10]]}})(),eq:v=>{let a=0,b=0;for(let i=0;i<Math.round(v.k);i++){const e=[a-1,a+b-3];[a,b]=[a-.1*(e[0]+e[1]),b-.1*e[1]]}return R`b_0=${a.toFixed(2)}\qquad b_1=${b.toFixed(2)}\qquad J=\gd{${(((a-1)**2+(a+b-3)**2)/2).toFixed(2)}}`}}
 
-## ml-pca2 | PCA by hand, and what it's good for | PCA làm tay, và dùng để làm gì
-Five steps, five points, no computer. Do it once by hand and you can read everything `PCA()` prints.
-~ Năm bước, năm điểm, không cần máy. Làm tay một lần là đọc được mọi thứ `PCA()` in ra.
->h Worked example: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$ ~ Ví dụ: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$
-#. **Center.** Both means are 0 already.
-~ **Lấy tâm.** Cả hai trung bình đã bằng 0.
-#. **Covariance**, divided by $n-1=4$: $\ \Sigma=\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix}$
-~ **Hiệp phương sai**, chia cho $n-1=4$: $\ \Sigma=\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix}$
-#. **Eigenvalues**: $2.5\pm2$, so $4.5$ and $0.5$, along $\frac{(1,1)}{\sqrt2}$ and $\frac{(1,-1)}{\sqrt2}$.
-~ **Trị riêng**: $2.5\pm2$, tức $4.5$ và $0.5$, theo hướng $\frac{(1,1)}{\sqrt2}$ và $\frac{(1,-1)}{\sqrt2}$.
-#. **Explained**: $\frac{4.5}{4.5+0.5}=90\%$ by the first one.
-~ **Giải thích được**: thành phần đầu $\frac{4.5}{4.5+0.5}=90\%$.
-#. **Scores**: $(2,1)\cdot\frac{(1,1)}{\sqrt2}=\frac3{\sqrt2}=2.12$. All five: $2.12,\ 2.12,\ -2.12,\ -2.12,\ 0$.
-~ **Scores**: $(2,1)\cdot\frac{(1,1)}{\sqrt2}=\frac3{\sqrt2}=2.12$. Cả năm: $2.12,\ 2.12,\ -2.12,\ -2.12,\ 0$.
-- Check: the variance of the scores is $\frac{4\cdot4.5}4=4.5$, the eigenvalue ✓
-~ Kiểm tra: phương sai của scores là $\frac{4\cdot4.5}4=4.5$, đúng bằng trị riêng ✓
+## ml-pca2 | PCA calculated by hand | Tính PCA bằng tay
+In this example you calculate a PCA by hand for five points. After that, you'll understand every number that `PCA()` returns.
+~ Trong ví dụ này, ta tính PCA bằng tay cho năm điểm. Sau đó bạn sẽ hiểu mọi con số mà `PCA()` trả về.
+>h Worked example: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$ ~ Ví dụ tính tay: $(2,1),\ (1,2),\ (-1,-2),\ (-2,-1),\ (0,0)$
+#. **Center the data.** Both means are already 0, so nothing changes here.
+~ **Trừ trung bình.** Cả hai trung bình đã bằng 0 nên không cần thay đổi gì.
+#. **Calculate the covariance matrix**, dividing by $n-1=4$: $\ \Sigma=\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix}$
+~ **Tính ma trận hiệp phương sai**, chia cho $n-1=4$: $\ \Sigma=\begin{bmatrix}2.5&2\\2&2.5\end{bmatrix}$
+#. **Find the eigenvalues.** They are $2.5\pm2$, so $4.5$ and $0.5$, with the directions $\frac{(1,1)}{\sqrt2}$ and $\frac{(1,-1)}{\sqrt2}$.
+~ **Tìm các trị riêng.** Chúng là $2.5\pm2$, tức là $4.5$ và $0.5$, theo các hướng $\frac{(1,1)}{\sqrt2}$ và $\frac{(1,-1)}{\sqrt2}$.
+#. **Calculate the explained variance.** The first component explains $\frac{4.5}{4.5+0.5}=90\%$.
+~ **Tính tỉ lệ phương sai giải thích được.** Thành phần đầu tiên giải thích $\frac{4.5}{4.5+0.5}=90\%$.
+#. **Calculate the scores.** For the first point this is $(2,1)\cdot\frac{(1,1)}{\sqrt2}=\frac3{\sqrt2}=2.12$. All five scores are $2.12,\ 2.12,\ -2.12,\ -2.12,\ 0$.
+~ **Tính các score.** Với điểm đầu tiên là $(2,1)\cdot\frac{(1,1)}{\sqrt2}=\frac3{\sqrt2}=2.12$. Cả năm score là $2.12,\ 2.12,\ -2.12,\ -2.12,\ 0$.
+- As a check, the variance of the scores is $\frac{4\cdot4.5}4=4.5$, which is equal to the first eigenvalue ✓
+~ Để kiểm tra, phương sai của các score là $\frac{4\cdot4.5}4=4.5$, đúng bằng trị riêng thứ nhất ✓
 >h In Python ~ Trong Python
 ```
 Z = StandardScaler().fit_transform(X)
@@ -176,22 +176,22 @@ pca.explained_variance_ratio_    # shares
 pca.components_                  # loadings
 scores = pca.transform(Z)
 ```
->h Good for, bad for ~ Hợp và không hợp
-| Use it to | Don't |
-| draw a wide table in 2D | drop columns by name, each component uses all of them |
-| calm down columns that repeat each other | explain a model to somebody, mixes are hard to name |
-| speed up KNN or KMeans | expect better predictions as a rule |
-~| Dùng để | Đừng |
-~| vẽ một bảng rộng lên 2D | bỏ cột theo tên, vì thành phần nào cũng dùng tất cả các cột |
-~| xử lý các cột lặp lại nhau | dùng khi cần giải thích mô hình, vì tổ hợp rất khó đặt tên |
-~| tăng tốc KNN hoặc KMeans | mong dự đoán lúc nào cũng tốt hơn |
->trap Without scaling, the column with the biggest unit wins. Salary in dollars beside age in years: the first component is just the salary.
-~ Không scale thì cột có đơn vị lớn nhất thắng. Lương tính bằng đô đặt cạnh tuổi: thành phần đầu tiên chỉ là lương.
+>h When is PCA useful, and when not? ~ Khi nào nên và không nên dùng PCA?
+| PCA is useful for | PCA isn't suitable for |
+| drawing a table with many columns in 2D | finding out which columns you can delete, because each component uses all of them |
+| dealing with columns that contain similar information | explaining a model, because the components are hard to interpret |
+| making KNN or KMeans faster | improving predictions in general |
+~| PCA hữu ích để | PCA không phù hợp để |
+~| vẽ một bảng nhiều cột lên mặt phẳng 2D | tìm xem cột nào bỏ được, vì mỗi thành phần đều dùng tất cả các cột |
+~| xử lý các cột chứa thông tin tương tự nhau | giải thích một mô hình, vì các thành phần khó diễn giải |
+~| làm KNN hoặc KMeans chạy nhanh hơn | cải thiện dự đoán trong mọi trường hợp |
+>trap If you don't scale the data, the column with the largest numbers dominates. With a salary in dollars and an age in years, for example, the first component is almost the same as the salary.
+~ Nếu không chuẩn hóa dữ liệu, cột có con số lớn nhất sẽ lấn át. Chẳng hạn với lương tính bằng đô và tuổi tính bằng năm, thành phần đầu tiên gần như chính là lương.
 @fig curve {v:{t:0},ctl:[['t','view',0,1,1,['points','shadows']]],o:{x:[-3.4,3.4],y:[-2.6,2.6],f:[x=>x,x=>-x],c:[0,3],w:[2.4,1.2],lab:[()=>[R`\bl{4.5}`,2.35,2.2,'',-20,0],()=>[R`0.5`,-2,2,'',22,0]],dots:v=>[[2,1],[1,2],[-1,-2],[-2,-1],[0,0]].map(([a,b])=>{const m=(a+b)/2;return[a+(m-a)*v.t,b+(m-b)*v.t,v.t>.5?2:1,10]})},eq:v=>v.t>.5?R`\text{scores: }\gd{2.12,\ 2.12,\ -2.12,\ -2.12,\ 0}`:R`\text{the points spread along }\bl{(1,1)}`}
 
-## pd-dates | Dates: text first, calendar second | Ngày tháng: lúc đầu là chữ, sau mới là lịch
-In a file a date is just text. Turn it into a real date once, and weekdays, differences and monthly totals come for free.
-~ Trong file, ngày tháng chỉ là chữ. Đổi nó thành ngày thật một lần, rồi thứ trong tuần, số ngày cách nhau, tổng theo tháng đều có sẵn.
+## pd-dates | Working with dates in pandas | Làm việc với ngày tháng trong pandas
+In a file, a date is stored as text. After you've converted it into a real date, pandas can tell you the weekday, calculate differences and add up the values for each week or month.
+~ Trong file, ngày tháng được lưu dưới dạng văn bản. Sau khi chuyển nó thành kiểu ngày thật sự, pandas có thể cho biết thứ trong tuần, tính số ngày chênh lệch và cộng số liệu theo tuần hoặc theo tháng.
 ```
 df["day"] = pd.to_datetime(df["day"],
                      format="%m/%d/%Y")
@@ -200,82 +200,82 @@ df["day"].dt.month         # 1, 1, 1, ...
 s = df.set_index("day")["cups"]
 ```
 >h Worked example: five days in January 2027 ~ Ví dụ: năm ngày trong tháng 1 năm 2027
-Jan 11, 12, 13, 18, 19 with 12, 15, 9, 20, 14 cups.
-~ Ngày 11, 12, 13, 18, 19 với 12, 15, 9, 20, 14 ly.
+On January 11, 12, 13, 18 and 19, the stand sold 12, 15, 9, 20 and 14 cups.
+~ Vào các ngày 11, 12, 13, 18 và 19 tháng 1, quầy bán được 12, 15, 9, 20 và 14 ly.
 | Code | Result |
 | `s.index[-1] - s.index[0]` | 8 days |
-| `s.loc["2027-01-13":]` | 9, 20, 14, the end included |
-| `s.resample("W").sum()` | 36 and 34, one number per week |
-| `s.asfreq("D")` | every day, `NaN` for Jan 14 to 17 |
+| `s.loc["2027-01-13":]` | 9, 20, 14, including the first and the last day |
+| `s.resample("W").sum()` | 36 and 34, one total for each week |
+| `s.asfreq("D")` | a row for every day, with `NaN` for January 14 to 17 |
 | `s.diff()` | NaN, 3, −6, 11, −6 |
 | `s.pct_change()` | NaN, 25%, −40%, 122%, −30% |
 | `s.rolling(3).mean()` | NaN, NaN, 12, 14.7, 14.3 |
 ~| Code | Kết quả |
 ~|  | 8 ngày |
-~|  | 9, 20, 14, lấy cả ngày cuối |
-~|  | 36 và 34, mỗi tuần một số |
-~|  | đủ mọi ngày, `NaN` cho 14 tới 17/1 |
+~|  | 9, 20, 14, tính cả ngày đầu và ngày cuối |
+~|  | 36 và 34, mỗi tuần một tổng |
+~|  | mỗi ngày một dòng, `NaN` cho các ngày từ 14 tới 17 tháng 1 |
 ~|  |  |
 ~|  |  |
 ~|  |  |
-- `resample` is a `groupby` by calendar: `"D"` days, `"W"` weeks, `"MS"` months.
-~ `resample` là `groupby` theo lịch: `"D"` ngày, `"W"` tuần, `"MS"` tháng.
->h The gap from the 13th to the 18th ~ Khoảng trống từ ngày 13 tới 18
-- `diff` compares neighbors in the **table**. The 11 is five days of change, not one. Call `asfreq("D")` first if days matter.
-~ `diff` so hai dòng cạnh nhau trong **bảng**. Số 11 là thay đổi của năm ngày, không phải một. Nếu cần tính theo ngày thì gọi `asfreq("D")` trước.
->trap `03/10/2025` is March 10 in the US and October 3 in Vietnam. pandas guesses the US way and says nothing. Always write `format=`.
-~ `03/10/2025` ở Mỹ là 10 tháng 3, ở Việt Nam là 3 tháng 10. pandas đoán theo kiểu Mỹ mà không báo gì. Luôn viết `format=`.
+- `resample` works like a `groupby` for time periods. Use `"D"` for days, `"W"` for weeks and `"MS"` for months.
+~ `resample` hoạt động giống `groupby` theo các khoảng thời gian. Dùng `"D"` cho ngày, `"W"` cho tuần, `"MS"` cho tháng.
+>h Be careful with missing days ~ Cẩn thận khi có ngày bị thiếu
+- `diff` compares each row with the row before it **in the table**. Between the 13th and the 18th, the 11 is the change over five days and not over one. If you need daily changes, call `asfreq("D")` first.
+~ `diff` so mỗi dòng với dòng ngay trước nó **trong bảng**. Giữa ngày 13 và 18, con số 11 là mức thay đổi sau năm ngày chứ không phải một ngày. Nếu cần thay đổi theo từng ngày thì gọi `asfreq("D")` trước.
+>trap `03/10/2025` means March 10 in the US but October 3 in Vietnam. pandas assumes the US format without telling you. So always specify the format with `format=`.
+~ `03/10/2025` ở Mỹ là ngày 10 tháng 3, nhưng ở Việt Nam là ngày 3 tháng 10. pandas mặc định hiểu theo kiểu Mỹ mà không báo gì. Vì vậy hãy luôn ghi rõ định dạng bằng `format=`.
 @fig bars {o:{y:v=>v.k>.5?[0,42]:[0,23],b:v=>v.k>.5?[['week 1',36,2,'36'],['week 2',34,2,'34']]:[['11',12],['12',15],['13',9],['14',0],['15',0],['16',0],['17',0],['18',20],['19',14]].map(q=>[q[0],q[1],0,q[1]?String(q[1]):'']),yl:'cups'},v:{k:0},ctl:[['k','per',0,1,1,['day','week']]],eq:v=>v.k>.5?R`12+15+9=\gd{36}\qquad20+14=\gd{34}`:R`\text{Jan 14 to 17: no rows in the table}`}
 
-## ts-fore | Forecasts: beat the simplest rule first | Dự báo: thắng quy tắc đơn giản nhất trước đã
-Before you build a model, write down the dumbest forecast you can think of. If your model can't beat it, throw the model away.
-~ Trước khi dựng mô hình, hãy viết ra cách dự báo ngây thơ nhất. Mô hình không thắng nổi nó thì bỏ mô hình.
-| Rule | Tomorrow will be |
-| **naive** | like today |
-| **seasonal naive** | like the same day last week |
-| **mean** | like the average so far |
-| **drift** | today plus the usual daily change |
-~| Quy tắc | Ngày mai sẽ |
-~| **naive** | như hôm nay |
-~| **seasonal naive** | như cùng thứ tuần trước |
-~| **mean** | như trung bình từ trước tới nay |
-~| **drift** | hôm nay cộng mức thay đổi thường ngày |
->h Worked example: a pattern of 3 days ~ Ví dụ: chu kỳ 3 ngày
-Known: 10, 12, 17, 13, 15, 20. What came next: 16, 18, 23.
-~ Đã biết: 10, 12, 17, 13, 15, 20. Thực tế sau đó: 16, 18, 23.
-| Rule | Forecast | Mean absolute error |
+## ts-fore | Forecasting: start with a simple baseline | Dự báo: bắt đầu từ một baseline đơn giản
+Before you build a model, calculate a very simple forecast, which is called a baseline. If your model isn't better than the baseline, it isn't worth using.
+~ Trước khi xây dựng mô hình, hãy tính một dự báo thật đơn giản, gọi là baseline. Nếu mô hình không tốt hơn baseline thì không đáng dùng.
+| Method | The forecast for tomorrow is |
+| **naive** | today's value |
+| **seasonal naive** | the value of the same weekday last week |
+| **mean** | the mean of all values so far |
+| **drift** | today's value plus the average daily change |
+~| Phương pháp | Dự báo cho ngày mai là |
+~| **naive** | giá trị của hôm nay |
+~| **seasonal naive** | giá trị của cùng thứ đó tuần trước |
+~| **mean** | trung bình của mọi giá trị tới nay |
+~| **drift** | giá trị hôm nay cộng mức thay đổi trung bình mỗi ngày |
+>h Worked example: a pattern that repeats every 3 days ~ Ví dụ tính tay: mẫu lặp lại sau mỗi 3 ngày
+The known values are 10, 12, 17, 13, 15, 20. The values of the next three days were 16, 18, 23.
+~ Các giá trị đã biết là 10, 12, 17, 13, 15, 20. Ba ngày tiếp theo có giá trị thật là 16, 18, 23.
+| Method | Forecast | Mean absolute error |
 | naive | 20, 20, 20 | $\frac{4+2+3}3=3$ |
 | seasonal naive | 13, 15, 20 | $\frac{3+3+3}3=3$ |
-| mean | 14.5 each | $\frac{1.5+3.5+8.5}3=4.5$ |
+| mean | 14.5 for each day | $\frac{1.5+3.5+8.5}3=4.5$ |
 | seasonal naive + 3 | 16, 18, 23 | **0** |
-~| Quy tắc | Dự báo | Sai số tuyệt đối trung bình |
+~| Phương pháp | Dự báo | Sai số tuyệt đối trung bình |
 ~|  |  |  |
 ~|  |  |  |
-~| mean | mỗi ngày 14.5 |  |
+~| mean | 14.5 cho mỗi ngày |  |
 ~| seasonal naive + 3 |  |  |
-- The seasonal rule misses by the same 3 every time. That's the growth from one round to the next. Add it, and the forecast is perfect here.
-~ Quy tắc mùa vụ lần nào cũng lệch đúng 3. Đó là mức tăng từ chu kỳ này sang chu kỳ sau. Cộng thêm vào thì ở đây dự báo đúng hoàn toàn.
->h An honest test ~ Kiểm tra trung thực
->f train on the past ~ huấn luyện trên quá khứ | forecast the next stretch ~ dự báo đoạn tiếp theo | move forward, repeat ~ dời tới trước, lặp lại
-- Never shuffle. With `TimeSeriesSplit` the test part always lies after the training part.
-~ Không bao giờ xáo trộn. Với `TimeSeriesSplit`, phần test luôn nằm sau phần train.
->h Error measures ~ Các thước đo sai số
-| Name | Formula | Good when |
-| MAE | mean of $\vert y-\hat y\vert$ | you want it in cups |
-| RMSE | $\sqrt{\text{mean of }(y-\hat y)^2}$ | big misses hurt more |
-| MAPE | mean of $\left\vert\frac{y-\hat y}y\right\vert$ | in percent, never with $y$ near 0 |
-~| Tên | Công thức | Hợp khi |
-~|  | trung bình của $\vert y-\hat y\vert$ | muốn tính bằng số ly |
-~|  | $\sqrt{\text{trung bình của }(y-\hat y)^2}$ | lệch nhiều thì đau hơn |
-~|  | trung bình của $\left\vert\frac{y-\hat y}y\right\vert$ | tính theo phần trăm, đừng dùng khi $y$ gần 0 |
->trap A forecast is a guess with a width. Give a range too, and it gets wider the further you look ahead.
-~ Dự báo là phỏng đoán có bề rộng. Hãy cho cả khoảng, và càng nhìn xa thì khoảng càng rộng.
+- The seasonal naive forecast is always too low by 3, because the values increase by 3 from one round to the next. If you add this 3, the forecast is exactly right in this example.
+~ Dự báo seasonal naive luôn thấp hơn 3, vì từ chu kỳ này sang chu kỳ sau các giá trị tăng thêm 3. Nếu cộng thêm 3 này thì trong ví dụ, dự báo đúng hoàn toàn.
+>h How to test a forecast correctly ~ Cách kiểm tra dự báo cho đúng
+>f train the model on the past ~ huấn luyện mô hình trên quá khứ | forecast the next period ~ dự báo giai đoạn tiếp theo | move forward in time and repeat ~ dời về phía trước rồi lặp lại
+- Never shuffle a time series. With `TimeSeriesSplit`, the test data always come after the training data.
+~ Đừng bao giờ xáo trộn chuỗi thời gian. Với `TimeSeriesSplit`, dữ liệu test luôn nằm sau dữ liệu train.
+>h How to measure the error of a forecast ~ Cách đo sai số của dự báo
+| Name | Formula | When to use it |
+| MAE | mean of $\vert y-\hat y\vert$ | if you want the error in the original units, such as cups |
+| RMSE | $\sqrt{\text{mean of }(y-\hat y)^2}$ | if large errors should have more weight |
+| MAPE | mean of $\left\vert\frac{y-\hat y}y\right\vert$ | if you want the error in percent; not possible when $y$ is near 0 |
+~| Tên | Công thức | Khi nào dùng |
+~|  | trung bình của $\vert y-\hat y\vert$ | khi muốn sai số theo đơn vị gốc, chẳng hạn số ly |
+~|  | $\sqrt{\text{trung bình của }(y-\hat y)^2}$ | khi muốn sai số lớn có trọng số cao hơn |
+~|  | trung bình của $\left\vert\frac{y-\hat y}y\right\vert$ | khi muốn sai số theo phần trăm; không dùng được khi $y$ gần 0 |
+>trap A forecast is never certain, so give an interval as well. The further you look into the future, the wider this interval becomes.
+~ Dự báo không bao giờ chắc chắn, nên hãy đưa kèm một khoảng. Dự báo càng xa về tương lai thì khoảng này càng rộng.
 @fig curve {v:{k:0},ctl:[['k','rule',0,3,1,['naive','seasonal','mean','seasonal + 3']]],o:(()=>{const Y=[10,12,17,13,15,20,16,18,23],F=[[20,20,20],[13,15,20],[14.5,14.5,14.5],[16,18,23]],li=(x,a)=>{const i=Math.max(0,Math.min(a.length-2,Math.floor(x)));return a[i]+(a[i+1]-a[i])*(x-i)};return{x:[.6,9.4],y:[7,26],xl:'\\text{day}',f:[x=>x<=6&&x>=1?li(Math.max(0,x-1),Y):NaN],c:[0],dots:v=>[...Y.slice(0,6).map((y,i)=>[i+1,y,0,9]),...Y.slice(6).map((y,i)=>[i+7,y,3,9]),...F[Math.round(v.k)].map((y,i)=>[i+7,y,2,7])]}})(),eq:v=>R`\text{black: what came, gold: forecast}\qquad\text{MAE}=\gd{${[3,3,4.5,0][Math.round(v.k)]}}`}
 
-## sql-py | SQL from inside Python | Dùng SQL từ trong Python
-Let the database do the heavy part, filtering and adding up. Bring only the small result into pandas.
-~ Để cơ sở dữ liệu làm phần nặng: lọc và cộng. Chỉ đưa kết quả nhỏ về pandas.
->h From a query to a table ~ Từ câu lệnh tới bảng
+## sql-py | Using SQL from Python | Dùng SQL từ Python
+A database can filter and add up large amounts of data very quickly. So let it do this part of the work, and load only the smaller result into pandas.
+~ Cơ sở dữ liệu lọc và cộng lượng dữ liệu lớn rất nhanh. Vì vậy hãy để nó làm phần việc này, rồi chỉ tải kết quả nhỏ hơn vào pandas.
+>h From a query to a DataFrame ~ Từ câu truy vấn tới DataFrame
 ```
 import sqlite3
 con = sqlite3.connect("shop.db")
@@ -286,35 +286,35 @@ pd.read_sql(q, con)
 #> 0   no  15.666667
 #> 1  yes  11.500000
 ```
->h Both directions ~ Cả hai chiều
+>h Moving data in both directions ~ Chuyển dữ liệu theo cả hai chiều
 | From | To | Code |
 | database | pandas | `pd.read_sql(q, con)` |
 | pandas | database | `df.to_sql("sales", con, index=False)` |
 ~| Từ | Sang | Code |
 ~| cơ sở dữ liệu | pandas |  |
 ~| pandas | cơ sở dữ liệu |  |
->h Values go in through a question mark ~ Đưa giá trị vào qua dấu hỏi
+>h How to insert a value into a query ~ Cách đưa giá trị vào câu truy vấn
 ```
 q = "SELECT day FROM sales WHERE cups > ?"
 con.execute(q, (14,)).fetchall()
 #> [('Tue',), ('Thu',)]
 ```
-- Never build the query with an f-string from what somebody typed in. `x'; DROP TABLE sales; --` would become part of your command. That attack is called **SQL injection**.
-~ Đừng bao giờ ghép câu lệnh bằng f-string từ thứ người khác gõ vào. `x'; DROP TABLE sales; --` sẽ trở thành một phần của lệnh. Kiểu tấn công này gọi là **SQL injection**.
->h Changing the data ~ Thay đổi dữ liệu
-| Command | Does |
-| `CREATE TABLE sales (day TEXT, cups INT)` | an empty table |
-| `INSERT INTO sales VALUES ('Mon', 12)` | a new row |
-| `UPDATE sales SET cups = 10 WHERE day = 'Wed'` | changes rows |
-| `DELETE FROM sales WHERE day = 'Fri'` | removes rows |
-~| Lệnh | Làm gì |
-~|  | một bảng trống |
+- Never put user input into a query with an f-string. If someone types `x'; DROP TABLE sales; --`, it becomes part of your command and deletes the table. This kind of attack is called **SQL injection**.
+~ Đừng bao giờ dùng f-string để đưa dữ liệu người dùng nhập vào câu truy vấn. Nếu ai đó gõ `x'; DROP TABLE sales; --` thì nó trở thành một phần của lệnh và xóa mất bảng. Kiểu tấn công này gọi là **SQL injection**.
+>h Commands that change the data ~ Các lệnh làm thay đổi dữ liệu
+| Command | What it does |
+| `CREATE TABLE sales (day TEXT, cups INT)` | creates an empty table |
+| `INSERT INTO sales VALUES ('Mon', 12)` | adds a row |
+| `UPDATE sales SET cups = 10 WHERE day = 'Wed'` | changes the values in certain rows |
+| `DELETE FROM sales WHERE day = 'Fri'` | deletes certain rows |
+~| Lệnh | Tác dụng |
+~|  | tạo một bảng trống |
 ~|  | thêm một dòng |
-~|  | đổi các dòng |
-~|  | xóa các dòng |
-- Nothing is saved until `con.commit()`.
-~ Chưa có gì được lưu cho tới khi `con.commit()`.
->h pandas or SQL? ~ pandas hay SQL?
+~|  | sửa giá trị ở một số dòng |
+~|  | xóa một số dòng |
+- The changes are only saved when you call `con.commit()`.
+~ Các thay đổi chỉ được lưu khi bạn gọi `con.commit()`.
+>h The same task in pandas and in SQL ~ Cùng một việc trong pandas và trong SQL
 | pandas | SQL |
 | `df[df.cups > 14]` | `WHERE cups > 14` |
 | `df.groupby("rain").cups.mean()` | `GROUP BY rain` with `AVG` |
@@ -325,41 +325,41 @@ con.execute(q, (14,)).fetchall()
 ~|  |  |
 ~|  |  |
 ~|  |  |
->trap `UPDATE` or `DELETE` without `WHERE` hits **every** row. Run it as a `SELECT` first and look at what it would touch.
-~ `UPDATE` hay `DELETE` mà thiếu `WHERE` thì trúng **mọi** dòng. Chạy thử bằng `SELECT` trước để xem nó sẽ đụng vào đâu.
+>trap `UPDATE` and `DELETE` without `WHERE` change **all** rows of the table. To be safe, first run a `SELECT` with the same condition and check which rows it returns.
+~ `UPDATE` và `DELETE` mà không có `WHERE` sẽ tác động lên **mọi** dòng của bảng. Để an toàn, hãy chạy `SELECT` với cùng điều kiện trước và xem nó trả về những dòng nào.
 
-## p10-story | Tell the story: finding first, details later | Kể câu chuyện: kết quả trước, chi tiết sau
-Nobody wants to hear the order in which you worked. They want to know what you found, how sure you are, and what to do now.
-~ Không ai cần nghe bạn đã làm theo thứ tự nào. Họ muốn biết bạn tìm ra gì, chắc cỡ nào, và giờ nên làm gì.
-| Part of the report | One sentence each |
-| finding | “On rainy days we sell about 4 cups less.” |
-| how sure | “95% interval: 1 to 7 cups, 60 days.” |
-| evidence | one chart, the title says the finding |
-| limits | “One stand, one winter, no random assignment.” |
-| next step | “Bring fewer pastries on rainy days, check again in March.” |
-~| Phần của báo cáo | Mỗi phần một câu |
-~| kết quả | “Ngày mưa bán ít hơn khoảng 4 ly.” |
-~| chắc cỡ nào | “Khoảng 95%: 1 tới 7 ly, 60 ngày.” |
-~| bằng chứng | một biểu đồ, tiêu đề nói ra kết quả |
-~| giới hạn | “Một quầy, một mùa đông, không chia ngẫu nhiên.” |
-~| bước tiếp theo | “Ngày mưa mang ít bánh hơn, tháng Ba xem lại.” |
->h Worked example: repair a sentence ~ Ví dụ: sửa một câu
+## p10-story | Presenting your results | Trình bày kết quả
+Your readers don't need to know in which order you did your work. They want to know what you found, how certain it is and what they should do now.
+~ Người đọc không cần biết bạn đã làm theo thứ tự nào. Họ muốn biết bạn tìm ra điều gì, chắc chắn tới đâu và bây giờ nên làm gì.
+| Part of the report | Example |
+| result | “On rainy days we sell about 4 cups less.” |
+| uncertainty | “The 95% interval is from 1 to 7 cups, based on 60 days.” |
+| evidence | one chart with the result as its title |
+| limitations | “The data come from one stand and one winter, and there was no random assignment.” |
+| recommendation | “We should bring fewer pastries on rainy days and check the numbers again in March.” |
+~| Phần của báo cáo | Ví dụ |
+~| kết quả | “Vào ngày mưa, ta bán ít hơn khoảng 4 ly.” |
+~| độ bất định | “Khoảng tin cậy 95% là từ 1 tới 7 ly, dựa trên 60 ngày.” |
+~| bằng chứng | một biểu đồ có tiêu đề nêu kết quả |
+~| hạn chế | “Dữ liệu chỉ từ một quầy trong một mùa đông, và không có phân ngẫu nhiên.” |
+~| đề xuất | “Vào ngày mưa nên mang ít bánh hơn, và xem lại số liệu vào tháng Ba.” |
+>h Worked example: improving three sentences ~ Ví dụ: sửa lại ba câu
 | Before | After |
-| “We ran a regression with p = 0.012.” | “On rainy days we sell about 4 cups less (95% interval 1 to 7).” |
-| “The model has 87% accuracy.” | “It's right 87% of the time. Always saying “no” would give 80%.” |
-| “Rain causes fewer sales.” | “Sales are lower on rainy days. We didn't run an experiment.” |
+| “We ran a regression with p = 0.012.” | “On rainy days we sell about 4 cups less (95% interval from 1 to 7).” |
+| “The model has 87% accuracy.” | “The model is right in 87% of the cases. If you always said “no”, you'd be right in 80%.” |
+| “Rain causes fewer sales.” | “Sales are lower on rainy days. Since this wasn't an experiment, there could be other reasons.” |
 ~| Trước | Sau |
-~| “Chúng tôi chạy regression, p = 0.012.” | “Ngày mưa bán ít hơn khoảng 4 ly (khoảng 95%: 1 tới 7).” |
-~| “Mô hình có accuracy 87%.” | “Nó đúng 87% số lần. Lúc nào cũng nói “không” thì được 80%.” |
-~| “Mưa làm giảm doanh số.” | “Ngày mưa bán ít hơn. Chúng tôi không làm thí nghiệm.” |
->h A partner project that stays calm ~ Làm đồ án hai người cho êm
->f one question, written down ~ một câu hỏi, viết hẳn ra | both look at the raw data ~ cả hai cùng xem dữ liệu gốc | split by step, not by page ~ chia theo bước, không chia theo trang | each reads the other's code ~ đọc code của nhau | restart and run all ~ restart and run all
-- Put the code on GitHub from day one, with a `README` that says how to run it.
-~ Đưa code lên GitHub từ ngày đầu, kèm `README` ghi cách chạy.
-- Write the report skeleton in week one: headings, and the chart you hope to show. Then you know which data you need.
-~ Viết khung báo cáo ngay tuần đầu: các đề mục, và biểu đồ bạn mong sẽ có. Vậy mới biết cần dữ liệu gì.
->h Slides ~ Slide
-- One message per slide, written as the title. If somebody reads only the titles, they should get the whole story.
-~ Mỗi slide một ý, viết ngay ở tiêu đề. Ai chỉ đọc tiêu đề cũng phải hiểu cả câu chuyện.
->trap Tried 20 things and report the one that worked? Say that there were 20. Otherwise the reader takes luck for a finding.
-~ Thử 20 thứ rồi chỉ báo cáo cái ra kết quả? Hãy nói rõ là có 20. Không thì người đọc tưởng may rủi là phát hiện.
+~| “Chúng tôi chạy hồi quy và được p = 0.012.” | “Vào ngày mưa, ta bán ít hơn khoảng 4 ly (khoảng tin cậy 95% từ 1 tới 7).” |
+~| “Mô hình có accuracy 87%.” | “Mô hình đúng trong 87% trường hợp. Nếu lúc nào cũng trả lời “không” thì đã đúng 80%.” |
+~| “Mưa làm giảm doanh số.” | “Doanh số thấp hơn vào ngày mưa. Vì đây không phải thí nghiệm nên có thể còn lý do khác.” |
+>h How to organize a project with a partner ~ Tổ chức đồ án làm chung hai người
+>f write down one research question ~ viết ra một câu hỏi nghiên cứu | look at the raw data together ~ cùng nhau xem dữ liệu gốc | divide the work by steps, not by pages ~ chia việc theo bước, không chia theo trang | read each other's code ~ đọc code của nhau | restart and run everything ~ khởi động lại và chạy hết
+- Put your code on GitHub from the first day, together with a `README` that explains how to run it.
+~ Hãy đưa code lên GitHub từ ngày đầu, kèm theo `README` giải thích cách chạy.
+- Write an outline of the report in the first week, with the headings and the charts you want to show. This way you find out early which data you need.
+~ Hãy lập dàn ý báo cáo ngay trong tuần đầu, gồm các đề mục và những biểu đồ muốn đưa vào. Nhờ vậy bạn sớm biết mình cần dữ liệu gì.
+>h Tips for the slides ~ Lưu ý khi làm slide
+- Each slide should have one message, and you write it as the title. Someone who only reads the titles should still understand the main points.
+~ Mỗi slide nên có một thông điệp, viết ngay ở tiêu đề. Người chỉ đọc các tiêu đề vẫn phải hiểu được ý chính.
+>trap If you tried 20 analyses and only one of them worked, you have to say so. Otherwise your readers can't know that this result may be due to chance.
+~ Nếu bạn đã thử 20 phân tích mà chỉ có một cái ra kết quả thì phải nói rõ. Nếu không, người đọc không thể biết rằng kết quả đó có thể chỉ do ngẫu nhiên.

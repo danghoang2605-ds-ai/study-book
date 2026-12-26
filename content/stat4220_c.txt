@@ -1,247 +1,247 @@
-## s2-plan | Seven steps, and most of them come before the data | Bảy bước, và phần lớn diễn ra trước khi có dữ liệu
-You can redo a weak analysis tomorrow. You can't repair a weak design, so most of the work comes before the data.
-~ Phân tích dở thì mai làm lại. Thiết kế dở thì không cứu được, nên phần lớn công việc nằm trước khi có dữ liệu.
-| Step | Which popcorn setting is best? |
-| **1. Objective** | fewest unpopped kernels |
-| **2. Response** | number of unpopped kernels, smaller is better |
-| **3. Factors, levels** | power 70% or 100%, time 2 or 3 minutes |
-| **4. Plan** | 4 combinations, 3 bags each, lottery for the order |
-| **5. Perform** | follow that order, note that bag 7 was torn |
-| **6. Analyze** | two-way ANOVA, then the residuals |
-| **7. Confirm** | 5 new bags at the best setting |
-~| Bước | Nổ bắp rang kiểu nào ngon nhất? |
-~| **1. Mục tiêu** | ít hạt không nổ nhất |
+## s2-plan | The seven steps of planning an experiment | Bảy bước lên kế hoạch cho một thí nghiệm
+If your analysis is weak, you can always redo it. If the design is weak, the data can't be repaired. That's why most of the work happens before you collect any data.
+~ Nếu phân tích chưa tốt thì lúc nào cũng làm lại được. Còn nếu thiết kế không tốt thì không có cách nào sửa dữ liệu. Vì vậy phần lớn công việc nằm ở giai đoạn trước khi thu dữ liệu.
+| Step | Example: how to make the best microwave popcorn |
+| **1. Objective** | as few unpopped kernels as possible |
+| **2. Response** | the number of unpopped kernels, where smaller is better |
+| **3. Factors and levels** | power 70% or 100%, time 2 or 3 minutes |
+| **4. Plan** | 4 combinations with 3 bags each, in random order |
+| **5. Perform** | follow that order, and write down that bag 7 was torn |
+| **6. Analyze** | do a two-way ANOVA and check the residuals |
+| **7. Confirm** | make 5 new bags at the best setting |
+~| Bước | Ví dụ: làm bắp rang bằng lò vi sóng sao cho ngon nhất |
+~| **1. Mục tiêu** | càng ít hạt không nổ càng tốt |
 ~| **2. Biến đáp ứng** | số hạt không nổ, càng nhỏ càng tốt |
-~| **3. Yếu tố, mức** | công suất 70% hay 100%, 2 hay 3 phút |
-~| **4. Lập kế hoạch** | 4 tổ hợp, mỗi tổ hợp 3 túi, bốc thăm thứ tự |
-~| **5. Thực hiện** | theo đúng thứ tự đó, ghi lại túi số 7 bị rách |
-~| **6. Phân tích** | ANOVA hai yếu tố, rồi xem phần dư |
-~| **7. Kiểm chứng** | 5 túi mới ở mức tốt nhất |
+~| **3. Yếu tố và mức** | công suất 70% hoặc 100%, thời gian 2 hoặc 3 phút |
+~| **4. Lập kế hoạch** | 4 tổ hợp, mỗi tổ hợp 3 túi, chạy theo thứ tự ngẫu nhiên |
+~| **5. Thực hiện** | làm đúng thứ tự đó, và ghi lại là túi số 7 bị rách |
+~| **6. Phân tích** | làm two-way ANOVA rồi kiểm tra phần dư |
+~| **7. Kiểm chứng** | làm thêm 5 túi mới ở cấu hình tốt nhất |
 >h How far apart should the levels be? ~ Các mức nên cách nhau bao xa?
-| Distance | Problem |
-| too close | the difference drowns in noise |
-| too far | $y$ may rise and fall in between, unseen |
-~| Khoảng cách | Vấn đề |
-~| gần quá | khác biệt chìm trong nhiễu |
-~| xa quá | $y$ có thể lên rồi xuống ở giữa mà bạn không thấy |
->h Which design for which question? ~ Câu hỏi nào, thiết kế nào?
-| Kind | Question | Design |
-| treatment comparison | which one is best? | one-way layout, blocks |
-| variable screening | which factors matter? | fractional factorial |
-| response surface | how does $y$ depend on them? | 3 or more levels |
-| system optimization | which setting is best? | small steps to the top |
-| system robustness | what works in all conditions? | dispersion, Unit 8 |
-~| Kiểu | Câu hỏi | Thiết kế |
-~| so sánh treatment | cái nào tốt nhất? | one-way layout, block |
-~| sàng lọc biến | yếu tố nào quan trọng? | fractional factorial |
-~| mặt đáp ứng (response surface) | $y$ phụ thuộc chúng ra sao? | từ 3 mức trở lên |
-~| tối ưu hệ thống | cấu hình nào tốt nhất? | đi từng bước nhỏ lên đỉnh |
-~| hệ thống bền vững (robust) | cái gì ổn trong mọi điều kiện? | độ phân tán, Unit 8 |
->tip Expect a curve? Use at least three levels.
-~ Nghĩ là có đường cong? Dùng ít nhất ba mức.
+| If the levels are | What can go wrong |
+| too close together | the difference is so small that you can't see it in the noise |
+| too far apart | $y$ may go up and down again in between, and you won't notice |
+~| Nếu các mức | Có thể gặp vấn đề gì |
+~| quá gần nhau | chênh lệch nhỏ tới mức không phân biệt được với nhiễu |
+~| quá xa nhau | ở giữa $y$ có thể tăng rồi giảm mà bạn không biết |
+>h Which design answers which question? ~ Mỗi loại câu hỏi dùng thiết kế nào?
+| Type of problem | Question | Design |
+| treatment comparison | Which treatment is best? | one-way layout, blocks |
+| variable screening | Which factors are important? | fractional factorial |
+| response surface | How does $y$ depend on the factors? | 3 or more levels |
+| system optimization | Which setting gives the best result? | small steps towards the optimum |
+| system robustness | Which setting works well under all conditions? | dispersion analysis, Unit 8 |
+~| Loại bài toán | Câu hỏi | Thiết kế |
+~| so sánh treatment | Treatment nào tốt nhất? | one-way layout, block |
+~| sàng lọc biến | Yếu tố nào quan trọng? | fractional factorial |
+~| mặt đáp ứng (response surface) | $y$ phụ thuộc vào các yếu tố ra sao? | từ 3 mức trở lên |
+~| tối ưu hệ thống | Cấu hình nào cho kết quả tốt nhất? | đi từng bước nhỏ về phía điểm tối ưu |
+~| hệ thống bền vững (robust) | Cấu hình nào chạy tốt trong mọi điều kiện? | phân tích độ phân tán, Unit 8 |
+>tip If you expect the relationship to be curved, use at least three levels. With two levels you can only fit a straight line.
+~ Nếu bạn nghĩ quan hệ là đường cong thì hãy dùng ít nhất ba mức. Chỉ có hai mức thì chỉ fit được đường thẳng.
 @fig curve {v:{d:6},ctl:[['d','distance',5,90,1]],o:(()=>{const f=x=>18+30*Math.exp(-(((x-140)/32)**2));return{h:f,x:[90,200],y:[10,56],xl:'\\text{temperature}',yl:'\\text{yield}',f:[f],c:[3],d:['3 5'],w:[1.4],under:(p,F,v)=>[100,100+v.d].map((x,i)=>rc(F.X(x)-11,F.Y(f(x)+3),22,F.Y(f(x)-3)-F.Y(f(x)+3),i?BL:OR,.22,4)).join(''),dots:v=>[[100,f(100),1,10],[100+v.d,f(100+v.d),0,10]]}})(),eq:(v,o)=>{const d=o.h(100+v.d)-o.h(100);return R`\text{levels }100\text{ and }${Math.round(100+v.d)}\qquad\text{difference }\gd{${n(d)}}${Math.abs(d)<6?R`\ \og{\text{drowned in the noise }\pm3}`:v.d>52?R`\ \og{\text{the peak is missed}}`:''}`}}
 @ok v.d>=34&&v.d<=46 ;; {d:40}
->g Choose the second level so that the difference is as large as possible.
-~ Chọn mức thứ hai sao cho chênh lệch lớn nhất.
->w About 40 degrees apart. With 80 degrees both levels give the same yield, and you would report “temperature does nothing”, although it matters most of all.
-~ Cách nhau khoảng 40 độ. Với 80 độ, hai mức cho cùng năng suất và bạn sẽ báo cáo “nhiệt độ không có tác dụng”, trong khi nó quan trọng nhất.
+>g Choose the second level so that the difference you see is as large as possible.
+~ Chọn mức thứ hai sao cho chênh lệch thấy được là lớn nhất.
+>w About 40 degrees apart works best. If the levels are 80 degrees apart, both give the same yield. You would then report that temperature has no effect, although it's the most important factor.
+~ Cách nhau khoảng 40 độ là tốt nhất. Nếu hai mức cách nhau 80 độ thì năng suất bằng nhau. Khi đó bạn sẽ báo cáo là nhiệt độ không có tác dụng, trong khi nó lại là yếu tố quan trọng nhất.
 
-## s5-ofat | One factor at a time stops at the wrong place | Thay từng yếu tố một sẽ dừng sai chỗ
-Find the best temperature, keep it, then find the best time. It feels careful, but it can stop at the wrong place.
-~ Tìm nhiệt độ tốt nhất, giữ nguyên, rồi tìm thời gian tốt nhất. Nghe cẩn thận, nhưng có thể dừng sai chỗ.
->h Worked example: the four corners in the picture ~ Ví dụ: bốn góc trong hình
+## s5-ofat | Why changing one factor at a time can fail | Vì sao thay đổi từng yếu tố một có thể thất bại
+It seems careful to find the best temperature first, keep it fixed, and then look for the best time. But this method can stop at a setting that isn't the best one.
+~ Tìm nhiệt độ tốt nhất trước, giữ cố định, rồi mới tìm thời gian tốt nhất: cách làm này nghe rất cẩn thận. Nhưng nó có thể dừng lại ở một cấu hình không phải tốt nhất.
+>h Worked example with the four corners in the picture ~ Ví dụ tính tay với bốn góc trong hình
 | | short | long |
 | cool | 33 | 20 |
 | hot | 20 | **84** |
 ~| | ngắn | lâu |
 ~| mát |  |  |
 ~| nóng |  |  |
-#. Start at cool and short: 33.
-~ Bắt đầu ở mát và ngắn: 33.
-#. Only hotter: 20. Only longer: 20. Both look bad, so you stay at 33.
-~ Chỉ nóng hơn: 20. Chỉ lâu hơn: 20. Cái nào cũng tệ, nên bạn ở lại 33.
-#. Raise **both** and you'd get 84, but one at a time never tries that.
-~ Tăng **cả hai** thì được 84, nhưng thử từng yếu tố một thì không bao giờ thử tới.
->h The two strategies ~ Hai cách làm
-| | One at a time | All combinations |
-| sees interactions | no | yes |
-| each run helps | one comparison | **all** effects |
-| 3 factors, 4 runs against 4 | 16 runs | 8 runs |
+#. You start with a cool oven and a short time, and get 33.
+~ Bạn bắt đầu với nhiệt độ thấp và thời gian ngắn, được 33.
+#. If you only raise the temperature you get 20, and if you only bake longer you also get 20. Both look worse, so you stay at 33.
+~ Nếu chỉ tăng nhiệt độ thì được 20, chỉ tăng thời gian cũng được 20. Cả hai đều tệ hơn, nên bạn giữ nguyên ở 33.
+#. Raising **both** would give 84, but with one factor at a time you never try this combination.
+~ Nếu tăng **cả hai** thì được 84, nhưng khi thay đổi từng yếu tố một bạn sẽ không bao giờ thử tới tổ hợp này.
+>h Comparing the two strategies ~ So sánh hai chiến lược
+| | One factor at a time | All combinations |
+| Does it detect interactions? | no | yes |
+| What is each run used for? | one comparison | **every** effect |
+| Runs needed for 3 factors, comparing 4 values with 4 | 16 | 8 |
 ~| | Từng yếu tố một | Mọi tổ hợp |
-~| thấy interaction | không | có |
-~| mỗi lần chạy giúp cho | một so sánh | **mọi** hiệu ứng |
-~| 3 yếu tố, 4 lần so với 4 lần | 16 lần | 8 lần |
+~| Có phát hiện tương tác không? | không | có |
+~| Mỗi lần chạy dùng cho việc gì? | một so sánh | **mọi** hiệu ứng |
+~| Số lần chạy với 3 yếu tố, mỗi so sánh 4 giá trị với 4 giá trị | 16 | 8 |
 >h Hidden replication ~ Lặp ẩn (hidden replication)
-Two factors, four runs:
-~ Hai yếu tố, bốn lần chạy:
-- To judge $A$, compare the 2 runs with high $A$ to the 2 with low $A$. $B$ is once high, once low in each pair and cancels.
-~ Muốn xét $A$, so 2 lần $A$ cao với 2 lần $A$ thấp. Mỗi cặp có $B$ một lần cao một lần thấp nên triệt tiêu.
-- To judge $B$, group the **same** four runs the other way.
-~ Muốn xét $B$, chia **chính** bốn lần đó theo cách khác.
->h Is it ever good enough? ~ Có khi nào nó đủ tốt không?
-- Only without interaction. And one at a time never shows you whether there is one.
-~ Chỉ khi không có interaction. Mà làm từng yếu tố một thì chẳng bao giờ biết có hay không.
+Take two factors and four runs:
+~ Xét hai yếu tố với bốn lần chạy:
+- For the effect of $A$, you compare the 2 runs with high $A$ to the 2 runs with low $A$. Each of these pairs has $B$ once high and once low, so the effect of $B$ cancels.
+~ Muốn tìm hiệu ứng của $A$, bạn so 2 lần chạy có $A$ cao với 2 lần có $A$ thấp. Trong mỗi cặp, $B$ một lần cao một lần thấp nên ảnh hưởng của $B$ triệt tiêu.
+- For the effect of $B$, you use the **same** four runs and just group them the other way.
+~ Muốn tìm hiệu ứng của $B$, bạn vẫn dùng **chính** bốn lần chạy đó, chỉ chia nhóm theo cách khác.
+>h Is one factor at a time ever enough? ~ Có khi nào thay từng yếu tố một là đủ không?
+- It's fine when there's no interaction. The problem is that this method can't tell you if there is one.
+~ Cách này ổn khi không có tương tác. Vấn đề là chính cách làm này không cho bạn biết có tương tác hay không.
 @fig hill
 @ok Math.round(v.m)===1&&Math.round(v.s)===3 ;; {m:1,s:3}
->g Walk through both strategies with four runs each. Which one finds the good corner?
-~ Đi qua cả hai chiến lược, mỗi cái bốn lần chạy. Cái nào tìm ra góc tốt?
->w One factor at a time takes small steps here: 33, 40, 28, 61. Then each factor has had its turn and it stops, although the top is 90. The four corners give 33, 20, 20 and 84, so they show that both changes together help.
-~ Thay từng yếu tố ở đây đi các bước nhỏ: 33, 40, 28, 61. Rồi yếu tố nào cũng đã tới lượt nên nó dừng, dù đỉnh là 90. Bốn góc cho 33, 20, 20 và 84, nên cho thấy đổi cả hai cùng lúc mới có lợi.
+>g Go through both strategies, with four runs each. Which one finds the best corner?
+~ Chạy thử cả hai chiến lược, mỗi chiến lược bốn lần. Chiến lược nào tìm ra góc tốt nhất?
+>w Changing one factor at a time gives 33, 40, 28 and 61. After that both factors have been tried and the method stops, although the maximum is 90. The four corners give 33, 20, 20 and 84, so they show that changing both factors together is what helps.
+~ Thay từng yếu tố một cho 33, 40, 28 và 61. Đến đó cả hai yếu tố đều đã được thử nên phương pháp dừng lại, dù giá trị lớn nhất là 90. Bốn góc cho 33, 20, 20 và 84, nên ta thấy ngay rằng phải thay đổi cả hai yếu tố cùng lúc thì mới có lợi.
 
-## s8-disp | Hit the target with little variation: two analyses | Đúng đích và ít dao động: hai phân tích
-Sometimes best means **on target**, like a layer of exactly 14.5 micrometers. Then you care about the mean and about the spread.
-~ Đôi khi tốt nhất là **đúng đích**, ví dụ lớp phủ dày đúng 14.5 micromet. Khi đó bạn quan tâm cả trung bình lẫn độ phân tán.
-| Measure each run several times | Response |
+## s8-disp | Hitting a target with little variation | Đạt đúng mục tiêu với ít biến động
+Sometimes the best result is the one closest to a **target**, for example a layer that is exactly 14.5 micrometers thick. Then you have to look at both the mean and the variance.
+~ Đôi khi kết quả tốt nhất là kết quả gần với **giá trị mục tiêu** nhất, chẳng hạn một lớp phủ dày đúng 14.5 micromet. Khi đó phải xem xét cả trung bình lẫn phương sai.
+| With several measurements per run, analyze | Response |
 | **location** | $\bar y_i$, the mean of run $i$ |
 | **dispersion** | $z_i=\ln s_i^2$, the log variance of run $i$ |
-~| Đo mỗi lần chạy vài lần | Response |
+~| Khi mỗi lần chạy có nhiều số đo, ta phân tích | Biến đáp ứng |
 ~| **vị trí (location)** | $\bar y_i$, trung bình của lần chạy $i$ |
-~| **độ phân tán (dispersion)** | $z_i=\ln s_i^2$, log phương sai của lần chạy $i$ |
->h Nominal-the-best in two steps ~ Nominal-the-best trong hai bước
->f choose levels that make the spread small ~ chọn mức làm độ phân tán nhỏ | move the mean to the target with an **adjustment factor** ~ dời trung bình về đích bằng một **adjustment factor**
-- An adjustment factor moves the mean but not the spread.
-~ Adjustment factor làm đổi trung bình mà không đổi độ phân tán.
-- The other way round, shrinking the spread could push the mean off target again.
-~ Làm ngược lại thì lúc giảm phân tán, trung bình có thể lệch khỏi đích.
->h The analysis ~ Cách phân tích
-#. Compute $\bar y_i$ and $\ln s_i^2$ for every run, then all effects of both.
-~ Tính $\bar y_i$ và $\ln s_i^2$ cho mỗi lần chạy, rồi tính mọi hiệu ứng của cả hai.
-#. Two half-normal plots, two small models.
-~ Vẽ hai đồ thị half-normal, viết hai mô hình nhỏ.
-#. Set the dispersion factors to quiet, then solve $\hat y=$ target.
-~ Đặt các yếu tố phân tán ở mức êm nhất, rồi giải $\hat y=$ đích.
->h Worked example: hit 14.2 ~ Ví dụ tính tay: đích là 14.2
-Say $\hat z=-1.4-0.5x_A$ and $\hat y=14+0.5x_B$. $B$ is a time, 40 s ($-$) or 60 s ($+$).
-~ Giả sử $\hat z=-1.4-0.5x_A$ và $\hat y=14+0.5x_B$. $B$ là thời gian, 40 giây ($-$) hoặc 60 giây ($+$).
-#. Quiet: $x_A=+1$
-~ Êm nhất: $x_A=+1$
-#. On target: $14+0.5x_B=14.2$, so $x_B=0.4$
-~ Đúng đích: $14+0.5x_B=14.2$, nên $x_B=0.4$
-#. Back to seconds: $50+0.4\cdot10=54$
-~ Đổi về giây: $50+0.4\cdot10=54$
->v Why the log of the variance? ~ Vì sao lấy log của phương sai?
-- Factors usually **multiply** a variance. $\ln(2s^2)=\ln2+\ln s^2$ turns that into adding, which our models need.
-~ Các yếu tố thường **nhân** phương sai lên. $\ln(2s^2)=\ln2+\ln s^2$ biến nó thành cộng, đúng dạng mô hình cần.
-- $\ln s_i^2$ also has about the same variance everywhere, roughly $2/(n-1)$.
-~ $\ln s_i^2$ cũng có phương sai gần như nhau ở mọi nơi, khoảng $2/(n-1)$.
->trap For “larger is better” and “smaller is better” the order turns around: first the mean, then the spread.
-~ Với “càng lớn càng tốt” và “càng nhỏ càng tốt” thì thứ tự đảo lại: trung bình trước, phân tán sau.
+~| **độ phân tán (dispersion)** | $z_i=\ln s_i^2$, log của phương sai ở lần chạy $i$ |
+>h The two steps when a target value is best (nominal-the-best) ~ Hai bước khi giá trị mục tiêu là tốt nhất (nominal-the-best)
+>f choose factor levels that make the variation small ~ chọn mức các yếu tố để biến động nhỏ | move the mean to the target with an **adjustment factor** ~ dùng một **adjustment factor** để đưa trung bình về mục tiêu
+- An adjustment factor is a factor that changes the mean but not the variation.
+~ Adjustment factor là yếu tố làm thay đổi trung bình mà không làm thay đổi biến động.
+- The order matters. If you set the mean first, reducing the variation afterwards could move the mean away from the target again.
+~ Thứ tự ở đây rất quan trọng. Nếu chỉnh trung bình trước thì lúc giảm biến động sau đó, trung bình có thể lại lệch khỏi mục tiêu.
+>h Steps of the analysis ~ Các bước phân tích
+#. Compute $\bar y_i$ and $\ln s_i^2$ for every run, and then all the effects for both responses.
+~ Tính $\bar y_i$ và $\ln s_i^2$ cho mỗi lần chạy, rồi tính mọi hiệu ứng cho cả hai biến đáp ứng.
+#. Draw a half-normal plot for each response and write down a model with only the active effects.
+~ Vẽ half-normal plot cho từng biến đáp ứng và viết mô hình chỉ gồm các hiệu ứng active.
+#. Set the dispersion factors to the levels with the least variation, and then solve $\hat y=$ target.
+~ Đặt các yếu tố ảnh hưởng tới biến động ở mức cho biến động nhỏ nhất, rồi giải $\hat y=$ mục tiêu.
+>h Worked example: the target is 14.2 ~ Ví dụ tính tay: giá trị mục tiêu là 14.2
+Suppose the models are $\hat z=-1.4-0.5x_A$ and $\hat y=14+0.5x_B$, where $B$ is a time of 40 s ($-$) or 60 s ($+$).
+~ Giả sử hai mô hình là $\hat z=-1.4-0.5x_A$ và $\hat y=14+0.5x_B$, trong đó $B$ là thời gian 40 giây ($-$) hoặc 60 giây ($+$).
+#. The variation is smallest when $x_A=+1$.
+~ Biến động nhỏ nhất khi $x_A=+1$.
+#. To hit the target you need $14+0.5x_B=14.2$, so $x_B=0.4$.
+~ Muốn đạt mục tiêu thì $14+0.5x_B=14.2$, nên $x_B=0.4$.
+#. Converted back to seconds, that's $50+0.4\cdot10=54$.
+~ Đổi lại ra giây là $50+0.4\cdot10=54$.
+>v Why do we take the log of the variance? ~ Vì sao phải lấy log của phương sai?
+- A factor usually **multiplies** the variance by some amount. Since $\ln(2s^2)=\ln2+\ln s^2$, the log turns this multiplication into an addition, and that's the form our models use.
+~ Một yếu tố thường **nhân** phương sai lên bao nhiêu lần đó. Vì $\ln(2s^2)=\ln2+\ln s^2$ nên lấy log sẽ đổi phép nhân thành phép cộng, đúng dạng mà mô hình của ta cần.
+- A second advantage is that $\ln s_i^2$ has almost the same variance for every run, about $2/(n-1)$.
+~ Một lợi ích nữa là $\ln s_i^2$ có phương sai gần như bằng nhau ở mọi lần chạy, khoảng $2/(n-1)$.
+>trap For “larger is better” and “smaller is better” problems the order is reversed. You choose the levels for the mean first and reduce the variation afterwards.
+~ Với bài toán “càng lớn càng tốt” và “càng nhỏ càng tốt” thì thứ tự ngược lại: chọn mức theo trung bình trước, rồi mới giảm biến động.
 @fig aim
 @ok v.a>0&&v.d>0 ;; {a:1,d:1}
->g First make the spread small, then hit the target.
-~ Trước hết làm dao động nhỏ, rồi nhắm trúng đích.
->w $A=+$ controls the spread, $D=+$ moves the mean to 14.5 without changing the spread. So $D$ is the adjustment factor.
-~ $A=+$ kiểm soát dao động, $D=+$ dời trung bình tới 14.5 mà không đổi dao động. Vậy $D$ là yếu tố điều chỉnh.
+>g First make the variation small, then bring the mean to the target.
+~ Trước hết làm cho biến động nhỏ, sau đó đưa trung bình về đúng mục tiêu.
+>w $A=+$ makes the variation small, and $D=+$ moves the mean to 14.5 without changing the variation. So $D$ is the adjustment factor.
+~ $A=+$ làm biến động nhỏ lại, còn $D=+$ đưa trung bình về 14.5 mà không làm thay đổi biến động. Vậy $D$ là adjustment factor.
 
-## s9-clear | Clear effects: which estimates can you trust? | Hiệu ứng “clear”: ước lượng nào đáng tin?
-In a fraction every estimate is a sum of aliases. Whether you can trust it depends on the partners.
-~ Trong thiết kế chạy một phần, ước lượng nào cũng là tổng các alias. Tin được hay không là do các “bạn cùng nhóm”.
-| Shortest alias has | Name | Trust it? |
-| 1 or 2 letters | not clear | you need an argument |
-| 3 letters | **clear** | yes, three-factor interactions are rarely real |
-| 4 or more | **strongly clear** | yes, with almost no assumption |
-~| Alias ngắn nhất có | Tên | Tin được không? |
-~| 1 hoặc 2 chữ | không clear | phải có lập luận |
-~| 3 chữ |  | được, interaction ba yếu tố hiếm khi có thật |
-~| từ 4 chữ |  | được, gần như không cần giả định |
->h Straight from the resolution ~ Suy thẳng từ resolution
+## s9-clear | Clear effects: which estimates can you trust? | Clear effects: những ước lượng nào đáng tin?
+In a fractional design, every estimate is the sum of several aliased effects. How far you can trust it depends on which other effects are in that sum.
+~ Trong thiết kế fractional, mỗi ước lượng là tổng của nhiều hiệu ứng bị alias. Tin được nó tới đâu là tùy vào những hiệu ứng khác nằm trong tổng đó.
+| The shortest alias has | The effect is called | Can you trust the estimate? |
+| 1 or 2 letters | not clear | not without further arguments |
+| 3 letters | **clear** | yes, because three-factor interactions are rarely real |
+| 4 or more letters | **strongly clear** | yes, with almost no assumptions |
+~| Alias ngắn nhất có | Hiệu ứng được gọi là | Ước lượng có đáng tin không? |
+~| 1 hoặc 2 chữ | không clear | chưa, phải lập luận thêm |
+~| 3 chữ |  | có, vì tương tác ba yếu tố hiếm khi có thật |
+~| từ 4 chữ |  | có, gần như không cần giả định gì |
+>h What the resolution already tells you ~ Resolution đã cho biết những gì
 | Resolution | Main effects | Two-factor interactions |
-| III | check each one | check each one |
-| IV | clear | often mixed with each other |
+| III | you have to check each one | you have to check each one |
+| IV | clear | often aliased with each other |
 | V | strongly clear | clear |
-~| Resolution | Hiệu ứng chính | Interaction hai yếu tố |
-~|  | phải xem từng cái | phải xem từng cái |
-~|  |  | hay bị trộn với nhau |
+~| Resolution | Hiệu ứng chính | Tương tác hai yếu tố |
+~|  | phải kiểm tra từng cái | phải kiểm tra từng cái |
+~|  |  | hay bị alias lẫn nhau |
 ~|  |  |  |
->h Worked example: two ways to halve a $2^5$ ~ Ví dụ: hai cách lấy nửa của $2^5$
-| Plan | Good | Bad |
-| $I=BCDE$ | everything with $Q$ is strongly clear | $BC=DE$ and similar pairs |
-| $I=BCDEQ$ | all 10 two-factor interactions are clear | $Q$ gets nothing special |
-~| Cách | Được | Mất |
-~|  | mọi thứ có $Q$ đều strongly clear | $BC=DE$ và các cặp tương tự |
-~|  | cả 10 interaction hai yếu tố đều clear | $Q$ không có gì đặc biệt |
-- Take the first one only if you expect $Q$ to be special.
-~ Chỉ chọn cách đầu nếu bạn nghĩ $Q$ đặc biệt.
->trap Clear isn't the same as significant. Clear tells you **which** effect a number belongs to, not whether it's large.
-~ Clear khác với có ý nghĩa thống kê. Clear cho biết con số đó là của hiệu ứng **nào**, chứ không nói nó lớn hay nhỏ.
+>h Worked example: two ways to take half of a $2^5$ design ~ Ví dụ: hai cách lấy một nửa thiết kế $2^5$
+| Design | Advantage | Disadvantage |
+| $I=BCDE$ | every effect with $Q$ is strongly clear | $BC=DE$, and other pairs like it |
+| $I=BCDEQ$ | all 10 two-factor interactions are clear | $Q$ doesn't get any special protection |
+~| Thiết kế | Ưu điểm | Nhược điểm |
+~|  | mọi hiệu ứng có $Q$ đều strongly clear | $BC=DE$ và các cặp tương tự |
+~|  | cả 10 tương tác hai yếu tố đều clear | $Q$ không được ưu tiên gì |
+- Use the first design only if you have a reason to think that $Q$ is especially important.
+~ Chỉ dùng thiết kế đầu khi bạn có lý do để nghĩ rằng $Q$ đặc biệt quan trọng.
+>trap Clear doesn't mean significant. It tells you **which** effect a number belongs to, but not whether that effect is large.
+~ Clear không có nghĩa là có ý nghĩa thống kê. Nó cho biết con số đó là của hiệu ứng **nào**, chứ không nói hiệu ứng đó lớn hay nhỏ.
 @fig tables {o:{t:v=>{const w=v.k>.5?'BCDEQ':'BCDE',m=(a,b)=>[...a].filter(c=>!b.includes(c)).join('')+[...b].filter(c=>!a.includes(c)).join(''),s=x=>[...x].sort((a,b)=>'BCDEQ'.indexOf(a)-'BCDEQ'.indexOf(b)).join(''),st=n=>n<3?'no':n===3?'clear':'strongly',L=['B','C','D','E','Q'],T=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)T.push(L[i]+L[j]);const row=x=>{const a=s(m(x,w));return[x,a,st(a.length)]},hl=R=>(i,j)=>j===2?(R[i][2]==='no'?'o':R[i][2]==='clear'?'b':'g'):null,A=L.map(row),B=T.map(row);return[{title:'main effects',head:['effect','alias','clear?'],rows:A,hl:hl(A),mid:1},{title:'two-factor interactions',head:['effect','alias','clear?'],rows:B,hl:hl(B)}]}},v:{k:0},ctl:[['k','plan',0,1,1,['I = BCDE','I = BCDEQ']]],eq:v=>v.k>.5?R`\bl{\text{all 10 two-factor interactions are clear}}`:R`\og{\text{6 of 10 are mixed in pairs}}\qquad\gd{\text{all 4 with }Q\text{ are strongly clear}}`}
 @ok v.k>.5 ;; {k:1}
->g Choose the plan in which no two-factor interaction is mixed with another one.
-~ Chọn kế hoạch mà không tương tác hai yếu tố nào bị trộn với nhau.
->w $I=BCDEQ$, resolution V. The word has 5 letters, so 2 letters are always paired with 3.
-~ $I=BCDEQ$, resolution V. Từ này có 5 chữ nên 2 chữ luôn đi cặp với 3 chữ.
+>g Choose the design in which no two-factor interaction is aliased with another two-factor interaction.
+~ Chọn thiết kế mà không có tương tác hai yếu tố nào bị alias với một tương tác hai yếu tố khác.
+>w $I=BCDEQ$, which has resolution V. Since the word has 5 letters, an effect with 2 letters is always aliased with one that has 3.
+~ $I=BCDEQ$, có resolution V. Từ này có 5 chữ nên hiệu ứng 2 chữ luôn bị alias với hiệu ứng 3 chữ.
 
-## s10-var | More pots or more plants? Split the variance | Thêm chậu hay thêm cây? Tách phương sai ra
-More pots or more plants next time? That depends on which kind of luck is larger, so split the variance into its two **variance components**.
-~ Lần sau thêm chậu hay thêm cây? Còn tùy may rủi nào lớn hơn, nên hãy tách phương sai thành hai **thành phần (variance components)**.
-| Row | Estimates | So |
+## s10-var | More pots or more plants? Using variance components | Nên thêm chậu hay thêm cây? Dùng thành phần phương sai
+Before you repeat the experiment, you have to decide whether to use more pots or more plants per pot. The answer depends on where most of the variation comes from, so we split the variance into two **variance components**.
+~ Trước khi làm lại thí nghiệm, bạn phải quyết định nên thêm chậu hay thêm cây trong mỗi chậu. Câu trả lời tùy vào phần lớn biến động đến từ đâu, nên ta tách phương sai thành hai **thành phần phương sai (variance components)**.
+| Row of the table | What it estimates | Solving for the component |
 | plants | $\sigma_\eta^2$ | $\hat\sigma_\eta^2=\text{MS}_{\text{obs}}$ |
 | pots | $\sigma_\eta^2+n\,\sigma_\epsilon^2$ | $\hat\sigma_\epsilon^2=\dfrac{\text{MS}_{\text{exp}}-\text{MS}_{\text{obs}}}n$ |
-~| Dòng | Ước lượng | Vậy |
+~| Dòng trong bảng | Ước lượng cái gì | Suy ra thành phần |
 ~| cây |  |  |
 ~| chậu |  |  |
 >h Worked example: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$ ~ Ví dụ tính tay: $n=4$, $\text{MS}_{\text{exp}}=18$, $\text{MS}_{\text{obs}}=2$
-- $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Pots differ more than the plants inside them.
-~ $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Các chậu khác nhau nhiều hơn các cây trong chậu.
->h Plan the next experiment ~ Lên kế hoạch lần sau
+- From the two rows we get $\hat\sigma_\eta^2=2$ and $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. So the pots differ from each other more than the plants within a pot do.
+~ Từ hai dòng này, ta có $\hat\sigma_\eta^2=2$ và $\hat\sigma_\epsilon^2=\frac{18-2}4=4$. Như vậy các chậu khác nhau nhiều hơn so với các cây trong cùng một chậu.
+>h Planning the next experiment ~ Lên kế hoạch cho thí nghiệm sau
 $$\operatorname{Var}(\bar y_{i\cdot\cdot})=\frac{\sigma_\epsilon^2}r+\frac{\sigma_\eta^2}{rn}$$
-| 24 plants per treatment | Variance |
+| 24 plants per treatment | Variance of the treatment mean |
 | 2 pots of 12 | $\frac42+\frac2{24}=2.08$ |
 | 6 pots of 4 | $\frac46+\frac2{24}=0.75$ |
-~| 24 cây mỗi treatment | Phương sai |
+~| 24 cây cho mỗi treatment | Phương sai của trung bình treatment |
 ~| 2 chậu, mỗi chậu 12 |  |
 ~| 6 chậu, mỗi chậu 4 |  |
-- More pots shrink both parts. More plants per pot shrink only the second.
-~ Thêm chậu thì cả hai phần cùng nhỏ. Thêm cây trong chậu chỉ làm nhỏ phần sau.
->h How alike are plants in one pot? ~ Các cây chung chậu giống nhau cỡ nào?
-- $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ is their correlation. Near 1, a second plant tells you almost nothing new.
-~ $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$ là tương quan của chúng. Gần 1 thì cây thứ hai gần như không cho biết gì mới.
->trap $\text{MS}_{\text{exp}}$ below $\text{MS}_{\text{obs}}$ gives a negative variance. That's luck when pots hardly differ. Report 0.
-~ $\text{MS}_{\text{exp}}$ nhỏ hơn $\text{MS}_{\text{obs}}$ thì ra phương sai âm. Đó là do may rủi khi các chậu hầu như không khác nhau. Cứ báo cáo 0.
+- More pots make both terms smaller, while more plants per pot only reduce the second term.
+~ Thêm chậu làm cả hai số hạng cùng nhỏ lại, còn thêm cây trong mỗi chậu chỉ làm giảm số hạng thứ hai.
+>h How similar are plants in the same pot? ~ Các cây trong cùng một chậu giống nhau tới đâu?
+- Their correlation is $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$. If it's close to 1, measuring a second plant in the same pot gives you hardly any new information.
+~ Tương quan giữa chúng là $\rho=\dfrac{\sigma_\epsilon^2}{\sigma_\epsilon^2+\sigma_\eta^2}$. Nếu giá trị này gần 1 thì đo thêm cây thứ hai trong cùng chậu gần như không cho thêm thông tin gì.
+>trap If $\text{MS}_{\text{exp}}$ is smaller than $\text{MS}_{\text{obs}}$, the estimated variance is negative. This can happen by chance when the pots hardly differ. In that case you report 0.
+~ Nếu $\text{MS}_{\text{exp}}$ nhỏ hơn $\text{MS}_{\text{obs}}$ thì phương sai ước lượng ra số âm. Chuyện này có thể xảy ra ngẫu nhiên khi các chậu gần như không khác nhau. Lúc đó bạn báo cáo là 0.
 @fig bars {o:{y:v=>[0,Math.max(.6,(v.e/2+v.p/24)*1.15)],yl:'\\operatorname{Var}',b:v=>[2,3,4,6,12,24].map(r=>[String(r),v.p/24,1,n(v.e/r+v.p/24),[v.e/r,0]])},v:{e:4,p:2},ctl:[['e','pots $\\sigma_\\epsilon^2$',0,6,.5],['p','plants $\\sigma_\\eta^2$',0,6,.5]],eq:v=>R`24\text{ plants in }r=2,3,\dots,24\text{ pots}\qquad\bl{\sigma_\epsilon^2/r}+\og{\sigma_\eta^2/24}`}
 @ok v.e<.01&&v.p>0 ;; {e:0,p:2}
->g When does it not matter how the 24 plants are divided into pots?
-~ Khi nào thì chia 24 cây vào các chậu ra sao cũng như nhau?
->w Only if the pots don't differ at all, $\sigma_\epsilon^2=0$. In every other case more pots with fewer plants win.
-~ Chỉ khi các chậu hoàn toàn không khác nhau, $\sigma_\epsilon^2=0$. Mọi trường hợp khác thì nhiều chậu với ít cây hơn sẽ thắng.
+>g In which case doesn't it matter how the 24 plants are divided into pots?
+~ Trong trường hợp nào thì chia 24 cây vào các chậu kiểu gì cũng như nhau?
+>w Only when the pots don't differ at all, that is when $\sigma_\epsilon^2=0$. In all other cases it's better to have more pots with fewer plants in each.
+~ Chỉ khi các chậu hoàn toàn không khác nhau, tức là $\sigma_\epsilon^2=0$. Trong mọi trường hợp khác, dùng nhiều chậu và ít cây mỗi chậu sẽ tốt hơn.
 
-## reg-qq | Q–Q plot: are the residuals normal? | Q–Q plot: phần dư có phân phối chuẩn không?
-A **Q–Q plot** compares your residuals with a perfect normal sample of the same size. If the points follow the line, the normal assumption is fine.
-~ **Q–Q plot** so phần dư của bạn với một mẫu chuẩn hoàn hảo cùng cỡ. Các điểm đi theo đường thẳng thì giả định phân phối chuẩn là ổn.
-| The points | The residuals are | Then |
-| follow the line | normal | go on |
-| leave it at both ends, like an S | heavy-tailed, too many far values | look for outliers |
-| make one bow | skewed to one side | try $\log y$ or $\sqrt y$ |
-| follow it, except one | fine, except one | check that run |
+## reg-qq | The Q–Q plot: are the residuals normal? | Q–Q plot: phần dư có phân phối chuẩn không?
+A **Q–Q plot** compares your residuals with the values you'd expect from a normal distribution. If the points lie close to the line, the normal assumption is reasonable.
+~ **Q–Q plot** so phần dư của bạn với các giá trị kỳ vọng từ một phân phối chuẩn. Nếu các điểm nằm gần đường thẳng thì giả định phân phối chuẩn là hợp lý.
+| The points | The residuals are | What to do |
+| follow the line | close to normal | you can continue |
+| leave the line at both ends, in an S shape | heavy-tailed, with too many extreme values | look for outliers |
+| form a single bend | skewed to one side | try $\log y$ or $\sqrt y$ |
+| follow the line except for one point | normal apart from that point | check that run |
 ~| Các điểm | Phần dư | Làm gì |
-~| đi theo đường thẳng | chuẩn | làm tiếp |
-~| rời đường ở cả hai đầu, như chữ S | đuôi dày, quá nhiều giá trị xa | tìm outlier |
-~| cong thành một cánh cung | lệch về một phía | thử $\log y$ hoặc $\sqrt y$ |
-~| đi theo, trừ một điểm | ổn, trừ một điểm | xem lại lần chạy đó |
->h How it's made ~ Hình được vẽ thế nào
-#. Sort the residuals from small to large.
+~| đi theo đường thẳng | gần phân phối chuẩn | có thể làm tiếp |
+~| rời đường thẳng ở cả hai đầu, giống chữ S | có đuôi dày, tức là quá nhiều giá trị rất xa | tìm outlier |
+~| uốn cong về một phía | bị lệch (skewed) | thử $\log y$ hoặc $\sqrt y$ |
+~| đi theo đường thẳng, trừ một điểm | bình thường, trừ điểm đó | xem lại lần chạy đó |
+>h How the plot is made ~ Đồ thị được vẽ thế nào
+#. Sort the residuals from smallest to largest.
 ~ Xếp phần dư từ nhỏ tới lớn.
-#. For rank $i$ of $n$, find where a normal curve would put it: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, in R `qnorm`.
-~ Với hạng $i$ trong $n$, tìm chỗ mà đường chuẩn sẽ đặt nó: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, trong R là `qnorm`.
-#. Plot your value against that one.
-~ Vẽ giá trị của bạn theo giá trị đó.
+#. For the value with rank $i$ out of $n$, find the matching value of the standard normal curve: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, which is `qnorm` in R.
+~ Với giá trị có hạng $i$ trong $n$ giá trị, tìm giá trị tương ứng của phân phối chuẩn: $\Phi^{-1}\!\left(\frac{i-0.5}n\right)$, trong R là `qnorm`.
+#. Plot your sorted residuals against these normal values.
+~ Vẽ phần dư đã xếp thứ tự theo các giá trị chuẩn này.
 >h Worked example: the five plants ~ Ví dụ tính tay: năm cái cây
 The residuals of $\hat y=0.7+2.1x$ are $0.2,\,-0.9,\,1,\,-0.1,\,-0.2$.
 ~ Phần dư của $\hat y=0.7+2.1x$ là $0.2,\,-0.9,\,1,\,-0.1,\,-0.2$.
-| Rank | Yours | A normal curve says |
+| Rank | Your residual | Expected from a normal curve |
 | 1 | $-0.9$ | $\Phi^{-1}(0.1)=-1.28$ |
 | 2 | $-0.2$ | $\Phi^{-1}(0.3)=-0.52$ |
 | 3 | $-0.1$ | $0$ |
 | 4 | $0.2$ | $0.52$ |
 | 5 | $1$ | $1.28$ |
-~| Hạng | Của bạn | Đường chuẩn nói |
+~| Hạng | Phần dư của bạn | Kỳ vọng từ phân phối chuẩn |
 ~|  |  |  |
 ~|  |  |  |
 ~|  |  |  |
 ~|  |  |  |
 ~|  |  |  |
-- Both columns climb in step, so nothing looks wrong. Five points can't show much, though.
-~ Hai cột tăng cùng nhịp nên không thấy gì bất thường. Nhưng năm điểm thì cũng chẳng cho thấy được nhiều.
+- Both columns increase at a similar pace, so there's no sign of a problem. Keep in mind that five points can't tell you very much.
+~ Hai cột tăng với nhịp gần giống nhau nên không có dấu hiệu bất thường. Nhưng nhớ rằng chỉ năm điểm thì cũng không nói được nhiều.
 >h In R and Python ~ Trong R và Python
 ```
 # R
@@ -249,33 +249,33 @@ qqnorm(resid(g)); qqline(resid(g))
 # Python
 sm.qqplot(g.resid, line="s")
 ```
->trap Don't panic over a few wiggles. Small samples always wiggle, and the normal assumption is the mildest of all. Only a clear pattern counts.
-~ Đừng hoảng vì vài chỗ nhấp nhô. Mẫu nhỏ lúc nào cũng nhấp nhô, và giả định chuẩn là giả định nhẹ nhất. Chỉ hình dạng rõ ràng mới đáng lo.
+>trap Don't worry about small deviations from the line. Small samples always show some, and normality is the least critical of the assumptions. You should only react to a clear pattern.
+~ Đừng lo khi các điểm lệch khỏi đường một chút. Mẫu nhỏ lúc nào cũng vậy, và phân phối chuẩn là giả định ít quan trọng nhất. Chỉ khi thấy hình dạng rõ ràng thì bạn mới cần xử lý.
 @fig qq
 @ok near(v.k,1,.02) ;; {k:1}
->g Which pattern shows too many far values on both sides?
-~ Kiểu nào cho thấy quá nhiều giá trị xa ở cả hai phía?
->w The S shape. The left end lies below the line and the right end above it, so both tails reach farther than a normal curve would.
-~ Hình chữ S. Đầu trái nằm dưới đường, đầu phải nằm trên, nên cả hai đuôi vươn xa hơn đường chuẩn.
+>g Which pattern shows too many extreme values on both sides?
+~ Kiểu nào cho thấy có quá nhiều giá trị rất xa ở cả hai phía?
+>w The S shape. The left end lies below the line and the right end lies above it, so the values on both sides are more extreme than a normal curve would give.
+~ Hình chữ S. Đầu trái nằm dưới đường thẳng còn đầu phải nằm trên, nên giá trị ở cả hai phía đều xa hơn so với phân phối chuẩn.
 
-## s1-code | One regression, in R and in Python | Một hồi quy, viết bằng R và bằng Python
-The homework of this course has R problems and Python problems. The steps are the same, only the names differ.
-~ Bài tập môn này có cả câu làm bằng R lẫn câu làm bằng Python. Các bước giống nhau, chỉ khác tên lệnh.
-| You want | R | Python |
+## s1-code | Fitting a regression in R and in Python | Fit một mô hình hồi quy bằng R và bằng Python
+The homework in this course uses both R and Python. The steps are the same in both languages, and only the names of the commands are different.
+~ Bài tập của môn này dùng cả R lẫn Python. Các bước ở hai ngôn ngữ giống nhau, chỉ khác tên lệnh.
+| What you want | R | Python |
 | read a file | `d <- read.table("a.txt", header=TRUE)` | `d = pd.read_csv("a.txt", sep=r"\s+")` |
 | fit | `g <- lm(y ~ x, d)` | `g = smf.ols("y ~ x", d).fit()` |
 | slopes, $R^2$, $F$ | `summary(g)` | `g.summary()` |
 | ANOVA table | `anova(g)` | `sm.stats.anova_lm(g)` |
 | intervals | `confint(g)` | `g.conf_int()` |
 | residuals, fit | `resid(g)`, `fitted(g)` | `g.resid`, `g.fittedvalues` |
-~| Bạn cần | R | Python |
+~| Bạn muốn | R | Python |
 ~| đọc file |  |  |
 ~| fit |  |  |
 ~| độ dốc, $R^2$, $F$ |  |  |
 ~| bảng ANOVA |  |  |
 ~| khoảng tin cậy |  |  |
 ~| phần dư, giá trị fit |  |  |
->h The five plants in R ~ Năm cái cây trong R
+>h The five-point example in R ~ Ví dụ năm điểm viết bằng R
 ```
 x <- c(1, 2, 3, 4, 5)
 y <- c(3, 4, 8, 9, 11)
@@ -285,7 +285,7 @@ anova(g)
 #> x          1   44.1  44.100  69.632 0.003608
 #> Residuals  3    1.9   0.633
 ```
->h The same in Python ~ Cũng vậy trong Python
+>h The same example in Python ~ Cũng ví dụ đó viết bằng Python
 ```
 import pandas as pd
 import statsmodels.api as sm
@@ -298,18 +298,18 @@ sm.stats.anova_lm(g).round(4)
 #> x        1.0   44.1 44.1000 69.6316 0.0036
 #> Residual 3.0    1.9  0.6333     NaN    NaN
 ```
-- Same numbers. The Python code in this course expects these three imports at the top.
-~ Cùng các con số. Code Python trong môn này coi như bạn đã có ba dòng import đó ở đầu.
->h Small changes to the formula ~ Đổi công thức một chút
-| You write | It means |
-| `y ~ x - 1` | no intercept |
-| `sqrt(y) ~ x` | root of $y$, in Python `np.sqrt(y) ~ x` |
-| `y ~ factor(trt)` | groups, in Python `C(trt)` |
-~| Bạn viết | Nghĩa là |
-~|  | không có hệ số chặn |
-~|  | căn của $y$, trong Python là `np.sqrt(y) ~ x` |
-~|  | các nhóm, trong Python là `C(trt)` |
->h Two plots after every fit ~ Fit xong thì vẽ hai hình
+- The numbers are the same as in R. All Python code in this course assumes that these three imports are at the top of the file.
+~ Kết quả giống hệt bên R. Mọi đoạn code Python trong môn này đều giả định ba dòng import này đã có ở đầu file.
+>h Changing the formula ~ Thay đổi công thức
+| What you write | What it does |
+| `y ~ x - 1` | removes the intercept |
+| `sqrt(y) ~ x` | uses the square root of $y$, written `np.sqrt(y) ~ x` in Python |
+| `y ~ factor(trt)` | treats `trt` as groups, written `C(trt)` in Python |
+~| Bạn viết | Tác dụng |
+~|  | bỏ hệ số chặn |
+~|  | dùng căn bậc hai của $y$, trong Python viết `np.sqrt(y) ~ x` |
+~|  | coi `trt` là các nhóm, trong Python viết `C(trt)` |
+>h Two plots to draw after every fit ~ Hai đồ thị nên vẽ sau mỗi lần fit
 ```
 # R
 plot(fitted(g), resid(g)); abline(h = 0)
@@ -318,12 +318,12 @@ qqnorm(resid(g)); qqline(resid(g))
 plt.scatter(g.fittedvalues, g.resid)
 sm.qqplot(g.resid, line="s")
 ```
->trap `anova(g)` judges each predictor only after the rows above it, so the order in the formula matters. In `summary(g)` it doesn't.
-~ `anova(g)` chỉ xét mỗi biến sau các dòng phía trên nó, nên thứ tự trong công thức có ảnh hưởng. Trong `summary(g)` thì không.
+>trap `anova(g)` tests each predictor after the ones listed above it, so the order in the formula matters. In `summary(g)` the order makes no difference.
+~ `anova(g)` kiểm định mỗi biến sau khi đã tính các biến nằm trên nó, nên thứ tự trong công thức có ảnh hưởng. Với `summary(g)` thì thứ tự không quan trọng.
 
 ## s3-code | One-way layout in R and in Python | One-way layout bằng R và bằng Python
-Three steps: say that the treatment is a group, print the ANOVA table, ask Tukey who differs.
-~ Ba bước: nói rằng treatment là nhóm, in bảng ANOVA, rồi hỏi Tukey ai khác ai.
+There are three steps: tell the software that the treatment is a group, print the ANOVA table, and use Tukey's method to see which groups differ.
+~ Có ba bước: khai báo treatment là nhóm, in bảng ANOVA, rồi dùng phương pháp Tukey để xem những nhóm nào khác nhau.
 >h In R ~ Trong R
 ```
 y <- c(4, 6, 5, 9, 8, 10, 6, 8, 7)
@@ -339,8 +339,8 @@ TukeyHSD(g)
 #> C-A    2 -0.5052 4.5052 0.1089
 #> C-B   -2 -4.5052 0.5052 0.1089
 ```
-- B-A: 0 isn't between 1.49 and 6.51, so A and B differ. The other two intervals contain 0.
-~ B-A: 0 không nằm giữa 1.49 và 6.51, nên A và B khác nhau. Hai khoảng còn lại đều chứa 0.
+- In the row B-A, 0 isn't between 1.49 and 6.51, so A and B differ. The other two intervals contain 0.
+~ Ở dòng B-A, số 0 không nằm giữa 1.49 và 6.51 nên A và B khác nhau. Hai khoảng còn lại đều chứa 0.
 - `plot(TukeyHSD(g))` draws the three intervals.
 ~ `plot(TukeyHSD(g))` vẽ ba khoảng đó.
 >h In Python ~ Trong Python
@@ -353,9 +353,9 @@ g = smf.ols("y ~ C(trt)", d).fit()
 sm.stats.anova_lm(g)
 print(pairwise_tukeyhsd(d["y"], d["trt"]))
 ```
-- In the last column, `reject`, True means: these two groups differ.
-~ Cột cuối `reject` ghi True nghĩa là hai nhóm đó khác nhau.
->h Cutoffs without a table ~ Lấy ngưỡng không cần tra bảng
+- If the last column, `reject`, says True, the two groups in that row differ significantly.
+~ Nếu cột cuối `reject` ghi True thì hai nhóm ở dòng đó khác nhau có ý nghĩa thống kê.
+>h Getting the cutoffs without a table ~ Lấy ngưỡng mà không cần tra bảng
 ```
 # R
 qtukey(0.95, 3, 6)     #> 4.339
@@ -367,20 +367,20 @@ studentized_range.ppf(0.95, 3, 6)
 t.ppf(1 - 0.05/6, 6)
 f.sf(12, 2, 6)
 ```
-- In this order: $q$ for Tukey, $t$ for Bonferroni, the p-value of $F=12$.
-~ Theo thứ tự: $q$ của Tukey, $t$ của Bonferroni, p-value của $F=12$.
-- In `0.05/6` the 6 is $2k'$: two sides times 3 pairs. The other 6 is the df.
-~ Trong `0.05/6`, số 6 là $2k'$: hai phía nhân 3 cặp. Số 6 còn lại là df.
->h Residuals by group ~ Phần dư theo từng nhóm
-- R: `boxplot(resid(g) ~ trt)`. Python: `sns.boxplot(x=d["trt"], y=g.resid)`.
-~ R: `boxplot(resid(g) ~ trt)`. Python: `sns.boxplot(x=d["trt"], y=g.resid)`.
->trap `TukeyHSD` wants a model from `aov`. Give it one from `lm` and it stops with an error.
-~ `TukeyHSD` cần mô hình tạo bằng `aov`. Đưa mô hình của `lm` vào là nó báo lỗi rồi dừng.
+- The three results are $q$ for Tukey, $t$ for Bonferroni, and the p-value for $F=12$.
+~ Ba kết quả lần lượt là $q$ của Tukey, $t$ của Bonferroni và p-value của $F=12$.
+- The 6 in `0.05/6` is $2k'$, which is two sides times 3 pairs. The other 6 is the df.
+~ Số 6 trong `0.05/6` là $2k'$, tức là hai phía nhân 3 cặp. Số 6 còn lại là df.
+>h Plotting the residuals by group ~ Vẽ phần dư theo từng nhóm
+- In R you can use `boxplot(resid(g) ~ trt)`, and in Python `sns.boxplot(x=d["trt"], y=g.resid)`.
+~ Trong R dùng `boxplot(resid(g) ~ trt)`, trong Python dùng `sns.boxplot(x=d["trt"], y=g.resid)`.
+>trap `TukeyHSD` only works with a model made by `aov`. If you give it a model from `lm`, it stops with an error.
+~ `TukeyHSD` chỉ dùng được với mô hình tạo bằng `aov`. Nếu đưa vào mô hình từ `lm` thì nó sẽ báo lỗi.
 
-## s8-code | All effects of the cube in a few lines | Mọi hiệu ứng của khối lập phương trong vài dòng
-Code every factor as $-1$ and $+1$, fit all interactions, double the coefficients. That's the whole analysis.
-~ Ghi mỗi yếu tố thành $-1$ và $+1$, fit đủ mọi interaction, rồi nhân đôi hệ số. Phân tích chỉ có vậy.
->h In R: the eight runs of the cube ~ Trong R: tám lần chạy của khối lập phương
+## s8-code | Computing all effects of a $2^3$ design in R and Python | Tính mọi hiệu ứng của thiết kế $2^3$ bằng R và Python
+Code each factor as $-1$ and $+1$, fit a model with all interactions, and multiply the coefficients by 2. The results are the effects.
+~ Mã hóa mỗi yếu tố thành $-1$ và $+1$, fit mô hình có đủ mọi tương tác, rồi nhân các hệ số với 2. Kết quả chính là các hiệu ứng.
+>h In R, with the eight runs of the cube ~ Trong R, với tám lần chạy của khối lập phương
 ```
 A <- rep(c(-1, 1), 4)
 B <- rep(c(-1, -1, 1, 1), 2)
@@ -391,9 +391,9 @@ eff <- 2 * coef(g)[-1]
 #>    A    B    C  A:B  A:C  B:C A:B:C
 #> 23.0 -5.0  1.5  1.5 10.0  0.0   0.5
 ```
-- `A * B * C` writes all seven terms, `[-1]` drops the intercept.
-~ `A * B * C` viết đủ bảy số hạng, `[-1]` bỏ hệ số chặn.
->h The same in Python ~ Cũng vậy trong Python
+- `A * B * C` stands for all seven terms, and `[-1]` removes the intercept from the output.
+~ `A * B * C` là cách viết gọn cho cả bảy số hạng, còn `[-1]` bỏ hệ số chặn khỏi kết quả.
+>h The same analysis in Python ~ Cũng phân tích đó trong Python
 ```
 A = np.tile([-1, 1], 4)
 B = np.tile([-1, -1, 1, 1], 2)
@@ -404,7 +404,7 @@ d = pd.DataFrame({"A": A, "B": B,
 g = smf.ols("y ~ A * B * C", d).fit()
 eff = 2 * g.params.iloc[1:]
 ```
->h The half-normal plot ~ Vẽ half-normal plot
+>h Drawing the half-normal plot ~ Vẽ half-normal plot
 ```
 # R
 s <- sort(abs(eff))
@@ -417,12 +417,12 @@ i = np.arange(1, 8)
 q = norm.ppf(0.5 + 0.5 * (i - 0.5) / 7)
 plt.scatter(q, s)
 ```
-- 7 is the number of effects, $2^3-1$. With four factors it's 15.
-~ 7 là số hiệu ứng, $2^3-1$. Bốn yếu tố thì là 15.
->h Interaction plots ~ Vẽ interaction plot
-- R: `interaction.plot(A, C, y)`, then `interaction.plot(C, A, y)`.
-~ R: `interaction.plot(A, C, y)`, rồi `interaction.plot(C, A, y)`.
-- Python: `interaction_plot(A, C, y)` from `statsmodels.graphics.factorplots`.
-~ Python: `interaction_plot(A, C, y)` lấy từ `statsmodels.graphics.factorplots`.
->trap Keep the factors as plain numbers $-1$ and $1$. With `factor(A)` the coefficients are differences from the low level, and doubling them gives nonsense.
-~ Để các yếu tố là số $-1$ và $1$ bình thường. Viết `factor(A)` thì hệ số là chênh lệch so với mức thấp, nhân đôi lên là vô nghĩa.
+- The number 7 is the number of effects, $2^3-1$. With four factors it would be 15.
+~ Số 7 ở đây là số hiệu ứng, $2^3-1$. Nếu có bốn yếu tố thì sẽ là 15.
+>h Drawing interaction plots ~ Vẽ interaction plot
+- In R, use `interaction.plot(A, C, y)` and then `interaction.plot(C, A, y)`.
+~ Trong R, dùng `interaction.plot(A, C, y)` rồi `interaction.plot(C, A, y)`.
+- In Python, use `interaction_plot(A, C, y)` from `statsmodels.graphics.factorplots`.
+~ Trong Python, dùng `interaction_plot(A, C, y)` lấy từ `statsmodels.graphics.factorplots`.
+>trap Keep the factors as the plain numbers $-1$ and $1$. If you write `factor(A)`, each coefficient becomes a difference from the low level, and doubling it no longer gives the effect.
+~ Hãy để các yếu tố là số $-1$ và $1$ bình thường. Nếu viết `factor(A)` thì mỗi hệ số trở thành chênh lệch so với mức thấp, và nhân đôi nó lên không còn ra hiệu ứng nữa.

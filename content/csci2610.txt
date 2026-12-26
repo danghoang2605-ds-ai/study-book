@@ -1,105 +1,105 @@
-## d1-if | “If p then q” is a promise, broken in only one case | “Nếu p thì q” là một lời hứa, chỉ bị phá trong đúng một trường hợp
-“If it rains, I bring an umbrella.” That's a promise, called an **implication**. It's broken only if it rains and there's no umbrella.
-~ “Nếu trời mưa thì tôi mang ô.” Đó là một lời hứa, gọi là **mệnh đề kéo theo (implication)**. Chỉ thất hứa khi trời mưa mà không có ô.
-| $p$ rain | $q$ umbrella | $p\to q$ | |
+## d1-if | Implications: “if p, then q” | Mệnh đề kéo theo: “nếu p thì q”
+The sentence “If it rains, I bring an umbrella” is an **implication**. You can think of it as a promise. The promise is broken only when it rains and I don't have an umbrella.
+~ Câu “Nếu trời mưa thì tôi mang ô” là một **mệnh đề kéo theo (implication)**. Có thể xem nó như một lời hứa. Lời hứa chỉ bị phá vỡ khi trời mưa mà tôi không mang ô.
+| $p$: it rains | $q$: I have an umbrella | $p\to q$ | |
 | T | T | T | kept |
 | T | F | **F** | broken |
-| F | T | T | nothing was promised |
-| F | F | T | nothing was promised |
-~| $p$ mưa | $q$ có ô | $p\to q$ | |
-~|  |  |  | giữ lời |
-~|  |  |  | thất hứa |
-~|  |  |  | đâu có hứa gì |
-~|  |  |  | đâu có hứa gì |
+| F | T | T | it didn't rain, so the promise says nothing |
+| F | F | T | it didn't rain, so the promise says nothing |
+~| $p$: trời mưa | $q$: tôi có ô | $p\to q$ | |
+~|  |  |  | lời hứa được giữ |
+~|  |  |  | lời hứa bị phá vỡ |
+~|  |  |  | trời không mưa nên lời hứa không áp dụng |
+~|  |  |  | trời không mưa nên lời hứa không áp dụng |
 $$p\to q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\to\neg p$$
-- $\equiv$ means **equivalent**: same truth table. All three are false only for $p$ true, $q$ false.
-~ $\equiv$ là **tương đương**: cùng bảng chân trị. Cả ba chỉ sai khi $p$ đúng, $q$ sai.
->h Three relatives ~ Ba người họ hàng
-| Name | Sentence | Same as the promise? |
-| **contrapositive** $\neg q\to\neg p$ | no umbrella, so no rain | yes |
-| **converse** $q\to p$ | umbrella, so rain | no |
-| **inverse** $\neg p\to\neg q$ | no rain, so no umbrella | no |
-~| Tên | Câu | Giống lời hứa không? |
-~| **phản đảo (contrapositive)** $\neg q\to\neg p$ | không có ô, vậy không mưa | có |
-~| **đảo (converse)** $q\to p$ | có ô, vậy trời mưa | không |
-~| **phản (inverse)** $\neg p\to\neg q$ | không mưa, vậy không có ô | không |
-- “Ends in 0, so divisible by 5” is true. Turn it around and it's false: 15.
-~ “Tận cùng là 0 thì chia hết cho 5” là đúng. Đảo ngược lại thì sai: số 15.
->h The other signs ~ Các ký hiệu khác
-- A **proposition** is a sentence that's true or false: “7 is prime”. “Come here!” isn't one.
-~ **Mệnh đề (proposition)** là câu đúng hoặc sai: “7 là số nguyên tố”. “Lại đây!” thì không phải.
-- $\neg$ not, $\land$ and, $\lor$ or (both allowed), $\oplus$ one but not both
-~ $\neg$ không, $\land$ và, $\lor$ hoặc (cả hai cũng được), $\oplus$ chỉ đúng một trong hai
-- $p\leftrightarrow q$ (iff): both directions, true when $p$ and $q$ have the same value
-~ $p\leftrightarrow q$ (iff): hai chiều, đúng khi $p$ và $q$ cùng giá trị
->trap The negation of $p\to q$ isn't another “if”. It's $p\land\neg q$: it rained and there was no umbrella.
-~ Phủ định của $p\to q$ không phải một câu “nếu” khác. Nó là $p\land\neg q$: trời mưa và không có ô.
+- The symbol $\equiv$ means **equivalent**, which means that the statements have the same truth table. All three statements above are false only when $p$ is true and $q$ is false.
+~ Ký hiệu $\equiv$ nghĩa là **tương đương (equivalent)**, tức là các mệnh đề có cùng bảng chân trị. Cả ba mệnh đề ở trên chỉ sai khi $p$ đúng và $q$ sai.
+>h Contrapositive, converse and inverse ~ Mệnh đề phản đảo, đảo và phản
+| Name | In words | Equivalent to $p\to q$? |
+| **contrapositive** $\neg q\to\neg p$ | if I have no umbrella, it isn't raining | yes |
+| **converse** $q\to p$ | if I have an umbrella, it's raining | no |
+| **inverse** $\neg p\to\neg q$ | if it isn't raining, I have no umbrella | no |
+~| Tên | Nói bằng lời | Có tương đương với $p\to q$ không? |
+~| **phản đảo (contrapositive)** $\neg q\to\neg p$ | nếu tôi không có ô thì trời không mưa | có |
+~| **đảo (converse)** $q\to p$ | nếu tôi có ô thì trời mưa | không |
+~| **phản (inverse)** $\neg p\to\neg q$ | nếu trời không mưa thì tôi không có ô | không |
+- For example, “if a number ends in 0, it's divisible by 5” is true. The converse is false, because 15 is divisible by 5 but doesn't end in 0.
+~ Ví dụ, “nếu một số tận cùng là 0 thì nó chia hết cho 5” là đúng. Mệnh đề đảo thì sai, vì 15 chia hết cho 5 nhưng không tận cùng là 0.
+>h Other logical symbols ~ Các ký hiệu logic khác
+- A **proposition** is a sentence that is either true or false, such as “7 is prime”. The command “Come here!” isn't a proposition.
+~ **Mệnh đề (proposition)** là một câu hoặc đúng hoặc sai, chẳng hạn “7 là số nguyên tố”. Câu ra lệnh “Lại đây!” không phải là mệnh đề.
+- $\neg$ means not, $\land$ means and, and $\lor$ means or, where both may be true. $\oplus$ means that exactly one of the two is true.
+~ $\neg$ là phủ định, $\land$ là “và”, $\lor$ là “hoặc” (cả hai cùng đúng cũng được). $\oplus$ nghĩa là đúng một trong hai.
+- $p\leftrightarrow q$ is read “p if and only if q” (iff). It's true when $p$ and $q$ have the same truth value.
+~ $p\leftrightarrow q$ đọc là “p khi và chỉ khi q” (iff). Nó đúng khi $p$ và $q$ có cùng giá trị chân lý.
+>trap The negation of $p\to q$ isn't another “if” statement. It's $p\land\neg q$, which here means that it rained and I had no umbrella.
+~ Phủ định của $p\to q$ không phải là một câu “nếu… thì” khác. Nó là $p\land\neg q$, ở đây nghĩa là trời mưa và tôi không có ô.
 @fig truth {o:{v:['p','q'],c:[['\\neg p\\lor q',(p,q)=>!p||q],['\\neg q\\to\\neg p',(p,q)=>q||!p,2],['q\\to p',(p,q)=>!q||p],['p\\to q',(p,q)=>!p||q]]}}
 @ok v.r===1 ;; {r:1}
->g Tap the only row where $p\to q$ is false.
+>g Tap the only row in which $p\to q$ is false.
 ~ Bấm vào dòng duy nhất mà $p\to q$ sai.
->w $p$ true and $q$ false. Compare the columns: $\neg p\lor q$ and the contrapositive agree in every row, the converse doesn't.
-~ $p$ đúng và $q$ sai. So các cột: $\neg p\lor q$ và phản đảo giống nhau ở mọi dòng, còn mệnh đề đảo thì không.
+>w It's the row where $p$ is true and $q$ is false. If you compare the columns, $\neg p\lor q$ and the contrapositive agree with $p\to q$ in every row, but the converse doesn't.
+~ Đó là dòng $p$ đúng và $q$ sai. So sánh các cột, bạn sẽ thấy $\neg p\lor q$ và mệnh đề phản đảo giống $p\to q$ ở mọi dòng, còn mệnh đề đảo thì không.
 
-## d1-demorgan | De Morgan: “not” flips “and” into “or” | De Morgan: “không” biến “và” thành “hoặc”
-Push a “not” inside and the word in the middle flips: “and” becomes “or”, “or” becomes “and”.
-~ Đẩy “not” vào trong thì từ ở giữa đổi: “and” thành “or”, “or” thành “and”.
+## d1-demorgan | De Morgan's laws: negating “and” and “or” | Luật De Morgan: phủ định “và”, “hoặc”
+When you negate a statement with “and”, it turns into “or”, and a statement with “or” turns into “and”. Each part is negated as well.
+~ Khi phủ định một câu có “và” thì nó đổi thành “hoặc”, còn câu có “hoặc” thì đổi thành “và”. Từng vế cũng bị phủ định theo.
 $$\neg(p\land q)\equiv\neg p\lor\neg q,\qquad \neg(p\lor q)\equiv\neg p\land\neg q$$
-| You say | It means |
-| not both | at least one is missing |
-| neither | both are missing |
-~| Bạn nói | Nghĩa là |
-~| không phải cả hai | thiếu ít nhất một |
-~| không cái nào | thiếu cả hai |
->h Same rule for “all” and “some” ~ “Mọi” và “tồn tại” cũng vậy
+| In English | What it means |
+| “not both” | at least one of the two is false |
+| “neither” | both are false |
+~| Nói bằng lời | Nghĩa là |
+~| “không phải cả hai” | ít nhất một trong hai sai |
+~| “không cái nào” | cả hai đều sai |
+>h The same rule for “for all” and “there exists” ~ Quy tắc này cũng dùng cho “với mọi” và “tồn tại”
 $$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x),\qquad \neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$$
-- “For all” is a long “and”: $P(1)\land P(2)\land P(3)$. Its negation is a long “or”: some $x$ fails.
-~ “Với mọi” là một chuỗi “and” dài: $P(1)\land P(2)\land P(3)$. Phủ định của nó là chuỗi “or” dài: có $x$ nào đó sai.
->h Worked example: the one you'll meet most ~ Ví dụ: dạng hay gặp nhất
+- You can think of “for all” as a long “and”: $P(1)\land P(2)\land P(3)$. Its negation is then a long “or”, which says that $P(x)$ is false for at least one $x$.
+~ Có thể xem “với mọi” như một chuỗi “và” dài: $P(1)\land P(2)\land P(3)$. Khi đó phủ định của nó là một chuỗi “hoặc” dài, tức là $P(x)$ sai với ít nhất một $x$.
+>h Worked example: negating a “for all” with an “if” ~ Ví dụ: phủ định câu “với mọi” có chứa “nếu”
 $$\begin{aligned}\neg\forall x\,(P(x)\to Q(x))&\equiv\exists x\,\neg(P(x)\to Q(x))\\&\equiv\exists x\,(P(x)\land\neg Q(x))\end{aligned}$$
-- “Not every student who studies passes” means some student studies and doesn't pass. That student is a **counterexample**.
-~ “Không phải ai học cũng đậu” nghĩa là có người học mà không đậu. Người đó là một **phản ví dụ (counterexample)**.
->h How to negate ~ Cách phủ định
->f flip every quantifier ~ đổi mọi lượng từ | keep the order ~ giữ thứ tự | negate the inside ~ phủ định phần trong
-- $\forall x\,\exists y\,(x+y=0)$ becomes $\exists x\,\forall y\,(x+y\ne0)$
-~ $\forall x\,\exists y\,(x+y=0)$ thành $\exists x\,\forall y\,(x+y\ne0)$
-- “$x>3$ and $y<5$” becomes “$x\le3$ or $y\ge5$”
-~ “$x>3$ và $y<5$” thành “$x\le3$ hoặc $y\ge5$”
->trap “Not all students passed” doesn't mean “all students failed”. One failure is enough.
-~ “Không phải ai cũng đậu” không có nghĩa là “tất cả đều rớt”. Một người rớt là đủ.
+- The negation of “every student who studies passes” is “there's a student who studies but doesn't pass”. Such a student is called a **counterexample**.
+~ Phủ định của “mọi sinh viên có học bài đều đậu” là “có một sinh viên học bài nhưng không đậu”. Sinh viên đó gọi là một **phản ví dụ (counterexample)**.
+>h How to negate a longer statement ~ Cách phủ định một câu dài hơn
+>f change every quantifier to the other one ~ đổi mỗi lượng từ thành lượng từ kia | keep their order ~ giữ nguyên thứ tự | negate the part inside ~ phủ định phần bên trong
+- $\forall x\,\exists y\,(x+y=0)$ becomes $\exists x\,\forall y\,(x+y\ne0)$.
+~ $\forall x\,\exists y\,(x+y=0)$ trở thành $\exists x\,\forall y\,(x+y\ne0)$.
+- “$x>3$ and $y<5$” becomes “$x\le3$ or $y\ge5$”.
+~ “$x>3$ và $y<5$” trở thành “$x\le3$ hoặc $y\ge5$”.
+>trap “Not all students passed” doesn't mean that all students failed. It only means that at least one student failed.
+~ “Không phải mọi sinh viên đều đậu” không có nghĩa là tất cả đều rớt. Nó chỉ có nghĩa là có ít nhất một sinh viên rớt.
 @fig truth {o:{v:['p','q'],c:[['p\\land q',(p,q)=>p&&q],['\\neg(p\\land q)',(p,q)=>!(p&&q),2.1],['\\neg p\\lor\\neg q',(p,q)=>!p||!q,2.2],['\\neg p\\land\\neg q',(p,q)=>!p&&!q,2.2]]}}
 
-## d1-quant | Translate “all” with an arrow and “some” with an “and” | Dịch “mọi” bằng mũi tên, “có” bằng “và”
-$\forall$ means “for all”, $\exists$ means “there is”. These **quantifiers** come with a fixed partner.
-~ $\forall$ là “với mọi”, $\exists$ là “tồn tại”. Mỗi **lượng từ (quantifier)** đi với một dấu cố định.
+## d1-quant | Quantifiers: translating “all” and “some” | Lượng từ: diễn đạt “mọi” và “có”
+The symbols $\forall$ (for all) and $\exists$ (there exists) are called **quantifiers**. In translations, $\forall$ is usually followed by an implication, and $\exists$ by an “and”.
+~ Hai ký hiệu $\forall$ (với mọi) và $\exists$ (tồn tại) gọi là **lượng từ (quantifiers)**. Khi dịch câu, $\forall$ thường đi với mệnh đề kéo theo, còn $\exists$ thường đi với “và”.
 | Sentence | Symbols |
-| every student who studies passes | $\forall x\,(S(x)\to P(x))$ |
-| some student studies and passes | $\exists x\,(S(x)\land P(x))$ |
+| Every student who studies passes. | $\forall x\,(S(x)\to P(x))$ |
+| Some student studies and passes. | $\exists x\,(S(x)\land P(x))$ |
 ~| Câu | Ký hiệu |
-~| sinh viên nào học cũng đậu |  |
-~| có sinh viên học và đậu |  |
->h Worked example: “Every student has a friend who speaks French” ~ Ví dụ: “Sinh viên nào cũng có một người bạn nói tiếng Pháp”
-#. every student: $\forall x\,(S(x)\to\ \dots\ )$
-~ sinh viên nào cũng: $\forall x\,(S(x)\to\ \dots\ )$
-#. has a friend who: $\exists y\,(B(x,y)\land\ \dots\ )$
-~ có một người bạn mà: $\exists y\,(B(x,y)\land\ \dots\ )$
-#. together: $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$
-~ ghép lại: $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$
->h Order matters ~ Thứ tự quan trọng
-| For integers | Read it as | |
-| $\forall x\,\exists y\,(x+y=0)$ | see $x$, then pick $y$ | true |
-| $\exists y\,\forall x\,(x+y=0)$ | fix one $y$ for everybody | false |
-~| Với số nguyên | Đọc là | |
-~|  | thấy $x$ rồi mới chọn $y$ | đúng |
-~|  | chốt một $y$ cho tất cả | sai |
-- Think of a game: at $\forall$ your opponent chooses, at $\exists$ you do.
-~ Coi như trò chơi: tới $\forall$ đối thủ chọn, tới $\exists$ bạn chọn.
->h Predicate and domain ~ Vị từ và miền
-- $P(x)$ is a **predicate**, a sentence with a gap. The **domain** says which $x$ may fill it.
-~ $P(x)$ là **vị từ (predicate)**, một câu có chỗ trống. **Miền (domain)** cho biết $x$ nào được điền vào.
-- $\exists x\,(x^2=2)$ is true for real numbers and false for integers. So name the domain first.
-~ $\exists x\,(x^2=2)$ đúng với số thực, sai với số nguyên. Nên nói miền trước.
->h Tricky English ~ Tiếng Anh dễ nhầm
+~| Mọi sinh viên có học bài đều đậu. |  |
+~| Có một sinh viên vừa học bài vừa đậu. |  |
+>h Worked example: “Every student has a friend who speaks French” ~ Ví dụ: “Mọi sinh viên đều có một người bạn nói tiếng Pháp”
+#. “Every student” becomes $\forall x\,(S(x)\to\ \dots\ )$.
+~ “Mọi sinh viên” viết thành $\forall x\,(S(x)\to\ \dots\ )$.
+#. “has a friend who” becomes $\exists y\,(B(x,y)\land\ \dots\ )$.
+~ “có một người bạn mà” viết thành $\exists y\,(B(x,y)\land\ \dots\ )$.
+#. Together this gives $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$.
+~ Ghép lại được $\forall x\,\big(S(x)\to\exists y\,(B(x,y)\land F(y))\big)$.
+>h The order of the quantifiers matters ~ Thứ tự các lượng từ rất quan trọng
+| For integers | How to read it | |
+| $\forall x\,\exists y\,(x+y=0)$ | for each $x$ you can choose a suitable $y$ | true |
+| $\exists y\,\forall x\,(x+y=0)$ | one single $y$ has to work for every $x$ | false |
+~| Với các số nguyên | Cách đọc | |
+~|  | với mỗi $x$ có thể chọn một $y$ phù hợp | đúng |
+~|  | chỉ một $y$ duy nhất phải dùng được cho mọi $x$ | sai |
+- It can help to imagine a game between two players. At each $\forall$ your opponent chooses a value, and at each $\exists$ you choose one.
+~ Bạn có thể hình dung như một trò chơi hai người. Ở mỗi $\forall$, đối thủ chọn giá trị, còn ở mỗi $\exists$ thì bạn được chọn.
+>h Predicates and domains ~ Vị từ và miền
+- $P(x)$ is called a **predicate**. It becomes true or false once you put in a value for $x$. The **domain** tells you which values are allowed.
+~ $P(x)$ gọi là **vị từ (predicate)**. Nó trở thành đúng hoặc sai khi thay một giá trị cho $x$. **Miền (domain)** cho biết được thay những giá trị nào.
+- $\exists x\,(x^2=2)$ is true for real numbers and false for integers. That's why you should always say what the domain is.
+~ $\exists x\,(x^2=2)$ đúng với số thực nhưng sai với số nguyên. Vì vậy lúc nào cũng phải nói rõ miền là gì.
+>h Phrases that are easy to get wrong ~ Những cách nói tiếng Anh dễ nhầm
 | English | Symbols |
 | $p$ only if $q$ | $p\to q$ |
 | $q$ unless $p$ | $\neg p\to q$ |
@@ -110,58 +110,58 @@ $\forall$ means “for all”, $\exists$ means “there is”. These **quantifie
 ~| $q$ trừ khi $p$ |  |
 ~| $p$ là điều kiện đủ của $q$ |  |
 ~| $p$ là điều kiện cần của $q$ |  |
->trap Swap the partners and it breaks. $\forall x\,(S\land P)$ claims that everybody studies. $\exists x\,(S\to P)$ is true because of one lazy person.
-~ Đổi chỗ hai dấu là hỏng. $\forall x\,(S\land P)$ nói rằng ai cũng học bài. $\exists x\,(S\to P)$ thì chỉ cần một người lười là đúng.
+>trap Don't swap the two connectives. $\forall x\,(S\land P)$ would say that everyone studies and passes. $\exists x\,(S\to P)$ is already true if there's one person who doesn't study.
+~ Đừng dùng lẫn hai phép nối này. $\forall x\,(S\land P)$ sẽ có nghĩa là ai cũng học bài và đậu. Còn $\exists x\,(S\to P)$ thì chỉ cần có một người không học bài là đã đúng.
 @fig quant
 @ok (()=>{const q=SCENES.quant.is(v,o);return q.r.every(Boolean)&&!q.c.some(Boolean)})() ;; {m:[1,0,0,0,1,0,0,0,1]}
->g Change the cells until the first statement is true and the second is false.
-~ Đổi các ô tới khi câu thứ nhất đúng và câu thứ hai sai.
->w Every $x$ has its own $y$, but no single $y$ serves all of them. That's the picture of $x+y=0$: each number has its own partner. The other way round is impossible: one full column puts a T into every row.
-~ Mỗi $x$ có $y$ riêng, nhưng không có $y$ nào dùng chung cho tất cả. Đó là hình ảnh của $x+y=0$: mỗi số có bạn riêng. Chiều ngược lại là không thể: một cột toàn T thì dòng nào cũng có T.
+>g Change the cells until the first statement is true and the second one is false.
+~ Thay đổi các ô cho tới khi câu thứ nhất đúng và câu thứ hai sai.
+>w Every $x$ has some $y$, but no single $y$ works for all of them. The statement $x+y=0$ is like this, because each number has its own $y$. The other way round is impossible: if one column is full of T, every row contains a T.
+~ Mỗi $x$ đều có một $y$ nào đó, nhưng không có $y$ nào dùng được cho tất cả. $x+y=0$ chính là trường hợp này, vì mỗi số có một $y$ riêng. Ngược lại thì không thể xảy ra: nếu có một cột toàn T thì dòng nào cũng có T.
 
-## d1-proofs | Choose the proof by looking at the conclusion | Nhìn kết luận để chọn cách chứng minh
-The conclusion tells you which proof to try.
-~ Nhìn kết luận là biết nên thử kiểu chứng minh nào.
-| Method | Use it when | What you do |
-| **direct** | definitions unpack easily | unpack, compute, pack again |
-| **contraposition** | the hypothesis is awkward, like $n^2$ | prove $\neg q\to\neg p$ |
-| **contradiction** | “irrational”, “no …”, “infinitely many” | assume the opposite, break something |
-~| Cách | Dùng khi | Làm gì |
-~| **trực tiếp (direct)** | định nghĩa dễ mở ra | mở ra, tính, gói lại |
-~| **phản đảo (contraposition)** | giả thiết khó xài, như $n^2$ | chứng minh $\neg q\to\neg p$ |
-~| **phản chứng (contradiction)** | “vô tỉ”, “không có …”, “vô hạn” | giả sử ngược lại, làm vỡ điều gì đó |
->h Definitions to unpack ~ Định nghĩa để mở ra
-| Word | Write it as |
+## d1-proofs | Three methods of proof, and how to choose | Ba phương pháp chứng minh và cách chọn
+The form of the conclusion often tells you which method of proof to try first.
+~ Dạng của kết luận thường gợi ý nên thử phương pháp chứng minh nào trước.
+| Method | When it's useful | What you do |
+| **direct** | you can work with the definitions right away | write out the definitions, calculate, and go back to the definition you need |
+| **contraposition** | the hypothesis is hard to use, for example a statement about $n^2$ | prove $\neg q\to\neg p$ instead |
+| **contradiction** | the claim says “irrational”, “there's no …” or “infinitely many” | assume the opposite and show that this is impossible |
+~| Phương pháp | Khi nào nên dùng | Làm gì |
+~| **trực tiếp (direct)** | dùng được ngay các định nghĩa | viết định nghĩa ra, tính toán, rồi đưa về định nghĩa cần chứng minh |
+~| **phản đảo (contraposition)** | giả thiết khó dùng, chẳng hạn nói về $n^2$ | chứng minh $\neg q\to\neg p$ thay cho câu ban đầu |
+~| **phản chứng (contradiction)** | đề có “vô tỉ”, “không tồn tại…” hoặc “vô hạn” | giả sử điều ngược lại rồi chỉ ra là không thể |
+>h Definitions you'll need ~ Những định nghĩa cần dùng
+| Statement | How to write it |
 | $n$ is even | $n=2k$ for some integer $k$ |
 | $n$ is odd | $n=2k+1$ for some integer $k$ |
 | $a$ divides $b$, $a\mid b$ | $b=ak$ for some integer $k$ |
 | $x$ is rational | $x=\frac ab$ with integers $a$, $b\ne0$ |
-~| Từ | Viết thành |
+~| Phát biểu | Viết thành |
 ~| $n$ chẵn | $n=2k$ với một số nguyên $k$ |
 ~| $n$ lẻ | $n=2k+1$ với một số nguyên $k$ |
 ~| $a$ chia hết $b$, $a\mid b$ | $b=ak$ với một số nguyên $k$ |
 ~| $x$ hữu tỉ | $x=\frac ab$ với các số nguyên $a$, $b\ne0$ |
->h Worked example: direct ~ Ví dụ: trực tiếp
-“Odd plus odd is even.”
-~ “Lẻ cộng lẻ là chẵn.”
+>h Worked example: a direct proof ~ Ví dụ: chứng minh trực tiếp
+Claim: the sum of two odd numbers is even.
+~ Khẳng định: tổng của hai số lẻ là số chẵn.
 - $(2k+1)+(2j+1)=2(k+j+1)$ ✓
 ~ $(2k+1)+(2j+1)=2(k+j+1)$ ✓
->h Worked example: contraposition ~ Ví dụ: phản đảo
-“If $n^2$ is even then $n$ is even.”
-~ “Nếu $n^2$ chẵn thì $n$ chẵn.”
-- Take $n$ odd: $n=2k+1$, so $n^2=2(2k^2+2k)+1$ is odd ✓
-~ Lấy $n$ lẻ: $n=2k+1$, nên $n^2=2(2k^2+2k)+1$ lẻ ✓
->h Worked example: $\sqrt2$ is irrational ~ Ví dụ: $\sqrt2$ là số vô tỉ
-#. Suppose $\sqrt2=\frac ab$ in lowest terms. Then $a^2=2b^2$, so $a$ is even, $a=2c$.
-~ Giả sử $\sqrt2=\frac ab$ tối giản. Khi đó $a^2=2b^2$, nên $a$ chẵn, $a=2c$.
-#. Then $b^2=2c^2$, so $b$ is even too.
-~ Vậy $b^2=2c^2$, nên $b$ cũng chẵn.
-#. But then $\frac ab$ wasn't in lowest terms. Contradiction.
-~ Mà thế thì $\frac ab$ chưa tối giản. Mâu thuẫn.
->trap New object, new letter: $m=2k+1$, $n=2j+1$. With the same $k$ you only prove the case $m=n$.
-~ Vật mới thì chữ mới: $m=2k+1$, $n=2j+1$. Dùng chung $k$ là chỉ chứng minh được trường hợp $m=n$.
->trap Examples never prove a “for all”. One counterexample does destroy it.
-~ Ví dụ không bao giờ chứng minh được “với mọi”. Nhưng một phản ví dụ thì đủ đánh đổ nó.
+>h Worked example: a proof by contraposition ~ Ví dụ: chứng minh bằng phản đảo
+Claim: if $n^2$ is even, then $n$ is even.
+~ Khẳng định: nếu $n^2$ chẵn thì $n$ chẵn.
+- Suppose $n$ is odd, so $n=2k+1$. Then $n^2=2(2k^2+2k)+1$, which is odd ✓
+~ Giả sử $n$ lẻ, tức là $n=2k+1$. Khi đó $n^2=2(2k^2+2k)+1$ là số lẻ ✓
+>h Worked example: a proof by contradiction that $\sqrt2$ is irrational ~ Ví dụ: chứng minh phản chứng rằng $\sqrt2$ là số vô tỉ
+#. Suppose that $\sqrt2=\frac ab$ is a fraction in lowest terms. Then $a^2=2b^2$, so $a$ is even and we can write $a=2c$.
+~ Giả sử $\sqrt2=\frac ab$ là một phân số tối giản. Khi đó $a^2=2b^2$, nên $a$ chẵn và ta viết được $a=2c$.
+#. Substituting gives $b^2=2c^2$, so $b$ is even as well.
+~ Thế vào được $b^2=2c^2$, nên $b$ cũng chẵn.
+#. But if both are even, $\frac ab$ wasn't in lowest terms. This is a contradiction, so $\sqrt2$ can't be a fraction.
+~ Nhưng nếu cả hai đều chẵn thì $\frac ab$ chưa tối giản. Đây là mâu thuẫn, nên $\sqrt2$ không thể là phân số.
+>trap Use a new letter for each new number: $m=2k+1$ and $n=2j+1$. If you use $k$ for both, you've only proved the case $m=n$.
+~ Mỗi số mới phải dùng một chữ mới: $m=2k+1$ và $n=2j+1$. Nếu dùng $k$ cho cả hai thì bạn mới chỉ chứng minh được trường hợp $m=n$.
+>trap Checking examples never proves a “for all” statement, no matter how many you check. A single counterexample, however, is enough to show that it's false.
+~ Dù thử bao nhiêu ví dụ thì cũng không chứng minh được một câu “với mọi”. Ngược lại, chỉ một phản ví dụ là đủ để chỉ ra nó sai.
 
 ## d1-prac | Practice | Luyện tập
 ?? Which statement is the negation of “For every real $x$ there is an integer $n$ with $n>x$ and $n<x+1$”?
@@ -170,159 +170,159 @@ The conclusion tells you which proof to try.
 - There's an $x$ and an $n$ with $n\le x$ or $n\ge x+1$. ~ Có $x$ và có $n$ sao cho $n\le x$ hoặc $n\ge x+1$.
 + There's an $x$ such that every integer $n$ has $n\le x$ or $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ hoặc $n\ge x+1$.
 - There's an $x$ such that every integer $n$ has $n\le x$ and $n\ge x+1$. ~ Có $x$ sao cho mọi số nguyên $n$ đều có $n\le x$ và $n\ge x+1$.
-! Flip both quantifiers, keep the order, and use De Morgan inside: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. The negation is true: take $x=3$. So the original claim is false.
-~ Đổi cả hai lượng từ, giữ thứ tự, dùng De Morgan bên trong: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. Phủ định này đúng: lấy $x=3$. Vậy câu gốc sai.
-?? How many of the 8 rows of the truth table make $(p\to q)\land(q\to r)\land\neg r$ true? What does it tell you about $p$?
-~ Trong 8 dòng của bảng chân trị, bao nhiêu dòng làm $(p\to q)\land(q\to r)\land\neg r$ đúng? Điều đó nói gì về $p$?
+! Change both quantifiers, keep their order, and use De Morgan for the part inside: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. This negation is true, as you can see with $x=3$, so the original claim is false.
+~ Đổi cả hai lượng từ, giữ nguyên thứ tự, và dùng De Morgan cho phần bên trong: $\exists x\,\forall n\,(n\le x\lor n\ge x+1)$. Câu phủ định này đúng, chẳng hạn với $x=3$, nên câu ban đầu sai.
+?? In how many of the 8 rows of the truth table is $(p\to q)\land(q\to r)\land\neg r$ true? What does this tell you about $p$?
+~ Trong 8 dòng của bảng chân trị, có bao nhiêu dòng làm cho $(p\to q)\land(q\to r)\land\neg r$ đúng? Điều này cho biết gì về $p$?
 = rows ~ số dòng | 1 | sum(1 for p in (0,1) for q in (0,1) for r in (0,1) if (not p or q) and (not q or r) and not r)
-! $\neg r$ and $q\to r$ force $q$ false (modus tollens). Then $p\to q$ forces $p$ false. Only FFF is left, so the three premises prove $\neg p$.
-~ $\neg r$ và $q\to r$ buộc $q$ sai (modus tollens). Rồi $p\to q$ buộc $p$ sai. Chỉ còn FFF, nên ba tiền đề chứng minh được $\neg p$.
+! From $\neg r$ and $q\to r$ it follows that $q$ is false (modus tollens). Then $p\to q$ tells you that $p$ is false. Only the row FFF is left, so the three premises together prove $\neg p$.
+~ Từ $\neg r$ và $q\to r$ suy ra $q$ sai (modus tollens). Sau đó $p\to q$ cho biết $p$ sai. Chỉ còn dòng FFF, nên ba tiền đề gộp lại chứng minh được $\neg p$.
 ?? “Theorem: if $n$ is odd then $n^2-1$ is divisible by 8.” A proof writes $n=2k+1$ and $n^2-1=4k^2+4k=4k(k+1)$. What is still missing?
 ~ “Định lý: nếu $n$ lẻ thì $n^2-1$ chia hết cho 8.” Chứng minh viết $n=2k+1$ và $n^2-1=4k^2+4k=4k(k+1)$. Còn thiếu gì?
 - Nothing, 4 divides it. ~ Không thiếu gì, vì 4 chia hết nó.
 - A check of the cases $n=1,3,5,7$. ~ Kiểm tra các trường hợp $n=1,3,5,7$.
 + The reason why $k(k+1)$ is even. ~ Lý do vì sao $k(k+1)$ là số chẵn.
 - The case where $n$ is even. ~ Trường hợp $n$ chẵn.
-! Of two neighbors $k$ and $k+1$, one is even, so $k(k+1)=2m$ and $n^2-1=8m$. The even case isn't part of the claim.
-~ Trong hai số liền nhau $k$ và $k+1$ có một số chẵn, nên $k(k+1)=2m$ và $n^2-1=8m$. Trường hợp chẵn không nằm trong phát biểu.
+! One of the two consecutive numbers $k$ and $k+1$ is even, so $k(k+1)=2m$ and $n^2-1=8m$. You don't need to consider even $n$, because the theorem is only about odd numbers.
+~ Trong hai số liên tiếp $k$ và $k+1$ luôn có một số chẵn, nên $k(k+1)=2m$ và $n^2-1=8m$. Không cần xét $n$ chẵn, vì định lý chỉ nói về số lẻ.
 
-## d2-sets | Set rules are logic rules in disguise | Quy tắc tập hợp chính là quy tắc logic trá hình
-A set rule is a logic rule in other clothes.
-~ Quy tắc tập hợp chính là quy tắc logic mặc áo khác.
-| Set | $x$ is in it if | Logic |
-| $A\cup B$ | in $A$ or in $B$ | $\lor$ |
-| $A\cap B$ | in both | $\land$ |
-| $\overline A$ | not in $A$ | $\neg$ |
-| $A-B$ | in $A$, not in $B$ | $p\land\neg q$ |
-| $A\subseteq B$ | everything in $A$ is in $B$ | $\to$ |
-~| Tập | $x$ thuộc nó nếu | Logic |
-~|  | thuộc $A$ hoặc $B$ |  |
-~|  | thuộc cả hai |  |
-~|  | không thuộc $A$ |  |
-~|  | thuộc $A$, không thuộc $B$ |  |
-~|  | cái gì thuộc $A$ cũng thuộc $B$ |  |
-- $\overline A$ is taken inside a **universe** $U$. $\varnothing$ is the set without elements, $|A|$ the number of elements.
-~ $\overline A$ lấy trong **tập vũ trụ** $U$. $\varnothing$ là tập rỗng, $|A|$ là số phần tử.
-- Order and repetition don't count: $\{1,2,2\}=\{2,1\}$.
-~ Thứ tự và lặp lại không tính: $\{1,2,2\}=\{2,1\}$.
+## d2-sets | Set operations and how they relate to logic | Phép toán tập hợp và mối liên hệ với logic
+Each operation on sets corresponds to a logical operation on the statement “$x$ is in the set”. That's why the same rules hold for both.
+~ Mỗi phép toán trên tập hợp tương ứng với một phép toán logic trên phát biểu “$x$ thuộc tập hợp”. Vì vậy các quy tắc của hai bên giống hệt nhau.
+| Set | $x$ is in it when | Logic |
+| $A\cup B$ | $x$ is in $A$ or in $B$ | $\lor$ |
+| $A\cap B$ | $x$ is in both sets | $\land$ |
+| $\overline A$ | $x$ isn't in $A$ | $\neg$ |
+| $A-B$ | $x$ is in $A$ but not in $B$ | $p\land\neg q$ |
+| $A\subseteq B$ | (every element of $A$ is also in $B$) | $\to$ |
+~| Tập hợp | $x$ thuộc nó khi | Logic |
+~|  | $x$ thuộc $A$ hoặc thuộc $B$ |  |
+~|  | $x$ thuộc cả hai tập |  |
+~|  | $x$ không thuộc $A$ |  |
+~|  | $x$ thuộc $A$ nhưng không thuộc $B$ |  |
+~|  | (mọi phần tử của $A$ cũng thuộc $B$) |  |
+- The complement $\overline A$ is always taken within a **universal set** $U$. The symbol $\varnothing$ stands for the empty set, and $|A|$ is the number of elements of $A$.
+~ Phần bù $\overline A$ luôn được lấy trong một **tập vũ trụ (universal set)** $U$. Ký hiệu $\varnothing$ là tập rỗng, còn $|A|$ là số phần tử của $A$.
+- In a set, the order of the elements and repeated elements make no difference: $\{1,2,2\}=\{2,1\}$.
+~ Trong một tập hợp, thứ tự các phần tử và việc lặp lại không quan trọng: $\{1,2,2\}=\{2,1\}$.
 $$|\mathcal P(A)|=2^{|A|},\qquad |A\times B|=|A|\,|B|$$
->h Worked example: prove $\overline{A\cup B}=\overline A\cap\overline B$ ~ Ví dụ: chứng minh $\overline{A\cup B}=\overline A\cap\overline B$
-Follow one element $x$:
-~ Đi theo một phần tử $x$:
+>h Worked example: proving $\overline{A\cup B}=\overline A\cap\overline B$ ~ Ví dụ: chứng minh $\overline{A\cup B}=\overline A\cap\overline B$
+Take an element $x$ and rewrite step by step what it means to be in the set:
+~ Lấy một phần tử $x$ và viết lại từng bước xem nó thuộc tập hợp nghĩa là gì:
 $$\begin{aligned}x\in\overline{A\cup B}&\iff\neg(x\in A\lor x\in B)\\&\iff x\notin A\land x\notin B\\&\iff x\in\overline A\cap\overline B\end{aligned}$$
-- Every step works both ways, so the sets are equal.
-~ Bước nào cũng đi được hai chiều, nên hai tập bằng nhau.
->h Or in two directions ~ Hoặc đi hai chiều
-- $S=T$ means $S\subseteq T$ and $T\subseteq S$. Take $x\in S$, reach $x\in T$, then the way back.
-~ $S=T$ nghĩa là $S\subseteq T$ và $T\subseteq S$. Lấy $x\in S$, đi tới $x\in T$, rồi làm ngược lại.
->trap $\in$ is for elements, $\subseteq$ for sets. $1\in\{1,2\}$ and $\{1\}\subseteq\{1,2\}$, but $\{1\}\notin\{1,2\}$.
-~ $\in$ dành cho phần tử, $\subseteq$ dành cho tập hợp. $1\in\{1,2\}$ và $\{1\}\subseteq\{1,2\}$, nhưng $\{1\}\notin\{1,2\}$.
+- Every step can be reversed, so the two sets contain exactly the same elements.
+~ Bước nào cũng đi ngược lại được, nên hai tập có đúng các phần tử như nhau.
+>h Another way: prove both inclusions ~ Cách khác: chứng minh hai chiều bao hàm
+- $S=T$ means that $S\subseteq T$ and $T\subseteq S$. First take $x\in S$ and show that $x\in T$. Then do the same in the other direction.
+~ $S=T$ nghĩa là $S\subseteq T$ và $T\subseteq S$. Trước hết lấy $x\in S$ và chỉ ra $x\in T$. Sau đó làm tương tự theo chiều ngược lại.
+>trap Use $\in$ for elements and $\subseteq$ for sets. For example, $1\in\{1,2\}$ and $\{1\}\subseteq\{1,2\}$ are both true, but $\{1\}\notin\{1,2\}$.
+~ Dùng $\in$ cho phần tử và $\subseteq$ cho tập hợp. Chẳng hạn $1\in\{1,2\}$ và $\{1\}\subseteq\{1,2\}$ đều đúng, nhưng $\{1\}\notin\{1,2\}$.
 @fig venn {o:{k:2,e:[['A\\cup B',(a,b)=>a||b],['A\\cap B',(a,b)=>a&&b],['A-B=A\\cap\\overline B',(a,b)=>a&&!b],['A\\oplus B',(a,b)=>a!==b],['\\overline{A\\cup B}=\\overline A\\cap\\overline B',(a,b)=>!a&&!b],['\\overline{A\\cap B}=\\overline A\\cup\\overline B',(a,b)=>!(a&&b)]]}}
 
-## d2-func | One-to-one: no collisions. Onto: nobody left out | Đơn ánh: không đụng nhau. Toàn ánh: không ai bị bỏ
-A function gives every input exactly one output. Two questions about it matter.
-~ Hàm số cho mỗi đầu vào đúng một đầu ra. Có hai câu cần hỏi về nó.
-| | Means | How to prove it | Finite sets |
-| **one-to-one** | no two inputs collide | $f(a)=f(b)$ leads to $a=b$ | $\lvert A\rvert\le\lvert B\rvert$ |
-| **onto** | every target is hit | for any $y$ find an $x$ | $\lvert A\rvert\ge\lvert B\rvert$ |
-| **bijection** | both | both | $\lvert A\rvert=\lvert B\rvert$ |
-~| | Nghĩa là | Cách chứng minh | Tập hữu hạn |
-~| **one-to-one** (đơn ánh) | không có hai đầu vào đụng nhau | từ $f(a)=f(b)$ suy ra $a=b$ |  |
-~| **onto** (toàn ánh) | đích nào cũng bị trúng | với $y$ bất kỳ tìm được $x$ |  |
-~| **bijection** (song ánh) | cả hai | cả hai |  |
+## d2-func | One-to-one and onto functions | Hàm đơn ánh và hàm toàn ánh
+A function assigns exactly one output to every input. Two properties of functions are especially important.
+~ Một hàm số gán cho mỗi đầu vào đúng một đầu ra. Có hai tính chất đặc biệt quan trọng của hàm số.
+| | What it means | How to prove it | For finite sets |
+| **one-to-one** | different inputs have different outputs | show that $f(a)=f(b)$ implies $a=b$ | $\lvert A\rvert\le\lvert B\rvert$ |
+| **onto** | every element of the codomain is an output | for any $y$, find an $x$ with $f(x)=y$ | $\lvert A\rvert\ge\lvert B\rvert$ |
+| **bijection** | it's both one-to-one and onto | prove both | $\lvert A\rvert=\lvert B\rvert$ |
+~| | Ý nghĩa | Cách chứng minh | Với tập hữu hạn |
+~| **one-to-one** (đơn ánh) | đầu vào khác nhau thì đầu ra khác nhau | chỉ ra $f(a)=f(b)$ kéo theo $a=b$ |  |
+~| **onto** (toàn ánh) | mọi phần tử của codomain đều là đầu ra | với mỗi $y$, tìm một $x$ có $f(x)=y$ |  |
+~| **bijection** (song ánh) | vừa one-to-one vừa onto | chứng minh cả hai |  |
 >h Worked example: $f(x)=2x+1$ on the real numbers ~ Ví dụ: $f(x)=2x+1$ trên số thực
-#. one-to-one: $2a+1=2b+1$ gives $a=b$ ✓
-~ one-to-one: $2a+1=2b+1$ cho $a=b$ ✓
-#. onto: take $x=\frac{y-1}2$, then $f(x)=y$ ✓
-~ onto: lấy $x=\frac{y-1}2$ thì $f(x)=y$ ✓
-- On the integers it isn't onto. For $y=10$ you'd need $x=4.5$.
-~ Trên số nguyên thì không onto. Với $y=10$ phải cần $x=4.5$.
->h Domain, codomain, range ~ Miền, đối miền, tập giá trị
-In $f:A\to B$
-~ Trong $f:A\to B$
-- **domain** $A$: allowed inputs
-~ **domain** $A$: đầu vào được phép
-- **codomain** $B$: where outputs should live
-~ **codomain** $B$: nơi đầu ra phải nằm trong
-- **range**: outputs that really occur. Onto means range = codomain.
-~ **range**: đầu ra thật sự xuất hiện. Onto nghĩa là range = codomain.
->h Why $f^{-1}$ needs both ~ Vì sao $f^{-1}$ cần cả hai
-- A collision: it wouldn't know which input to return.
-~ Có đụng nhau: nó không biết trả về đầu vào nào.
-- A missed target: it would have nothing to return.
-~ Có đích không bị trúng: nó không có gì để trả về.
->tip To show that $f$ is **not** one-to-one, two inputs are enough: $(-2)^2=2^2$.
-~ Muốn chỉ ra $f$ **không** one-to-one thì hai đầu vào là đủ: $(-2)^2=2^2$.
+#. It's one-to-one, because $2a+1=2b+1$ gives $a=b$ ✓
+~ Hàm này one-to-one, vì $2a+1=2b+1$ cho $a=b$ ✓
+#. It's onto, because for any $y$ you can take $x=\frac{y-1}2$, and then $f(x)=y$ ✓
+~ Hàm này onto, vì với mỗi $y$ ta lấy $x=\frac{y-1}2$ thì $f(x)=y$ ✓
+- On the integers, the same formula isn't onto. For $y=10$ you would need $x=4.5$, which isn't an integer.
+~ Nếu chỉ xét số nguyên thì công thức này không onto. Với $y=10$ phải có $x=4.5$, mà đây không phải số nguyên.
+>h Domain, codomain and range ~ Domain, codomain và range
+For a function $f:A\to B$:
+~ Với hàm $f:A\to B$:
+- The **domain** $A$ is the set of allowed inputs.
+~ **Domain** $A$ là tập các đầu vào được phép.
+- The **codomain** $B$ is the set in which all outputs have to lie.
+~ **Codomain** $B$ là tập mà mọi đầu ra phải nằm trong đó.
+- The **range** is the set of outputs that actually occur. A function is onto when its range equals its codomain.
+~ **Range** là tập các đầu ra thật sự xuất hiện. Hàm là onto khi range bằng codomain.
+>h Why does an inverse function need both properties? ~ Vì sao hàm ngược cần cả hai tính chất?
+- If two inputs have the same output, $f^{-1}$ wouldn't know which of them to return.
+~ Nếu hai đầu vào có cùng đầu ra thì $f^{-1}$ không biết phải trả về đầu vào nào.
+- If some element of the codomain is never an output, $f^{-1}$ would have nothing to return for it.
+~ Nếu có phần tử của codomain không bao giờ là đầu ra thì $f^{-1}$ không có gì để trả về cho nó.
+>tip To show that $f$ is **not** one-to-one, it's enough to find two inputs with the same output, such as $(-2)^2=2^2$.
+~ Muốn chỉ ra $f$ **không** one-to-one, chỉ cần tìm hai đầu vào có cùng đầu ra, chẳng hạn $(-2)^2=2^2$.
 @fig map
 @ok SCENES.map.is(v,o).i&&SCENES.map.is(v,o).s ;; {m:[2,0,1]}
 >g Tap the numbers to move their arrows until $f$ is a bijection.
-~ Bấm vào các số để dời mũi tên tới khi $f$ là song ánh.
->w On two finite sets of equal size, one-to-one and onto happen together. With 3 elements there are $3!=6$ bijections among $3^3=27$ functions.
-~ Với hai tập hữu hạn cùng số phần tử, đơn ánh và toàn ánh luôn đi cùng nhau. Với 3 phần tử, có $3!=6$ song ánh trong $3^3=27$ hàm.
+~ Bấm vào các số để đổi mũi tên cho tới khi $f$ là song ánh.
+>w If two finite sets have the same size, a function between them is one-to-one exactly when it's onto. With 3 elements there are $3^3=27$ functions, and $3!=6$ of them are bijections.
+~ Nếu hai tập hữu hạn có cùng số phần tử thì một hàm giữa chúng là đơn ánh đúng khi nó là toàn ánh. Với 3 phần tử, có $3^3=27$ hàm, trong đó $3!=6$ hàm là song ánh.
 
-## d2-sums | A few sums and one trick cover most problems | Vài công thức tổng và một mẹo là đủ cho đa số bài
-Three sums have a short answer. Most others can be built from them.
-~ Ba tổng này có đáp án ngắn. Phần lớn tổng khác ghép từ chúng.
+## d2-sums | Summation formulas | Các công thức tính tổng
+These three sums have short formulas. You can build most other sums from them.
+~ Ba tổng sau đây có công thức ngắn gọn. Phần lớn các tổng khác đều đưa được về chúng.
 $$\begin{aligned}\sum_{k=1}^nk&=\frac{n(n+1)}2\\\sum_{k=1}^nk^2&=\frac{n(n+1)(2n+1)}6\\\sum_{k=0}^nr^k&=\frac{r^{n+1}-1}{r-1}\end{aligned}$$
-- $\sum_{k=1}^nk^2$ says: let $k$ run from 1 to $n$, compute $k^2$, add everything.
-~ $\sum_{k=1}^nk^2$ nghĩa là: cho $k$ chạy từ 1 tới $n$, tính $k^2$, cộng hết lại.
->h Worked example: start somewhere else ~ Ví dụ: bắt đầu ở chỗ khác
-Full sum minus the part you don't want:
-~ Tổng đầy đủ trừ phần không cần:
+- $\sum_{k=1}^nk^2$ means that $k$ runs from 1 to $n$, and you add up all the values $k^2$.
+~ $\sum_{k=1}^nk^2$ nghĩa là cho $k$ chạy từ 1 tới $n$ rồi cộng tất cả các giá trị $k^2$.
+>h Worked example: a sum that doesn't start at 1 ~ Ví dụ tính tay: tổng không bắt đầu từ 1
+Compute the full sum and subtract the part you don't need:
+~ Tính tổng đầy đủ rồi trừ đi phần không cần:
 $$\sum_{k=10}^{50}k=\frac{50\cdot51}2-\frac{9\cdot10}2=1275-45=1230$$
-- From $m$ to $n$ there are $n-m+1$ terms, here 41.
-~ Từ $m$ tới $n$ có $n-m+1$ số hạng, ở đây là 41.
->h Split a sum ~ Tách tổng
+- A sum from $m$ to $n$ has $n-m+1$ terms, which is 41 here.
+~ Tổng từ $m$ tới $n$ có $n-m+1$ số hạng, ở đây là 41.
+>h Splitting a sum into simpler ones ~ Tách một tổng thành các tổng đơn giản hơn
 $$\sum(a_k+b_k)=\sum a_k+\sum b_k,\qquad \sum c\,a_k=c\sum a_k$$
-- $\sum_{k=1}^{10}(3k+2)=3\cdot55+2\cdot10=185$. The 2 is added ten times, not once.
-~ $\sum_{k=1}^{10}(3k+2)=3\cdot55+2\cdot10=185$. Số 2 được cộng mười lần, không phải một lần.
-- Double sum: do the inner one first, with the outer letter as a constant.
-~ Tổng kép: làm tổng trong trước, coi chữ bên ngoài là hằng số.
->v Why $\frac{n(n+1)}2$? ~ Vì sao là $\frac{n(n+1)}2$?
-- Write $1+2+\dots+n$ and below it $n+\dots+2+1$. Each of the $n$ columns adds up to $n+1$, so twice the sum is $n(n+1)$.
-~ Viết $1+2+\dots+n$ và bên dưới là $n+\dots+2+1$. Mỗi cột trong $n$ cột cộng lại bằng $n+1$, nên hai lần tổng là $n(n+1)$.
->trap The third formula starts at $k=0$. For $2+4+8$ take away the first term: $(2^4-1)-1=14$.
-~ Công thức thứ ba bắt đầu từ $k=0$. Với $2+4+8$ thì bỏ đi số hạng đầu: $(2^4-1)-1=14$.
+- For example, $\sum_{k=1}^{10}(3k+2)=3\cdot55+2\cdot10=185$. The 2 appears in each of the ten terms, so it's added ten times.
+~ Ví dụ $\sum_{k=1}^{10}(3k+2)=3\cdot55+2\cdot10=185$. Số 2 có mặt trong cả mười số hạng nên được cộng mười lần.
+- For a double sum, compute the inner sum first and treat the variable of the outer sum as a constant.
+~ Với tổng kép, tính tổng bên trong trước và coi biến của tổng bên ngoài là hằng số.
+>v Why is the sum equal to $\frac{n(n+1)}2$? ~ Vì sao tổng bằng $\frac{n(n+1)}2$?
+- Write $1+2+\dots+n$, and write $n+\dots+2+1$ below it. Each of the $n$ columns adds up to $n+1$, so twice the sum is $n(n+1)$.
+~ Viết $1+2+\dots+n$, rồi viết $n+\dots+2+1$ ở ngay bên dưới. Mỗi cột trong $n$ cột cộng lại bằng $n+1$, nên hai lần tổng bằng $n(n+1)$.
+>trap The third formula starts at $k=0$. For the sum $2+4+8$ you have to subtract the first term: $(2^4-1)-1=14$.
+~ Công thức thứ ba bắt đầu từ $k=0$. Với tổng $2+4+8$ thì phải trừ đi số hạng đầu: $(2^4-1)-1=14$.
 @fig bars {o:{y:v=>[0,v.n+1.8],b:v=>[...Array(Math.round(v.n))].map((_,i)=>v.t>.5?[String(i+1),i+1,0,'',[v.n-i,2]]:[String(i+1),i+1,0])},v:{n:6,t:0},ctl:[['n','$n$',2,12,1],['t','add a second copy',0,1,1,['no','yes']]],eq:v=>{const m=Math.round(v.n);return v.t>.5?R`2S=${m}\cdot${m+1}\quad\Rightarrow\quad S=\gd{${m*(m+1)/2}}`:R`S=1+2+\dots+${m}`}}
 
-## d2-count | Two infinite sets can have the same size | Hai tập vô hạn có thể cùng kích thước
+## d2-count | Countable and uncountable sets | Tập đếm được và tập không đếm được
 Two infinite sets have the same size if there's a bijection between them.
-~ Hai tập vô hạn cùng cỡ nếu có song ánh giữa chúng.
-- **Countable**: you can write it as a list that misses nothing.
-~ **Đếm được (countable)**: viết được thành danh sách không sót cái nào.
-| Set | Countable? | Why |
-| integers | yes | $0,1,-1,2,-2,\dots$ |
-| fractions | yes | walk a table of $\frac pq$ along the diagonals |
-| real numbers | **no** | Cantor's diagonal trick |
-~| Tập | Đếm được? | Vì sao |
-~| số nguyên | có |  |
-~| phân số | có | đi chéo trong bảng các $\frac pq$ |
-~| số thực | **không** | mẹo đường chéo của Cantor |
->h Worked example: as many even numbers as numbers ~ Ví dụ: số chẵn nhiều bằng số tự nhiên
+~ Hai tập vô hạn có cùng kích thước nếu tồn tại một song ánh giữa chúng.
+- A set is called **countable** if you can write its elements as a list in which every element appears somewhere.
+~ Một tập gọi là **đếm được (countable)** nếu có thể viết các phần tử của nó thành một danh sách mà phần tử nào cũng xuất hiện ở đâu đó.
+| Set | Countable? | Reason |
+| integers | yes | list them as $0,1,-1,2,-2,\dots$ |
+| fractions | yes | put all $\frac pq$ in a table and go through it along the diagonals |
+| real numbers | **no** | Cantor's diagonal argument |
+~| Tập | Đếm được? | Lý do |
+~| số nguyên | có | liệt kê theo thứ tự $0,1,-1,2,-2,\dots$ |
+~| phân số | có | xếp mọi $\frac pq$ vào bảng rồi đi theo các đường chéo |
+~| số thực | **không** | lập luận đường chéo của Cantor |
+>h Worked example: there are as many even numbers as natural numbers ~ Ví dụ: số chẵn nhiều bằng số tự nhiên
 | $n$ | 1 | 2 | 3 | 4 | … |
 | $2n$ | 2 | 4 | 6 | 8 | … |
 ~| $n$ | | | | | |
 ~|  | | | | | |
-- $f(n)=2n$ hits every even number exactly once. That's a bijection, so both sets have the same size.
-~ $f(n)=2n$ trúng mỗi số chẵn đúng một lần. Đó là song ánh, nên hai tập có cùng kích thước.
->h Cantor's trick ~ Mẹo của Cantor
-#. Somebody hands you a “complete” list of real numbers.
-~ Ai đó đưa bạn danh sách số thực “đầy đủ”.
-#. Build a new number: digit 1 differs from number 1, digit 2 from number 2, and so on.
-~ Tạo số mới: chữ số 1 khác số thứ 1, chữ số 2 khác số thứ 2, cứ thế.
-#. It can't be number 57, since digit 57 differs. Same for every other place, so it isn't on the list.
-~ Nó không thể là số thứ 57, vì chữ số 57 khác. Vị trí nào cũng vậy, nên nó không có trong danh sách.
-- Adding it to the list doesn't help. The trick just gives another one.
-~ Thêm nó vào cũng vô ích. Làm lại mẹo đó là ra số khác.
->h Handy facts ~ Vài điều hữu ích
-- A subset of a countable set is countable.
-~ Tập con của tập đếm được thì đếm được.
-- Two countable sets together are countable: take turns.
-~ Gộp hai tập đếm được vẫn đếm được: lấy luân phiên.
-- The order of the list can be strange, as long as every element has a position.
-~ Thứ tự trong danh sách kỳ cục cũng được, miễn phần tử nào cũng có vị trí.
->trap With infinite sets, a part can be as large as the whole. That never happens with finite ones.
-~ Với tập vô hạn, một phần có thể lớn bằng cả tập. Tập hữu hạn thì không bao giờ có chuyện đó.
+- The function $f(n)=2n$ reaches every even number exactly once. It's a bijection, so both sets have the same size.
+~ Hàm $f(n)=2n$ cho ra mỗi số chẵn đúng một lần. Đây là một song ánh, nên hai tập có cùng kích thước.
+>h Cantor's diagonal argument ~ Lập luận đường chéo của Cantor
+#. Suppose someone claims to have a complete list of all real numbers.
+~ Giả sử có người nói rằng họ có danh sách đầy đủ của tất cả số thực.
+#. Build a new number whose first digit differs from the first digit of number 1, whose second digit differs from the second digit of number 2, and so on.
+~ Tạo một số mới có chữ số đầu tiên khác chữ số đầu của số thứ 1, chữ số thứ hai khác chữ số thứ hai của số thứ 2, và cứ thế tiếp tục.
+#. This number can't be number 57 on the list, because its digit 57 is different. The same is true for every other position, so the number isn't on the list.
+~ Số này không thể là số thứ 57 trong danh sách, vì chữ số thứ 57 của nó khác. Ở mọi vị trí khác cũng vậy, nên số này không có trong danh sách.
+- Adding the new number to the list doesn't solve the problem, because the same argument then gives another missing number.
+~ Thêm số mới vào danh sách cũng không giải quyết được, vì lập luận đó lại cho ra một số khác bị thiếu.
+>h Useful facts about countable sets ~ Vài tính chất hữu ích của tập đếm được
+- Every subset of a countable set is countable.
+~ Mọi tập con của một tập đếm được đều đếm được.
+- The union of two countable sets is countable, because you can take elements from the two lists alternately.
+~ Hợp của hai tập đếm được cũng đếm được, vì ta có thể lấy luân phiên phần tử từ hai danh sách.
+- The list can be in any order, as long as every element has a definite position.
+~ Danh sách xếp theo thứ tự nào cũng được, miễn là mỗi phần tử có một vị trí xác định.
+>trap An infinite set can have the same size as a part of itself. For finite sets this is impossible.
+~ Một tập vô hạn có thể có cùng kích thước với một phần của chính nó. Với tập hữu hạn thì điều này không thể xảy ra.
 @fig tables {o:{t:v=>[{title:'the list',head:['','d1','d2','d3','d4','d5'],rows:[['x1',5,1,4,0,9],['x2',3,3,3,3,3],['x3',7,1,8,2,8],['x4',0,0,0,0,0],['x5',2,7,1,8,2]],hl:(i,j)=>j===i+1&&i<v.k?'g':null}]},v:{k:0},ctl:[['k','digits built',0,5,1]],eq:v=>{const d=[5,3,8,0,2],k=Math.round(v.k);return R`\text{new number: }0.\gd{${d.slice(0,k).map(x=>x===4?5:4).join('')||R`\,?`}}\dots`}}
 
 ## d2-prac | Practice | Luyện tập
@@ -332,13 +332,13 @@ Two infinite sets have the same size if there's a bijection between them.
 - one-to-one, not onto ~ đơn ánh, không toàn ánh
 + onto, not one-to-one ~ toàn ánh, không đơn ánh
 - neither ~ không cái nào
-! Onto: for any $y$ take $(0,-y)$, then $f=y$. Not one-to-one: $f(0,0)=0=f(1,2)$.
-~ Toàn ánh: với $y$ bất kỳ lấy $(0,-y)$ thì $f=y$. Không đơn ánh: $f(0,0)=0=f(1,2)$.
+! It's onto, because for any $y$ the input $(0,-y)$ gives $f=y$. It isn't one-to-one, because $f(0,0)=0=f(1,2)$.
+~ Hàm này toàn ánh, vì với mỗi $y$, đầu vào $(0,-y)$ cho $f=y$. Nó không đơn ánh, vì $f(0,0)=0=f(1,2)$.
 ?? Compute $\displaystyle\sum_{k=5}^{20}(3k-2)$.
 ~ Tính $\displaystyle\sum_{k=5}^{20}(3k-2)$.
 = value ~ giá trị | 568 | sum(3*k-2 for k in range(5,21))
-! Split: $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. There are $16$ terms. $\sum_{5}^{20}k=210-10=200$, so $600-32=568$.
-~ Tách ra: $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. Có $16$ số hạng. $\sum_{5}^{20}k=210-10=200$, nên được $600-32=568$.
+! Split the sum into $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. There are $16$ terms, and $\sum_{5}^{20}k=210-10=200$. So the value is $600-32=568$.
+~ Tách tổng thành $3\sum_{k=5}^{20}k-\sum_{k=5}^{20}2$. Có $16$ số hạng, và $\sum_{5}^{20}k=210-10=200$. Vậy giá trị là $600-32=568$.
 ?? $|A|=12$, $|B|=9$ and $|A\oplus B|=11$. Find $|A\cap B|$ and $|\mathcal P(A\cap B)|$.
 ~ $|A|=12$, $|B|=9$ và $|A\oplus B|=11$. Tìm $|A\cap B|$ và $|\mathcal P(A\cap B)|$.
 = $|A\cap B|=$ | 5 | (12+9-11)/2
@@ -346,143 +346,143 @@ Two infinite sets have the same size if there's a bijection between them.
 ! $|A\oplus B|=|A|+|B|-2|A\cap B|$, because the overlap is removed from both. So $21-2x=11$ and $x=5$. The power set has $2^5=32$ elements.
 ~ $|A\oplus B|=|A|+|B|-2|A\cap B|$, vì phần chung bị bỏ khỏi cả hai. Vậy $21-2x=11$ và $x=5$. Tập lũy thừa có $2^5=32$ phần tử.
 
-## d3-bigo | Big-O: from some point on, below a multiple | Big-O: từ một chỗ trở đi, luôn nằm dưới một bội số
-$f$ is $O(g)$ if, from some point on, $f$ stays below a multiple of $g$. Small inputs and constant factors don't count.
-~ $f$ là $O(g)$ nếu từ một chỗ nào đó trở đi, $f$ luôn nằm dưới một bội của $g$. Đầu vào nhỏ và hằng số nhân không tính.
+## d3-bigo | Big-O notation | Ký hiệu Big-O
+We say that $f$ is $O(g)$ if, from some point on, $f$ always stays below a constant multiple of $g$. Constant factors and small inputs don't matter for this.
+~ Ta nói $f$ là $O(g)$ nếu từ một điểm nào đó trở đi, $f$ luôn nhỏ hơn hoặc bằng một hằng số nhân với $g$. Hằng số nhân và các đầu vào nhỏ không ảnh hưởng.
 $$|f(x)|\le C\,|g(x)|\quad\text{for all }x>k$$
-| Witness | Why it's there |
-| $C$ | a faster computer only changes the factor |
-| $k$ | only large inputs count |
-~| Nhân chứng (witness) | Để làm gì |
-~|  | máy nhanh hơn chỉ đổi hằng số nhân |
-~|  | chỉ đầu vào lớn mới đáng kể |
-- One pair of **witnesses** is enough. Nobody asks for the smallest.
-~ Chỉ cần một cặp **nhân chứng (witnesses)**. Không ai đòi cặp nhỏ nhất.
->h Worked example: $3x^2+5x+7$ is $O(x^2)$ ~ Ví dụ: $3x^2+5x+7$ là $O(x^2)$
-- For $x>1$ lift every term to $x^2$: $3x^2+5x^2+7x^2=15x^2$. So $C=15$, $k=1$.
-~ Với $x>1$, nâng mọi số hạng lên $x^2$: $3x^2+5x^2+7x^2=15x^2$. Vậy $C=15$, $k=1$.
->h Worked example: $x^2$ is **not** $O(x)$ ~ Ví dụ: $x^2$ **không** là $O(x)$
-- Suppose $x^2\le Cx$ for all large $x$. Divide by $x$: $x\le C$. Impossible.
-~ Giả sử $x^2\le Cx$ với mọi $x$ lớn. Chia cho $x$: $x\le C$. Không thể.
->h Three signs ~ Ba ký hiệu
-| | $f$ grows | Like |
-| $O(g)$ | at most like $g$ | $\le$ |
-| $\Omega(g)$ | at least like $g$ | $\ge$ |
-| $\Theta(g)$ | exactly like $g$ | $=$ |
-~| | $f$ tăng | Giống |
-~|  | nhiều nhất như $g$ |  |
-~|  | ít nhất như $g$ |  |
-~|  | đúng bằng cỡ $g$ |  |
-- $x$ is $O(x^2)$ is true but wasteful, like “I own at most a million dollars”. If you know the exact step, use $\Theta$.
-~ $x$ là $O(x^2)$ thì đúng nhưng phí, như “tôi có nhiều nhất một triệu đô”. Biết chính xác thì dùng $\Theta$.
-- A polynomial of degree $d$ is $\Theta(x^d)$.
-~ Đa thức bậc $d$ là $\Theta(x^d)$.
->trap “It takes at least $O(n^2)$ steps” says nothing, because $O$ is only an upper limit. Say $\Omega(n^2)$.
-~ “Nó cần ít nhất $O(n^2)$ bước” chẳng nói lên gì, vì $O$ chỉ là giới hạn trên. Hãy nói $\Omega(n^2)$.
+| Witness | Why the definition needs it |
+| $C$ | a faster computer only changes the running time by a constant factor |
+| $k$ | we only care about large inputs |
+~| Witness | Vì sao định nghĩa cần nó |
+~|  | máy tính nhanh hơn chỉ làm thời gian chạy thay đổi theo một hằng số nhân |
+~|  | ta chỉ quan tâm tới đầu vào lớn |
+- The numbers $C$ and $k$ are called **witnesses**. You only need to find one pair that works, and it doesn't have to be the smallest.
+~ Hai số $C$ và $k$ gọi là **witnesses**. Chỉ cần tìm được một cặp thỏa mãn, không nhất thiết phải là cặp nhỏ nhất.
+>h Worked example: $3x^2+5x+7$ is $O(x^2)$ ~ Ví dụ tính tay: $3x^2+5x+7$ là $O(x^2)$
+- For $x>1$, you can replace $x$ and 1 by the larger $x^2$ in every term: $3x^2+5x^2+7x^2=15x^2$. So $C=15$ and $k=1$ work.
+~ Với $x>1$, ta thay $x$ và 1 trong từng số hạng bằng $x^2$ lớn hơn: $3x^2+5x^2+7x^2=15x^2$. Vậy $C=15$ và $k=1$ thỏa mãn.
+>h Worked example: $x^2$ is **not** $O(x)$ ~ Ví dụ tính tay: $x^2$ **không** phải là $O(x)$
+- Suppose $x^2\le Cx$ were true for all large $x$. Dividing by $x$ gives $x\le C$, which can't be true for all large $x$.
+~ Giả sử $x^2\le Cx$ đúng với mọi $x$ lớn. Chia hai vế cho $x$ được $x\le C$, mà điều này không thể đúng với mọi $x$ lớn.
+>h Big-O, big-Omega and big-Theta ~ Big-O, big-Omega và big-Theta
+| | What it says about $f$ | Similar to |
+| $O(g)$ | $f$ grows at most as fast as $g$ | $\le$ |
+| $\Omega(g)$ | $f$ grows at least as fast as $g$ | $\ge$ |
+| $\Theta(g)$ | $f$ grows exactly as fast as $g$ | $=$ |
+~| | Cho biết gì về $f$ | Tương tự như |
+~|  | $f$ tăng nhiều nhất là nhanh như $g$ |  |
+~|  | $f$ tăng ít nhất là nhanh như $g$ |  |
+~|  | $f$ tăng đúng bằng tốc độ của $g$ |  |
+- It's true that $x$ is $O(x^2)$, but that isn't very informative. It's like saying “I own at most a million dollars”. When you know the exact growth, use $\Theta$.
+~ Nói $x$ là $O(x^2)$ thì đúng, nhưng không cho biết nhiều. Nó giống như nói “tôi có nhiều nhất một triệu đô”. Khi biết chính xác tốc độ tăng thì hãy dùng $\Theta$.
+- A polynomial of degree $d$ is always $\Theta(x^d)$.
+~ Đa thức bậc $d$ luôn là $\Theta(x^d)$.
+>trap The sentence “it takes at least $O(n^2)$ steps” doesn't make sense, because $O$ only gives an upper bound. For a lower bound, write $\Omega(n^2)$.
+~ Câu “nó cần ít nhất $O(n^2)$ bước” không có nghĩa, vì $O$ chỉ cho chặn trên. Muốn nói chặn dưới thì phải viết $\Omega(n^2)$.
 @fig curve {v:{C:3,k:1},ctl:[['C','$C$',1,8,.5],['k','$k$',0,10,.5]],o:{x:[0,12],y:[0,400],xl:'x',f:[x=>x*x+10*x+20,(x,v)=>v.C*x*x],c:[1,0],lab:[()=>[R`\og{f=x^2+10x+20}`,9.8,120,'',0,0],v=>[R`\bl{C\,g(x)}`,Math.min(11,Math.sqrt(330/v.C)),330,'',-34,0]],under:(p,F,v)=>p.ln([F.X(v.k),F.t],[F.X(v.k),F.m],GD,2.6,'6 5')},eq:v=>{const c=v.C-1,r=c>0?(10+Math.sqrt(100+80*c))/(2*c):Infinity;return v.k>=r-.001?R`\gd{\text{works: }f(x)\le ${n(v.C)}x^2\text{ for all }x>${n(v.k)}}`:R`\og{\text{not yet: }f\text{ is above for some }x>${n(v.k)}}`}}
 @ok v.C>1&&v.k>=(10+Math.sqrt(100+80*(v.C-1)))/(2*(v.C-1))-.001 ;; {C:4,k:5}
->g Find witnesses $C$ and $k$ for $x^2+10x+20=O(x^2)$.
-~ Tìm nhân chứng $C$ và $k$ cho $x^2+10x+20=O(x^2)$.
->w Many pairs work, for example $C=4$, $k=5$. A larger $C$ lets you start earlier. With $C=1$ it never works.
-~ Có nhiều cặp dùng được, ví dụ $C=4$, $k=5$. $C$ lớn hơn thì bắt đầu sớm hơn. Với $C=1$ thì không bao giờ được.
+>g Find witnesses $C$ and $k$ that show $x^2+10x+20=O(x^2)$.
+~ Tìm witnesses $C$ và $k$ để chỉ ra $x^2+10x+20=O(x^2)$.
+>w There are many possible pairs, for example $C=4$ and $k=5$. If you choose a larger $C$, a smaller $k$ is enough. With $C=1$ no $k$ works.
+~ Có nhiều cặp thỏa mãn, chẳng hạn $C=4$ và $k=5$. Nếu chọn $C$ lớn hơn thì $k$ có thể nhỏ hơn. Với $C=1$ thì không có $k$ nào dùng được.
 
-## d3-ladder | The growth ladder, and how to count steps | Thang tăng trưởng, và cách đếm số bước
-How does the work grow when the input gets longer? These are the usual speeds:
-~ Đầu vào dài ra thì công việc tăng thế nào? Đây là các tốc độ hay gặp:
+## d3-ladder | Common growth rates, and how to count steps | Các tốc độ tăng thường gặp và cách đếm số bước
+The complexity of an algorithm tells you how the number of steps grows when the input gets longer. These growth rates come up most often:
+~ Độ phức tạp của một thuật toán cho biết số bước tăng thế nào khi đầu vào dài ra. Đây là những tốc độ tăng hay gặp nhất:
 $$1\prec\log n\prec\sqrt n\prec n\prec n\log n\prec n^2\prec 2^n\prec n!$$
-| Code | Count |
-| one block after another | add |
-| loop inside a loop | multiply |
-| halve until 1 | $\log_2n$ rounds |
-| a sum of terms | the largest wins |
-~| Code | Đếm |
-~| khối này rồi tới khối kia | cộng |
-~| vòng lặp trong vòng lặp | nhân |
-~| chia đôi tới khi còn 1 | $\log_2n$ vòng |
-~| tổng nhiều số hạng | cái lớn nhất thắng |
->h Worked example: read the code ~ Ví dụ: đọc code
+| Structure of the code | How to count |
+| one block after another | add the numbers of steps |
+| a loop inside another loop | multiply the numbers of rounds |
+| the input is halved until 1 is left | about $\log_2n$ rounds |
+| a sum of several terms | keep only the term that grows fastest |
+~| Cấu trúc của code | Cách đếm |
+~| hết khối này tới khối khác | cộng số bước lại |
+~| vòng lặp nằm trong vòng lặp khác | nhân số vòng với nhau |
+~| đầu vào bị chia đôi cho tới khi còn 1 | khoảng $\log_2n$ vòng |
+~| tổng của nhiều số hạng | chỉ giữ số hạng tăng nhanh nhất |
+>h Worked example: counting the steps of a program ~ Ví dụ tính tay: đếm số bước của một chương trình
 ```
 for i in range(n):    # n times
     j = 1
     while j < n:      # log n times
         j = 2 * j
 ```
-- Inside each other, so multiply: $\Theta(n\log n)$.
-~ Vòng này nằm trong vòng kia nên nhân: $\Theta(n\log n)$.
-- A second loop after it adds only $n$ steps. The largest wins, so nothing changes.
-~ Thêm một vòng nữa phía sau chỉ cộng $n$ bước. Số lớn nhất thắng, nên không đổi gì.
->h Methods to know ~ Các thuật toán cần biết
-| Method | Worst case |
+- The second loop is inside the first one, so you multiply: $\Theta(n\log n)$.
+~ Vòng thứ hai nằm trong vòng thứ nhất nên ta nhân: $\Theta(n\log n)$.
+- If another loop with $n$ steps came afterwards, you would add $n$. The larger term decides, so the result would still be the same.
+~ Nếu phía sau còn một vòng lặp $n$ bước nữa thì ta cộng thêm $n$. Số hạng lớn hơn quyết định, nên kết quả vẫn không đổi.
+>h Algorithms you should know ~ Các thuật toán cần biết
+| Algorithm | Worst case |
 | linear search | $\Theta(n)$ |
-| binary search, sorted list | $\Theta(\log n)$ |
-| bubble and insertion sort | $\Theta(n^2)$, up to $n(n-1)/2$ comparisons |
+| binary search in a sorted list | $\Theta(\log n)$ |
+| bubble sort and insertion sort | $\Theta(n^2)$, up to $n(n-1)/2$ comparisons |
 | merge sort | $\Theta(n\log n)$ |
-~| Phương pháp | Trường hợp xấu nhất |
-~| tìm tuần tự |  |
-~| tìm nhị phân, danh sách đã sắp xếp |  |
-~| sắp xếp nổi bọt và chèn | tới $n(n-1)/2$ phép so sánh |
-~| sắp xếp trộn |  |
-- **Worst case**: the most steps over all inputs of size $n$. It never takes longer than that.
-~ **Trường hợp xấu nhất (worst case)**: số bước nhiều nhất trên mọi đầu vào cỡ $n$. Không bao giờ lâu hơn thế.
->h If you double the input ~ Nếu gấp đôi đầu vào
-| Method | Time |
-| $\log n$ | one step more |
+~| Thuật toán | Trường hợp xấu nhất |
+~| tìm kiếm tuần tự (linear search) |  |
+~| tìm kiếm nhị phân (binary search) trong danh sách đã sắp xếp |  |
+~| bubble sort và insertion sort | $\Theta(n^2)$, tới $n(n-1)/2$ phép so sánh |
+~| merge sort |  |
+- The **worst case** is the largest number of steps for any input of size $n$. The algorithm never needs more steps than that.
+~ **Trường hợp xấu nhất (worst case)** là số bước lớn nhất trong mọi đầu vào có kích thước $n$. Thuật toán không bao giờ cần nhiều bước hơn thế.
+>h What happens when the input is twice as long? ~ Khi đầu vào dài gấp đôi thì sao?
+| Growth rate | What happens to the time |
+| $\log n$ | one additional step |
 | $n$ | 2 times |
 | $n^2$ | 4 times |
-| $2^n$ | the time gets **squared** |
-~| Thuật toán | Thời gian |
+| $2^n$ | the time is **squared** |
+~| Tốc độ tăng | Thời gian thay đổi thế nào |
 ~|  | thêm một bước |
 ~|  | gấp 2 |
 ~|  | gấp 4 |
-~|  | thời gian bị **bình phương** |
->v Loops that depend on each other, and halving ~ Vòng lặp phụ thuộc nhau, và chia đôi
-- `for i in range(n): for j in range(i):` runs $0+1+\dots+(n-1)=\frac{n(n-1)}2$ times. Still $\Theta(n^2)$.
-~ `for i in range(n): for j in range(i):` chạy $0+1+\dots+(n-1)=\frac{n(n-1)}2$ lần. Vẫn là $\Theta(n^2)$.
-- After $j$ halvings $n/2^j$ is left. It's 1 when $j=\log_2n$. The base doesn't matter in $\Theta$.
-~ Sau $j$ lần chia đôi còn $n/2^j$. Nó bằng 1 khi $j=\log_2n$. Trong $\Theta$ cơ số nào cũng được.
->trap A loop inside a loop isn't always $n^2$. Ask how often the inner one really runs.
-~ Vòng lặp lồng nhau không phải lúc nào cũng là $n^2$. Hãy hỏi vòng trong thật sự chạy mấy lần.
+~|  | thời gian bị **bình phương** lên |
+>v Loops that depend on each other, and why halving gives a logarithm ~ Vòng lặp phụ thuộc nhau, và vì sao chia đôi cho ra logarit
+- The code `for i in range(n): for j in range(i):` runs $0+1+\dots+(n-1)=\frac{n(n-1)}2$ times, which is still $\Theta(n^2)$.
+~ Đoạn code `for i in range(n): for j in range(i):` chạy $0+1+\dots+(n-1)=\frac{n(n-1)}2$ lần, vẫn là $\Theta(n^2)$.
+- After halving $j$ times, $n/2^j$ is left. This is 1 when $j=\log_2n$. The base of the logarithm doesn't matter for $\Theta$, because it only changes a constant factor.
+~ Sau $j$ lần chia đôi còn lại $n/2^j$. Số này bằng 1 khi $j=\log_2n$. Trong $\Theta$, cơ số của logarit không quan trọng, vì nó chỉ làm thay đổi một hằng số nhân.
+>trap A loop inside a loop doesn't always mean $n^2$. You have to check how often the inner loop really runs.
+~ Vòng lặp lồng nhau không phải lúc nào cũng là $n^2$. Phải xem vòng bên trong thật sự chạy bao nhiêu lần.
 @fig curve {v:{n:4},ctl:[['n','$n$',1,20,1]],o:{x:[1,20],y:[0,100],xl:'n',f:[x=>x*Math.log2(x),x=>x*x,x=>2**x,x=>x],c:[0,2,1,3],lab:[()=>[R`\bl{n\log_2n}`,17,69,'',-30,-12],()=>[R`\gd{n^2}`,9,81,'',22,0],()=>[R`\og{2^n}`,6.4,84,'',-20,0],()=>['n',18,18,'',0,14]],dots:v=>[[v.n,v.n*Math.log2(v.n),0],[v.n,v.n*v.n,2],[v.n,2**v.n,1],[v.n,v.n,3]]},eq:v=>{const m=Math.round(v.n);return R`n=${m}:\quad n\log_2n=${Math.round(m*Math.log2(m))}\quad n^2=\gd{${m*m}}\quad 2^n=\og{${2**m}}`}}
 
-## d3-binary | Binary search throws away half each time | Tìm kiếm nhị phân bỏ đi một nửa mỗi lần
-Look at the middle of a **sorted** list and throw away the half that can't contain your number.
-~ Nhìn vào giữa một danh sách **đã sắp xếp** rồi bỏ đi nửa không thể chứa số bạn tìm.
->q Middle element? ~ Phần tử giữa? | too small ~ nhỏ quá :: drop the left half ~ bỏ nửa trái | equal ~ bằng :: found ~ tìm thấy | too large ~ lớn quá :: drop the right half ~ bỏ nửa phải
-- After $j$ looks at most $n/2^j$ elements are left, so $\log_2n$ looks are enough. A million elements: 20 looks.
-~ Sau $j$ lần nhìn còn nhiều nhất $n/2^j$ phần tử, nên $\log_2n$ lần là đủ. Một triệu phần tử: 20 lần.
->h Worked example: find 25 ~ Ví dụ tính tay: tìm số 25
-In the list 3, 8, 12, 17, 25, 31, 40, places 1 to 7:
-~ Trong dãy 3, 8, 12, 17, 25, 31, 40, vị trí 1 tới 7:
-| `low` | `high` | middle | there | so |
-| 1 | 7 | 4 | 17 | go right |
-| 5 | 7 | 6 | 31 | go left |
+## d3-binary | Binary search | Tìm kiếm nhị phân
+Binary search works on a **sorted** list. It looks at the middle element and then discards the half that can't contain the number you're looking for.
+~ Tìm kiếm nhị phân dùng cho danh sách **đã sắp xếp**. Nó xem phần tử ở giữa rồi loại bỏ nửa danh sách không thể chứa số cần tìm.
+>q How does the middle element compare with your number? ~ Phần tử ở giữa so với số cần tìm thế nào? | it's too small ~ nhỏ hơn :: discard the left half ~ bỏ nửa bên trái | it's equal ~ bằng nhau :: you've found it ~ đã tìm thấy | it's too large ~ lớn hơn :: discard the right half ~ bỏ nửa bên phải
+- After $j$ steps, at most $n/2^j$ elements are left, so about $\log_2n$ steps are enough. For a million elements that's only 20 steps.
+~ Sau $j$ bước còn lại nhiều nhất $n/2^j$ phần tử, nên khoảng $\log_2n$ bước là đủ. Với một triệu phần tử thì chỉ cần 20 bước.
+>h Worked example: finding the number 25 ~ Ví dụ tính tay: tìm số 25
+The list is 3, 8, 12, 17, 25, 31, 40, with positions 1 to 7:
+~ Danh sách là 3, 8, 12, 17, 25, 31, 40, ở các vị trí từ 1 tới 7:
+| `low` | `high` | middle position | value there | next step |
+| 1 | 7 | 4 | 17 | continue on the right |
+| 5 | 7 | 6 | 31 | continue on the left |
 | 5 | 5 | 5 | 25 | found |
-~|  |  | giữa | ở đó | nên |
-~|  |  |  |  | sang phải |
-~|  |  |  |  | sang trái |
+~|  |  | vị trí giữa | giá trị ở đó | bước tiếp theo |
+~|  |  |  |  | tìm tiếp bên phải |
+~|  |  |  |  | tìm tiếp bên trái |
 ~|  |  |  |  | tìm thấy |
->h Why it never loses the number ~ Vì sao không bao giờ bỏ sót
-- One sentence stays true the whole time: “if it's in the list, it's between `low` and `high`.” That's a **loop invariant**.
-~ Có một câu luôn đúng suốt quá trình: “nếu nó có trong danh sách thì nó nằm giữa `low` và `high`.” Đó là **bất biến vòng lặp (loop invariant)**.
-- Middle too small? Everything left of it is smaller still, because the list is sorted.
-~ Phần tử giữa nhỏ quá? Mọi thứ bên trái còn nhỏ hơn, vì danh sách đã sắp xếp.
-- `low` passes `high`: no place left, so it isn't there.
-~ `low` vượt `high`: hết chỗ, vậy là không có.
->trap List not sorted? Then this argument breaks, and only linear search is safe.
-~ Danh sách chưa sắp xếp? Lập luận này hỏng, chỉ còn tìm tuần tự là an toàn.
->h Greedy isn't always best ~ Greedy không phải lúc nào cũng tốt nhất
-- A **greedy** algorithm takes the best step now and never looks back.
-~ Thuật toán **greedy** chọn bước tốt nhất ngay lúc này và không nhìn lại.
-- Coins 1, 3, 4, amount 6: greedy gives $4+1+1$, but $3+3$ is better.
-~ Xu 1, 3, 4, cần 6: greedy cho $4+1+1$, nhưng $3+3$ tốt hơn.
+>h Why does binary search never miss the number? ~ Vì sao tìm kiếm nhị phân không bao giờ bỏ sót?
+- One statement stays true during the whole search: “if the number is in the list, it's between `low` and `high`.” A statement like this is called a **loop invariant**.
+~ Có một phát biểu luôn đúng trong suốt quá trình tìm: “nếu số đó có trong danh sách thì nó nằm giữa `low` và `high`”. Phát biểu như vậy gọi là **bất biến vòng lặp (loop invariant)**.
+- If the middle element is too small, all elements to the left of it are even smaller, because the list is sorted. So you can safely discard them.
+~ Nếu phần tử giữa nhỏ hơn số cần tìm thì mọi phần tử bên trái còn nhỏ hơn nữa, vì danh sách đã sắp xếp. Do đó bỏ chúng đi là an toàn.
+- When `low` becomes larger than `high`, no positions are left, so the number isn't in the list.
+~ Khi `low` lớn hơn `high` thì không còn vị trí nào, tức là số đó không có trong danh sách.
+>trap If the list isn't sorted, this argument no longer works, and you have to use linear search.
+~ Nếu danh sách chưa sắp xếp thì lập luận này không còn đúng, và bạn phải dùng tìm kiếm tuần tự.
+>h Greedy algorithms don't always find the best solution ~ Thuật toán greedy không phải lúc nào cũng cho kết quả tốt nhất
+- A **greedy** algorithm always takes the choice that looks best at the moment and never changes it later.
+~ Thuật toán **greedy** luôn chọn phương án trông tốt nhất ở thời điểm hiện tại và sau đó không thay đổi lựa chọn nữa.
+- For example, take coins of 1, 3 and 4 and the amount 6. The greedy method gives $4+1+1$, but $3+3$ uses fewer coins.
+~ Ví dụ có các đồng xu 1, 3, 4 và cần trả 6. Cách greedy cho $4+1+1$, nhưng $3+3$ dùng ít đồng xu hơn.
 @fig tables {o:{low:1,t:v=>{const a=[2,5,7,11,14,18,23,27,31,36,40,45,52,58,63,70],S=[[0,15],[8,15],[8,10],[10,10]],[i,j]=S[Math.round(v.s)],m=Math.floor((i+j)/2);return[{title:'find 40',head:a.map((_,k)=>k),rows:[a],w:Array(16).fill(2.95),hl:(r,c)=>c===m?'g':c>=i&&c<=j?'b':null,dim:(r,c)=>c<i||c>j}]}},v:{s:0},ctl:[['s','look',0,3,1,['1st','2nd','3rd','4th']]],eq:v=>[R`\text{middle: }27<40,\text{ so go right}`,R`\text{middle: }45>40,\text{ so go left}`,R`\text{middle: }36<40,\text{ so go right}`,R`\gd{\text{found at index 10 after 4 looks}}`][Math.round(v.s)]}
 
 ## d3-prac | Practice | Luyện tập
-?? Order these by growth, then give the position (1 = slowest) of $n^{1.5}$ among: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$.
-~ Xếp theo tốc độ tăng, rồi cho biết vị trí (1 = chậm nhất) của $n^{1.5}$ trong: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$.
+?? Sort these functions from the slowest to the fastest growth: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. Then give the position of $n^{1.5}$ (1 = slowest).
+~ Sắp xếp các hàm sau từ tăng chậm nhất tới tăng nhanh nhất: $2^{n}$, $n^{1.5}$, $(\log n)^{5}$, $n\log n$, $n^2/\log n$. Sau đó cho biết vị trí của $n^{1.5}$ (1 = chậm nhất).
 = position ~ vị trí | 3 | 3
-! $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Every power of a logarithm is slower than every positive power of $n$: divide $n^{1.5}$ by $n\log n$ and get $\sqrt n/\log n\to\infty$.
-~ $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Mọi lũy thừa của log đều chậm hơn mọi lũy thừa dương của $n$: chia $n^{1.5}$ cho $n\log n$ được $\sqrt n/\log n\to\infty$.
+! The order is $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Any power of a logarithm grows more slowly than any positive power of $n$. For example, $n^{1.5}$ divided by $n\log n$ is $\sqrt n/\log n\to\infty$.
+~ Thứ tự là $(\log n)^5\prec n\log n\prec n^{1.5}\prec n^2/\log n\prec2^n$. Mọi lũy thừa của logarit đều tăng chậm hơn mọi lũy thừa dương của $n$. Chẳng hạn $n^{1.5}$ chia cho $n\log n$ bằng $\sqrt n/\log n\to\infty$.
 ?? How many times is `print` called for $n=10$?
 ~ Với $n=10$, `print` được gọi bao nhiêu lần?
 ```
@@ -493,148 +493,148 @@ for i in range(1, n + 1):
 = calls ~ số lần | 55 | sum(1 for i in range(1,11) for j in range(i,11))
 ! For $i$ the inner loop runs $n-i+1$ times: $10+9+\dots+1=\frac{10\cdot11}2=55$. In general $n(n+1)/2=\Theta(n^2)$.
 ~ Với mỗi $i$, vòng trong chạy $n-i+1$ lần: $10+9+\dots+1=\frac{10\cdot11}2=55$. Tổng quát $n(n+1)/2=\Theta(n^2)$.
-?? Which pair of witnesses proves $2x^2+6x=O(x^2)$ with the smallest possible $C$ among the choices?
-~ Cặp nhân chứng nào chứng minh $2x^2+6x=O(x^2)$ với $C$ nhỏ nhất trong các lựa chọn?
+?? Which pair of witnesses shows $2x^2+6x=O(x^2)$ with the smallest $C$ among these choices?
+~ Trong các lựa chọn sau, cặp witnesses nào chứng minh được $2x^2+6x=O(x^2)$ với $C$ nhỏ nhất?
 - $C=2,\ k=100$
 + $C=3,\ k=6$
 - $C=3,\ k=1$
 - $C=8,\ k=1$
-! $2x^2+6x\le3x^2$ means $6x\le x^2$, so $x\ge6$. $C=2$ never works because $6x>0$. $C=8$, $k=1$ is correct, but its $C$ is larger. $C=3,k=1$ fails at $x=2$.
-~ $2x^2+6x\le3x^2$ nghĩa là $6x\le x^2$, tức $x\ge6$. $C=2$ không bao giờ được vì $6x>0$. $C=8$, $k=1$ đúng nhưng $C$ lớn hơn. $C=3,k=1$ sai tại $x=2$.
+! $2x^2+6x\le3x^2$ means $6x\le x^2$, so $x\ge6$. With $C=2$ it never works, because $6x>0$. The pair $C=8$, $k=1$ is also correct, but its $C$ is larger. The pair $C=3,k=1$ fails at $x=2$.
+~ $2x^2+6x\le3x^2$ nghĩa là $6x\le x^2$, tức là $x\ge6$. Với $C=2$ thì không bao giờ đúng vì $6x>0$. Cặp $C=8$, $k=1$ cũng đúng nhưng $C$ lớn hơn. Cặp $C=3,k=1$ sai tại $x=2$.
 
-## d4-mod | Arithmetic on a clock | Số học trên mặt đồng hồ
-On a clock with $m$ hours only the remainder counts. $a\equiv b\pmod m$ (“$a$ is **congruent** to $b$”) means both show the same hour.
-~ Trên đồng hồ $m$ giờ chỉ phần dư là quan trọng. $a\equiv b\pmod m$ (“$a$ **đồng dư** với $b$”) nghĩa là cả hai chỉ cùng một giờ.
-| Same thing | |
-| same remainder | $a\bmod m=b\bmod m$ |
-| difference is a multiple | $m\mid(a-b)$ |
-~| Đều là một | |
-~| cùng phần dư |  |
-~| hiệu là bội của $m$ |  |
-- Remainder: $a=qm+r$ with $0\le r<m$. It's never negative: $-11=3\cdot(-4)+1$, so $-11\bmod3=1$.
-~ Phần dư: $a=qm+r$ với $0\le r<m$. Nó không bao giờ âm: $-11=3\cdot(-4)+1$, nên $-11\bmod3=1$.
+## d4-mod | Modular arithmetic | Số học đồng dư
+In modular arithmetic only the remainder matters, just as on a clock with $m$ hours. We write $a\equiv b\pmod m$ and say “$a$ is **congruent** to $b$” when both numbers have the same remainder.
+~ Trong số học đồng dư, chỉ phần dư mới quan trọng, giống như trên một chiếc đồng hồ có $m$ giờ. Ta viết $a\equiv b\pmod m$ và nói “$a$ **đồng dư (congruent)** với $b$” khi hai số có cùng phần dư.
+| Two ways to say the same thing | |
+| they have the same remainder | $a\bmod m=b\bmod m$ |
+| their difference is a multiple of $m$ | $m\mid(a-b)$ |
+~| Hai cách nói tương đương | |
+~| hai số có cùng phần dư |  |
+~| hiệu của hai số là bội của $m$ |  |
+- The remainder $r$ satisfies $a=qm+r$ with $0\le r<m$, so it's never negative. For example, $-11=3\cdot(-4)+1$, so $-11\bmod3=1$.
+~ Phần dư $r$ thỏa $a=qm+r$ với $0\le r<m$, nên không bao giờ âm. Chẳng hạn $-11=3\cdot(-4)+1$, nên $-11\bmod3=1$.
 >h Worked example: $17\cdot29\bmod12$ ~ Ví dụ: $17\cdot29\bmod12$
-#. Reduce first: $17\to5$, $29\to5$
-~ Rút gọn trước: $17\to5$, $29\to5$
-#. $5\cdot5=25\to1$
-~ $5\cdot5=25\to1$
-#. the long way agrees: $493=41\cdot12+1$ ✓
-~ tính cách dài cũng vậy: $493=41\cdot12+1$ ✓
->h What may you do? ~ Được làm gì?
+#. First replace the numbers by their remainders: $17\to5$ and $29\to5$.
+~ Trước hết thay các số bằng phần dư của chúng: $17\to5$ và $29\to5$.
+#. Then multiply the small numbers: $5\cdot5=25\to1$.
+~ Sau đó nhân các số nhỏ: $5\cdot5=25\to1$.
+#. The direct calculation gives the same result: $493=41\cdot12+1$ ✓
+~ Tính trực tiếp cũng ra kết quả như vậy: $493=41\cdot12+1$ ✓
+>h Which steps are allowed? ~ Những bước nào được phép?
 | Step | Allowed? |
-| replace numbers in sums and products | yes |
-| replace the exponent | **no** |
-| cancel $c$ | only if $\gcd(c,m)=1$ |
-~| Bước | Được không? |
-~| thay số trong tổng và tích | được |
-~| thay số mũ | **không** |
-~| giản ước $c$ | chỉ khi $\gcd(c,m)=1$ |
-- $2\cdot1\equiv2\cdot4\pmod6$, but $1\not\equiv4$.
-~ $2\cdot1\equiv2\cdot4\pmod6$, nhưng $1\not\equiv4$.
->h Inverse on a clock ~ Nghịch đảo trên đồng hồ
-- Jump by $a$. If $\gcd(a,m)=1$ you visit **every** hour, so also 1. The number of jumps that brings you to 1 is the **inverse** of $a$, written $\bar a$.
-~ Nhảy mỗi lần $a$. Nếu $\gcd(a,m)=1$ thì bạn ghé **mọi** giờ, kể cả 1. Số lần nhảy để tới 1 là **nghịch đảo (inverse)** của $a$, viết là $\bar a$.
->v Why every hour? ~ Vì sao ghé được mọi giờ?
-- If two jumps $ia$ and $ja$ met, $m$ would divide $(i-j)a$, so also $i-j$. But $i-j$ is smaller than $m$. So all $m$ jumps land apart.
-~ Nếu hai bước $ia$ và $ja$ trùng nhau thì $m$ chia hết $(i-j)a$, tức chia hết $i-j$. Mà $i-j$ nhỏ hơn $m$. Vậy $m$ bước rơi vào $m$ giờ khác nhau.
->trap Python gives `-11 % 3 = 1`, like in math. C and Java give $-2$. Add $m$ once to repair it.
-~ Python cho `-11 % 3 = 1`, giống trong toán. C và Java cho $-2$. Cộng thêm $m$ một lần là sửa được.
+| replacing numbers by their remainders in sums and products | yes |
+| replacing the exponent by its remainder | **no** |
+| canceling a factor $c$ | only if $\gcd(c,m)=1$ |
+~| Bước | Có được không? |
+~| thay số bằng phần dư trong tổng và tích | được |
+~| thay số mũ bằng phần dư của nó | **không** |
+~| giản ước thừa số $c$ | chỉ khi $\gcd(c,m)=1$ |
+- For example, $2\cdot1\equiv2\cdot4\pmod6$ is true, but $1\not\equiv4$. Here you can't cancel the 2, because $\gcd(2,6)=2$.
+~ Ví dụ $2\cdot1\equiv2\cdot4\pmod6$ đúng, nhưng $1\not\equiv4$. Ở đây không giản ước được số 2, vì $\gcd(2,6)=2$.
+>h The inverse of a number modulo $m$ ~ Nghịch đảo của một số theo modulo $m$
+- On the clock, keep jumping forward by $a$ hours. If $\gcd(a,m)=1$ you reach **every** hour at some point, including 1. The number of jumps you need to reach 1 is the **inverse** of $a$, written $\bar a$.
+~ Trên đồng hồ, cứ nhảy tới mỗi lần $a$ giờ. Nếu $\gcd(a,m)=1$ thì sớm muộn bạn sẽ tới **mọi** giờ, kể cả giờ 1. Số lần nhảy cần để tới 1 chính là **nghịch đảo (inverse)** của $a$, viết là $\bar a$.
+>v Why do you reach every hour? ~ Vì sao tới được mọi giờ?
+- If two jumps $ia$ and $ja$ ended at the same hour, $m$ would divide $(i-j)a$ and therefore also $i-j$. But $i-j$ is smaller than $m$, so this is impossible. The $m$ jumps end at $m$ different hours.
+~ Nếu hai lần nhảy $ia$ và $ja$ dừng ở cùng một giờ thì $m$ chia hết $(i-j)a$, do đó cũng chia hết $i-j$. Nhưng $i-j$ nhỏ hơn $m$ nên điều này không thể xảy ra. Vậy $m$ lần nhảy dừng ở $m$ giờ khác nhau.
+>trap In Python, `-11 % 3` gives 1, as in mathematics. In C and Java it gives $-2$. You can correct this by adding $m$ once.
+~ Trong Python, `-11 % 3` cho 1, giống như trong toán. Trong C và Java thì cho $-2$. Muốn sửa chỉ cần cộng thêm $m$ một lần.
 @fig clock {v:{m:7,a:3,k:2}}
 @ok Math.round(v.a)===3&&Math.round(v.m)===7&&mod(3*Math.round(v.k),7)===1 ;; {a:3,m:7,k:5}
->g Keep $a=3$, $m=7$. After how many jumps do you land on 1?
-~ Giữ $a=3$, $m=7$. Sau bao nhiêu bước nhảy thì rơi vào 1?
->w $5\cdot3=15\equiv1$, so $\bar3=5$. To solve $3x\equiv4$, multiply by 5: $x\equiv20\equiv6\pmod7$.
-~ $5\cdot3=15\equiv1$, nên $\bar3=5$. Muốn giải $3x\equiv4$ thì nhân với 5: $x\equiv20\equiv6\pmod7$.
+>g Keep $a=3$ and $m=7$. After how many jumps do you reach 1?
+~ Giữ $a=3$ và $m=7$. Sau bao nhiêu lần nhảy thì tới 1?
+>w $5\cdot3=15\equiv1$, so $\bar3=5$. This helps you solve equations. For $3x\equiv4$, multiply both sides by 5 to get $x\equiv20\equiv6\pmod7$.
+~ $5\cdot3=15\equiv1$, nên $\bar3=5$. Nhờ đó ta giải được phương trình. Với $3x\equiv4$, nhân hai vế với 5 được $x\equiv20\equiv6\pmod7$.
 
-## d4-euclid | Euclid finds the gcd, and backwards it finds inverses | Euclid tìm gcd, chạy ngược thì tìm được nghịch đảo
-The largest number dividing both $a$ and $b$: replace the larger one by a remainder until 0 is left.
-~ Tìm số lớn nhất chia hết cả $a$ và $b$: thay số lớn bằng phần dư, tới khi còn 0.
+## d4-euclid | The Euclidean algorithm: gcd and inverses | Thuật toán Euclid: gcd và nghịch đảo
+The Euclidean algorithm finds the largest number that divides both $a$ and $b$. You divide the larger number by the smaller one, continue with the smaller number and the remainder, and stop when the remainder is 0.
+~ Thuật toán Euclid tìm số lớn nhất chia hết cả $a$ và $b$. Lấy số lớn chia cho số nhỏ, rồi làm tiếp với số nhỏ và phần dư, dừng lại khi phần dư bằng 0.
 $$\gcd(a,b)=\gcd(b,\ a\bmod b)$$
 >h Worked example: $\gcd(252,105)$ ~ Ví dụ: $\gcd(252,105)$
 #. $252=2\cdot105+42$
 ~ $252=2\cdot105+42$
 #. $105=2\cdot42+21$
 ~ $105=2\cdot42+21$
-#. $42=2\cdot21+0$, so the gcd is 21
-~ $42=2\cdot21+0$, nên gcd là 21
-- The answer is the last remainder that isn't 0.
-~ Đáp án là phần dư cuối cùng khác 0.
->h Worked example: inverse of 16 mod 37 ~ Ví dụ: nghịch đảo của 16 mod 37
-#. forwards: $5=37-2\cdot16$ and $1=16-3\cdot5$
-~ đi xuôi: $5=37-2\cdot16$ và $1=16-3\cdot5$
-#. put the first into the second: $1=16-3(37-2\cdot16)$
-~ thay cái đầu vào cái sau: $1=16-3(37-2\cdot16)$
-#. count the 16s: $1=7\cdot16-3\cdot37$
-~ đếm số 16: $1=7\cdot16-3\cdot37$
-- So $16\cdot7\equiv1\pmod{37}$ and the inverse is 7. If it comes out negative, add $m$.
-~ Vậy $16\cdot7\equiv1\pmod{37}$ và nghịch đảo là 7. Nếu ra số âm thì cộng thêm $m$.
->h The general statement ~ Phát biểu chung
-- **Bézout**: $\gcd(a,b)=sa+tb$ for some integers $s,t$.
-~ **Bézout**: $\gcd(a,b)=sa+tb$ với $s,t$ nguyên nào đó.
-- gcd 1 means **relatively prime**. Then $sa+tm=1$, and $s$ is the inverse of $a$.
-~ gcd bằng 1 là **nguyên tố cùng nhau (relatively prime)**. Khi đó $sa+tm=1$, và $s$ là nghịch đảo của $a$.
->v Why does the gcd survive each step? ~ Vì sao gcd không đổi qua mỗi bước?
-- $a=qb+r$. Whatever divides $a$ and $b$ divides $r=a-qb$, and whatever divides $b$ and $r$ divides $a$. Same common divisors, same largest one.
-~ $a=qb+r$. Số nào chia hết $a$ và $b$ thì chia hết $r=a-qb$, số nào chia hết $b$ và $r$ thì chia hết $a$. Ước chung như nhau thì ước lớn nhất như nhau.
->v Why is it so fast? ~ Vì sao nhanh vậy?
-- After two steps the number is at most half as large. Hundreds of digits need at most a few thousand steps.
-~ Sau hai bước, số còn nhiều nhất một nửa. Số hàng trăm chữ số cũng chỉ cần vài nghìn bước là cùng.
->trap Going backwards, never multiply out $2\cdot16$. Keep 16 and 37 as they are and only count how many of each you have.
-~ Khi đi ngược, đừng nhân $2\cdot16$ ra. Cứ để nguyên 16 và 37, chỉ đếm xem có mấy lần mỗi số.
+#. $42=2\cdot21+0$, so the gcd is 21.
+~ $42=2\cdot21+0$, nên gcd là 21.
+- The gcd is always the last remainder that isn't 0.
+~ gcd luôn là phần dư khác 0 cuối cùng.
+>h Worked example: the inverse of 16 mod 37 ~ Ví dụ tính tay: nghịch đảo của 16 theo mod 37
+#. First run the algorithm forwards: $5=37-2\cdot16$ and $1=16-3\cdot5$.
+~ Trước hết chạy thuật toán theo chiều xuôi: $5=37-2\cdot16$ và $1=16-3\cdot5$.
+#. Then substitute the first equation into the second: $1=16-3(37-2\cdot16)$.
+~ Sau đó thế phương trình đầu vào phương trình sau: $1=16-3(37-2\cdot16)$.
+#. Collect the multiples of 16 and of 37: $1=7\cdot16-3\cdot37$.
+~ Gom các bội của 16 và của 37: $1=7\cdot16-3\cdot37$.
+- So $16\cdot7\equiv1\pmod{37}$, and the inverse is 7. If you get a negative number, add $m$.
+~ Vậy $16\cdot7\equiv1\pmod{37}$, và nghịch đảo là 7. Nếu ra số âm thì cộng thêm $m$.
+>h The general result ~ Kết quả tổng quát
+- **Bézout's identity** says that there are always integers $s$ and $t$ with $\gcd(a,b)=sa+tb$.
+~ **Đẳng thức Bézout** nói rằng luôn có hai số nguyên $s$ và $t$ sao cho $\gcd(a,b)=sa+tb$.
+- If the gcd is 1, the numbers are called **relatively prime**. In that case $sa+tm=1$, and $s$ is the inverse of $a$ modulo $m$.
+~ Nếu gcd bằng 1 thì hai số gọi là **nguyên tố cùng nhau (relatively prime)**. Khi đó $sa+tm=1$, và $s$ là nghịch đảo của $a$ theo modulo $m$.
+>v Why does the gcd stay the same in every step? ~ Vì sao gcd không thay đổi qua từng bước?
+- We have $a=qb+r$. Every number that divides $a$ and $b$ also divides $r=a-qb$, and every number that divides $b$ and $r$ also divides $a$. So both pairs have the same common divisors, and the largest one is the same too.
+~ Ta có $a=qb+r$. Số nào chia hết $a$ và $b$ thì cũng chia hết $r=a-qb$, và số nào chia hết $b$ và $r$ thì cũng chia hết $a$. Vậy hai cặp số có cùng các ước chung, nên ước chung lớn nhất cũng bằng nhau.
+>v Why is the algorithm so fast? ~ Vì sao thuật toán này nhanh?
+- After every two steps, the number is at most half as large. Even for numbers with hundreds of digits, a few thousand steps are enough.
+~ Cứ sau hai bước, số còn lại nhiều nhất một nửa. Ngay cả với những số có hàng trăm chữ số, vài nghìn bước là đủ.
+>trap When you go backwards, don't calculate products like $2\cdot16$. Leave 16 and 37 as they are, and only keep track of how many of each you have.
+~ Khi đi ngược, đừng tính ra các tích như $2\cdot16$. Cứ để nguyên 16 và 37, chỉ theo dõi xem mỗi số xuất hiện bao nhiêu lần.
 @fig trace {o:{code:['def gcd(a, b):','    while b != 0:','        a, b = b, a % b','    return a'],st:[[0,{a:252,b:198}],[2,{a:198,b:54},'252 = 1 times 198 + 54'],[2,{a:54,b:36},'198 = 3 times 54 + 36'],[2,{a:36,b:18},'54 = 1 times 36 + 18'],[2,{a:18,b:0},'36 = 2 times 18 + 0'],[3,{a:18,b:0},'the last nonzero remainder: gcd = 18']]}}
 
-## d4-fermat | Huge powers collapse mod a prime | Lũy thừa khổng lồ thu nhỏ lại theo mod số nguyên tố
-**Fermat**: if $p$ is prime and doesn't divide $a$, then
-~ **Fermat**: nếu $p$ nguyên tố và không chia hết $a$ thì
+## d4-fermat | Fermat's little theorem and RSA | Định lý nhỏ Fermat và RSA
+**Fermat's little theorem** says that if $p$ is prime and doesn't divide $a$, then
+~ **Định lý nhỏ Fermat** nói rằng nếu $p$ là số nguyên tố và không chia hết $a$ thì
 $$a^{p-1}\equiv1\pmod p$$
-- So you may reduce the exponent mod $p-1$.
-~ Nên được rút gọn số mũ theo mod $p-1$.
+- This allows you to reduce the exponent modulo $p-1$.
+~ Nhờ vậy ta được phép rút gọn số mũ theo modulo $p-1$.
 >h Worked example: $3^{100}\bmod7$ ~ Ví dụ: $3^{100}\bmod7$
-#. exponents count mod 6: $100=16\cdot6+4$
-~ số mũ tính theo mod 6: $100=16\cdot6+4$
-#. $3^{100}\equiv3^4=81\equiv4$
-~ $3^{100}\equiv3^4=81\equiv4$
->h RSA in one table ~ RSA trong một bảng
-| Step | Tiny example |
-| choose primes $p,q$, $n=pq$ | 3, 11, $n=33$ |
+#. The exponent is reduced modulo 6: $100=16\cdot6+4$.
+~ Số mũ được rút gọn theo modulo 6: $100=16\cdot6+4$.
+#. So $3^{100}\equiv3^4=81\equiv4$.
+~ Vậy $3^{100}\equiv3^4=81\equiv4$.
+>h How RSA works, with small numbers ~ RSA hoạt động thế nào, với các con số nhỏ
+| Step | Example |
+| choose two primes $p,q$ and compute $n=pq$ | 3, 11, $n=33$ |
 | $(p-1)(q-1)$ | 20 |
 | public $e$ | 3 |
-| secret $d$ with $ed\equiv1$ mod 20 | 7, since $21\equiv1$ |
+| choose the secret $d$ with $ed\equiv1$ mod 20 | 7, because $21\equiv1$ |
 | send $C=M^e\bmod n$ | $4^3=64\equiv31$ |
 | read $M=C^d\bmod n$ | $31^7\equiv4$ ✓ |
-~| Bước | Ví dụ tí hon |
-~| chọn số nguyên tố $p,q$, $n=pq$ |  |
+~| Bước | Ví dụ |
+~| chọn hai số nguyên tố $p,q$ rồi tính $n=pq$ |  |
 ~|  |  |
-~| $e$ công khai |  |
-~| $d$ bí mật với $ed\equiv1$ mod 20 | 7, vì $21\equiv1$ |
+~| chọn số công khai $e$ |  |
+~| chọn số bí mật $d$ với $ed\equiv1$ mod 20 | 7, vì $21\equiv1$ |
 ~| gửi $C=M^e\bmod n$ |  |
 ~| đọc $M=C^d\bmod n$ |  |
-- To find $d$ you need $p$ and $q$. Everybody knows $n$, but nobody can factor it when the primes have hundreds of digits.
-~ Muốn tìm $d$ phải có $p$ và $q$. Ai cũng biết $n$, nhưng không ai phân tích nổi khi các số nguyên tố có hàng trăm chữ số.
->v Why is Fermat true? See it with $p=7$, $a=3$ ~ Vì sao Fermat đúng? Xem với $p=7$, $a=3$
-- $3,6,9,12,15,18$ leave $3,6,2,5,1,4$: the numbers 1 to 6 in another order.
-~ $3,6,9,12,15,18$ dư $3,6,2,5,1,4$: chính là 1 tới 6 theo thứ tự khác.
-- Multiply both lists: $3^6\cdot6!\equiv6!$. Cancel $6!$, and $3^6\equiv1$ is left.
-~ Nhân cả hai danh sách: $3^6\cdot6!\equiv6!$. Giản ước $6!$, còn lại $3^6\equiv1$.
->v Why does RSA give $M$ back? ~ Vì sao RSA trả lại $M$?
-- $ed=1+k(p-1)(q-1)$, so $M^{ed}\equiv M\cdot1$ mod $p$ and mod $q$ by Fermat, so also mod $pq$.
-~ $ed=1+k(p-1)(q-1)$, nên theo Fermat $M^{ed}\equiv M\cdot1$ mod $p$ và mod $q$, do đó cả mod $pq$.
->trap Reduce the exponent mod $p-1$, not mod $p$: $3^{10}\equiv3^4\pmod7$, because $10\equiv4\pmod6$.
-~ Rút gọn số mũ theo mod $p-1$, không phải mod $p$: $3^{10}\equiv3^4\pmod7$, vì $10\equiv4\pmod6$.
+- To find $d$ you need to know $p$ and $q$. Everyone knows $n$, but when the primes have hundreds of digits, no one can factor it in a reasonable time.
+~ Muốn tìm $d$ thì phải biết $p$ và $q$. Ai cũng biết $n$, nhưng khi các số nguyên tố có hàng trăm chữ số thì không ai phân tích được $n$ trong thời gian hợp lý.
+>v Why is Fermat's theorem true? An example with $p=7$, $a=3$ ~ Vì sao định lý Fermat đúng? Ví dụ với $p=7$, $a=3$
+- The numbers $3,6,9,12,15,18$ have the remainders $3,6,2,5,1,4$. These are the numbers 1 to 6 in a different order.
+~ Các số $3,6,9,12,15,18$ có phần dư $3,6,2,5,1,4$. Đây chính là các số từ 1 tới 6 theo một thứ tự khác.
+- If you multiply all the numbers in each list, you get $3^6\cdot6!\equiv6!$. Canceling $6!$ leaves $3^6\equiv1$.
+~ Nhân tất cả các số trong mỗi danh sách, ta được $3^6\cdot6!\equiv6!$. Giản ước $6!$ thì còn $3^6\equiv1$.
+>v Why does RSA give back the message $M$? ~ Vì sao RSA trả lại đúng tin nhắn $M$?
+- We have $ed=1+k(p-1)(q-1)$. By Fermat's theorem, $M^{ed}\equiv M\cdot1$ modulo $p$ and also modulo $q$, and therefore modulo $pq$.
+~ Ta có $ed=1+k(p-1)(q-1)$. Theo định lý Fermat, $M^{ed}\equiv M\cdot1$ theo modulo $p$ và cả theo modulo $q$, do đó cũng đúng theo modulo $pq$.
+>trap The exponent is reduced modulo $p-1$, not modulo $p$. For example, $3^{10}\equiv3^4\pmod7$, because $10\equiv4\pmod6$.
+~ Số mũ được rút gọn theo modulo $p-1$ chứ không phải modulo $p$. Ví dụ $3^{10}\equiv3^4\pmod7$, vì $10\equiv4\pmod6$.
 @fig clock {o:{pow:1,max:16},v:{m:7,a:3,k:2}}
 @ok Math.round(v.a)===3&&Math.round(v.m)===7&&v.k>5.5&&v.k<6.5 ;; {a:3,m:7,k:6}
->g Keep $a=3$, $m=7$. Which exponent brings you back to 1 for the first time?
-~ Giữ $a=3$, $m=7$. Số mũ nào đưa bạn về 1 lần đầu tiên?
->w $3^6\equiv1$, exactly $p-1=6$. From there the pattern repeats, so $3^{100}=3^{96}\cdot3^4\equiv81\equiv4$.
-~ $3^6\equiv1$, đúng bằng $p-1=6$. Từ đó vòng lặp lại, nên $3^{100}=3^{96}\cdot3^4\equiv81\equiv4$.
+>g Keep $a=3$ and $m=7$. For which exponent do you return to 1 for the first time?
+~ Giữ $a=3$ và $m=7$. Với số mũ nào thì lần đầu tiên bạn quay về 1?
+>w $3^6\equiv1$, and 6 is exactly $p-1=6$. After that the pattern repeats, so $3^{100}=3^{96}\cdot3^4\equiv81\equiv4$.
+~ $3^6\equiv1$, và 6 chính là $p-1=6$. Từ đó trở đi các giá trị lặp lại, nên $3^{100}=3^{96}\cdot3^4\equiv81\equiv4$.
 
 ## d4-prac | Practice | Luyện tập
 ?? Solve $17x\equiv5\pmod{43}$ with $0\le x<43$. First find the inverse of 17.
 ~ Giải $17x\equiv5\pmod{43}$ với $0\le x<43$. Tìm nghịch đảo của 17 trước.
 = $\overline{17}=$ | 38 | pow(17,-1,43)
 = $x=$ | 18 | (pow(17,-1,43)*5)%43
-! Euclid: $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Backwards: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. So $\overline{17}\equiv-5\equiv38$.
-~ Euclid: $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Chạy ngược: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. Vậy $\overline{17}\equiv-5\equiv38$.
+! The Euclidean algorithm gives $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Going backwards: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. So $\overline{17}\equiv-5\equiv38$.
+~ Thuật toán Euclid cho $43=2\cdot17+9$, $17=1\cdot9+8$, $9=1\cdot8+1$. Đi ngược lại: $1=9-8=2\cdot9-17=2(43-2\cdot17)-17=2\cdot43-5\cdot17$. Vậy $\overline{17}\equiv-5\equiv38$.
 ! $x\equiv-5\cdot5=-25\equiv18$. Check: $17\cdot18=306=7\cdot43+5$.
 ~ $x\equiv-5\cdot5=-25\equiv18$. Kiểm tra: $17\cdot18=306=7\cdot43+5$.
 ?? Compute $5^{2027}\bmod11$.
@@ -645,90 +645,90 @@ $$a^{p-1}\equiv1\pmod p$$
 ?? Find the smallest positive $x$ with $x\equiv2\pmod5$, $x\equiv3\pmod7$ and $x\equiv1\pmod4$.
 ~ Tìm $x$ dương nhỏ nhất với $x\equiv2\pmod5$, $x\equiv3\pmod7$ và $x\equiv1\pmod4$.
 = $x=$ | 17 | next(x for x in range(1,200) if x%5==2 and x%7==3 and x%4==1)
-! Write $x=5a+2$. Then $5a\equiv1\pmod7$, and $\bar5=3$, so $a=7b+3$ and $x=35b+17$. Mod 4: $35b+17\equiv3b+1\equiv1$, so $b\equiv0$ and $x=17$. The solution is unique mod $140$.
-~ Viết $x=5a+2$. Khi đó $5a\equiv1\pmod7$, và $\bar5=3$, nên $a=7b+3$ và $x=35b+17$. Theo mod 4: $35b+17\equiv3b+1\equiv1$, nên $b\equiv0$ và $x=17$. Nghiệm là duy nhất theo mod $140$.
+! Write $x=5a+2$. The second condition gives $5a\equiv1\pmod7$. Since $\bar5=3$, we get $a=7b+3$ and $x=35b+17$. Modulo 4 this is $35b+17\equiv3b+1\equiv1$, so $b\equiv0$ and $x=17$. The solution is unique modulo $140$.
+~ Viết $x=5a+2$. Điều kiện thứ hai cho $5a\equiv1\pmod7$. Vì $\bar5=3$ nên $a=7b+3$ và $x=35b+17$. Theo modulo 4: $35b+17\equiv3b+1\equiv1$, nên $b\equiv0$ và $x=17$. Nghiệm là duy nhất theo modulo $140$.
 
-## d5-idea | Induction is a row of dominoes | Quy nạp là một hàng domino
-Two facts make all dominoes fall: the **first** one falls, and **each one** knocks over the next.
-~ Hai điều làm mọi quân domino đổ: quân **đầu tiên** đổ, và **mỗi quân** làm đổ quân kế tiếp.
-| Part | You do |
-| **basis** | check $P(1)$ |
-| **step** | assume $P(k)$ for one arbitrary $k$, prove $P(k+1)$ |
-~| Phần | Bạn làm |
-~| **bước cơ sở (basis)** | kiểm tra $P(1)$ |
-~| **bước quy nạp (step)** | giả sử $P(k)$ với một $k$ tùy ý, chứng minh $P(k+1)$ |
-- “Assume $P(k)$” is the **induction hypothesis** (IH).
-~ “Giả sử $P(k)$” là **giả thiết quy nạp (IH)**.
->h Worked example: $1+3+5+\dots+(2n-1)=n^2$ ~ Ví dụ: $1+3+5+\dots+(2n-1)=n^2$
-#. Basis, $n=1$: left 1, right $1^2=1$ ✓
-~ Cơ sở, $n=1$: trái 1, phải $1^2=1$ ✓
-#. IH: the first $k$ odd numbers add up to $k^2$. The next odd number is $2k+1$.
-~ IH: $k$ số lẻ đầu cộng lại bằng $k^2$. Số lẻ kế tiếp là $2k+1$.
-#. Add it: $k^2+2k+1=(k+1)^2$ ✓
-~ Cộng vào: $k^2+2k+1=(k+1)^2$ ✓
->h A form that always works ~ Một khuôn luôn dùng được
-#. “Let $P(n)$ be the statement …”, with the full formula.
-~ “Gọi $P(n)$ là mệnh đề …”, ghi đủ công thức.
-#. Basis: compute **both** sides.
-~ Cơ sở: tính **cả hai** vế.
-#. Step: write what you have, $P(k)$, and what you want, $P(k+1)$.
-~ Bước quy nạp: viết cái đang có, $P(k)$, và cái muốn có, $P(k+1)$.
-#. Point out where you used the IH. Never used it? Then something's wrong.
-~ Chỉ ra chỗ dùng IH. Không dùng tới? Vậy là có gì đó sai.
->h Isn't that circular? ~ Vậy chẳng phải vòng tròn sao?
-- No. You only prove the arrow $P(k)\to P(k+1)$. Whether anything falls depends on the basis.
-~ Không. Bạn chỉ chứng minh mũi tên $P(k)\to P(k+1)$. Có đổ hay không là do bước cơ sở.
-- Without a basis you could “prove” $n=n+1$: from $k=k+1$ you get $k+1=k+2$. Fine step, but no domino ever falls.
-~ Thiếu cơ sở thì “chứng minh” được cả $n=n+1$: từ $k=k+1$ suy ra $k+1=k+2$. Bước đúng, nhưng chẳng quân nào đổ.
->trap Don't assume “$P(k)$ for all $k$”. That's the claim itself.
-~ Đừng giả sử “$P(k)$ với mọi $k$”. Đó chính là điều cần chứng minh.
+## d5-idea | Mathematical induction | Quy nạp toán học
+Induction works like a row of dominoes. All of them fall if the **first** one falls and if **each one** knocks over the next one.
+~ Quy nạp hoạt động giống như một hàng domino. Tất cả các quân sẽ đổ nếu quân **đầu tiên** đổ và **mỗi quân** đều làm đổ quân kế tiếp.
+| Part | What you have to do |
+| **basis step** | check that $P(1)$ is true |
+| **inductive step** | assume $P(k)$ for one arbitrary $k$, and use it to prove $P(k+1)$ |
+~| Phần | Bạn phải làm gì |
+~| **bước cơ sở (basis step)** | kiểm tra $P(1)$ đúng |
+~| **bước quy nạp (inductive step)** | giả sử $P(k)$ đúng với một $k$ tùy ý, rồi dùng nó để chứng minh $P(k+1)$ |
+- The assumption that $P(k)$ is true is called the **induction hypothesis** (IH).
+~ Giả sử “$P(k)$ đúng” gọi là **giả thiết quy nạp (induction hypothesis, IH)**.
+>h Worked example: $1+3+5+\dots+(2n-1)=n^2$ ~ Ví dụ tính tay: $1+3+5+\dots+(2n-1)=n^2$
+#. Basis step, $n=1$: the left side is 1 and the right side is $1^2=1$ ✓
+~ Bước cơ sở, $n=1$: vế trái là 1 và vế phải là $1^2=1$ ✓
+#. By the IH, the first $k$ odd numbers add up to $k^2$. The next odd number is $2k+1$.
+~ Theo IH, $k$ số lẻ đầu tiên cộng lại bằng $k^2$. Số lẻ tiếp theo là $2k+1$.
+#. Adding it gives $k^2+2k+1=(k+1)^2$ ✓
+~ Cộng thêm số này được $k^2+2k+1=(k+1)^2$ ✓
+>h How to write an induction proof ~ Cách trình bày một chứng minh quy nạp
+#. Start with “Let $P(n)$ be the statement …” and write out the complete formula.
+~ Mở đầu bằng “Gọi $P(n)$ là mệnh đề …” và viết ra đầy đủ công thức.
+#. In the basis step, compute **both** sides and compare them.
+~ Ở bước cơ sở, tính **cả hai** vế rồi so sánh.
+#. In the inductive step, write down what you know, $P(k)$, and what you want to show, $P(k+1)$.
+~ Ở bước quy nạp, viết rõ điều đã biết là $P(k)$ và điều cần chứng minh là $P(k+1)$.
+#. Point out where you use the IH. If you never use it, there's probably a mistake in the proof.
+~ Chỉ rõ chỗ bạn dùng IH. Nếu cả bài không dùng tới IH thì nhiều khả năng chứng minh có chỗ sai.
+>h Isn't this circular reasoning? ~ Như vậy có phải là lập luận vòng quanh không?
+- No. In the inductive step you only prove the implication $P(k)\to P(k+1)$. You need the basis step to know that the statements are really true.
+~ Không. Ở bước quy nạp, bạn chỉ chứng minh mệnh đề kéo theo $P(k)\to P(k+1)$. Phải có bước cơ sở thì mới biết các mệnh đề thật sự đúng.
+- Without the basis step you could “prove” that $n=n+1$, because $k=k+1$ does imply $k+1=k+2$. The inductive step is correct here, but no single case is true.
+~ Nếu thiếu bước cơ sở, ta có thể “chứng minh” cả $n=n+1$, vì $k=k+1$ đúng là kéo theo $k+1=k+2$. Bước quy nạp ở đây không sai, nhưng không có trường hợp nào đúng cả.
+>trap Don't write “assume $P(k)$ for all $k$”. That is exactly what you're trying to prove.
+~ Đừng viết “giả sử $P(k)$ đúng với mọi $k$”. Đó chính là điều bạn đang cần chứng minh.
 @fig dom
 @ok v.t>11.9&&v.b>.5&&v.s<.5 ;; {t:12,b:1,s:0}
->g Make all dominoes fall. Then break one step and push again.
-~ Làm đổ hết domino. Rồi cho hỏng một bước và đẩy lại.
->w One missing step stops everything behind it, and without a base case nothing starts. You need both parts of the proof.
-~ Thiếu một bước thì mọi thứ phía sau dừng lại, và không có bước cơ sở thì không gì bắt đầu. Bạn cần cả hai phần của chứng minh.
+>g Make all the dominoes fall. Then break one of the steps and push again.
+~ Làm cho tất cả domino đổ. Sau đó cho hỏng một bước rồi đẩy lại.
+>w If one step is missing, all the dominoes after it stay standing. Without a base case, nothing falls at all. That's why the proof needs both parts.
+~ Nếu thiếu một bước thì mọi quân phía sau vẫn đứng. Nếu không có bước cơ sở thì không quân nào đổ. Vì vậy chứng minh cần cả hai phần.
 
-## d5-kinds | One key move for each type of claim | Mỗi loại bài có một nước đi chính
-The frame is always the same. What changes is one key move for each type of claim.
-~ Khuôn luôn như nhau. Chỉ khác một nước đi chính cho từng loại khẳng định.
-| Claim | Key move |
-| sum | old sum by the IH, plus the new term, then factor |
-| divisibility | make the old expression appear |
-| inequality | a chain in one direction, use the IH once |
-~| Khẳng định | Nước đi chính |
-~| tổng | tổng cũ theo IH, cộng số hạng mới, rồi rút thừa số |
-~| chia hết | làm hiện ra biểu thức cũ |
-~| bất đẳng thức | một chuỗi cùng chiều, dùng IH một lần |
->h Worked example: sum ~ Ví dụ: tổng
-$\sum_{i=1}^ni=\frac{n(n+1)}2$. The sum up to $k+1$ contains the sum up to $k$:
-~ $\sum_{i=1}^ni=\frac{n(n+1)}2$. Tổng tới $k+1$ chứa tổng tới $k$:
+## d5-kinds | Induction for sums, divisibility and inequalities | Quy nạp cho tổng, chia hết và bất đẳng thức
+The structure of an induction proof is always the same. What changes from one type of problem to another is the idea you need in the inductive step.
+~ Cấu trúc của một chứng minh quy nạp lúc nào cũng giống nhau. Điểm khác giữa các dạng bài là ý tưởng cần dùng ở bước quy nạp.
+| Type of claim | Idea for the inductive step |
+| a sum | use the IH for the old sum, add the new term, and factor |
+| divisibility | rewrite the new expression so that the old one appears in it |
+| an inequality | build a chain of inequalities in one direction, and use the IH once |
+~| Dạng khẳng định | Ý tưởng cho bước quy nạp |
+~| tổng | dùng IH cho tổng cũ, cộng thêm số hạng mới, rồi đặt nhân tử chung |
+~| chia hết | biến đổi biểu thức mới sao cho biểu thức cũ xuất hiện trong đó |
+~| bất đẳng thức | viết một chuỗi bất đẳng thức cùng chiều và dùng IH một lần |
+>h Worked example with a sum ~ Ví dụ tính tay về tổng
+The claim is $\sum_{i=1}^ni=\frac{n(n+1)}2$. The sum up to $k+1$ is the sum up to $k$ plus one more term:
+~ Cần chứng minh $\sum_{i=1}^ni=\frac{n(n+1)}2$. Tổng tới $k+1$ bằng tổng tới $k$ cộng thêm một số hạng:
 $$\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$$
-- Take out $(k+1)$ instead of multiplying everything out.
-~ Rút $(k+1)$ ra, đừng nhân bung hết.
->h Worked example: divisibility ~ Ví dụ: chia hết
-$3\mid4^n-1$. You want to see $4^k-1$ again:
-~ $3\mid4^n-1$. Bạn muốn thấy lại $4^k-1$:
+- It's easier to factor out $(k+1)$ than to multiply everything out.
+~ Đặt $(k+1)$ làm nhân tử chung sẽ dễ hơn là nhân hết ra.
+>h Worked example with divisibility ~ Ví dụ tính tay về chia hết
+The claim is $3\mid4^n-1$. Rewrite the new expression so that $4^k-1$ appears again:
+~ Cần chứng minh $3\mid4^n-1$. Biến đổi biểu thức mới sao cho $4^k-1$ xuất hiện trở lại:
 $$4^{k+1}-1=4(4^k-1)+3$$
-- First part: a multiple of 3 by the IH. Second part: 3. Done.
-~ Phần đầu: bội của 3 theo IH. Phần sau: 3. Xong.
->h Worked example: inequality ~ Ví dụ: bất đẳng thức
-$2^n>n^2$ for $n\ge5$. Start at the large side and go down in small steps:
-~ $2^n>n^2$ với $n\ge5$. Bắt đầu từ vế lớn rồi hạ dần từng bước nhỏ:
+- The first part is a multiple of 3 by the IH, and the second part is 3. So the whole expression is divisible by 3.
+~ Phần đầu là bội của 3 theo IH, còn phần sau bằng 3. Vậy cả biểu thức chia hết cho 3.
+>h Worked example with an inequality ~ Ví dụ tính tay về bất đẳng thức
+The claim is $2^n>n^2$ for $n\ge5$. Start with the larger side and make it smaller step by step:
+~ Cần chứng minh $2^n>n^2$ với $n\ge5$. Bắt đầu từ vế lớn rồi giảm dần từng bước:
 $$2^{k+1}=2\cdot2^k>2k^2\ge k^2+5k>k^2+2k+1$$
-- $2k^2\ge k^2+5k$, because $k\ge5$. All signs point the same way.
-~ $2k^2\ge k^2+5k$, vì $k\ge5$. Mọi dấu cùng một chiều.
-- For $n=4$ it's false ($16=16$), so the basis is $n=5$: $32>25$.
-~ Với $n=4$ thì sai ($16=16$), nên cơ sở là $n=5$: $32>25$.
->trap Don't start with the claim for $k+1$ and work until $1=1$. Start at one side and arrive at the other.
-~ Đừng bắt đầu bằng chính điều cần chứng minh cho $k+1$ rồi biến đổi tới $1=1$. Hãy xuất phát từ một vế và đi tới vế kia.
+- The step $2k^2\ge k^2+5k$ is true because $k\ge5$. All the inequality signs point in the same direction.
+~ Bước $2k^2\ge k^2+5k$ đúng vì $k\ge5$. Mọi dấu bất đẳng thức đều cùng chiều.
+- For $n=4$ the claim is false, because $16=16$. So the basis step is $n=5$, where $32>25$.
+~ Với $n=4$ thì khẳng định sai, vì $16=16$. Do đó bước cơ sở là $n=5$, khi đó $32>25$.
+>trap Don't begin with the claim for $k+1$ and transform it until you reach $1=1$. Begin with one side of the claim and work towards the other side.
+~ Đừng bắt đầu từ chính điều cần chứng minh cho $k+1$ rồi biến đổi tới khi ra $1=1$. Hãy bắt đầu từ một vế và biến đổi cho tới vế kia.
 
-## d5-strong | Strong induction looks further back | Quy nạp mạnh nhìn lại xa hơn
-Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\dots,P(k)$. They have all fallen already.
-~ Đôi khi bước quy nạp cần trường hợp cũ hơn $k$. Khi đó giả sử **tất cả** $P(b),\dots,P(k)$. Chúng đều đã đổ rồi.
-- Rule: look back $j$ places, check $j$ base cases.
-~ Quy tắc: nhìn lùi $j$ bước thì kiểm tra $j$ trường hợp cơ sở.
->h Worked example: stamps of 4 and 5 make every $n\ge12$ ~ Ví dụ: tem 4 và 5 ghép được mọi $n\ge12$
+## d5-strong | Strong induction | Quy nạp mạnh
+Sometimes the case $k$ alone isn't enough to prove $k+1$, because you need an earlier case. In strong induction you may assume **all** the cases $P(b),\dots,P(k)$.
+~ Đôi khi chỉ trường hợp $k$ thì chưa đủ để chứng minh $k+1$, vì ta cần một trường hợp trước đó nữa. Trong quy nạp mạnh, ta được giả sử **tất cả** các trường hợp $P(b),\dots,P(k)$.
+- If the step goes back by $j$, you need to check $j$ base cases.
+~ Nếu bước quy nạp lùi lại $j$ thì phải kiểm tra $j$ trường hợp cơ sở.
+>h Worked example: every amount $n\ge12$ can be made with 4-cent and 5-cent stamps ~ Ví dụ tính tay: mọi số tiền $n\ge12$ đều ghép được từ tem 4 xu và 5 xu
 | Amount | Stamps |
 | 12 | $4+4+4$ |
 | 13 | $4+4+5$ |
@@ -739,25 +739,25 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 ~|  |  |
 ~|  |  |
 ~|  |  |
-#. Those are the four base cases, because the step goes back by 4.
-~ Đó là bốn trường hợp cơ sở, vì bước quy nạp lùi 4.
-#. For $k+1\ge16$, the amount $k+1-4\ge12$ can be made. Add one 4.
-~ Với $k+1\ge16$, số tiền $k+1-4\ge12$ đã ghép được. Thêm một tem 4.
->h Classic: every $n\ge2$ is a product of primes ~ Kinh điển: mọi $n\ge2$ là tích các số nguyên tố
->q Is $n$ prime? ~ $n$ có nguyên tố không? | yes ~ có :: done ~ xong | no, $n=ab$ ~ không, $n=ab$ :: $a,b<n$ are products of primes by the IH, so $n$ is too ~ $a,b<n$ là tích số nguyên tố theo IH, nên $n$ cũng vậy
->h Where else you'll use it ~ Còn dùng ở đâu
-- **Recursive definitions** like $f_n=f_{n-1}+f_{n-2}$ with $f_0=0$, $f_1=1$.
-~ **Định nghĩa đệ quy** như $f_n=f_{n-1}+f_{n-2}$ với $f_0=0$, $f_1=1$.
-- Loops: an **invariant** is true before and after each round.
-~ Vòng lặp: **bất biến (invariant)** đúng trước và sau mỗi vòng.
->trap Too few base cases. Forget 15 here, and 19, 23, 27, … stay unproved.
-~ Thiếu trường hợp cơ sở. Ở đây mà quên 15 thì 19, 23, 27, … chưa được chứng minh.
+#. These are the four base cases. We need four because the step goes back by 4.
+~ Đây là bốn trường hợp cơ sở. Cần bốn trường hợp vì bước quy nạp lùi lại 4.
+#. For $k+1\ge16$, the smaller amount $k+1-4\ge12$ can be made by the IH. Add one more 4-cent stamp.
+~ Với $k+1\ge16$, số tiền nhỏ hơn $k+1-4\ge12$ ghép được theo IH. Chỉ cần thêm một tem 4 xu.
+>h A classic example: every $n\ge2$ is a product of primes ~ Ví dụ kinh điển: mọi $n\ge2$ là tích của các số nguyên tố
+>q Is $n$ prime? ~ $n$ có phải số nguyên tố không? | yes ~ có :: then there's nothing to prove ~ không cần chứng minh gì thêm | no, $n=ab$ ~ không, $n=ab$ :: $a$ and $b$ are smaller than $n$, so by the IH they're products of primes, and so is $n$ ~ $a$ và $b$ nhỏ hơn $n$, nên theo IH chúng là tích các số nguyên tố, và $n$ cũng vậy
+>h Where else strong induction is used ~ Quy nạp mạnh còn dùng ở đâu
+- It's used for **recursive definitions**, such as $f_n=f_{n-1}+f_{n-2}$ with $f_0=0$ and $f_1=1$.
+~ Dùng cho các **định nghĩa đệ quy**, chẳng hạn $f_n=f_{n-1}+f_{n-2}$ với $f_0=0$ và $f_1=1$.
+- A similar idea is used for loops. A loop **invariant** is a statement that's true before and after every round.
+~ Ý tưởng tương tự cũng dùng cho vòng lặp. **Bất biến (invariant)** của vòng lặp là phát biểu đúng trước và sau mỗi vòng.
+>trap A common mistake is to check too few base cases. If you leave out 15 here, the amounts 19, 23, 27, … haven't been proved.
+~ Lỗi hay gặp là kiểm tra thiếu trường hợp cơ sở. Ở đây nếu bỏ sót 15 thì các số tiền 19, 23, 27, … chưa được chứng minh.
 @fig bars {o:{y:[0,6],b:v=>{const m=Math.round(v.n),r=[];for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)r.push([(m-5*b)/4,b]);const q=r[0]||[0,0];return[['4\\text{ cents}',q[0],0],['5\\text{ cents}',q[1],2]]}},v:{n:12},ctl:[['n','amount',4,27,1]],eq:v=>{const m=Math.round(v.n);for(let b=0;b*5<=m;b++)if((m-5*b)%4===0)return R`${m}=${(m-5*b)/4}\cdot4+${b}\cdot5`;return R`\og{${m}\text{ is impossible}}`}}
 @ok Math.round(v.n)===11 ;; {n:11}
->g Find the largest amount that can't be made.
-~ Tìm số tiền lớn nhất không tạo được.
->w 11. That's why the claim starts at 12, and why four base cases are needed: the step goes back by 4.
-~ 11. Vì vậy khẳng định bắt đầu từ 12, và cần bốn trường hợp cơ sở: bước quy nạp lùi lại 4.
+>g Find the largest amount that can't be made with these stamps.
+~ Tìm số tiền lớn nhất không ghép được từ các loại tem này.
+>w It's 11, which is why the claim starts at 12. The proof needs four base cases, because the step goes back by 4.
+~ Đó là 11, nên khẳng định bắt đầu từ 12. Chứng minh cần bốn trường hợp cơ sở, vì bước quy nạp lùi lại 4.
 
 ## d5-prac | Practice | Luyện tập
 ?? In the step of a proof of $\sum_{i=1}^ni\cdot2^i=(n-1)2^{n+1}+2$, you add the new term to the IH. Which line is the correct next line?
@@ -766,16 +766,16 @@ Sometimes the step needs an older case than $k$. Then assume **all** of $P(b),\d
 + $(k-1)2^{k+1}+2+(k+1)2^{k+1}=2k\cdot2^{k+1}+2$
 - $(k-1)2^{k+1}+2+(k+1)2^{k+1}=(2k+2)2^{k+1}+2$
 - $k\,2^{k+2}+2$, because that is $P(k+1)$ ~ $k\,2^{k+2}+2$, vì đó là $P(k+1)$
-! The new term is $(k+1)2^{k+1}$. Together $(k-1+k+1)2^{k+1}+2=2k\,2^{k+1}+2=k\,2^{k+2}+2$, which is $P(k+1)$. The last choice only writes down the goal.
-~ Số hạng mới là $(k+1)2^{k+1}$. Cộng lại $(k-1+k+1)2^{k+1}+2=2k\,2^{k+1}+2=k\,2^{k+2}+2$, chính là $P(k+1)$. Lựa chọn cuối chỉ chép lại đích đến.
-?? “All horses have the same color.” Step: in a group of $k+1$ horses, the first $k$ have one color and the last $k$ have one color, and the groups overlap, so all agree. For which $k$ does the step fail?
-~ “Mọi con ngựa đều cùng màu.” Bước: trong $k+1$ con, $k$ con đầu cùng màu, $k$ con cuối cùng màu, hai nhóm có phần chung, nên tất cả cùng màu. Bước này hỏng ở $k$ nào?
+! The new term is $(k+1)2^{k+1}$. Together you get $(k-1+k+1)2^{k+1}+2=2k\,2^{k+1}+2=k\,2^{k+2}+2$, which is $P(k+1)$. The last choice only writes down what you want to prove.
+~ Số hạng mới là $(k+1)2^{k+1}$. Cộng lại được $(k-1+k+1)2^{k+1}+2=2k\,2^{k+1}+2=k\,2^{k+2}+2$, chính là $P(k+1)$. Lựa chọn cuối chỉ viết lại điều cần chứng minh.
+?? “All horses have the same color.” The inductive step says: in a group of $k+1$ horses, the first $k$ have the same color and the last $k$ have the same color. The two groups overlap, so all the horses have the same color. For which $k$ does this step fail?
+~ “Mọi con ngựa đều cùng màu.” Bước quy nạp nói rằng: trong một nhóm $k+1$ con ngựa, $k$ con đầu cùng màu và $k$ con cuối cùng màu. Hai nhóm này có phần chung nên tất cả cùng màu. Bước này sai với $k$ bằng bao nhiêu?
 = $k=$ | 1 | 1
-! From 1 to 2 horses: the first group is $\{1\}$, the last is $\{2\}$, and they do **not** overlap. One broken step is enough to stop all later dominoes.
-~ Từ 1 lên 2 con: nhóm đầu là $\{1\}$, nhóm cuối là $\{2\}$, và chúng **không** có phần chung. Một bước hỏng đủ để chặn mọi quân domino phía sau.
+! It fails when you go from 1 horse to 2 horses. The first group is $\{1\}$ and the last group is $\{2\}$, and these two groups do **not** overlap. One wrong step is enough to make the whole proof invalid.
+~ Nó sai khi đi từ 1 con lên 2 con. Nhóm đầu là $\{1\}$, nhóm cuối là $\{2\}$, và hai nhóm này **không** có phần chung. Chỉ một bước sai là cả chứng minh không còn giá trị.
 ?? A sequence has $a_1=1$, $a_2=3$, $a_n=a_{n-1}+2a_{n-2}$. You want to prove $a_n=\frac{2^{n+1}+(-1)^n}{3}$. How many base cases do you need, and what is $a_6$?
 ~ Dãy có $a_1=1$, $a_2=3$, $a_n=a_{n-1}+2a_{n-2}$. Bạn muốn chứng minh $a_n=\frac{2^{n+1}+(-1)^n}{3}$. Cần bao nhiêu trường hợp cơ sở, và $a_6$ bằng bao nhiêu?
 = base cases ~ số trường hợp cơ sở | 2 | 2
 = $a_6=$ | 43 | (2**7+1)/3
-! The rule looks back two places, so check $n=1$ and $n=2$: $\frac{4-1}3=1$, $\frac{8+1}3=3$. The sequence is $1,3,5,11,21,43$, and $\frac{128+1}3=43$ agrees.
-~ Quy tắc nhìn lại hai chỗ, nên kiểm tra $n=1$ và $n=2$: $\frac{4-1}3=1$, $\frac{8+1}3=3$. Dãy là $1,3,5,11,21,43$, và $\frac{128+1}3=43$ khớp.
+! The rule goes back two places, so you check $n=1$ and $n=2$: $\frac{4-1}3=1$ and $\frac{8+1}3=3$. The sequence is $1,3,5,11,21,43$, and the formula gives $\frac{128+1}3=43$ as well.
+~ Quy tắc lùi lại hai vị trí nên phải kiểm tra $n=1$ và $n=2$: $\frac{4-1}3=1$ và $\frac{8+1}3=3$. Dãy số là $1,3,5,11,21,43$, và công thức cũng cho $\frac{128+1}3=43$.

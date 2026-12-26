@@ -1,450 +1,450 @@
 // MATH 3300, lessons added on 26 Dec 2026 after comparing the book with the goals of the course
-## m1-round | A tiny pivot ruins the answer | Pivot quá nhỏ làm hỏng đáp số
-A computer keeps only so many digits. Divide by a very small pivot, and the rounding error gets multiplied up.
-~ Máy tính chỉ giữ được chừng đó chữ số. Chia cho một pivot rất nhỏ thì sai số làm tròn bị nhân to lên.
->h Worked example, keeping 3 digits ~ Ví dụ, chỉ giữ 3 chữ số
-$0.0001x+y=1$ and $x+y=2$. The true answer is very close to $(1,1)$.
-~ $0.0001x+y=1$ và $x+y=2$. Đáp số đúng rất gần $(1,1)$.
-|  | Small pivot | Swap rows first |
+## m1-round | Rounding errors and partial pivoting | Sai số làm tròn và partial pivoting
+A computer only keeps a limited number of digits. If you divide by a very small pivot, the rounding error gets multiplied by a huge number and can ruin the answer.
+~ Máy tính chỉ giữ được một số chữ số nhất định. Nếu chia cho một pivot rất nhỏ, sai số làm tròn sẽ bị nhân lên rất nhiều và có thể làm hỏng cả đáp số.
+>h Worked example with only 3 digits ~ Ví dụ tính tay khi chỉ giữ 3 chữ số
+The system is $0.0001x+y=1$ and $x+y=2$. Its true solution is very close to $(1,1)$.
+~ Xét hệ $0.0001x+y=1$ và $x+y=2$. Nghiệm đúng rất gần $(1,1)$.
+|  | With the small pivot | After swapping the rows |
 | multiplier | $10\,000$ | $0.0001$ |
 | row 2 becomes | $-9999y=-9998$ | $0.9999y=0.9998$ |
 | rounded | $y=1$ | $y=1$ |
 | so | $x=\frac{1-1}{0.0001}=0$ | $x=2-1=1$ |
-|  | **wrong** | right |
-~|  | Pivot nhỏ | Đổi dòng trước |
+|  | **wrong** | correct |
+~|  | Dùng pivot nhỏ | Sau khi đổi dòng |
 ~| hệ số nhân |  |  |
-~| dòng 2 thành |  |  |
-~| làm tròn |  |  |
+~| dòng 2 trở thành |  |  |
+~| sau khi làm tròn |  |  |
 ~| nên |  |  |
 ~|  | **sai** | đúng |
->h The cure: partial pivoting ~ Cách chữa: partial pivoting
-- Before you clear a column, bring the entry with the largest absolute value to the top.
-~ Trước khi khử một cột, đưa số có trị tuyệt đối lớn nhất lên trên.
-- Then every multiplier is between $-1$ and $1$, and errors can't grow in that step.
-~ Khi đó mọi hệ số nhân nằm giữa $-1$ và $1$, nên sai số không phình ra ở bước đó.
-- `np.linalg.solve` does this by itself. That's why software gives you $PA=LU$ and not just $LU$.
-~ `np.linalg.solve` tự làm việc này. Vì vậy phần mềm trả về $PA=LU$ chứ không chỉ $LU$.
->h Sometimes the problem itself is touchy ~ Có khi chính bài toán đã nhạy
-$x+y=2$ and $x+1.1y=c$ are two almost parallel lines.
-~ $x+y=2$ và $x+1.1y=c$ là hai đường gần như song song.
+>h The solution: partial pivoting ~ Cách khắc phục: partial pivoting
+- Before you create the zeros in a column, move the entry with the largest absolute value to the pivot position.
+~ Trước khi tạo số 0 trong một cột, hãy đưa phần tử có giá trị tuyệt đối lớn nhất lên vị trí pivot.
+- All multipliers are then between $-1$ and $1$, so the errors can't grow in this step.
+~ Khi đó mọi hệ số nhân nằm giữa $-1$ và $1$, nên sai số không thể lớn lên ở bước này.
+- `np.linalg.solve` does this automatically. This is also why software gives you $PA=LU$ instead of only $LU$.
+~ `np.linalg.solve` tự động làm việc này. Đây cũng là lý do phần mềm trả về $PA=LU$ thay vì chỉ $LU$.
+>h Sometimes the problem itself is sensitive ~ Có khi bản thân bài toán đã nhạy
+The equations $x+y=2$ and $x+1.1y=c$ describe two lines that are almost parallel.
+~ Hai phương trình $x+y=2$ và $x+1.1y=c$ biểu diễn hai đường gần như song song.
 | $c$ | Solution |
 | 2.1 | $(1,1)$ |
 | 2.2 | $(0,2)$ |
 ~| $c$ | Nghiệm |
 ~|  |  |
 ~|  |  |
-- $c$ changed by 5%, the solution by 100%. No method can fix that. Such a matrix is **ill-conditioned**.
-~ $c$ đổi 5% mà nghiệm đổi 100%. Không phương pháp nào chữa được. Ma trận như vậy gọi là **ill-conditioned**.
->trap Partial pivoting looks at absolute values: between 2 and $-5$, take $-5$.
-~ Partial pivoting so trị tuyệt đối: giữa 2 và $-5$ thì lấy $-5$.
+- A change of 5% in $c$ changes the solution by 100%. No method can avoid this, because it's a property of the matrix. Such a matrix is called **ill-conditioned**.
+~ Chỉ cần $c$ thay đổi 5% là nghiệm thay đổi tới 100%. Không phương pháp nào tránh được điều này, vì đó là tính chất của chính ma trận. Ma trận như vậy gọi là **ill-conditioned**.
+>trap Partial pivoting compares absolute values. Between 2 and $-5$, you choose $-5$.
+~ Partial pivoting so sánh giá trị tuyệt đối. Giữa 2 và $-5$ thì phải chọn $-5$.
 @fig cross {o:{ax:['x','y']},v:{h:2.1,m:[1,1,2],k:[1,1.1,2.1],view:[1,1,6.6,4.6]},ctl:[['h','$c$',1.95,2.25,.05]],eq:v=>{v.k=[1,1.1,v.h];const y=(v.h-2)/.1;return R`x+1.1y=\gd{${v.h.toFixed(2)}}\qquad(x,y)=(${n(2-y)},\ ${n(y)})`}}
 
-## m2-reach | Which points can your arrows reach? | Các mũi tên của bạn tới được những điểm nào?
-Reduce once with letters instead of numbers for $\mathbf b$. The zero row then tells you which $\mathbf b$ can be reached.
-~ Khử một lần với chữ thay cho số ở $\mathbf b$. Dòng 0 sẽ cho biết những $\mathbf b$ nào tới được.
->h Worked example: arrows $(1,1,1)$ and $(1,2,3)$ ~ Ví dụ: hai mũi tên $(1,1,1)$ và $(1,2,3)$
+## m2-reach | Which vectors $\mathbf b$ are in the span? | Những vector $\mathbf b$ nào nằm trong span?
+If you reduce the matrix with letters instead of numbers for $\mathbf b$, the zero row gives you a condition. It tells you exactly which vectors $\mathbf b$ can be reached.
+~ Nếu khử ma trận với $\mathbf b$ viết bằng chữ thay vì bằng số, dòng toàn 0 sẽ cho một điều kiện. Điều kiện đó cho biết chính xác những vector $\mathbf b$ nào tạo ra được.
+>h Worked example with the vectors $(1,1,1)$ and $(1,2,3)$ ~ Ví dụ tính tay với hai vector $(1,1,1)$ và $(1,2,3)$
 $$\left[\begin{array}{cc|c}1&1&b_1\\1&2&b_2\\1&3&b_3\end{array}\right]\to\left[\begin{array}{cc|c}1&1&b_1\\0&1&b_2-b_1\\0&0&b_1-2b_2+b_3\end{array}\right]$$
-#. The last row says $0=b_1-2b_2+b_3$.
-~ Dòng cuối nói $0=b_1-2b_2+b_3$.
-#. $(1,3,5)$: $1-6+5=0$, reachable. $(1,3,2)$: $1-6+2=-3$, not.
-~ $(1,3,5)$: $1-6+5=0$, tới được. $(1,3,2)$: $1-6+2=-3$, không.
-#. So the span is a **plane** through 0, and this is its equation.
-~ Vậy span là một **mặt phẳng** qua 0, và đây là phương trình của nó.
->h Do they reach everything? ~ Có tới được mọi điểm không?
->q Reduce. Is there a pivot in every row? ~ Khử. Dòng nào cũng có pivot không? | yes ~ có :: they span $\mathbb R^m$, every $\mathbf b$ works ~ sinh ra cả $\mathbb R^m$, $\mathbf b$ nào cũng được | no ~ không :: some $\mathbf b$ are out of reach, the zero row gives the condition ~ có $\mathbf b$ không tới được, dòng 0 cho điều kiện
->h Answers without reducing ~ Trả lời mà không cần khử
-| Vectors in $\mathbb R^m$ | Can they span? |
-| fewer than $m$ | never, too few pivots |
-| $m$ or more | maybe, count the pivots |
-~| Các vector trong $\mathbb R^m$ | Sinh ra được không? |
-~| ít hơn $m$ | không bao giờ, thiếu pivot |
-~| từ $m$ trở lên | có thể, phải đếm pivot |
->trap “Pivot in every **row**” is about reaching everything. “Pivot in every **column**” is about independence. Tests love to mix them up.
-~ “Pivot ở mọi **dòng**” là chuyện tới được mọi điểm. “Pivot ở mọi **cột**” là chuyện độc lập. Đề thi rất hay đánh tráo hai câu này.
+#. The last row gives the condition $0=b_1-2b_2+b_3$.
+~ Dòng cuối cho điều kiện $0=b_1-2b_2+b_3$.
+#. For $(1,3,5)$ we get $1-6+5=0$, so it's in the span. For $(1,3,2)$ we get $1-6+2=-3$, so it isn't.
+~ Với $(1,3,5)$ ta có $1-6+5=0$, nên nó nằm trong span. Với $(1,3,2)$ ta có $1-6+2=-3$, nên nó không nằm trong span.
+#. So the span is a **plane** through the origin, and the condition is the equation of this plane.
+~ Vậy span là một **mặt phẳng** đi qua gốc tọa độ, và điều kiện trên chính là phương trình của mặt phẳng đó.
+>h Do the vectors span the whole space? ~ Các vector có span cả không gian không?
+>q After reducing, is there a pivot in every row? ~ Sau khi khử, dòng nào cũng có pivot không? | yes ~ có :: the vectors span $\mathbb R^m$, so every $\mathbf b$ can be reached ~ các vector span $\mathbb R^m$, nên mọi $\mathbf b$ đều tạo ra được | no ~ không :: some $\mathbf b$ can't be reached, and the zero row gives the condition ~ có những $\mathbf b$ không tạo ra được, và dòng toàn 0 cho điều kiện
+>h Answers you can give without reducing ~ Những trường hợp trả lời được mà không cần khử
+| Number of vectors in $\mathbb R^m$ | Can they span the space? |
+| fewer than $m$ | no, because there aren't enough pivots |
+| $m$ or more | possibly, so you have to count the pivots |
+~| Số vector trong $\mathbb R^m$ | Có thể span cả không gian không? |
+~| ít hơn $m$ | không, vì không đủ pivot |
+~| từ $m$ trở lên | có thể, phải đếm pivot mới biết |
+>trap A pivot in every **row** means that the vectors span the space. A pivot in every **column** means that they're independent. Test questions often mix up these two statements on purpose.
+~ Có pivot ở mọi **dòng** nghĩa là các vector span cả không gian. Có pivot ở mọi **cột** nghĩa là chúng độc lập. Đề thi hay cố tình tráo hai phát biểu này.
 @fig sheet {v:{y:[1,3,2],tg:1,ax:0,b0:1,b1:.5,t:2},ctl:[['t','$b_3$',0,6,.5]],eq:v=>{v.y=[1,3,v.t];v.b1=(v.t-1)/2;v.b0=(4+v.t)/3-2*v.b1;const d=v.t-5;return R`b_1-2b_2+b_3=1-6+${n(v.t)}=${near(d,0)?R`\gd{0}\text{: reachable}`:R`\og{${n(d)}}\text{: off the plane}`}`}}
->g Move $b_3$ until the point is on the sheet.
-~ Dời $b_3$ tới khi điểm nằm trên mặt phẳng.
->w $b_3=5$, because $1-2\cdot3+5=0$. The recipe is $-1\cdot(1,1,1)+2\cdot(1,2,3)$.
-~ $b_3=5$, vì $1-2\cdot3+5=0$. Công thức trộn là $-1\cdot(1,1,1)+2\cdot(1,2,3)$.
+>g Change $b_3$ until the point lies in the plane.
+~ Thay đổi $b_3$ cho tới khi điểm nằm trên mặt phẳng.
+>w $b_3=5$, because $1-2\cdot3+5=0$. As a linear combination, the point is $-1\cdot(1,1,1)+2\cdot(1,2,3)$.
+~ $b_3=5$, vì $1-2\cdot3+5=0$. Viết thành tổ hợp tuyến tính thì điểm này là $-1\cdot(1,1,1)+2\cdot(1,2,3)$.
 @ok near(v.t,5) ;; {t:5}
 
-## m3-map | Find the matrix from what it does | Tìm ma trận từ việc nó làm
-A linear map is fixed by what it does to any **basis**. $(1,0)$ and $(0,1)$ are just the easiest choice.
-~ Một phép biến đổi tuyến tính được xác định bởi việc nó làm với một **cơ sở** bất kỳ. $(1,0)$ và $(0,1)$ chỉ là lựa chọn dễ nhất.
+## m3-map | Finding a matrix from given inputs and outputs | Tìm ma trận từ các đầu vào và đầu ra cho trước
+A linear transformation is completely determined by what it does to the vectors of a **basis**. We usually take $(1,0)$ and $(0,1)$ because they're the easiest, but any other basis works too.
+~ Một phép biến đổi tuyến tính được xác định hoàn toàn khi biết nó đưa các vector của một **cơ sở** tới đâu. Ta thường dùng $(1,0)$ và $(0,1)$ vì chúng dễ nhất, nhưng cơ sở nào cũng được.
 >h Worked example: $T(1,1)=(4,1)$ and $T(1,-1)=(2,3)$ ~ Ví dụ: $T(1,1)=(4,1)$ và $T(1,-1)=(2,3)$
-#. Build $(1,0)$ from the two inputs: $\frac12(1,1)+\frac12(1,-1)$.
-~ Dựng $(1,0)$ từ hai đầu vào: $\frac12(1,1)+\frac12(1,-1)$.
-#. Do the same with the outputs: $T(1,0)=\frac12(4,1)+\frac12(2,3)=(3,2)$.
-~ Làm y vậy với đầu ra: $T(1,0)=\frac12(4,1)+\frac12(2,3)=(3,2)$.
-#. $(0,1)=\frac12(1,1)-\frac12(1,-1)$, so $T(0,1)=(1,-1)$.
-~ $(0,1)=\frac12(1,1)-\frac12(1,-1)$, nên $T(0,1)=(1,-1)$.
-#. $A=\begin{bmatrix}3&1\\2&-1\end{bmatrix}$. Check: $A(1,1)=(4,1)$ ✓
-~ $A=\begin{bmatrix}3&1\\2&-1\end{bmatrix}$. Thử: $A(1,1)=(4,1)$ ✓
-- Same thing in one line, once you have inverses: $A=[\,\text{outputs}\,]\,[\,\text{inputs}\,]^{-1}$.
-~ Viết gọn một dòng, khi đã học nghịch đảo: $A=[\,\text{đầu ra}\,]\,[\,\text{đầu vào}\,]^{-1}$.
->h From words to a matrix ~ Từ lời tới ma trận
-“Reflect across the $x$ axis, then a quarter turn to the left.”
-~ “Lấy đối xứng qua trục $x$, rồi quay trái 90°.”
-| Start | After the reflection | After the turn |
+#. Write $(1,0)$ as a combination of the two inputs: $\frac12(1,1)+\frac12(1,-1)$.
+~ Viết $(1,0)$ thành tổ hợp của hai đầu vào: $\frac12(1,1)+\frac12(1,-1)$.
+#. Take the same combination of the outputs: $T(1,0)=\frac12(4,1)+\frac12(2,3)=(3,2)$.
+~ Lấy đúng tổ hợp đó với các đầu ra: $T(1,0)=\frac12(4,1)+\frac12(2,3)=(3,2)$.
+#. In the same way, $(0,1)=\frac12(1,1)-\frac12(1,-1)$ gives $T(0,1)=(1,-1)$.
+~ Tương tự, $(0,1)=\frac12(1,1)-\frac12(1,-1)$ cho $T(0,1)=(1,-1)$.
+#. So $A=\begin{bmatrix}3&1\\2&-1\end{bmatrix}$. As a check, $A(1,1)=(4,1)$ ✓
+~ Vậy $A=\begin{bmatrix}3&1\\2&-1\end{bmatrix}$. Kiểm tra lại: $A(1,1)=(4,1)$ ✓
+- Once you know inverses, you can write this in one line: $A=[\,\text{outputs}\,]\,[\,\text{inputs}\,]^{-1}$.
+~ Khi đã học nghịch đảo, có thể viết gọn thành một dòng: $A=[\,\text{đầu ra}\,]\,[\,\text{đầu vào}\,]^{-1}$.
+>h From a description to a matrix ~ Từ mô tả bằng lời tới ma trận
+For example: “Reflect across the $x$ axis, then rotate by 90° to the left.”
+~ Ví dụ: “Lấy đối xứng qua trục $x$, rồi quay sang trái 90°.”
+| Vector | After the reflection | After the rotation |
 | $(1,0)$ | $(1,0)$ | $(0,1)$ |
 | $(0,1)$ | $(0,-1)$ | $(1,0)$ |
-~| Bắt đầu | Sau đối xứng | Sau khi quay |
+~| Vector | Sau phép đối xứng | Sau phép quay |
 ~|  |  |  |
 ~|  |  |  |
-- $\begin{bmatrix}0&1\\1&0\end{bmatrix}$: together it's a reflection across $y=x$.
-~ $\begin{bmatrix}0&1\\1&0\end{bmatrix}$: cả hai gộp lại là phép đối xứng qua $y=x$.
->h Sizes ~ Kích thước
-- $T:\mathbb R^n\to\mathbb R^m$ has an $m\times n$ matrix. Inputs count columns, outputs count rows.
-~ $T:\mathbb R^n\to\mathbb R^m$ có ma trận $m\times n$. Đầu vào đếm cột, đầu ra đếm dòng.
->trap Two dependent inputs don't fix $T$. Knowing $T(1,1)$ and $T(2,2)$ is knowing one thing twice. And if $T(2,2)\ne2\,T(1,1)$, there's no linear $T$ at all.
-~ Hai đầu vào phụ thuộc thì không xác định được $T$. Biết $T(1,1)$ và $T(2,2)$ là biết một điều hai lần. Còn nếu $T(2,2)\ne2\,T(1,1)$ thì chẳng có $T$ tuyến tính nào.
+- The matrix is $\begin{bmatrix}0&1\\1&0\end{bmatrix}$, so the two steps together are a reflection across $y=x$.
+~ Ma trận là $\begin{bmatrix}0&1\\1&0\end{bmatrix}$, nên hai bước gộp lại là phép đối xứng qua đường $y=x$.
+>h What size does the matrix have? ~ Ma trận có kích thước bao nhiêu?
+- A transformation $T:\mathbb R^n\to\mathbb R^m$ has an $m\times n$ matrix. The dimension of the input is the number of columns, and the dimension of the output is the number of rows.
+~ Phép biến đổi $T:\mathbb R^n\to\mathbb R^m$ có ma trận $m\times n$. Số chiều của đầu vào là số cột, còn số chiều của đầu ra là số dòng.
+>trap Two dependent inputs aren't enough to determine $T$. If you know $T(1,1)$, then $T(2,2)$ gives you no new information. And if $T(2,2)\ne2\,T(1,1)$, there's no linear transformation like this.
+~ Hai đầu vào phụ thuộc thì chưa đủ để xác định $T$. Khi đã biết $T(1,1)$ thì $T(2,2)$ không cho thêm thông tin gì. Còn nếu $T(2,2)\ne2\,T(1,1)$ thì không có phép biến đổi tuyến tính nào như vậy.
 @fig warp {v:{p:[1,0],q:[0,1],view:[1.6,.8,10,6.8]},drag:['p','q'],eq:v=>{const a=add(v.p,v.q),b=sub(v.p,v.q);return lines([R`A(1,1)=${near(len(sub(a,[4,1])),0)?'\\gd':'\\og'}{${tv(a)}}\qquad\text{wanted }(4,1)`,R`A(1,-1)=${near(len(sub(b,[2,3])),0)?'\\gd':'\\og'}{${tv(b)}}\qquad\text{wanted }(2,3)`])}}
->g Drag the two columns until both lines are right.
-~ Kéo hai cột tới khi cả hai dòng đều đúng.
->w Column 1 is half the sum of the outputs, $(3,2)$. Column 2 is half the difference, $(1,-1)$.
-~ Cột 1 là nửa tổng hai đầu ra, $(3,2)$. Cột 2 là nửa hiệu, $(1,-1)$.
+>g Drag the two columns until both conditions are satisfied.
+~ Kéo hai cột cho tới khi cả hai điều kiện đều thỏa.
+>w Column 1 is half the sum of the two outputs, $(3,2)$. Column 2 is half their difference, $(1,-1)$.
+~ Cột 1 bằng một nửa tổng của hai đầu ra, $(3,2)$. Cột 2 bằng một nửa hiệu của chúng, $(1,-1)$.
 @ok near(len(sub(v.p,[3,2])),0,.05)&&near(len(sub(v.q,[1,-1])),0,.05) ;; {p:[3,2],q:[1,-1]}
 
-## m5-one | One reduction gives all four bases | Khử một lần, có đủ bốn cơ sở
-This question is on almost every test: here's $A$, find a basis for each of the four spaces. You need a single reduction.
-~ Câu này gần như đề nào cũng có: cho $A$, tìm cơ sở của cả bốn không gian. Chỉ cần khử một lần.
+## m5-one | Finding bases of all four subspaces with one reduction | Tìm cơ sở của cả bốn không gian con chỉ với một lần khử
+A very common test question gives you $A$ and asks for a basis of each of the four subspaces. You only need to reduce the matrix once.
+~ Một dạng đề rất hay gặp là cho $A$ và yêu cầu tìm cơ sở của cả bốn không gian con. Bạn chỉ cần khử ma trận đúng một lần.
 $$A=\begin{bmatrix}1&2&0&1\\2&4&1&4\\3&6&1&5\end{bmatrix}\to\begin{bmatrix}\gd1&2&0&1\\0&0&\gd1&2\\0&0&0&0\end{bmatrix}$$
->h Worked example: read off the four bases ~ Ví dụ: đọc ra bốn cơ sở
+>h Worked example: reading off the four bases ~ Ví dụ tính tay: đọc ra bốn cơ sở
 | Space | Where to look | Basis |
-| $\operatorname{Col}(A)$ | columns 1 and 3 of the **original** | $(1,2,3)$, $(0,1,1)$ |
+| $\operatorname{Col}(A)$ | columns 1 and 3 of the **original** matrix | $(1,2,3)$, $(0,1,1)$ |
 | $\operatorname{Row}(A)$ | nonzero rows of the **RREF** | $(1,2,0,1)$, $(0,0,1,2)$ |
 | $\operatorname{Nul}(A)$ | free: $x_2=s$, $x_4=t$ | $(-2,1,0,0)$, $(-1,0,-2,1)$ |
-| $\operatorname{Nul}(A^T)$ | how the zero row came about | $(1,1,-1)$ |
-~| Không gian | Nhìn vào đâu | Cơ sở |
+| $\operatorname{Nul}(A^T)$ | which combination of rows gave the zero row | $(1,1,-1)$ |
+~| Không gian | Xem ở đâu | Cơ sở |
 ~|  | cột 1 và 3 của ma trận **gốc** |  |
 ~|  | các dòng khác 0 của **RREF** |  |
 ~|  | ẩn tự do: $x_2=s$, $x_4=t$ |  |
-~|  | dòng 0 sinh ra thế nào |  |
-#. Null space: row 1 says $x_1=-2s-t$, row 2 says $x_3=-2t$.
-~ Null space: dòng 1 nói $x_1=-2s-t$, dòng 2 nói $x_3=-2t$.
-#. Last one: in $A$, row 1 + row 2 = row 3. So $1\cdot R_1+1\cdot R_2-1\cdot R_3=\mathbf 0$.
-~ Cái cuối: trong $A$, dòng 1 + dòng 2 = dòng 3. Vậy $1\cdot R_1+1\cdot R_2-1\cdot R_3=\mathbf 0$.
->h Check it in 20 seconds ~ Kiểm tra trong 20 giây
-| Check | Here |
-| count | $2+2=4$ columns, $2+1=3$ rows ✓ |
-| Row ⊥ Nul | $(1,2,0,1)\cdot(-2,1,0,0)=0$ ✓ |
-| Col ⊥ Nul($A^T$) | $(1,2,3)\cdot(1,1,-1)=0$ ✓ |
-~| Kiểm tra | Ở đây |
-~| đếm | $2+2=4$ cột, $2+1=3$ dòng ✓ |
-~| Row ⊥ Nul |  |
-~| Col ⊥ Nul($A^T$) |  |
->h The recipe of the other columns ~ Công thức của các cột còn lại
-- Read it in the RREF: column 2 is $2\times$ column 1, column 4 is $1\times$ column 1 $+\,2\times$ column 3.
-~ Đọc trong RREF: cột 2 là $2\times$ cột 1, cột 4 là $1\times$ cột 1 $+\,2\times$ cột 3.
-- In $A$ it's the same: $(1,2,3)+2(0,1,1)=(1,4,5)$ ✓
-~ Trong $A$ cũng vậy: $(1,2,3)+2(0,1,1)=(1,4,5)$ ✓
->trap Column space from the original, row space from the RREF. If you mix them up, you lose both points.
-~ Column space lấy từ ma trận gốc, row space lấy từ RREF. Lẫn hai cái là mất điểm cả hai.
+~|  | tổ hợp các dòng nào tạo ra dòng 0 |  |
+#. For the null space, row 1 gives $x_1=-2s-t$ and row 2 gives $x_3=-2t$.
+~ Với null space, dòng 1 cho $x_1=-2s-t$ và dòng 2 cho $x_3=-2t$.
+#. For the last space, notice that in $A$ row 1 plus row 2 equals row 3. So $1\cdot R_1+1\cdot R_2-1\cdot R_3=\mathbf 0$.
+~ Với không gian cuối cùng, để ý rằng trong $A$, dòng 1 cộng dòng 2 bằng dòng 3. Vì vậy $1\cdot R_1+1\cdot R_2-1\cdot R_3=\mathbf 0$.
+>h How to check your answer quickly ~ Cách kiểm tra nhanh đáp án
+| What to check | In this example |
+| the dimensions add up | $2+2=4$ columns, $2+1=3$ rows ✓ |
+| the row space is perpendicular to the null space | $(1,2,0,1)\cdot(-2,1,0,0)=0$ ✓ |
+| the column space is perpendicular to $\operatorname{Nul}(A^T)$ | $(1,2,3)\cdot(1,1,-1)=0$ ✓ |
+~| Kiểm tra điều gì | Trong ví dụ này |
+~| tổng các số chiều | $2+2=4$ cột, $2+1=3$ dòng ✓ |
+~| không gian dòng vuông góc với null space |  |
+~| không gian cột vuông góc với $\operatorname{Nul}(A^T)$ |  |
+>h Writing the other columns as combinations ~ Viết các cột còn lại thành tổ hợp
+- You can read this off the RREF. Column 2 is $2\times$ column 1, and column 4 is $1\times$ column 1 $+\,2\times$ column 3.
+~ Có thể đọc điều này từ RREF. Cột 2 bằng $2\times$ cột 1, và cột 4 bằng $1\times$ cột 1 $+\,2\times$ cột 3.
+- The same relations hold in $A$: $(1,2,3)+2(0,1,1)=(1,4,5)$ ✓
+~ Các quan hệ này cũng đúng trong $A$: $(1,2,3)+2(0,1,1)=(1,4,5)$ ✓
+>trap Take the basis of the column space from the original matrix and the basis of the row space from the RREF. If you swap them, both answers can be wrong.
+~ Cơ sở của không gian cột lấy từ ma trận gốc, còn cơ sở của không gian dòng lấy từ RREF. Nếu lấy ngược thì cả hai đáp án đều có thể sai.
 @fig elim {o:{aug:0,s:[[[[1,2,0,1],[2,4,1,4],[3,6,1,5]],R`A`,[[0,0]]],[[[1,2,0,1],[0,0,1,2],[3,6,1,5]],R`R_2\to R_2-2R_1`,[[0,0]]],[[[1,2,0,1],[0,0,1,2],[0,0,1,2]],R`R_3\to R_3-3R_1`,[[0,0],[1,2]]],[[[1,2,0,1],[0,0,1,2],[0,0,0,0]],R`R_3\to R_3-R_2:\quad\text{rank }\gd{2}\text{, columns 2 and 4 are free}`,[[0,0],[1,2]]]]}}
 
-## m5-true | True or false? Give a reason or an example | Đúng hay sai? Nêu lý do hoặc ví dụ
-Tests in this course ask why. “False” alone gets few points: write down one small example that breaks the claim.
-~ Đề của môn này hay hỏi vì sao. Chỉ ghi “False” thì được rất ít điểm: viết ra một ví dụ nhỏ làm câu đó sai.
-| Claim |  | Reason or counterexample |
-| More unknowns than equations: always solvable | F | $x+y+z=1$ and $x+y+z=2$ |
-| A zero row means infinitely many solutions | F | $x=1$, $y=2$, $x+y=3$ |
-| Two vectors, neither a multiple of the other, are independent | T | that's all it takes for two |
-| The same for three vectors | F | $(1,0)$, $(0,1)$, $(1,1)$ |
+## m5-true | True or false: systems, spans and subspaces | Đúng hay sai: hệ phương trình, span và không gian con
+Tests in this course usually ask you to explain your answer. If a statement is false, writing “False” isn't enough. You also need a small example that shows why it's false.
+~ Đề của môn này thường yêu cầu giải thích câu trả lời. Nếu một phát biểu sai thì chỉ ghi “False” là chưa đủ. Bạn còn phải đưa ra một ví dụ nhỏ cho thấy vì sao nó sai.
+| Statement |  | Reason or counterexample |
+| A system with more unknowns than equations always has a solution | F | $x+y+z=1$ and $x+y+z=2$ |
+| A zero row means that there are infinitely many solutions | F | $x=1$, $y=2$, $x+y=3$ |
+| Two vectors are independent if neither is a multiple of the other | T | for two vectors this is all you need |
+| The same is true for three vectors | F | $(1,0)$, $(0,1)$, $(1,1)$ |
 | $AB=AC$ gives $B=C$ | F | $A=0$ |
-| $AB=0$ gives $A=0$ or $B=0$ | F | $\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=0$ |
-| $(A+B)^2=A^2+2AB+B^2$ | F | only if $AB=BA$ |
-| $A$ and its RREF have the same null space | T | row steps keep the solutions |
+| If $AB=0$, then $A=0$ or $B=0$ | F | $\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=0$ |
+| $(A+B)^2=A^2+2AB+B^2$ | F | this is only true if $AB=BA$ |
+| $A$ and its RREF have the same null space | T | row operations don't change the solutions |
 | $A$ and its RREF have the same column space | F | $\begin{bmatrix}1&1\\1&1\end{bmatrix}\to\begin{bmatrix}1&1\\0&0\end{bmatrix}$ |
 | $\{(x,y):x\ge0\}$ is a subspace | F | $-1\cdot(1,0)$ leaves it |
-~| Câu |  | Lý do hoặc phản ví dụ |
-~| Nhiều ẩn hơn phương trình: luôn có nghiệm |  | $x+y+z=1$ và $x+y+z=2$ |
-~| Có dòng 0 nghĩa là vô số nghiệm |  |  |
-~| Hai vector không phải bội của nhau thì độc lập |  | với hai vector chỉ cần thế |
-~| Ba vector cũng vậy |  |  |
-~| $AB=AC$ suy ra $B=C$ |  |  |
-~| $AB=0$ suy ra $A=0$ hoặc $B=0$ |  |  |
-~|  |  | chỉ khi $AB=BA$ |
-~| $A$ và RREF của nó có cùng null space |  | phép biến đổi dòng giữ nguyên nghiệm |
+~| Phát biểu |  | Lý do hoặc phản ví dụ |
+~| Hệ có nhiều ẩn hơn phương trình thì luôn có nghiệm |  | $x+y+z=1$ và $x+y+z=2$ |
+~| Có dòng toàn 0 nghĩa là có vô số nghiệm |  |  |
+~| Hai vector độc lập nếu không vector nào là bội của vector kia |  | với hai vector thì chỉ cần điều này |
+~| Với ba vector thì điều trên cũng đúng |  |  |
+~| Nếu $AB=AC$ thì $B=C$ |  |  |
+~| Nếu $AB=0$ thì $A=0$ hoặc $B=0$ |  |  |
+~|  |  | chỉ đúng khi $AB=BA$ |
+~| $A$ và RREF của nó có cùng null space |  | biến đổi dòng không làm nghiệm thay đổi |
 ~| $A$ và RREF của nó có cùng column space |  |  |
-~| $\{(x,y):x\ge0\}$ là không gian con |  | $-1\cdot(1,0)$ ra khỏi tập |
->h How to answer ~ Cách trả lời
->q Do you believe the claim? ~ Bạn tin câu đó không? | no ~ không :: look for the smallest example that breaks it: 0, $I$, or $2\times2$ with 0 and 1 ~ tìm ví dụ nhỏ nhất làm nó sai: 0, $I$, hoặc $2\times2$ chỉ có 0 và 1 | yes ~ có :: name the fact behind it, usually pivots ~ nêu sự thật đằng sau, thường là pivot
+~| $\{(x,y):x\ge0\}$ là không gian con |  | $-1\cdot(1,0)$ nằm ngoài tập này |
+>h How to approach these questions ~ Cách làm dạng câu hỏi này
+>q Do you think the statement is true? ~ Bạn nghĩ phát biểu đó đúng không? | no ~ không :: look for the smallest counterexample: try 0, $I$, or a $2\times2$ matrix with only 0 and 1 ~ tìm phản ví dụ nhỏ nhất: thử 0, $I$, hoặc ma trận $2\times2$ chỉ có số 0 và 1 | yes ~ có :: name the fact it's based on, which is often about pivots ~ nêu tính chất mà nó dựa vào, thường là về pivot
 >h “Give an example of …” ~ “Give an example of …”
-| Wanted | One answer |
-| inconsistent, 3 unknowns, 2 equations | $x+y+z=0$, $x+y+z=1$ |
-| $3\times3$ matrix of rank 1 | all entries 1 |
+| What is asked for | A possible answer |
+| a system with 3 unknowns and 2 equations that has no solution | $x+y+z=0$, $x+y+z=1$ |
+| a $3\times3$ matrix of rank 1 | the matrix whose entries are all 1 |
 | $A\ne I$ with $A^2=I$ | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ |
-| $2\times3$ matrix with $\operatorname{Nul}(A)$ a line | $\begin{bmatrix}1&0&0\\0&1&0\end{bmatrix}$ |
+| a $2\times3$ matrix whose null space is a line | $\begin{bmatrix}1&0&0\\0&1&0\end{bmatrix}$ |
 | $\operatorname{Col}(A)=\operatorname{Nul}(A)$ | $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ |
-~| Cần tìm | Một đáp án |
-~| vô nghiệm, 3 ẩn, 2 phương trình |  |
-~| ma trận $3\times3$ rank 1 | mọi số đều là 1 |
+~| Đề yêu cầu | Một đáp án có thể |
+~| một hệ 3 ẩn, 2 phương trình mà vô nghiệm |  |
+~| một ma trận $3\times3$ hạng 1 | ma trận có mọi phần tử bằng 1 |
 ~| $A\ne I$ mà $A^2=I$ |  |
-~| ma trận $2\times3$ có $\operatorname{Nul}(A)$ là đường thẳng |  |
+~| một ma trận $2\times3$ có null space là một đường thẳng |  |
 ~|  |  |
->trap One example can show that a claim is **false**. It never shows that a claim is true.
-~ Một ví dụ đủ để chứng tỏ một câu **sai**. Nó không bao giờ chứng tỏ một câu đúng.
+>trap A single example can prove that a statement is **false**, but no number of examples can prove that it's true.
+~ Chỉ một ví dụ là đủ để chứng minh một phát biểu **sai**, nhưng bao nhiêu ví dụ cũng không chứng minh được một phát biểu đúng.
 
-## m6-vol | Areas from corners, volumes, the cross product | Diện tích từ các đỉnh, thể tích, tích có hướng
-A determinant measures. Put the edges into the columns and take the absolute value.
-~ Định thức dùng để đo. Đặt các cạnh vào cột rồi lấy trị tuyệt đối.
-| Shape | Size |
+## m6-vol | Areas, volumes and the cross product | Diện tích, thể tích và tích có hướng
+You can use determinants to compute areas and volumes. Put the edge vectors into the columns of a matrix and take the absolute value of its determinant.
+~ Định thức có thể dùng để tính diện tích và thể tích. Đặt các vector cạnh vào các cột của ma trận rồi lấy giá trị tuyệt đối của định thức.
+| Shape | Area or volume |
 | parallelogram with edges $\mathbf u,\mathbf v$ | $\vert\det[\mathbf u\ \mathbf v]\vert$ |
-| triangle | half of that |
-| slanted box with edges $\mathbf u,\mathbf v,\mathbf w$ | $\vert\det[\mathbf u\ \mathbf v\ \mathbf w]\vert$ |
-~| Hình | Độ lớn |
-~| hình bình hành cạnh $\mathbf u,\mathbf v$ |  |
-~| tam giác | một nửa số đó |
-~| hình hộp xiên cạnh $\mathbf u,\mathbf v,\mathbf w$ |  |
+| the triangle with the same edges | half of that |
+| parallelepiped (a slanted box) with edges $\mathbf u,\mathbf v,\mathbf w$ | $\vert\det[\mathbf u\ \mathbf v\ \mathbf w]\vert$ |
+~| Hình | Diện tích hoặc thể tích |
+~| hình bình hành có hai cạnh $\mathbf u,\mathbf v$ |  |
+~| tam giác có cùng hai cạnh đó | một nửa |
+~| hình hộp xiên có ba cạnh $\mathbf u,\mathbf v,\mathbf w$ |  |
 >h Worked example: triangle $(1,1)$, $(4,2)$, $(2,5)$ ~ Ví dụ: tam giác $(1,1)$, $(4,2)$, $(2,5)$
-#. Edges from one corner: $\mathbf u=(3,1)$, $\mathbf v=(1,4)$
-~ Các cạnh từ một đỉnh: $\mathbf u=(3,1)$, $\mathbf v=(1,4)$
-#. $\det\begin{bmatrix}3&1\\1&4\end{bmatrix}=11$, so the triangle has area 5.5.
+#. The edges starting from the first corner are $\mathbf u=(3,1)$ and $\mathbf v=(1,4)$.
+~ Hai cạnh xuất phát từ đỉnh đầu tiên là $\mathbf u=(3,1)$ và $\mathbf v=(1,4)$.
+#. $\det\begin{bmatrix}3&1\\1&4\end{bmatrix}=11$, so the triangle has an area of 5.5.
 ~ $\det\begin{bmatrix}3&1\\1&4\end{bmatrix}=11$, nên tam giác có diện tích 5.5.
->h The factor from two pictures ~ Tìm hệ số từ hai hình
-- A triangle of area 2 is moved to one of area 10, and its corners now run the other way round. So $\det A=-5$.
-~ Một tam giác diện tích 2 được dời thành tam giác diện tích 10, và các đỉnh giờ chạy ngược chiều. Vậy $\det A=-5$.
-- Undo it: factor $-\frac15$. Do it twice: factor 25.
-~ Làm ngược lại: hệ số $-\frac15$. Làm hai lần: hệ số 25.
+>h Finding the determinant from a picture ~ Tìm định thức từ hình vẽ
+- Suppose a triangle of area 2 is mapped to a triangle of area 10, and the order of its corners is reversed. Then $\det A=-5$.
+~ Giả sử một tam giác diện tích 2 được biến thành tam giác diện tích 10, và thứ tự các đỉnh bị đảo ngược. Khi đó $\det A=-5$.
+- The inverse transformation then has determinant $-\frac15$, and doing the transformation twice gives 25.
+~ Khi đó phép biến đổi ngược có định thức $-\frac15$, còn thực hiện phép biến đổi hai lần thì được 25.
 >h The cross product ~ Tích có hướng
 $$\mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1)$$
-| Fact | Use |
-| perpendicular to both $\mathbf u$ and $\mathbf v$ | the normal of a plane |
-| length = area of the parallelogram | areas in space |
-| $\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$ | the order matters |
-~| Điều cần nhớ | Dùng để |
-~| vuông góc với cả $\mathbf u$ và $\mathbf v$ | pháp tuyến của mặt phẳng |
-~| độ dài = diện tích hình bình hành | diện tích trong không gian |
-~|  | thứ tự quan trọng |
+| Property | What it's used for |
+| it's perpendicular to both $\mathbf u$ and $\mathbf v$ | finding the normal vector of a plane |
+| its length is the area of the parallelogram | computing areas in space |
+| $\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$ | the order of the vectors matters |
+~| Tính chất | Dùng để làm gì |
+~| vuông góc với cả $\mathbf u$ và $\mathbf v$ | tìm vector pháp tuyến của mặt phẳng |
+~| độ dài bằng diện tích hình bình hành | tính diện tích trong không gian |
+~|  | thứ tự hai vector có ảnh hưởng |
 >h Worked example: $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$ ~ Ví dụ: $\mathbf u=(1,2,0)$, $\mathbf v=(0,1,3)$, $\mathbf w=(2,0,1)$
-#. $\mathbf u\times\mathbf v=(6,-3,1)$. Check: $(6,-3,1)\cdot(1,2,0)=0$ ✓
-~ $\mathbf u\times\mathbf v=(6,-3,1)$. Thử: $(6,-3,1)\cdot(1,2,0)=0$ ✓
-#. Volume of the box: $(\mathbf u\times\mathbf v)\cdot\mathbf w=12+0+1=13$. That's the $3\times3$ determinant.
-~ Thể tích hình hộp: $(\mathbf u\times\mathbf v)\cdot\mathbf w=12+0+1=13$. Đó chính là định thức $3\times3$.
-#. Plane through 0 with edges $\mathbf u,\mathbf v$: $6x-3y+z=0$.
-~ Mặt phẳng qua 0 chứa $\mathbf u,\mathbf v$: $6x-3y+z=0$.
->trap Put **edges** into the determinant, not corners. Subtract one corner from the other two first.
-~ Đưa **cạnh** vào định thức, không phải đỉnh. Lấy hai đỉnh kia trừ đi một đỉnh trước đã.
+#. $\mathbf u\times\mathbf v=(6,-3,1)$. As a check, $(6,-3,1)\cdot(1,2,0)=0$ ✓
+~ $\mathbf u\times\mathbf v=(6,-3,1)$. Kiểm tra: $(6,-3,1)\cdot(1,2,0)=0$ ✓
+#. The volume of the box is $(\mathbf u\times\mathbf v)\cdot\mathbf w=12+0+1=13$. This is the same as the $3\times3$ determinant.
+~ Thể tích hình hộp là $(\mathbf u\times\mathbf v)\cdot\mathbf w=12+0+1=13$. Con số này chính là định thức $3\times3$.
+#. The plane through 0 that contains $\mathbf u$ and $\mathbf v$ is $6x-3y+z=0$.
+~ Mặt phẳng qua 0 và chứa $\mathbf u$, $\mathbf v$ là $6x-3y+z=0$.
+>trap Put the **edges** into the determinant, not the corners. You get the edges by subtracting one corner from the other two.
+~ Phải đưa các **cạnh** vào định thức, không phải các đỉnh. Muốn có cạnh thì lấy hai đỉnh kia trừ đi một đỉnh.
 @fig warp {v:{p:[3,1],q:[1,4],view:[2.4,2.2,10,7]},drag:['p','q'],eq:v=>{const d=det(v.p,v.q);return R`\det=${n(d)}\qquad\text{parallelogram }${n(Math.abs(d))}\qquad\text{triangle }\gd{${n(Math.abs(d)/2)}}`}}
 
-## m7-three | A $3\times3$ matrix from start to finish | Một ma trận $3\times3$ từ đầu tới cuối
-Same three steps as for $2\times2$: characteristic polynomial, null spaces, then $P$ and $D$. Only the bookkeeping grows.
-~ Ba bước y như $2\times2$: đa thức đặc trưng, null space, rồi $P$ và $D$. Chỉ là phải ghi chép nhiều hơn.
+## m7-three | Diagonalizing a $3\times3$ matrix, step by step | Chéo hóa một ma trận $3\times3$ từng bước
+The steps are the same as for a $2\times2$ matrix: find the characteristic polynomial, then the null spaces, and then $P$ and $D$. There's just more to keep track of.
+~ Các bước giống hệt ma trận $2\times2$: tìm đa thức đặc trưng, tìm các null space, rồi lập $P$ và $D$. Chỉ khác là có nhiều thứ phải ghi lại hơn.
 >h Worked example ~ Ví dụ tính tay
 $$A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$$
-#. Write $s=2-\lambda$. Then $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
-~ Đặt $s=2-\lambda$. Khi đó $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
-#. $s=1$ gives $\lambda=1$ **twice**, $s=-2$ gives $\lambda=4$.
-~ $s=1$ cho $\lambda=1$ **hai lần**, $s=-2$ cho $\lambda=4$.
-#. $\lambda=4$: $A-4I$ has the null vector $(1,1,1)$.
-~ $\lambda=4$: $A-4I$ có vector null là $(1,1,1)$.
-#. $\lambda=1$: $A-I$ is all ones. One equation, $x+y+z=0$, two free: $(-1,1,0)$ and $(-1,0,1)$.
-~ $\lambda=1$: $A-I$ toàn số 1. Một phương trình $x+y+z=0$, hai ẩn tự do: $(-1,1,0)$ và $(-1,0,1)$.
-#. Three independent eigenvectors, so it works:
-~ Có ba vector riêng độc lập nên chéo hóa được:
+#. Write $s=2-\lambda$ to keep it short. Then $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
+~ Đặt $s=2-\lambda$ cho gọn. Khi đó $\det(A-\lambda I)=s^3-3s+2=(s-1)^2(s+2)$.
+#. The root $s=1$ gives $\lambda=1$, which counts **twice**, and $s=-2$ gives $\lambda=4$.
+~ Nghiệm $s=1$ cho $\lambda=1$, tính **hai lần**, còn $s=-2$ cho $\lambda=4$.
+#. For $\lambda=4$, the null space of $A-4I$ is spanned by $(1,1,1)$.
+~ Với $\lambda=4$, null space của $A-4I$ sinh bởi $(1,1,1)$.
+#. For $\lambda=1$, every entry of $A-I$ is 1. That leaves one equation, $x+y+z=0$, with two free variables, and the eigenvectors are $(-1,1,0)$ and $(-1,0,1)$.
+~ Với $\lambda=1$, mọi phần tử của $A-I$ đều bằng 1. Chỉ còn một phương trình $x+y+z=0$ với hai ẩn tự do, nên các vector riêng là $(-1,1,0)$ và $(-1,0,1)$.
+#. There are three independent eigenvectors, so the matrix can be diagonalized:
+~ Có đủ ba vector riêng độc lập nên ma trận chéo hóa được:
 $$P=\begin{bmatrix}1&-1&-1\\1&1&0\\1&0&1\end{bmatrix},\quad D=\begin{bmatrix}4&&\\&1&\\&&1\end{bmatrix}$$
->h Two checks that cost nothing ~ Hai phép thử không tốn công
-| Check | Here |
-| sum of the diagonal (trace) | $2+2+2=4+1+1$ ✓ |
+>h Two quick checks ~ Hai cách kiểm tra nhanh
+| What to check | In this example |
+| the sum of the diagonal (trace) | $2+2+2=4+1+1$ ✓ |
 | determinant | $4=4\cdot1\cdot1$ ✓ |
-~| Kiểm tra | Ở đây |
+~| Kiểm tra điều gì | Trong ví dụ này |
 ~| tổng đường chéo (trace) |  |
 ~| định thức |  |
->h Look before you compute ~ Nhìn trước khi tính
-| You see | You know |
-| a triangle of zeros | the $\lambda$'s are on the diagonal |
-| all rows add up to the same $c$ | $\lambda=c$ with $(1,1,1)$ |
-| two equal rows | $\lambda=0$ |
-| symmetric | real $\lambda$'s, always diagonalizable |
-~| Bạn thấy | Bạn biết |
-~| một tam giác số 0 | các $\lambda$ nằm trên đường chéo |
-~| mọi dòng có cùng tổng $c$ | $\lambda=c$ với $(1,1,1)$ |
-~| hai dòng giống nhau |  |
-~| đối xứng | $\lambda$ thực, luôn chéo hóa được |
->trap For a repeated $\lambda$ count the **free variables**. Here $\lambda=1$ gave two. With only one, there'd be no $P$.
-~ Với $\lambda$ lặp lại, hãy đếm **ẩn tự do**. Ở đây $\lambda=1$ cho hai. Nếu chỉ có một thì không có $P$.
+>h What you can see without calculating ~ Những gì thấy được mà chưa cần tính
+| If you see | then |
+| a triangular matrix | the eigenvalues are on the diagonal |
+| that all rows have the same sum $c$ | $\lambda=c$ with the eigenvector $(1,1,1)$ |
+| two equal rows | $\lambda=0$ is an eigenvalue |
+| a symmetric matrix | the eigenvalues are real, and it can always be diagonalized |
+~| Nếu thấy | thì |
+~| ma trận tam giác | các trị riêng nằm trên đường chéo |
+~| mọi dòng có cùng tổng $c$ | $\lambda=c$ với vector riêng $(1,1,1)$ |
+~| hai dòng giống nhau | $\lambda=0$ là một trị riêng |
+~| ma trận đối xứng | các trị riêng là số thực, và luôn chéo hóa được |
+>trap When an eigenvalue is repeated, count its **free variables**. Here $\lambda=1$ gave two of them. With only one free variable there wouldn't be enough eigenvectors to build $P$.
+~ Khi một trị riêng bị lặp, hãy đếm số **ẩn tự do** của nó. Ở đây $\lambda=1$ cho hai ẩn tự do. Nếu chỉ có một thì không đủ vector riêng để lập $P$.
 @fig elim {o:{aug:0,s:[[[[2,1,1],[1,2,1],[1,1,2]],R`A\text{: every row adds up to }\gd4`,[]],[[[-2,1,1],[1,-2,1],[1,1,-2]],R`A-4I\text{: every row adds up to 0, so }(1,1,1)\text{ is in the null space}`,[]],[[[1,1,1],[1,1,1],[1,1,1]],R`A-1I\text{: three equal rows}`,[[0,0]]],[[[1,1,1],[0,0,0],[0,0,0]],R`\text{one pivot, }\gd{\text{two free variables}}\text{: two eigenvectors}`,[[0,0]]]]}}
 
-## m7-long | What happens in the long run? | Về lâu dài thì sao?
-Rabbits and foxes, year after year. The eigenvalues tell you how the story ends, without computing every year.
-~ Thỏ và cáo, năm này qua năm khác. Trị riêng cho biết kết cục, không cần tính từng năm.
+## m7-long | Long-run behavior: a population model | Về lâu dài: một mô hình quần thể
+This model describes how many rabbits and foxes there are from year to year. The eigenvalues tell you what happens in the long run, so you don't have to calculate every single year.
+~ Mô hình này mô tả số thỏ và số cáo qua từng năm. Các trị riêng cho biết về lâu dài sẽ ra sao, nên không cần phải tính từng năm một.
 $$\begin{aligned}r_{k+1}&=1.1\,r_k-0.1\,f_k\\f_{k+1}&=0.2\,r_k+0.8\,f_k\end{aligned}\qquad A=\begin{bmatrix}1.1&-0.1\\0.2&0.8\end{bmatrix}$$
-- Alone, rabbits grow by 10% a year. Foxes eat some of them, and without rabbits a fifth of the foxes dies.
-~ Nếu ở một mình, thỏ tăng 10% mỗi năm. Cáo ăn bớt thỏ, và không có thỏ thì một phần năm số cáo chết.
->h Worked example: start with 300 rabbits and 500 foxes ~ Ví dụ: bắt đầu với 300 thỏ và 500 cáo
-#. $\lambda=1$ with $(1,1)$ and $\lambda=0.9$ with $(1,2)$
-~ $\lambda=1$ với $(1,1)$ và $\lambda=0.9$ với $(1,2)$
-#. Split the start: $(300,500)=100\,(1,1)+200\,(1,2)$
-~ Tách điểm xuất phát: $(300,500)=100\,(1,1)+200\,(1,2)$
-#. Year $k$: $\ 100\,(1,1)+200\cdot0.9^k\,(1,2)$
-~ Năm thứ $k$: $\ 100\,(1,1)+200\cdot0.9^k\,(1,2)$
-#. $0.9^k\to0$, so both settle at **100**.
-~ $0.9^k\to0$, nên cả hai dừng ở **100**.
->h Read the ending from $\lambda$ ~ Đọc kết cục từ $\lambda$
-| Eigenvalues | Long run |
-| all $\vert\lambda\vert<1$ | everything dies out |
-| largest is exactly 1 | settles at a fixed mix |
-| largest above 1 | grows by that factor each step, in the direction of its eigenvector |
-| negative | jumps from side to side |
-| complex | goes round in circles or spirals |
+- Without foxes, the number of rabbits grows by 10% per year. The foxes eat some of the rabbits, and without rabbits a fifth of the foxes would die each year.
+~ Nếu không có cáo, số thỏ tăng 10% mỗi năm. Cáo ăn bớt một số thỏ, và nếu không có thỏ thì mỗi năm một phần năm số cáo sẽ chết.
+>h Worked example starting with 300 rabbits and 500 foxes ~ Ví dụ tính tay, bắt đầu với 300 thỏ và 500 cáo
+#. The eigenvalues are $\lambda=1$ with $(1,1)$ and $\lambda=0.9$ with $(1,2)$.
+~ Các trị riêng là $\lambda=1$ với $(1,1)$ và $\lambda=0.9$ với $(1,2)$.
+#. Write the starting values in terms of the eigenvectors: $(300,500)=100\,(1,1)+200\,(1,2)$.
+~ Viết giá trị ban đầu theo các vector riêng: $(300,500)=100\,(1,1)+200\,(1,2)$.
+#. After $k$ years you have $\ 100\,(1,1)+200\cdot0.9^k\,(1,2)$.
+~ Sau $k$ năm ta có $\ 100\,(1,1)+200\cdot0.9^k\,(1,2)$.
+#. Since $0.9^k\to0$, both populations approach **100**.
+~ Vì $0.9^k\to0$ nên cả hai quần thể tiến dần về **100**.
+>h What the eigenvalues tell you ~ Trị riêng cho biết điều gì
+| Eigenvalues | What happens in the long run |
+| all have $\vert\lambda\vert<1$ | everything goes to 0 |
+| the largest is exactly 1 | the system approaches a fixed state |
+| the largest is above 1 | in each step everything grows by this factor, in the direction of its eigenvector |
+| one is negative | the values alternate between two sides |
+| they're complex | the points move in circles or spirals |
 ~| Trị riêng | Về lâu dài |
-~| mọi $\vert\lambda\vert<1$ | tất cả biến mất |
-~| lớn nhất đúng bằng 1 | dừng ở một tỉ lệ cố định |
-~| lớn nhất trên 1 | mỗi bước tăng theo hệ số đó, theo hướng vector riêng của nó |
-~| âm | nhảy qua nhảy lại |
-~| phức | đi vòng tròn hoặc xoắn ốc |
->h Another one: Fibonacci ~ Một ví dụ nữa: Fibonacci
-- $\begin{bmatrix}1&1\\1&0\end{bmatrix}$ steps from $(F_{k},F_{k-1})$ to $(F_{k+1},F_k)$. Its largest eigenvalue is $\frac{1+\sqrt5}2\approx1.618$, so each Fibonacci number is about 1.618 times the one before.
-~ $\begin{bmatrix}1&1\\1&0\end{bmatrix}$ đưa $(F_{k},F_{k-1})$ tới $(F_{k+1},F_k)$. Trị riêng lớn nhất là $\frac{1+\sqrt5}2\approx1.618$, nên mỗi số Fibonacci gấp khoảng 1.618 lần số trước.
->trap The largest $\lambda$ only wins if its part is there. Start exactly on another eigenvector, and you stay on it.
-~ $\lambda$ lớn nhất chỉ thắng khi phần của nó có mặt. Xuất phát đúng trên một vector riêng khác thì bạn ở mãi trên đó.
+~| mọi $\vert\lambda\vert<1$ | tất cả tiến về 0 |
+~| lớn nhất đúng bằng 1 | hệ tiến tới một trạng thái cố định |
+~| lớn nhất vượt quá 1 | mỗi bước mọi thứ tăng theo hệ số này, theo hướng vector riêng của nó |
+~| có trị riêng âm | giá trị luân phiên đổi bên |
+~| là số phức | các điểm chuyển động theo vòng tròn hoặc xoắn ốc |
+>h Another example: the Fibonacci numbers ~ Một ví dụ khác: dãy Fibonacci
+- The matrix $\begin{bmatrix}1&1\\1&0\end{bmatrix}$ takes $(F_{k},F_{k-1})$ to $(F_{k+1},F_k)$. Its largest eigenvalue is $\frac{1+\sqrt5}2\approx1.618$, so each Fibonacci number is about 1.618 times the previous one.
+~ Ma trận $\begin{bmatrix}1&1\\1&0\end{bmatrix}$ đưa $(F_{k},F_{k-1})$ tới $(F_{k+1},F_k)$. Trị riêng lớn nhất của nó là $\frac{1+\sqrt5}2\approx1.618$, nên mỗi số Fibonacci gấp khoảng 1.618 lần số đứng trước.
+>trap The largest eigenvalue only dominates if the starting vector contains some of its eigenvector. If you start exactly on another eigenvector, you stay on that line.
+~ Trị riêng lớn nhất chỉ chiếm ưu thế khi vector ban đầu có chứa một phần vector riêng của nó. Nếu bắt đầu đúng trên một vector riêng khác thì bạn sẽ ở mãi trên đường thẳng đó.
 @fig curve {v:{k:0},ctl:[['k','year',0,30,1]],o:{x:[0,30],y:[0,540],xl:'\\text{year}',yl:'\\text{animals}',f:[x=>100+200*.9**x,x=>100+400*.9**x,()=>100],c:[0,1,3],w:[2.6,2.6,1.2],lab:[()=>[R`\bl{\text{rabbits}}`,1.6,172,'',18,10],()=>[R`\og{\text{foxes}}`,7,310,'',22,-6]],dots:v=>[[v.k,100+200*.9**v.k,0,9],[v.k,100+400*.9**v.k,1,9]]},eq:v=>{const k=Math.round(v.k);return R`\text{year }${k}:\quad\bl{${Math.round(100+200*.9**k)}}\text{ rabbits},\ \og{${Math.round(100+400*.9**k)}}\text{ foxes}`}}
 
-## m9-true | True or false, second half | Đúng hay sai, nửa sau
-Determinants, eigenvalues, projections, bases. Say the reason out loud before you read it.
-~ Định thức, trị riêng, phép chiếu, cơ sở. Tự nói lý do trước rồi hẵng đọc.
-| Claim |  | Reason or counterexample |
+## m9-true | True or false: determinants, eigenvalues and projections | Đúng hay sai: định thức, trị riêng và phép chiếu
+These statements cover determinants, eigenvalues, projections and bases. Try to give the reason yourself before you read it.
+~ Các phát biểu này nói về định thức, trị riêng, phép chiếu và cơ sở. Hãy thử tự nêu lý do trước khi đọc lời giải thích.
+| Statement |  | Reason or counterexample |
 | $\det(A+B)=\det A+\det B$ | F | $A=B=I$: $4\ne2$ |
-| $\det(2A)=2\det A$ | F | $2^n\det A$, every row doubles |
-| $A$ and $A^T$ have the same eigenvalues | T | $\det(A-\lambda I)$ is the same |
-| Row reduction keeps the eigenvalues | F | $\begin{bmatrix}2&0\\0&2\end{bmatrix}\to I$ |
-| $\lambda=0$ means $A$ isn't invertible | T | $A\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$ |
+| $\det(2A)=2\det A$ | F | it's $2^n\det A$, because every row is doubled |
+| $A$ and $A^T$ have the same eigenvalues | T | $\det(A-\lambda I)$ is the same for both |
+| Row operations don't change the eigenvalues | F | $\begin{bmatrix}2&0\\0&2\end{bmatrix}\to I$ |
+| If $\lambda=0$ is an eigenvalue, $A$ isn't invertible | T | $A\mathbf v=\mathbf 0$ with $\mathbf v\ne\mathbf 0$ |
 | Every invertible matrix is diagonalizable | F | $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ |
 | Every diagonalizable matrix is invertible | F | the zero matrix |
-| Orthogonal nonzero vectors are independent | T | dot with one of them, only its weight is left |
+| Nonzero orthogonal vectors are independent | T | take the dot product with one of them, and only its coefficient remains |
 | Independent vectors are orthogonal | F | $(1,0)$, $(1,1)$ |
-| If $\mathbf b$ is in $\operatorname{Col}(A)$, least squares has error 0 | T | then $A\mathbf x=\mathbf b$ is solvable |
-| Similar matrices have the same eigenvectors | F | same $\lambda$, other addresses |
-~| Câu |  | Lý do hoặc phản ví dụ |
+| If $\mathbf b$ is in $\operatorname{Col}(A)$, the least squares error is 0 | T | then $A\mathbf x=\mathbf b$ has an exact solution |
+| Similar matrices have the same eigenvectors | F | they have the same $\lambda$, but the eigenvectors have different coordinates |
+~| Phát biểu |  | Lý do hoặc phản ví dụ |
 ~|  |  |  |
-~|  |  | $2^n\det A$, dòng nào cũng gấp đôi |
-~| $A$ và $A^T$ có cùng trị riêng |  | $\det(A-\lambda I)$ như nhau |
-~| Khử dòng giữ nguyên trị riêng |  |  |
-~| $\lambda=0$ nghĩa là $A$ không khả nghịch |  | $A\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$ |
-~| Ma trận khả nghịch nào cũng chéo hóa được |  |  |
-~| Ma trận chéo hóa được nào cũng khả nghịch |  | ma trận 0 |
-~| Các vector vuông góc khác 0 thì độc lập |  | lấy dot với một vector, chỉ còn hệ số của nó |
+~|  |  | phải là $2^n\det A$, vì dòng nào cũng được nhân đôi |
+~| $A$ và $A^T$ có cùng trị riêng |  | $\det(A-\lambda I)$ của hai ma trận bằng nhau |
+~| Biến đổi dòng không làm trị riêng thay đổi |  |  |
+~| Nếu $\lambda=0$ là trị riêng thì $A$ không khả nghịch |  | $A\mathbf v=\mathbf 0$ với $\mathbf v\ne\mathbf 0$ |
+~| Mọi ma trận khả nghịch đều chéo hóa được |  |  |
+~| Mọi ma trận chéo hóa được đều khả nghịch |  | ma trận 0 |
+~| Các vector khác 0 và vuông góc với nhau thì độc lập |  | lấy dot product với một vector thì chỉ còn lại hệ số của nó |
 ~| Các vector độc lập thì vuông góc |  |  |
-~| $\mathbf b$ thuộc $\operatorname{Col}(A)$ thì least squares có sai số 0 |  | khi đó $A\mathbf x=\mathbf b$ có nghiệm |
-~| Ma trận đồng dạng có cùng vector riêng |  | cùng $\lambda$, khác tọa độ |
+~| Nếu $\mathbf b$ thuộc $\operatorname{Col}(A)$ thì sai số bình phương tối thiểu bằng 0 |  | khi đó $A\mathbf x=\mathbf b$ có nghiệm chính xác |
+~| Các ma trận đồng dạng có cùng vector riêng |  | chúng có cùng $\lambda$, nhưng vector riêng có tọa độ khác nhau |
 >h “Give an example of …” ~ “Give an example of …”
-| Wanted | One answer |
-| $\det A=-1$, no eigenvalue 0 | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ |
-| no real eigenvalue | a quarter turn, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
-| invertible, not diagonalizable | $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ |
+| What is asked for | A possible answer |
+| $\det A=-1$ and 0 isn't an eigenvalue | $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ |
+| a matrix without real eigenvalues | a rotation by 90°, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
+| invertible but not diagonalizable | $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ |
 | $P^2=P$ and $P\ne0,I$ | $\begin{bmatrix}1&0\\0&0\end{bmatrix}$, a projection |
 | orthogonal matrix that isn't $\pm I$ | any rotation |
-~| Cần tìm | Một đáp án |
-~| $\det A=-1$, không có trị riêng 0 |  |
-~| không có trị riêng thực | quay 90°, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
-~| khả nghịch mà không chéo hóa được |  |
+~| Đề yêu cầu | Một đáp án có thể |
+~| $\det A=-1$ và 0 không phải là trị riêng |  |
+~| ma trận không có trị riêng thực | phép quay 90°, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ |
+~| khả nghịch nhưng không chéo hóa được |  |
 ~| $P^2=P$ và $P\ne0,I$ | $\begin{bmatrix}1&0\\0&0\end{bmatrix}$, một phép chiếu |
-~| ma trận trực giao khác $\pm I$ | phép quay nào cũng được |
->h Which picture answers which question? ~ Câu hỏi nào nhìn hình nào?
-| The question says | Think of |
-| area, volume, undo | the factor $\det A$ |
-| stays on its line, long run | eigenvectors |
-| closest, best fit, error | a point falling onto a sheet |
-| same motion, other coordinates | $P^{-1}AP$ |
-~| Đề nói | Hãy nghĩ tới |
-~| area, volume, undo | hệ số $\det A$ |
-~| nằm yên trên đường của nó, về lâu dài | vector riêng |
-~| closest, best fit, error | một điểm rơi xuống mặt phẳng |
-~| cùng một chuyển động, khác tọa độ |  |
->trap “Invertible” is about $\lambda=0$. “Diagonalizable” is about having enough eigenvectors. Neither gives you the other.
-~ “Khả nghịch” là chuyện $\lambda=0$. “Chéo hóa được” là chuyện đủ vector riêng. Cái này không suy ra cái kia.
+~| ma trận trực giao khác $\pm I$ | một phép quay bất kỳ |
+>h Which idea does the question ask about? ~ Câu hỏi đang nói tới khái niệm nào?
+| If the question mentions | think of |
+| area, volume or undoing something | the factor $\det A$ |
+| staying on the same line, or the long run | eigenvectors |
+| the closest point, the best fit or the error | a projection |
+| the same transformation in other coordinates | $P^{-1}AP$ |
+~| Nếu đề nhắc tới | hãy nghĩ tới |
+~| diện tích, thể tích hay đảo ngược (area, volume, undo) | hệ số $\det A$ |
+~| nằm yên trên cùng một đường, hoặc về lâu dài (long run) | vector riêng |
+~| điểm gần nhất, khớp tốt nhất, sai số (closest, best fit, error) | phép chiếu |
+~| cùng một phép biến đổi nhưng khác tọa độ |  |
+>trap “Invertible” depends on whether 0 is an eigenvalue. “Diagonalizable” depends on whether there are enough eigenvectors. Neither property implies the other.
+~ “Khả nghịch” phụ thuộc vào việc 0 có phải là trị riêng hay không. “Chéo hóa được” phụ thuộc vào việc có đủ vector riêng hay không. Có tính chất này chưa chắc đã có tính chất kia.
 
-## m10-inc | A network as a matrix: edges, loops, flow | Mạng lưới thành ma trận: cạnh, vòng, dòng chảy
-One row per edge: $-1$ where it starts, $+1$ where it ends. That's the **incidence matrix**, and its four spaces all mean something.
-~ Mỗi cạnh một dòng: $-1$ ở chỗ nó bắt đầu, $+1$ ở chỗ kết thúc. Đó là **ma trận liên thuộc (incidence matrix)**, và cả bốn không gian của nó đều có ý nghĩa.
+## m10-inc | The incidence matrix of a network | Ma trận liên thuộc của một mạng lưới
+In the **incidence matrix**, each edge has its own row, with $-1$ at the node where it starts and $+1$ at the node where it ends. Each of the four subspaces of this matrix tells you something about the network.
+~ Trong **ma trận liên thuộc (incidence matrix)**, mỗi cạnh ứng với một dòng, ghi $-1$ ở đỉnh mà cạnh bắt đầu và $+1$ ở đỉnh mà cạnh kết thúc. Mỗi không gian con trong bốn không gian của ma trận này cho biết một điều về mạng lưới.
 $$A=\begin{bmatrix}-1&1&0&0\\-1&0&1&0\\0&-1&1&0\\0&-1&0&1\\0&0&-1&1\end{bmatrix}\ \begin{matrix}1\to2\\1\to3\\2\to3\\2\to4\\3\to4\end{matrix}$$
->h What the four spaces say ~ Bốn không gian nói gì
-| Space | Meaning | Size here |
-| $A\mathbf x$ | differences along the edges, like voltage | |
-| $\operatorname{Nul}(A)$ | the same height everywhere: $(1,1,1,1)$ | 1 |
-| $A^T\mathbf y=\mathbf 0$ | at every node, flow in = flow out | |
-| $\operatorname{Nul}(A^T)$ | flow running in **loops** | $5-3=2$ |
+>h What the four subspaces mean ~ Ý nghĩa của bốn không gian con
+| Space | Meaning | Dimension here |
+| $A\mathbf x$ | the differences along the edges, such as voltages | |
+| $\operatorname{Nul}(A)$ | all nodes have the same value: $(1,1,1,1)$ | 1 |
+| $A^T\mathbf y=\mathbf 0$ | at every node, the flow in equals the flow out | |
+| $\operatorname{Nul}(A^T)$ | flows that run around **loops** | $5-3=2$ |
 ~| Không gian | Ý nghĩa | Số chiều ở đây |
-~|  | chênh lệch dọc theo cạnh, như điện áp |  |
-~|  | chỗ nào cũng cùng độ cao: $(1,1,1,1)$ |  |
-~|  | ở mỗi đỉnh, chảy vào = chảy ra |  |
-~|  | dòng chạy theo **vòng (loop)** |  |
->h Worked example: find the loops ~ Ví dụ: tìm các vòng
-#. Go $1\to2\to3$ and back to 1: edges $a$ and $c$ forward, $b$ backward. $\mathbf y=(1,-1,1,0,0)$.
-~ Đi $1\to2\to3$ rồi về 1: cạnh $a$ và $c$ đi xuôi, $b$ đi ngược. $\mathbf y=(1,-1,1,0,0)$.
-#. Go $2\to3\to4$ and back to 2: $c$, $e$ forward, $d$ backward. $\mathbf y=(0,0,1,-1,1)$.
-~ Đi $2\to3\to4$ rồi về 2: $c$, $e$ đi xuôi, $d$ đi ngược. $\mathbf y=(0,0,1,-1,1)$.
-#. The big loop round the outside is a mix of the two, so there are exactly 2.
-~ Vòng lớn bên ngoài là tổ hợp của hai vòng này, nên có đúng 2.
->h Euler's formula falls out ~ Công thức Euler tự hiện ra
+~|  | chênh lệch dọc theo các cạnh, chẳng hạn điện áp |  |
+~|  | mọi đỉnh có cùng giá trị: $(1,1,1,1)$ |  |
+~|  | tại mỗi đỉnh, lượng chảy vào bằng lượng chảy ra |  |
+~|  | các dòng chảy vòng quanh theo **vòng kín (loop)** |  |
+>h Worked example: finding the loops ~ Ví dụ tính tay: tìm các vòng kín
+#. Go $1\to2\to3$ and back to 1. You follow the edges $a$ and $c$ in their direction and $b$ against its direction, so $\mathbf y=(1,-1,1,0,0)$.
+~ Đi $1\to2\to3$ rồi quay về 1. Ta đi xuôi chiều cạnh $a$ và $c$, đi ngược chiều cạnh $b$, nên $\mathbf y=(1,-1,1,0,0)$.
+#. Go $2\to3\to4$ and back to 2. This time $c$ and $e$ are followed in their direction and $d$ backwards, so $\mathbf y=(0,0,1,-1,1)$.
+~ Đi $2\to3\to4$ rồi quay về 2. Lần này đi xuôi chiều $c$ và $e$, đi ngược chiều $d$, nên $\mathbf y=(0,0,1,-1,1)$.
+#. The large loop around the outside is a combination of these two, so there are exactly 2 independent loops.
+~ Vòng lớn ở bên ngoài là tổ hợp của hai vòng này, nên có đúng 2 vòng độc lập.
+>h This gives you Euler's formula ~ Từ đây suy ra công thức Euler
 $$\text{nodes}-\text{edges}+\text{loops}=1\qquad4-5+2=1$$
-- For a connected graph with $n$ nodes the rank is $n-1$. That's the number of edges in a **spanning tree**.
-~ Đồ thị liên thông có $n$ đỉnh thì rank là $n-1$. Đó là số cạnh của một **cây khung (spanning tree)**.
->h $A^TA$ is easy to write down ~ $A^TA$ viết ra ngay được
-- Degrees on the diagonal, $-1$ where two nodes are joined. It's called the graph **Laplacian**.
-~ Đường chéo là bậc, $-1$ ở chỗ hai đỉnh nối nhau. Nó tên là **Laplacian** của đồ thị.
->trap The adjacency matrix has nodes as rows **and** columns. The incidence matrix has edges as rows and nodes as columns (some books transpose it).
-~ Ma trận kề có đỉnh ở cả dòng **và** cột. Ma trận liên thuộc có cạnh ở dòng, đỉnh ở cột (có sách chuyển vị nó).
+- For a connected graph with $n$ nodes, the rank is $n-1$. This is also the number of edges in a **spanning tree**.
+~ Với đồ thị liên thông có $n$ đỉnh, hạng bằng $n-1$. Đây cũng là số cạnh của một **cây khung (spanning tree)**.
+>h The matrix $A^TA$ ~ Ma trận $A^TA$
+- You can write it down directly: the diagonal contains the degrees of the nodes, and there's a $-1$ wherever two nodes are connected. This matrix is called the **Laplacian** of the graph.
+~ Có thể viết ra ngay ma trận này: đường chéo là bậc của các đỉnh, và ghi $-1$ ở chỗ hai đỉnh nối với nhau. Ma trận này gọi là **Laplacian** của đồ thị.
+>trap Don't confuse the two matrices of a graph. In the adjacency matrix, both rows **and** columns are nodes. In the incidence matrix, the rows are edges and the columns are nodes, and some books write it the other way round.
+~ Đừng nhầm hai loại ma trận của đồ thị. Trong ma trận kề, cả dòng **và** cột đều là đỉnh. Trong ma trận liên thuộc, dòng là cạnh còn cột là đỉnh, và có sách viết ngược lại.
 @fig graph {o:{mode:'none',dir:1,n:{1:[-3.8,0],2:[0,2],3:[0,-2],4:[3.8,0]},e:[['1','2'],['1','3'],['2','3'],['2','4'],['3','4']],el:(e,v)=>{const k=Math.round(v.k),i=['12','13','23','24','34'].indexOf(e[0]+e[1]),y=[[1,-1,1,0,0],[0,0,1,-1,1],[1,-1,0,1,-1]][k-1];return'abcde'[i]+(y?': '+['−1','0','+1'][y[i]+1]:'')}},v:{k:0},ctl:[['k','loop',0,3,1,['none','left','right','outside']]],eq:v=>[R`5\text{ edges, }4\text{ nodes, rank }3`,R`\mathbf y=(1,-1,1,0,0)`,R`\mathbf y=(0,0,1,-1,1)`,R`(1,-1,0,1,-1)=\text{left}-\text{right}`][Math.round(v.k)]}
 
-## m10-simplex | The simplex method: walk from corner to corner | Phương pháp simplex: đi từ góc này sang góc khác
-Testing all corners is fine with two variables. With hundreds there are too many, so you walk along the edges, always uphill.
-~ Có hai biến thì thử mọi góc cũng được. Có hàng trăm biến thì góc quá nhiều, nên ta đi dọc theo cạnh, lúc nào cũng đi lên.
->h Turn “$\le$” into “$=$” ~ Đổi “$\le$” thành “$=$”
+## m10-simplex | The simplex method | Phương pháp simplex
+With two variables you can simply test every corner. With hundreds of variables there are far too many corners, so the simplex method moves from corner to corner along the edges and improves the objective in each step.
+~ Khi chỉ có hai biến, bạn có thể thử hết các đỉnh. Khi có hàng trăm biến thì số đỉnh quá nhiều, nên phương pháp simplex đi từ đỉnh này sang đỉnh khác dọc theo các cạnh, và mỗi bước làm hàm mục tiêu tốt hơn.
+>h Turning inequalities into equations ~ Đổi bất đẳng thức thành phương trình
 $$x+y+\og s=6,\qquad x+3y+\og t=12$$
-- The **slack variables** $s,t\ge0$ say how much of a limit is left over. $s=0$: that limit is used up.
-~ **Biến bù (slack variable)** $s,t\ge0$ cho biết giới hạn còn dư bao nhiêu. $s=0$: giới hạn đó dùng hết.
-- A corner is where two of the four variables are 0.
-~ Một góc là chỗ hai trong bốn biến bằng 0.
+- The **slack variables** $s,t\ge0$ show how much of each limit is still unused. When $s=0$, the first limit is fully used.
+~ Các **biến bù (slack variables)** $s,t\ge0$ cho biết mỗi giới hạn còn dư bao nhiêu. Khi $s=0$ thì giới hạn thứ nhất đã dùng hết.
+- At each corner, two of the four variables are 0.
+~ Tại mỗi đỉnh, hai trong bốn biến bằng 0.
 >h Worked example: maximize $P=3x+4y$ ~ Ví dụ: tối đa $P=3x+4y$
-#. Start at $x=y=0$: $s=6$, $t=12$, $P=0$.
-~ Bắt đầu ở $x=y=0$: $s=6$, $t=12$, $P=0$.
-#. Which one grows? $y$ pays 4 per unit, more than 3. Let $y$ grow.
-~ Cho biến nào tăng? $y$ lời 4 mỗi đơn vị, hơn 3. Cho $y$ tăng.
-#. How far? $6/1=6$ and $12/3=4$. The **smaller** one stops you: $y=4$, $t=0$, $P=16$.
-~ Tới đâu? $6/1=6$ và $12/3=4$. Số **nhỏ hơn** chặn lại: $y=4$, $t=0$, $P=16$.
-#. Rewrite with $y=4-\frac13x-\frac13t$: $\ P=16+\frac53x-\frac43t$. $x$ still pays, go on.
-~ Viết lại với $y=4-\frac13x-\frac13t$: $\ P=16+\frac53x-\frac43t$. $x$ vẫn còn lời, đi tiếp.
-#. $s=2-\frac23x+\frac13t$ stops at $x=3$. Then $P=21-\frac52s-\frac12t$.
-~ $s=2-\frac23x+\frac13t$ chặn ở $x=3$. Khi đó $P=21-\frac52s-\frac12t$.
-#. Both signs are minus: nothing pays any more. **$P=21$ at $(3,3)$.**
-~ Cả hai dấu đều trừ: không còn gì lời thêm. **$P=21$ tại $(3,3)$.**
->h The same as a table ~ Cũng việc đó bằng bảng
-- One row per limit, the last row is $-P$'s numbers. Pivoting is ordinary row reduction. Stop when the last row has no negative number.
-~ Mỗi giới hạn một dòng, dòng cuối là các hệ số của $-P$. Pivot chính là khử dòng bình thường. Dừng khi dòng cuối không còn số âm.
->h What the last row is worth ~ Dòng cuối cho biết gì
-- One more unit of the first limit (7 instead of 6) adds $\frac52$ to the profit. That's its **shadow price**.
-~ Thêm một đơn vị ở giới hạn thứ nhất (7 thay vì 6) thì lời thêm $\frac52$. Đó là **shadow price** của nó.
->trap Take the **smallest** ratio. A larger one walks out of the region, and a slack variable turns negative.
-~ Lấy tỉ số **nhỏ nhất**. Lấy số lớn hơn là đi ra khỏi miền, và một biến bù thành âm.
+#. Start at the corner $x=y=0$. There $s=6$, $t=12$ and $P=0$.
+~ Bắt đầu ở đỉnh $x=y=0$. Tại đó $s=6$, $t=12$ và $P=0$.
+#. Decide which variable to increase. Each unit of $y$ adds 4 to the profit and each unit of $x$ only 3, so increase $y$.
+~ Chọn biến để tăng. Mỗi đơn vị $y$ làm lợi nhuận tăng 4, còn mỗi đơn vị $x$ chỉ tăng 3, nên ta tăng $y$.
+#. Find out how far $y$ can go. The limits allow $6/1=6$ and $12/3=4$, and the **smaller** one decides. So $y=4$, $t=0$ and $P=16$.
+~ Xem $y$ tăng được tới đâu. Hai giới hạn cho phép $6/1=6$ và $12/3=4$, và số **nhỏ hơn** quyết định. Vậy $y=4$, $t=0$ và $P=16$.
+#. Substitute $y=4-\frac13x-\frac13t$ to get $\ P=16+\frac53x-\frac43t$. The coefficient of $x$ is still positive, so you continue.
+~ Thế $y=4-\frac13x-\frac13t$ vào, ta được $\ P=16+\frac53x-\frac43t$. Hệ số của $x$ vẫn dương nên phải làm tiếp.
+#. Now $s=2-\frac23x+\frac13t$ limits $x$ to 3, so $x=3$. This gives $P=21-\frac52s-\frac12t$.
+~ Bây giờ $s=2-\frac23x+\frac13t$ giới hạn $x$ ở mức 3, nên $x=3$. Khi đó $P=21-\frac52s-\frac12t$.
+#. Both coefficients are negative, so the profit can't increase any more. The maximum is **$P=21$ at $(3,3)$.**
+~ Cả hai hệ số đều âm nên lợi nhuận không thể tăng thêm. Giá trị lớn nhất là **$P=21$ tại $(3,3)$.**
+>h The same method written as a table ~ Cũng phương pháp đó viết dưới dạng bảng
+- The table has one row for each limit, and the last row contains the coefficients of $-P$. Each step is ordinary row reduction. You're done when there's no negative number left in the last row.
+~ Mỗi giới hạn ứng với một dòng của bảng, còn dòng cuối chứa các hệ số của $-P$. Mỗi bước chính là khử dòng bình thường. Khi dòng cuối không còn số âm nào thì xong.
+>h Reading the last row: shadow prices ~ Đọc dòng cuối: shadow price
+- If the first limit were 7 instead of 6, the profit would increase by $\frac52$. This number is called the **shadow price** of the limit.
+~ Nếu giới hạn thứ nhất là 7 thay vì 6 thì lợi nhuận tăng thêm $\frac52$. Con số này gọi là **shadow price** của giới hạn đó.
+>trap Always take the **smallest** ratio. With a larger one you would leave the feasible region, and one of the slack variables would become negative.
+~ Luôn lấy tỉ số **nhỏ nhất**. Nếu lấy tỉ số lớn hơn thì ta đi ra ngoài miền khả thi, và một trong các biến bù sẽ thành số âm.
 @fig tables {o:{low:1,t:v=>{const T=[[['s',1,1,1,0,6],['t',1,3,0,1,12],['P',-3,-4,0,0,0]],[['s','2/3',0,1,'−1/3',2],['y','1/3',1,0,'1/3',4],['P','−5/3',0,0,'4/3',16]],[['x',1,0,'3/2','−1/2',3],['y',0,1,'−1/2','1/2',3],['P',0,0,'5/2','1/2',21]]][Math.round(v.k)],h=[[1,2],[0,1],null][Math.round(v.k)];return[{head:['','x','y','s','t','='],rows:T.map(r=>r.map(x=>String(x).replace('-','−'))),w:[4,6,6,6,6,5],hl:(i,j)=>h&&i===h[0]&&j===h[1]?'g':j===5?'b':i===2&&j>0&&/−/.test(String(T[2][j]).replace('-','−'))?'o':null}]}},v:{k:0},ctl:[['k','corner',0,2,1,['(0, 0)','(0, 4)','(3, 3)']]],eq:v=>[R`P=0\qquad\text{most negative: }y\qquad\text{ratios: }6,\ \gd{4}`,R`P=16\qquad x\text{ still pays}\qquad\text{ratios: }\gd{3},\ 12`,R`P=\gd{21}\qquad\text{no negative number left: done}`][Math.round(v.k)]}
 
-## m10-3d | How a 3D world gets onto a flat screen | Thế giới 3D lên màn hình phẳng bằng cách nào
-Every point of a game character goes through the same few matrices, 60 times a second: turn, shift, flatten.
-~ Mỗi điểm của nhân vật trong game đi qua vài ma trận giống nhau, 60 lần mỗi giây: quay, dời, ép phẳng.
->h Turning in space ~ Quay trong không gian
+## m10-3d | From 3D points to a flat screen | Từ điểm 3D tới màn hình phẳng
+In a 3D game, every point of a character is multiplied by the same few matrices about 60 times per second. They rotate the character, move it, and project it onto the flat screen.
+~ Trong game 3D, mỗi điểm của nhân vật được nhân với cùng vài ma trận, khoảng 60 lần mỗi giây. Các ma trận này quay nhân vật, dời nhân vật, rồi chiếu xuống màn hình phẳng.
+>h Rotations in space ~ Phép quay trong không gian
 $$R_y=\begin{bmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{bmatrix}$$
-- Turning about the $y$ axis leaves $y$ alone: the middle row and column are those of $I$. For the $x$ or $z$ axis, the 1 moves to that place.
-~ Quay quanh trục $y$ thì $y$ giữ nguyên: dòng và cột giữa y như của $I$. Quay quanh trục $x$ hay $z$ thì số 1 dời tới chỗ tương ứng.
-- Columns have length 1 and are perpendicular, so $R^{-1}=R^T$. Turning back costs nothing.
-~ Các cột dài 1 và vuông góc, nên $R^{-1}=R^T$. Quay ngược lại không tốn gì.
->h Flattening ~ Ép phẳng
-| Camera | Rule | You see |
-| far away | drop $z$ | no depth, like a floor plan |
-| at distance $d$ | $\left(\dfrac x{1-z/d},\ \dfrac y{1-z/d}\right)$ | near things look larger |
-~| Máy quay | Quy tắc | Bạn thấy |
+- A rotation around the $y$ axis doesn't change $y$, so the middle row and column are the same as in $I$. For the $x$ axis or the $z$ axis, the 1 stands in the corresponding position.
+~ Phép quay quanh trục $y$ không làm $y$ thay đổi, nên dòng và cột ở giữa giống hệt trong $I$. Với trục $x$ hay trục $z$ thì số 1 nằm ở vị trí tương ứng.
+- The columns have length 1 and are perpendicular to each other, so $R^{-1}=R^T$. To rotate back, you only need the transpose.
+~ Các cột có độ dài 1 và vuông góc với nhau, nên $R^{-1}=R^T$. Muốn quay ngược lại chỉ cần lấy chuyển vị.
+>h Projecting onto the screen ~ Chiếu lên màn hình
+| Position of the camera | Rule | What you see |
+| very far away | leave out $z$ | no depth, as in a floor plan |
+| at distance $d$ | $\left(\dfrac x{1-z/d},\ \dfrac y{1-z/d}\right)$ | things that are closer look larger |
+~| Vị trí máy quay | Quy tắc | Bạn thấy gì |
 ~| ở rất xa | bỏ $z$ | không có chiều sâu, như bản vẽ mặt bằng |
-~| cách $d$ | $\left(\dfrac x{1-z/d},\ \dfrac y{1-z/d}\right)$ | vật gần trông to hơn |
->h Worked example: the point $(2,1,3)$, camera at $d=6$ ~ Ví dụ: điểm $(2,1,3)$, máy quay ở $d=6$
-#. Before turning: $1-\frac36=\frac12$, so it's drawn at $(4,2)$.
-~ Trước khi quay: $1-\frac36=\frac12$, nên được vẽ ở $(4,2)$.
-#. Turn by $90^\circ$ about $y$: $(2,1,3)\to(3,1,-2)$.
-~ Quay $90^\circ$ quanh $y$: $(2,1,3)\to(3,1,-2)$.
-#. Now $1+\frac26=\frac43$: drawn at $(2.25,\ 0.75)$. It's farther away, so smaller.
-~ Giờ $1+\frac26=\frac43$: vẽ ở $(2.25,\ 0.75)$. Nó ở xa hơn nên nhỏ hơn.
->h Dividing isn't linear. How can a matrix do it? ~ Phép chia không tuyến tính. Ma trận làm sao được?
-- Use a fourth coordinate, as in the lesson on shifts: $(x,y,z,1)$. A $4\times4$ matrix puts $1-z/d$ into the last place, and at the very end you divide by it.
-~ Dùng tọa độ thứ tư, như ở bài về phép dời: $(x,y,z,1)$. Một ma trận $4\times4$ đặt $1-z/d$ vào chỗ cuối, và tới bước cuối cùng mới chia cho nó.
->trap Turning about $x$ and then about $y$ isn't the same as $y$ first, then $x$. Try it with a book.
-~ Quay quanh $x$ rồi quanh $y$ khác với quay quanh $y$ trước rồi $x$. Thử với một quyển sách là thấy.
+~| cách một khoảng $d$ | $\left(\dfrac x{1-z/d},\ \dfrac y{1-z/d}\right)$ | vật ở gần trông to hơn |
+>h Worked example: the point $(2,1,3)$ with the camera at $d=6$ ~ Ví dụ tính tay: điểm $(2,1,3)$ với máy quay ở $d=6$
+#. Before the rotation, $1-\frac36=\frac12$, so the point is drawn at $(4,2)$.
+~ Trước khi quay, $1-\frac36=\frac12$, nên điểm được vẽ ở $(4,2)$.
+#. Rotating by $90^\circ$ around the $y$ axis gives $(2,1,3)\to(3,1,-2)$.
+~ Quay $90^\circ$ quanh trục $y$ được $(2,1,3)\to(3,1,-2)$.
+#. Now $1+\frac26=\frac43$, so the point is drawn at $(2.25,\ 0.75)$. It's farther from the camera, so it appears smaller.
+~ Bây giờ $1+\frac26=\frac43$, nên điểm được vẽ ở $(2.25,\ 0.75)$. Nó ở xa máy quay hơn nên trông nhỏ hơn.
+>h Division isn't linear, so how can a matrix do this? ~ Phép chia không tuyến tính, vậy làm sao dùng ma trận được?
+- You add a fourth coordinate, $(x,y,z,1)$, just as in the lesson on shifts. A $4\times4$ matrix writes $1-z/d$ into the last position, and only at the very end you divide by it.
+~ Ta thêm tọa độ thứ tư, $(x,y,z,1)$, giống như trong bài về phép tịnh tiến. Một ma trận $4\times4$ ghi $1-z/d$ vào vị trí cuối, và chỉ tới bước cuối cùng ta mới chia cho nó.
+>trap Rotating around $x$ and then around $y$ gives a different result from rotating around $y$ first and then around $x$. You can see this by trying it with a book.
+~ Quay quanh $x$ rồi quanh $y$ cho kết quả khác với quay quanh $y$ trước rồi quanh $x$. Bạn có thể cầm một quyển sách quay thử để thấy điều này.
 @fig house
