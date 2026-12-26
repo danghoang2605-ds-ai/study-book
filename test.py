@@ -5,6 +5,7 @@ CHROME=os.environ.get('CHROME') or next((p for p in('/usr/bin/google-chrome',) i
 OVER="""()=>{const out=[];const W=document.documentElement;if(W.scrollWidth>W.clientWidth+1)out.push('PAGE '+W.scrollWidth);
 const ids=e=>e.closest('[data-s]')?.id||'hero';
 for(const e of document.querySelectorAll('#book .katex-html')){const w=e.closest('td,th')?e.closest('.tb'):e.closest('.m,p,li,h3,.pq>div,button,label,.eq,.os,.why');if(!w||!w.clientWidth||e.closest('svg,.stage .lab'))continue;const R=w.getBoundingClientRect();let a=1e9,b=-1e9;for(const k of e.children){if(k.classList.contains('newline'))continue;const r=k.getBoundingClientRect();if(!r.width)continue;a=Math.min(a,r.left);b=Math.max(b,r.right)}if(b>R.right+2||a<R.left-2)out.push(ids(e)+' '+w.className+'/'+w.tagName+' over '+Math.round(b-R.right)+' '+e.parentNode.querySelector('annotation')?.textContent.slice(0,60))}
+for(const e of document.querySelectorAll('#book .tb,#book pre'))if(e.clientHeight&&e.scrollHeight>e.clientHeight)out.push(ids(e)+' '+(e.className||e.tagName)+' vertical scrollbar +'+(e.scrollHeight-e.clientHeight));
 for(const e of document.querySelectorAll('#book .tb,#book pre'))if(e.scrollWidth>e.clientWidth+2)out.push(ids(e)+' '+(e.className||e.tagName)+' scroll +'+(e.scrollWidth-e.clientWidth));
 return out}"""
 async def main():
